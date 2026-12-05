@@ -841,6 +841,8 @@
   "audioEmpty": "本书尚未配对音频。",
   "audioFailed": "音频操作失败，请重试播放或重新导入源文件。",
   "audioRestart": "从头播放",
+  "audioStartOnly": "仅从头播放",
+  "audioStartOnlyHint": "此文件无法跳转或在重新打开后续播，将从头播放；已有进度不会倒退。",
   "speechTitle": "朗读",
   "speechPause": "暂停朗读",
   "speechPlay": "继续朗读",

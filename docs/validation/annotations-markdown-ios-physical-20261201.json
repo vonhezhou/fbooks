@@ -1,0 +1,1138 @@
+{
+  "date": "2026-12-01",
+  "status": "markdown_annotation_export_ios_physical_acceptance_passed",
+  "scope": "iPhone12正式main独立Release包：原生长按ALPHA、含换行/反引号笔记输入保存、Markdown导出取消与Files真实保存、独立解析完整元数据、冷进程字节保持；不勾完C整项",
+  "evidenceRoot": "/private/tmp/fbooks-markdown-export-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "package": "/private/tmp/fbooks-opds-images-ios-physical-20261201/FbooksOpdsImagesPhysicalAcceptance.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "productCodeChanged": false,
+    "finalInputAndAppFileAudit": [
+      {
+        "name": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "name": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "boundary": "独立钥匙串/临时私有空分享队列/移除部署分享扩展；未访问原App Group，不算分享接收、向他人发送或发布签名验收"
+  },
+  "verificationPlan": {
+    "localRules": "沿用encodeAnnotations与ExportReadingAnnotations的编码/筛选/错误回归及5390项基线；本轮无产品改动，不机械新增相同规则测试、不重复全量。",
+    "realContract": "file_picker真实系统取消与保存两个分支；应用回批注面板及实际Documents目标副本，独立解析围栏/JSON与SQLite交叉核对。无远端接口，不启动服务。",
+    "physical": "正式Files导入自制9134字节TXT、真实长按和添加笔记，WDA native value输入并原生读回后正式保存；不声称中文逐键输入法覆盖。原生菜单Markdown、系统Cancel及正式保存，冷新进程验证。",
+    "notVerified": [
+      "Android/平板真机Markdown导出",
+      "外部云盘/第三方目标/长时间延迟读取",
+      "颜色筛选/仅有笔记筛选本轮原生矩阵（规则已有单测）",
+      "中文拼音逐键笔记输入",
+      "跨容器/跨设备恢复",
+      "完整偏好字典（CoreDevice7000未取得文件）",
+      "原应用私有库逐字节比较",
+      "发布签名/分享扩展/VoiceOver/帧性能"
+    ]
+  },
+  "fixture": {
+    "file": "BACKUP.txt",
+    "bytes": 9134,
+    "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64",
+    "importedBooks": 1,
+    "duplicates": 0,
+    "unsupported": 0,
+    "publication": {
+      "id": "fbc98d95-8bc2-4b0b-a41e-4f5488e2bc8c",
+      "source_id": "local-library",
+      "title": "BACKUP",
+      "authors_json": "[]",
+      "format": "text",
+      "description": null,
+      "cover_uri": null,
+      "published_at": null,
+      "tags_json": "[]",
+      "metadata_json": "{\"publisher\":null,\"language\":null,\"identifier\":null,\"series\":null,\"seriesNumber\":null}",
+      "user_metadata_json": "{}",
+      "created_at": 1796104275,
+      "updated_at": 1796104275
+    },
+    "annotation": {
+      "id": "af23a003-d95d-4b87-8bbd-0a012ca4911f",
+      "publication_id": "fbc98d95-8bc2-4b0b-a41e-4f5488e2bc8c",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"6551-e2034ee5-9bf03a99\",\"start\":6,\"end\":11}",
+      "quote": "ALPHA",
+      "color": "yellow",
+      "note": "Markdown <note> & [link]\n``` fenced payload\nline two **bold**",
+      "created_at": 1796104355,
+      "updated_at": 1796104404
+    }
+  },
+  "nativeNote": {
+    "quote": "ALPHA",
+    "method": "正文原生长按800ms→添加笔记→WDA native element value→原生读回一致→保存",
+    "entered": "Markdown <note> & [link]\n``` fenced payload\nline two **bold**",
+    "sameStoredNoteAndQuote": true,
+    "purpose": "包含三反引号及Markdown符号，输出四反引号text围栏，完整保留三行笔记"
+  },
+  "cancel": {
+    "all12TablesExactAgainstStableExportMenu": true,
+    "comparisonStages": [
+      "13-export-menu",
+      "15-cancelled"
+    ],
+    "temporaryMarkdownRetainedByFilePicker": {
+      "name": "BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    "harnessFailure": "首版误选12-annotations未稳定计时作基线；12→13最后1.310秒保存，13/14/15完全一致。取消未重发，接纳原快照。",
+    "boundary": "取消未保存目标副本；file_picker已先写Documents暂存，不声称无暂存文件"
+  },
+  "savedExport": {
+    "files": [
+      {
+        "name": "BACKUP-annotations 2.md",
+        "bytes": 684,
+        "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b",
+        "threeBlocksParsed": true,
+        "noteFenceLength": 4,
+        "fullAnnotationMetadataExact": true,
+        "noteAndQuoteExact": true
+      },
+      {
+        "name": "BACKUP-annotations.md",
+        "bytes": 684,
+        "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b",
+        "threeBlocksParsed": true,
+        "noteFenceLength": 4,
+        "fullAnnotationMetadataExact": true,
+        "noteAndQuoteExact": true
+      }
+    ],
+    "all12TablesExact": true,
+    "successMessageObserved": "批注已导出",
+    "sameBytes": true,
+    "filePickerTemporaryAndSavedCopies": "原暂存及同目录编号2副本；取消段原暂存与成功段导出SHA也一致，不将暂存当成功保存"
+  },
+  "coldRecovery": {
+    "all12TablesColdExact": true,
+    "oldPID": 1321,
+    "newPID": 1333,
+    "sourceAndBothExportFilesColdByteExact": true,
+    "managedFileSHA": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64",
+    "managedFileSourceExact": true,
+    "manifests": [
+      {
+        "name": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "name": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "beforeColdVisualBoundary": "21关闭输入后采到路由过渡空树，不宣称该快照已显示书库；22新进程书库实际可见"
+  },
+  "retainedFailures": [
+    {
+      "case": "书卡native element click",
+      "classification": "UI/量具观察，根因未定",
+      "detail": "成功回执后06仍书库，随后只读树核唯一书卡，再用屏幕书卡tap实际进入07正文；不将06或回执计通过。"
+    },
+    {
+      "case": "取消后12表断言",
+      "classification": "量具基线错误",
+      "detail": "首版比较12批注初现与15，session有最后1.310秒差异。13菜单稳定/14系统面板/15取消三者十二表精确；沿用原快照，未重发取消或扩大允许差异。"
+    },
+    {
+      "case": "关闭阅读快照",
+      "classification": "路由过渡观察",
+      "detail": "21快照只见应用空树；不称已看到书库。22新PID实际书库可见、12表与21精确。"
+    },
+    {
+      "case": "preferences.plist",
+      "classification": "环境取证未完成",
+      "detail": "CoreDevice7000，未声称文件不存在或偏好完整恢复。"
+    },
+    {
+      "case": "驱动结束",
+      "classification": "主动中断",
+      "detail": "xcodebuild SIGINT75，wait包装器0；不称整套XCTest通过。"
+    }
+  ],
+  "imageHandling": "07正文已看本地sRGB缩小WebP82；保留1170×2532原PNG及image-metrics；其余判断使用结构化树/数据库/文件，不追加图片。",
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 45483,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 45480,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodebuildExitCode": 75,
+    "xcodePythonWrapperExitCode": 0,
+    "xcodeClassification": "底层xcodebuild主动SIGINT返回75；Python wait包装器正常退出0，不称整套XCTest通过"
+  },
+  "skillsAndDocumentationAssessment": "现有原生守卫、file_picker暂存、计时稳定基线与路由过渡规则已足够；本轮未发现需新增技能的通用流程。同步清单/路线图与独立验收记录，不机械重复lessons。",
+  "evidenceFiles": [
+    {
+      "path": "01-empty/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "3674b837259c74b90f1200e03793558ff4f5a0603a94255849bc370d6416f216"
+    },
+    {
+      "path": "01-empty/documents-copy.log",
+      "bytes": 103,
+      "sha256": "e722e0724c43ce3be66e431c1ad5dfdc3beda6cdbb6a0387c8f19127d1f38333"
+    },
+    {
+      "path": "01-empty/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "01-empty/state.json",
+      "bytes": 6036,
+      "sha256": "8afe73a1b03c8a024ccc3cb5f60e6d6b424b4a7afbe62bda6d7cbd637c59a1b2"
+    },
+    {
+      "path": "01-empty/tree.xml",
+      "bytes": 7562,
+      "sha256": "fe7ee4c9aa936bb2d92fb1d8e477ac86e50e84d8485b7572947728ebf1f4e567"
+    },
+    {
+      "path": "02-add-menu/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "02-add-menu/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "3674b837259c74b90f1200e03793558ff4f5a0603a94255849bc370d6416f216"
+    },
+    {
+      "path": "02-add-menu/documents-copy.log",
+      "bytes": 106,
+      "sha256": "8c2024f5d6bee585c949578a977e11e5cdca65880442537e1d40e8351910f67e"
+    },
+    {
+      "path": "02-add-menu/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "02-add-menu/state.json",
+      "bytes": 3671,
+      "sha256": "149014836dab44297274cd150c0965ecc2d96c5ca885dd7ae3ee3cf8954a530e"
+    },
+    {
+      "path": "02-add-menu/tree.xml",
+      "bytes": 6430,
+      "sha256": "4f487f7cb9b960ec6f61170c7160b2198ce4e76712c23b519db907610bf1ef3f"
+    },
+    {
+      "path": "03-picker/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "03-picker/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "3674b837259c74b90f1200e03793558ff4f5a0603a94255849bc370d6416f216"
+    },
+    {
+      "path": "03-picker/documents-copy.log",
+      "bytes": 104,
+      "sha256": "ff7028770584968d5e2cb65ac56fdb475003772a3ad59a2923b899127d651d36"
+    },
+    {
+      "path": "03-picker/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "03-picker/state.json",
+      "bytes": 17397,
+      "sha256": "6b3f255b3a2d4b1d4d0f4385bd44d24f70033006c7bd9678d48742fd4208a240"
+    },
+    {
+      "path": "03-picker/tree.xml",
+      "bytes": 45315,
+      "sha256": "835a1a2b4ee0d5decaf89f52dd76bb196a849fab2a9ca32b18cf2e4f2222795b"
+    },
+    {
+      "path": "04-own-folder/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "04-own-folder/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "3674b837259c74b90f1200e03793558ff4f5a0603a94255849bc370d6416f216"
+    },
+    {
+      "path": "04-own-folder/documents-copy.log",
+      "bytes": 108,
+      "sha256": "d11f2d6c780419cb2f60451f57346889715d041b64e2067b0476867874230a9e"
+    },
+    {
+      "path": "04-own-folder/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "04-own-folder/state.json",
+      "bytes": 17301,
+      "sha256": "ef8479c5a2ecc320baa6e363ffbf642477ac49d2a39ac159c9b3f690270ebf58"
+    },
+    {
+      "path": "04-own-folder/tree.xml",
+      "bytes": 43403,
+      "sha256": "2a2331445731cc13ca39209bc700d1b2a609eed677358c2f6633042f4bcb2e82"
+    },
+    {
+      "path": "05-import-ready.json",
+      "bytes": 577,
+      "sha256": "4562ccd95313807e758f0898748c4ea94859dbfeaa339ad7d8a028a1d398c77a"
+    },
+    {
+      "path": "05-import-ready.xml",
+      "bytes": 9694,
+      "sha256": "a8d7722e57c3821df4be7ce66d75580cebb94c81c8cfedd54ab9c5a48cb6ffdd"
+    },
+    {
+      "path": "05-imported/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "05-imported/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "d9e46605df9c25adfcc2f0958c0806ebddd2eb3f4b6b4b9964df040309404a7e"
+    },
+    {
+      "path": "05-imported/documents-copy.log",
+      "bytes": 106,
+      "sha256": "bed3fc238fdba75e184d6d5594ceaa86a2a4209989a9403b3757024b29f061ec"
+    },
+    {
+      "path": "05-imported/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "05-imported/state.json",
+      "bytes": 7732,
+      "sha256": "eaf39e0d7da52fb6746cd7d0ceb3656b7ecc902d5b2506341fbefbe472168004"
+    },
+    {
+      "path": "05-imported/tree.xml",
+      "bytes": 9694,
+      "sha256": "cd4c7a9d54e0daf75ef510563569afb929e0bbb4199a78be4fd1808f900206d1"
+    },
+    {
+      "path": "06-after-click-stable.xml",
+      "bytes": 9361,
+      "sha256": "72042a2e6ad570bff96ddda6ed5de0f4a93471d39cf49d69f126918ea2a7a7ca"
+    },
+    {
+      "path": "06-click-observation.json",
+      "bytes": 162,
+      "sha256": "162bd6584babfd9ab39bc7c3bdea8af05ae080452bab0e4d77ca720bdf4bb0f9"
+    },
+    {
+      "path": "06-reader/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "06-reader/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "d9e46605df9c25adfcc2f0958c0806ebddd2eb3f4b6b4b9964df040309404a7e"
+    },
+    {
+      "path": "06-reader/documents-copy.log",
+      "bytes": 104,
+      "sha256": "aca780bc5dbb71de7ca50371e4eb0eeb84e7615d9718c41d613a2dfc76895c15"
+    },
+    {
+      "path": "06-reader/image-metrics.json",
+      "bytes": 227,
+      "sha256": "b4bdd2fa1e9c46ae1a54e9e42dfd2a0b4cdd53726057dd862a5b53062ac1461c"
+    },
+    {
+      "path": "06-reader/original.png",
+      "bytes": 744208,
+      "sha256": "4a58fba13c8a6f305ab357356c0318053c28ca6f9044d3d2b40c50fb8147dd43"
+    },
+    {
+      "path": "06-reader/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "06-reader/preview.webp",
+      "bytes": 19026,
+      "sha256": "faf3fdc6bbea7bbc3084bd4d04878881a85df84c691d6f5400d6954c16772d8a"
+    },
+    {
+      "path": "06-reader/state.json",
+      "bytes": 7310,
+      "sha256": "3962b3144c6e6a77d8bdf63e0ff7e9909f0fee997a4156e6e93320bbd8c91539"
+    },
+    {
+      "path": "06-reader/tree.xml",
+      "bytes": 9361,
+      "sha256": "72042a2e6ad570bff96ddda6ed5de0f4a93471d39cf49d69f126918ea2a7a7ca"
+    },
+    {
+      "path": "07-reader-actual/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "07-reader-actual/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "28c019bdb1216e1f464577fad1943a22b00aba4c42e604539f3e10759d501f78"
+    },
+    {
+      "path": "07-reader-actual/documents-copy.log",
+      "bytes": 111,
+      "sha256": "e9be637760d66c0d362bee8d813324d51d8bf6001939367ca873883a5abbc9a7"
+    },
+    {
+      "path": "07-reader-actual/image-metrics.json",
+      "bytes": 227,
+      "sha256": "c0898aa9feef783cafa0362c53cc116d961b9e718b68b7a7efd54f78258e1184"
+    },
+    {
+      "path": "07-reader-actual/original.png",
+      "bytes": 667625,
+      "sha256": "b440ee70921ec269ed804c194b1a2d929632563ad996927f2fa336005b222d58"
+    },
+    {
+      "path": "07-reader-actual/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "07-reader-actual/preview.webp",
+      "bytes": 76226,
+      "sha256": "7858898afd65cef1f111b6c8e85c7be60e531e4ffbfed46b3dc7a5aea9e0b06a"
+    },
+    {
+      "path": "07-reader-actual/state.json",
+      "bytes": 31477,
+      "sha256": "eedf41b318cc90588298cb09deacd39c0515d2419fbfab59e36b1d7171d8b1fc"
+    },
+    {
+      "path": "07-reader-actual/tree.xml",
+      "bytes": 32336,
+      "sha256": "cf461b6cf4fdf1bb509fa1d7a436beee40245e276faef6da3c91e639d488db67"
+    },
+    {
+      "path": "08-longpress-input.json",
+      "bytes": 332,
+      "sha256": "25000487dc94a3b922f0ec27cdec02d471a43f5de27785f1dbfb072592d5cf09"
+    },
+    {
+      "path": "08-selection/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "08-selection/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "2b85216c37f13c4955367cd4d5ae374a372167ecbac745966fa1a0fbe2ec7e58"
+    },
+    {
+      "path": "08-selection/documents-copy.log",
+      "bytes": 107,
+      "sha256": "4206578358c8dc4b126a0207093ba8c016cc6f920159bd09f43904d942559d83"
+    },
+    {
+      "path": "08-selection/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "08-selection/state.json",
+      "bytes": 32695,
+      "sha256": "b0cb8f177bf3ba0e0493b7503e2ae106de76d15766bf1e21bcd8e97cfb5f1f75"
+    },
+    {
+      "path": "08-selection/tree.xml",
+      "bytes": 34718,
+      "sha256": "1ac6554c7350bbe4493fd3b97ed324fe4e4e59d41ea7802b6faf97a2bc21e880"
+    },
+    {
+      "path": "09-note-editor/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "09-note-editor/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "193a8e6b55c9741e5daab0dcc01e024baca8435e63edb70964e88762df634c07"
+    },
+    {
+      "path": "09-note-editor/documents-copy.log",
+      "bytes": 109,
+      "sha256": "130275030bca94f01c026444018403ee716a213de86504b4d16de1ae6f10db48"
+    },
+    {
+      "path": "09-note-editor/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "09-note-editor/state.json",
+      "bytes": 6489,
+      "sha256": "88e2273990b01e26aaf41c6a4f14dda718d934cb3e6a6a002a8a00d4a8eb4406"
+    },
+    {
+      "path": "09-note-editor/tree.xml",
+      "bytes": 7120,
+      "sha256": "133ccecb61067cbd19ac6438df39ac1702f70d44ed70a87426bb386ef912254c"
+    },
+    {
+      "path": "10-note-entered/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "10-note-entered/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "e5d74953b93a0f1a4167d4e1884728d1c580ecf1b73d26a62c367217246ecf8a"
+    },
+    {
+      "path": "10-note-entered/documents-copy.log",
+      "bytes": 110,
+      "sha256": "11b7b2348dcee0911b78aa0c745eebcb8bb8223a970d5371e0ecc1d82bdff834"
+    },
+    {
+      "path": "10-note-entered/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "10-note-entered/state.json",
+      "bytes": 19113,
+      "sha256": "a081a7d084f0acf45511e92e3de3abf408dc2497b7c80c5f9e2ea784228cbe85"
+    },
+    {
+      "path": "10-note-entered/tree.xml",
+      "bytes": 19252,
+      "sha256": "f0a547f1ae448ea32baffe8046a49be26aa220cb3bc4c24903fa4de6a4992253"
+    },
+    {
+      "path": "10-note-input.json",
+      "bytes": 159,
+      "sha256": "e0349176309bc41d4bbdfbae2be7b3118b40d1b670bdaf0aea0513226137d4e2"
+    },
+    {
+      "path": "11-note-saved/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "11-note-saved/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "11e3e78f30bd21d0f346719b90c185b6b55e022736fb5cf9c3c3d8acb6dc12f5"
+    },
+    {
+      "path": "11-note-saved/documents-copy.log",
+      "bytes": 108,
+      "sha256": "d64468d83f1488088d5b082cb23fffee2380c0f6640bac425b1e434690d1b006"
+    },
+    {
+      "path": "11-note-saved/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "11-note-saved/state.json",
+      "bytes": 32078,
+      "sha256": "d53eb5e35dfd44831e5acdfcc985ffccccab6fe073d1adb6f97cf5af211a8866"
+    },
+    {
+      "path": "11-note-saved/tree.xml",
+      "bytes": 32336,
+      "sha256": "cf461b6cf4fdf1bb509fa1d7a436beee40245e276faef6da3c91e639d488db67"
+    },
+    {
+      "path": "12-annotations/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "12-annotations/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "3676a9cc5cd1b3d78d2cdf1ebb691d0848d1f68f7090460c93639d328180552d"
+    },
+    {
+      "path": "12-annotations/documents-copy.log",
+      "bytes": 109,
+      "sha256": "013fb93823b71b10fbc7c64f766bc9f7b338affb9842bb6b7c2ce06f798b7d8d"
+    },
+    {
+      "path": "12-annotations/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "12-annotations/state.json",
+      "bytes": 6645,
+      "sha256": "578d0238349edb4f6c181f0cb7dc8bab04a09bd6581ba257e1a851c8bd217ca0"
+    },
+    {
+      "path": "12-annotations/tree.xml",
+      "bytes": 7068,
+      "sha256": "16d387ecff89abaab806740a1338354c6b573278ae9037d859408fc3bcdafb39"
+    },
+    {
+      "path": "13-export-menu/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "13-export-menu/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "6d5479ff82410f42def4826acdcef82411477906982bfead01a16a8751a0875c"
+    },
+    {
+      "path": "13-export-menu/documents-copy.log",
+      "bytes": 109,
+      "sha256": "dde905f53114930f2bd54cf0c59e8b380278e1c87ad1136d43ff2496139d566d"
+    },
+    {
+      "path": "13-export-menu/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "13-export-menu/state.json",
+      "bytes": 4930,
+      "sha256": "2914012e7e8cd6ed75e7f4d2a915b3c33fc3934ea4c0a59fca4cbd1b4b1bdfd6"
+    },
+    {
+      "path": "13-export-menu/tree.xml",
+      "bytes": 4320,
+      "sha256": "9d767be3d771d9d83a31237b0e53ba61e395e3ddc3ea822eef07ece73cae2a1a"
+    },
+    {
+      "path": "14-cancel-picker/Documents/BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "14-cancel-picker/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "14-cancel-picker/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "3a42f6d0e8c09a1bdc67bce54560855a6d47aac886d52db4e089aa59af6644c1"
+    },
+    {
+      "path": "14-cancel-picker/documents-copy.log",
+      "bytes": 111,
+      "sha256": "bdb79df05648fe5c80ad4d20ab471e95481429bcddcca4dc373a6d8d905b874f"
+    },
+    {
+      "path": "14-cancel-picker/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "14-cancel-picker/state.json",
+      "bytes": 16804,
+      "sha256": "9168d718329c505cb104605c480ce4ed6f29552e0e7649fd23ab39b114eaba2c"
+    },
+    {
+      "path": "14-cancel-picker/tree.xml",
+      "bytes": 41925,
+      "sha256": "8a128706ac10d7133a46885387d2c087babaa2edc2477eb25e24010a4fe2b22f"
+    },
+    {
+      "path": "15-cancel-contract.json",
+      "bytes": 585,
+      "sha256": "a0884aa1c3defb300cf1e3610ba14796fd7c68fa93a7b4b28a7e075b101bac48"
+    },
+    {
+      "path": "15-cancelled/Documents/BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "15-cancelled/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "15-cancelled/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "bdcbc05cad558b0eb87dec69b02ecdccb2d2443bf5d1477c1f7ff980f9482668"
+    },
+    {
+      "path": "15-cancelled/documents-copy.log",
+      "bytes": 107,
+      "sha256": "c04d4a0cbaf2f20a68e18202d74e604f578d00f6e77f38d4d83ce29c754924a4"
+    },
+    {
+      "path": "15-cancelled/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "15-cancelled/state.json",
+      "bytes": 6645,
+      "sha256": "9539e402691454961e11ab0a79db0ccd5e3930f31e4605bdf0a9fc2e604fc3b9"
+    },
+    {
+      "path": "15-cancelled/tree.xml",
+      "bytes": 7068,
+      "sha256": "16d387ecff89abaab806740a1338354c6b573278ae9037d859408fc3bcdafb39"
+    },
+    {
+      "path": "16-save-picker/Documents/BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "16-save-picker/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "16-save-picker/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "f0f6f456bf225d68d56a29ccf83ff2e8e92dc7b35bde7ab3cd3d440d3fbb1716"
+    },
+    {
+      "path": "16-save-picker/documents-copy.log",
+      "bytes": 109,
+      "sha256": "95494e3e80876e8f8297accbb05f9d29ca65b083750234d03fc0318863c64348"
+    },
+    {
+      "path": "16-save-picker/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "16-save-picker/state.json",
+      "bytes": 16804,
+      "sha256": "9168d718329c505cb104605c480ce4ed6f29552e0e7649fd23ab39b114eaba2c"
+    },
+    {
+      "path": "16-save-picker/tree.xml",
+      "bytes": 41467,
+      "sha256": "6ec4d05eb7b163f6256fd63505f3aa0d95e65824ee4cd88a302d3e0d00d715ec"
+    },
+    {
+      "path": "17-own-save-folder/Documents/BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "17-own-save-folder/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "17-own-save-folder/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "5af4d8455e2fe59e152812010511810f0d2bca4727d1b65a0b4b5254860403eb"
+    },
+    {
+      "path": "17-own-save-folder/documents-copy.log",
+      "bytes": 113,
+      "sha256": "1bf17ec4168cc985fb3a561b5ad40fe671be364382a8e878d210bd3daf2bbd54"
+    },
+    {
+      "path": "17-own-save-folder/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "17-own-save-folder/state.json",
+      "bytes": 23472,
+      "sha256": "5666307db21e843f45103a65a15d0aff976c1806c66fd4cc02f15dca976bb08b"
+    },
+    {
+      "path": "17-own-save-folder/tree.xml",
+      "bytes": 60875,
+      "sha256": "7116354e4fdc379791e70f008d4ca490432260109499904cf908e4da2d05343f"
+    },
+    {
+      "path": "18-export-saved/Documents/BACKUP-annotations 2.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "18-export-saved/Documents/BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "18-export-saved/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "18-export-saved/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "4ffe6b4defe76d5d93d3d8a561c862831642f403568a5efd71f62c42222ba479"
+    },
+    {
+      "path": "18-export-saved/documents-copy.log",
+      "bytes": 110,
+      "sha256": "05c6e3fb233c9d8c50b6a42d19bf2133657cf07e65663e997a6b8c06de38a337"
+    },
+    {
+      "path": "18-export-saved/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "18-export-saved/state.json",
+      "bytes": 6976,
+      "sha256": "a1fab9a7e48a544202a55fef9ec351b6a242611345081af6456cb84b2077c30d"
+    },
+    {
+      "path": "18-export-saved/tree.xml",
+      "bytes": 7311,
+      "sha256": "8bc977d5bd29fe691a0a287f4a0ec50a11ffb78b263376dc2fd28264f4209340"
+    },
+    {
+      "path": "19-export-contract.json",
+      "bytes": 859,
+      "sha256": "7358cbefc27b808cebd36cd96b14013e9c3ec95d7fe156072a5b602274ad3039"
+    },
+    {
+      "path": "20-reader-controls/Documents/BACKUP-annotations 2.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "20-reader-controls/Documents/BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "20-reader-controls/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "20-reader-controls/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "cad09d31ea1cf9b856ebb51b89bab4709c4aff34492d5d40b6438af84a85c2b9"
+    },
+    {
+      "path": "20-reader-controls/documents-copy.log",
+      "bytes": 113,
+      "sha256": "dbf409a19e686b352c1a103e61568e83c92b4090611009daff4888b3911d3e44"
+    },
+    {
+      "path": "20-reader-controls/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "20-reader-controls/state.json",
+      "bytes": 25266,
+      "sha256": "95e2fe685e48332841c4af052600c595c64a3567c266b821bd58dd1ffe361242"
+    },
+    {
+      "path": "20-reader-controls/tree.xml",
+      "bytes": 25336,
+      "sha256": "7c64101bf2f4ceaa646f63ce19d2525c1252c63bfbfb965f5e2ca244d91a7915"
+    },
+    {
+      "path": "21-library-closed/Documents/BACKUP-annotations 2.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "21-library-closed/Documents/BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "21-library-closed/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "21-library-closed/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "16b90119770ffc6ecfa2a1e040309b4cdb4a483b4f9e14b023dec91a158d83bb"
+    },
+    {
+      "path": "21-library-closed/documents-copy.log",
+      "bytes": 112,
+      "sha256": "7c415ee0fa24b18f49188b5bec1e7f0f94a76186577ce16926d0a4f8c83c829c"
+    },
+    {
+      "path": "21-library-closed/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "21-library-closed/state.json",
+      "bytes": 23500,
+      "sha256": "940f74d8611b9ba7047e3dbad59f123f34eaef13f93aeb556f39a328e1890c42"
+    },
+    {
+      "path": "21-library-closed/tree.xml",
+      "bytes": 23444,
+      "sha256": "cf595603493ef19eaff48a1dbb6d72cf497bc21629060db61370728a33fd9fe8"
+    },
+    {
+      "path": "22-cold-launch.json",
+      "bytes": 238,
+      "sha256": "0c8bb129a8df886f0b32a19ae4ee948e4cb9fd739f204e1764424ff542d22338"
+    },
+    {
+      "path": "22-cold-library/Documents/BACKUP-annotations 2.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "22-cold-library/Documents/BACKUP-annotations.md",
+      "bytes": 684,
+      "sha256": "a38554b7562e737b227b641da6dfcc96bdc6afcd91ea9fe1fabf1233d153ed7b"
+    },
+    {
+      "path": "22-cold-library/Documents/BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "22-cold-library/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "16b90119770ffc6ecfa2a1e040309b4cdb4a483b4f9e14b023dec91a158d83bb"
+    },
+    {
+      "path": "22-cold-library/documents-copy.log",
+      "bytes": 110,
+      "sha256": "b0bce1f78041cbddbdd2352633cea0907b7c64ab805b26f946dd37a383270578"
+    },
+    {
+      "path": "22-cold-library/preferences-copy.log",
+      "bytes": 181,
+      "sha256": "990bf555cbedae054ce149ff9d33bdbb34d9693b786b03b136b39e07b54cd574"
+    },
+    {
+      "path": "22-cold-library/state.json",
+      "bytes": 8659,
+      "sha256": "10573321d4aedd2f186651e738bc56252340e00adb3a2a5cdadbe8f2c7642692"
+    },
+    {
+      "path": "22-cold-library/tree.xml",
+      "bytes": 8815,
+      "sha256": "c3697e615a286f72f550d6cef466ed1fe0f69fca18ba087d284f9d0a82d58930"
+    },
+    {
+      "path": "23-final-contract.json",
+      "bytes": 595,
+      "sha256": "b0b6c95ab2a1c6a83d6a32205135be667078b5f5c0fc2878b4d427165a272091"
+    },
+    {
+      "path": "46-native-session-deleted.json",
+      "bytes": 40,
+      "sha256": "ec681a288ce6edc9c0101541a05aeee3570687acf1fb9ca4b1da42ed15067710"
+    },
+    {
+      "path": "46-own-terminated.json",
+      "bytes": 39,
+      "sha256": "4334adc583c18a7026beb894e32fc0e4a3178b653637dadf626aa640a10756a9"
+    },
+    {
+      "path": "47-uninstall.json",
+      "bytes": 748,
+      "sha256": "577c1c3388767d760e5c900d1e1923fe20c13e304eb24f0c2bd9a059e7593798"
+    },
+    {
+      "path": "48-apps-after.json",
+      "bytes": 4973,
+      "sha256": "ec4cae34b7a8248e095d9f8cae2c783caf205ecbfee1f7ea911ed399431d49e8"
+    },
+    {
+      "path": "49-cleanup.json",
+      "bytes": 760,
+      "sha256": "e8793c439e0fe78fad79dda6a5ebb2ede4392adb550c62f00400099abe1e7f16"
+    },
+    {
+      "path": "BACKUP.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "action.py",
+      "bytes": 1495,
+      "sha256": "f16e8a6090efd770e4839f017d701527e4dbf9ed10e6fe716e2945a3b968bf54"
+    },
+    {
+      "path": "alert.py",
+      "bytes": 1021,
+      "sha256": "b713a43c4331f1cf702cba37a89e2a27fd2f322c59f962054851a7d91fea760e"
+    },
+    {
+      "path": "app-manifest.json",
+      "bytes": 31825,
+      "sha256": "304cd50d3994f89391a45f4d779a7230195c6865e4f012038a6167db4c8ec557"
+    },
+    {
+      "path": "apps-after.log",
+      "bytes": 1244,
+      "sha256": "8868ce2881e13d4aeab3833a2119fbb10d84116d18bf2a6a1fe14e2cac5e1479"
+    },
+    {
+      "path": "apps-before.json",
+      "bytes": 4971,
+      "sha256": "f0f9550fc48211e2d6ad3897603eb823e262c04b6d02a7ff9702e26ef0032c07"
+    },
+    {
+      "path": "apps-before.log",
+      "bytes": 1244,
+      "sha256": "8868ce2881e13d4aeab3833a2119fbb10d84116d18bf2a6a1fe14e2cac5e1479"
+    },
+    {
+      "path": "archive.py",
+      "bytes": 7884,
+      "sha256": "c3baa2df99cf1e3f953fd2579e57f682d117b159253ece717a9695c5e2187999"
+    },
+    {
+      "path": "cleanup.py",
+      "bytes": 2494,
+      "sha256": "3e06d62776a8abd7fdd4d82997ce5852584270e3b2740f5521af79c7aa4fb502"
+    },
+    {
+      "path": "click.py",
+      "bytes": 1048,
+      "sha256": "42ea8247c691e03072eafae1f035db90231ad634c29e083a378fad5a60b7a033"
+    },
+    {
+      "path": "fixture-copy.log",
+      "bytes": 293,
+      "sha256": "254393bf3833a57e443278ca60d2ce261966a94fb08bb5ec40948f686d38dff5"
+    },
+    {
+      "path": "install.json",
+      "bytes": 1116,
+      "sha256": "fcc1b33a7f87582efffb274709c89d6b48adafe782bc42b8e5f8c5daac84837e"
+    },
+    {
+      "path": "install.log",
+      "bytes": 377,
+      "sha256": "e8da1f8e41f742ac13531a836412686f7d96e8de4807b43eb47f0b839913c282"
+    },
+    {
+      "path": "lock.json",
+      "bytes": 597,
+      "sha256": "7fbd7f3d15a7f79e81a475567f75b799859758dff31f4e3b84b7bb82c8018cb1"
+    },
+    {
+      "path": "lock.log",
+      "bytes": 142,
+      "sha256": "f81fdcea36aa7107c2899cedb71baae44c26f4f65fd3a775a85005cdada05fec"
+    },
+    {
+      "path": "managed-copy.log",
+      "bytes": 96,
+      "sha256": "8d03b598672ea7c1609a05df873a5475a7676406317332fb4ac829cf9201e280"
+    },
+    {
+      "path": "managed.txt",
+      "bytes": 9134,
+      "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64"
+    },
+    {
+      "path": "native-click-trace.json",
+      "bytes": 1433,
+      "sha256": "e4c96cbf908127e4091a6d9df813077d51da95bdb4344eeee23832e323cff531"
+    },
+    {
+      "path": "native-session.json",
+      "bytes": 115,
+      "sha256": "88a0ce094c0df97b46d5fb94608ebbf3cb29f561f1688217968e655e71a45f28"
+    },
+    {
+      "path": "native.py",
+      "bytes": 4173,
+      "sha256": "ae15b8fbd361d2337067bc47dd530df6ba4eb49eb839bfae0a0036d436c4b44c"
+    },
+    {
+      "path": "probe.py",
+      "bytes": 504,
+      "sha256": "5d5c9e41b03e073f817b1d0d081da91a9f7f5572a13a9ac53e13e7f1e2a18c92"
+    },
+    {
+      "path": "product-inputs.json",
+      "bytes": 79167,
+      "sha256": "98edd2179a1370e302e145da797d60d4440965977f3205f1c2cef404bcecc73b"
+    },
+    {
+      "path": "uninstall.log",
+      "bytes": 17,
+      "sha256": "fe6392f93e98560a3e83a03b44597798c92392632a5cbc5f2fc937904c141929"
+    },
+    {
+      "path": "usb-forward.cjs",
+      "bytes": 1135,
+      "sha256": "f381709c6fe000f55eab7bd35b2e43a65553e63378d9748c85fe844748d47ff9"
+    },
+    {
+      "path": "usb-process.json",
+      "bytes": 13,
+      "sha256": "46ae35ce7251f628ecd4a219984339f9cff1dd272b5d57c828892ee4695cb191"
+    },
+    {
+      "path": "wait-label.py",
+      "bytes": 1051,
+      "sha256": "984d48750489b9ca38c814e8a2bbfbe56ea10b4cd6234659c83897fad58b2a04"
+    },
+    {
+      "path": "wda-process.json",
+      "bytes": 509,
+      "sha256": "c2aa0f0b0a8d75839e87ee96c4326d28e168f8051daed808871a3f5f37f2de67"
+    },
+    {
+      "path": "wda-xcode.log",
+      "bytes": 260370,
+      "sha256": "cf6272a166525bc96671f7e46705586fbedcd73ec358184d15655297a81b90df"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-01",
+  "status": "preflight_blocked_by_macos_session_lock_before_v8_activation_or_input",
+  "scope": "当前源码正式main独立Debug构建与已有v8量具编译完成；桌面实际锁屏，最前置sessionLocked守卫拒绝，未测试激活候选/调整窗口/导入/双书或反向拖动。",
+  "evidenceRoot": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201",
+  "package": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPairReverseAcceptance20261201",
+    "app": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201/FbooksComicPairReverse.app",
+    "formalMainDebug": true,
+    "helper": "prior v8 main RunLoop activation candidate; owned input guards retained"
+  },
+  "productInputs": {
+    "count": 501,
+    "restoredCurrentSHAExactWithPrior5400Baseline": true,
+    "builtFormattingChanges": [
+      {
+        "path": "lib/l10n/app_localizations.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "3405a44c2e435fb4d8eac1c2eb082d56dd94fc094885fb8316657f9b4fd055a3"
+      },
+      {
+        "path": "lib/l10n/app_localizations_en.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "9ce6547791dd15a308154a5abb84f38e59b52b8ea569acaed3dc76702dc78400"
+      },
+      {
+        "path": "lib/l10n/app_localizations_zh.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "837a509e1e432566263b05c2b7c915d658e9ba14672967ff1deb6a20b75ac2db"
+      }
+    ],
+    "builtManifest": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201/product-inputs-built.json",
+    "restoredManifest": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201/product-inputs-restored.json",
+    "qualification": "3份生成l10n如有差异均由dart format逐字节证明纯格式后恢复；包的实际构建输入另存，不冒称包501项全部字节等于还原后源码"
+  },
+  "verificationPlan": {
+    "mockOrUnit": "无产品代码变更，沿用精确产品输入对应静态/5400基线，不新增镜像测试",
+    "native": "拟补实际前台/窗口归属和双书反向；本轮锁屏前置拒绝，无鼠标事件发送",
+    "notExecuted": [
+      "v8激活/主runloop行为实测",
+      "窗口调整与Files导入",
+      "双书前向/反向/联动/冷恢复",
+      "OS截图/手感/性能"
+    ]
+  },
+  "blockedEvidence": {
+    "resizeAttempt": {
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "session locked\n"
+    },
+    "permissions": {
+      "postEvent": true,
+      "screenCapture": false,
+      "sessionLocked": true
+    },
+    "processLog": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201/process.log",
+    "helperSHA256": "2b027793b618fef63793a3661f52abba98bde55060148538b0c0517ff46ab56a",
+    "classification": "环境锁屏，不能据此断言v8有效/无效或追认旧反向失败根因"
+  },
+  "cleanup": {
+    "ownProcessTerminal": true,
+    "ownDocumentsSupportPreferencesRemoved": true,
+    "packageRetainedAsEvidence": true,
+    "originalTrackedFiles": 11,
+    "originalTrackedSHAExact": true,
+    "sessionLockedGuardRejectedBeforeResizeOrMouse": true,
+    "noPhysicalDevicesOperated": true,
+    "noMediaCommandsSent": true
+  },
+  "remaining": "等待桌面解锁后再补受控输入，旧反向缺口和C继续未完成，不重复要求额外空闲时段。",
+  "documentationAndSkillAssessment": "同步任务/路线图和旧双书报告；既有lessons已覆盖锁屏/前台守卫、生成文件纯格式恢复，无需新技能或重复规则。",
+  "reverseFollowUp20261202": {
+    "report": "comic-pair-reverse-macos-native-20261202.json",
+    "result": "解锁后当前独立包原生右窗格一次前向/反向及冷库12表/实际重建通过，旧失败保留；不证明v8因果修复或非零冷定位"
+  }
+}

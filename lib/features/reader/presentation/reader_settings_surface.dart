@@ -123,7 +123,7 @@ class ReaderSettingsPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final systemGestures = MediaQuery.systemGestureInsetsOf(context);
-    return Theme(
+    final panel = Theme(
       data: theme.copyWith(
         sliderTheme: theme.sliderTheme.copyWith(padding: EdgeInsets.zero),
         switchTheme: theme.switchTheme.copyWith(
@@ -227,6 +227,8 @@ class ReaderSettingsPanel extends StatelessWidget {
         ),
       ),
     );
+    // 保留独立控件节点，避免复杂面板在 iOS 原生无障碍树中丢失内容。
+    return Semantics(container: true, explicitChildNodes: true, child: panel);
   }
 }
 

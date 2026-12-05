@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-01",
+  "status": "reproduced_flutter_nodes_retained_native_controls_missing_root_cause_open",
+  "scope": "iPhone12独立Profile只读观察正式main：不改偏好，仅一次设置面板原生拖动；对照Flutter语义、指针及三类XCTest快照。未修复，不替代原Release功能验收。",
+  "evidenceRoot": "/private/tmp/fbooks-reader-settings-semantics-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "entry": "临时host/observe_reader_settings_semantics.dart调用正式lib/main.dart",
+    "mode": "Profile",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "productCodeChanged": false,
+    "observerSource": "/private/tmp/fbooks-reader-settings-semantics-ios-physical-20261201/observe_reader_settings_semantics.dart",
+    "observerSHA256": "23a33c2c99391bde766a4c6fa66b79beb4292422a2a31ad9f1ccf88b6d6a9255",
+    "finalAudits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "temporaryNativeHost": "仅增加返回bundle身份的MethodChannel，包冻结后已逐字节恢复AppDelegate；仓库平台宿主未改。"
+  },
+  "verificationPlan": {
+    "static": "临时Dart观察器dart analyze无问题；Profile构建、独立签名deep strict通过。",
+    "observeOnly": "不调用ensureSemantics、不强制pump、不触发Widget回调、不写业务偏好，最多2000语义节点和400最近事件。正式Files导入同一自制TXT，不改本书作用域。",
+    "notRepeated": "产品501输入不变，沿用5395项基线，不重复全量。",
+    "notVerified": [
+      "最小纯Flutter滚动页面对照",
+      "UIKit直接accessibilityElements与Flutter引擎发布队列",
+      "逐语义flag值（Profile toString不足）",
+      "Release与Profile逐行为等价",
+      "VoiceOver真实操作/完整无障碍",
+      "原应用私有库逐字节比较"
+    ]
+  },
+  "diagnostic": {
+    "samePID": true,
+    "pid": 1511,
+    "flutterSemanticsEnabledBeforeAfter": true,
+    "platformSemanticsEnabledBeforeAfter": true,
+    "flutterSemanticNodesBeforeAfter": [
+      80,
+      80
+    ],
+    "nodeIDsLabelsAndValuesExact": true,
+    "sliderWidgetCount": 8,
+    "scroll": {
+      "type": "Scrollable",
+      "pixels": 561.0325426309753,
+      "min": 0,
+      "max": 639,
+      "isScrolling": false
+    },
+    "pointerEventCounts": {
+      "PointerAddedEvent": 1,
+      "PointerDownEvent": 1,
+      "PointerMoveEvent": 53,
+      "PointerUpEvent": 1,
+      "PointerRemovedEvent": 1
+    },
+    "semanticsEnabledChangeDuringScroll": false,
+    "nativeVisibleNodesAfter": 1,
+    "independentAccessibleSourceEmpty": true,
+    "nativeJSONAndXCTestDescriptionAlsoNoControls": true,
+    "conclusion": "Flutter语义数据仍在且滚动停稳，缺失发生在Flutter引擎/iOS暴露或XCTest快照边界；具体根因未定，不称已修复或VoiceOver通过。",
+    "observerLimit": "flagsCollection.toString在Profile仅返回Instance，未取得逐标志值，不以该字段判断隐藏状态。"
+  },
+  "snapshotCandidate": {
+    "changedOnly": "WDA enforceCustomSnapshots false→true→false",
+    "visibleShellNodes": 6,
+    "labeledControlsRestored": false,
+    "settingRestored": true,
+    "conclusion": "自定义快照也无有标签控件，候选无效；多出结构壳不能计控件恢复。"
+  },
+  "permissionBoundaries": {
+    "initialVMResolve": "原15秒未解析到服务，失败保留；后来确认独立Profile存在本地网络发现警告，不把文件缓冲假设当定因。",
+    "bonjour": {
+      "text": "允许“Fbooks Comic Physical”查找本地网络中的设备？\nReceive books from a computer on the same Wi-Fi network.\n来自网络的信息可用于确定你的位置和创建你的个人资料。",
+      "buttons": [
+        "不允许",
+        "允许"
+      ],
+      "boundary": "独立Profile观察包的DartVM Bonjour发布触发；不计正式Wi-Fi入站TCP许可或业务验收",
+      "priorGuard": "02脚本按无线数据警告处理的断言在任何许可输入前拒绝，原错误保留",
+      "selected": "允许",
+      "result": null
+    },
+    "wirelessData": {
+      "text": "允许“Fbooks Comic Physical”使用无线数据？\n关闭无线数据时，部分功能可能无法使用。",
+      "buttons": [
+        "无线局域网与蜂窝网络",
+        "仅限无线局域网",
+        "不允许"
+      ],
+      "blockedApplicationInputBeforeThis": true,
+      "selected": "仅限无线局域网",
+      "result": null
+    },
+    "applicationInputGuard": "后续添加书籍前无线数据警告被硬守卫拒绝，准确选择仅限无线局域网后才发送应用点击。",
+    "boundary": "DartVM Bonjour调试发现触发本地网络授权，与正式手机入站TCP监听不同；不据此撤回TN3179适用性校正或计Wi-Fi业务通过。"
+  },
+  "retainedHarnessFailures": [
+    "Context7 resolve报fetch failed；以本机Flutter3.47.0源码核对SemanticsOwner/root/visitChildren接口，不声称在线文档成功。",
+    "最初把本地网络警告当无线数据的分支在任何输入前拒绝，准确分类后单独处理。",
+    "原15秒mDNS解析未就绪，保留后在许可条件变化后用PTY新解析；未重复业务输入或扩大产品超时。",
+    "自定义快照初版汇总用非Application计控件有误，现按有标签控件类型核对，仅6个结构壳，不重发任何触摸。"
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 90031,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 90047,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "vmForwardExitCode": 0,
+    "temporaryHostAppDelegateRestoredByteExact": true,
+    "xcodeMeaning": "主动SIGINT收尾，不称整套XCTest通过"
+  },
+  "nextStep": "同一观察器下构建最小纯Flutter滚动页，先隔离是否依赖ReaderSettingsPanel/底部弹层；有根因与回归再决定最小产品修改。",
+  "skillsAndDocumentationAssessment": "沿用现有原生隔离及只读观察方式，无需新增技能；把80节点与原生缺失证据补入清单和路线图，C与语义问题保持未完成。",
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-reader-settings-semantics-ios-physical-20261201/evidence-manifest.json",
+    "count": 277,
+    "sha256": "15300570964a28d5012cfeb62f7382ca7ce500c4606598594ab374692f47a74b"
+  },
+  "followUpMinimalComparison": {
+    "record": "reader-settings-semantics-ios-minimal-20261201.json",
+    "sevenCasesNativeControlsRetained": true,
+    "formalIssueStillOpen": true,
+    "next": "正式入口逐标志和UIKit容器链对照"
+  }
+}

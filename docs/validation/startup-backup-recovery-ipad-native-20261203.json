@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-03",
+  "status": "passed-with-recorded-observer-failures",
+  "summary": "在全新隔离 iPad 模拟器验证共享启动容器下的备份恢复失败保留、后续进程完成恢复、日志初始设置及冷启动数据保持。",
+  "relatedFix": "macos-startup-database-lifetime-20261203.json",
+  "environment": {
+    "platform": "iOS 26.5 simulator, iPad Pro 11-inch (M4), arm64",
+    "entrypoint": "lib/main.dart",
+    "mode": "Debug",
+    "independentBundle": "com.github.vonhezhou.fbooks.startupRecoveryIpad20261203",
+    "productInputsMatched": 545,
+    "installedBundleFilesMatched": 213,
+    "repositoryPlatformFilesChanged": false,
+    "physicalDevice": false
+  },
+  "plan": {
+    "businessLogic": "复用共享作用域2项、应用/备份/迁移89项及分析/全量5464项已通过基线；本轮没有产品代码修改，不重复执行。",
+    "nativeContract": "仅真实 SQLite、NSUserDefaults、文件系统、插件及正式启动接线：缺失字体失败后可用，再补回相同内容并启动完成恢复，最后新进程冷恢复。",
+    "excluded": "不接真实服务，不逐业务分支重放，不声称原生 ZIP 预览/导入/分享、阅读器交互、完整字体排版或真机通过。"
+  },
+  "fixture": {
+    "origin": "只在本轮模拟器的空库播种本地书、托管TXT、40%进度、书签、笔记和待恢复journal；不读取用户书库。",
+    "pendingRestore": "与生产 _finish 契约一致，含真实有效TTF摘要、字体映射及 dark/zh/debug 三项设置；首轮故意不提供字体载荷。",
+    "failureType": "受控文件系统缺失，非模拟生产方法或修改产品恢复逻辑。"
+  },
+  "results": {
+    "missingFont": {
+      "all12TablesExact": true,
+      "journalRetained": true,
+      "bookUIReady": true,
+      "existingLibraryAvailable": true,
+      "cause": "intentionally missing fixture font payload"
+    },
+    "restoration": {
+      "journalRemoved": true,
+      "allOther11TablesExact": true,
+      "fontSHA256Exact": true,
+      "managedFileSHA256Exact": true,
+      "settingsPersisted": true,
+      "initialLoggingUsesRestoredDebugLevel": true,
+      "unreferencedRestoreDirectoryCleaned": true,
+      "immediateSnapshotPreferences": {
+        "flutter.app.theme-mode": "dark"
+      },
+      "laterStoppedPreferences": {
+        "flutter.app.theme-mode": "dark",
+        "flutter.app.log-level": "debug",
+        "flutter.app.locale": "zh"
+      },
+      "businessActionsRepeated": false
+    },
+    "cold": {
+      "cold12TablesExact": true,
+      "coldPreferencesBytesExact": true,
+      "managedAndFontSHA256Exact": true,
+      "missingPayloadDoesNotBlockLibrary": true,
+      "nextProcessFinishesRestoration": true,
+      "initialLoggingUsesRestoredDebugLevel": true,
+      "installedBundleFilesMatched": 213,
+      "currentProductInputsMatched": 545,
+      "physicalDevice": false
+    },
+    "uiEvidence": "VM PID、统一日志 Runner PID、结束后控制器 PID 四组精确；isWidgetTreeReady、ApplicationScope/FbooksApp 与准确书卡 key 的详细属性核实标题和40%；退出前释放观察器对象组。",
+    "logging": "恢复后与冷进程的 Session started 均为 logLevel=debug，证明恢复设置先于日志初始化读取。",
+    "termination": "simctl terminate 为模拟器进程结束手段，不作为 macOS 正常退出0或手机系统生命周期的证据。",
+    "appearance": "只核结构化书库标题/进度；未做截图、真实手势、深色视觉或中文排版的新增验收。"
+  },
+  "failuresRetained": [
+    {
+      "case": "首次独立包安装",
+      "classification": "验收包隔离配置问题",
+      "reason": "外层 bundle 已改变而分享扩展仍保留旧前缀，系统报 Mismatched bundle IDs，应用尚未启动。",
+      "resolution": "仅修改仓库外复制包的嵌套扩展身份并重新ad-hoc签名；生产平台工程未改。"
+    },
+    {
+      "case": "首轮空库30秒UI观察",
+      "classification": "观察量具日志通道问题",
+      "reason": "simctl --console 未收到 Flutter VM URL；事后统一日志显示同PID在首秒已启动VM、日志和界面。",
+      "resolution": "原失败及日志保留，改用统一日志预先订阅；仍为原30秒窗口，不增加超时。"
+    },
+    {
+      "case": "统一日志首轮控制器PID断言",
+      "classification": "观察量具身份检查问题",
+      "reason": "依赖控制器实时输出的PID断言失败；未保存当时断言两值，不能称实际VM身份不一致。",
+      "resolution": "后续同时记录统一日志与getVM PID，再在进程停止后核对控制器PID；四个有效阶段全部匹配。"
+    },
+    {
+      "case": "恢复后立即读取plist",
+      "classification": "持久化观察时点问题",
+      "reason": "即时磁盘快照只有 theme-mode；恢复日志已为debug且journal已清除。随后未重启应用、未重放恢复或写偏好，磁盘自行出现完整 dark/zh/debug。",
+      "resolution": "保留即时失败与快照；从同一停机状态接续核验完整偏好，再单次冷启动字节保持。未将即时快照称为已持久化，也未修改产品代码或增大超时。"
+    },
+    {
+      "case": "系统 defaults read",
+      "classification": "诊断命令不适用当前域",
+      "reason": "simctl spawn defaults read 返回1，未取得域值；不据此判断应用偏好缺失。",
+      "resolution": "使用实际沙盒plist和后续正式进程冷启动交叉核对。"
+    }
+  ],
+  "cleanup": {
+    "ownedPackageUninstalled": true,
+    "ownedSimulatorShutdownAndDeleted": true,
+    "ownedDataContainerAbsent": true,
+    "businessArchiveFiles": 6,
+    "archiveSQLiteQuickCheck": "ok",
+    "currentProductInputsMatched": 545,
+    "candidateBundleFilesMatched": 213,
+    "physicalDevicesOperated": false,
+    "originalUserLibraryAccessed": false,
+    "desktopForegroundChanged": false
+  },
+  "limits": [
+    "仅当前隔离 iPad 模拟器的合成待恢复journal契约，不替代真实ZIP全流程。",
+    "Android公共启动装配、本轮手机真机与完整C清单仍未完成。",
+    "NSUserDefaults即时磁盘观察曾失败，保留其后自然落盘与冷恢复证据，不声称任意强杀时都同步持久化。",
+    "日志有系统AuthKit重复类/焦点缓存/启动度量等提示，不声称所有日志无错误。"
+  ],
+  "documentationAssessment": "已将公共启动恢复的模拟器证据和日志/PID/偏好观察边界补入架构、清单与路线图；无需新增技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/device.json",
+      "bytes": 380,
+      "sha256": "8a015f9b7654b0d18a6905f55d11d3042be81ed19a23fa863d450b8d9386e95c"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/passed.json",
+      "bytes": 343,
+      "sha256": "196dfd1a72c99ca15511bba202fa6176ce5e682633259bce4a9ecb60877ef3af"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/cleanup.json",
+      "bytes": 370,
+      "sha256": "aa90b2afe2e5589bc0dae6036d8210f573c4ef7596015bfb43ca61aa6bd201fd"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/identity-audit.json",
+      "bytes": 452,
+      "sha256": "dff6c8fcbd496818d6b1dc48e838150d02e707263b3bd067522e8e513e92ac4c"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/product-inputs.json",
+      "bytes": 68805,
+      "sha256": "22bde63c8e2a2b80d0dff327c8d4c05fc7c8012c81eb88181a49865839e8fee3"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/app-manifest.json",
+      "bytes": 31190,
+      "sha256": "02bb201d65281620b8729b67ee80ce459f0b594017512eee421ce46e62970cf0"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/archive-manifest.json",
+      "bytes": 888,
+      "sha256": "09e5bb3b3fea0280b28f8792e3a286275c9364175962378bdb9533c12f5d5075"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/04-failure-contract.json",
+      "bytes": 173,
+      "sha256": "ad934b6610727fe40f64f11e9bfce42136f8f94200147553804899457f80428e"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/06b-recovery-contract.json",
+      "bytes": 503,
+      "sha256": "9e09543a5f1c0eb5ae586265c12fd1b221248db92c5cf3239d7394be91db4001"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/02-seeded-tables.json",
+      "bytes": 2495,
+      "sha256": "0cbbf81ddf408304ac8af7a0e2fb5dce30c534931068f58592167cfddbecdd70"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/04-pending-tables.json",
+      "bytes": 2495,
+      "sha256": "0cbbf81ddf408304ac8af7a0e2fb5dce30c534931068f58592167cfddbecdd70"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/06-recovered-tables.json",
+      "bytes": 1982,
+      "sha256": "8b149463cf61fc2eedd371d8ec3d3bd4926765fe3532a768d40d33c31bf35515"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/08-cold-tables.json",
+      "bytes": 1982,
+      "sha256": "8b149463cf61fc2eedd371d8ec3d3bd4926765fe3532a768d40d33c31bf35515"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/06-recovered.plist",
+      "bytes": 76,
+      "sha256": "28ecc95604d85b057d3b86dcba6a7c728a7888595b7963c29e845a1f39b0973b"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/06b-recovered-stopped.plist",
+      "bytes": 138,
+      "sha256": "33e7d912844389e29e56d9810dfadd6adb34edaedcc72d9f4590ab39a9a5c0dc"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/08-cold.plist",
+      "bytes": 138,
+      "sha256": "33e7d912844389e29e56d9810dfadd6adb34edaedcc72d9f4590ab39a9a5c0dc"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/install-extension-mismatch.log",
+      "bytes": 333,
+      "sha256": "bcedb3df88c9380c31ddbd011bbe4ebc24b3b6140493a275a411f53ef3e1b616"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/console-observer-failure.txt",
+      "bytes": 448,
+      "sha256": "2be7ff2ba345c29b763b1036d8b051cc36312238712be85bc826c10ea8984822"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/controller-identity-failure.txt",
+      "bytes": 743,
+      "sha256": "bba6480527cb58c00d7f8a271b3cba29a4e01ba936330c4fe642d8aa939a7745"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/immediate-plist-failure.txt",
+      "bytes": 414,
+      "sha256": "d68d17384a4d17994f762ba23135fa1c5a34d4237b58c8e57a75cc1c1b0ca22d"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/01-empty-system-log.log",
+      "bytes": 43513,
+      "sha256": "1113cd6c65fd5197779bee1967d5b58061881102873bda42ba48db36d346b85b"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/02b-observer-qualified-empty-ready.json",
+      "bytes": 174,
+      "sha256": "06f4bdbbfe578bb6310f40b878ee0167a6f8999d97a2a87599afcc015f670fec"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/03-missing-font-ready.json",
+      "bytes": 173,
+      "sha256": "8e261c2e64fd01c2814f8bdede6526d78e01d53d52170426771b7ed03159abd0"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/05-recovered-ready.json",
+      "bytes": 173,
+      "sha256": "b552cc9448f0acd18fb3242eaf419ffc15412d640a1695e4d298f89edb73b69f"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/07-cold-ready.json",
+      "bytes": 173,
+      "sha256": "0cfa78193998f074586d6a4b2f53a77b80b860391e17db348fba90b6ac4402f6"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/run.py",
+      "bytes": 9381,
+      "sha256": "f7ff718e5c619819a17ddca7b595dd981cb49344583e964109455bbaeaf9aa3e"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/resume-stopped.py",
+      "bytes": 7866,
+      "sha256": "c3b84da8a6e9d8afba5771daddc47b3b7baf2b74c2c05f6ca461f11d6a7199e1"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-build-20261203.log",
+      "bytes": 461,
+      "sha256": "c8b4eb12a24cd412696c660196ceed90036267fd53583f53e1c3ef85f228baa5"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/setup.py",
+      "bytes": 2090,
+      "sha256": "1669ec6b92057788c7dc60e635e9ae1b3feb86ceab098b3d811c145ce137c9ad"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/fix-package.py",
+      "bytes": 1301,
+      "sha256": "0825e0d1d8a58bf330697fb912687df311bd76e19bcf8fcc7ef9f34c66861f39"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/cleanup.py",
+      "bytes": 2825,
+      "sha256": "9fbecd77fea8bdac1731c633a08665a370509816b5fb45f6a3705e51e8a74977"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/run-console-observer.py",
+      "bytes": 8681,
+      "sha256": "fb3fd1bdc93843c236b390188b99cb0b270d625a57d797af7805c53c973d731d"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/run-controller-identity.py",
+      "bytes": 9305,
+      "sha256": "9835a7fef7748048c67218da1613bc795fbb40f7609f6bff4707f3afd8f60957"
+    },
+    {
+      "path": "/private/tmp/fbooks-startup-ipad-native-20261203/06-stopped-defaults-read.log",
+      "bytes": 126,
+      "sha256": "469211dce620af6f8d32922bb4775ee0ff25f37d14bbe9866271d27329e66e79"
+    }
+  ]
+}

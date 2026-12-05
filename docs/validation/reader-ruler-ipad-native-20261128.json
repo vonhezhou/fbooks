@@ -1,0 +1,292 @@
+{
+  "date": "2026-11-28",
+  "scope": "iPad模拟器独立包阅读尺开启、一次拖动和离线冷恢复；新修复源码正向验收",
+  "device": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "port": 60935,
+    "bundle": "com.github.vonhezhou.fbooks.mansouCancelAcceptance",
+    "dataContainer": "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/4B6BB7BF-DA81-46F9-8BD1-65D393B77FD5",
+    "sessionId": "ACAB25B0-B7F8-4CB5-90C5-9A36BF970D57",
+    "pid": 59121
+  },
+  "sourceInputs": {
+    "count": 417,
+    "file": "product-inputs.json",
+    "allMatchWorkspace": true
+  },
+  "appFiles": {
+    "count": 216,
+    "file": "final-app-manifest.json",
+    "allMatchPackagedApp": true
+  },
+  "packaging": {
+    "bundleIdentifiers": {
+      "Info.plist": {
+        "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+        "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance"
+      },
+      "PlugIns/ShareExtension.appex/Info.plist": {
+        "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance.ShareExtension",
+        "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance.ShareExtension"
+      }
+    },
+    "adHocSignatureVerified": true,
+    "originalAppNeverInstalled": true,
+    "files": 216
+  },
+  "drag": {
+    "beforeNode": {
+      "type": "XCUIElementTypeOther",
+      "value": "45%",
+      "name": "阅读尺",
+      "label": "阅读尺",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "0",
+      "y": "527",
+      "width": "820",
+      "height": "25",
+      "index": "1",
+      "traits": "Adjustable"
+    },
+    "afterNode": {
+      "type": "XCUIElementTypeOther",
+      "value": "55%",
+      "name": "阅读尺",
+      "label": "阅读尺",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "0",
+      "y": "637",
+      "width": "820",
+      "height": "25",
+      "index": "1",
+      "traits": "Adjustable"
+    },
+    "beforePreferences": {
+      "version": 1,
+      "speed": 30.0,
+      "ruler": true,
+      "focus": false,
+      "volumeKeys": false,
+      "position": 0.45,
+      "bandHeight": 120.0,
+      "shortcuts": {}
+    },
+    "afterPreferences": {
+      "version": 1,
+      "speed": 30.0,
+      "ruler": true,
+      "focus": false,
+      "volumeKeys": false,
+      "position": 0.5475177304964539,
+      "bandHeight": 120.0,
+      "shortcuts": {}
+    },
+    "readingProgressUnchanged": true
+  },
+  "offlineRestore": {
+    "oldPid": 58670,
+    "newPid": 59121,
+    "records": 0,
+    "fullAnnotationRowsIdentical": true,
+    "sourceAndAssetRowsIdentical": true,
+    "pageOneProgressRestored": true,
+    "flutterPreferencesIdentical": true,
+    "flutterPreferences": {
+      "flutter.reader-assistance.v1": "{\"version\":1,\"speed\":30.0,\"ruler\":true,\"focus\":false,\"volumeKeys\":false,\"position\":0.5475177304964539,\"bandHeight\":120.0,\"shortcuts\":{}}"
+    },
+    "managedFilesSha256": {
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/4B6BB7BF-DA81-46F9-8BD1-65D393B77FD5/Library/Application Support/fbooks/library/755edbe6-31c6-41c5-9d9e-9f1331bfc318.pdf": "e38d356b8bf540a9c51ed91eb0372d9695b88b629ad7041c53e1a5ac9c922e1a",
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/4B6BB7BF-DA81-46F9-8BD1-65D393B77FD5/Library/Application Support/fbooks/library/7bd1c1c4-f7e6-4189-af77-c53c9d34a059.png": "fc24684ab07854d2f4261889cf4652272830b917ec56cb4ccd6f89fbc47d051b"
+    },
+    "sourceStoppedPid": 58591
+  },
+  "visual": {
+    "restoredNode": {
+      "type": "XCUIElementTypeOther",
+      "value": "55%",
+      "name": "阅读尺",
+      "label": "阅读尺",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "10",
+      "y": "637",
+      "width": "811",
+      "height": "25",
+      "index": "2",
+      "traits": "Adjustable"
+    },
+    "nodeExact": false,
+    "beforeNode": {
+      "type": "XCUIElementTypeOther",
+      "value": "55%",
+      "name": "阅读尺",
+      "label": "阅读尺",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "0",
+      "y": "637",
+      "width": "820",
+      "height": "25",
+      "index": "1",
+      "traits": "Adjustable"
+    },
+    "horizontalBoundsChanged": true,
+    "completeLocatorExact": true,
+    "cropRgbIdentical": true,
+    "cropRgbDifferenceBounds": null,
+    "images": [
+      {
+        "file": "10-ruler-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 190097,
+        "crop": [
+          0,
+          1044,
+          1640,
+          1114
+        ],
+        "optimized": "10-ruler-crop.webp",
+        "optimizedBytes": 534
+      },
+      {
+        "file": "12-after-drag-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 190276,
+        "crop": [
+          0,
+          1264,
+          1640,
+          1334
+        ],
+        "optimized": "12-after-drag-crop.webp",
+        "optimizedBytes": 534
+      },
+      {
+        "file": "15-restored-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 190276,
+        "crop": [
+          0,
+          1264,
+          1640,
+          1334
+        ],
+        "optimized": "15-restored-crop.webp",
+        "optimizedBytes": 534
+      }
+    ],
+    "stableNode": {
+      "type": "XCUIElementTypeOther",
+      "value": "55%",
+      "name": "阅读尺",
+      "label": "阅读尺",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "0",
+      "y": "637",
+      "width": "820",
+      "height": "25",
+      "index": "2",
+      "traits": "Adjustable"
+    },
+    "stableGeometryExact": true,
+    "firstSnapshotHorizontalBoundsChanged": true
+  },
+  "cleanup": {
+    "testBundleUninstalled": true,
+    "allTestDataRemoved": true,
+    "originalContainerUnchanged": true,
+    "originalFilesUnchanged": 34,
+    "archiveMembers": 12,
+    "archiveFiles": [
+      {
+        "path": "Documents/fbooks.sqlite",
+        "bytes": 110592,
+        "sha256": "6a0e9d2e8a76a629a91641432267d3773fb6ba1dc67f721e0b29619b82f3b1ea"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/755edbe6-31c6-41c5-9d9e-9f1331bfc318.pdf",
+        "bytes": 3610,
+        "sha256": "e38d356b8bf540a9c51ed91eb0372d9695b88b629ad7041c53e1a5ac9c922e1a"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/7bd1c1c4-f7e6-4189-af77-c53c9d34a059.png",
+        "bytes": 15025,
+        "sha256": "fc24684ab07854d2f4261889cf4652272830b917ec56cb4ccd6f89fbc47d051b"
+      },
+      {
+        "path": "Library/Application Support/system-open-native-20261127-01/state.json",
+        "bytes": 1180,
+        "sha256": "f849f1423841dc3cecec46907a999c76c49935551566ca376dcb5dad2ae5ea81"
+      },
+      {
+        "path": "Library/Preferences/com.github.vonhezhou.fbooks.mansouCancelAcceptance.plist",
+        "bytes": 216,
+        "sha256": "b555283c908921e4931d5e588d30a26fe80e4836a625b538e4118977f2e19e14"
+      }
+    ],
+    "archiveBytes": 153600,
+    "quickCheck": "ok",
+    "archiveDatabaseRowsIdentical": true,
+    "archiveAnnotationCount": 0,
+    "simulatorShutdown": true,
+    "runnerTerminationPid": 58594,
+    "runnerExitCode": 73,
+    "sourceExitCode": 130
+  },
+  "retainedFailures": [
+    {
+      "failure": "冷恢复首份快照横向边界0/820变10/811；稳定快照已恢复0/820",
+      "classification": "首次原生快照短暂几何差异，原因未定位",
+      "evidence": [
+        "visual-initial-failure.json",
+        "12-after-drag.json",
+        "15-cold-reopened.json",
+        "16-restored-stable.json"
+      ],
+      "impact": "稳定几何/值/纵向位置/高度与拖动后匹配；不以稳定结果覆盖首次差异"
+    },
+    {
+      "failure": "WDA SIGINT收尾退出73，Finalize test log截止失败",
+      "classification": "已有驱动环境收尾问题",
+      "evidence": [
+        "wda.log"
+      ],
+      "impact": "不称整套XCTest通过；等待驱动终态后才关闭模拟器"
+    }
+  ],
+  "tests": {
+    "productChangesThisRound": false,
+    "reused": "同417输入的44模块、flutter analyze及全量5379通过，见Android报告；本轮无新增代码，不重复执行"
+  },
+  "limitations": [
+    "仅四页受控PDF及自有iPad模拟器，不替代真机、完整VoiceOver或硬件按键验收",
+    "原生实际类型Other/Adjustable，高度25pt；不硬称Slider或24pt",
+    "未运行旧iPad包，不宣称复现修复前iPad缺陷",
+    "首次原生树有短暂横向几何差异，稳定树已恢复；未捕获平台内部原因"
+  ],
+  "documentationAssessment": "同步架构、路线图和清单，保留首次快照差异与稳定恢复证据；纠正未经逐字段核对的稳定结果声明，既有经验已覆盖，无需新技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-reader-ruler-ipad-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 73,
+    "sha256": "95f6191e827a7817f40f754c738027ec3da31da1ea667bc4e69b81ddacd60b5b"
+  }
+}

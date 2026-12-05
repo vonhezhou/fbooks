@@ -1,3 +1,8 @@
+import 'dart:typed_data';
+
+import 'package:fbooks/application/opds/opds_url_credentials.dart';
+import 'package:fbooks/data/persistence/opds_credential_migration.dart';
+
 import 'package:fbooks/application/mansou/mansou_source_administration.dart';
 import 'package:fbooks/application/reader/flow_reading_migration.dart';
 import 'package:fbooks/data/reader/converting_flow_reading_session.dart';
@@ -183,7 +188,15 @@ final appWindowControllerProvider = Provider<AppWindowController>((ref) {
 });
 
 final localDatabaseProvider = Provider<LocalDatabase>((ref) {
-  final database = LocalDatabase();
+  final credentials = ref.watch(opdsCredentialsRepositoryProvider);
+  final searchScope = ref.watch(searchScopeRepositoryProvider);
+  final database = LocalDatabase(
+    prepareSources: (database) => migrateLegacyOpdsCredentials(
+      database,
+      credentials: credentials,
+      searchScope: searchScope,
+    ),
+  );
   ref.onDispose(database.close);
   return database;
 });
@@ -349,6 +362,63 @@ final catalogRemoteSourcesProvider =
       (ref, source) => ref.watch(sourceCatalogProvider).sources(source),
     );
 
+final opdsCoverBytesProvider = FutureProvider.autoDispose
+    .family<Uint8List, ({LibrarySource source, Uri location})>((
+      ref,
+      request,
+    ) async {
+      final credentials = await ref
+          .watch(opdsCredentialsRepositoryProvider)
+          .load(request.source.id);
+      final abort = Completer<void>();
+      ref.onDispose(abort.complete);
+      final response = await ref
+          .watch(remoteAssetFetcherProvider)
+          .fetch(
+            request.location,
+            abortTrigger: abort.future,
+            credentials:
+                request.location.origin == request.source.endpoint?.origin ||
+                    (credentials?.url?.origins.any(
+                          (item) => item.origin == request.location.origin,
+                        ) ??
+                        false)
+                ? credentials
+                : null,
+          );
+      final bytes = BytesBuilder(copy: false);
+      await for (final chunk in response.bytes) {
+        bytes.add(chunk);
+        if (bytes.length > 16 * 1024 * 1024) {
+          throw const FormatException('OPDS cover too large');
+        }
+      }
+      return bytes.takeBytes();
+    }, retry: (_, _) => null);
+
+final opdsCollectionCoverBytesProvider = FutureProvider.autoDispose
+    .family<Uint8List, Uri>((ref, location) async {
+      final scope = OpdsUrlCredentials.scopeOf(location);
+      if (scope == null) {
+        throw const FormatException('Ambiguous OPDS cover source');
+      }
+      final sources = await ref.watch(librarySourcesProvider.future);
+      final matches = sources
+          .where(
+            (source) =>
+                source.kind == LibrarySourceKind.opds &&
+                source.id.endsWith(':$scope'),
+          )
+          .toList();
+      if (matches.length != 1) {
+        throw const FormatException('OPDS cover source unavailable');
+      }
+      return ref.watch(
+        opdsCoverBytesProvider((source: matches.single, location: location))
+            .future,
+      );
+    }, retry: (_, _) => null);
+
 final sourceCoverHeadersProvider =
     FutureProvider.family<Map<String, String>, LibrarySource>((
       ref,
@@ -375,8 +445,8 @@ final sourceCoverHeadersProvider =
             .watch(opdsCredentialsRepositoryProvider)
             .load(source.id);
         return {
-          if (credentials != null)
-            'Authorization': credentials.authorizationHeader,
+          if (credentials?.hasBasic == true)
+            'Authorization': credentials!.authorizationHeader,
         };
       }
       return {};
@@ -463,13 +533,11 @@ final flowConversionArtifactsProvider =
           profileVersion: LocalEpubFlowConversion.profileVersion,
         );
       } on FileSystemException catch (error) {
-        Logger('reader.conversion').warning(
-          'Cache maintenance failed: ${error.osError?.errorCode}',
-        );
+        Logger('reader.conversion')
+            .warning('Cache maintenance failed: ${error.osError?.errorCode}');
       } on FormatException {
-        Logger('reader.conversion').warning(
-          'Cache maintenance skipped invalid entries',
-        );
+        Logger('reader.conversion')
+            .warning('Cache maintenance skipped invalid entries');
       }
       return store;
     });
@@ -1148,6 +1216,9 @@ final audioControllerProvider = Provider<AudioController>((ref) {
     inspector: ref.watch(audioFileInspectorProvider),
     publications: ref.watch(publicationRepositoryProvider),
     media: ref.watch(audioMediaProvider),
+    onProgressSaved: (id) {
+      if (ref.mounted) ref.invalidate(readingProgressProvider(id));
+    },
   );
   final media = ref.watch(sharedPlaybackMediaProvider);
   final interrupt = controller.interrupt;

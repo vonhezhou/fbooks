@@ -1,3 +1,5 @@
+import 'package:fbooks/application/opds/opds_url_credentials.dart';
+
 import 'dart:io';
 
 import 'package:fbooks/app/providers.dart';
@@ -219,16 +221,32 @@ class _SourceCover extends ConsumerWidget {
   final Uri location;
   final Widget Function() fallback;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ref
-      .watch(sourceCoverHeadersProvider(source))
-      .when(
-        data: (headers) => Image.network(
-          location.toString(),
-          headers: headers,
-          fit: BoxFit.cover,
-          errorBuilder: (_, _, _) => fallback(),
-        ),
-        loading: fallback,
-        error: (_, _) => fallback(),
-      );
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (source.kind == LibrarySourceKind.opds &&
+        location.toString().contains(OpdsUrlCredentials.marker)) {
+      return ref
+          .watch(opdsCoverBytesProvider((source: source, location: location)))
+          .when(
+            data: (bytes) => Image.memory(
+              bytes,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => fallback(),
+            ),
+            loading: fallback,
+            error: (_, _) => fallback(),
+          );
+    }
+    return ref
+        .watch(sourceCoverHeadersProvider(source))
+        .when(
+          data: (headers) => Image.network(
+            location.toString(),
+            headers: headers,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => fallback(),
+          ),
+          loading: fallback,
+          error: (_, _) => fallback(),
+        );
+  }
 }

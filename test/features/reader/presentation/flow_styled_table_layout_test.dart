@@ -11,6 +11,7 @@ import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
 import 'package:fbooks/features/reader/presentation/reader_formula.dart';
+import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -254,9 +255,25 @@ void main() {
                   ),
                 ),
               );
-              await tester.runAsync(
-                () => Future<void>.delayed(const Duration(milliseconds: 30)),
-              );
+              await tester.pumpAndSettle();
+              final context = tester.element(find.byType(FlowChapterRenderer));
+              final backgrounds = tester
+                  .widgetList<ReaderBackgroundImage>(
+                    find.byType(ReaderBackgroundImage),
+                  )
+                  .toList();
+              expect(backgrounds, isNotEmpty);
+              // 等实际背景解码完成，固定延时不能保证并发全量中的像素已就绪。
+              await tester.runAsync(() async {
+                await Future.wait([
+                  for (final background in backgrounds)
+                    precacheImage(
+                      MemoryImage(background.background.bytes),
+                      context,
+                      onError: (_, _) {},
+                    ),
+                ]);
+              });
               await tester.pumpAndSettle();
             }
 

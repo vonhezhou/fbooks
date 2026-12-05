@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-02",
+  "status": "physical_iphone_pdf_end_handle_crosspage_highlight_and_cold_restore_passed",
+  "scope": "正式main独立Release/无观察器 iPhone12，自制四页PDF；真实长按和独立结束手柄跨第一页→第二页，正式菜单保存单条高亮，新PID恢复。无产品修改。",
+  "evidenceRoot": "/private/tmp/fbooks-pdf-handle-ios-physical-20261202",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "verificationPlan": {
+    "unit": "产品501输入与5400通过基线精确，无新代码，不新增镜像单测或重复全量",
+    "real": "正式Files导入→书卡→Alpha长按→结束手柄拖至第二页→原生高亮菜单→返回书库→新PID实际重开",
+    "independent": "ReportLab生成固定四页；pdfplumber逐页文本精确；Poppler四页渲染目视；页revision SHA与范围切片引文独立验证",
+    "notVerified": [
+      "反向起始手柄、边缘停留自动滚动、双页横向、RTL",
+      "复杂PDF、其他设备、完整VoiceOver/真实应用内pointer-ID时序",
+      "全部原应用私有库字节"
+    ]
+  },
+  "package": {
+    "frozenApp": "/private/tmp/fbooks-audio-lockscreen-ios-physical-20261201/FbooksAudioLockscreen.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "entry": "正式main Release，无Provider override或语义观察器",
+    "packageFilesExact": 160,
+    "productInputsExact": 501,
+    "baselineTests": 5400,
+    "deepStrictSignatureVerified": true
+  },
+  "fixture": {
+    "createdFor": "隔离PDF真机手柄验收",
+    "pages": [
+      "PAGE ONE\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end ONE.",
+      "PAGE TWO\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end TWO.",
+      "PAGE THREE\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end THREE.",
+      "PAGE FOUR\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end FOUR."
+    ],
+    "sha256": "a864873ab15b7b887ae6c9ad3fe4886db48bdaf29a6d04304b6c1a9f30329e9b",
+    "bytes": 3521,
+    "pageSize": [
+      400,
+      600
+    ],
+    "independentPdfplumberExact": true,
+    "render": "Poppler每页PNG后合并4页WebP，未提交原图",
+    "contactBytes": 50498,
+    "inputCount": 501,
+    "packageFiles": 160
+  },
+  "inputs": {
+    "longpress": {
+      "request": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "pdf-selection-touch",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 65,
+                "y": 141,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 750
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      },
+      "result": null
+    },
+    "endHandle": {
+      "request": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "pdf-end-handle",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 91,
+                "y": 160,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 150
+              },
+              {
+                "type": "pointerMove",
+                "duration": 1200,
+                "x": 150,
+                "y": 729,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      },
+      "result": null
+    },
+    "qualifications": "WDA原生触摸请求/回执与OS选区变化，不冒充应用内原始pointer时序；仅一次长按与一次拖动，未用全选。"
+  },
+  "savedAnnotation": {
+    "id": "2a3fddd9-dba0-40f9-afa2-394d40f5d658",
+    "publication_id": "5c7469b8-da3e-40eb-9609-0ebaa55d7984",
+    "locator_type": "pdf-text-range",
+    "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"31e00d3ffaf0c4b32469499a5a08599a74578f7a639d291dad0981c6ac70a4d1\",\"start\":9,\"end\":187,\"version\":1},{\"page\":2,\"revision\":\"10509fef7f9042214a833831304a92b6ad1f93cdd032e5796ed467e2841291ff\",\"start\":0,\"end\":22,\"version\":1}]}",
+    "quote": "Alpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end ONE.\nPAGE TWO\nAlpha bravo c",
+    "color": "yellow",
+    "note": "",
+    "created_at": 1796180369,
+    "updated_at": 1796180369
+  },
+  "recovery": {
+    "oldPID": 2757,
+    "newPID": 2769,
+    "coldLibraryAll12TablesExact": true,
+    "annotationExact": true,
+    "locatorAndProgressionExact": true,
+    "updatedAtRefreshed": [
+      1796180253,
+      1796180457
+    ],
+    "rangePairs": [
+      {
+        "page": 1,
+        "revision": "31e00d3ffaf0c4b32469499a5a08599a74578f7a639d291dad0981c6ac70a4d1",
+        "start": 9,
+        "end": 187,
+        "version": 1
+      },
+      {
+        "page": 2,
+        "revision": "10509fef7f9042214a833831304a92b6ad1f93cdd032e5796ed467e2841291ff",
+        "start": 0,
+        "end": 22,
+        "version": 1
+      }
+    ],
+    "quoteExactWithIndependentPdfplumberSource": true,
+    "quoteUtf16": 201,
+    "pageRevisionSHAExactWithIndependentSource": true,
+    "formalReopen": true,
+    "bodySRGBComparison": {
+      "physicalCrop": [
+        36,
+        162,
+        1164,
+        2430
+      ],
+      "exact": true,
+      "diffBounds": null,
+      "statusBarExcluded": true
+    },
+    "retainedFailure": "将重新开书后的progress.updated_at也要求精确相等过强；仅该时间正常刷新，原失败保留，未重开/重发输入"
+  },
+  "cleanup": {
+    "orientationExact": true,
+    "driverSettingsExact": true,
+    "sourceAndManagedSHA256": "a864873ab15b7b887ae6c9ad3fe4886db48bdaf29a6d04304b6c1a9f30329e9b",
+    "sourceBytes": 3521,
+    "product-inputs.json": {
+      "count": 501,
+      "allSHAExact": true
+    },
+    "app-manifest.json": {
+      "count": 160,
+      "allSHAExact": true
+    },
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "ownPackageUninstalled": true,
+    "originalFbooksMetadataExact": true,
+    "originalFbooksCount": 5,
+    "originalPrivateLibraryBytesCompared": false,
+    "USBForwardExitCode": 0,
+    "WDAExitCode": 75,
+    "WDAMeaning": "功能完成后主动SIGINT，不宣称整套XCTest通过"
+  },
+  "failuresRetained": [
+    {
+      "case": "Python渲染依赖fitz不存在",
+      "classification": "量具环境",
+      "detail": "未创建设备数据，改用已安装Poppler完成四页渲染"
+    },
+    {
+      "case": "沙箱codesign检查非零",
+      "classification": "环境权限",
+      "detail": "获准环境下同冻结包deep/strict通过；未绕过签名门槛"
+    },
+    {
+      "case": "Files标签等待",
+      "classification": "量具标签假设",
+      "detail": "原期待PDF-HANDLE.pdf，实际PDF-HANDLE, pdf；选中前拒绝，按实际标签接续，未重复导入"
+    },
+    {
+      "case": "开书前系统无线数据警告",
+      "classification": "系统前置",
+      "detail": "书卡点击前硬守卫拒绝；独立处理时已无警告，inputSent=false，未知如何消失/许可选择，不称发送允许。只读核仍在书库后接续未发开书。"
+    },
+    {
+      "case": "重开后progress完整行相等",
+      "classification": "量具过强断言",
+      "detail": "仅updated_at正常刷新1796180253→1796180457；完整批注/位置/比例保持，冷书库12表精确，未重开或发输入转绿。"
+    }
+  ],
+  "evidenceFiles": [
+    "fixture-provenance.json",
+    "03-file-label-wait-failed.xml",
+    "04-wireless-data-alert.json",
+    "04-imported/state.json",
+    "06-alpha-selected/tree.xml",
+    "07-crosspage-selected/tree.xml",
+    "08-highlight-saved/state.json",
+    "09-before-cold-library/state.json",
+    "10-cold-library/state.json",
+    "11-cold-pdf/state.json",
+    "11-cold-contract.json",
+    "12-final-library/state.json",
+    "13-cleanup.json",
+    "apps-before.json",
+    "apps-after.json",
+    "wda-exit.json"
+  ],
+  "documentationAssessment": "真机PDF正向跨页/独立修订与引文/冷恢复同步既有架构、清单、路线图；不扩大为全部PDF或C完成，现有技能足够，无需新增技能。",
+  "evidenceHashes": {
+    "fixture-provenance.json": "6e5db42902adffbb86046cdd2e837529598ea00f5bcc15372a48e03aa9ff8d9d",
+    "03-file-label-wait-failed.xml": "784159c7c807fbcc3a6545ce631771344d90a6c88c096a8f65b09144d1b42234",
+    "04-wireless-data-alert.json": "ca19777b29e0fb3b9753ad006dbba5881172891fcff26e0ef1b98b33d2d237b9",
+    "04-imported/state.json": "2c96b4ed64df305d1ca2466e5a6ccc3804f6d731421e70c9e54cccf4c7a14149",
+    "06-alpha-selected/tree.xml": "e52da2b47b0cc1aaa87a62eed05b510a5a442cc8d57d9dee70a7c190cbee4e5a",
+    "07-crosspage-selected/tree.xml": "87f2ab9a472ecd0511bafe281bdeac833e5d27982ca4c0302f9312feca2a953d",
+    "08-highlight-saved/state.json": "464d70f99a64861a54941f9e507795ad7401f4b131a4e15aa3f3c55af5563487",
+    "09-before-cold-library/state.json": "2a77f2da2437d2d618fa1808afd5fd0a6b41a497e4c518838de6083bc10ccb31",
+    "10-cold-library/state.json": "6bb1f680acdb201ed5d6e0e51a3252ec2a64519d3724c45e55f55b2a6149a1dc",
+    "11-cold-pdf/state.json": "c96b18220a041c97a84f0253fc9267dad76f63042a386dde6114d83536caa75e",
+    "11-cold-contract.json": "5c065fc2ffd18c0c0895f2a4002d7838e8ef0a257f00dbf3d44b07cf65bdd71e",
+    "12-final-library/state.json": "95efd9119ae07b3f91806020510ef2653b7867196dc8fa0d5f0dcf959a7730ef",
+    "13-cleanup.json": "d7cfb9c8a72b8509332d5e0056e614f5e34dce99c62fad9d4fd26b38bd2210d6",
+    "apps-before.json": "f7c1e127bca97745970dd72c5e8aaf64e85a8765e3a00dc74798f3c14b51141f",
+    "apps-after.json": "21cb986939649915291e2c538a61cbcac81c56528c6c4ee653de45ec80a689a5",
+    "wda-exit.json": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+  }
+}

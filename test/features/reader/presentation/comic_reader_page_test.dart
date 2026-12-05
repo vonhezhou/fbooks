@@ -1080,6 +1080,84 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'late preceding images preserve the page after switching to vertical',
+    (tester) async {
+      await _setWindow(tester, const Size(800, 600));
+      final session = _DelayedPrecedingComicSession();
+      final progress = _ReadingProgressRepository(
+        ReadingProgress(
+          publicationId: 'bobby',
+          locator: const ComicPageLocator(3),
+          updatedAt: DateTime(2026),
+        ),
+      );
+      await _pumpReader(
+        tester,
+        session: session,
+        progress: progress,
+        preferences: _ComicReadingPreferencesRepository(
+          const ComicReadingPreferences(
+            mode: ComicReadingMode.rightToLeft,
+            doublePage: true,
+          ),
+        ),
+      );
+      await tester.runAsync(() async {
+        for (final bytes in session.images) {
+          await precacheImage(
+            MemoryImage(bytes),
+            tester.element(find.byType(ComicReaderPage)),
+          );
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(_pagePosition('4–5 / 5'), findsOneWidget);
+      session.delayPreceding = true;
+      await tester.tap(find.byTooltip('Reading settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vertical scroll').last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      // 前三页的文件读取晚于目标页完成，真实图片高度随后撑开列表。
+      session.precedingReady.complete();
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 150));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Close settings'));
+      await tester.pumpAndSettle();
+      expect(_pagePosition('4 / 5'), findsOneWidget);
+      expect(progress.saved, isNotEmpty);
+      expect(
+        progress.saved.map(
+          (value) => (value.locator as ComicPageLocator).pageIndex,
+        ),
+        everyElement(3),
+      );
+      final targetImage = find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is MemoryImage &&
+            identical((widget.image as MemoryImage).bytes, session.images[3]),
+      );
+      expect(targetImage, findsOneWidget);
+      final viewport = tester.getRect(find.byType(ListView).first);
+      final page = tester.getRect(targetImage);
+      expect(page.contains(viewport.center), isTrue);
+      // 真正跨过目标图片末边，使下一页覆盖视口中心，而非只靠近其页顶。
+      await tester.drag(
+        find.byType(ListView).first,
+        Offset(0, viewport.center.dy - page.bottom - 100),
+      );
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 150));
+      await tester.pumpAndSettle();
+      expect(_pagePosition('5 / 5'), findsOneWidget);
+      expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 4);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('horizontal scroll preserves RTL and the restored comic page', (
     tester,
   ) async {
@@ -1623,4 +1701,21 @@ class _FingerprintComicSession extends _ComicReaderSession {
         ),
     ],
   );
+}
+
+class _DelayedPrecedingComicSession extends _FingerprintComicSession {
+  _DelayedPrecedingComicSession() : super(['a', 'b', 'c', 'd', 'e']);
+
+  final images = List.generate(
+    5,
+    (_) => Uint8List.fromList(_FingerprintComicSession._imageBytes),
+  );
+  final precedingReady = Completer<void>();
+  bool delayPreceding = false;
+
+  @override
+  Future<Uint8List> readPage(int pageIndex) async {
+    if (delayPreceding && pageIndex < 3) await precedingReady.future;
+    return images[pageIndex];
+  }
 }

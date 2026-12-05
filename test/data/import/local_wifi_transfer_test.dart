@@ -184,6 +184,29 @@ void main() {
     expect(await Directory('${root.path}/inbox').list().toList(), isEmpty);
   });
 
+  test('oversized headers respond before the client sends the body', () async {
+    await transfer.close();
+    transfer = create(maximum: 8);
+    await transfer.start(loopback);
+    final url = transfer.state.url!;
+    final socket = await Socket.connect(url.host, url.port);
+    addTearDown(socket.destroy);
+    final response = utf8.decodeStream(socket);
+    socket.write(
+      'POST /upload?name=oversized.txt HTTP/1.1\r\n'
+      'Host: ${url.authority}\r\n'
+      'X-Fbooks-Code: ${transfer.state.code}\r\n'
+      'Content-Length: 9\r\n\r\n',
+    );
+    await socket.flush();
+    final reply = await response.timeout(const Duration(seconds: 5));
+    expect(reply, startsWith('HTTP/1.1 413 '));
+    expect(reply, contains('{"error":"size"}'));
+    expect(await transfer.takePending(), isEmpty);
+    expect(await Directory('${root.path}/inbox').list().toList(), isEmpty);
+    expect(await upload('after-rejection.txt', [1]), 202);
+  });
+
   test(
     'empty files retain the existing importer empty-content behavior',
     () async {
@@ -221,6 +244,43 @@ void main() {
       expect(await Directory('${root.path}/inbox').list().toList(), isEmpty);
       await transfer.start(loopback);
       expect(await upload('retry.txt', [1]), 202);
+    },
+  );
+
+  test(
+    'client disconnect discards incomplete bytes and releases the upload slot',
+    () async {
+      final url = transfer.state.url!;
+      final socket = await Socket.connect(url.host, url.port);
+      addTearDown(socket.destroy);
+      final received = transfer.states.firstWhere(
+        (s) => s.fileName == 'interrupted.txt' && s.receivedBytes >= 65536,
+      );
+      socket.write(
+        'POST /upload?name=interrupted.txt HTTP/1.1\r\n'
+        'Host: ${url.authority}\r\n'
+        'X-Fbooks-Code: ${transfer.state.code}\r\n'
+        'Content-Length: 131072\r\n\r\n',
+      );
+      socket.add(Uint8List(65536));
+      await socket.flush();
+      await received;
+      final cleaned = transfer.states.firstWhere(
+        (s) => s.fileName == null && s.error != null,
+      );
+      socket.destroy();
+      await cleaned;
+
+      expect(transfer.state.running, isTrue);
+      expect(await transfer.takePending(), isEmpty);
+      expect(await Directory('${root.path}/inbox').list().toList(), isEmpty);
+      expect(await upload('after-disconnect.txt', utf8.encode('Intact.')), 202);
+      final pending = (await transfer.takePending()).single;
+      expect(
+        await File.fromUri(pending.locations.single).readAsString(),
+        'Intact.',
+      );
+      expect(transfer.state.error, isNull);
     },
   );
 

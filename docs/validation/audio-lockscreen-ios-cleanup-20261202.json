@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-02",
+  "status": "retained_independent_package_archived_and_uninstalled_manual_result_unknown",
+  "scope": "恢复目标后只读核iPhone12已解锁，归档此前暂留的独立包，再只卸载该包；不把解锁、终点或保存位置当人工锁屏暂停通过。",
+  "evidenceRoot": "/private/tmp/fbooks-audio-lockscreen-cleanup-ios-20261202",
+  "predecessor": "audio-lockscreen-ios-physical-pending-20261201.json",
+  "archive": {
+    "tables": 12,
+    "quickCheck": "ok",
+    "tracks": [
+      {
+        "title": "MEDIA-ALPHA",
+        "positionMs": 479950,
+        "durationMs": 479950
+      },
+      {
+        "title": "MEDIA-BETA",
+        "positionMs": 358503,
+        "durationMs": 479954
+      }
+    ],
+    "assets": [
+      {
+        "path": "Documents/Fixtures/MEDIA-ALPHA.m4a",
+        "bytes": 84227,
+        "sha256": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5"
+      },
+      {
+        "path": "Documents/Fixtures/MEDIA-BETA.m4a",
+        "bytes": 91589,
+        "sha256": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f"
+      },
+      {
+        "path": "managed/838c961e-3d2a-4331-b1c9-520cbbd06ef1.m4a",
+        "bytes": 91589,
+        "sha256": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f"
+      },
+      {
+        "path": "managed/befbcdcd-979f-4b45-bb7c-91796f625916.m4a",
+        "bytes": 84227,
+        "sha256": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5"
+      }
+    ],
+    "preferencesCopied": true
+  },
+  "contract": {
+    "independentPackageUninstalled": true,
+    "sourceAndBothManagedSHAExact": true,
+    "all12TablesArchivedQuickCheckOK": true,
+    "originalFiveAppMetadataExact": true,
+    "originalPrivateDataBytesCompared": false,
+    "manualLockScreenPauseResult": "未收到人工反馈，不能由终点或暂停位置反推结果",
+    "formalStopSelectionKeyContract": "本轮未通过应用UI结束播放，不声称持久选择键由正式停止清除；仅完成隔离卸载清理",
+    "noNewDriverStarted": true,
+    "XRNotUsed": true
+  },
+  "verification": "本轮无新产品或测试驱动；归档源/托管SHA、12表、偏好/日志与卸载后包列表，原5应用bundle/version/url精确；原私有数据字节未比较。",
+  "remaining": "人工卡片/暂停结果仍未知，自动锁屏按钮仍未通过；未经应用UI结束播放，不声称正式stop选择键清除。",
+  "documentationAndSkillAssessment": "同步旧待答报告及媒体文档/任务/路线图的当前清理状态，无需新技能。"
+}

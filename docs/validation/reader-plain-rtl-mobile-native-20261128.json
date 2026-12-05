@@ -1,0 +1,1105 @@
+{
+  "date": "2026-11-28",
+  "scope": "RTL普通段落/编号列表直接块渲染组件的移动原生选文与高亮恢复",
+  "functionalAcceptancePassedWithinScope": true,
+  "boundary": "独立入口调用正式FlowChapterRenderer、parseFlowHtml和FlowTextIndex，复用既有测试正文。onAnnotate真实回调写入组件专属JSON并重建ReadingAnnotation；不是完整EPUB导入、正式批注SQLite或备份恢复验收。",
+  "cases": {
+    "paragraph": "<div dir=\"rtl\"><p>Alpha one.</p><p>Beta two.</p></div>",
+    "list": "<ol dir=\"rtl\" start=\"7\"><li>Alpha one.</li><li value=\"12\">Beta two.</li></ol>",
+    "tail": "与既有测试相同的50段稳定文本，确保可分页",
+    "direction": "两项实际RenderParagraph均为rtl；正文为拉丁字符，非阿拉伯/希伯来混排专项"
+  },
+  "runs": [
+    {
+      "platform": "Android",
+      "case": "paragraph",
+      "firstPid": 8813,
+      "newPid": 9904,
+      "record": {
+        "type": "text-range",
+        "value": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"rtl:plain:paragraph\",\"version\":1,\"key\":\"rtl:plain:paragraph\",\"revision\":\"7407-62f5ad70-fad0112a\",\"start\":0,\"end\":13}",
+        "quote": "Alpha one.\nBeta",
+        "withNote": false
+      },
+      "normalizedQuote": "Alphaone.Beta",
+      "font24RecordUnchanged": true,
+      "newProcessRecordUnchanged": true,
+      "rangeResolved": true,
+      "snapshots": [
+        "05-paragraph-saved.json",
+        "07-paragraph-font24.json",
+        "15-new-process-paragraph.json"
+      ]
+    },
+    {
+      "platform": "Android",
+      "case": "list",
+      "firstPid": 9270,
+      "newPid": 9904,
+      "record": {
+        "type": "text-range",
+        "value": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"rtl:plain:list\",\"version\":1,\"key\":\"rtl:plain:list\",\"revision\":\"7412-4d415210-34d7f51e\",\"start\":2,\"end\":18}",
+        "quote": "Alpha one.\n12. Beta",
+        "withNote": false
+      },
+      "normalizedQuote": "Alphaone.12.Beta",
+      "font24RecordUnchanged": true,
+      "newProcessRecordUnchanged": true,
+      "rangeResolved": true,
+      "snapshots": [
+        "11-list-saved.json",
+        "12-list-font24.json",
+        "14-new-process-list.json"
+      ]
+    },
+    {
+      "platform": "iPad",
+      "case": "paragraph",
+      "firstPid": 86352,
+      "newPid": 86643,
+      "record": {
+        "type": "text-range",
+        "value": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"rtl:plain:paragraph\",\"version\":1,\"key\":\"rtl:plain:paragraph\",\"revision\":\"7407-62f5ad70-fad0112a\",\"start\":0,\"end\":13}",
+        "quote": "Alpha one.\nBeta",
+        "withNote": false
+      },
+      "normalizedQuote": "Alphaone.Beta",
+      "font24RecordUnchanged": true,
+      "newProcessRecordUnchanged": true,
+      "rangeResolved": true,
+      "snapshots": [
+        "05-paragraph-saved-fresh.json",
+        "06-paragraph-font24.json",
+        "14-new-process-paragraph.json"
+      ]
+    },
+    {
+      "platform": "iPad",
+      "case": "list",
+      "firstPid": 86352,
+      "newPid": 86643,
+      "record": {
+        "type": "text-range",
+        "value": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"rtl:plain:list\",\"version\":1,\"key\":\"rtl:plain:list\",\"revision\":\"7412-4d415210-34d7f51e\",\"start\":2,\"end\":18}",
+        "quote": "Alpha one.\n12. Beta",
+        "withNote": false
+      },
+      "normalizedQuote": "Alphaone.12.Beta",
+      "font24RecordUnchanged": true,
+      "newProcessRecordUnchanged": true,
+      "rangeResolved": true,
+      "snapshots": [
+        "10-list-saved.json",
+        "11-list-font24.json",
+        "13-new-process-list.json"
+      ]
+    }
+  ],
+  "nativeGestures": {
+    "Android": "ADB原生1000ms长按，按真实手柄/字形锚点进行1100ms结束手柄拖动，再原生菜单保存。",
+    "iPad": "WDA/XCUITest原生touchAndHold和dragfromtoforduration，Cupertino手柄几何及原生高亮按钮。",
+    "paragraphSelection": "Alpha one.Beta；回调原文Alpha one.\nBeta；稳定范围[0,13)",
+    "listSelection": "Alpha one.12. Beta；回调原文Alpha one.\n12. Beta；稳定范围[2,18)",
+    "quoteContract": "textFor保留原文内部换行空格；normalize忽略规定的空白/占位符，规范范围不按原文字符数比较。"
+  },
+  "visual": {
+    "passed": "两端高亮覆盖Alpha one.与第二段Beta；列表包含第二项12.且不含第一项7.；iPad新进程恢复可见。",
+    "uploadPolicy": "保留原图，进入模型前本地裁剪为无损WebP，原尺寸及字节如下。",
+    "images": [
+      {
+        "original": {
+          "file": "paragraph-saved-original.png",
+          "size": [
+            1080,
+            2400
+          ],
+          "format": "PNG",
+          "bytes": 315615
+        },
+        "crop": {
+          "file": "paragraph-saved-crop.webp",
+          "box": [
+            680,
+            395,
+            1060,
+            610
+          ],
+          "size": [
+            380,
+            215
+          ],
+          "format": "WEBP lossless",
+          "bytes": 4950
+        },
+        "directory": "/private/tmp/fbooks-plain-rtl-android-native-20261128"
+      },
+      {
+        "original": {
+          "file": "list-saved-original.png",
+          "size": [
+            1080,
+            2400
+          ],
+          "format": "PNG",
+          "bytes": 309634
+        },
+        "crop": {
+          "file": "list-saved-crop.webp",
+          "box": [
+            650,
+            395,
+            1060,
+            610
+          ],
+          "size": [
+            410,
+            215
+          ],
+          "format": "WEBP lossless",
+          "bytes": 5826
+        },
+        "directory": "/private/tmp/fbooks-plain-rtl-android-native-20261128"
+      },
+      {
+        "original": {
+          "file": "paragraph-restored-original.png",
+          "size": [
+            1640,
+            2360
+          ],
+          "format": "PNG",
+          "bytes": 596652
+        },
+        "crop": {
+          "file": "paragraph-restored-crop.webp",
+          "box": [
+            1260,
+            310,
+            1605,
+            485
+          ],
+          "size": [
+            345,
+            175
+          ],
+          "format": "WEBP lossless",
+          "bytes": 4420
+        },
+        "directory": "/private/tmp/fbooks-plain-rtl-ipad-native-20261128"
+      },
+      {
+        "original": {
+          "file": "list-restored-original.png",
+          "size": [
+            1640,
+            2360
+          ],
+          "format": "PNG",
+          "bytes": 589014
+        },
+        "crop": {
+          "file": "list-restored-crop.webp",
+          "box": [
+            1260,
+            310,
+            1605,
+            485
+          ],
+          "size": [
+            345,
+            175
+          ],
+          "format": "WEBP lossless",
+          "bytes": 5048
+        },
+        "directory": "/private/tmp/fbooks-plain-rtl-ipad-native-20261128"
+      }
+    ]
+  },
+  "devices": {
+    "Android": {
+      "serial": "emulator-5556",
+      "avd": "Codex_Font_Visual_API_36",
+      "api": 36,
+      "physicalScreenshot": [
+        1080,
+        2400
+      ],
+      "dpr": 2.625,
+      "isolation": "沿用前专项实际FD验证的显式data/cache/encryption-key自有盘；未操作5554。",
+      "normalPackageRestored": "/private/tmp/fbooks-key-route-android-20261128/final-product.apk",
+      "normalPid": 10148,
+      "allTableRowsUnchanged": true,
+      "componentDirectoryRemoved": true,
+      "closed": true
+    },
+    "iPad": {
+      "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+      "name": "FbooksOPDSiPad20261127",
+      "runtime": "iPadOS Simulator26.5",
+      "physicalScreenshot": [
+        1640,
+        2360
+      ],
+      "dpr": 2,
+      "nativeInput": "WDA/XCUITest port60931本轮独立session",
+      "normalPid": 86756,
+      "normalKeyBinaryHashesRestored": true,
+      "baselineBooks": 2,
+      "componentDirectoryRemoved": true,
+      "expectedDatabaseDelta": "仅资产650f6cfe-a472-4a02-b9de-53739777fd60的EPUB绝对容器URI由D5...变为E7...。相对路径、229155字节及SHA与此前归档一致，其余表和字段严格保持。详见16-relocation-contract.json。"
+    }
+  },
+  "retainedFailures": [
+    {
+      "platform": "Android",
+      "kind": "量具引文预期错误",
+      "evidence": [
+        "05-paragraph-saved.json",
+        "05-assertion-failure.txt"
+      ],
+      "fact": "保存已成功[0,13)且resolved，但错误直接比较原文与归一化文本，断言失败后停止依赖动作；修正观察字段，新PID读回已有记录，未重复高亮。"
+    },
+    {
+      "platform": "Android",
+      "kind": "截图量具环境",
+      "fact": "系统python3缺Pillow，采集前即退出；复用既有Pillow环境，未重复产品动作。"
+    },
+    {
+      "platform": "iPad",
+      "kind": "观察器新鲜度",
+      "evidence": [
+        "04-paragraph-saved.json",
+        "04-saved-file-readonly.json",
+        "05-paragraph-saved-fresh.json"
+      ],
+      "fact": "高亮菜单关闭后即时状态仍是上个500ms采样，saved={}断言失败。只读确认saved.json并等待新mtime；同PID保存成立，未再次点击高亮。"
+    },
+    {
+      "platform": "iPad",
+      "kind": "严格全表相等不适用容器迁移",
+      "evidence": [
+        "15-normal-restored.json",
+        "16-relocation-contract.json"
+      ],
+      "fact": "原包恢复后全表相等断言失败；仅一条资产URI按正式iOS启动恢复契约重定位，其余字段/表保持。保留原失败，单列预期迁移验证。"
+    },
+    {
+      "platform": "归档量具",
+      "kind": "长内联中文脚本编码",
+      "fact": "长shell内联归档脚本在执行前出现编码SyntaxError；改为明确UTF-8的本地脚本，复用全部已采证据，没有重新操作产品。"
+    },
+    {
+      "platform": "iPad驱动收尾",
+      "kind": "Xcode驱动未及时退出",
+      "evidence": [
+        "wda.log",
+        "wda-owned-runner-stop.json",
+        "session-delete.json"
+      ],
+      "fact": "会话已删除、原包已恢复后中断请求未结束xcodebuild；关闭自有设备后日志输出内部堆栈。按唯一结果路径停止本轮PID86199，退出143；功能依据此前原生快照与范围断言，未将驱动退出算作功能测试通过。"
+    }
+  ],
+  "validation": {
+    "plan": "无产品代码修改；原生组件手势/真实回调为本轮验证，不新增镜像单测，无外部接口/真实服务契约，不重复全量。",
+    "build": "两端隔离入口构建通过；Android仅观察字段修正重建通过。",
+    "baseline": "沿用同正式源码flutter analyze与全量5355通过；临时入口在tmp。",
+    "sourceSha256": {
+      "test/features/reader/presentation/flow_rtl_selection_test.dart": "d2a7fba8ef64f3e26093194db8db56a22d9e344f142aebdc324b430ee79c56c0",
+      "lib/features/reader/presentation/flow_reader_page.dart": "fddd756b8493dd0c640648f909b314b1ce03af077bb1a2de2ff96221feea837f",
+      "lib/features/reader/presentation/flow_content_viewport.dart": "9b51d09c181fcb56b0a98c1aa3a13443fa57b46f8c4c4717b62e9d401df24517",
+      "lib/application/reader/flow_text_index.dart": "4921afa6decb41763125037f70827e60b98e5d234ede373d72b81002a1189942"
+    }
+  },
+  "limits": [
+    "手机/平板均为模拟器；未使用用户暂不授权的iPhone XR。",
+    "仅拉丁词语置于RTL段落/列表；复杂混排、跨页/跨窗/跨章手柄不计本组通过。",
+    "新进程验证组件专属记录，不是正式批注SQLite、书签备份或整本EPUB预检。",
+    "Android为手机尺寸，iPad为纵向平板；其他尺寸Widget回归不冒充原生输入。"
+  ],
+  "knowledgeReview": "无需新增技能；同步原文/规范引文、采样新鲜度和容器迁移边界，清单按组件范围收敛。",
+  "artifacts": [
+    {
+      "directory": "/private/tmp/fbooks-plain-rtl-android-native-20261128",
+      "manifest": [
+        {
+          "file": "01-paragraph-ready-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "01-paragraph-ready.json",
+          "bytes": 34668,
+          "sha256": "d71aa79bb425d5ccb6e163eac4cf5026af9678db43ecae90dc0ce66d3bd13704"
+        },
+        {
+          "file": "01-paragraph-ready.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "01-paragraph-ready.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "01-paragraph-ready.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "02-paragraph-long-press-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "02-paragraph-long-press.json",
+          "bytes": 37163,
+          "sha256": "80cd1694a6db781ab7234aaa32ce632d5652e11f633336d9e7e7fd5dc38189f6"
+        },
+        {
+          "file": "02-paragraph-long-press.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "02-paragraph-long-press.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "02-paragraph-long-press.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "03-paragraph-drag-action.json",
+          "bytes": 181,
+          "sha256": "28e9a8acfbcd113a8c358e5e0fe93e904ad629dd754e10d95a95757be6940feb"
+        },
+        {
+          "file": "03-paragraph-expanded-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "03-paragraph-expanded.json",
+          "bytes": 37174,
+          "sha256": "b06bd96bc8e2379986a1b080311f9054cf161d52e6d877d08cdab2fb816c9b22"
+        },
+        {
+          "file": "03-paragraph-expanded.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "03-paragraph-expanded.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "03-paragraph-expanded.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "04-paragraph-menu-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "04-paragraph-menu.json",
+          "bytes": 36336,
+          "sha256": "822e9ffb9566ada742b924ac1ebb7263064760a2c7e3e7a342866f6ff547bc31"
+        },
+        {
+          "file": "04-paragraph-menu.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "04-paragraph-menu.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "04-paragraph-menu.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "05-assertion-failure.txt",
+          "bytes": 284,
+          "sha256": "193cde93514e328e71eab510cf42694b5ad7ea950b09f1c6e56878677fefd5fb"
+        },
+        {
+          "file": "05-paragraph-saved-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "05-paragraph-saved.json",
+          "bytes": 35045,
+          "sha256": "b0825bf7f3c37c7a2dccfe9ed2ff3c482cce4ab064262a6e35bfeafa1c71e0fa"
+        },
+        {
+          "file": "05-paragraph-saved.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "05-paragraph-saved.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "05-paragraph-saved.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "06-paragraph-recovered-corrected-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "06-paragraph-recovered-corrected.json",
+          "bytes": 35087,
+          "sha256": "8b39b8aecded95fbfe2f67fa62fc06ae9bebc3665ff96c38f85c23d27a67ae21"
+        },
+        {
+          "file": "06-paragraph-recovered-corrected.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "06-paragraph-recovered-corrected.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "06-paragraph-recovered-corrected.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "07-paragraph-font24-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "07-paragraph-font24.json",
+          "bytes": 35075,
+          "sha256": "3e5df9a5614d1f57660d4a99965ea6754d0383e2565ea6709df5b93b4247791d"
+        },
+        {
+          "file": "07-paragraph-font24.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "07-paragraph-font24.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "07-paragraph-font24.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "08-list-ready-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "08-list-ready.json",
+          "bytes": 35059,
+          "sha256": "a5ef16af2f338ef6d9c659d5699219c53f68c0f248b4964b8fbc7607942063f7"
+        },
+        {
+          "file": "08-list-ready.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "08-list-ready.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "08-list-ready.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "09-list-long-press-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "09-list-long-press.json",
+          "bytes": 37552,
+          "sha256": "c1e6a2d4ab60cc41287bde5f35a8c698cfc9c3374b93c839c40b872783d20775"
+        },
+        {
+          "file": "09-list-long-press.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "09-list-long-press.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "09-list-long-press.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "10-list-drag-action.json",
+          "bytes": 179,
+          "sha256": "c07b987e23ea68c899e34d552a1aa06f6671bc068094a0a4de486c0b509c8808"
+        },
+        {
+          "file": "10-list-expanded-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "10-list-expanded.json",
+          "bytes": 37568,
+          "sha256": "ba868cbe254392bea2b597b77ec36db0ca77feb15ea29f636e2f4aa4ec5ddd9d"
+        },
+        {
+          "file": "10-list-expanded.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "10-list-expanded.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "10-list-expanded.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "11-list-saved-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "11-list-saved.json",
+          "bytes": 35439,
+          "sha256": "62db747654baca628026658080da8ba09b9650a81e6dd250a6b51d5e372c780a"
+        },
+        {
+          "file": "11-list-saved.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "11-list-saved.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "11-list-saved.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "12-list-font24-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "12-list-font24.json",
+          "bytes": 35427,
+          "sha256": "c2989507dbf2311351f131dd170490a81fcee970e29f97b490061c1eafa26908"
+        },
+        {
+          "file": "12-list-font24.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "12-list-font24.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "12-list-font24.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "13-list-font18-restored-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "13-list-font18-restored.json",
+          "bytes": 35439,
+          "sha256": "56064e7f63549af523a927796e19f47bb859b5ae1ebe5139ec46c39e80dc63e0"
+        },
+        {
+          "file": "13-list-font18-restored.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "13-list-font18-restored.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "13-list-font18-restored.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "14-new-process-list-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "14-new-process-list.json",
+          "bytes": 35440,
+          "sha256": "2a9d1591f7822ad3a971a20249bcad12fa6565f17956b4b779ccdb04578ebdac"
+        },
+        {
+          "file": "14-new-process-list.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "14-new-process-list.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "14-new-process-list.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "15-new-process-paragraph-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "15-new-process-paragraph.json",
+          "bytes": 35429,
+          "sha256": "9f7ea0d6cc963dbc9ec823d52bf59a2e417eb90f6de1b49657f625abba2ac514"
+        },
+        {
+          "file": "15-new-process-paragraph.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "15-new-process-paragraph.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "15-new-process-paragraph.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "16-before-restore-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "16-before-restore.json",
+          "bytes": 35429,
+          "sha256": "172afaad30606a0177ea56740e358ae28c0b9b72a29bbbf4c4a062673c5e0099"
+        },
+        {
+          "file": "16-before-restore.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "16-before-restore.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "16-before-restore.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "17-normal-package-restored-sqlite-capture.json",
+          "bytes": 260,
+          "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+        },
+        {
+          "file": "17-normal-package-restored.json",
+          "bytes": 12017,
+          "sha256": "fb31b104fb0d58ae30ed183ca3c31530d9a824c1c31eb479cece5ebc2f8904f2"
+        },
+        {
+          "file": "17-normal-package-restored.sqlite",
+          "bytes": 110592,
+          "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+        },
+        {
+          "file": "17-normal-package-restored.sqlite-shm",
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "17-normal-package-restored.sqlite-wal",
+          "bytes": 62,
+          "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+        },
+        {
+          "file": "base_drive.py",
+          "bytes": 5417,
+          "sha256": "575102363e33f6f31f1970ad2e36866bb10ac84deea9f91a9e892c233298144b"
+        },
+        {
+          "file": "build-quote-fields-corrected.log",
+          "bytes": 1515,
+          "sha256": "71ea94e1bf50a2affbc0605468f1c1cfd93286653e578f228c6d903c8402e8ec"
+        },
+        {
+          "file": "build.log",
+          "bytes": 1515,
+          "sha256": "b3a85134905dbf49971b20698b1fffa2635cfd4894f02565fb26f306ce54b8c4"
+        },
+        {
+          "file": "component-probe-quote-fields-corrected.apk",
+          "bytes": 184383476,
+          "sha256": "c8562de363fc4922003c9074ff024c61a744dc81ddf13a9c3c24ad59503bb9ac"
+        },
+        {
+          "file": "component-probe.apk",
+          "bytes": 184383491,
+          "sha256": "82586411514878408042ac6550c7f6d6384635ba2e0a585f360f6ae5cf4c78ad"
+        },
+        {
+          "file": "component-records.tar",
+          "bytes": 12288,
+          "sha256": "7cf271199ab07ab5ca99f4b028d624a4a387d46df7a8a7a1aae5c35f4268b583"
+        },
+        {
+          "file": "database-preserved.json",
+          "bytes": 1276,
+          "sha256": "8a0b16171821bd191f3628f012130342269e0d619c05e8ef8499810681c9a2b0"
+        },
+        {
+          "file": "drive.py",
+          "bytes": 843,
+          "sha256": "ad239510bb499f3c5409f24939f4dbf3a07cae505de04b9a869f811f88a29f24"
+        },
+        {
+          "file": "list-image-metadata.json",
+          "bytes": 355,
+          "sha256": "c8546ba4ed79b2b74175c448b41b6908504e428f9e596e787e9df50cca934ac2"
+        },
+        {
+          "file": "list-saved-crop.webp",
+          "bytes": 5826,
+          "sha256": "f626f60b2ff88c9b304b0ff3766b313093bdb41cd1235ca035c85c8a8eed7466"
+        },
+        {
+          "file": "list-saved-original.png",
+          "bytes": 309634,
+          "sha256": "63de7b0b45648686273a2fe97445aed9e0ec3a5604240710a064d031d2775d40"
+        },
+        {
+          "file": "paragraph-image-metadata.json",
+          "bytes": 365,
+          "sha256": "b5e60ff61cf1ec8473308f6b8d858cd962c353db4958ca95954276e0677d5ecf"
+        },
+        {
+          "file": "paragraph-saved-crop.webp",
+          "bytes": 4950,
+          "sha256": "f58b1114165ab6cc938f3552f353de046e8a6c61f1897b497bcc7c4ba86e84f2"
+        },
+        {
+          "file": "paragraph-saved-original.png",
+          "bytes": 315615,
+          "sha256": "bc86b0fd98c342630f4c6a7769f9c4a9c6f7ed8a5c59e878a0e9d3f41630c4c1"
+        },
+        {
+          "file": "probe.dart",
+          "bytes": 7739,
+          "sha256": "895cd0703b4a05077f5a3956c5ce9695cadcde3e56efe71e6cffcca6730b7400"
+        }
+      ]
+    },
+    {
+      "directory": "/private/tmp/fbooks-plain-rtl-ipad-native-20261128",
+      "manifest": [
+        {
+          "file": "01-paragraph-ready.json",
+          "bytes": 81905,
+          "sha256": "3e9ba4c53a89cde0d1b5795b39b488ffac5727cda22dccaf251ea886b138fa5a"
+        },
+        {
+          "file": "02-paragraph-long-press.json",
+          "bytes": 86569,
+          "sha256": "6484cda57577c6defef60b074568a0e12d4d6196cca02910dbec3c7639b467ce"
+        },
+        {
+          "file": "03-paragraph-drag-action.json",
+          "bytes": 108,
+          "sha256": "e99ce28363c19b676c5f9c1122ecb80b096463939e8c9aa400ef6292b689b56c"
+        },
+        {
+          "file": "03-paragraph-expanded.json",
+          "bytes": 86650,
+          "sha256": "db8a71cf56f859cc27acdeb22469b9d021523125676efcae8dd3d71d3f732abc"
+        },
+        {
+          "file": "04-paragraph-saved.json",
+          "bytes": 82181,
+          "sha256": "dcc181edad4319507fdc61375d3cbf372c6c5f088b3c5ca12e5c48713547cf0a"
+        },
+        {
+          "file": "04-saved-file-readonly.json",
+          "bytes": 322,
+          "sha256": "86346950fd209f3c29d8998f62764e5d6e493c39232d47041f7843a2abc2404c"
+        },
+        {
+          "file": "05-paragraph-saved-fresh.json",
+          "bytes": 82407,
+          "sha256": "77f51aa44b9057d72f121d6cc20c41b20559726f7dafb99f632246bcce3355d3"
+        },
+        {
+          "file": "06-paragraph-font24.json",
+          "bytes": 82394,
+          "sha256": "34c6b556346323b858f62477cf302b728c5e2ab968dca006464185d4c5e34da6"
+        },
+        {
+          "file": "07-list-ready.json",
+          "bytes": 82361,
+          "sha256": "944c4a32b5887b56bfe6312e590029defc7039e4e43f1a07037dae6cf2d2e4cd"
+        },
+        {
+          "file": "08-list-long-press.json",
+          "bytes": 87022,
+          "sha256": "f091caa762f273a1c6ad462c2343d68467604ab7185cae51a4bb277bf71e2434"
+        },
+        {
+          "file": "09-list-drag-action.json",
+          "bytes": 109,
+          "sha256": "729d143c6680df11c672365b875d18dc2ac7afe2dfeb626346ac763343fc4562"
+        },
+        {
+          "file": "09-list-expanded.json",
+          "bytes": 87109,
+          "sha256": "6a3fef85b9dda51029c55e0d106518d424d59ca82a3fd390d0dafbb88a252e0b"
+        },
+        {
+          "file": "10-list-saved.json",
+          "bytes": 82741,
+          "sha256": "5d0e98ea99b54c8c607aa0fdc1a3dcc5e2944105d689bacae84f70f05c4f0c1d"
+        },
+        {
+          "file": "11-list-font24.json",
+          "bytes": 82729,
+          "sha256": "74f2d8927b09b48448aed602dbfef2a99bc6749638ab74af8c1824e09b6fff92"
+        },
+        {
+          "file": "12-list-font18-restored.json",
+          "bytes": 82741,
+          "sha256": "f1aca21c612dc4d688240a035c095f0b955802bbae1c2fb34bd2d552a674fd97"
+        },
+        {
+          "file": "13-new-process-list.json",
+          "bytes": 82741,
+          "sha256": "68ab7b26c674401114012a143f274f486dd1e72721674329d9cfd54fcc53ae20"
+        },
+        {
+          "file": "14-new-process-paragraph.json",
+          "bytes": 82749,
+          "sha256": "715edb4bf54690e063234d99dadecc8c1b1819e692a960385a195c9acfb2af50"
+        },
+        {
+          "file": "15-normal-restored.json",
+          "bytes": 20465,
+          "sha256": "d5c7b54d525f9bfaf8cb8dc5fb94b6727e1be40a4789334ca81bcc3c4973a4dc"
+        },
+        {
+          "file": "16-relocation-contract.json",
+          "bytes": 1084,
+          "sha256": "3de1fc434a7f4c9ef8692179a8a4e2976eb71d00f490da09c48f5de618e06b4b"
+        },
+        {
+          "file": "after-tables.json",
+          "bytes": 8876,
+          "sha256": "f2d398cf6c662ac1f5c379eab261afbdabae49a4c06a90941cbba5310cb97ec5"
+        },
+        {
+          "file": "after.sqlite",
+          "bytes": 110592,
+          "sha256": "ea70e1d9b4314b114f3224d94e90e4f5b9ccc3a43cc7f1158b5f7ca905020e24"
+        },
+        {
+          "file": "archive_report.py",
+          "bytes": 10039,
+          "sha256": "cc598d76bc0973081fce4f9892fd596910c08a36ccafa70e01f92f187fd5b374"
+        },
+        {
+          "file": "baseline-container.json",
+          "bytes": 904,
+          "sha256": "e7b8c2a6352635b06681cd62620c92a2ea035d5f1989c96cd75d63520176263c"
+        },
+        {
+          "file": "before-tables.json",
+          "bytes": 8876,
+          "sha256": "08cfe970202f68a60ae31aa81745580ecf8f8f896d8647757c46384cf60a9855"
+        },
+        {
+          "file": "before.sqlite",
+          "bytes": 110592,
+          "sha256": "36f915ea9bcfafe2364dbac9732a841069a4df409d411c2149b3c63f0d31fec1"
+        },
+        {
+          "file": "build.log",
+          "bytes": 482,
+          "sha256": "d461ccd18b73913a629cc906add38f2141fc7e8105648499ad690899ab06e4d3"
+        },
+        {
+          "file": "capture.py",
+          "bytes": 668,
+          "sha256": "37dc7a998701c92134a968d0a9934e6c32b2302be144faaf221a0bf18484d885"
+        },
+        {
+          "file": "instance.json",
+          "bytes": 404,
+          "sha256": "2d2449661324de2dc44836a82f2b24deaf391201bf30244bb4d0178589ecca86"
+        },
+        {
+          "file": "list-restored-crop.webp",
+          "bytes": 5048,
+          "sha256": "b1631e5188f38159afcea951ea41ad6c9d05ba77b0f0b1b701d79eda23684be8"
+        },
+        {
+          "file": "list-restored-image-metadata.json",
+          "bytes": 362,
+          "sha256": "feb1209a1974290b61a8410054211bd123652d79e5b2a21b64721e6115300572"
+        },
+        {
+          "file": "list-restored-original.png",
+          "bytes": 589014,
+          "sha256": "0fcb184a3e8aa0af628d359108dcf66aca64a3c15ba14bcdb2becec4f0b7f5d3"
+        },
+        {
+          "file": "native_driver.py",
+          "bytes": 4988,
+          "sha256": "a472a4ea509719e2bc7d112460998bf31cb53ee1c44eadd0d32d68c576d83e37"
+        },
+        {
+          "file": "paragraph-restored-crop.webp",
+          "bytes": 4420,
+          "sha256": "c7f8eb4ec5a168a6d1a9e6addc1adec5eff7f2fa66aaab32bb274075d13af431"
+        },
+        {
+          "file": "paragraph-restored-image-metadata.json",
+          "bytes": 372,
+          "sha256": "5996cf49fa20cbf2321d512ff6a2f9d3e8cbf1c18a30c83a4c421dbc951f98a6"
+        },
+        {
+          "file": "paragraph-restored-original.png",
+          "bytes": 596652,
+          "sha256": "421ef8a35060838d1bdbf06362a99e9a58104d300462eabf9d67f7e37105e8d6"
+        },
+        {
+          "file": "probe.dart",
+          "bytes": 7878,
+          "sha256": "3ab628c898926de36578eb9c0790f836fe10877d38d2caf4cd0c3890d1e566b8"
+        },
+        {
+          "file": "restart.json",
+          "bytes": 436,
+          "sha256": "1df583df4baf5659220ca8f0d7cda3ff0fe7a36258e78e1ab4e47f4004cc54c8"
+        },
+        {
+          "file": "restore-normal.json",
+          "bytes": 329,
+          "sha256": "31d3102a781550ec8cfda2f8ddd3ed50ec51d0f6e8c5b15458012c0822942fc8"
+        },
+        {
+          "file": "session-create.json",
+          "bytes": 211,
+          "sha256": "d8fe808398aecda74bc9e9be5b526aea3e6d2915e5ff0cac38d323bf3c674ddc"
+        },
+        {
+          "file": "session-delete.json",
+          "bytes": 40,
+          "sha256": "ec681a288ce6edc9c0101541a05aeee3570687acf1fb9ca4b1da42ed15067710"
+        },
+        {
+          "file": "wda-owned-runner-stop.json",
+          "bytes": 489,
+          "sha256": "029620d37b4c715c26231d306c157a996681004244c1e061a62f138dfa284c29"
+        },
+        {
+          "file": "wda.log",
+          "bytes": 169239,
+          "sha256": "7607a650944f2b1a040f85f6ea2f8958c95753811b184b38f4c9046093b0b991"
+        },
+        {
+          "file": "component-records/state.json",
+          "bytes": 8612,
+          "sha256": "946e9d4c0fd0f6815b307860a41017d01c7c3c39d29db8ac9c28b3359faf77dd"
+        },
+        {
+          "file": "component-records/saved.json",
+          "bytes": 609,
+          "sha256": "9f238b23b4832e9e8e1fdd4570ad1f3c5e5c1cad6c5cc6ba5a8055852450317e"
+        },
+        {
+          "file": "component-probe.app/Runner",
+          "bytes": 89600,
+          "sha256": "4a59aa7dd8395c9b0aae845a5e594a561bbb1be88690ba258b72fd51440e7d24"
+        },
+        {
+          "file": "component-probe.app/Runner.debug.dylib",
+          "bytes": 12781408,
+          "sha256": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7"
+        },
+        {
+          "file": "component-probe.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+          "bytes": 148223896,
+          "sha256": "7ca5e5a8c90ef78545e4dc7daaac76e909cd84eff95b19cd78645ff94d26a43a"
+        },
+        {
+          "file": "previous-normal.app/Runner",
+          "bytes": 89600,
+          "sha256": "a0bf509f90e8b2208840cb3fcde1035fe078f0b841374dee7166d10ddb68aae7"
+        },
+        {
+          "file": "previous-normal.app/Runner.debug.dylib",
+          "bytes": 12781408,
+          "sha256": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7"
+        },
+        {
+          "file": "previous-normal.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+          "bytes": 148153080,
+          "sha256": "dd6c430fc5dc97f8a73e00b40d197094959d736e4d8706ec92aa654e103821c3"
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "normalPackagesRestored": true,
+    "componentDirectoriesArchivedAndRemoved": true,
+    "ownedAndroidAndIPadClosed": true,
+    "wdaSessionDeleted": true,
+    "wdaRunnerStop": "本轮xcodebuild PID86199按唯一结果路径定位后SIGTERM，退出143；不以驱动退出声明功能通过。"
+  }
+}

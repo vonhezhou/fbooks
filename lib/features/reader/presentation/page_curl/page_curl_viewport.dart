@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
@@ -128,7 +129,9 @@ class _PageCurlViewportState extends State<PageCurlViewport>
   void didUpdateWidget(PageCurlViewport oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      oldWidget.controller?._state = null;
+      if (oldWidget.controller?._state == this) {
+        oldWidget.controller?._state = null;
+      }
       widget.controller?._state = this;
     }
     if (oldWidget.renderer != widget.renderer ||
@@ -196,7 +199,10 @@ class _PageCurlViewportState extends State<PageCurlViewport>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    widget.controller?._state = null;
+    // 新组件可能已先绑定同一控制器，旧组件只能解除自己的绑定。
+    if (widget.controller?._state == this) {
+      widget.controller?._state = null;
+    }
     _reset();
     _shaderRequest++;
     _shader?.dispose();
@@ -222,9 +228,24 @@ class _PageCurlViewportState extends State<PageCurlViewport>
     // 系统边缘属于整个 Flutter 视图，双书窗格会覆写局部 MediaQuery.size。
     final view = View.of(context);
     final viewWidth = view.physicalSize.width / view.devicePixelRatio;
-    if (_release == null &&
-        (reserved.left > 0 && globalX < reserved.left ||
-            reserved.right > 0 && globalX > viewWidth - reserved.right)) {
+    final leadingLeft = Directionality.of(context) == TextDirection.ltr;
+    // iOS 路由返回热区不在 systemGestureInsets 中；与 Cupertino 返回识别器
+    // 一样，预留起始侧至少 20 逻辑像素，并覆盖刘海侧的安全区。
+    final routeBackWidth = math.max(
+      20.0,
+      (leadingLeft ? view.padding.left : view.padding.right) /
+          view.devicePixelRatio,
+    );
+    final routeBackEdge =
+        Theme.of(context).platform == TargetPlatform.iOS &&
+        (ModalRoute.of(context)?.popGestureEnabled ?? false) &&
+        (leadingLeft
+            ? globalX < routeBackWidth
+            : globalX > viewWidth - routeBackWidth);
+    if (routeBackEdge ||
+        _release == null &&
+            (reserved.left > 0 && globalX < reserved.left ||
+                reserved.right > 0 && globalX > viewWidth - reserved.right)) {
       _dragging = false;
       return;
     }

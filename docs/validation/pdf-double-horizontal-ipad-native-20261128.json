@@ -1,0 +1,647 @@
+{
+  "date": "2026-11-28",
+  "scope": "iPad双页横向独立手柄跨双页组、四页范围与离线恢复",
+  "status": "两组受控范围/固定端/原生菜单和页码偏好恢复通过；原生边界采样差异与驱动收尾另列，C整项未完成",
+  "verificationPlan": {
+    "unit": "无产品改动，417输入匹配14直接/分析/全量5379项通过版本，不重复测试",
+    "native": "同冻结App/唯一页码四页样本，双页横向独立起止手柄，同坐标move4000ms与请求未完成时两次图；菜单保存四页规范范围/引文，停止来源后完整行/偏好/页码/字节恢复",
+    "notCovered": "精确原生停留毫秒时钟、RTL、复杂PDF手柄跨页、真机、VoiceOver完整流程；不以HTTP耗时推导原生停留时间"
+  },
+  "device": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "physical": false,
+    "points": [
+      820,
+      1180
+    ],
+    "pixels": [
+      1640,
+      2360
+    ],
+    "excludedIPhoneNotUsed": true,
+    "otherBootedSimulatorUntouched": true
+  },
+  "product": {
+    "inputCount": 417,
+    "inputManifest": "product-inputs.json",
+    "currentInputsMatch": true,
+    "appFiles": 216,
+    "appFileManifest": "final-app-manifest.json",
+    "appManifestSha256": "8b2146b4518410de772cf352ca2463d48baee25c1e6ba512bc957b29fd59dd9b",
+    "allAppFilesMatch": true,
+    "noNewProductChanges": true,
+    "reusedApp": "/private/tmp/fbooks-pdf-column-drag-ipad-native-20261128/final-product.app",
+    "packaging": {
+      "bundleIdentifiers": {
+        "Info.plist": {
+          "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+          "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance"
+        },
+        "PlugIns/ShareExtension.appex/Info.plist": {
+          "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance.ShareExtension",
+          "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance.ShareExtension"
+        }
+      },
+      "adHocSignatureVerified": true,
+      "originalAppNeverInstalled": true,
+      "files": 216
+    },
+    "priorTestEvidence": "pdf-column-drag-android-native-20261128.json"
+  },
+  "source": {
+    "kind": "controlled generated four-page PDF",
+    "sha256": "e38d356b8bf540a9c51ed91eb0372d9695b88b629ad7041c53e1a5ac9c922e1a",
+    "bytes": 3610,
+    "provenance": "/private/tmp/fbooks-pdf-four-page-source-20261128/provenance.json",
+    "pageTextLengthsUtf16": [
+      158,
+      158,
+      158,
+      158
+    ],
+    "uniquePageTitlesAndFooters": true,
+    "independentPdfplumberMatchesCanonical": true,
+    "fullSourceEvidence": "pdf-double-horizontal-android-native-20261128.json:sourceEvidence"
+  },
+  "layout": {
+    "nativeDoublePageSelected": true,
+    "nativeHorizontalScrollSelected": true,
+    "initialPageBoundsPoints": [
+      [
+        5,
+        335,
+        403,
+        522
+      ],
+      [
+        412,
+        335,
+        403,
+        522
+      ]
+    ],
+    "forward": {
+      "initialPage": 1,
+      "word": "Alpha",
+      "range": [
+        17,
+        22
+      ],
+      "moving": "b",
+      "handleRect": [
+        73,
+        432,
+        103,
+        462
+      ],
+      "start": [
+        84,
+        442
+      ],
+      "end": [
+        810,
+        442
+      ],
+      "fixedStart": 17
+    },
+    "reverse": {
+      "initialPage": 4,
+      "word": "Alpha",
+      "range": [
+        17,
+        22
+      ],
+      "moving": "a",
+      "handleRect": [
+        414,
+        388,
+        444,
+        418
+      ],
+      "start": [
+        434,
+        408
+      ],
+      "end": [
+        10,
+        408
+      ],
+      "fixedEnd": 22
+    },
+    "allSelectUsed": false
+  },
+  "groups": [
+    {
+      "group": "forward",
+      "driver": {
+        "requestSeconds": 4.5367377499999995,
+        "captures": [
+          {
+            "requestElapsed": 1.205382334,
+            "requestStillRunning": true,
+            "file": "13-forward-during-1.2-original.png"
+          },
+          {
+            "requestElapsed": 3.509588667,
+            "requestStillRunning": true,
+            "file": "13-forward-during-3.5-original.png"
+          }
+        ],
+        "errors": [],
+        "requestCompleted": true,
+        "stationaryMoveRequestedMs": 4000
+      },
+      "contract": {
+        "record": {
+          "id": "864cecf8-22f1-4bb9-bd8c-ccfdf3df490e",
+          "publication_id": "fdc86469-37d6-49f2-a5ea-324fbd9fea56",
+          "locator_type": "pdf-text-range",
+          "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":17,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":158,\"version\":1},{\"page\":3,\"revision\":\"db9cf053b43041bfa713db74aed2637843bbc7038afe6c40a038259445252918\",\"start\":0,\"end\":158,\"version\":1},{\"page\":4,\"revision\":\"cc1ceccc61aef4b9f37322114f053a1483302967021df4ca4ac29cc42bb0a518\",\"start\":0,\"end\":43,\"version\":1}]}",
+          "quote": "Alpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 2\nPDF Range Page 3\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 3\nPDF Range Page 4\nAlpha bravo charlie delta.",
+          "color": "yellow",
+          "note": "",
+          "created_at": 1795878919,
+          "updated_at": 1795878919
+        },
+        "ranges": [
+          {
+            "page": 1,
+            "revision": "a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592",
+            "start": 17,
+            "end": 158,
+            "version": 1
+          },
+          {
+            "page": 2,
+            "revision": "9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894",
+            "start": 0,
+            "end": 158,
+            "version": 1
+          },
+          {
+            "page": 3,
+            "revision": "db9cf053b43041bfa713db74aed2637843bbc7038afe6c40a038259445252918",
+            "start": 0,
+            "end": 158,
+            "version": 1
+          },
+          {
+            "page": 4,
+            "revision": "cc1ceccc61aef4b9f37322114f053a1483302967021df4ca4ac29cc42bb0a518",
+            "start": 0,
+            "end": 43,
+            "version": 1
+          }
+        ],
+        "buttons": [
+          {
+            "label": "复制",
+            "x": 472.0,
+            "y": 353.0,
+            "width": 64.0,
+            "height": 58.0
+          },
+          {
+            "label": "全选",
+            "x": 535.0,
+            "y": 353.0,
+            "width": 63.0,
+            "height": 58.0
+          },
+          {
+            "label": "高亮",
+            "x": 598.0,
+            "y": 353.0,
+            "width": 63.0,
+            "height": 58.0
+          },
+          {
+            "label": "添加笔记",
+            "x": 661.0,
+            "y": 353.0,
+            "width": 93.0,
+            "height": 58.0
+          }
+        ],
+        "previousFullRowsUnchanged": true,
+        "progress": [
+          {
+            "publication_id": "fdc86469-37d6-49f2-a5ea-324fbd9fea56",
+            "locator_type": "pdf-page",
+            "locator_value": "3",
+            "progression": 0.75,
+            "updated_at": 1795878884
+          }
+        ],
+        "allSelectUsed": false,
+        "fixedEndPreserved": true,
+        "allRevisionsMatch": true,
+        "quoteMatchesExactSource": true,
+        "quoteLengthUtf16": 503,
+        "quoteSha256": "6c092b0b6795b70e4fdafb855715726759590cc436773a0030ad42d2290a40f2"
+      },
+      "images": [
+        {
+          "phase": "1.2",
+          "originalPixels": [
+            1640,
+            2360
+          ],
+          "originalBytes": 169522,
+          "crop": [
+            0,
+            400,
+            1640,
+            1800
+          ],
+          "optimizedPixels": [
+            1600,
+            1366
+          ],
+          "optimizedBytes": 30730
+        },
+        {
+          "phase": "3.5",
+          "originalPixels": [
+            1640,
+            2360
+          ],
+          "originalBytes": 178484,
+          "crop": [
+            0,
+            400,
+            1640,
+            1800
+          ],
+          "optimizedPixels": [
+            1600,
+            1366
+          ],
+          "optimizedBytes": 31206
+        }
+      ]
+    },
+    {
+      "group": "reverse",
+      "driver": {
+        "requestSeconds": 4.526482583,
+        "captures": [
+          {
+            "requestElapsed": 1.2038250419999998,
+            "requestStillRunning": true,
+            "file": "16-reverse-during-1.2-original.png"
+          },
+          {
+            "requestElapsed": 3.5096320420000002,
+            "requestStillRunning": true,
+            "file": "16-reverse-during-3.5-original.png"
+          }
+        ],
+        "errors": [],
+        "requestCompleted": true,
+        "stationaryMoveRequestedMs": 4000
+      },
+      "contract": {
+        "record": {
+          "id": "a57a39ff-bf08-4da2-b731-77beb133c5d4",
+          "publication_id": "fdc86469-37d6-49f2-a5ea-324fbd9fea56",
+          "locator_type": "pdf-text-range",
+          "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":17,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":158,\"version\":1},{\"page\":3,\"revision\":\"db9cf053b43041bfa713db74aed2637843bbc7038afe6c40a038259445252918\",\"start\":0,\"end\":158,\"version\":1},{\"page\":4,\"revision\":\"cc1ceccc61aef4b9f37322114f053a1483302967021df4ca4ac29cc42bb0a518\",\"start\":0,\"end\":22,\"version\":1}]}",
+          "quote": "Alpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 2\nPDF Range Page 3\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 3\nPDF Range Page 4\nAlpha",
+          "color": "yellow",
+          "note": "",
+          "created_at": 1795879016,
+          "updated_at": 1795879016
+        },
+        "ranges": [
+          {
+            "page": 1,
+            "revision": "a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592",
+            "start": 17,
+            "end": 158,
+            "version": 1
+          },
+          {
+            "page": 2,
+            "revision": "9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894",
+            "start": 0,
+            "end": 158,
+            "version": 1
+          },
+          {
+            "page": 3,
+            "revision": "db9cf053b43041bfa713db74aed2637843bbc7038afe6c40a038259445252918",
+            "start": 0,
+            "end": 158,
+            "version": 1
+          },
+          {
+            "page": 4,
+            "revision": "cc1ceccc61aef4b9f37322114f053a1483302967021df4ca4ac29cc42bb0a518",
+            "start": 0,
+            "end": 22,
+            "version": 1
+          }
+        ],
+        "buttons": [
+          {
+            "label": "复制",
+            "x": 8.0,
+            "y": 353.0,
+            "width": 63.0,
+            "height": 58.0
+          },
+          {
+            "label": "全选",
+            "x": 70.0,
+            "y": 353.0,
+            "width": 64.0,
+            "height": 58.0
+          },
+          {
+            "label": "高亮",
+            "x": 133.0,
+            "y": 353.0,
+            "width": 63.0,
+            "height": 58.0
+          },
+          {
+            "label": "添加笔记",
+            "x": 196.0,
+            "y": 353.0,
+            "width": 94.0,
+            "height": 58.0
+          }
+        ],
+        "previousFullRowsUnchanged": true,
+        "progress": [
+          {
+            "publication_id": "fdc86469-37d6-49f2-a5ea-324fbd9fea56",
+            "locator_type": "pdf-page",
+            "locator_value": "2",
+            "progression": 0.5,
+            "updated_at": 1795878975
+          }
+        ],
+        "allSelectUsed": false,
+        "fixedEndPreserved": true,
+        "allRevisionsMatch": true,
+        "quoteMatchesExactSource": true,
+        "quoteLengthUtf16": 482,
+        "quoteSha256": "869bf5a5453a653e33c2ea5c6f433d23221c2c0ad294391e75201a37b1eec678"
+      },
+      "images": [
+        {
+          "phase": "1.2",
+          "originalPixels": [
+            1640,
+            2360
+          ],
+          "originalBytes": 204739,
+          "crop": [
+            0,
+            400,
+            1640,
+            1800
+          ],
+          "optimizedPixels": [
+            1600,
+            1366
+          ],
+          "optimizedBytes": 32218
+        },
+        {
+          "phase": "3.5",
+          "originalPixels": [
+            1640,
+            2360
+          ],
+          "originalBytes": 189084,
+          "crop": [
+            0,
+            400,
+            1640,
+            1800
+          ],
+          "optimizedPixels": [
+            1600,
+            1366
+          ],
+          "optimizedBytes": 29130
+        }
+      ]
+    }
+  ],
+  "stationaryVisualInterpretation": "每组同一W3C pointer序列，200ms接近后同坐标move4000ms；请求1.2/3.5秒截图均在动作未完成时。正向期间第2–3页区域移至第3–4页，反向期间第2–3页区域移至第1–2页；四图活动手柄/放大镜与不同页脚/标题联合证明停留期移动。不将4.54/4.53秒HTTP总时长称为精确原生停留时长",
+  "offlineRestore": {
+    "oldPid": 54192,
+    "newPid": 54776,
+    "records": 2,
+    "fullAnnotationRowsIdentical": true,
+    "sourceAndAssetRowsIdentical": true,
+    "savedPageRestored": true,
+    "savedPage": "2",
+    "flutterPreferencesIdentical": true,
+    "flutterPreferences": {
+      "flutter.pdf-invert-colors": false,
+      "flutter.pdf-scroll-direction": "vertical",
+      "flutter.pdf-double-page": true,
+      "flutter.pdf-page-fit": "page",
+      "flutter.pdf-reading-style": "horizontalScroll",
+      "flutter.pdf-page-shadow": true,
+      "flutter.pdf-page-gap": 8.0,
+      "flutter.pdf-background": "gray"
+    },
+    "managedFilesSha256": {
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/7AE6F70A-0788-41F7-8D4C-FFEA99BD7A6A/Library/Application Support/fbooks/library/d7bbacbb-9c78-4732-9504-c61a4c6f694b.pdf": "e38d356b8bf540a9c51ed91eb0372d9695b88b629ad7041c53e1a5ac9c922e1a",
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/7AE6F70A-0788-41F7-8D4C-FFEA99BD7A6A/Library/Application Support/fbooks/library/2f88615f-9efc-4b6e-aabd-2bb6bc4f5abf.png": "fc24684ab07854d2f4261889cf4652272830b917ec56cb4ccd6f89fbc47d051b"
+    },
+    "sourceStoppedPid": 54110
+  },
+  "restoredVisual": {
+    "crop": [
+      0,
+      660,
+      1640,
+      1730
+    ],
+    "mode": "RGB",
+    "pixelExactRestoration": true,
+    "rgbDifferenceBoundingBox": null,
+    "beforePageBounds": [
+      {
+        "type": "XCUIElementTypeOther",
+        "name": "Page 1",
+        "label": "Page 1",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "5",
+        "y": "335",
+        "width": "403",
+        "height": "522",
+        "index": "0",
+        "traits": ""
+      },
+      {
+        "type": "XCUIElementTypeOther",
+        "name": "Page 2",
+        "label": "Page 2",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "412",
+        "y": "335",
+        "width": "403",
+        "height": "522",
+        "index": "0",
+        "traits": ""
+      }
+    ],
+    "afterPageBounds": [
+      {
+        "type": "XCUIElementTypeOther",
+        "name": "Page 1",
+        "label": "Page 1",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "7",
+        "y": "335",
+        "width": "403",
+        "height": "522",
+        "index": "0",
+        "traits": ""
+      },
+      {
+        "type": "XCUIElementTypeOther",
+        "name": "Page 2",
+        "label": "Page 2",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "414",
+        "y": "335",
+        "width": "403",
+        "height": "522",
+        "index": "0",
+        "traits": ""
+      }
+    ],
+    "originalPixels": [
+      1640,
+      2360
+    ],
+    "originalBytes": 166623,
+    "optimizedPixels": [
+      1600,
+      1044
+    ],
+    "optimizedBytes": 27368
+  },
+  "independentPngCaptures": [
+    {
+      "path": "18-before-original.png",
+      "bytes": 166623,
+      "mtime": 1795879084.1172369,
+      "sha256": "c88b059670abf57448e108dba0508bbb9a9ec7b012cd8d8f41dd5f2460264a89"
+    },
+    {
+      "path": "20-restored-original.png",
+      "bytes": 166623,
+      "mtime": 1795879089.1487718,
+      "sha256": "c88b059670abf57448e108dba0508bbb9a9ec7b012cd8d8f41dd5f2460264a89"
+    }
+  ],
+  "visualInspection": "20-restored.webp第一双页组及两条叠加批注可见；两份独立PNG字节相同，正文RGB裁剪相同。原生树Page1/2水平边界5/412与7/414存在2pt偏差，原因未定位，不据截图相同声称全部语义几何一致",
+  "nativeGeometryBoundary": {
+    "beforeXPoints": [
+      5,
+      412
+    ],
+    "afterXPoints": [
+      7,
+      414
+    ],
+    "classification": "原生几何采样与独立截图结果不完全一致，具体时序/桥接原因未定位",
+    "scope": "保留原树及原图；不重启或调整视口来覆盖差异，Android上一阶段RGB不同的结果保持独立"
+  },
+  "cleanup": {
+    "testBundleUninstalled": true,
+    "allTestDataRemoved": true,
+    "originalContainerUnchanged": true,
+    "originalFilesUnchanged": 34,
+    "archiveMembers": 12,
+    "archiveFiles": [
+      {
+        "path": "Documents/fbooks.sqlite",
+        "bytes": 110592,
+        "sha256": "c6b5e43e2ab52548c82372d171637a67816379e236fd5bdb99b0103ec22556f9"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/2f88615f-9efc-4b6e-aabd-2bb6bc4f5abf.png",
+        "bytes": 15025,
+        "sha256": "fc24684ab07854d2f4261889cf4652272830b917ec56cb4ccd6f89fbc47d051b"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/d7bbacbb-9c78-4732-9504-c61a4c6f694b.pdf",
+        "bytes": 3610,
+        "sha256": "e38d356b8bf540a9c51ed91eb0372d9695b88b629ad7041c53e1a5ac9c922e1a"
+      },
+      {
+        "path": "Library/Application Support/system-open-native-20261127-01/state.json",
+        "bytes": 1180,
+        "sha256": "0543dd9a56c2a6217ba6191d1f648c9b15557f19fdce69a792adb1e52983335d"
+      },
+      {
+        "path": "Library/Preferences/com.github.vonhezhou.fbooks.mansouCancelAcceptance.plist",
+        "bytes": 351,
+        "sha256": "0292d34ab8c104230b2077bdc29aaf87ac00aae2aea842511abe20dc48158fcf"
+      }
+    ],
+    "archiveBytes": 153600,
+    "quickCheck": "ok",
+    "archiveDatabaseRowsIdentical": true,
+    "archiveAnnotationCount": 2,
+    "simulatorShutdown": true,
+    "runnerTerminationPid": 54112,
+    "wdaExitCode": 73,
+    "shutdownAfterDriverExited": true
+  },
+  "sourceExitCode": 130,
+  "wdaExitCode": 73,
+  "retainedFailures": [
+    {
+      "failure": "临时select.py遮蔽Python标准库select，selectors循环导入失败",
+      "classification": "验收脚本命名错误",
+      "evidence": "12-select.log",
+      "resolution": "失败发生于导入阶段，尚未发触摸；重命名select_word.py后仅执行未执行的长按，原日志保留，见12-select-fixed.log"
+    },
+    {
+      "failure": "前后原生页面边界水平偏差2pt，但独立PNG/RGB相同",
+      "classification": "量具/时序差异未定位",
+      "evidence": "20-visual-contract.json",
+      "resolution": "两类证据分别保留，不虚称全部几何一致，也不作无证据缓存定因"
+    },
+    {
+      "failure": "SIGINT后1_Test日志30秒未完成，WDA退出73",
+      "classification": "驱动收尾环境问题",
+      "evidence": "wda.log",
+      "resolution": "模拟器保持运行直到驱动终态后才关闭；业务/归档校验独立完成，不称XCTest整套通过"
+    }
+  ],
+  "limitations": [
+    "仅受控四页简单PDF/iPad纵屏模拟器；RTL、复杂PDF跨页、真机和VoiceOver完整流程另验",
+    "本轮没有精确原生4秒时钟，使用显式同坐标move和未完成请求期截图证明停留期滚动",
+    "只抽样冷恢复后的第一双页组绘制，不声称四页都逐页做冷恢复精细视觉",
+    "原生几何采样偏差未定位，Android已有RGB恢复差异不被本次PNG相同覆盖"
+  ],
+  "documentationAssessment": "同步架构、路线图、清单和临时脚本命名经验；现有同指针停留/独立身份/像素与语义边界规则继续适用，无需新增技能",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-double-horizontal-ipad-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 109,
+    "sha256": "ecb8982b3b22672c0e88177c2791774dc998821e1002fb7dbbe8157ee3962f74"
+  }
+}

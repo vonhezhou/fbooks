@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_android_emulator_publication_share_lifecycle_after_fix",
+  "evidenceRoot": "/private/tmp/fbooks-share-android-emulator-20261204",
+  "buildEvidenceRoot": "/private/tmp/fbooks-share-native-fix-20261204",
+  "scope": "Formal main, isolated headless Android16/API36 ARM64: CBZ and effective metadata system sharing, cancellation, sequential handoff, delayed content reading and sender process recreation. Physical-device scope remains pending.",
+  "userDeviceBoundary": {
+    "physicalShareAcceptanceNotStarted": true,
+    "physicalReceiverNotInstalled": true,
+    "physicalInstallStartReceiptAbsent": true,
+    "userRequestedEmulatorAndTakingPhoneAway": true,
+    "retainedPhysicalMainPackage": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "lastOwnPhysicalAssets": "/private/tmp/fbooks-images-android-physical-20261204/115-final-library.tar",
+    "noFurtherPhysicalDeviceActions": true
+  },
+  "environment": {
+    "serial": "emulator-5560",
+    "AVD": "FbooksShareAcceptance20261204",
+    "headless": true,
+    "isolatedData": "/private/tmp/fbooks-share-android-emulator-20261204/device.avd",
+    "existingAVDDataNotWritten": true,
+    "receiver": "com.fbooks.acceptance.sharereceiver20261204",
+    "receiverPermissions": [
+      "FOREGROUND_SERVICE",
+      "FOREGROUND_SERVICE_DATA_SYNC"
+    ],
+    "noReceiverNetworkOrStoragePermission": true,
+    "receiverDoesNotReadContentOnDelivery": true
+  },
+  "provenance": {
+    "artifact": {
+      "APKPath": "/private/tmp/fbooks-share-native-fix-20261204/project/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 133244749,
+      "sha256": "a91ebcbb7c95da89d3f4eb0c33b0af8903e47491040d13bf00927a7fc1137d56",
+      "zipCRC": "ok",
+      "formalMain": true,
+      "ABI": "arm64-v8a",
+      "mode": "Debug",
+      "providerAuthority": "com.github.vonhezhou.fbooks.acceptance20261204.publication_share",
+      "providerScope": "cache/fbooks-publication-share/",
+      "sourceInputs": 548,
+      "nativeInputs": 18
+    },
+    "update": {
+      "result": "Performing Streamed Install\nSuccess\n",
+      "APK_SHA256": "a91ebcbb7c95da89d3f4eb0c33b0af8903e47491040d13bf00927a7fc1137d56",
+      "onlyEmulatorUpdated": true,
+      "afterVerifiedAVDRecovery": true
+    },
+    "fixturePreparation": {
+      "fixturePreparationOnlyNotBackupRestoreAcceptance": true,
+      "source": "/private/tmp/fbooks-images-android-physical-20261204/115-final-library.tar",
+      "sourceSHA256": "2c2aebdb5307ec06f7c0fd55e905a6d07156b3ea09d58b7bf1f02ba83629c997",
+      "copiedOnlySyntheticSQLiteAndManagedLibrary": [
+        {
+          "path": "app_flutter/fbooks.sqlite",
+          "bytes": 110592,
+          "sha256": "b80a8c5faf1262fc4e5cac993188081b62083a174e271a1f33f5ad327643253e"
+        },
+        {
+          "path": "files/fbooks/library/b0bf3df3-2f02-497d-b49f-2a842c054233.md",
+          "bytes": 998,
+          "sha256": "6ffd5ac684f5c8dbc0731ff1781990c9512242776dd5d47b8de5331ab016bda9"
+        },
+        {
+          "path": "files/fbooks/library/cb7d8d85-d527-4e23-b9c9-f9b48351ab27.html",
+          "bytes": 1333,
+          "sha256": "c5c142cc987e94b4fbb84906fa15150365867e6d3f8c984b67344ee21bda2a82"
+        },
+        {
+          "path": "files/fbooks/library/a69a93c7-f1fc-409e-8ea9-cf6533b93a7d.cbz",
+          "bytes": 731,
+          "sha256": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85"
+        },
+        {
+          "path": "files/fbooks/library/7686cf91-698a-47ab-bc03-f2e0fd3e5445.png",
+          "bytes": 840,
+          "sha256": "613f6ccf4e86cabb5edf6f0f5bcd0072e81547d0dfce249a99b39e197c9071e8"
+        }
+      ],
+      "noPhysicalDeviceCommands": true
+    },
+    "fixturePreparationIsNotBackupRestoreAcceptance": true,
+    "fbooksPackageRootMatchesFrozenProject": true
+  },
+  "verificationPlan": {
+    "mock": "Export cleanup/retention and UI lifecycle rules; Android native-channel arguments/status and no destructive plugin fallback on failure.",
+    "native": "ART loads the production Kotlin rule from the installed APK.",
+    "system": "Real chooser, independent receiver, URI authorization held by own foreground service without pre-reading, content reads at least30s after last callback and after sender process recreation.",
+    "notVerified": [
+      "physical-device sharing",
+      "third-party cloud or messenger targets",
+      "real seven-day wait; existing controllable-clock unit coverage retained",
+      "Release/signing distribution",
+      "backup sharing plugin path unchanged"
+    ]
+  },
+  "originalProductFailure": {
+    "status": "verified_existing_android_share_provider_lifetime_failure",
+    "firstBook": {
+      "sequence": 3,
+      "readStartedElapsedMs": 1297865,
+      "delayMs": 76654,
+      "receiverPID": 6872,
+      "grantedRead": true,
+      "status": "read_failed",
+      "errorClass": "java.io.FileNotFoundException",
+      "errorMessage": "open failed: ENOENT (No such file or directory)"
+    },
+    "secondEffectiveMetadata": {
+      "sequence": 4,
+      "readStartedElapsedMs": 1297906,
+      "delayMs": 72685,
+      "receiverPID": 6872,
+      "grantedRead": true,
+      "bytes": 307,
+      "sha256": "ab53ccedd571878096a496333fcc5798847556b2b7ef9563b3d0c7a10d04274b",
+      "status": "read_success",
+      "readFinishedElapsedMs": 1297994
+    },
+    "bothReadAfterLastSenderCallbackAtLeastMs": 30000,
+    "bothHadActualReadPermission": true,
+    "actualServiceGrantOwnersRetained": true,
+    "bookProviderFileDeletedBySecondShare": true,
+    "exporterBookCopyAndManagedOriginalStillPresent": true,
+    "all12TablesExact": true,
+    "earlierV1ReceiverPermissionFailuresNotCountedAsProductFailure": true,
+    "noPhysicalDeviceOperations": true
+  },
+  "earlierReceiverFixtureFailureNotCountedAsProductBug": {
+    "category": "receiver_fixture_authorization_lifetime",
+    "firstRead": {
+      "sequence": 1,
+      "readStartedElapsedMs": 863117,
+      "delayMs": 288967,
+      "receiverPID": 5720,
+      "grantedRead": false,
+      "status": "read_failed",
+      "errorClass": "java.lang.SecurityException",
+      "errorMessage": "Permission Denial: opening provider dev.fluttercommunity.plus.share.ShareFileProvider from ProcessRecord{aea8ee3 5720:com.fbooks.acceptance.sharereceiver20261204/u0a214} (pid=5720, uid=10214) that is not exported from UID 10213"
+    },
+    "secondRead": {
+      "sequence": 2,
+      "readStartedElapsedMs": 863126,
+      "delayMs": 166247,
+      "receiverPID": 5720,
+      "grantedRead": false,
+      "status": "read_failed",
+      "errorClass": "java.lang.SecurityException",
+      "errorMessage": "Permission Denial: opening provider dev.fluttercommunity.plus.share.ShareFileProvider from ProcessRecord{aea8ee3 5720:com.fbooks.acceptance.sharereceiver20261204/u0a214} (pid=5720, uid=10214) that is not exported from UID 10213"
+    },
+    "bothAfterSenderCallbackAtLeast30s": true,
+    "bothReadPermissionsLost": true,
+    "notProductFileNotFoundProof": true,
+    "nextStep": "新分享组转交URI授权到无网络/存储权限的自有前台服务，保留旧失败不重读"
+  },
+  "fix": {
+    "files": [
+      "lib/data/library/platform_publication_file_actions.dart",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/PublicationFileShareBridge.kt",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/PublicationSharePath.kt",
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/res/xml/fbooks_publication_share_paths.xml"
+    ],
+    "behavior": "Android publication shares bind readonly URIs directly to independent retained request snapshots. Sequential shares do not clear previous files. Selected/cancelled/unknown outcomes retained; errors never fall back to the destructive plugin cache.",
+    "providerScope": "cache/fbooks-publication-share/request-*/book-* regular files only, canonical path checked",
+    "providerAndSelectionReceiverExported": false,
+    "grant": "READ only, single URI ClipData, no WRITE",
+    "selectionCallback": "Explicit mutable PendingIntent with unique token; callback registration cleared on completion/error/engine cleanup",
+    "otherPlatforms": "Existing share_plus and iPad anchors retained",
+    "schemaChanged": false,
+    "newDependencies": false
+  },
+  "tests": {
+    "redRegressionFailures": 2,
+    "redLog": "/private/tmp/fbooks-share-android-emulator-20261204/platform-share-red.log",
+    "directTestsPassed": 13,
+    "directLog": "/private/tmp/fbooks-share-android-emulator-20261204/platform-share-green.log",
+    "flutterAnalyze": "No issues found",
+    "fullTestsPassed": 5481,
+    "fullLog": "/private/tmp/fbooks-share-native-fix-20261204/full-test.log",
+    "nativeBuildSeconds": 97.8,
+    "nativePathContracts": {
+      "status": "passed",
+      "cases": [
+        "prepared_book_snapshot",
+        "unicode_and_spaces",
+        "same_name_in_independent_request",
+        "managed_library_is_not_shareable_directly",
+        "other_cache_is_not_shareable",
+        "request_marker_is_not_content",
+        "directory_is_not_content",
+        "symlink_cannot_escape_export_root",
+        "relative_path_is_not_a_snapshot"
+      ],
+      "count": 9
+    },
+    "nativeVerifierSource": "test/tool/android_publication_share_path/NativeSharePathContract.java"
+  },
+  "systemPassed": {
+    "effectiveMetadata": {
+      "publicationID": "87d708bc-32c6-4faf-9d59-ee553b86b286",
+      "effectiveTitle": "AndroidShareAcceptance",
+      "effectiveAuthors": [
+        "Acceptance Author"
+      ],
+      "effectiveRating": 4,
+      "sourceTitle": "FbooksImages20261204",
+      "userMetadata": {
+        "title": "AndroidShareAcceptance",
+        "authors": [
+          "Acceptance Author"
+        ],
+        "rating": 4
+      }
+    },
+    "originalCancel": {
+      "formalChooserCancelled": true,
+      "all12TablesExact": true,
+      "exportRequestSnapshotRemoved": true,
+      "pluginMayKeepItsOwnLastCopyUntilNextShare": true,
+      "callbackCompleteMenuEnabled": true,
+      "noReceiverTargetSelected": true
+    },
+    "fixedCancel": {
+      "actualSystemChooserCancelled": true,
+      "newRequestRemoved": true,
+      "allPriorCacheFilesAndSHAExact": true,
+      "noPluginCopyCreated": true,
+      "all12TablesExact": true,
+      "nativeCallbackMenuEnabled": true
+    },
+    "independentReadonlyURIs": {
+      "twoNewSequences": [
+        5,
+        6
+      ],
+      "bothURIsPointDirectlyToIndependentExportRequests": true,
+      "bothNativeCallbacksComplete": true,
+      "lastCallbackVerifiedElapsedMs": 713820,
+      "bothActualServiceReadGrantsHeld": true,
+      "noProviderWriteGrant": true,
+      "newSnapshots": [
+        {
+          "path": "cache/fbooks-publication-share/request-OMCKAU/book-AndroidShareAcceptance.cbz",
+          "bytes": 731,
+          "sha256": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85"
+        },
+        {
+          "path": "cache/fbooks-publication-share/request-UYSAWI/book-AndroidShareAcceptance.metadata.json",
+          "bytes": 307,
+          "sha256": "ab53ccedd571878096a496333fcc5798847556b2b7ef9563b3d0c7a10d04274b"
+        }
+      ],
+      "allPriorCachesExact": true,
+      "pluginSharedCacheNotTouched": true,
+      "all12TablesExact": true,
+      "readHasNotStarted": true
+    },
+    "senderColdProcess": {
+      "oldPID": "3333",
+      "newPID": "5059",
+      "sourceDeathConfirmedBeforeRestart": true,
+      "receiverServiceKeptActualReadGrants": true,
+      "readStillNotStarted": true,
+      "all12TablesExact": true,
+      "allSnapshotsAndSHAExact": true,
+      "amKillDidNotTerminateWithinOriginal5s": true,
+      "actualTerminationMethod": "经PID/UID/包名核对的run-as自有SIGKILL"
+    },
+    "actualDelayedContentReads": {
+      "status": "passed_real_android_emulator_delayed_handoff_after_successive_share_and_sender_process_recreation",
+      "receiverSequences": [
+        5,
+        6
+      ],
+      "readResults": [
+        {
+          "sequence": 5,
+          "readStartedElapsedMs": 1028592,
+          "delayMs": 320255,
+          "receiverPID": 4427,
+          "grantedRead": true,
+          "bytes": 731,
+          "sha256": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85",
+          "status": "read_success",
+          "readFinishedElapsedMs": 1028607
+        },
+        {
+          "sequence": 6,
+          "readStartedElapsedMs": 1028609,
+          "delayMs": 316140,
+          "receiverPID": 4427,
+          "grantedRead": true,
+          "bytes": 307,
+          "sha256": "ab53ccedd571878096a496333fcc5798847556b2b7ef9563b3d0c7a10d04274b",
+          "status": "read_success",
+          "readFinishedElapsedMs": 1028612
+        }
+      ],
+      "bothActualReadGrantsHeld": true,
+      "bothReadsAfterLastCallbackAtLeastMs": 30000,
+      "senderColdProcess": {
+        "oldPID": "3333",
+        "newPID": "5059",
+        "sourceDeathConfirmedBeforeRestart": true,
+        "receiverServiceKeptActualReadGrants": true,
+        "readStillNotStarted": true,
+        "all12TablesExact": true,
+        "allSnapshotsAndSHAExact": true,
+        "amKillDidNotTerminateWithinOriginal5s": true,
+        "actualTerminationMethod": "经PID/UID/包名核对的run-as自有SIGKILL"
+      },
+      "bookSHA256MatchesManagedOriginal": true,
+      "CBZ_CRC": "ok",
+      "threePageOrderExact": true,
+      "metadataMatchesEffectiveTitleAuthorsRatingAndAllFields": true,
+      "all12TablesExact": true,
+      "allOldAndNewSnapshotsSHAExact": true,
+      "oldFileNotFoundFailurePreserved": true,
+      "onlyIndependentEmulatorUsed": true
+    },
+    "finalReceiverAndSource": {
+      "all6ReadResultsAndReceivedArtifactsArchived": true,
+      "onlyOwnReceiverStoppedAfterAllReads": true,
+      "noForegroundGrantHolderLeftRunning": true,
+      "ownMainAndReceiverPackagesRetainedForFurtherEmulatorAcceptance": true,
+      "all12SourceTablesExact": true,
+      "noPhysicalDeviceCommandsSinceUserTakingPhoneAway": true
+    }
+  },
+  "retainedFailures": [
+    {
+      "category": "existing_product_bug_fixed",
+      "evidence": "71-product-failure-contract.json",
+      "detail": "With actual read authorization held by receiver service, second share removed first provider CBZ: FileNotFoundException; metadata succeeded; exporter source and12 tables stayed intact. Original failure not overwritten."
+    },
+    {
+      "category": "receiver_fixture_fixed",
+      "evidence": "50-receiver-v1-invalid-lifetime-probe.json",
+      "detail": "Returning to singleTask sender destroyed receiver Activity and its URI grant despite live process; both original SecurityExceptions preserved. New group transferred read grants to own service before proving the product failure."
+    },
+    {
+      "category": "probe_input_readiness_fixed",
+      "detail": "Immediate popup coordinates only dismissed menu; Ctrl+A did not clear draft; pending JSON initially incomplete or still previous count. Inputs/results inspected before resuming; fixed stable bounds, known-length End/Delete and same5s readiness. Shares not replayed."
+    },
+    {
+      "category": "probe_build_configuration_fixed",
+      "detail": "Receiver javac bootclasspath lacked LambdaMetafactory; corrected sameJDK classpath. ART helper D8 input list evaluated before javac; corrected dependency order. Initial logs retained."
+    },
+    {
+      "category": "environment_recovered",
+      "terminal": {
+        "firstExecSession": 5377,
+        "authoritativeExitCode": 134,
+        "adbSerialMissingConfirmed": true,
+        "noEmulatorProcessFound": true,
+        "stopserviceFailureCauseNotSeparatelyCaptured": true,
+        "mustNotAttributeToServiceExportSetting": true,
+        "fixedAPKInstallNotStarted": true,
+        "nativePathChecksNotRunYet": true,
+        "recovery": "同一AVD/数据目录恢复，不清库、不重播原分享组"
+      },
+      "recovery": {
+        "samePersistentAVD": true,
+        "all12TablesExactAfterExit134AndRecovery": true,
+        "allFourOldReadResultsPreserved": true,
+        "noOldShareOrReadReplayed": true,
+        "noPhysicalDeviceOperations": true
+      },
+      "detail": "Emulator session exited134; root cause unknown. Failed stopservice stderr was not separately saved and cannot be attributed to exported setting. Same userdata recovered only after terminal status verified; no wipe or replay of original groups."
+    },
+    {
+      "category": "receiver_clock_guard_corrected",
+      "evidence": "87-receiver-recovery-guard.json",
+      "detail": "Minimum30s guard applies only to unread records; completed records from previous boot do not block new group. Old results never reread."
+    },
+    {
+      "category": "probe_process_control_corrected",
+      "detail": "am kill did not end sender within original5s. Exact PID/UID/package verified, own UID SIGKILL used; death confirmed before PID3333->5059. No force-stop; later actual reads still held read authorization."
+    },
+    {
+      "category": "report_command_encoding_fixed",
+      "detail": "Initial large inline report command failed source decoding before any writes; rewritten as ASCII Python and repository patches. Product verification unaffected."
+    }
+  ],
+  "audit": {
+    "productInputsExact": 548,
+    "nativeInputsExact": 18,
+    "nativeContractSourceExact": true,
+    "dependencyAndAnalysisFilesUnchangedFromFrozenProject": {
+      "pubspec.yaml": "6fa838db03fab2b4b04110768682fac94d67db1f8481bfd56c902eb8e6018745",
+      "pubspec.lock": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914",
+      "analysis_options.yaml": "3f998a4127d79b7e2490712ae41046f233890f541a729f4ef871099f7d34bf1d"
+    },
+    "noNewPubOrGradleDependencyAdded": true,
+    "formalMain": true,
+    "physicalSourcePackageNotUpdated": true,
+    "sourceAVD": "emulator-5560",
+    "existingAVDDataNotWritten": true,
+    "independentAVDAndTwoOwnPackagesRetainedForContinuedAcceptance": true
+  },
+  "architectureUpdate": {
+    "target": "/Users/von/Codes/private/fbooks/docs/architecture.md",
+    "originalSHA256": "d804a78e9c6487d79731c51cd60baa1879def8160345e1cc69459e0badc5ac93",
+    "proposal": "architecture-share-update.patch",
+    "awaitingAdditionalDocumentApproval": true,
+    "repoArchitectureNotModifiedByThisProposal": true
+  },
+  "remaining": [
+    "physical sharing and other C-device requirements",
+    "architecture paragraph update needs additional explicit approval",
+    "isolated AVD and own packages retained for subsequent authorized checks; receiver foreground holder already stopped"
+  ],
+  "documentationAssessment": "Authorized validation records/backlog/roadmap/lessons updated. One stale architecture paragraph has a concrete minimal patch awaiting additional approval. No skill creation or modification needed.",
+  "commitSuggestion": "fix(share): preserve independent Android share snapshots"
+}

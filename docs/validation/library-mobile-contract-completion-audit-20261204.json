@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-04",
+  "status": "original_metadata_and_collection_mobile_interaction_contract_completed",
+  "scope": "仅关闭清单“元数据与书单移动交互”原文所列六项交互/事务契约；不关闭整个C组、其他明确真机专项或未执行设备/入口。",
+  "originalRequirement": "验证评分／编辑的软键盘、草稿、取消与失败重试，以及批量书单事务、删除确认和冷启动归属。",
+  "requirements": [
+    {
+      "requirement": "评分/编辑软键盘",
+      "evidence": [
+        "library-android-physical-chinese-20261204.json#nativeInput",
+        "library-ios-physical-chinese-20261201.json#nativeInput"
+      ],
+      "result": "两端真实拼音逐键与候选提交、中文作者/四星保存及编辑器冷读回；iPad正式原生ASCII键盘导航补充。"
+    },
+    {
+      "requirement": "草稿与取消",
+      "evidence": [
+        "library-android-physical-chinese-20261204.json#draftCancellation",
+        "library-ios-physical-chinese-20261201.json#accepted.draftCancellation"
+      ],
+      "result": "Android12表、iPhone当时7张业务表在草稿/取消前后保持；保留各自冻结版本口径。"
+    },
+    {
+      "requirement": "失败与重试",
+      "evidence": [
+        "test/features/library/presentation/publication_metadata_editor_test.dart",
+        "test/features/collections/presentation/collection_membership_manager_test.dart",
+        "library-collection-create-recovery-20261127.json",
+        "library-mobile-native-20261127.json"
+      ],
+      "result": "真实SQLite只读保存失败保留草稿后重试；两端原生隔离页面失败恢复。失败后删除重新确认，不用真实手机重复注入每个故障分支。"
+    },
+    {
+      "requirement": "批量书单事务",
+      "evidence": [
+        "test/data/persistence/drift_book_collection_repository_test.dart",
+        "library-collection-create-recovery-20261127.json",
+        "library-android-physical-chinese-20261204.json#coldRestart",
+        "library-ios-physical-chinese-20261201.json#accepted.collectionCreate"
+      ],
+      "result": "第二成员/缺书/只读失败整事务回滚并原子重试；双书新建与持久化归属由原生真机读回。"
+    },
+    {
+      "requirement": "删除确认",
+      "evidence": [
+        "library-android-physical-chinese-20261204.json#deleteContract",
+        "library-ios-physical-chinese-20261201.json#accepted.deleteCancellation",
+        "library-ios-physical-chinese-20261201.json#accepted.deleteConfirmation",
+        "test/features/collections/presentation/collection_membership_manager_test.dart"
+      ],
+      "result": "先取消不变，再重新确认删除仅清书单/成员、保留两书；失败重试需要再次确认。"
+    },
+    {
+      "requirement": "冷启动归属",
+      "evidence": [
+        "library-android-physical-chinese-20261204.json#coldRestart",
+        "library-ios-physical-chinese-20261201.json#accepted.coldResume",
+        "library-ipad-full-navigation-20261127.json"
+      ],
+      "result": "新OS进程真实进入书单，中文名称、两书成员及评分/作者恢复；iPad模拟器另覆盖正式完整导航。"
+    }
+  ],
+  "coverageBoundary": {
+    "AndroidPhysical": "2026-12-04当前正式main独立Debug",
+    "iPhonePhysical": "2026-12-01当时冻结正式main独立Release，不冒称全部548输入当前二进制复验",
+    "tablet": "2026-11-27 iPad模拟器正式导航/原生ASCII，不是平板实机",
+    "storageFailures": "实际SQLite故障+组件及两端原生隔离壳，遵循最小真实契约原则，不扩大为真机全故障矩阵",
+    "stillUnverified": [
+      "平板实机输入法与全设备矩阵",
+      "其他未覆盖入口",
+      "完整无障碍/VoiceOver/TalkBack"
+    ],
+    "stillOpenElsewhere": "C组真实来源手机/平板、漫画真机、文字输入及其他专项保持未完成。"
+  },
+  "validation": {
+    "currentProductInputsMatchFull5475Baseline": 548,
+    "baselineFullTestsPassed": 5475,
+    "existingAtomicFixValidation": {
+      "analyze": "passed",
+      "directTests": 19,
+      "newTests": 7,
+      "fullTests": 5301,
+      "visualRealFontTests": 7,
+      "sizes": [
+        390,
+        800,
+        1280
+      ],
+      "visualReview": "Failure message, retained name and Cancel/Create controls fit in all three renders. Widget captures are not native tablet/desktop input evidence."
+    },
+    "testsNotRerun": "本轮仅文档/验收记录审计，无产品改动，当前输入与已过基线精确；不重复执行已完成测试或原生动作。"
+  },
+  "decision": {
+    "onlyThisChecklistItemChecked": true,
+    "otherUncheckedItemsUnchanged": true,
+    "noNewDevicePassClaim": true,
+    "goalNotComplete": true
+  },
+  "knowledgeReview": "本轮不是新功能或验证补丁；原文验收条件和设备覆盖限制分别记录，避免无依据扩大为所有设备/入口的交叉矩阵。无需新增技能或重复经验规则。",
+  "evidence": [
+    {
+      "path": "docs/validation/library-android-physical-chinese-20261204.json",
+      "bytes": 8875,
+      "sha256": "fb69f59e9638dcfcd17e383bb586c268aa14c174399284fe2656950f0f9dbe63"
+    },
+    {
+      "path": "docs/validation/library-ios-physical-chinese-20261201.json",
+      "bytes": 7499,
+      "sha256": "1ca224e62b0b8422fe2564d193f37d7c0a95c9ceb1256ed1ffa8a2dbb34d4d18"
+    },
+    {
+      "path": "docs/validation/library-collection-create-recovery-20261127.json",
+      "bytes": 54855,
+      "sha256": "4f5ffb8ccf87d0e2e14b978436c020c6329ceae892b3edc9848222539e48313a"
+    },
+    {
+      "path": "docs/validation/library-mobile-native-20261127.json",
+      "bytes": 101427,
+      "sha256": "3ec6d3200b652977195fa08cdf4f7795554e2e85accb183bdbe22c34541b421c"
+    },
+    {
+      "path": "docs/validation/library-ipad-full-navigation-20261127.json",
+      "bytes": 2933,
+      "sha256": "675cd09c976c79a358b669447b8ea49cd5977373c3a5e9c55bab7ea8de44a948"
+    },
+    {
+      "path": "test/features/library/presentation/publication_metadata_editor_test.dart",
+      "bytes": 5878,
+      "sha256": "200bdc77b32f3d227ba5ca76a1c602d024f3809181de91be5e15ea75859919d7"
+    },
+    {
+      "path": "test/features/collections/presentation/collection_membership_manager_test.dart",
+      "bytes": 16338,
+      "sha256": "342452fef3cb9ea9540c1aca4c0f59819d0d178f338b828167ec495acf2e6a51"
+    },
+    {
+      "path": "test/data/persistence/drift_book_collection_repository_test.dart",
+      "bytes": 14839,
+      "sha256": "79ff4ae7c44c8cf158bd2531f3cb0ed4955f7da9fb119e36f5b49659250e4b04"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-full-test.log",
+      "bytes": 1281143,
+      "sha256": "96e6d0a6cbb9a53df447399e5b3dd527967fe6517a2bb0c9717dd3011e288a7a"
+    }
+  ]
+}

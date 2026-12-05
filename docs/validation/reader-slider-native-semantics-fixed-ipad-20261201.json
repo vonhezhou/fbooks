@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-01",
+  "status": "passed_scoped_ipad_simulator_with_retained_harness_failures",
+  "scope": "iOS自适应排版滑块修复后的iPad模拟器横竖屏布局、八项真实拖动、原生语义、单书作用域及冷恢复；正式main Debug入口，未新增产品修改。",
+  "evidenceRoot": "/private/tmp/fbooks-reader-slider-native-fixed-ipad-20261201",
+  "device": {
+    "udid": "D7F90CF5-0FBD-4FC8-96B0-9DA153D4AD78",
+    "deviceType": {
+      "bundlePath": "/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPad Pro 11-inch (M5).simdevicetype",
+      "name": "iPad Pro 11-inch (M5)",
+      "productFamily": "iPad",
+      "identifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-12GB"
+    },
+    "runtime": "iOS26.5",
+    "newlyCreatedOwned": true
+  },
+  "package": {
+    "entry": "lib/main.dart",
+    "mode": "Debug",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "frozenApp": "FbooksReaderSliderIPadDebug.app",
+    "files": 165,
+    "formalProductInputs": 501,
+    "productInputsMatchPriorIPhoneReleaseAnd5399Baseline": true,
+    "noObserverOrDriverInjectedIntoApp": true,
+    "temporaryHostOnly": true
+  },
+  "verificationPlan": {
+    "unitAndWidget": "复用上一轮7项直接、99项模块、分析及全量5399项；501产品输入精确相同，无产品修改，不重复故障矩阵或全量测试。",
+    "native": "新建隔离iPad，Files正式导入一本文字书；八项各一组连续W3C触摸；竖屏完整显示、横屏滚动可达、反向滚动及关闭；新PID恢复；正式清除单书覆盖。",
+    "notClaimed": [
+      "真实平板",
+      "Release或Profile模拟器性能",
+      "完整VoiceOver流程",
+      "全部阅读格式/档位/系统主题",
+      "桌面尺寸本次交互",
+      "原用户书库字节比较"
+    ]
+  },
+  "nativeContracts": {
+    "10-portrait-eight-sliders": {
+      "viewport": {
+        "width": "834",
+        "height": "1210"
+      },
+      "adjustableCount": 8,
+      "visibleAdjustableCount": 8,
+      "visibleLabels": [
+        "18 pt",
+        "1.7",
+        "0.0 px",
+        "0",
+        "0.0 px",
+        "16.0 px",
+        "8.0 px",
+        "24 px"
+      ],
+      "closeSettingsVisible": true
+    },
+    "19-portrait-final-sliders": {
+      "viewport": {
+        "width": "834",
+        "height": "1210"
+      },
+      "adjustableCount": 8,
+      "visibleAdjustableCount": 8,
+      "visibleLabels": [
+        "20 pt",
+        "1.8",
+        "8.0 px",
+        "1",
+        "0.5 px",
+        "32.0 px",
+        "24.0 px",
+        "32 px"
+      ],
+      "closeSettingsVisible": true
+    },
+    "21-landscape-lower-sliders": {
+      "viewport": {
+        "width": "1210",
+        "height": "834"
+      },
+      "adjustableCount": 8,
+      "visibleAdjustableCount": 8,
+      "visibleLabels": [
+        "20 pt",
+        "1.8",
+        "8.0 px",
+        "1",
+        "0.5 px",
+        "32.0 px",
+        "24.0 px",
+        "32 px"
+      ],
+      "closeSettingsVisible": true
+    },
+    "22-landscape-reversed": {
+      "viewport": {
+        "width": "1210",
+        "height": "834"
+      },
+      "adjustableCount": 8,
+      "visibleAdjustableCount": 3,
+      "visibleLabels": [
+        "20 pt",
+        "1.8",
+        "8.0 px"
+      ],
+      "closeSettingsVisible": true
+    },
+    "32-cold-eight-sliders": {
+      "viewport": {
+        "width": "834",
+        "height": "1210"
+      },
+      "adjustableCount": 8,
+      "visibleAdjustableCount": 8,
+      "visibleLabels": [
+        "20 pt",
+        "1.8",
+        "8.0 px",
+        "1",
+        "0.5 px",
+        "32.0 px",
+        "24.0 px",
+        "32 px"
+      ],
+      "closeSettingsVisible": true
+    }
+  },
+  "eightActualDrags": {
+    "eightExpected": {
+      "fontSize": 20,
+      "lineHeight": 1.8,
+      "paragraphSpacing": 8,
+      "firstLineIndent": 1,
+      "letterSpacing": 0.5,
+      "topPadding": 32,
+      "bottomPadding": 24,
+      "horizontalPadding": 32
+    },
+    "actualBookPreference": {
+      "version": 1,
+      "mode": "paged",
+      "doublePage": false,
+      "direction": "automatic",
+      "fontSize": 20.0,
+      "fontId": "",
+      "fallbackFontId": "",
+      "lineHeight": 1.8,
+      "horizontalPadding": 32.0,
+      "topPadding": 32.0,
+      "bottomPadding": 24.0,
+      "paragraphSpacing": 8.0,
+      "firstLineIndent": 1,
+      "letterSpacing": 0.5,
+      "alignment": "inherit",
+      "appearance": "light"
+    },
+    "globalTextPreferencesAbsent": true,
+    "allEightMatch": true
+  },
+  "dragStages": [
+    "11-fontSize",
+    "12-lineHeight",
+    "13-paragraphSpacing",
+    "14-firstLineIndent",
+    "15-letterSpacing",
+    "16-topPadding",
+    "17-bottomPadding",
+    "18-horizontalPadding"
+  ],
+  "coldProcess": {
+    "before": {
+      "processArguments": {
+        "env": {},
+        "args": []
+      },
+      "name": "",
+      "pid": 21402,
+      "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+    },
+    "terminate": true,
+    "launch": null,
+    "after": {
+      "processArguments": {
+        "env": {},
+        "args": []
+      },
+      "name": "",
+      "pid": 24666,
+      "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+    }
+  },
+  "coldContract": {
+    "preferencesExact": true,
+    "stableTablesExact": [
+      "stored_publications",
+      "stored_publication_assets",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks",
+      "stored_library_sources"
+    ],
+    "fullLocatorExact": true,
+    "progressionExact": true,
+    "progressBefore": {
+      "publication_id": "0b96ed8c-2db4-4c82-bbc9-f85a0e99389e",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":1,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"7349-17c025b1-25330047\",\"start\":0,\"end\":0}",
+      "progression": 0.08406438324815013,
+      "updated_at": 1796120100
+    },
+    "progressAfter": {
+      "publication_id": "0b96ed8c-2db4-4c82-bbc9-f85a0e99389e",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":1,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"7349-17c025b1-25330047\",\"start\":0,\"end\":0}",
+      "progression": 0.08406438324815013,
+      "updated_at": 1796120149
+    },
+    "bodyRGBExact": true,
+    "cropNativePixels": [
+      80,
+      210,
+      1588,
+      2200
+    ],
+    "managedAssetHashesExact": [
+      {
+        "path": "fbooks/library/1f6ff505-ea0d-4ba2-b1d8-89c000d62d3a.txt",
+        "bytes": 14328,
+        "sha256": "ec06df7cf0565687a03be873071be5b7c91421ce6b28f3ae0ba1233e799519ba"
+      }
+    ],
+    "boundary": "会话/计时/日志正常变化，不称完整数据库相同。保留原始locator与像素比较，不为转绿改变裁剪。"
+  },
+  "visual": {
+    "reviewedOptimizedStages": [
+      "10-portrait-eight-sliders",
+      "21-landscape-lower-sliders",
+      "32-cold-eight-sliders"
+    ],
+    "portraitViewport": [
+      834,
+      1210
+    ],
+    "landscapeViewport": [
+      1210,
+      834
+    ],
+    "centeredPanelContentWidth": 592,
+    "portraitFullSliderHeight": 44,
+    "findings": "竖屏八项完整显示、标签数值可辨，横屏下部可滚动访问，固定关闭按钮可达；没有观察到控件互相覆盖。横屏滚动裁切视口之外的上部字段属于正常滚动。",
+    "imageAudit": "/private/tmp/fbooks-reader-slider-native-fixed-ipad-20261201/53-image-audit.json"
+  },
+  "finalAudit": {
+    "finalTextPreferenceKeysAbsent": true,
+    "finalPreferenceDictionary": {},
+    "initialStaleSnapshotRetained": true,
+    "sqliteBackupArchives": 11,
+    "quickCheck": "ok",
+    "productInputsExact": 501,
+    "frozenPackageFilesExact": 165,
+    "noProductCodeChangeThisRun": true,
+    "existingAnalyzeAnd5399BaselineReused": true
+  },
+  "failures": [
+    {
+      "case": "simctl create exit146",
+      "classification": "验收脚本错误",
+      "cause": "初始iPad类型标识不精确；运行时实际支持-M5-12GB后缀。",
+      "resolution": "按supportedDeviceTypes读取精确标识后创建新自有实例，保留首次失败；未改动原模拟器。"
+    },
+    {
+      "case": "Files文件夹点击后即时查询无LAYOUT",
+      "classification": "验收脚本缺就绪守卫",
+      "resolution": "夹具点击未发送；保留失败，固定5秒只读守卫确认后仅接续夹具选择。"
+    },
+    {
+      "case": "下边距8.0px与已调段距8.0px同标签",
+      "classification": "验收脚本定位歧义",
+      "resolution": "第七手势未发；按下边距行标题及相邻可调节点消歧，仅接续后两项，保留前六项证据。"
+    },
+    {
+      "case": "本书覆盖关闭后首次最终plist仍为旧键",
+      "classification": "磁盘短快照滞后",
+      "resolution": "原生开关已0，保留首次断言失败；后续仅只读稳定快照确认键空，无重复切换。"
+    },
+    {
+      "case": "sandbox ps只读查询operation not permitted",
+      "classification": "环境限制",
+      "resolution": "未用于驱动终态判断；poll同一exec session取得73后才关闭自有模拟器。"
+    }
+  ],
+  "appLog": {
+    "path": "/private/tmp/fbooks-reader-slider-native-fixed-ipad-20261201/final-app.log",
+    "twoDebugSessionStarts": true,
+    "frameworkZoneDispatcherErrorsFound": false
+  },
+  "cleanup": {
+    "ownAppTerminated": true,
+    "sessionDeleted": true,
+    "appUninstalled": true,
+    "orientationRestored": "PORTRAIT",
+    "noFrameworkErrorsInAppLog": true,
+    "wdaSignal": "SIGINT",
+    "wdaPID": 20340,
+    "simulatorShutdownPendingDriverTerminal": false,
+    "wdaTerminalExitCode": 73,
+    "wdaExitMeaning": "主动SIGINT结束，不代表完整XCTest套件通过",
+    "ownedSimulatorShutdownAndDeleted": true,
+    "originalBootedIPhone17StillBooted": true,
+    "XRNotUsed": true,
+    "physicalDevicesNotUsed": true
+  },
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-reader-slider-native-fixed-ipad-20261201/evidence-manifest.json",
+    "entries": 191
+  },
+  "documentationAssessment": "更新backlog、roadmap和architecture中的验收引用；已有规则覆盖定位消歧与磁盘滞后，无需新增技能或重复追加经验。",
+  "remaining": "完整VoiceOver、真实平板与C组其他条目保持待验，C不勾完；XR及桌面输入未使用。"
+}

@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-30",
+  "scope": "macOS OS mouse cross-chapter selection, one SQLite annotation and cold restoration",
+  "result": "passed within single LTR paged two-chapter EPUB scope",
+  "verificationPlan": {
+    "businessRules": "retain existing cross-chapter mock/Widget and repository coverage; no new production behavior",
+    "realContract": "one OS Alt mouse gesture across chapter boundary, native right-click highlight, independent EPUB quote/ranges, SQLite and new OS process UI recovery",
+    "notRepeated": "no product changes; no full suite or repeated mobile matrices; analysis and5385 baseline retained"
+  },
+  "provenance": {
+    "productInputs": 417,
+    "allCurrentHashesMatch": true,
+    "appFiles": 88,
+    "allAppHashesMatch": true,
+    "bundle": "com.github.vonhezhou.fbooks.desktopSlidersAcceptance",
+    "app": "/private/tmp/fbooks-desktop-slider-frame-20261129/FbooksDesktopSlidersAcceptance.app",
+    "ownedPids": [
+      33827,
+      34093
+    ],
+    "baseline": "analysis and5385 full tests; unchanged product inputs",
+    "temporaryEntry": "read-only frame/state observation; import, selection, annotation and navigation use real system input and formal app paths"
+  },
+  "fixture": {
+    "path": "Desktop cross chapter.epub",
+    "bytes": 3667,
+    "sha256": "1a87b1f9fbfad0a3a3edb1f21f217b3d08bbd120e9657199f8aa4d0a2a09064b",
+    "chapters": 2,
+    "paragraphsPerChapter": 4,
+    "converter": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-3/parts-4",
+    "manifest": "conversion-manifest.json",
+    "canonicalDigestsExact": true,
+    "preferences": {
+      "book": {},
+      "global": {}
+    },
+    "readingMode": "unchanged default paperCurl, LTR single page"
+  },
+  "input": {
+    "implementation": "native CGEvent, private source and Alt key down/up; guarded owned foreground bundle and800x600 window; no application selection callbacks",
+    "acceptedGesture": "one mouse down,650ms hold,30 drag moves to right edge(785,300),80 held-edge moves at50ms,one mouse up; Alt released",
+    "observedDuringHold": [
+      "06-right-edge-start.png",
+      "07-right-edge-held.png"
+    ],
+    "systemScript": "selection_drag_right.swift",
+    "traceLimitation": "no app-internal pointer ID/kind instrumentation; OS event script and own-render selection progress observed, not physical human mouse hand"
+  },
+  "annotation": {
+    "rows": 1,
+    "type": "text-multi-range",
+    "chapterCount": 2,
+    "canonicalLengths": [
+      632,
+      632
+    ],
+    "fullRanges": [
+      [
+        0,
+        632
+      ],
+      [
+        0,
+        632
+      ]
+    ],
+    "quoteUtf16": 1461,
+    "quoteSha256": "ec4a2ec2b82788cdf4ae3dc457d0340469e4ea8ec6e46972ad9c1269d2dc21f5",
+    "independentZipQuoteExact": true,
+    "chapterOrderExact": true,
+    "color": "yellow",
+    "annotationId": "52749f01-963f-4cf3-92e3-2ac11448652e",
+    "canonicalDigests": [
+      "3b93a0a282b350ff7716bfa381191097de7553164ce82000087e14490d12b99d",
+      "8b08e21177fa8ba6c545288a015f4f2f1eb17aeb8cb332fe078210e6a924cd22"
+    ],
+    "conversionCanonicalDigestsExact": true
+  },
+  "coldRestoration": {
+    "pids": [
+      33827,
+      34093
+    ],
+    "annotationFullRowExact": true,
+    "bookFullRowExact": true,
+    "bookCount": 1,
+    "progressDifference": {},
+    "rgbBodyEqual": true,
+    "crop": [
+      48,
+      128,
+      1552,
+      1080
+    ],
+    "differenceBox": null
+  },
+  "accepted": [
+    "single text-multi-range SQLite row, ordered two source ranges, quote1461 UTF16 exact to independent ZIP paragraphs",
+    "two per-chapter canonical digests exact to production conversion manifest",
+    "right-click menu highlighter saved one annotation; no duplicate records",
+    "cold process preserves complete annotation/book rows, full locator JSON/progression and exact cropped RGB for BRAVO highlight",
+    "actual previous-chapter mouse click in cold process displays ALPHA highlight for same annotation",
+    "original and managed EPUB SHA exact, original10 books/progress/collections/membership/preferences preserved"
+  ],
+  "visualEvidence": {
+    "source": "only own-render images, no OS screen recording requested",
+    "logicalWindow": [
+      800,
+      600
+    ],
+    "pixelRatio": 2,
+    "viewedCopies": "1280x960 WebP82; originals retained and all metrics archived",
+    "coldBRAVO": "15-cold-stable.webp",
+    "coldALPHA": "16-first-chapter.webp",
+    "menu": "09-menu.webp"
+  },
+  "retainedFailures": [
+    {
+      "phase": "first selection attempt",
+      "classification": "input plan error",
+      "evidence": [
+        "selection_drag.swift",
+        "03-edge-start.png",
+        "04-edge-held.png",
+        "05-released.png"
+      ],
+      "failure": "bottom-edge hold stayed within ALPHA chapter; not accepted as cross-chapter",
+      "resolution": "current default is paged/paperCurl; code uses left/right edges, top/bottom applies to scroll. Kept mode unchanged, new right-edge gesture crossed into BRAVO. No larger timeout or retry of same edge."
+    },
+    {
+      "phase": "first highlight command",
+      "classification": "temporary input tooling",
+      "evidence": [
+        "10-highlight.log"
+      ],
+      "failure": "copied mouse binary lacked execute bit; shell126, no pointer input sent",
+      "resolution": "copied executable mode from verified helper; only dispatched pending highlight action, no repeat of selection or menu opening"
+    }
+  ],
+  "cleanup": {
+    "stored_publications": true,
+    "stored_reading_progresses": true,
+    "stored_book_collections": true,
+    "stored_collection_publications": true,
+    "quickCheck": "ok",
+    "oldAppPreferencesExact": true,
+    "originalBooks": 10,
+    "ownedPidsStopped": [
+      33827,
+      34093
+    ],
+    "isolatedSupportRemoved": true,
+    "isolatedDatabaseRemoved": true,
+    "removedDbFiles": [
+      "fbooks.sqlite"
+    ],
+    "noPreferencesWritten": true,
+    "testFixtureRetainedAsEvidence": true,
+    "containerShellRetained": true
+  },
+  "limitations": [
+    "only synthetic short LTR two-chapter EPUB, paged single800x600 logical macOS window and yellow highlight; not RTL/spread/long chapter window or all formats",
+    "no per-app pointer-ID trace or claim of physical human hand; no full VoiceOver or OS compositing acceptance",
+    "initial spinner screenshot not used as body readiness evidence; later ALPHA body confirmed before input"
+  ],
+  "documentationAssessment": "同步清单/路线图/架构与跨章文档中的桌面原生缺口；补充按实际阅读模式选择边缘和复制输入量具保留执行位经验。无需新增/修改技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-epub-crosschapter-macos-native-20261130",
+    "manifest": "manifest.json",
+    "files": 108,
+    "sha256": "86d86559c5040dbeb130981732933b2e79f030739ef6615bf23e71389f682378",
+    "imageMetrics": "image-metrics.json"
+  }
+}

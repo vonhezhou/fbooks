@@ -2940,12 +2940,22 @@ void main() {
         }
         final slider = await _openFontSizeSettings(tester, global, book);
         final rect = tester.getRect(slider);
-        final gesture = await tester.startGesture(rect.center);
+        final initial = tester.widget<Slider>(slider);
+        final thumb = Offset(
+          rect.left +
+              rect.width *
+                  (initial.value - initial.min) /
+                  (initial.max - initial.min),
+          rect.center.dy,
+        );
+        final gesture = await tester.startGesture(thumb);
         await tester.pump();
 
         // 持久化不能在首次移动时禁用控件，否则会截断同一次拖动。
         expect(global.writes, isEmpty);
         expect(book.writes, isEmpty);
+        await gesture.moveTo(thumb + const Offset(40, 0));
+        await tester.pump();
         await gesture.moveTo(Offset(rect.right - 26, rect.center.dy));
         await tester.pump();
         final finalValue = tester.widget<Slider>(slider).value;
@@ -2967,36 +2977,122 @@ void main() {
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());
       },
+      variant: TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+      }),
     );
   }
 
-  testWidgets('failed font drag commit restores the last saved book value', (
+  testWidgets(
+    'failed font drag commit restores the last saved book value',
+    (tester) async {
+      final global = _TextReadingPreferencesRepository(
+        TextReadingPreferences.defaults,
+      );
+      final book = _BookPreferences()
+        ..value = TextReadingPreferences.defaults
+        ..fail = true;
+      final slider = await _openFontSizeSettings(tester, global, book);
+      final rect = tester.getRect(slider);
+      final initial = tester.widget<Slider>(slider);
+      final thumb = Offset(
+        rect.left +
+            rect.width *
+                (initial.value - initial.min) /
+                (initial.max - initial.min),
+        rect.center.dy,
+      );
+      final gesture = await tester.startGesture(thumb);
+      await tester.pump();
+      await gesture.moveTo(thumb + const Offset(40, 0));
+      await tester.pump();
+      await gesture.moveTo(Offset(rect.right - 26, rect.center.dy));
+      await tester.pump();
+      expect(tester.widget<Slider>(slider).value, greaterThan(18));
+      await gesture.up();
+      await tester.pumpAndSettle();
+
+      expect(book.writes, hasLength(1));
+      expect(book.value!.fontSize, 18);
+      expect(tester.widget<Slider>(slider).value, 18);
+      expect(global.writes, isEmpty);
+      expect(find.textContaining('preferences unavailable'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    }),
+  );
+
+  testWidgets('iOS font accessibility steps preserve labels and save one unit', (
     tester,
   ) async {
-    final global = _TextReadingPreferencesRepository(
-      TextReadingPreferences.defaults,
-    );
-    final book = _BookPreferences()
-      ..value = TextReadingPreferences.defaults
-      ..fail = true;
-    final slider = await _openFontSizeSettings(tester, global, book);
-    final rect = tester.getRect(slider);
-    final gesture = await tester.startGesture(rect.center);
-    await tester.pump();
-    await gesture.moveTo(Offset(rect.right - 26, rect.center.dy));
-    await tester.pump();
-    expect(tester.widget<Slider>(slider).value, greaterThan(18));
-    await gesture.up();
-    await tester.pumpAndSettle();
+    final semantics = tester.ensureSemantics();
+    try {
+      final global = _TextReadingPreferencesRepository(
+        TextReadingPreferences.defaults,
+      );
+      final book = _BookPreferences()..value = TextReadingPreferences.defaults;
+      await _openFontSizeSettings(tester, global, book);
 
-    expect(book.writes, hasLength(1));
-    expect(book.value!.fontSize, 18);
-    expect(tester.widget<Slider>(slider).value, 18);
-    expect(global.writes, isEmpty);
-    expect(find.textContaining('preferences unavailable'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-  });
+      SemanticsNode fontControl(String label) {
+        final matches = <SemanticsNode>[];
+        final candidates = <String>[];
+        void visit(SemanticsNode node) {
+          final data = node.getSemanticsData();
+          if (data.flagsCollection.isSlider || data.label.contains(' pt')) {
+            candidates.add(
+              '${data.label} / ${data.value} / increase=${data.hasAction(SemanticsAction.increase)}',
+            );
+          }
+          if (data.label == label &&
+              data.hasAction(SemanticsAction.increase) &&
+              data.hasAction(SemanticsAction.decrease)) {
+            matches.add(node);
+          }
+          node.visitChildren((child) {
+            visit(child);
+            return true;
+          });
+        }
+
+        visit(
+          tester
+              .binding
+              .renderViews
+              .single
+              .owner!
+              .semanticsOwner!
+              .rootSemanticsNode!,
+        );
+        expect(matches, hasLength(1), reason: candidates.join('; '));
+        expect(
+          matches.single.getSemanticsData().flagsCollection.isSlider,
+          isTrue,
+        );
+        return matches.single;
+      }
+
+      final owner = tester.binding.renderViews.single.owner!.semanticsOwner!;
+      owner.performAction(fontControl('18 pt').id, SemanticsAction.increase);
+      await tester.pumpAndSettle();
+      expect(book.writes, hasLength(1));
+      expect(book.value!.fontSize, closeTo(19, .001));
+      owner.performAction(fontControl('19 pt').id, SemanticsAction.decrease);
+      await tester.pumpAndSettle();
+      expect(book.writes, hasLength(2));
+      expect(book.value!.fontSize, closeTo(18, .001));
+      expect(fontControl('18 pt').getSemanticsData().value, isNotEmpty);
+      expect(global.writes, isEmpty);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    } finally {
+      semantics.dispose();
+    }
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets(
     'failed text layout saves restore the previous choice and allow retry',

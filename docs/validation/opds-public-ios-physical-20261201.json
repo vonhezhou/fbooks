@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-01",
+  "status": "public_opds_download_and_cold_resume_passed_rendering_issue_found",
+  "scope": "iPhone12正式lib/main.dart独立Release包：空库配置、测试连接、五导航、100本列表与下一页、Alice搜索、单次EPUB下载、书库阅读与新PID恢复；C整项不勾完",
+  "evidenceRoot": "/private/tmp/fbooks-opds-ios-physical-20261201",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "screenshotSize": [
+      1170,
+      2532
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "package": "/private/tmp/fbooks-comic-ios-physical-20261201/FbooksComicPhysicalAcceptance.app",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "productInputs": 501,
+    "packageFiles": 160,
+    "inputsAndFrozenAppExactBeforeCodeFix": true,
+    "temporaryHostBoundary": "独立钥匙串、临时私有空分享队列、移除部署分享扩展；不访问原App Group，不计分享/发布验收"
+  },
+  "verificationPlan": {
+    "realContract": "真实公开源；成功路径为目录/分页/搜索/下载，错误路径见独立正式客户端HTML拒绝；OS触摸与SQLite/托管SHA/新PID正文像素交叉核对",
+    "unit": "本次真机发现的SVG JPEG枚举与BMP MIME别名缺口，新增3项本地夹具回归，均先红；不mock纯解析规则",
+    "notRepeated": "已通过的原生配置、连接和下载不重发来掩盖量具异常"
+  },
+  "source": {
+    "sources": [
+      {
+        "id": "opds:https://www.ebooksgratuits.com/opds/",
+        "kind": "opds",
+        "name": "ELG OPDS Physical 20261201",
+        "endpoint": "https://www.ebooksgratuits.com/opds/",
+        "created_at": 1796096565
+      }
+    ],
+    "bookCount": 0,
+    "credentialsFieldsLeftEmpty": true,
+    "enteredThroughNativeEditor": true
+  },
+  "observations": {
+    "rootNavigations": 5,
+    "page1First": "Peer Gynt",
+    "nextPageFirst": "Sous les déodars",
+    "paginationActualSwipes": 9,
+    "query": "Alice",
+    "searchResults": 3,
+    "selectedTitle": "Alice’s Adventures in Wonderland - Version originale anglaise",
+    "downloadRequestsIssued": 1,
+    "download": {
+      "bytes": 1601464,
+      "sha256": "840f966feef0288410374b61d93b99f238a2d618ac918a13b0b5b3c52f9d0e21",
+      "sameHostBaseline": true,
+      "publicationId": "8a49d0d6-8d65-4b81-862f-c870cbc0b112"
+    },
+    "downloadUI": "25-download-settled: 已下载/查看书库作品",
+    "reading": "26-library-detail→开始阅读，真实右侧触摸翻页，正文偏移605",
+    "recovery": {
+      "pidBefore": 1161,
+      "pidAfter": 1176,
+      "locator": {
+        "index": 2,
+        "offset": 0,
+        "paragraph": null,
+        "character": null,
+        "chapter": "epub:index_split_001.html#",
+        "version": 1,
+        "key": "epub:index_split_001.html#",
+        "revision": "9052-eb2d1f9-59423867",
+        "start": 605,
+        "end": 605
+      },
+      "locatorExact": true,
+      "rowsExact": {
+        "stored_publications": true,
+        "stored_library_sources": true,
+        "stored_publication_assets": true
+      },
+      "bodyRGBExact": true,
+      "bodyCrop": [
+        32,
+        190,
+        1135,
+        2320
+      ],
+      "physicalOffline": "未验证，未修改系统网络权限",
+      "knownRenderingIssue": "cover and BMP images show missing image placeholder"
+    },
+    "wirelessPermission": "两次系统alert均absent；未点击无线数据授权，未修改系统网络权限",
+    "preferences": "CoreDevice7000，未取得plist，不宣称完整偏好恢复"
+  },
+  "renderingIssue": {
+    "observed": "封面SVG及正文BMP为缺图占位，正文可读；不计完整显示通过",
+    "rootCauses": [
+      "LocalSvgImage比较format.name=jpeg，但image依赖实际枚举为jpg",
+      "epub_pro未分类image/x-ms-bmp，旧入口内联MIME白名单亦未接纳"
+    ],
+    "followup": "3项回归先红后绿、29项直接、分析/全量5390通过；修复包原始EPUB本地导入真机封面/白兔BMP显示及PID1200→1204完整位置1073/正文插图像素保持，详见opds-public-images-ios-physical-20261201.json。首轮缺图证据保留。",
+    "followupReport": "opds-public-images-ios-physical-20261201.json"
+  },
+  "retainedHarnessFailures": [
+    "管理来源行实际进入编辑器；30秒只读等待目录失败后取消，来源未重存，改走浏览卡片",
+    "原生typeText已成功输入Alice，旧元素因hint消失而stale；新source精确读回Alice，仅继续未执行搜索",
+    "下载观察30秒未等到阅读；后续65%仍在传输，最终已下载，不重发下载",
+    "首次冻结包manifest误指App.framework，FileNotFound；修正根目录后全部160项匹配，501项产品在此前已全部核对"
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 32308,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 32115,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeClassification": "主动SIGINT收尾，TEST EXECUTE INTERRUPTED；不称整套XCTest通过，诊断栈保留在wda-xcode.log"
+  },
+  "notVerified": [
+    "物理断网/OS无线拒绝",
+    "认证来源",
+    "平板实机与Android本轮",
+    "原应用私有库逐字节保持",
+    "分享/发布签名/性能/VoiceOver"
+  ],
+  "skillsAssessment": "使用dart-add-unit-test与dart-run-static-analysis；现有流程足够，无需新增技能。依赖文档仅补实际MIME别名事实，验收清单保留未完成边界。"
+}

@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-30",
+  "scope": "macOS eight text preference sliders with OS mouse events and isolated cold restoration",
+  "result": "eight slider samples, scope and canonical location/body restoration passed; full locator JSON equality not passed",
+  "verificationPlan": {
+    "businessRules": "retain existing slider save/failure unit and Widget coverage",
+    "nativeContract": "real OS CGEvent pointer down,20 drag moves at25ms,up; independent per-book scope, eight settings, next page and new process restoration",
+    "notRepeated": "product unchanged; no new unit cases or full suite; baseline analysis and5385 retained"
+  },
+  "provenance": {
+    "app": "/private/tmp/fbooks-desktop-slider-frame-20261129/FbooksDesktopSlidersAcceptance.app",
+    "appFiles": 88,
+    "sourceFiles": 417,
+    "allHashesMatch": true,
+    "baseline": "analysis and5385 full tests",
+    "reuse": "same frozen isolated bundle; no rebuild or product changes"
+  },
+  "device": {
+    "platform": "macOS",
+    "bundle": "com.github.vonhezhou.fbooks.desktopSlidersAcceptance",
+    "pids": [
+      32431,
+      33312
+    ],
+    "logicalWindow": [
+      800,
+      600
+    ],
+    "pixelRatio": 2,
+    "input": "system CGEvent mouse, not physical human hand",
+    "isolation": "only owned bundle window; guard bundle, executable provenance, unlocked session, actual foreground PID and nonzero800x600 bounds before each input",
+    "screenCapturePermissionRequested": false,
+    "renderSource": "read-only VM service to own Flutter RepaintBoundary, not OS screenshot; no application callbacks invoked"
+  },
+  "source": {
+    "sourceSha256": "8505cc48bc7e93ec4fb1bba1bb49576e7aef86cef50c783366a7fc7fe3c9cf89",
+    "managedFiles": [
+      {
+        "path": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.desktopSlidersAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.desktopSlidersAcceptance/fbooks/library/c55e2718-e468-42b4-b681-f599742b827f.txt",
+        "bytes": 30125,
+        "sha256": "8505cc48bc7e93ec4fb1bba1bb49576e7aef86cef50c783366a7fc7fe3c9cf89"
+      }
+    ],
+    "quickCheck": "ok",
+    "canonicalColdLocatorExact": true,
+    "fullLocatorJsonExact": false,
+    "locatorDifference": {
+      "character": [
+        0,
+        1
+      ]
+    },
+    "sameColdPreferences": true,
+    "sameBookId": true,
+    "ownedPid": 33312
+  },
+  "sliders": [
+    {
+      "field": "fontSize",
+      "before": 18,
+      "after": 24,
+      "dragLog": "14-font-drag.log"
+    },
+    {
+      "field": "lineHeight",
+      "before": 1.7,
+      "after": 1.9,
+      "dragLog": "15-line-drag.log"
+    },
+    {
+      "field": "paragraphSpacing",
+      "before": 0,
+      "after": 16,
+      "dragLog": "16-paragraph-drag.log"
+    },
+    {
+      "field": "firstLineIndent",
+      "before": 0,
+      "after": 2,
+      "dragLog": "17-indent-drag.log"
+    },
+    {
+      "field": "letterSpacing",
+      "before": 0,
+      "after": 1.5,
+      "dragLog": "21-letter-drag.log"
+    },
+    {
+      "field": "topPadding",
+      "before": 16,
+      "after": 48,
+      "dragLog": "22-top-drag.log"
+    },
+    {
+      "field": "bottomPadding",
+      "before": 8,
+      "after": 32,
+      "dragLog": "23-bottom-drag.log"
+    },
+    {
+      "field": "horizontalPadding",
+      "before": 24,
+      "after": 40,
+      "dragLog": "24-horizontal-drag.log"
+    }
+  ],
+  "accepted": [
+    "eight visible values and per-book JSON match final requested samples; unchanged global preferences",
+    "both new-process upper and lower settings views display restored values; exactly one book, same ID",
+    "actual next-page mouse click before restart, canonical text-range key/revision/start/end and offset/index/paragraph/chapter fields and progression retained",
+    "body crop RGB exact across cold restart",
+    "book-only switch formally turned off; later read-only file confirms book preference removed, global still empty",
+    "source and managed TXT hashes exact; old10 books/progress/collections/membership and app preferences preserved"
+  ],
+  "locator": {
+    "before": {
+      "index": 0,
+      "offset": 494,
+      "paragraph": 3,
+      "character": 0,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "25223-c2b7f49e-b46400fa",
+      "start": 275,
+      "end": 275
+    },
+    "settledAfter": {
+      "index": 0,
+      "offset": 494,
+      "paragraph": 3,
+      "character": 1,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "25223-c2b7f49e-b46400fa",
+      "start": 275,
+      "end": 275
+    },
+    "canonicalFieldsExact": true,
+    "fullJsonExact": false,
+    "differentHint": {
+      "character": [
+        0,
+        1
+      ]
+    },
+    "mappingProbe": {
+      "leadingCodeUnit": 65532,
+      "normalizedOffsetAtRaw0": 0,
+      "normalizedOffsetAtRaw1": 0,
+      "restoredRawOffset": 1,
+      "interpretation": "layout placeholder is ignored by canonical coordinates; restoration skips it"
+    },
+    "codeEvidence": [
+      "lib/features/reader/presentation/flow_reader_page.dart:_indentSpan/_typesetText",
+      "lib/features/reader/presentation/flow_content_viewport.dart:_layout restore from textRange",
+      "lib/application/reader/flow_text_index.dart:_isIgnored/paragraphOffset"
+    ],
+    "pixelComparison": {
+      "crop": [
+        80,
+        140,
+        1520,
+        1080
+      ],
+      "rgbEqual": true,
+      "differenceBox": null
+    }
+  },
+  "retainedFailures": [
+    {
+      "phase": "03/05 pointer clicks",
+      "classification": "native input tooling; expected toolbar not yet evidenced",
+      "observation": "initial default-source clicks did not demonstrate toolbar; targeted-PID diagnostic later produced text selection; window origins changed during preflight",
+      "resolution": "do not count these as passed interactions; private event source, empty modifiers, explicit cursor positioning, current native bounds and frontmost PID guards used for successful setting/slider actions; no definitive cause assigned to initial events"
+    },
+    {
+      "phase": "11/18/19 scrolling",
+      "classification": "native input tooling",
+      "observation": "some synthetic wheel/scrollbar operations did not move the panel",
+      "resolution": "explicit mouseMoved plus continuous point delta at current window coordinates produced expected upper/lower settings views; failed attempts retained"
+    },
+    {
+      "phase": "preference baseline",
+      "classification": "temporary evidence tooling",
+      "observation": "before first save target preferences plist absent; later enumeration encountered nonexistent com.apple.security.plist link",
+      "resolution": "record initial absence; read only exact application plist; failed font helper was not compiled and sent no drag"
+    },
+    {
+      "phase": "15 lineHeight assertion",
+      "classification": "temporary evidence tooling",
+      "observation": "1.9000000000000001 compared exactly to1.9",
+      "resolution": "absolute1e-12 floating comparison, no relative tolerance; read-only confirmation, no second drag"
+    },
+    {
+      "phase": "17/22/24/36 preference file snapshot",
+      "classification": "observation timing",
+      "observation": "0.5s disk snapshot retained old value while own-render UI already showed changed value; scope clear similarly delayed",
+      "resolution": "retain short snapshot; later read-only confirmation and new OS process preference/render restoration; no increased observation deadline and no duplicate drag/toggle"
+    },
+    {
+      "phase": "final full locator comparison",
+      "classification": "overbroad evidence assertion; documented layout mapping",
+      "observation": "29 immediate JSON unchanged, but settled30/34 character hint0->1; cleanup guard stopped before signal/delete",
+      "resolution": "leading indentation WidgetSpan U+FFFC is ignored by canonical coordinates; paragraphOffset restores after placeholder. Independent mapping probe confirms raw0/raw1 both canonical0; preserve full difference, do not claim full JSON equality. Canonical range and all other locator fields/progression and RGB body crop equal."
+    }
+  ],
+  "cleanup": {
+    "stored_publications": true,
+    "stored_reading_progresses": true,
+    "stored_book_collections": true,
+    "stored_collection_publications": true,
+    "quickCheck": "ok",
+    "appPreferencesExact": true,
+    "originalBooks": 10,
+    "ownedPidsStopped": [
+      32431,
+      33312
+    ],
+    "isolatedSupportRemoved": true,
+    "isolatedDatabaseRemoved": true,
+    "removedDatabaseFiles": [
+      "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.desktopSlidersAcceptance/Data/Documents/fbooks.sqlite"
+    ],
+    "bookOverrideClearedViaUI": true,
+    "globalPreferencesEmpty": true,
+    "originalSourceRetainedAsEvidence": true,
+    "isolatedContainerShellRetained": true
+  },
+  "validation": {
+    "sourceManifestCount": 417,
+    "allCurrentInputsMatch": true,
+    "appManifestCount": 88,
+    "appFrozenHashesVerifiedBeforeLaunch": true,
+    "nativeScope": "eight sampled slider gestures, not all values/formats/window sizes",
+    "baseline": "analysis and5385 tests already passed; product unchanged, no repeat",
+    "mappingProbe": "pure Dart production function probe passed"
+  },
+  "limitations": [
+    "only generated TXT,800x600 logical macOS window and eight sampled values; not EPUB/all values/all desktop sizes or VoiceOver",
+    "own-render visual checks do not prove complete OS compositing or screen recording",
+    "full locator JSON equality not met because derived character hint changed; canonical location and same RGB explicitly separate",
+    "short disk snapshot deadline was insufficient for some values; no bounded persistence latency guarantee"
+  ],
+  "documentationAssessment": "同步清单/路线图/架构；新增经验区分首行缩进占位的规范坐标和布局辅助坐标，并保留已生效动作只读接续原则。无需新增或修改技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-desktop-sliders-native-20261130",
+    "manifest": "manifest.json",
+    "files": 212,
+    "sha256": "c4377b826c63dbe3c910715fc09ea7306a04078071299f76e4695258a3cdd7ca",
+    "imageMetrics": "image-metrics.json",
+    "keyFiles": [
+      "25-all-sliders-observed.json",
+      "28-before-cold-observed.json",
+      "30-cold-settled-observed.json",
+      "33-cold-upper.png",
+      "34-cold-lower.png",
+      "37-cleared-confirm-observed.json",
+      "cleanup.json",
+      "indent-locator-mapping.json"
+    ]
+  }
+}

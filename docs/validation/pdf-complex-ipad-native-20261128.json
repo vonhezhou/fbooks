@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-28",
+  "scope": "iPad公开九页复杂PDF范围批注、原生页码输入与离线恢复",
+  "status": "受控业务通过；普通软键盘按键可见性前提未满足，WDA收尾失败另列",
+  "verificationPlan": {
+    "unit": "无新增产品修改；417输入与Android修复已通过52模块、分析、全量5379项一致，不重复测试",
+    "native": "公开九页原件正式导入、单词范围/全选、原生字段真实输入9与newline、视口恢复、来源停止后新进程记录/定位/文件恢复",
+    "notCovered": "普通软键盘按钮点击及视觉、复杂PDF手柄跨栏/跨页、真机、无障碍与其他布局"
+  },
+  "device": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "physical": false,
+    "points": [
+      820,
+      1180
+    ],
+    "pixels": [
+      1640,
+      2360
+    ],
+    "excludedIPhoneNotUsed": true,
+    "otherBootedSimulatorUntouched": true
+  },
+  "product": {
+    "inputCount": 417,
+    "inputManifest": "product-inputs.json",
+    "currentInputsMatch": true,
+    "appFiles": 216,
+    "appFileManifest": "final-app-manifest.json",
+    "appManifestSha256": "abc0cb4a8ab9305e7ede3b5be2a52176e64e94b0067ef47952884a9bffd65bde",
+    "allAppFilesMatch": true,
+    "packaging": {
+      "originalBuildBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "installedCopyBundle": "com.github.vonhezhou.fbooks.mansouCancelAcceptance",
+      "adHocSignatureVerified": true,
+      "originalAppNeverInstalled": true,
+      "files": 216,
+      "extensionBundle": "com.github.vonhezhou.fbooks.mansouCancelAcceptance.ShareExtension",
+      "initialInstallFailed": "IXErrorDomain 2 Mismatched bundle IDs: extension prefix had not been changed",
+      "initialInstallEvidence": "install-diagnostic.log"
+    },
+    "noNewProductChanges": true,
+    "testEvidence": "pdf-complex-android-native-20261128.json"
+  },
+  "source": {
+    "provenance": "/private/tmp/fbooks-pdf-complex-source-20261128/provenance.json",
+    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+    "title": "Deep Residual Learning for Image Recognition",
+    "pages": 9,
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "features": [
+      "双栏",
+      "公式",
+      "图表",
+      "脚注",
+      "参考文献"
+    ],
+    "textLayerBoundary": "保留软连字符控制值与隐藏页码；规范引文匹配不代表语义去连字符或所有版面阅读顺序完善"
+  },
+  "word": {
+    "record": {
+      "id": "42f39ca6-b8dc-495a-8800-798e6a7959de",
+      "publication_id": "211ccea7-009a-4c6b-9f2b-fe28ed4f1eec",
+      "locator_type": "pdf-text-range",
+      "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":169,\"end\":175,\"version\":1}]}",
+      "quote": "Deeper",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1795874450,
+      "updated_at": 1795874450
+    },
+    "exactRangeAndQuote": true
+  },
+  "selectAll": {
+    "recordId": "7a288930-649b-40b9-b044-730048255a5a",
+    "ranges": [
+      {
+        "page": 1,
+        "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+        "start": 0,
+        "end": 4240,
+        "version": 1
+      },
+      {
+        "page": 2,
+        "revision": "6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e",
+        "start": 0,
+        "end": 5441,
+        "version": 1
+      },
+      {
+        "page": 3,
+        "revision": "1c973c78824d11926478944b738059eeb069fd3c1db455a36482b0e1bac69d48",
+        "start": 0,
+        "end": 5389,
+        "version": 1
+      },
+      {
+        "page": 4,
+        "revision": "47c70d7e5c8b1678204ce7464d8ba5fe29fa543caaf8150b69ff4fdbfe5dd8e4",
+        "start": 0,
+        "end": 4558,
+        "version": 1
+      },
+      {
+        "page": 5,
+        "revision": "6dc3ce95355e4014fcc2f398e68b7efcf6161de1c3c0155ded5db931a72723ca",
+        "start": 0,
+        "end": 3873,
+        "version": 1
+      },
+      {
+        "page": 6,
+        "revision": "03f00e4f24c66e2c936a5e5cf84ca99fcba1a083dbfd4a5acc1e7b2e44d000d3",
+        "start": 0,
+        "end": 4551,
+        "version": 1
+      },
+      {
+        "page": 7,
+        "revision": "d82e988aa03bcfb1e3b345107dae7128cc9726ffab8616cd9a2cdf85bcfdcbee",
+        "start": 0,
+        "end": 5076,
+        "version": 1
+      },
+      {
+        "page": 8,
+        "revision": "7c53ae51c2296cd35c4cc8e96669e5bef1d30b2d5907398c97e8809cd4d411b6",
+        "start": 0,
+        "end": 4357,
+        "version": 1
+      },
+      {
+        "page": 9,
+        "revision": "19685ea4f3ea5e6261ca8f96d51fe05f7c555fed813cd6aaeda1aa657b9e7c29",
+        "start": 0,
+        "end": 6259,
+        "version": 1
+      }
+    ],
+    "rangesMatchAllNine": true,
+    "quoteMatches": true,
+    "quoteLengthUtf16": 43752,
+    "quoteSha256": "9043ce19ab85f43407ec15c8d8ec4b0610d2663f823e95fe80079849173c0292",
+    "wordFullRecordUnchanged": true,
+    "completeRecordEvidence": "11-all-contract.json"
+  },
+  "navigation": {
+    "actualInput": 9,
+    "finalInput": 9,
+    "savedPage": 9,
+    "viewportBottomFieldYBefore": 984.0,
+    "viewportBottomFieldYAfter": 1104.0,
+    "keyboardNodeVisible": false,
+    "submission": "WDA native newline",
+    "completeAnnotationRowsIdentical": true
+  },
+  "keyboardBoundary": {
+    "actualInput": "9",
+    "keyboardNodeVisible": false,
+    "visual": "14-keyboard.webp: focused field, viewport reduced by120pt; lower region blank, no ordinary soft keys",
+    "originalScriptStoppedBeforeSubmit": true,
+    "classification": "native acceptance precondition unavailable",
+    "continuation": "submit the same already entered9 using WDA native newline; no typing or navigation repeated"
+  },
+  "offlineRestore": {
+    "oldPid": 46968,
+    "newPid": 47436,
+    "records": 2,
+    "fullAnnotationRowsIdentical": true,
+    "sourceAndAssetRowsIdentical": true,
+    "pageNineProgressRestored": true,
+    "flutterPreferencesIdentical": true,
+    "flutterPreferences": {},
+    "managedFilesSha256": {
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/779CEEC8-758A-45C3-86C8-1766EA375EB2/Library/Application Support/fbooks/library/94549b61-f224-4335-b0a4-f7f901e824e6.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/779CEEC8-758A-45C3-86C8-1766EA375EB2/Library/Application Support/fbooks/library/8ec78570-b7a0-484e-8ca3-01f58bc1383a.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+    },
+    "sourceStoppedPid": 46688
+  },
+  "visual": {
+    "word": "07-word-crop.webp仅Deeper选中",
+    "lastPage": "19-restored.webp两栏参考文献与778页脚高亮可见，既有末页提示独立保留；仅首末页抽样",
+    "restored": {
+      "crop": [
+        150,
+        650,
+        1490,
+        2040
+      ],
+      "mode": "RGB",
+      "same": true,
+      "originalPixels": [
+        1640,
+        2360
+      ],
+      "originalBytes": 1398064,
+      "optimizedPixels": [
+        1112,
+        1600
+      ],
+      "optimizedBytes": 203300
+    },
+    "allNinePagesVisuallyReviewed": false
+  },
+  "cleanup": {
+    "testBundleUninstalled": true,
+    "allTestDataRemoved": true,
+    "originalContainerUnchanged": true,
+    "originalFilesUnchanged": 34,
+    "archiveMembers": 11,
+    "archiveFiles": [
+      {
+        "path": "Documents/fbooks.sqlite",
+        "bytes": 155648,
+        "sha256": "388355bf75f2eac22ae5c077893fcc963876cb31d30f3ef7a92e4af1b831a25e"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/8ec78570-b7a0-484e-8ca3-01f58bc1383a.png",
+        "bytes": 88311,
+        "sha256": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/94549b61-f224-4335-b0a4-f7f901e824e6.pdf",
+        "bytes": 603123,
+        "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+      },
+      {
+        "path": "Library/Application Support/system-open-native-20261127-01/state.json",
+        "bytes": 1202,
+        "sha256": "ae711e182e31cbf0d9e9c7bebd9be9c2a5ab01f7c1b02bb880d144788149ad76"
+      }
+    ],
+    "archiveBytes": 870400,
+    "quickCheck": "ok",
+    "archiveDatabaseRowsIdentical": true,
+    "archiveAnnotationCount": 2,
+    "simulatorShutdown": true,
+    "runnerTerminationPid": 46643,
+    "wdaExitCode": 73,
+    "shutdownAfterDriverExited": true
+  },
+  "sourceExitCode": 130,
+  "wdaExitCode": 73,
+  "retainedFailures": [
+    {
+      "failure": "独立App修改主包后分享扩展仍带原前缀，安装IXErrorDomain2拒绝",
+      "classification": "验收包装错误",
+      "evidence": "setup.log与install-diagnostic.log",
+      "resolution": "未安装原包；临时扩展同步独立前缀、重新签名并验证后安装，原书库34文件不变"
+    },
+    {
+      "failure": "默认Python无PIL的多余导入检查失败",
+      "classification": "量具环境错误",
+      "resolution": "使用已知bundled Python3.12完成裁剪压缩，未先上传原图"
+    },
+    {
+      "failure": "页码9已输入但Keyboard原生节点不存在，下部截图无普通软键",
+      "classification": "验收前提未满足",
+      "evidence": "verify-navigation.log与14-keyboard.webp",
+      "resolution": "停止在提交前，保留限制；仅接续一次WDA newline，同输入9未重复。输入框y984→1104恢复120pt，不能据此声明普通软键盘视觉或按钮点击通过"
+    },
+    {
+      "failure": "全默认偏好文件不存在导致读取失败",
+      "classification": "验收默认状态假设错误",
+      "evidence": "restart.log",
+      "resolution": "失败在停止来源/应用之前；缺文件按默认空偏好处理，仅接续未执行冷启动，见restart-default-prefs.log"
+    },
+    {
+      "failure": "SIGINT后xcresult日志等待30秒失败，驱动退出73",
+      "classification": "驱动收尾环境问题",
+      "evidence": "wda.log",
+      "resolution": "模拟器仍运行时等待驱动终态，之后才关闭；不称XCTest整套通过"
+    }
+  ],
+  "limitations": [
+    "普通软键盘可见性前提未满足，保留未验；仅本次原生字段/输入提交与120pt视口恢复通过",
+    "全选不能替代复杂PDF手柄跨栏/跨页，首末页不替代九页精细视觉",
+    "双页横向边缘、真机、无障碍及其他复杂PDF另验，C整项保持未完成"
+  ],
+  "documentationAssessment": "同步清单/架构/路线图与现有包装、默认偏好、原生证据边界经验；无需新增技能",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-complex-ipad-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 90,
+    "sha256": "600a8d2c8077ed0ec691b5145cb89e5ac90df1e3d8a612742374333f2ad14d85"
+  }
+}

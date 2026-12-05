@@ -22,6 +22,45 @@ void main() {
 
   tearDown(() => database.close());
 
+  test('importing books retains the existing source creation time', () async {
+    final createdAt = DateTime(2020, 1, 2);
+    await database
+        .into(database.storedLibrarySources)
+        .insert(
+          StoredLibrarySourcesCompanion.insert(
+            id: 'mansou:example',
+            kind: LibrarySourceKind.mansou.name,
+            name: 'Original server',
+            createdAt: createdAt,
+          ),
+        );
+    final source = LibrarySource(
+      id: 'mansou:example',
+      kind: LibrarySourceKind.mansou,
+      name: 'Current server',
+      endpoint: Uri.parse('https://books.example.org/'),
+    );
+
+    for (final id in ['first-book', 'second-book']) {
+      await publicationRepository.save(
+        Publication(
+          id: id,
+          source: source,
+          title: id,
+          format: PublicationFormat.epub,
+        ),
+      );
+    }
+
+    final stored = await database
+        .select(database.storedLibrarySources)
+        .getSingle();
+    expect(stored.createdAt, createdAt);
+    expect(stored.name, source.name);
+    expect(stored.endpoint, source.endpoint.toString());
+    expect(await publicationRepository.listPublications(), hasLength(2));
+  });
+
   test(
     'merged books can share a content identity without breaking lookup',
     () async {

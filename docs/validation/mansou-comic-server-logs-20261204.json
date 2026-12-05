@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-04",
+  "status": "server_failure_confirmed_root_cause_not_available_in_logs",
+  "scope": "Mansou既有漫画请求500及旧任务CBZ409，只读日志定位，不重新请求上游",
+  "evidenceRoot": "/private/tmp/fbooks-mansou-comic-diagnostic-20261204",
+  "container": {
+    "id": "22682a19bed9e79a99a888cbc8112f4b21ccaf06febc8cab1ca6441b84e9c3e3",
+    "image": "sha256:470dd6f837cb3421d1000a0658719c7b9fdd84e733f112d3023a99c23f8d843f",
+    "running": true,
+    "startedAt": "2026-11-27T08:38:17.739669615Z",
+    "logDriver": "json-file"
+  },
+  "logs": {
+    "boundedTailLines": 3000,
+    "sanitizedEvidence": "03-matching-log-lines.json",
+    "rawPrivateLogKeptOutsideRepository": true,
+    "originalExceptionsOrStackNotPresentInMatchedRequestLogs": true
+  },
+  "requests": [
+    {
+      "requestId": "req-f36",
+      "method": "GET",
+      "url": "/api/v1/comics/copy_manga/jiqimao",
+      "errorCode": "PLUGIN_SOURCE_ERROR",
+      "status": 500,
+      "responseTimeMs": 3910.0530738830566,
+      "underlyingExceptionLogged": false
+    },
+    {
+      "requestId": "req-f71",
+      "method": "GET",
+      "url": "/api/v1/comics/copy_manga/genlock",
+      "errorCode": "PLUGIN_SOURCE_ERROR",
+      "status": 500,
+      "responseTimeMs": 7669.869086265564,
+      "underlyingExceptionLogged": false
+    },
+    {
+      "requestId": "req-f72",
+      "method": "GET",
+      "url": "/api/v1/downloads/5575a32d-3a0e-4fd5-9afc-cfb59e4f61d8/cbz",
+      "errorCode": "DOWNLOAD_NOT_COMPLETED",
+      "status": 409,
+      "responseTimeMs": 2.1313209533691406,
+      "underlyingExceptionLogged": false
+    }
+  ],
+  "interpretation": {
+    "confirmed": "req-f36/req-f71详情错误由现有共享服务返回PLUGIN_SOURCE_ERROR；不是仅客户端超时。req-f72为单独DOWNLOAD_NOT_COMPLETED/409，不能混作详情错误。",
+    "unconfirmed": [
+      "插件解析错误",
+      "上游响应或认证/反爬变化",
+      "网络错误",
+      "服务端错误转换是否隐藏原始cause"
+    ]
+  },
+  "sourceInspection": {
+    "attempted": true,
+    "executed": false,
+    "approval": "automatic review rejected reading/exporting internal runtime/plugin source without explicit source/destination authorization; user confirmation requested",
+    "plannedDestination": "/private/tmp/fbooks-mansou-comic-diagnostic-20261204",
+    "noWorkaroundUsed": true
+  },
+  "changes": {
+    "HTTPRequestsToFailedUpstream": 0,
+    "pluginChanges": 0,
+    "configurationWrites": 0,
+    "downloadWrites": 0,
+    "serviceRestart": false,
+    "newContainersOrVolumes": false
+  },
+  "tests": "没有产品改动；仅读取现有日志及列出运行目录，不重复分析或5475项基线",
+  "documentationAndSkillAssessment": "补充服务端错误证据与未定因边界；不新增技能，既有外部来源故障与权限规则适用。"
+}

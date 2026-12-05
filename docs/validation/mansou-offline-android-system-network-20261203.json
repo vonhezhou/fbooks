@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-03",
+  "status": "controlled_android_simulator_system_offline_reopen_passed",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-offline-android-20261203",
+  "prerequisiteEvidenceDirectory": "/private/tmp/fbooks-live-source-recheck-current-20261203",
+  "scope": "真实 Mansou 既有完成任务经正式 main 导入，再在专属 Android 模拟器关闭系统网络并冷启动书库续读。无产品代码、依赖版本或服务器配置改动。",
+  "verificationPlan": {
+    "mockUnit": "本轮不改业务逻辑，沿用已覆盖 HTTP 失败/取消、下载导入事务与文件清理的现有测试，不新增镜像实现用例。",
+    "realContract": "现有服务健康、准确小说章预览、目标完成任务 EPUB 与托管字节核对；前后任务完整 JSON 和来源核心配置保持。错误契约沿用已有 404/取消记录，不遍历全部分支。",
+    "native": "新 AVD/空库，正式来源配置/任务导入/详情阅读/目录第二章/第8页，系统 Wi-Fi与移动数据关闭、飞行模式开启，OS无默认网络且服务器ping不可达，新PID正式73%书卡重开。",
+    "notVerified": "仅Android16手机尺寸模拟器；不代替真机、平板、中文逐键输入、新服务器任务创建/取消、漫画上游可用性或所有格式离线。未在本轮执行在线小说UI取章。"
+  },
+  "prerequisites": {
+    "iPhone12": "当前 devicectl unavailable，既有重连/解锁问题待答；未安装包或新驱动。",
+    "androidPhysical": "ADB已连接但keyguardShowing=true，USB安装重试许可未确认；只读核对，不重试安装。XR继续排除。",
+    "ssh": "只读SSH被publickey/password认证拒绝，未修改认证；从既有证据核实同一来源HTTP地址后直接执行只读契约。",
+    "comic": {
+      "http": 500,
+      "errorCode": "PLUGIN_SOURCE_ERROR",
+      "requestId": "req-d6p",
+      "nativeComicReadAttempted": false
+    },
+    "novelPreview": {
+      "http": 200,
+      "elapsedSeconds": 17.951364994049072,
+      "deadlineSeconds": 20,
+      "title": "第一章陨落的天才",
+      "contentCharacters": 969,
+      "sha256": "402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e",
+      "priorTimeoutStillRetained": true
+    }
+  },
+  "artifact": {
+    "formalMain": true,
+    "platform": "new Android 16/API36 arm64 AVD, 1080×2400, phone size",
+    "dedicatedAVD": "FbooksMansouOffline20261203",
+    "serial": "emulator-5556",
+    "debugOnly": true,
+    "installedAPKBytes": 209413331,
+    "sha256": "9688bdf702e08ae75acd8c3c36790fec263daa76b055ea474bdcea05c8a52c0e",
+    "matchesLocalBuiltAPK": true,
+    "productInputFilesUnchanged": 508,
+    "build": "初次依赖解析失败：当前配置镜像缺少同一固定引擎 arm64_v8a_debug/flutter_embedding_debug。官方 Maven 两个同版本 POM 均200后，仅本次命令覆盖FLUTTER_STORAGE_BASE_URL为官方仓库，构建通过；不改仓库配置或依赖版本，不使用旧APK。"
+  },
+  "import": {
+    "serverTaskId": "8557a1a7-2e07-43bc-960e-3dfb9ebfdd2c",
+    "serverBytes": 10251,
+    "managedBytes": 10251,
+    "sha256": "7303ce757750bd7829bddde99ea55c00653f077e498fff1c1d6e99f748cea11b",
+    "sourceRowsExact": true,
+    "publicationCount": 1,
+    "noPartialFiles": true,
+    "dbQuickCheck": "ok"
+  },
+  "accepted": [
+    "正式Browse→Manage source→Add source→Mansou，本机唯一名称与URL通过真实原生输入读回，Token留空。",
+    "正式下载页只选择准确《凡人修仙传》卡片下Import EPUB，单次导入显示View imported book；未选择另外两项任务。",
+    "来源created_at及整行保持、仅一本书、托管EPUB与真实服务端10251字节逐字节相等、无.part。",
+    "正式详情Start reading、目录准确第二章与一次Next page，从第7页到第8页；完整text-range index1/start391/end391，比例0.7334859175039655。",
+    "在线PID停止后，专属模拟器Wi-Fi和移动数据关闭、飞行模式开启；即时旧默认网络100保留，稳定后Active default network:none，服务器ping退出2。",
+    "新PID书库12表精确恢复，正式书卡显示73%/Downloaded；点击后仍是第二章。",
+    "第二章1988字整章语义完全相同，不将语义加载称为整章同时绘制；正文原分辨率RGB裁剪精确。",
+    "重开完整locator/比例、偏好、书籍/来源/资产等九表精确；旧会话精确，仅正常新增一条本书阅读会话，正式Close后定位保持。",
+    "恢复专属模拟器原始网络开关并确认重新出现默认网络；服务器3任务完整JSON及来源核心配置保持。",
+    "安装APK精确SHA匹配本地候选，508输入全程保持；正常关闭后卸载自有包，模拟器进程exit0，确认ADB中无该实例后删除专属AVD。"
+  ],
+  "coldLibrary": {
+    "beforePID": "4283",
+    "afterPID": "6193",
+    "all12TablesExact": true,
+    "quickCheck": "ok",
+    "readingProgress": [
+      {
+        "publication_id": "6d71a332-bd0d-5a4e-a497-c01871d1a904",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter-2.xhtml#\",\"version\":1,\"key\":\"epub:chapter-2.xhtml#\",\"revision\":\"1942-5d54a32d-ee11b213\",\"start\":391,\"end\":391}",
+        "progression": 0.7334859175039655,
+        "updated_at": 1796276504
+      }
+    ]
+  },
+  "offlineReopen": {
+    "fullLocatorAndProgressionExact": true,
+    "locator": {
+      "index": 1,
+      "offset": 0,
+      "paragraph": null,
+      "character": null,
+      "chapter": "epub:chapter-2.xhtml#",
+      "version": 1,
+      "key": "epub:chapter-2.xhtml#",
+      "revision": "1942-5d54a32d-ee11b213",
+      "start": 391,
+      "end": 391
+    },
+    "locatorType": "text-range",
+    "progression": 0.7334859175039655,
+    "exactTablesExceptReadingClockProgressTimestamp": [
+      "stored_library_sources",
+      "stored_publications",
+      "stored_reading_bookmarks",
+      "stored_reading_annotations",
+      "stored_publication_assets",
+      "stored_book_collections",
+      "stored_collection_publications",
+      "stored_backup_restores",
+      "stored_audio_tracks"
+    ],
+    "exactPreferences": true,
+    "oneExpectedNewReadingSession": true,
+    "oldSessionsExact": true,
+    "managedSHA256Exact": true,
+    "noPartialFiles": true,
+    "quickCheck": "ok"
+  },
+  "visual": {
+    "originalDimensions": [
+      [
+        1080,
+        2400
+      ],
+      [
+        1080,
+        2400
+      ]
+    ],
+    "bodyCrop": [
+      60,
+      320,
+      1020,
+      2000
+    ],
+    "bodyRGBSHA256": [
+      "3cd9456b0bbdec560782241fa3f762c55491069ba833b54aa7b73cfe29201d9b",
+      "3cd9456b0bbdec560782241fa3f762c55491069ba833b54aa7b73cfe29201d9b"
+    ],
+    "bodyRGBExact": true,
+    "50-online": {
+      "originalBytes": 372651,
+      "previewDimensions": [
+        720,
+        1600
+      ],
+      "previewBytes": 87494
+    },
+    "60-offline": {
+      "originalBytes": 361635,
+      "previewDimensions": [
+        720,
+        1600
+      ],
+      "previewBytes": 89892
+    }
+  },
+  "networkRestoration": {
+    "before": {
+      "wifi": "1",
+      "airplane": "0",
+      "data": "1"
+    },
+    "after": {
+      "wifi": "1",
+      "airplane": "0",
+      "data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: 102"
+    ]
+  },
+  "serverPreservation": {
+    "allTaskJSONExact": true,
+    "comicTasks": 1,
+    "novelTasks": 2,
+    "sourceConfigurationExceptHealthQualityExact": true,
+    "serverWrites": false
+  },
+  "cleanup": {
+    "ownPackageUninstalled": true,
+    "ownedEmulatorSessionExitCode": 0,
+    "ownedEmulatorNotInAdbDevices": true,
+    "ownAVDDeleted": true,
+    "ownNetworkRestoredBeforeShutdown": true,
+    "physicalDeviceInstallAttempted": false,
+    "sharedEmulatorInputOrInstallSent": false,
+    "originalUserDataRead": false
+  },
+  "retainedFailures": [
+    {
+      "case": "SDK引擎镜像缺失",
+      "classification": "构建环境问题",
+      "log": "/private/tmp/fbooks-mansou-offline-apk-build.log",
+      "resolution": "同版本官方仓库可用，单命令环境覆盖后构建通过。"
+    },
+    {
+      "case": "首次保存按钮输入后编辑器仍在",
+      "classification": "原生输入未生效，具体原因未定",
+      "resolution": "保留首次输入和键盘几何截图；只读SQLite确认来源数0，未重发字段，稳定后准确Save点击完成保存。不能把首次点击视为成功提交。"
+    },
+    {
+      "case": "点击来源行打开编辑器",
+      "classification": "量具入口预期错误",
+      "resolution": "实际为Edit server，正式Cancel后由行内菜单Downloads接续，无配置更改。"
+    },
+    {
+      "case": "只读快照量具要求已停止应用仍在前台",
+      "classification": "量具守卫范围错误",
+      "resolution": "保留失败，输入继续要求前台守卫；停止后的只读归档仅核专属AVD。后续用pidof退出1且无PID明确验证已停止。"
+    },
+    {
+      "case": "已不存在databases目录的ls命令",
+      "classification": "量具路径假设错误",
+      "resolution": "读取实际应用目录，SQLite位于app_flutter/fbooks.sqlite；归档不包含Flutter大体积代码资产。"
+    },
+    {
+      "case": "开书/新路由过渡仅根节点与网络即时旧状态",
+      "classification": "过渡快照，不判断持久失败",
+      "resolution": "保留即时数据，只读核稳定状态，不重复点击开书/关闭网络。"
+    }
+  ],
+  "validation": {
+    "productCodeChanged": false,
+    "dependencyVersionsChanged": false,
+    "nativeContractPassed": true,
+    "apkBuildPassed": true,
+    "unitTestsRerun": false,
+    "fullTestsRerun": false,
+    "previousWorkspaceFullTestBaseline": 5462,
+    "commitOrPushPerformed": false
+  },
+  "remaining": [
+    "iPhone12真机在线取章、Android真机安装许可与对应功能、平板实机。",
+    "漫画仍500/PLUGIN_SOURCE_ERROR；真实Audiobookshelf/认证部署/漫画测试源沿用户既有环境决定等待，不重复询问。",
+    "本专项不完成C整项，也不提前新格式/插件/长期省电/外设等延期工作。"
+  ],
+  "documentationAndSkillAssessment": "新增本专项验收记录并更新架构、路线图、清单；原失败与历史报告保持。复用现有原生输入/状态核实规则，无需新增或修改技能。",
+  "evidenceSHA256": {
+    "47-next-page-input.json": "86faffe2d6f622cbec6889952f94c76cd7f3bf90455a55536484f9c58f5a09d4",
+    "36-start-reading-input.json": "7e7a063cf67e9a93b15552b12de3cad3dba1c399d1a67e42b8c3602a87a4610e",
+    "46-second-chapter.xml": "e9a9956a960c2f48a837f9a4e77861cba630724680d88c094b3384d7c941f4cc",
+    "flutter_embedding_debug.pom": "c23c23f58e2342076114b02d538da0f4ded875c8f18a85b99782d7686cd2e5dc",
+    "62-close-guard.xml": "f598740fee1db0dc0232bfd5e40edb8b6d6218f973b94551a85e7e5d816c645c",
+    "26-source-menu-input.json": "f2bfb3afd56970a59eacd63f96a3cf88b21ff85a162366cbe0500557080267ee",
+    "28-downloads-before.xml": "1f454454f5934b4c1eb247609c4a477bb2bafece4c81fbfcdd79bcfb10a18168",
+    "novels-sources-after-private.json": "e5d0d23ce018e349895a9337c20998237c6ae10335b1eceaea0915c6ee11c852",
+    "34-view-import-input.json": "dbe991fcb8eca3c8cd687112c1716713efa758367b57b388d6f1ca8c3305c1ec",
+    "16-name-readback.xml": "2bfd4ad303e0f773afbf3c29b66719bbbfddcf33e71ff54c0434a8c4a66fd02f",
+    "offline-reopen-result.json": "173970ebacff84e90df430cbbca7eafbfbe144619ff6e1410227d738a907fa54",
+    "45-jump-second-chapter-input.json": "51568f91d74baeae51b61a824e41de0ef213a6ed4472aca6617c5b0b4c3368d9",
+    "29-download-list.xml": "48bc1d7f6190c2789a1cbbb4798c46b750b9339a574e6793b7c8cea009559063",
+    "32-import-result.xml": "990ff09c1a8919d8a6a5c4ae8650f801bf6c6f02f663fd5fd0116731451da832",
+    "42-reading-actions-menu.xml": "b918edb333e47670e82aadaad7877c414e96959a85ce52e46a9c50b6990b7e8c",
+    "60-reopened-connectivity-private.txt": "fd808375aede49ed8567d07825dcbd57391bf6a5af0be10c930aaecfeb221b5a",
+    "cold-library-result.json": "8855ca052e72ebeb37ac740dd9953eb87d760a9113b70aebe440b1e7ac8ad496",
+    "visual-comparison.json": "5270b71084f5239bbcb2eae19dd16c75cbb848aeb2e6a34b44112c077c62c09a",
+    "06-add-source-input.json": "aa59bebd614f273707031dbfeca25cc3f67631bceb453c307e8492e77d74b039",
+    "11-editor-fields.xml": "5fc2b068449e00d0f615de4e79dd240efc4ff69fe79111ff0cd87c21f5722ee2",
+    "26-manager.xml": "da1def4bed8f175a2dd0403672ba358d0a77073eb9ad87a037cd290cc49e33ff",
+    "48-noninitial-reading.xml": "f16b123a5a8269cdc181bafea016a0a996855e07ee78cc6c95f75fed364a9494",
+    "09-choose-mansou-before.xml": "a76d8034f8c3e981f31b7222ea6f3ef8246f27ce65c352e44c11f1eda0835375",
+    "launch.log": "5892884b222cded0d2d5f1f8808676fbf28a0fad974be446f45f148cbe300931",
+    "56-offline-library.xml": "24d4ee19a1255cb886619629c9cbf9759125c12d95d1702a17a5a99a8f5b2046",
+    "02-open-browse-input.json": "1b1abdd18fd09db8fc6ea4a5e61f0b15ceb054214b52fa08b078a117822ff405",
+    "17-save-source-input.json": "67d257bf14d32fd83c4fbf86671da8e354659737cf47f92f1d9895b70c0674b0",
+    "import-verified.json": "506456f98d363ca6b7688419fe41ce92a2b0363d2a765aa711e4846c6d91ac54",
+    "15-name-input-input.json": "f0788eae67ea654bea87a58a585cea049cb621702fab50e2ee8c6f0e6ed02eca",
+    "60-offline-body.xml": "f598740fee1db0dc0232bfd5e40edb8b6d6218f973b94551a85e7e5d816c645c",
+    "36-start-reading-before.xml": "a73d932b55467594d3bb121f5e13f2e4288c070da8960ebd34dbccd70bd40d48",
+    "47-next-page-before.xml": "e9a9956a960c2f48a837f9a4e77861cba630724680d88c094b3384d7c941f4cc",
+    "65-network-restored-private.txt": "fb86a185ca7799fc2fd941cd39bbbff2f326f51a1f124bff2784f37c95f15a22",
+    "28-downloads-input.json": "277811f9b58f809a71cfa7c3631522c0a5312c13cc901c68bd575ea395236483",
+    "emulator.log": "95babed6f9f3f385b1c679f633e36a4cc1bce74b5a03fcfc6520aba838b78d5a",
+    "14-name-field-input.json": "88e41380808918be9686496d94d4efa751d6cd8a9e98272fd3e98a366860ee40",
+    "34-view-import-before.xml": "990ff09c1a8919d8a6a5c4ae8650f801bf6c6f02f663fd5fd0116731451da832",
+    "62-show-close-input.json": "31ebab8632021d2696590d99585c468333391eae3d2163f36bd1227080edb162",
+    "19-after-source-save.xml": "2bfd4ad303e0f773afbf3c29b66719bbbfddcf33e71ff54c0434a8c4a66fd02f",
+    "10-mansou-editor.xml": "40e6942f78149ad13604387835ed2207ef78f07339944dd8c67b154d04012f4a",
+    "13-url-readback.xml": "4e3579f6c77b62217fa20362d06071f1ea3b4bb32a3f4f6de0661d5b3134bf14",
+    "delete-avd.log": "1d54ffbb65ce955cdcb471e4d56158a832ec6aef868af5518ad9e2647de0e18c",
+    "02-navigation.xml": "cb4784510cc97d32b8f4a156a632feddb049569d3c6ce07b30784759984a6ab3",
+    "arm64_v8a_debug.pom": "724369cda4ceff18c59519586f5c81be33b0eb56f7c8d40cf954907da063de36",
+    "network-settings-before.json": "bbc6c14c0e667adac447e11135371a88d33c66ec6ed9ea2a444962542227c520",
+    "58-offline-card-guard.xml": "3ba10d9664180913381c28099a0183b98782362476d120a3ea8d0eec766a519b",
+    "06-add-source-before.xml": "133ea9461b82afb671e9e0756e24616a6e04927bf143924ec75ff41207c123a0",
+    "native.py": "5fddd4f693b4b78375a0bcaaac35d5de03c40fdc0405d21e081a549146326bab",
+    "offline-pid.txt": "21d051d47cafbd2ef53ae81041fcac297e8cc5da5847e1dde935220407c326fe",
+    "09-choose-mansou-input.json": "f611ae78559de576a9df42c1af08781046335f31a45480653bda30603827cafd",
+    "03-browse.xml": "80430c8428f3d3ee518c53df8f59357cf271673b5c3794b52591e6bf9181d2ac",
+    "online-pid.txt": "13138993ff1ce9cbc0b4fe4a89d405ced13f06ce3baf40e52590d1ca073e71d6",
+    "17-save-source-before.xml": "356e88e8f22605504ad41fbe017a0424d829095e351c61cd6ccee199f5f51547",
+    "novels-tasks-before-private.json": "16ff62aa6dfc8aa6fcdeb8a24d7cc06894ec26a5668b78b3b59087077dbbf3d4",
+    "53-offline-connectivity-stable-private.txt": "5be2833acc655e261041cf4b21955a7af4ec2eda3f54bdbd700242347d6656de",
+    "cleanup.json": "0887100eaa26e49357b84c0f9d3c78c28fae2846438c79ef3f4f2ba8340ad1c3",
+    "53-offline-proof.json": "2f6d7ebb260653daa0e198dbd3caedd3c7e7478ca0a26ca14cfa28cfc29844c1",
+    "49-hide-controls-input.json": "6f9f4a5f63c47cd317a6d32ba089e4813c1bbabadf829d04d6cbf155dfc5c9b8",
+    "24-source-actions.xml": "987224608882adb24ced07caebd18f5befc8459c6480f37b5436027b18f3ef99",
+    "04-manage-input.json": "18174a0ddb7c614d4d895baa61d3c0148a762d7076b0019c34a660e56c5d4001",
+    "31-import-guard.xml": "48bc1d7f6190c2789a1cbbb4798c46b750b9339a574e6793b7c8cea009559063",
+    "07-add-options.xml": "24d4ee19a1255cb886619629c9cbf9759125c12d95d1702a17a5a99a8f5b2046",
+    "63-close-reader-input.json": "ba48c6c1c1a74b3b4381c04f4b5f196bbc2e23395b3282a2a1869b3a2c36f894",
+    "41-reading-actions-input.json": "c35166f339be34a5713401cf524b3f8b5dce0d0d1534f2213e9ab013d273d15f",
+    "25-cancel-editor-input.json": "98e179427b47cf7f17da4970266974258af865b07d02d9b63c238e8be40249e7",
+    "58-reopen-offline-input.json": "5fcf4b005d0eb38aa7582c7836d31bda92fd2ad6741a52effcb6715038efeaad",
+    "network-before-private.txt": "0e1eb49fb7ea7418c674459b6f8d83c0c1b578de2142accad57363a731543d56",
+    "59-offline-reopened.xml": "f598740fee1db0dc0232bfd5e40edb8b6d6218f973b94551a85e7e5d816c645c",
+    "comics-tasks-after-private.json": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc",
+    "23-open-source-actions-input.json": "22cc9a157d7122baa0cf2c8b2bdca1a9f3eed60ae494a295d8a997f1f5596f7f",
+    "43-contents-before.xml": "b918edb333e47670e82aadaad7877c414e96959a85ce52e46a9c50b6990b7e8c",
+    "server-preservation.json": "9dadf717bb82f534076f54076ab0bc59703acbfde45e0ba9bcdf83ea92a690ab",
+    "23-source-row.xml": "da1def4bed8f175a2dd0403672ba358d0a77073eb9ad87a037cd290cc49e33ff",
+    "21-save-stable-before.xml": "2bfd4ad303e0f773afbf3c29b66719bbbfddcf33e71ff54c0434a8c4a66fd02f",
+    "52-offline-connectivity-private.txt": "8db0819789802bd36edbdeab375028643ce7ca75bf4c5454377e742ebbedf6b8",
+    "devices-after-private.txt": "965cebf2121228b53f46a956cee175a33c3759d7612b836df3a49f5f1e0b1c09",
+    "45-second-chapter-guard.xml": "97b5a486203de922c3a52d96385da5be72c1415cf5b8c6120e8d05ed7c37c90c",
+    "35-publication-details.xml": "2d4d66a135ace876e0ab9a52252c905ea12ea3b544e6f2f5b46b760261b142e5",
+    "40-reader-controls.xml": "64ddfcdc4d98a146eba8bc138aa2f4ddb2b8bcf36c48ffbec921bc841a1ed53a",
+    "create.log": "69b9f2e1ed25b6e742684d3d28a9e8ad8c12c15d312dc357c72efefe9a18b75d",
+    "cleanup-started.json": "d8047a8caf480993916f2a973067ec0bbe7d8d6f5896d3f9fe7f1e54d94b76ad",
+    "39-body-guard.xml": "38e64fdd6baf4adb5f7257d760d97ba039ab691007beb6826791e87b6157f615",
+    "network-restoration.json": "58a7bebdb429dd750b41e18a872b7ba7a12020ce5d0a103be1445866d2006ae2",
+    "dump-compile.log": "dccde873a1dc2d1db988b8253b17df5b65bbf71c49bdb6e45fb8a6757ab8d223",
+    "comics-tasks-before-private.json": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc",
+    "comics-sources-after-private.json": "4649acec78960ac17d8c8febe01c6f9595653151593607e128cb963aff3e3043",
+    "01-library.xml": "cb4784510cc97d32b8f4a156a632feddb049569d3c6ce07b30784759984a6ab3",
+    "04-manage-before.xml": "585ee86a022edcc9a5cab2ba5d617b299620d7cab484bf0cd19ef337737ea30b",
+    "normal-close-result.json": "11c7c09022872379e12e4467d857b1ef38aa3b77931137ba8df270388d9020fa",
+    "41-reading-actions-before.xml": "64ddfcdc4d98a146eba8bc138aa2f4ddb2b8bcf36c48ffbec921bc841a1ed53a",
+    "official-artifact-check.json": "8a0044e52aab39d713795399f40bb00f91e950d00eec46ae3dfd84366a18f26e",
+    "63-close-reader-before.xml": "dc9038083e53f4b39c4d18a4aca7eda776293f414b21f6715cec53012c68819d",
+    "product-source-before.json": "3e8b25226cec54b46c78e2aea899920dc823bf7914a5caf15b2c9504e1154d9c",
+    "20-input-method-private.txt": "02fbc45992c263a4d9ad61bb608c501fac2f434f4e7880798e5420ff4652e322",
+    "37-reading.xml": "24d4ee19a1255cb886619629c9cbf9759125c12d95d1702a17a5a99a8f5b2046",
+    "54-offline-launch.log": "933fe144c03b65bfaa211dbc94bd523086319028b0ac85d7bf35529b4daee0a8",
+    "25-cancel-editor-before.xml": "987224608882adb24ced07caebd18f5befc8459c6480f37b5436027b18f3ef99",
+    "50-online-body.xml": "f598740fee1db0dc0232bfd5e40edb8b6d6218f973b94551a85e7e5d816c645c",
+    "38-reading-ready.xml": "38e64fdd6baf4adb5f7257d760d97ba039ab691007beb6826791e87b6157f615",
+    "18-saved-source.xml": "2bfd4ad303e0f773afbf3c29b66719bbbfddcf33e71ff54c0434a8c4a66fd02f",
+    "31-import-epub-input.json": "6f8d5617f8d71f56ed3463c552315931ab3c741086e0ab6ae439a7d72d58f6f1",
+    "27-source-menu.xml": "1f454454f5934b4c1eb247609c4a477bb2bafece4c81fbfcdd79bcfb10a18168",
+    "44-contents.xml": "97b5a486203de922c3a52d96385da5be72c1415cf5b8c6120e8d05ed7c37c90c",
+    "43-contents-input.json": "68307a17231b37488fef0a24d62640defb7c042f84c22ff8a5371ad6a35bd2b7",
+    "57-offline-library-ready.xml": "3ba10d9664180913381c28099a0183b98782362476d120a3ea8d0eec766a519b",
+    "novels-tasks-after-private.json": "16ff62aa6dfc8aa6fcdeb8a24d7cc06894ec26a5668b78b3b59087077dbbf3d4",
+    "11-url-field-input.json": "ec038c7d53e6d12b42267e3b9c62bd9b09890ffac0c63465dd3384add6d967ea",
+    "21-save-stable-input.json": "75648bd04979b834fb9229f39e8589977ab106e13480efe6f46faa8a68bc2485",
+    "12-url-input-input.json": "7c4a9cb8ec020656dbbf55dd7289cc9cb1e25e399ae92d277fdd596fe8b32801",
+    "39-show-reader-controls-input.json": "8017b57c8321bf89e30748b6d4c87456ae6eb708f21ddc2198fb587bbeb3cddf",
+    "22-save-stable-result.xml": "da1def4bed8f175a2dd0403672ba358d0a77073eb9ad87a037cd290cc49e33ff",
+    "dump-dex.log": "710c5f7cce2cf29cdf3c45a16f930588a9dca2513b6aecf0a863efec77bff35f",
+    "installed-artifact-match.json": "c57c1994a94c721d6b5ce55c329822d62d567c10a892ae6f77424a098f6995a5",
+    "51-stopped-process.json": "92cb788208daa0fbde196681057d20a46e5e5d34ffbe8a1ab6f147de303654a6",
+    "08-add-options-stable.xml": "a76d8034f8c3e981f31b7222ea6f3ef8246f27ce65c352e44c11f1eda0835375",
+    "05-source-manager.xml": "f136ca96fe6ddc1a9b526ebf8a9c09c3fbbc06dff6b7c548ec8081f07551b4e3",
+    "artifact.json": "ad53916c17b8218b0b2d1cc94a0296753085167ac3ece2cf1592f9d90d2871cf"
+  },
+  "prerequisiteEvidenceSHA256": {
+    "01-health-body.json": "31202372894896444ff6db78622ca6f5c835dad6ffe6e475539d16806c03ab09",
+    "07-novels-after-request.json": "720af96bdfe452168c7ddd1abd4adc5559a0ace74ecc55eca542a8e2f1df54ee",
+    "check.py": "7fcb9f78fb1de169d15ad0b9bdc71e6a64a073b67ba05f9c6a8385d185e4a947",
+    "result.json": "959f7198d893c7ac1a9cf2d85ccc4d9a0d361724f653e1b7ab7ede0fa3f8b283",
+    "02-comics-before-request.json": "892efc5e305d390459fbb1d2dd742c65252080e0ee209e77925684d9ecbb9eee",
+    "05-preview-request.json": "f51b4492e075e916756abdbe694e4bf0057fea6ae81d2fc8b60a4a50d6fe9e4d",
+    "services-private.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ssh-error.txt": "aaa5a58a3016b1729d330c72c7a6dc682998233aa506d2699e0e59380f551100",
+    "mansou-base-private.txt": "7c37e0faa4327d5abeb91bd384a832373adf1d3674508dfc98a683a7d9bbb235",
+    "07-novels-after-body.json": "524158161ad63c4a378812bf2e882bddb3d94527a176b0bdf24f4bf6da562e7c",
+    "02-comics-before-body.json": "ae23ef791a137e821e4ac3d8d639bbd698c8d2477bf71c86223b71c01e1fd0fa",
+    "03-novels-before-request.json": "5e0a33f310f06a51a12accc348f42f18248f618ac451cf5b1762b257bdead75a",
+    "04-comic-body.json": "10528981ea3c0086678d08a1e74b332a6c11ce577c72197fabe8a127340e7460",
+    "06-comics-after-body.json": "8c5b7ca6328c0763942bbe2fddda45bce99211cc1ae32173beae7d9609c1d288",
+    "05-preview-body.json": "8d4b63a90165a5f62e15b3caea04ab91c7843f702e8594e294591c15011a690a",
+    "requests.json": "055acf00c9c0b4342109b617329934e59f5c54050d33097d01670cfeb295ad16",
+    "06-comics-after-request.json": "6c7967d7fdb5ee3ce8016bb3f713a90e765cbf046b4f3a050d15d19495e2788b",
+    "ssh-config-private.txt": "8adebe287fbce49316afc111b5e9d552bf08562ecf5cac0b90b02cde3e779418",
+    "03-novels-before-body.json": "f486dbc6d45b1f7060808aa88ca03b7270c58802f3f8ff8ddbd0f90e64f0b93e",
+    "04-comic-request.json": "cf09ca875f473b9be1bbedec4eeb4f09be3c963b072edbea1f3f757a02926aeb",
+    "01-health-request.json": "f3e9a8a17bb2bc4cebab932eebe609a60b03fb70242b859ae2812dd47800a365"
+  },
+  "snapshotAndPayloadSHA256": {
+    "20-screen.webp": "066f268e9d92899419e7a03c20ca3de15aee82b5d25c4e2f55ff6474f19d07d3",
+    "61-offline-reopened.tar": "87d58e5ef34a6ff034e0640bd1783ee550f90c1ec068fe31ac0f01292cbf0c15",
+    "20-screen.png": "a9736308162aff2bb0358abe793af9905e3b4fc08c50b4218e64184274acdefc",
+    "55-offline-cold-library.tar": "3919168938c6393f4b6478655457bb21885fedea88ffface39eb03d012e1d108",
+    "60-offline-body.png": "f638d9d6bae679701326a82a30496d56677b16f5554a579195d6e729bb31f4ed",
+    "30-before-import.tar": "2ef780e80bea837f6f5f08277c699c7319ce81549d63abe73573e88d885a9b6e",
+    "60-offline-body.webp": "ad1b502b9ef4f6377fb221e9ec1c6e0701a9e6cabbdb283101d3ddf98fc3e4d3",
+    "64-after-normal-close.tar": "fd4e90cd339714550c0b349900193ef80325db3564c184f9055afd2d7f50c0c7",
+    "20-editor-bottom.webp": "f896f4f5073c3dcf545b9f3dfe401004a205bcfa0f68fa5fce9932732e2d857c",
+    "33-after-import.tar": "5961708b2406c75bbeac583299e555faa980e95c19a45f9bf0c4d3693af5554a",
+    "50-online-body.png": "499ff23a918a8625a883502fdc637241cbc7ececb0e919109428b0ec5cb6386b",
+    "51-online-stopped.tar": "19948d9fb5ef8754e59ff2c7206f2de2651dc49ea42edd19084ab42d2dd361e3",
+    "50-online-body.webp": "5cd9bedb8b078005a9b78ae4f173709a880212ae5874980c9cedc7202a00f6db",
+    "server-payload.epub": "7303ce757750bd7829bddde99ea55c00653f077e498fff1c1d6e99f748cea11b"
+  },
+  "finalAudit": {
+    "rawEvidenceHashesVerified": 117,
+    "prerequisiteHashesVerified": 21,
+    "snapshotsAndMediaHashed": 14,
+    "privateServiceValuesAbsentFrom4UpdatedDocuments": true,
+    "reportLinksVerified": 3
+  }
+}

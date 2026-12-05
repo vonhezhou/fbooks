@@ -120,6 +120,87 @@ class HttpMansouClient implements MansouClient {
     return lists.expand((items) => items).toList();
   }
 
+  Future<void> _prepareComic(
+    Uri uri,
+    String id,
+    String? token,
+    MansouImportCancellation? cancellation,
+  ) async {
+    cancellation?.check();
+    final preparation = MansouImportCancellation();
+    cancellation?.whenCancelled.then((_) => preparation.isCancelled = true);
+    await _waitForComic(uri, id, token, preparation).timeout(
+      const Duration(minutes: 5),
+      onTimeout: () {
+        preparation.isCancelled = true;
+        throw TimeoutException('Mansou comic preparation timed out');
+      },
+    );
+  }
+
+  Future<void> _waitForComic(
+    Uri uri,
+    String id,
+    String? token,
+    MansouImportCancellation cancellation,
+  ) async {
+    var response = await _request(
+      'POST',
+      uri,
+      token,
+      timeout: const Duration(minutes: 5),
+      cancellation: cancellation,
+    );
+    // 旧服务同步准备；新服务的 202 只表示已排队，不能立即读取 CBZ。
+    if (response.statusCode == 200) {
+      await response.stream.drain<void>().timeout(const Duration(seconds: 30));
+      cancellation.check();
+      return;
+    }
+    final taskUri = uri.resolve('../${Uri.encodeComponent(id)}');
+    while (true) {
+      final body = await response.stream.bytesToString().timeout(
+        const Duration(seconds: 30),
+      );
+      cancellation.check();
+      final task = jsonDecode(body);
+      if (task is! Map<String, dynamic> ||
+          task['id'] != id ||
+          task['status'] != 'completed' ||
+          task['artifacts'] is! List) {
+        throw const FormatException('Invalid Mansou comic preparation');
+      }
+      final artifacts = (task['artifacts'] as List)
+          .whereType<Map<String, dynamic>>()
+          .where((item) => item['format'] == 'cbz')
+          .toList();
+      if (artifacts.length != 1) {
+        throw const FormatException('Invalid Mansou comic artifact');
+      }
+      switch (artifacts.single['status']) {
+        case 'ready':
+          return;
+        case 'pending' || 'preparing':
+          break;
+        case 'failed':
+          throw const FormatException('Mansou comic preparation failed');
+        default:
+          throw const FormatException('Invalid Mansou comic artifact status');
+      }
+      await Future.any<void>([
+        Future<void>.delayed(const Duration(milliseconds: 500)),
+        cancellation.whenCancelled,
+      ]);
+      cancellation.check();
+      response = await _request(
+        'GET',
+        taskUri,
+        token,
+        cancellation: cancellation,
+      );
+    }
+  }
+
   @override
   Future<MansouExport> export(
     LibrarySource source,
@@ -131,16 +212,7 @@ class HttpMansouClient implements MansouClient {
     try {
       final uri = download.exportUri(source, format);
       if (download.kind == MansouDownloadKind.comic) {
-        final prepared = await _request(
-          'POST',
-          uri,
-          token,
-          timeout: const Duration(minutes: 5),
-          cancellation: cancellation,
-        );
-        await prepared.stream.drain<void>().timeout(
-          const Duration(seconds: 30),
-        );
+        await _prepareComic(uri, download.id, token, cancellation);
       }
       final response = await _request(
         'GET',

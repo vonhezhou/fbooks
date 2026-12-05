@@ -368,9 +368,49 @@ Future<void> repairLocalPublication(
 }) async {
   final messenger = ScaffoldMessenger.of(context);
   try {
-    final replacement =
-        publication.format == PublicationFormat.markdown ||
-            publication.format == PublicationFormat.html
+    var imageFolder = false;
+    if (publication.format == PublicationFormat.comicArchive &&
+        publication.assets.any(
+          (asset) =>
+              asset.kind == PublicationAssetKind.importedSource &&
+              asset.location.scheme == 'fbooks-image-folder',
+        )) {
+      final l10n = AppLocalizations.of(context);
+      // 图片目录没有原始 CBZ；允许重选目录，同时保留文件替换能力。
+      final choice = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => FbooksDialog(
+          title: Text(l10n.repairLocalFile),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.folder_outlined),
+                title: Text(l10n.importImageFolder),
+                onTap: () => Navigator.of(dialogContext).pop(true),
+              ),
+              ListTile(
+                leading: const Icon(Icons.insert_drive_file_outlined),
+                title: Text(l10n.importLocalFiles),
+                onTap: () => Navigator.of(dialogContext).pop(false),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(l10n.cancel),
+            ),
+          ],
+        ),
+      );
+      if (choice == null || !context.mounted) return;
+      imageFolder = choice;
+    }
+    final replacement = imageFolder
+        ? await ref.read(localImageFolderPickerProvider).pick()
+        : publication.format == PublicationFormat.markdown ||
+              publication.format == PublicationFormat.html
         ? await ref
               .read(localDocumentFolderPickerProvider)
               .pick(format: publication.format)

@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-01",
+  "status": "physical_slider_functional_sample_passed_native_semantics_unresolved",
+  "scope": "iPhone12正式main独立Release：TXT八滑块连续触摸/OS屏幕与落盘、冷进程偏好及正文恢复、正式关闭本书覆盖；原生树滚动后缺失未解决，不勾完C。",
+  "evidenceRoot": "/private/tmp/fbooks-text-sliders-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "package": "/private/tmp/fbooks-comic-shader-edge-fixed-ios-physical-20261201/FbooksComicShaderEdgeFixed.app",
+    "productCodeChanged": false,
+    "finalAudits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "isolation": "独立钥匙串/空私有分享队列，不部署接收扩展，不访问原书库或向他人分享。"
+  },
+  "verificationPlan": {
+    "unitRules": "沿用已有滑块松手提交、作用域/偏好与恢复回归，产品沿用5395项基线；本轮无产品代码修改，不重复全量，不机械新增同义测试。",
+    "realContract": "正式Files导入自制TXT、系统截图几何下WDA连续触摸、独立plist读取，真实新PID及正式关闭本书覆盖；无外部HTTP服务。",
+    "notVerified": [
+      "VoiceOver完整流程（原生树缺失，未通过）",
+      "Android/平板真机及更多格式/档位",
+      "真实物理手指手感与外部翻页器",
+      "性能/长期负载",
+      "原应用私有数据逐字节比较",
+      "无线数据许可最终枚举读回",
+      "精确24pt目标（实际23pt）"
+    ]
+  },
+  "fixture": {
+    "file": "LAYOUT.txt",
+    "bytes": 14328,
+    "sha256": "ec06df7cf0565687a03be873071be5b7c91421ce6b28f3ae0ba1233e799519ba",
+    "paragraphs": 120,
+    "publicationId": "a6e56b5f-bf8b-4f14-8f19-687c93aa3b65"
+  },
+  "sliderInput": {
+    "stages": [
+      "13-font",
+      "15-line",
+      "16-paragraph",
+      "17-indent",
+      "18-letter",
+      "19-top",
+      "20-bottom",
+      "21-horizontal"
+    ],
+    "method": "同一pointer down，150ms预停+4段各250ms连续move+up；真实OS触摸注入，不是Flutter回调或偏好文件写入。",
+    "geometry": "11-settings-visual原PNG1170x2532对应390x844，preview739x1600；实际截图与轨道/滑柄核对。原生树缺失后明确按截图操作，不宣称原生节点可达。",
+    "targetDeviation": "字体原目标24，实际23；保留原13-font断言失败，无重复拖动，14只读确认最终23。其余实际值与目标相同。",
+    "immediateDiskRead": "多项首次读取为旧值，逐次原始plist/契约保留；22最终OS屏幕与落盘一致，不按首次读值称产品丢保存。",
+    "accepted": {
+      "expectedFromActualSystemScreen": {
+        "fontSize": 23,
+        "lineHeight": 1.9,
+        "paragraphSpacing": 16,
+        "firstLineIndent": 2,
+        "letterSpacing": 1.5,
+        "topPadding": 48,
+        "bottomPadding": 32,
+        "horizontalPadding": 40
+      },
+      "persisted": {
+        "version": 1,
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "automatic",
+        "fontSize": 23.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.9000000000000001,
+        "horizontalPadding": 40.0,
+        "topPadding": 48.0,
+        "bottomPadding": 32.0,
+        "paragraphSpacing": 16.0,
+        "firstLineIndent": 2,
+        "letterSpacing": 1.5,
+        "alignment": "inherit",
+        "appearance": "light"
+      },
+      "all8ScreenAndPersistedMatch": true,
+      "globalPreferenceKeysAbsent": true,
+      "fontTarget24MissedActual23Retained": true
+    }
+  },
+  "cold": {
+    "preferencesDictionaryExact": true,
+    "stableTables": [
+      "stored_publications",
+      "stored_publication_assets",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks",
+      "stored_library_sources"
+    ],
+    "stableTablesExact": true,
+    "progressBefore": [
+      {
+        "publication_id": "a6e56b5f-bf8b-4f14-8f19-687c93aa3b65",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":1,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"7349-17c025b1-25330047\",\"start\":0,\"end\":0}",
+        "progression": 0.01978815242855104,
+        "updated_at": 1796111601
+      }
+    ],
+    "progressAfter": [
+      {
+        "publication_id": "a6e56b5f-bf8b-4f14-8f19-687c93aa3b65",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":1,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"7349-17c025b1-25330047\",\"start\":0,\"end\":0}",
+        "progression": 0.01978815242855104,
+        "updated_at": 1796111686
+      }
+    ],
+    "bodyRGBExact": true,
+    "cropNativePixels": [
+      90,
+      330,
+      1080,
+      2175
+    ],
+    "sessions": "正常新阅读会话，1→2；不称12表精确",
+    "fullLocatorAndProgressionExact": true,
+    "progressUpdatedAt": "1796111601→1796111686，正常重开刷新；不称完整行一致",
+    "coldPreferencesAll8Exact": true,
+    "coldScreen": "30-cold-sliders七项可见值一致；页边距在视口下方，仅由完整偏好字典核对，不称八项冷屏全部可见",
+    "nativeSemantics": "scroll后两个PID均仅应用根；W3C及原生drag两方式均观察到；关闭面板仍缺，新进程恢复顶层节点，根因未定"
+  },
+  "final": {
+    "sourceDocumentsManagedByteExact": true,
+    "fixtureBytes": 14328,
+    "fixtureSHA256": "ec06df7cf0565687a03be873071be5b7c91421ce6b28f3ae0ba1233e799519ba",
+    "bookOverrideAndGlobalPreferencesEmpty": true,
+    "sourcePublicationAndAssetsUnchanged": true,
+    "audits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ]
+  },
+  "openIssue": {
+    "description": "设置面板滚动后WDA source仅剩Application；accessibleSource也为空。两PID均出现，首段W3C actions和冷段原生drag均观察到；关闭面板和返回书库仍缺，新PID顶层恢复。",
+    "classification": "已有Release包在本轮发现的原生可访问节点异常；产品Semantics与iOS/WDA快照边界根因未定，不能归为环境故障或宣称无障碍通过。",
+    "attempted": [
+      "固定30秒只读观察，76次仍缺，不延长截止",
+      "优化OS截图确认实际UI和全部滑块正常绘制",
+      "独立accessibleSource读取也为空",
+      "读取WDA设置保留snapshotMaxDepth50等事实",
+      "新PID重开顶层节点恢复，再用另一原生滚动接口独立观察"
+    ],
+    "impact": "触摸/视觉/偏好及正文恢复功能样本通过，原生语义/VoiceOver仍待定位；不以坐标可操作代替可访问性。",
+    "next": "用可观测Flutter语义树与iOS原生快照对照隔离触发条件，再决定最小修复。"
+  },
+  "retainedFailures": [
+    {
+      "stage": "06",
+      "classification": "量具警告守卫缺口",
+      "detail": "输入前OS图和alert/text明确有独立应用无线数据警告，但脚本仍发书卡click；随后警告消失，选择结果未独立读取。该次不算成功开书，不追认此前其他轮失败根因。后续click/tap加系统alert硬守卫，07输入前无警告。"
+    },
+    {
+      "stage": "07-reader-ready",
+      "classification": "量具可见性前提",
+      "detail": "正式开书默认工具栏隐藏，读等阅读设置30秒失败；只读树确认正文后实际单次中心tap显示工具栏，未重开书。"
+    },
+    {
+      "stage": "11-settings-stable",
+      "classification": "未解决原生语义异常",
+      "detail": "30秒仍缺节点，OS图确认界面稳定；没有重复滚动转绿。"
+    },
+    {
+      "stage": "13-font",
+      "classification": "量具坐标目标与即时磁盘断言",
+      "detail": "目标24未达到，实际23；后续只读持久化23，原失败保留，不称24pt通过。"
+    },
+    {
+      "stage": "26-cold-reader",
+      "classification": "环境取证竞态",
+      "detail": "CoreDevice7000读取整个Documents时，瞬态fbooks.sqlite-journal已消失(NSCocoa260/ENOENT)。保留原失败；未重复开书，27只读补采quick_check通过。"
+    },
+    {
+      "stage": "cleanup",
+      "classification": "量具进程识别假设",
+      "detail": "首次精确命令守卫期望绝对路径，但自有node以相对脚本启动；拒绝发送信号后，以完整命令+精确cwd核对PID再清理；未重复卸载或删除会话"
+    }
+  ],
+  "imageHandling": "全部保留原PNG；进入模型前本地ICC转sRGB（有则）、长边1600/WebP82；各阶段image-metrics.json记录像素和字节；精确比较使用原PNG RGB。",
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行，只操作独立包",
+    "signals": [
+      {
+        "pid": 84720,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 84717,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "cleanupHarnessFailure": "首次精确命令守卫期望绝对路径，但自有node以相对脚本启动；拒绝发送信号后，以完整命令+精确cwd核对PID再清理；未重复卸载或删除会话",
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeMeaning": "主动SIGINT收尾，不称整套XCTest通过"
+  },
+  "skillsAndDocumentationAssessment": "现有能力足够，无需新增技能；已补真实范围、语义异常及其下一步，强化系统alert必须阻止应用输入的经验。",
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-text-sliders-ios-physical-20261201/evidence-manifest.json",
+    "count": 357,
+    "sha256": "1b3c893fb7e40e5c15248999a61d1a8ccd20a964fda27b774446616a9d291b38"
+  }
+}

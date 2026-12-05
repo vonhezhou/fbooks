@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-04",
+  "status": "corrected_persistent_native_toolbar_loss_claim_and_verified_stable_native_controls_without_product_change",
+  "scope": "同一冻结当前Release/iPhone12本机自制CBZ原生导入与工具栏对照。复查既有原始树已否定先前持续缺失判断，当前同PID原生下一页/关闭实际通过；保留即时采样错误和便捷访问误触，不外推完整VoiceOver。",
+  "evidenceRoot": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204",
+  "verificationPlan": {
+    "product": "无产品改动；复用当前548输入/160签名文件Release，不重建、不重跑分析/5475项基线。未实施Slider或其他产品候选。",
+    "native": "系统Files仅选独立包内自制CBZ并打开；审计全部source/frame结构化记录；同PID稳定原生按钮下一页、格式专属locator及原生关闭返回书库。",
+    "notVerified": [
+      "完整VoiceOver手势、读序及全部控件标签",
+      "底层动画/语义增量与UIKit缓存的具体时序",
+      "SnackBar关闭是控件恢复的因果原因（一次系统便捷访问误触构成干扰，且误触前原始26树已经包含控件）",
+      "真实社区/远程来源或其他设备",
+      "原应用私有库字节比较",
+      "正式删除测试书（卸载自有包清理）"
+    ]
+  },
+  "fixture": {
+    "CBZBytes": 121407,
+    "CBZ_SHA256": "66cd0d8646d2ec0a8d2ac652c9cb59f93cb6fc60da9e41ea092438faa6d261a8",
+    "sameCurrentReleaseSignedFiles": 160,
+    "onlyLocalSelfOwnedFixture": true,
+    "sourcePackage": "/private/tmp/fbooks-cbz-ios-physical-20261204/FbooksCbzAsync.app"
+  },
+  "sameProcess": 8278,
+  "evidenceAudit": [
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/34-reader-toolbar-nodes.json",
+      "sha256": "f6368c7f62bb6598ee8866821a0b8cc975eece799c687b53853d429462060d28",
+      "fileTimestamp": 1796369877.9342232,
+      "visibleButtons": [
+        "重试"
+      ],
+      "allFiveNamedToolbarButtonsPresent": false,
+      "visibleShareQueueError": true
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/35-after-toolbar-tap-nodes.json",
+      "sha256": "8f5ccd71de5077d14965e72523d81210ed58520ea36f4a932146ec2417259a68",
+      "fileTimestamp": 1796369936.4927847,
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页",
+        "重试"
+      ],
+      "allFiveNamedToolbarButtonsPresent": true,
+      "visibleShareQueueError": true
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/40-second-page-nodes.json",
+      "sha256": "259955613f4d20d94c2c9b310c46ac2df2f1714781fed7db9b7e45784bd059a3",
+      "fileTimestamp": 1796370088.5466661,
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页",
+        "重试"
+      ],
+      "allFiveNamedToolbarButtonsPresent": true,
+      "visibleShareQueueError": true
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/25-reader-controls-before-dismiss-nodes.json",
+      "sha256": "71c74c53279506e255edb6a46bdd9cb10c14ab9caa5095720d96d1b8ba2ea23b",
+      "fileTimestamp": 1796371139.1970649,
+      "visibleButtons": [
+        "重试"
+      ],
+      "allFiveNamedToolbarButtonsPresent": false,
+      "visibleShareQueueError": true
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/26-before-dismiss-nodes.json",
+      "sha256": "ebf9bc039a8d2145455549528e323096223985239fea4854e07131d19e8d4eae",
+      "fileTimestamp": 1796371139.620483,
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页",
+        "重试"
+      ],
+      "allFiveNamedToolbarButtonsPresent": true,
+      "visibleShareQueueError": true
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/40-restored-toolbar-native-nodes.json",
+      "sha256": "ce916d0a05e0500a3ffecc798c7befc63851a14b8aff1a5ae4240d0e9bd3617d",
+      "fileTimestamp": 1796371429.5738096,
+      "visibleButtons": [],
+      "allFiveNamedToolbarButtonsPresent": false,
+      "visibleShareQueueError": false
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/45-fullscreen-no-snackbar-toolbar-probe-nodes.json",
+      "sha256": "302efcc7d1bb78f9fc0cd42384a28506dba79b927297cc111cd035ce28289754",
+      "fileTimestamp": 1796371688.0746717,
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页"
+      ],
+      "allFiveNamedToolbarButtonsPresent": true,
+      "visibleShareQueueError": false
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/46-fullscreen-controls-final-nodes.json",
+      "sha256": "302efcc7d1bb78f9fc0cd42384a28506dba79b927297cc111cd035ce28289754",
+      "fileTimestamp": 1796371688.9954607,
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页"
+      ],
+      "allFiveNamedToolbarButtonsPresent": true,
+      "visibleShareQueueError": false
+    }
+  ],
+  "correction": {
+    "previousPersistentLossClaimIncorrect": true,
+    "original35And40AlreadyHadFiveNamedToolbarButtons": true,
+    "local26AlsoHadControlsWhileErrorStillVisible": true,
+    "initial27SummaryIgnoredTheLater26FrameSource": true,
+    "immediateSnapshotIsNotAStableReadinessCheck": true,
+    "controlsHiddenAfterColdAreNotMissingSemanticsEvidence": true,
+    "compatibleWithVisibilityAnimationOrSamplingTimingNotInstrumented": true,
+    "previousAudioSliderAndOtherIndependentFailuresNotOverturned": true
+  },
+  "systemGestureLimit": {
+    "downSwipeIntendedToDismissSnackbarTriggeredReachability": true,
+    "originalInput": "30-snackbar-dismiss-input.json",
+    "systemStateObservedInOSImage": "32-after-dismiss.jpg",
+    "fullScreenRestoredInOSImage": "37-restored-fullscreen.jpg",
+    "noSystemSettingChanged": true,
+    "beforeAfter12TablesExact": true,
+    "recoveryNotAttributedToDismissalAlone": true
+  },
+  "nativeControlResult": {
+    "samePID": true,
+    "stableNativeToolbarLabels": [
+      "关闭",
+      "阅读操作",
+      null,
+      "阅读设置",
+      "上一页",
+      "下一页"
+    ],
+    "firstNativeNextClickSent": true,
+    "savedZeroBasedPage": 1,
+    "fullProgressRow": {
+      "publication_id": "6624b56b-6d69-4716-ad5e-4763efe51974",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"6177d696437e12b34907ed599b9ac300aae1fe8243ec654d459a6ae40c4b3d57\",\"fingerprint\":\"zip-crc32-v1:3237893375:60560\"}",
+      "progression": 1.0,
+      "updated_at": 1796371804
+    },
+    "observations": [
+      {
+        "at": 1796371804.533907,
+        "rows": 0,
+        "page": null
+      },
+      {
+        "at": 1796371804.831529,
+        "rows": 0,
+        "page": null
+      },
+      {
+        "at": 1796371805.1352162,
+        "rows": 1,
+        "page": 1
+      }
+    ],
+    "originalMissingSemanticsClaimCorrected": true,
+    "noProductChangeRequired": true
+  },
+  "finalFile": {
+    "nativeCloseReturnedToLibrary": true,
+    "actualUpdatedCardLabel": "Semantic-Control\n100%\nSemantic-Control",
+    "oldExactCardLabelWaitRejected": true,
+    "noRepeatedCloseInput": true,
+    "managedCBZ_SHA256": "66cd0d8646d2ec0a8d2ac652c9cb59f93cb6fc60da9e41ea092438faa6d261a8",
+    "managedBytesExact": true,
+    "savedZeroBasedPage": 1,
+    "restoredFullScreenOSPreview": "37-restored-fullscreen.jpg"
+  },
+  "cleanup": {
+    "originalFbooksAppMetadataExact": true,
+    "originalFbooksAppCount": 6,
+    "voiceOver18ptPackageRetained": true,
+    "originalPrivateLibraryBytesCompared": false,
+    "ownedPackagesUninstalled": true,
+    "ownedProcessesAbsent": true,
+    "driverExit": 75,
+    "driverInterruptedAfterValidation": true,
+    "USBTerminationRequested": 69965,
+    "productInputsExact": 548,
+    "frozenSignedPackageFilesExact": 160,
+    "productCodeChanged": false,
+    "formalBookDeletionTested": false,
+    "OSReachabilityFullScreenRestored": "37-restored-fullscreen.jpg",
+    "XRUsed": false
+  },
+  "USB": {
+    "exitCode": 0,
+    "listener18180Absent": true
+  },
+  "retainedFailures": [
+    {
+      "category": "measurement_interpretation",
+      "case": "即时25/40树缺按钮时直接断言；未审阅26及原35/40的稳定source，错误推断持续语义缺失",
+      "handling": "按原始时序完整审计并更正关联CBZ报告、清单及路线图；原快照与输入不改写，不作产品修复。"
+    },
+    {
+      "category": "measurement_gesture",
+      "case": "下滑错误提示条误触iOS便捷访问",
+      "handling": "通过OS图发现并恢复全屏；原前后表精确，但不作为提示条因果对照。"
+    },
+    {
+      "category": "measurement_dynamic_label",
+      "case": "原生关闭后旧书卡精确标签等待5秒失败",
+      "handling": "实际书卡进度已变100%，既有原始树证明已返回书库；按实际新标签只读核实，不重复关闭。"
+    },
+    {
+      "category": "cleanup",
+      "case": "行为完成后主动SIGINT中断XCTest，exit75",
+      "handling": "原生行为与驱动终态分开；USB退出0，不称整套XCTest通过。"
+    }
+  ],
+  "images": [
+    {
+      "start": 1796371139.197081,
+      "sourceReturnedAt": 1796371139.6205099,
+      "screenshotReturnedAt": 1796371140.072278,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 8278,
+        "bundleId": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1202975,
+      "previewSize": [
+        647,
+        1400
+      ],
+      "previewBytes": 153283,
+      "previewFormat": "JPG",
+      "previewPath": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/26-before-dismiss.jpg",
+      "imageCandidates": {
+        "26-before-dismiss.png": 1202975,
+        "26-before-dismiss.jpg": 153283,
+        "26-before-dismiss-small.png": 723651
+      },
+      "previewCompressionTool": "sips",
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页",
+        "重试"
+      ]
+    },
+    {
+      "start": 1796371186.230109,
+      "sourceReturnedAt": 1796371186.660612,
+      "screenshotReturnedAt": 1796371186.9290822,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 8278,
+        "bundleId": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1028618,
+      "previewSize": [
+        647,
+        1400
+      ],
+      "previewBytes": 126002,
+      "previewFormat": "JPG",
+      "previewPath": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/32-after-dismiss.jpg",
+      "imageCandidates": {
+        "32-after-dismiss.png": 1028618,
+        "32-after-dismiss.jpg": 126002,
+        "32-after-dismiss-small.png": 495291
+      },
+      "previewCompressionTool": "sips",
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页"
+      ]
+    },
+    {
+      "start": 1796371320.342859,
+      "sourceReturnedAt": 1796371320.660854,
+      "screenshotReturnedAt": 1796371320.931395,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 8278,
+        "bundleId": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1123703,
+      "previewSize": [
+        647,
+        1400
+      ],
+      "previewBytes": 128577,
+      "previewFormat": "JPG",
+      "previewPath": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/37-restored-fullscreen.jpg",
+      "imageCandidates": {
+        "37-restored-fullscreen.png": 1123703,
+        "37-restored-fullscreen.jpg": 128577,
+        "37-restored-fullscreen-small.png": 641879
+      },
+      "previewCompressionTool": "sips",
+      "visibleButtons": []
+    },
+    {
+      "start": 1796371687.556598,
+      "sourceReturnedAt": 1796371688.074692,
+      "screenshotReturnedAt": 1796371688.3584268,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 8278,
+        "bundleId": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1145826,
+      "previewSize": [
+        647,
+        1400
+      ],
+      "previewBytes": 137411,
+      "previewFormat": "JPG",
+      "previewPath": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/45-fullscreen-no-snackbar-toolbar-probe.jpg",
+      "imageCandidates": {
+        "45-fullscreen-no-snackbar-toolbar-probe.png": 1145826,
+        "45-fullscreen-no-snackbar-toolbar-probe.jpg": 137411,
+        "45-fullscreen-no-snackbar-toolbar-probe-small.png": 686632
+      },
+      "previewCompressionTool": "sips",
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页"
+      ]
+    }
+  ],
+  "documentationAndSkillAssessment": "更正原异步CBZ报告的错误语义缺失判断并链接本专项；更新清单/路线图，lessons补完整审计已有frame/source与系统便捷访问干扰规则。无需新增技能，无产品改动。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/fixture-result.json",
+      "bytes": 272,
+      "sha256": "a1fcb9774223657ca88f0f9bf6c102da43a503eae5333d4a0f7764d6b8be7b62"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/15-picker-own-file-nodes.json",
+      "bytes": 48306,
+      "sha256": "966798637a1ff5c2b0969021d249d3cba01ee7161dde9726b7b8f16f7746ff63"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/17-select-fixture-input.json",
+      "bytes": 94,
+      "sha256": "985e74906ec51967a28d768228c0d86d829ad1ae8b5210aae7b1676cfe3843dc"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/19-confirm-file-open-input.json",
+      "bytes": 60,
+      "sha256": "b320d693c84827533f8d4fe395ebc3d9f49e96e1bc42f64daa03f1f7bb33ed37"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/24-show-toolbar-input.json",
+      "bytes": 73,
+      "sha256": "bafe26aba261699a0f8d1be64aa7c9f9f7b0b488e9283ccd26e546f822ef1467"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/27-baseline-result.json",
+      "bytes": 429,
+      "sha256": "240436418ee97a340178fe8af02e920e1e98dbd40bbbdb6250b19f4bd18787e1"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/30-snackbar-dismiss-input.json",
+      "bytes": 204,
+      "sha256": "ad41b7b90374531da9959e9c5976130223725485280cbc07fad85f9fa6e39322"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/34-dismiss-observation.json",
+      "bytes": 319,
+      "sha256": "5d97703e4eaef312d695802b85ad76f479750b81146c8e93a0a93fefe180b808"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/35-exit-reachability-input.json",
+      "bytes": 165,
+      "sha256": "5ae25875098f637314db4ecfdf66d6c9087ec00ed00d51a66f37cbd904c4b328"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/38-reachability-correction.json",
+      "bytes": 320,
+      "sha256": "7838c1f6b87a8ac55226395df76fd9731a64589184caa67f74d8a3f338a7222d"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/48-baseline-limit.json",
+      "bytes": 452,
+      "sha256": "dbba69827a5d7793c2f68bf25b1e760a8c5486d41f758f4a48c61ad870cba3ed"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/51-native-next-first-input.json",
+      "bytes": 64,
+      "sha256": "dba6f2b6e8fb85e9cd3fba27b98c948c72673ace7ed0a492ad1fec03fbd135a1"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/53-native-control-result.json",
+      "bytes": 936,
+      "sha256": "9ba512d95b7b8771808f8f527719c68783ad29fef5bec4af703455e0c466c181"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/54-native-close-reader-input.json",
+      "bytes": 61,
+      "sha256": "7b6d35ec7e06ade78e7df289c6c2b25aae4e92308091fb929f26f2ae5ff65ac5"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/58-final-file-contract.json",
+      "bytes": 397,
+      "sha256": "e0d12751bc162c42ba45a2a90fa00c891913fc4b60c3779601bc7d5476fd388d"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/59-termination.json",
+      "bytes": 245,
+      "sha256": "1792336911175b904f626e837f5bdde9e6e113445fdf3c72f5a26901c0365b26"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/63-cleanup-result.json",
+      "bytes": 555,
+      "sha256": "bef88fe9c6c844f9c91753231d9e53ef51e016db757d0b7b4e1026065aa80db8"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-semantics-ios-physical-20261204/64-existing-evidence-audit.json",
+      "bytes": 3423,
+      "sha256": "75419621e735e59f3f5d69756a7be72c2c81350975328be8f30b346c93b43fea"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "date": "2026-12-01",
+  "status": "seven_minimal_controls_retained_formal_reader_issue_still_open",
+  "scope": "iPhone12独立Profile最小对照：纯Flutter按钮列/标准底部弹层、显式语义边界、单开关/滑块/下拉框、共享设置容器占位内容。七项均未复现原生控件丢失；正式阅读器原问题未修复。",
+  "evidenceRoot": "/private/tmp/fbooks-minimal-scroll-semantics-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "mode": "Profile",
+    "firstEntry": "临时host/observe_minimal_scroll_semantics.dart；无Fbooks Dart import，不调用业务main",
+    "secondEntry": "临时host/observe_semantics_components.dart；只引入共享ReaderSettingsPanel/showReaderPanel与l10n，不调用业务main",
+    "observer": "显式独立身份/flag/Profile守卫；只读取语义树、控件值和实际指针，最多2000节点/400事件，不强开语义、不pump或回调注入。第二轮改用SemanticsFlags.toStrings获取真实标志列表。",
+    "temporaryHost": "仅增加返回bundle身份通道，两次冻结后均恢复AppDelegate原件，最终字节精确；仓库平台工程未改。",
+    "productCodeChanged": false,
+    "audits": {
+      "productInputs": 501,
+      "firstFrozenAppFiles": 160,
+      "componentFrozenAppFiles": 160,
+      "allSHAExact": true
+    },
+    "sources": [
+      {
+        "path": "/private/tmp/fbooks-minimal-scroll-semantics-ios-physical-20261201/observe_minimal_scroll_semantics.dart",
+        "sha256": "7768d79d0f8506e1d4fc1127094bf30507a15da689fe9902c904e97761cf5218"
+      },
+      {
+        "path": "/private/tmp/fbooks-minimal-scroll-semantics-ios-physical-20261201/components/observe_semantics_components.dart",
+        "sha256": "a7d2fc8ce0a1d29b6f6d9f575264828c8d7025fc21d2088ec10de61f60b46edb"
+      }
+    ]
+  },
+  "verificationPlan": {
+    "unit": "无业务代码修改；不新增无业务意义的机械单测。沿用正式产品5395项基线，本轮不重复全量。",
+    "staticAndBuild": "两个临时Dart入口analyze无问题；两份Profile构建和独立签名deep strict通过；原包及新包SHA均核对。",
+    "realContract": "相同iPhone/独立身份/原生drag参数from200,740到200,300,duration0.7；每组只一次实际滚动，pointer Down/Move/Up及Flutter滚动/停稳与原生有标签控件交叉核对。无远端HTTP或业务导入。",
+    "notVerified": [
+      "正式阅读器问题的完整触发条件与修复",
+      "UIKit直接容器实机读取（本轮只静态确认API）",
+      "Release等价行为",
+      "真实VoiceOver和完整无障碍",
+      "其他系统版本/设备/格式",
+      "原应用私有数据逐字节比较",
+      "无线数据最终许可选择结果"
+    ]
+  },
+  "stockRootAndModal": {
+    "cases": [
+      {
+        "scene": "root",
+        "nativeControlsRetained": true,
+        "visibleRowsAfter": [
+          "ROOT ROW 08",
+          "ROOT ROW 09",
+          "ROOT ROW 10",
+          "ROOT ROW 11",
+          "ROOT ROW 12",
+          "ROOT ROW 13",
+          "ROOT ROW 14",
+          "ROOT ROW 15",
+          "ROOT ROW 16",
+          "ROOT ROW 17",
+          "ROOT ROW 18",
+          "ROOT ROW 19"
+        ],
+        "immediateScrolls": [
+          {
+            "type": "Scrollable",
+            "pixels": 492.04615973083753,
+            "min": 0,
+            "max": 1819,
+            "isScrolling": true
+          }
+        ],
+        "stableScrolls": [
+          {
+            "type": "Scrollable",
+            "pixels": 559.90457526141,
+            "min": 0,
+            "max": 1819,
+            "isScrolling": false
+          }
+        ],
+        "stableEvidence": "08-vm-modal-before.json",
+        "pointerCounts": {
+          "PointerAddedEvent": 1,
+          "PointerDownEvent": 1,
+          "PointerMoveEvent": 53,
+          "PointerUpEvent": 1,
+          "PointerRemovedEvent": 1
+        }
+      },
+      {
+        "scene": "modal",
+        "nativeControlsRetained": true,
+        "visibleRowsAfter": [
+          "MODAL ROW 08",
+          "MODAL ROW 09",
+          "MODAL ROW 10",
+          "MODAL ROW 11",
+          "MODAL ROW 12",
+          "MODAL ROW 13",
+          "MODAL ROW 14",
+          "MODAL ROW 15",
+          "MODAL ROW 16",
+          "MODAL ROW 17",
+          "MODAL ROW 18",
+          "MODAL ROW 19"
+        ],
+        "immediateScrolls": [
+          {
+            "type": "Scrollable",
+            "pixels": 559.90457526141,
+            "min": 0,
+            "max": 1819,
+            "isScrolling": false
+          },
+          {
+            "type": "Scrollable",
+            "pixels": 481.41256611470027,
+            "min": 0,
+            "max": 1848.4,
+            "isScrolling": true
+          }
+        ],
+        "stableScrolls": [
+          {
+            "type": "Scrollable",
+            "pixels": 559.90457526141,
+            "min": 0,
+            "max": 1819,
+            "isScrolling": false
+          },
+          {
+            "type": "Scrollable",
+            "pixels": 547.2365305075654,
+            "min": 0,
+            "max": 1848.4,
+            "isScrolling": false
+          }
+        ],
+        "stableEvidence": "10-vm-modal-stable.json",
+        "pointerCounts": {
+          "PointerAddedEvent": 1,
+          "PointerDownEvent": 1,
+          "PointerMoveEvent": 54,
+          "PointerUpEvent": 1,
+          "PointerRemovedEvent": 1
+        }
+      }
+    ],
+    "conclusion": "纯Flutter按钮滚动列及标准底部弹层不复现；不概括所有滚动/弹层失败。",
+    "retainedFailures": [
+      "04警告守卫拒绝，after文件名不计滚动样本",
+      "首版汇总假定原生drag返回即停稳而拒绝，VM明确isScrolling=true；保留原样本，仅用后续只读停稳证据，不重发手势"
+    ]
+  },
+  "componentMatrix": {
+    "cases": [
+      {
+        "case": "EXPLICIT",
+        "pid": 1534,
+        "nativeVisibleCount": 16,
+        "flutterNodes": 49,
+        "pointerCounts": {
+          "PointerAddedEvent": 1,
+          "PointerDownEvent": 1,
+          "PointerMoveEvent": 53,
+          "PointerUpEvent": 1,
+          "PointerRemovedEvent": 1
+        },
+        "controlsMissing": false
+      },
+      {
+        "case": "SWITCH",
+        "pid": 1534,
+        "nativeVisibleCount": 16,
+        "flutterNodes": 50,
+        "pointerCounts": {
+          "PointerAddedEvent": 1,
+          "PointerDownEvent": 1,
+          "PointerMoveEvent": 53,
+          "PointerUpEvent": 1,
+          "PointerRemovedEvent": 1
+        },
+        "controlsMissing": false
+      },
+      {
+        "case": "SLIDER",
+        "pid": 1534,
+        "nativeVisibleCount": 16,
+        "flutterNodes": 52,
+        "pointerCounts": {
+          "PointerAddedEvent": 1,
+          "PointerDownEvent": 1,
+          "PointerMoveEvent": 54,
+          "PointerUpEvent": 1,
+          "PointerRemovedEvent": 1
+        },
+        "controlsMissing": false
+      },
+      {
+        "case": "DROPDOWN",
+        "pid": 1534,
+        "nativeVisibleCount": 16,
+        "flutterNodes": 49,
+        "pointerCounts": {
+          "PointerAddedEvent": 1,
+          "PointerDownEvent": 1,
+          "PointerMoveEvent": 53,
+          "PointerUpEvent": 1,
+          "PointerRemovedEvent": 1
+        },
+        "controlsMissing": false
+      },
+      {
+        "case": "READER SURFACE",
+        "pid": 1534,
+        "nativeVisibleCount": 21,
+        "flutterNodes": 58,
+        "pointerCounts": {
+          "PointerAddedEvent": 1,
+          "PointerDownEvent": 1,
+          "PointerMoveEvent": 53,
+          "PointerUpEvent": 1,
+          "PointerRemovedEvent": 1
+        },
+        "controlsMissing": false
+      }
+    ],
+    "all5RetainedNativeControls": true,
+    "sourceAndBothPackagesSHAExact": true,
+    "productInputCount": 501,
+    "eachPackageFileCount": 160,
+    "temporaryNativeHostRestoredExact": true,
+    "conclusion": "五个受控组件组合未复现；不代表正式阅读器缺失已解决。下一步在正式入口读取逐标志与UIKit容器。"
+  },
+  "nativeAPIReadPreparation": {
+    "initialFailure": "Swift已弃用NSStringFromCGRect；修正为四数值rect数组",
+    "finalTypecheck": "passed",
+    "nativeProbeExecutedOnDevice": false,
+    "next": "仅静态确认NSObject公开UIAccessibility属性/容器读取可用，尚未实机对照"
+  },
+  "permissionsAndGuardBoundaries": {
+    "localNetwork": {
+      "text": "允许“Fbooks Comic Physical”查找本地网络中的设备？\nReceive books from a computer on the same Wi-Fi network.",
+      "buttons": [
+        "不允许",
+        "允许"
+      ],
+      "selected": "允许",
+      "result": null
+    },
+    "wireless": "输入守卫确认系统无线数据警告并阻止首个drag；随后alert/text返回no such alert，优化新OS图也确认消失，脚本未发送无线数据按钮选择，结果保持未知。",
+    "initialAppSource": "04原生树仍显示底层ROOT按钮，但同阶段OS图有无线警告，不用source替代系统警告检测。",
+    "mdns": "最初收到旧PID服务缓存端口54810，未使用；授权后新端口54924，并以VM scene/native PID1529确认。升级后新端口54994及PID1534再次确认。",
+    "wdaSetting": "respectSystemAlerts false→true探测未改变无警告结果，已恢复false后才执行有效滚动；没有改系统网络设置。"
+  },
+  "retainedFailures": [
+    {
+      "stage": "first-build-command",
+      "classification": "自动审批环境",
+      "detail": "首次自动权限审批超过deadline，构建未启动；按系统允许重试一次后构建成功，不将超时归为操作不安全或用户拒绝。"
+    },
+    {
+      "stage": "04",
+      "classification": "量具依赖接线",
+      "detail": "drag被系统警告守卫拒绝，后续只读文件误命名after；无drag-input回执，明确排除验收，05新OS图无警告后06建立新基线，07只发送一次有效drag。"
+    },
+    {
+      "stage": "05-wireless",
+      "classification": "系统状态变化",
+      "detail": "准备准确处理无线数据警告时接口已返回no such alert，没有发送许可按钮输入；保留旧OS警告图与新无警告图，不推定用户选择。"
+    },
+    {
+      "stage": "10-first-aggregation",
+      "classification": "量具时序假设",
+      "detail": "首次汇总要求原生drag返回即停稳，但VM明确isScrolling=true；保留原始惯性快照，只读补采停稳，不重发手势。"
+    },
+    {
+      "stage": "native-api-check",
+      "classification": "临时量具编译",
+      "detail": "初版使用Swift已废弃NSStringFromCGRect，typecheck拒绝；改四数值rect数组后通过。仅静态准备，不称UIKit实机已读。"
+    }
+  ],
+  "diagnosticConclusion": "按钮列、普通弹层、显式Semantics边界、单一开关/滑块/下拉框及共享容器占位内容均不足以触发；原正式入口80节点仍在但原生控件缺失的证据保持有效，具体动态内容/状态/原生容器链仍待查。不能推定通用Flutter滚动故障，也不能称共享面板已无缺陷。",
+  "nextStep": "保留正式入口，读取完整语义标志及公开UIKit可访问容器/框架原生对象状态，对照XCTest快照；有可复现根因后再做最小产品修复。",
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 95365,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 95383,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "firstVMForwardExitCode": 0,
+    "componentVMForwardExitCode": 0,
+    "temporaryHostRestoredByteExact": true,
+    "xcodeMeaning": "主动SIGINT收尾，不称整套XCTest通过"
+  },
+  "skillsAndDocumentationAssessment": "不新增技能；更新已有语义诊断、清单和路线图，将已完成的最小对照替换旧next描述并保留正式问题。经验只补真实滚动停稳与无输入after文件不得计通过。",
+  "imageHandling": "必要OS原PNG保留，本地有ICC则转sRGB、长边1600/WebP82后才进模型；每阶段image-metrics.json有实际像素/字节。主要使用结构化语义，不重复上传全套截图。",
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-minimal-scroll-semantics-ios-physical-20261201/evidence-manifest.json",
+    "count": 538,
+    "sha256": "d2451b80be5a101774d49f6e02c075227cdca9d25835caac4b5ffe35d1bb6a34",
+    "excluded": "XCTest结果包/编译模块缓存/Python缓存；两份冻结app已包含"
+  },
+  "followUpUIKit": {
+    "record": "reader-settings-semantics-ios-uikit-20261201.json",
+    "formalNativeObjectCollapseConfirmed": true,
+    "importantLimit": "原最小Slider未指定divisions，是连续滑块；不能排除正式离散值指示覆盖层分支。",
+    "next": "严格离散对照"
+  }
+}

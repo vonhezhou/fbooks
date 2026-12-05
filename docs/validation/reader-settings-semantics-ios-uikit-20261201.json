@@ -1,0 +1,915 @@
+{
+  "date": "2026-12-01",
+  "status": "uikit_container_collapse_confirmed_discrete_overlay_hypothesis_pending",
+  "scope": "iPhone12独立Profile正式main：公开UIKit容器与Flutter逐语义标志对照；原样转发43参数的增量记录；新PID不滚动基线及同进程单次滚动88→3对象。尚无产品修复，C不勾完。",
+  "evidenceRoot": "/private/tmp/fbooks-reader-settings-uikit-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "entry": "临时observer调用正式lib/main.dart",
+    "productCodeChanged": false,
+    "firstPackage": "FbooksReaderSettingsUIKitProfile.app",
+    "deltaPackage": "delta/FbooksReaderSettingsDeltaProfile.app",
+    "sourceAndPackageAudits": {
+      "audits": [
+        {
+          "manifest": "product-inputs.json",
+          "count": 501,
+          "allSHAExact": true
+        },
+        {
+          "manifest": "app-manifest.json",
+          "count": 160,
+          "allSHAExact": true
+        },
+        {
+          "manifest": "delta/app-manifest.json",
+          "count": 160,
+          "allSHAExact": true
+        }
+      ],
+      "temporaryHostRestoredExact": true
+    },
+    "observerSources": [
+      {
+        "path": "/private/tmp/fbooks-reader-settings-uikit-ios-physical-20261201/observe_reader_settings_uikit.dart",
+        "sha256": "077a57f504b0d33ac43281de0d6951d04245b91fb09b0e61369748c41e252883"
+      },
+      {
+        "path": "/private/tmp/fbooks-reader-settings-uikit-ios-physical-20261201/delta/observe_reader_settings_delta.dart",
+        "sha256": "772035c06896579b23720f2542c5f0118554d87bbb7f092960acf121ad015efa"
+      }
+    ],
+    "observerBoundaries": [
+      "公开UIKit getter，身份与main-thread守卫，最多500对象/24层/每容器200子项；88是有界实际读取数，不宣称整个原生内部图的总对象数。",
+      "不调用ensureSemantics、不重置容器、不触发控件回调、不写偏好；先保存原生缺失再首次读取UIKit，读取后仍缺。",
+      "增量观察替换临时Binding的builder工厂，43参数逐项原样转交原SDK builder。记录flags与父子引用，不修补或重发，最多保留300批。该段不用于性能对照。",
+      "临时宿主新增只读身份/容器通道，两次冻结后均恢复AppDelegate原件，仓库平台项目未改。"
+    ],
+    "sdkSourceHashes": [
+      {
+        "path": "/Users/von/fvm/default/packages/flutter/lib/src/material/slider.dart",
+        "sha256": "4d52bfb5b453c9dbba63849ab4611d95ab6f56e72d639196d7575c49ef862838"
+      },
+      {
+        "path": "/Users/von/fvm/default/packages/flutter/lib/src/widgets/overlay.dart",
+        "sha256": "b0d7a5e0cb149adcc881271020557da048ca8163c1abefbc1f91bf6f33fc6d5c"
+      },
+      {
+        "path": "/Users/von/fvm/default/packages/flutter/lib/src/semantics/semantics.dart",
+        "sha256": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b"
+      },
+      {
+        "path": "/Users/von/fvm/default/engine/src/flutter/shell/platform/darwin/ios/framework/Source/accessibility_bridge.mm",
+        "sha256": "1af19e3036f7a2705a92b94fe94d4327e428a71e8c38dcc3d7a56f3870e87c00"
+      },
+      {
+        "path": "/Users/von/fvm/default/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SemanticsObject.mm",
+        "sha256": "cb22193f7eb63feb5c86cd9738c5602fcf6937823c42a878084ad1b116fd498a"
+      }
+    ]
+  },
+  "verificationPlan": {
+    "unit": "无产品逻辑变化，沿用5395项基线，不重复业务分支测试",
+    "static": "临时Dart观察器analyze；Swift/Xcode实际构建；冻结包独立签名核验",
+    "real": "独立iPhone12正式main/同TXT/一次原生设置滚动，Flutter逐标志+UIKit公开容器+XCTest对照，不重置或开启语义",
+    "notCovered": [
+      "VoiceOver实际操作",
+      "原应用私有库逐字节",
+      "本轮完整持久化恢复矩阵",
+      "其他设备和系统版本"
+    ]
+  },
+  "executedChecks": {
+    "static": "两个临时Dart入口最终analyze无问题；增量入口首版一个unnecessary_import移除后通过。",
+    "build": "两个Profile构建、独立签名deep strict通过，Swift公开getter在真实Xcode构建中编译。",
+    "regressionBaseline": "产品501输入未改，沿用5395项通过版本，不重复全量。",
+    "notVerified": [
+      "VoiceOver实际操作",
+      "离散滑块最小复现及禁用装饰覆盖层候选",
+      "完整iOS桥内部对象/UID状态",
+      "Release与Profile逐行为等价",
+      "原应用私有库逐字节比较",
+      "本轮完整持久化恢复矩阵"
+    ]
+  },
+  "fixture": {
+    "name": "LAYOUT.txt",
+    "bytes": 14328,
+    "sha256": "ec06df7cf0565687a03be873071be5b7c91421ce6b28f3ae0ba1233e799519ba",
+    "import": "正式Files从独立应用目录选择，新增1/重复0/不支持0；后两段原位升级保留同一隔离书库，不重新导入。"
+  },
+  "firstUIKitReproduction": {
+    "pid": 1551,
+    "flutterNodesBeforeAfter": [
+      80,
+      80
+    ],
+    "flutterRootFlagsBeforeAfter": [
+      [],
+      []
+    ],
+    "flutterRootRect": [
+      0,
+      0,
+      1170,
+      2532
+    ],
+    "changedFlags": [
+      {
+        "id": 68,
+        "label": "仅为本书设置\n修改将保存为所有继承书籍的全局默认值。",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "hasToggledState",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "hasToggledState",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 70,
+        "label": "阅读模式",
+        "before": [],
+        "after": [
+          "isHidden"
+        ]
+      },
+      {
+        "id": 71,
+        "label": "左右滚动",
+        "before": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isHidden",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 73,
+        "label": "上下滚动",
+        "before": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isHidden",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 75,
+        "label": "纸张翻页",
+        "before": [
+          "isSelected",
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "isSelected",
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isHidden",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 77,
+        "label": "仿真翻页渲染",
+        "before": [],
+        "after": [
+          "isHidden"
+        ]
+      },
+      {
+        "id": 78,
+        "label": "Mesh",
+        "before": [
+          "isSelected",
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "isSelected",
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isHidden",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 80,
+        "label": "Shader",
+        "before": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isHidden",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 82,
+        "label": "双页显示",
+        "before": [],
+        "after": [
+          "isHidden"
+        ]
+      },
+      {
+        "id": 83,
+        "label": "单页",
+        "before": [
+          "isSelected",
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "isSelected",
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isHidden",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 85,
+        "label": "双页",
+        "before": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isInMutuallyExclusiveGroup",
+          "isHidden",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 87,
+        "label": "阅读背景",
+        "before": [],
+        "after": [
+          "isHidden"
+        ]
+      },
+      {
+        "id": 88,
+        "label": "浅色",
+        "before": [
+          "isButton",
+          "isFocusable",
+          "hasExpandedState"
+        ],
+        "after": [
+          "isButton",
+          "isHidden",
+          "isFocusable",
+          "hasExpandedState"
+        ]
+      },
+      {
+        "id": 89,
+        "label": "全屏时显示时间",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "hasToggledState",
+          "isFocusable",
+          "hasSelectedState"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "hasToggledState",
+          "isFocusable",
+          "hasSelectedState"
+        ]
+      },
+      {
+        "id": 91,
+        "label": "阅读方向",
+        "before": [],
+        "after": [
+          "isHidden"
+        ]
+      },
+      {
+        "id": 95,
+        "label": "导入 TTF / OTF",
+        "before": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "isFocusable"
+        ],
+        "after": [
+          "isButton",
+          "hasEnabledState",
+          "isEnabled",
+          "isFocusable"
+        ]
+      },
+      {
+        "id": 96,
+        "label": "字体大小",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 97,
+        "label": "18 pt",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 98,
+        "label": "",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 99,
+        "label": "18 pt",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "isFocusable",
+          "isSlider"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isFocusable",
+          "isSlider"
+        ]
+      },
+      {
+        "id": 100,
+        "label": "行高",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 101,
+        "label": "1.7",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 102,
+        "label": "",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 103,
+        "label": "1.7",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "isFocusable",
+          "isSlider"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isFocusable",
+          "isSlider"
+        ]
+      },
+      {
+        "id": 104,
+        "label": "段距",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 105,
+        "label": "0.0 px",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 106,
+        "label": "",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 107,
+        "label": "0.0 px",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "isFocusable",
+          "isSlider"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isFocusable",
+          "isSlider"
+        ]
+      },
+      {
+        "id": 108,
+        "label": "首行缩进（字）",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 109,
+        "label": "0",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 110,
+        "label": "",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 111,
+        "label": "0",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "isFocusable",
+          "isSlider"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isFocusable",
+          "isSlider"
+        ]
+      },
+      {
+        "id": 112,
+        "label": "字距",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 113,
+        "label": "0.0 px",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 114,
+        "label": "",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 115,
+        "label": "0.0 px",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "isFocusable",
+          "isSlider"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isFocusable",
+          "isSlider"
+        ]
+      },
+      {
+        "id": 116,
+        "label": "上边距",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 117,
+        "label": "16.0 px",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 118,
+        "label": "",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 119,
+        "label": "16.0 px",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "isFocusable",
+          "isSlider"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isFocusable",
+          "isSlider"
+        ]
+      },
+      {
+        "id": 120,
+        "label": "下边距",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 121,
+        "label": "8.0 px",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 122,
+        "label": "",
+        "before": [
+          "isHidden"
+        ],
+        "after": []
+      },
+      {
+        "id": 123,
+        "label": "8.0 px",
+        "before": [
+          "hasEnabledState",
+          "isEnabled",
+          "isHidden",
+          "isFocusable",
+          "isSlider"
+        ],
+        "after": [
+          "hasEnabledState",
+          "isEnabled",
+          "isFocusable",
+          "isSlider"
+        ]
+      },
+      {
+        "id": 124,
+        "label": "对齐方式\n默认",
+        "before": [
+          "isButton",
+          "isHidden",
+          "isFocusable",
+          "hasExpandedState"
+        ],
+        "after": [
+          "isButton",
+          "isFocusable",
+          "hasExpandedState"
+        ]
+      }
+    ],
+    "nativeNodes": [
+      {
+        "label": "",
+        "frame": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "class": "FlutterView",
+        "isElement": false,
+        "declaredCount": 1,
+        "arrayCount": 1,
+        "children": [
+          "0x000000014d162cb0"
+        ],
+        "id": "0x00000001023b5d50",
+        "hidden": false,
+        "value": ""
+      },
+      {
+        "id": "0x000000014d162cb0",
+        "arrayCount": 0,
+        "value": "",
+        "frame": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "declaredCount": 1,
+        "hidden": false,
+        "class": "SemanticsObjectContainer",
+        "label": "",
+        "children": [
+          "0x000000014cd60700"
+        ],
+        "isElement": false
+      },
+      {
+        "declaredCount": -1,
+        "children": [],
+        "isElement": false,
+        "label": "",
+        "arrayCount": 0,
+        "hidden": false,
+        "value": "",
+        "id": "0x000000014cd60700",
+        "class": "FlutterSemanticsObject",
+        "frame": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "nativeVisibleBeforeAndAfterUIKitRead": [
+      1,
+      1
+    ],
+    "getterDidNotRestoreNativeControls": true,
+    "rootCauseStillOpen": true,
+    "rejectedHypothesis": "仓库lib/third_party搜索无PipelineOwner/RenderView/flushSemantics/updateSemantics；没有找到应用离屏管线直接发布语义的证据，不据此修复。",
+    "nextHypothesis": "核对增量语义序列化子ID是否引用本机已移除节点；仅源代码线索，尚未确认。"
+  },
+  "sameProcessConfirmedComparison": {
+    "pid": 1563,
+    "noScroll": {
+      "nativeNodes": 88,
+      "zeroScrollOffsets": true,
+      "pointerMoveCount": 0,
+      "nativeVisibleNodes": 21,
+      "danglingReferenceBatchCount": 1
+    },
+    "singleScroll": {
+      "nativeNodesAfter": 3,
+      "flutterNodeCounts": [
+        80,
+        80
+      ],
+      "pointerCounts": {
+        "PointerAddedEvent": 1,
+        "PointerDownEvent": 1,
+        "PointerMoveEvent": 53,
+        "PointerUpEvent": 1,
+        "PointerRemovedEvent": 1
+      },
+      "scrollables": [
+        {
+          "type": "Scrollable",
+          "pixels": 0,
+          "min": 0,
+          "max": 0,
+          "isScrolling": false
+        },
+        {
+          "type": "Scrollable",
+          "pixels": 0,
+          "min": 0,
+          "max": 0,
+          "isScrolling": false
+        },
+        {
+          "type": "Scrollable",
+          "pixels": 0,
+          "min": 0,
+          "max": 0,
+          "isScrolling": false
+        },
+        {
+          "type": "Scrollable",
+          "pixels": 561.0331405666981,
+          "min": 0,
+          "max": 639,
+          "isScrolling": false
+        }
+      ],
+      "nativeVisibleNodesAfter": 1
+    },
+    "delta": {
+      "contiguousBatchCount": 204,
+      "missingReferenceBatchCount": 159,
+      "firstMissingBatch": 34,
+      "graftedIDs": [
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "firstPublish": {
+        "112": 33,
+        "113": 33,
+        "114": 33,
+        "115": 33,
+        "116": 33,
+        "117": 33,
+        "118": 33,
+        "119": 33
+      },
+      "limits": "只读重放traversal引用/可达回收，不模拟完整iOS桥；无滚动一次异常引用后原生仍正常，不把异常引用单独当即时根因。"
+    },
+    "candidateDifference": "正式Slider指定divisions，七项最小对照中的Slider未指定divisions。Flutter Slider默认onlyForDiscrete，离散分支构建值指示覆盖层并由OverlayPortal嫁接语义，须下一步严格对照。",
+    "productFixApplied": false
+  },
+  "causalLimits": [
+    "PID1563完全不滚动时Native有界读取88对象、XCTest21个可见节点、Flutter80节点，三个Down/Up而无Move，所有滚动offset0。增量已出现一次不完整引用，但原生仍正常，不能把单次引用异常等同即时树清空。",
+    "仅在同一PID之后一次drag/53个Move后，Flutter80仍在，UIKit有界树降为3对象、末端空label/零frame、XCTest仅App根。表明不是单纯WDA XML序列化问题；未完整定位原生内部执行顺序。",
+    "只读回放从第1批连续，按traversal可达回收发现8个覆盖层ID先发布/当批不可达、后续引用未重发。该模型不是完整引擎模拟，不能以回放单独证明iOS内部bug。"
+  ],
+  "sdkHypothesis": {
+    "evidence": "Flutter Slider的OverlayPortalController在创建时show；_buildValueIndicator按showValueIndicator与divisions分支；OverlayPortal用traversalParent/ChildIdentifier嫁接语义。正式8个Slider指定divisions，前七项最小样本Slider未指定，命中分支不同。",
+    "inference": "离散数值指示覆盖层/语义嫁接可能是必要触发条件；8个先发布的空label覆盖层与8个Slider一致，尚待严格最小对照。",
+    "next": "最小离散Slider与相同离散Slider+showValueIndicator.never做原生对照，保持divisions/label/手势一致；先证明分支，再评估最小产品兼容方案。",
+    "notApplied": "未关闭气泡、未换CupertinoSlider、未加手动Semantics或SDK补丁。"
+  },
+  "permissions": {
+    "localNetwork": {
+      "text": "允许“Fbooks Comic Physical”查找本地网络中的设备？\nReceive books from a computer on the same Wi-Fi network.\n来自网络的信息可用于确定你的位置和创建你的个人资料。",
+      "buttons": [
+        "不允许",
+        "允许"
+      ],
+      "selected": "允许",
+      "result": null
+    },
+    "laterGuards": [
+      {
+        "text": null,
+        "inputSent": false
+      },
+      {
+        "text": null,
+        "inputSent": false
+      },
+      {
+        "text": null,
+        "inputSent": false
+      }
+    ],
+    "boundary": "Local Network允许仅用于独立Profile DartVM Bonjour发现；不计正式入站TCP许可验收。后续警告探针均无警告，未发送无线数据按钮选择，最终该许可状态不推定。"
+  },
+  "retainedHarnessFindings": [
+    "初版replay直接输出全部159个异常批次造成终端截断，原JSON完整保存；改为计数/首个摘要，首次报告未覆盖，后续输出指定新文件。",
+    "应用离屏语义发布管线假设被代码检索否定：lib/third_party无PipelineOwner/RenderView/flushSemantics/updateSemantics调用，未沿猜测改代码。",
+    "增量首次异常出现在滚动前，因此另做不滚动新进程；该样本原生正常后再单次滚动复现，保留正反证，不提前修改触发结论。"
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 99951,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 99968,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "firstVMExitCode": 0,
+    "deltaVMExitCode": 0,
+    "noScrollVMExitCode": 0,
+    "temporaryHostRestoredByteExact": true,
+    "xcodeMeaning": "主动SIGINT收尾，不称整套XCTest通过"
+  },
+  "skillsAndDocumentationAssessment": "不新增技能；更新最小对照的分支适用范围、正式诊断证据、清单/路线图；补充对照必须保持divisions/showValueIndicator的经验。",
+  "imageHandling": "必要OS原PNG保留，进入模型前本地ICC→sRGB（有则）、长边1600/WebP82，每阶段image-metrics.json记实际尺寸/字节；本轮主要读结构化数据，未重复上传整套图片。",
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-reader-settings-uikit-ios-physical-20261201/evidence-manifest.json",
+    "count": 492,
+    "sha256": "5e6ecdcf21781e7ba7d99af7a3a61c7e15008240c9678663f17fcbd3a9e1467d"
+  }
+}

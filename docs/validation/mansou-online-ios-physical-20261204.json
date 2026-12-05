@@ -1,0 +1,789 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_iphone_online_two_chapters_and_cold_restore",
+  "scope": "iPhone12/iOS27.2.1正式main独立Release，Mansou既有免认证真实服务；单源准确作品两章在线正文、完整定位及新进程恢复。不是下载/断网/声音/真实平板验收。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-online-physical-20261204",
+  "artifact": {
+    "bundle": "com.github.vonhezhou.fbooks.mansouOnlinePhysical20261204",
+    "formalMain": true,
+    "release": true,
+    "currentProductInputsMatched": 548,
+    "localSignedFilesMatched": 160,
+    "installedBundleIndependentlyCompared": false,
+    "noProviderOverrideOrInjectedReader": true,
+    "independentKeychain": true,
+    "noAppGroup": "独立签名隔离；系统分享队列诊断持续显示，非分享验收且不归为本次在线阅读缺陷。"
+  },
+  "verificationPlan": {
+    "businessRules": "无产品改动，沿用既有业务/失败恢复单测及匹配5469基线，不重复全量。",
+    "realContract": "准确首章真实20秒时限内200/969字作为正文基准；源配置与既有任务基线/后置GET只读比对。",
+    "native": "正式设置配置一次；范围仅指定非凡看书、书籍类型、一次软键盘查询；有界滚动准确书名/作者后打开，目录实选第二章，冷启动正式书卡恢复。",
+    "notVerified": "真实拼音输入法、真实断网、下载/取消、声音、长时间网络异常、其他源/设备、分享功能。"
+  },
+  "native": {
+    "globalAppGuard": true,
+    "endpointAndNameInputOnceAndReadbackExact": true,
+    "scope": {
+      "targetName": "非凡看书",
+      "targetSourceID": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+      "selectedCount": 1,
+      "libraryAndOtherRemoteSourcesDeselected": true,
+      "coldPreferenceExact": true
+    },
+    "query": {
+      "text": "斗破苍穹",
+      "once": true,
+      "titleAndAuthorExact": true,
+      "author": "天蚕土豆",
+      "initial30SecondVisibleTargetCheckPassed": false,
+      "sameResultListContinuedWithoutResubmit": true,
+      "effectiveScrollsToTarget": 7
+    },
+    "firstChapter": {
+      "nativeFullPreviewTextPresent": true,
+      "comparison": "whitespace-normalized native merged body contains same-day969-character real HTTP preview",
+      "previewCharacters": 969,
+      "previewUTF8SHA256": "402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e",
+      "exactRemoteBookURLIdentity": true,
+      "bookId": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+      "firstBodyReadyObservations": [
+        {
+          "seconds": 0.3071542919999999,
+          "bodyNodes": 0,
+          "retryVisible": true
+        },
+        {
+          "seconds": 0.948995875,
+          "bodyNodes": 0,
+          "retryVisible": true
+        },
+        {
+          "seconds": 1.5897297089999998,
+          "bodyNodes": 0,
+          "retryVisible": true
+        },
+        {
+          "seconds": 2.2253312089999997,
+          "bodyNodes": 0,
+          "retryVisible": true
+        },
+        {
+          "seconds": 2.8558642919999997,
+          "bodyNodes": 0,
+          "retryVisible": true
+        },
+        {
+          "seconds": 3.4445580839999996,
+          "bodyNodes": 0,
+          "retryVisible": true
+        },
+        {
+          "seconds": 4.049741167,
+          "bodyNodes": 0,
+          "retryVisible": true
+        },
+        {
+          "seconds": 4.58414975,
+          "bodyNodes": 1,
+          "retryVisible": true
+        }
+      ],
+      "storage": {
+        "quickCheck": "ok",
+        "tables": 12,
+        "sourceCount": 1,
+        "sourceKind": "mansou"
+      }
+    },
+    "secondChapter": {
+      "nativeBodyCharacters": 936,
+      "nativeBodyUTF8SHA256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+      "matchesPreviousRealContractExactly": true,
+      "tocCount": 1654,
+      "completeLocator": {
+        "publication_id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":0,\"end\":0}",
+        "progression": 0.0008303633129724256,
+        "updated_at": 1796350171
+      },
+      "chapter2ReadyObservations": [
+        {
+          "seconds": 0.33405679099999985,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 0.9969642499999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 1.6278996249999997,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 2.3023420409999993,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 2.9654398749999995,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 3.619411791,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 4.267948499999999,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 4.956250165999999,
+          "secondBodyNodes": 1
+        }
+      ],
+      "storage": {
+        "quickCheck": "ok",
+        "tables": 12,
+        "sourceCount": 1,
+        "sourceKind": "mansou"
+      }
+    },
+    "coldStartup": {
+      "oldPID": 8085,
+      "newPID": 8095,
+      "all12TablesExact": true,
+      "preferencesDictionaryExact": true,
+      "preferencesBytesExact": true,
+      "scopeSingleTargetPreserved": true,
+      "observations": [
+        {
+          "at": 1796350281.0154681,
+          "PID": 8095,
+          "ready": true
+        }
+      ]
+    },
+    "coldReader": {
+      "secondChapter936CharactersExact": true,
+      "completeLocatorAndProgressionExact": true,
+      "chapterOffset": 0,
+      "stableTables": [
+        "stored_audio_tracks",
+        "stored_backup_restores",
+        "stored_book_collections",
+        "stored_collection_publications",
+        "stored_library_sources",
+        "stored_publication_assets",
+        "stored_publications",
+        "stored_reading_annotations",
+        "stored_reading_bookmarks",
+        "stored_reading_statistics_states"
+      ],
+      "oldReadingSessionsPreserved": true,
+      "newReadingSessionCount": 0,
+      "observations": [
+        {
+          "at": 1796350322.4724522,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350322.962352,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350323.450902,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350323.927377,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350324.414081,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350324.906283,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350325.382889,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350325.8649201,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350326.3671172,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350326.809174,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350327.2631109,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350327.703312,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350328.147687,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350328.593792,
+          "secondBodyNodes": 0
+        },
+        {
+          "at": 1796350328.945493,
+          "secondBodyNodes": 1
+        }
+      ]
+    },
+    "bookCardDisplayedProgress": "0%",
+    "qualification": "全书比例非零但卡片取整0%；章内offset=0，不称非零章内续播/续读。原生合并正文全文匹配，不推广为逐字无障碍导航。"
+  },
+  "preservation": {
+    "configurationOrTaskWriteRequestsSent": 0,
+    "checks": {
+      "105-after-comics": {
+        "exact": false,
+        "coreIgnoringQualityHealthExact": true
+      },
+      "106-after-novels": {
+        "exact": false,
+        "coreIgnoringQualityHealthExact": true
+      },
+      "107-after-comic-tasks": {
+        "exact": true,
+        "coreIgnoringQualityHealthExact": true
+      },
+      "108-after-novel-tasks": {
+        "exact": true,
+        "coreIgnoringQualityHealthExact": true
+      }
+    }
+  },
+  "cleanup": {
+    "driverTerminalExit": 75,
+    "driverInterruptedAfterValidation": true,
+    "ownedProcessesAbsent": true,
+    "ownedPackagesUninstalled": true,
+    "originalFbooksAppMetadataExact": true,
+    "voiceOver18ptPackageRetained": true,
+    "productInputsMatched": 548,
+    "signedFilesMatched": 160,
+    "USBTerminationRequested": 24432,
+    "XRUsed": false,
+    "AndroidInstallRetried": false,
+    "originalUserLibraryBytesRead": false
+  },
+  "restoredDriverSettings": {
+    "waitForIdleTimeout": 10,
+    "animationCoolOffTimeout": 2,
+    "defaultActiveApplication": "auto",
+    "activeAppDetectionPoint": "78.00,78.00"
+  },
+  "terminalAudit": {
+    "driverExitCode": 75,
+    "driverActivelyInterruptedAfterValidation": true,
+    "USBTerminalExitCode": 0,
+    "port18180NoListener": true
+  },
+  "retainedFailures": [
+    {
+      "case": "准备阶段沙箱codesign无身份、py_compile外部缓存写入拒绝",
+      "classification": "环境权限/量具缓存",
+      "resolution": "原准备报告保留；获准签名临时副本，内存compile语法检查。"
+    },
+    {
+      "case": "范围弹窗等待全选Switch原5秒失败",
+      "classification": "量具前置假设",
+      "resolution": "来源实际折叠，截图/代码确认后只点击展开，不增加等待或重开配置。"
+    },
+    {
+      "case": "单次查询30秒准确目标首屏不可见",
+      "classification": "量具可见性前置失败；结果已返回",
+      "resolution": "保留失败，在同一列表滚动后准确作品出现，未重发搜索，也不称原30秒检查通过。"
+    },
+    {
+      "case": "首次结果滚动起点y640未产生位移",
+      "classification": "量具命中隔离包诊断覆盖区",
+      "resolution": "原生结果按钮/诊断矩形定位后改y560列表内部，旧输入回执与无变化指纹保留，不点击重试。"
+    },
+    {
+      "case": "显示工具栏即时快照仍无按钮",
+      "classification": "原生转场观察时序",
+      "resolution": "原次tap后只读复核已显示，不重复tap。"
+    },
+    {
+      "case": "关闭阅读器后5秒未见书库卡片",
+      "classification": "量具路由假设",
+      "resolution": "实际回作品详情；只接续正式返回/书库标签，首次冷启动仅一次。"
+    },
+    {
+      "case": "社区漫画详情500/PLUGIN_SOURCE_ERROR req-f36",
+      "classification": "已有外部服务错误，具体根因未确认",
+      "resolution": "本轮不修改/更新源，不将小说成功外推远程漫画通过。"
+    }
+  ],
+  "visual": {
+    "verified": "首章与冷恢复第二章首屏中文排版可读；截图仅当前视口，全文由原生合并正文摘要验证。",
+    "frames": [
+      {
+        "start": 1796349372.682786,
+        "sourceReturnedAt": 1796349373.1164181,
+        "screenshotReturnedAt": 1796349373.531724,
+        "active": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 8085,
+          "bundleId": "com.github.vonhezhou.fbooks.mansouOnlinePhysical20261204"
+        },
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalBytes": 532689,
+        "previewSize": [
+          647,
+          1400
+        ],
+        "previewBytes": 79707,
+        "previewFormat": "JPG",
+        "previewPath": "/private/tmp/fbooks-mansou-online-physical-20261204/39-scope-visual.jpg",
+        "imageCandidates": {
+          "39-scope-visual.png": 532689,
+          "39-scope-visual.jpg": 79707,
+          "39-scope-visual-small.png": 664406
+        },
+        "previewCompressionTool": "sips",
+        "visibleButtons": [
+          "关闭",
+          "取消",
+          "保存"
+        ]
+      },
+      {
+        "start": 1796350064.896697,
+        "sourceReturnedAt": 1796350065.130975,
+        "screenshotReturnedAt": 1796350065.370092,
+        "active": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 8085,
+          "bundleId": "com.github.vonhezhou.fbooks.mansouOnlinePhysical20261204"
+        },
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalBytes": 860436,
+        "previewSize": [
+          647,
+          1400
+        ],
+        "previewBytes": 237535,
+        "previewFormat": "JPG",
+        "previewPath": "/private/tmp/fbooks-mansou-online-physical-20261204/83-first-reader.jpg",
+        "imageCandidates": {
+          "83-first-reader.png": 860436,
+          "83-first-reader.jpg": 237535,
+          "83-first-reader-small.png": 588172
+        },
+        "previewCompressionTool": "sips",
+        "visibleButtons": [
+          "重试"
+        ]
+      },
+      {
+        "start": 1796350172.395943,
+        "sourceReturnedAt": 1796350172.7988899,
+        "screenshotReturnedAt": 1796350173.0527859,
+        "active": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 8085,
+          "bundleId": "com.github.vonhezhou.fbooks.mansouOnlinePhysical20261204"
+        },
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalBytes": 832397,
+        "previewSize": [
+          647,
+          1400
+        ],
+        "previewBytes": 227538,
+        "previewFormat": "JPG",
+        "previewPath": "/private/tmp/fbooks-mansou-online-physical-20261204/94-second-reader.jpg",
+        "imageCandidates": {
+          "94-second-reader.png": 832397,
+          "94-second-reader.jpg": 227538,
+          "94-second-reader-small.png": 597417
+        },
+        "previewCompressionTool": "sips",
+        "visibleButtons": [
+          "关闭",
+          "阅读操作",
+          null,
+          "阅读设置",
+          "重试"
+        ]
+      },
+      {
+        "start": 1796350329.581764,
+        "sourceReturnedAt": 1796350329.7709372,
+        "screenshotReturnedAt": 1796350329.98641,
+        "active": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 8095,
+          "bundleId": "com.github.vonhezhou.fbooks.mansouOnlinePhysical20261204"
+        },
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalBytes": 835554,
+        "previewSize": [
+          647,
+          1400
+        ],
+        "previewBytes": 228200,
+        "previewFormat": "JPG",
+        "previewPath": "/private/tmp/fbooks-mansou-online-physical-20261204/104-cold-reader.jpg",
+        "imageCandidates": {
+          "104-cold-reader.png": 835554,
+          "104-cold-reader.jpg": 228200,
+          "104-cold-reader-small.png": 573724
+        },
+        "previewCompressionTool": "sips",
+        "visibleButtons": [
+          "重试"
+        ]
+      }
+    ],
+    "viewedOptimizedPreviews": [
+      "39-scope-visual.jpg",
+      "83-first-reader.jpg",
+      "104-cold-reader.jpg"
+    ],
+    "originalsRetained": true,
+    "preUploadOptimization": true
+  },
+  "remaining": [
+    "C矩阵其他Android真机/真实平板、远程漫画、真实无线网络及声音仍未完成。",
+    "仅现有免认证服务；认证部署已有独立契约，不外推本机实例为NUC required部署。"
+  ],
+  "knowledgeReview": "量具先核展开/路由/覆盖层再发送后续动作；既有逐项回执规则已覆盖，无需新建或修改技能。验收资料同步，历史失败不删。",
+  "evidence": [
+    {
+      "path": "inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "signed-manifest.json",
+      "bytes": 23688,
+      "sha256": "cd30f8058fe95b92f250610e0ac05f3598854c88037959b284c1afec5cd5afdc"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 134,
+      "sha256": "f05b5ddc47b9f654970bcca254b09d3f6797bad8a662e3ab6d1db281db90ee67"
+    },
+    {
+      "path": "backend-requests.json",
+      "bytes": 655,
+      "sha256": "20c73d6c8bb287e420a57cfd5bf448dbcba67d623d8ead9203ac504d8c119038"
+    },
+    {
+      "path": "after-backend-requests.json",
+      "bytes": 530,
+      "sha256": "610c0c36dcd81e2b18e6caf7274fa906641f60cd354ec31c59f8a1f74f701091"
+    },
+    {
+      "path": "53-query-input.json",
+      "bytes": 91,
+      "sha256": "051fee238572dec290b52cf88b6ebcfb7dd160f5240449c0f104870916bbd562"
+    },
+    {
+      "path": "54-search-failure.json",
+      "bytes": 2879,
+      "sha256": "904efb2b7ef3c804e4b81400a111ee2b922b9ba20b1576a9509b609f0269a7c8"
+    },
+    {
+      "path": "60-target-not-found.json",
+      "bytes": 576,
+      "sha256": "e3b09f849158894174ad90ada6c17289fe2c0181af93db31df6d2c50bb4b79e2"
+    },
+    {
+      "path": "64-target-found.json",
+      "bytes": 2153,
+      "sha256": "13150aaee25d7afb9a80ac228e9756d2b86fe6227f6220c39718beda56ecf59b"
+    },
+    {
+      "path": "65-open-target-input.json",
+      "bytes": 80,
+      "sha256": "4b0e97e36e76b7895e1dcbebaa7c74eca56eadfe8510fc65617c3f8abca963e8"
+    },
+    {
+      "path": "80-online-read-input.json",
+      "bytes": 66,
+      "sha256": "8ef3c241b3d819d80c1ebc493eb3d24f59cc177a69c3a5001284ab0e8157034e"
+    },
+    {
+      "path": "82-first-chapter-contract.json",
+      "bytes": 1279,
+      "sha256": "6efbd6fd54fb40f0328fc474c1514d91f61df866a60cfc4a6c5937b1d3acda67"
+    },
+    {
+      "path": "90-toc-nodes.json",
+      "bytes": 10086,
+      "sha256": "eba860ba777c474eba809d1e0e84d81a44526b7cefc9f6ce331b40e8d171e9c6"
+    },
+    {
+      "path": "91-select-second-chapter-input.json",
+      "bytes": 96,
+      "sha256": "e67ea225a2b00c04d7b40f1f1d958123940231ec09022b602ecf4e80bf49d453"
+    },
+    {
+      "path": "93-second-chapter-contract.json",
+      "bytes": 1422,
+      "sha256": "68b23868669f4ae918d221651a74e5616f4601fb4533207c3e7fcf595e6463be"
+    },
+    {
+      "path": "95-close-reader-input.json",
+      "bytes": 60,
+      "sha256": "2ad1f3db139608fb9cd4f6b26a114a90255dbe47666bea550f8c6c2a5e74f8f1"
+    },
+    {
+      "path": "96-closed-library-failure.json",
+      "bytes": 498,
+      "sha256": "06f76346e088f9705ea28529b5344d3c7585a109f30aa8801c213a4a43bdfce0"
+    },
+    {
+      "path": "98-cold-launch-input.json",
+      "bytes": 41,
+      "sha256": "180dfb7baed4fdd907e996d2e9871f788ec4df817c1782a67edd52662e6494ba"
+    },
+    {
+      "path": "100-cold-result.json",
+      "bytes": 283,
+      "sha256": "5b508673a9b7e483612d993e81b444aaab2e8b8dbeaf8a4b9da4f456befc102a"
+    },
+    {
+      "path": "101-reopen-card-input.json",
+      "bytes": 100,
+      "sha256": "86b92200671be1704976f5c8e1e6c944fe06b2b91b2bb67959fdc4ab5392bee2"
+    },
+    {
+      "path": "103-cold-reader-result.json",
+      "bytes": 1622,
+      "sha256": "595a542ebcf2f200295d3384659887cd6d3169f3eef939b6d626457cf5c187b2"
+    },
+    {
+      "path": "109-server-preservation.json",
+      "bytes": 473,
+      "sha256": "9946d63c4837a5a020066c8fb78821218f5ebbac5579f3fdbdd538f8dde371dc"
+    },
+    {
+      "path": "110-termination.json",
+      "bytes": 179,
+      "sha256": "cdb55f905ce4551a6b040365d2065cc406ccbb69b7a5976375d3977418e6c4b6"
+    },
+    {
+      "path": "cleanup-result.json",
+      "bytes": 414,
+      "sha256": "842a01f994fc4bd504a8bf18d5ea794785190c031d4191bb0c9b2bbdee833171"
+    },
+    {
+      "path": "114-terminal-audit.json",
+      "bytes": 137,
+      "sha256": "bc29fc8d05be99b8ebf595941aab155adc659edba8ca6761a31d3ecb255d845d"
+    },
+    {
+      "path": "wda-exit.json",
+      "bytes": 16,
+      "sha256": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+    },
+    {
+      "path": "36-scope-loaded-failure.json",
+      "bytes": 553,
+      "sha256": "df51b6ef9c9797684a97834ecd1b29cf28c422a8dadeaf29f8a1fd652f6c2ea6"
+    },
+    {
+      "path": "40-expand-input.json",
+      "bytes": 61,
+      "sha256": "9caa84026b2387ab2c674551feec3b71dc80148485238d620a6671c0d1654bd2"
+    },
+    {
+      "path": "43-deselect-source-input.json",
+      "bytes": 59,
+      "sha256": "c6008a9c1cedb334528cd30dcff669746315198a6ef3501fc1d3f6b18e37ac5c"
+    },
+    {
+      "path": "45-scope-scroll-input.json",
+      "bytes": 343,
+      "sha256": "6c566226a135112e018f7506401461c7ff876febe473fa7d11b9d5c5f40b186f"
+    },
+    {
+      "path": "47-select-target-input.json",
+      "bytes": 74,
+      "sha256": "4825b1fddbbae2c9d57329e224b72557ff840069439a9ca8a1c55694fcc357f9"
+    },
+    {
+      "path": "49-save-scope-input.json",
+      "bytes": 60,
+      "sha256": "57559952045be988b0ae8acf30fc29b14910e4fe2722187491ff2a62242329db"
+    },
+    {
+      "path": "26-config-input-contract.json",
+      "bytes": 73,
+      "sha256": "653618620a12ad5f1c8a5d07d55053afd2795ab987deb179db76fc481b5365a3"
+    },
+    {
+      "path": "27-save-source-input.json",
+      "bytes": 60,
+      "sha256": "521c6a9874c09baa02c403a127692733782836568d616bfbc2694b46facbbc8a"
+    },
+    {
+      "path": "29-configured-storage/tables-safe.json",
+      "bytes": 542,
+      "sha256": "d40ad64720729a186f9753fd014c81ceab48b56ae38b493b754eb8d8d95a2f79"
+    },
+    {
+      "path": "29-configured-storage/contract.json",
+      "bytes": 76,
+      "sha256": "3ecc1d14036f25c983df17f16c2f52cfa2a87ed932e71d11c0c45a6293051d3c"
+    },
+    {
+      "path": "82-first-reader-storage/tables-safe.json",
+      "bytes": 2319,
+      "sha256": "373c40d7dc122af73c21b4d8db25a0e21224b639b3f29f856f0cf0e212352613"
+    },
+    {
+      "path": "82-first-reader-storage/contract.json",
+      "bytes": 76,
+      "sha256": "3ecc1d14036f25c983df17f16c2f52cfa2a87ed932e71d11c0c45a6293051d3c"
+    },
+    {
+      "path": "93-second-reader-storage/tables-safe.json",
+      "bytes": 2568,
+      "sha256": "aa6bf2ec2673ec6f11834892e7dce129aa3b7ddfb1d3c267f5397c3980c18367"
+    },
+    {
+      "path": "93-second-reader-storage/contract.json",
+      "bytes": 76,
+      "sha256": "3ecc1d14036f25c983df17f16c2f52cfa2a87ed932e71d11c0c45a6293051d3c"
+    },
+    {
+      "path": "97-before-cold/tables-safe.json",
+      "bytes": 2569,
+      "sha256": "48ef3f4f6aa4523274b30b49d79f4314ba8d377133e3d433971da8a84da1969a"
+    },
+    {
+      "path": "97-before-cold/contract.json",
+      "bytes": 76,
+      "sha256": "3ecc1d14036f25c983df17f16c2f52cfa2a87ed932e71d11c0c45a6293051d3c"
+    },
+    {
+      "path": "100-cold-storage/tables-safe.json",
+      "bytes": 2569,
+      "sha256": "48ef3f4f6aa4523274b30b49d79f4314ba8d377133e3d433971da8a84da1969a"
+    },
+    {
+      "path": "100-cold-storage/contract.json",
+      "bytes": 76,
+      "sha256": "3ecc1d14036f25c983df17f16c2f52cfa2a87ed932e71d11c0c45a6293051d3c"
+    },
+    {
+      "path": "103-cold-reader-storage/tables-safe.json",
+      "bytes": 2569,
+      "sha256": "492ef55531a3024993bef9aeee960d64aed66f334d0982761ae0c9f10efe9ceb"
+    },
+    {
+      "path": "103-cold-reader-storage/contract.json",
+      "bytes": 76,
+      "sha256": "3ecc1d14036f25c983df17f16c2f52cfa2a87ed932e71d11c0c45a6293051d3c"
+    },
+    {
+      "path": "39-scope-visual-frame.json",
+      "bytes": 810,
+      "sha256": "38acdab400f7f5d4a68716259960fd4839603c1a8152cc959c849cdd76b78b81"
+    },
+    {
+      "path": "83-first-reader-frame.json",
+      "bytes": 783,
+      "sha256": "a9aaa43f87f2e1413e4582db34f0561a01f30f782d3e73b24e5b201112c8e898"
+    },
+    {
+      "path": "94-second-reader-frame.json",
+      "bytes": 853,
+      "sha256": "26b69bc0ec263cd8b6406d866a3d6727e00eb7ca60f7002ce5540ba2c8cd8cae"
+    },
+    {
+      "path": "104-cold-reader-frame.json",
+      "bytes": 783,
+      "sha256": "37353e196e263e0da231f0a06c85a835a708774ab069b42289f8bf3fb964ae8c"
+    },
+    {
+      "path": "11-baseline-novels-body.json",
+      "bytes": 143448,
+      "sha256": "4dacdd71a8c65e75a39bdc6623d57e35842902c4eaa263716966a74b72cfefe2"
+    },
+    {
+      "path": "12-baseline-comics-body.json",
+      "bytes": 2864,
+      "sha256": "3e07ba5a611981058e5d9868156b7df8979975e486c45f00f1112e635fbebe05"
+    },
+    {
+      "path": "13-baseline-comic-tasks-body.json",
+      "bytes": 991,
+      "sha256": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc"
+    },
+    {
+      "path": "14-baseline-novel-tasks-body.json",
+      "bytes": 1608,
+      "sha256": "16ff62aa6dfc8aa6fcdeb8a24d7cc06894ec26a5668b78b3b59087077dbbf3d4"
+    },
+    {
+      "path": "105-after-comics-body.json",
+      "bytes": 2864,
+      "sha256": "2c58a71e653263fa5d213ef4383714e7b3bda1746448004f480e7836dcb84b90"
+    },
+    {
+      "path": "106-after-novels-body.json",
+      "bytes": 143447,
+      "sha256": "fc9b66be28fc35da22954ced09f4e51e07eaf43c6c9c06a471622b58ea1af7b0"
+    },
+    {
+      "path": "107-after-comic-tasks-body.json",
+      "bytes": 991,
+      "sha256": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc"
+    },
+    {
+      "path": "108-after-novel-tasks-body.json",
+      "bytes": 1608,
+      "sha256": "16ff62aa6dfc8aa6fcdeb8a24d7cc06894ec26a5668b78b3b59087077dbbf3d4"
+    }
+  ]
+}

@@ -475,11 +475,7 @@ class _CatalogBookDetailsPageState
                                   : () => _run(() => _taskAction('pause')),
                               child: Text(l10n.serverTaskPause),
                             ),
-                          if ([
-                            'paused',
-                            'failed',
-                            'cancelled',
-                          ].contains(_status?.status))
+                          if (['paused', 'failed'].contains(_status?.status))
                             TextButton(
                               onPressed: _busy
                                   ? null

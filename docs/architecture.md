@@ -1,5 +1,24 @@
 # Fbooks architecture
 
+原生验收入口的Android身份握手还需区分服务预热与前台Activity：
+[前台就绪计时专项](validation/system-open-android-foreground-ready-20261128.json)
+要求先注册ready监听、保留可能先到的身份，等resumed后才计算原10秒就绪截止，
+成功或失败均释放生命周期与通道监听。后台预热不会触发应用装配；正式main不使用
+此验收入口。时序回归与原生正常启动分别验证，不把被系统拒绝的后台服务启动计为通过。
+
+2026-12-02 [iPhone12既有Mansou任务导入与冷恢复](validation/mansou-existing-download-ios-physical-20261202.json)：正式main新身份独立Release，
+复用现有《凡人修仙传》两章完成任务，手机正式下载页仅准确行一次导入10,251字节EPUB，
+SHA与服务器及历史参考一致；来源整行/created_at保持，托管文件无.part。正式目录第二章/
+下一页9→10，PID3411→3421书卡70%续读，完整text-range index1/start315/end315、比例/
+来源/书籍/资产与正文sRGB裁剪精确。手机网络保持可用，不计物理断网。
+在线前置另有失败：非凡看书准确搜索/1654章目录成功，第一章预览422、诊断20秒超时，
+具体原因未知且首422正文未保存；在线取章UI未执行，不重试转绿。树父子/入口/角色、
+托管目录及重签名字节假设失败保留，未重发已成功输入；即时/冷正文有仅根快照，
+不称完整无障碍通过。137相关输入/原160包文件、六个去签名载荷匹配冻结5414基线，
+4个并行备份UI/本地化差异未验，无产品修改不重复全量。原两任务完整JSON/320源核心/
+订阅保持；新包/会话/驱动清理，旧VoiceOver18pt包保留且关闭，原5应用元数据保持、
+私有库字节未比，主动XCTest75不算整套通过。文档同步，无需新技能；C整项保持未完成。
+
 Fbooks is a local-first reader for comics and ebooks. A local library and an
 OPDS catalog are both library sources; neither is treated as a special case by
 the reader.
@@ -62,6 +81,17 @@ SelectionArea，真实阅读游标可跨章；各章绘制副本不拆分数据�
 随后 [S3v](epub-incremental-conversion.md#s3v跨章-rtl-双页混排原生补验2026-11-25首期完成)
 补齐两端 RTL 双页混排原生手柄跨章与单条 SQLite 新进程恢复；S3w 另验证三本多章公开 EPUB 正式预检、数据库重开与失效第二段保守回退，三章选区保留中间整章；S3x 补两端长按同指针原生跨章。更多真实样本、
 所有输入法和所有格式仍保留边界。
+
+[macOS系统鼠标补验](validation/epub-selection-cross-chapter-macos-native-20261130.json)
+另覆盖LTR单页双章EPUB的OS Alt鼠标跨章、右键高亮与单条SQLite新进程恢复；
+两章范围/引文独立核对，冷进程两章高亮可见，完整进度和第二章正文RGB裁剪保持。
+仅800×600短双章范围，无应用内pointer-ID轨迹，不推广为RTL/双页/长窗或物理手感验收。
+
+[macOS单章窗口补验](validation/epub-selection-window-macos-native-20261130.json)另以
+6窗/188400规范单位单章验证OS Alt鼠标从初始前65312单位正文带扩展至第五窗，
+保存一条[0,137049)高亮；独立ZIP引文、整章revision及新进程完整进度/RGB保持。
+这是初始挂载范围与实际扩展的证据，无逐次磁盘I/O/缓存未命中或应用内pointer-ID
+轨迹；仅LTR单页800×600，不推广其他组合。
 
 [Release 观测](epub-mobile-release-validation.md)保留旧公开书的两端数据及受 USB
 中断的单独样本。当前分章文件输入的中文长篇补齐每端一次首转／五次缓存新进程：
@@ -282,6 +312,28 @@ presentation -> application -> domain <- data / infrastructure
   保留原持久化进度直到用户继续阅读。旧页码进度沿用已有恢复语义。
 - Mansou 离线漫画在补充服务端章节身份时保留本地指纹和修订标识，在线漫画
   继续按服务端章节身份与页码恢复。
+- 漫画恢复或切换纵向模式时保留目标页锚点；前序图片读取或首帧解码尚未完成时
+  保留非零页高，图片就绪后重新对齐目标，避免晚到布局把进度覆盖为开头。
+  实际用户滚动、主动导航或自动滚动释放恢复锚定；正常滚动优先以包含视口中心的
+  图片判定当前页，再回退最近页顶。定位仍只保存页号，不保存页内滚动偏移。
+  [macOS受控原生复验](validation/comic-layout-mode-recovery-macos-native-20261130.json)
+  结合延迟读取Widget回归验证第4页切纵向保持及第5页冷恢复，未扩为物理设备验收。
+- 翻页控制器的绑定归属当前 `PageCurlViewport`。紧凑/桌面舞台使用不同key，
+  跨布局阈值可能先创建新组件再销毁旧组件；旧组件在卸载或更换控制器时，只有绑定
+  仍指向自己才可解除，避免清空新组件已建立的绑定而使按钮导航静默失效。
+  [控制器原生复验](validation/comic-controller-rebinding-macos-native-20261130.json)
+  结合组件替换回归和窄宽窗实际按钮验证，不用图片布局通过代替导航行为通过。
+- 漫画帧观察入口 `tool/probe_comic_reading_frames.dart` 仅在显式启用的Profile独立
+  宿主提供只读VM扩展，调用正式main，不注入位置或翻页回调。每组新进程按引擎
+  帧号/刷新率复用既有严格指标计算，核真实CurlPainter/CurlShaderPainter及逐步位置，
+  缺失/重复帧拒收仍保留原数据。[iPhone12受控测量](validation/comic-frame-p95-ios-physical-20261201.json)
+  两组P95通过；Shader31长帧保留，不扩为全部设备/无卡顿或Release等价性。
+- iOS 可返回页面的起始侧热区独立于 `systemGestureInsets`；`PageCurlViewport`
+  在指针开始时按 UI 方向及整视图安全区预留至少20逻辑像素，仅在路由允许手势返回
+  时生效，避免原始指针卷页和Cupertino页面返回同时动画。书籍RTL方向不改变UI
+  返回侧；首路由与正文内部仍可翻页。左右方向真实Navigator回归及
+  [iPhone12同参数复验](validation/comic-ios-route-edge-shader-20261201.json)通过，
+  不能只用最终页号保持证明手势互斥，帧性能与其他设备边缘继续独立验收。
 - 各阅读器在 `hidden`、`paused` 与 `detached` 时刷新待写进度，漫画先提交
   尚待同步的可见滚动页。关闭时也刷新待写位置，成功恢复或实际阅读产生的位置
   才进入保存流程。
@@ -316,6 +368,49 @@ presentation -> application -> domain <- data / infrastructure
   同一段复用批注列表以保留翻页快照。可关闭自动跟随，双书模式仅定位当前操作
   窗格。自动朗读和定位不注入用户活动，阅读统计沿用已确认的闲置规则。
 
+- [iPhone12复杂PDF双页反向跨组](validation/pdf-complex-double-horizontal-reverse-ios-physical-20261202.json)固定第8页终点1121，
+  一次左边缘停留存第3–8页23053 UTF-16精确引文，3022→3026批注/面积页4及4⁄9/
+  8项偏好保持，横向偏移不恢复。图表空白处放大镜与最终文字端点分别判定，保存后
+  按规范范围/revision/UTF-16切片独立核对；不冒称独立解析算法或性能结论。
+- [iPhone12复杂PDF双页横向跨组](validation/pdf-complex-double-horizontal-ios-physical-20261202.json)固定起点169，
+  一次右边缘停留存七页30906 UTF-16精确引文，2995→3010批注/面积页6及2⁄3/8项偏好
+  保持；横向偏移不恢复。空白页脚422,360先核当前原生文字矩形，再显工具栏，不能
+  把该守卫当原始命中轨迹；本轮仅PDF阅读，不扩大为性能/完整无障碍。
+- [iPhone12 PDF双页横向反向跨组](validation/pdf-double-horizontal-reverse-ios-physical-20261202.json)固定第四页终点15，
+  一次左边缘停留保存四页574字符精确引文；2978→2984批注/面积平局页3及75%/8项偏好
+  保持，横向偏移不恢复。底部导航栏y298..370内的空白不是正文点击区，初次未导航
+  保留，原生下一页按钮后仅接续未发送选区输入；不以活动起点1代替平局保留的页3。
+- [iPhone12 PDF双页横向跨组手柄](validation/pdf-double-horizontal-ios-physical-20261202.json)固定起点9保存四页595字符精确引文，
+  2950→2958批注/面积页2及50%/8项PDF偏好保持；仅页号持久化，横向偏移和RGB不保持。
+  844×390适合页面初始多见第3页：实现和既有回归要求双页组仅隔普通间距连续排列，
+  高度适配下可容纳三页；本轮不新增固定两页裁切，也不扩大为所有双页样本通过。
+  单书PDF设置面板无独立开关时写全局键，本轮只改隔离包并经UI恢复默认有效值/原方向；
+  不宣称全局键字节恢复或PDF RTL通过。
+- [iPhone12复杂PDF反向起始手柄](validation/pdf-complex-reverse-ios-physical-20261202.json)固定第四页终点1821，
+  一次顶部停留保存四页16787 UTF-16精确批注，2926→2932完整批注/页1及1⁄9保持。
+  规范序列由宿主同版pdfrx独立进程核对，原始pdfplumber将ResidualNetwork.连为一词，
+  不预设空格分词与规范范围相同；页内偏移未持久化，冷重开正文RGB不同保留。
+- [iPhone12复杂双栏PDF手柄跨页](validation/pdf-complex-crosspage-ios-physical-20261202.json)用公开ResNet正式Release，
+  固定起点169保存四页19460 UTF-16单条精确批注，菜单保持页4；规范源为宿主同版
+  pdfrx独立进程，不冒称算法独立。收尾误选右侧翻页到5后，2913→2916完整批注/
+  实际页5及正文RGB保持。ReaderTapRegion右侧空白仍属翻页区，显示工具栏用中间区；
+  原5秒几何截止失败单列，后续同PID只读稳定不追认原截止通过。
+- [iPhone12 PDF顶部反向边缘滚动](validation/pdf-reverse-edge-ios-physical-20261202.json)从第4页起始手柄一次顶边停留，
+  两张请求中OS图由第3/4页移至第2/3页，保存第四页固定终点15的四页554字符精确引文。
+  2884→2896冷库12表与重开批注/页1/25%保持，页内偏移y49→54及正文RGB不同保留。
+  WDA duration导航误长按与相对命令清理守卫失败单列，不修改产品或重复输入转绿。
+- [iPhone12 PDF底边停留自动滚动](validation/pdf-edge-scroll-ios-physical-20261202.json)以一次结束手柄底边请求，
+  两张请求未返回时OS图确认正文位移，保存固定起点9的四页662字符精确引文。
+  2867→2871冷库12表及重开批注/页3/75%保持；PDF只保存页号，页内偏移未恢复，
+  冷重开正文RGB不相同。菜单未误翻页；不扩大为反向边缘/复杂PDF/RTL或性能通过。
+- [iPhone12 PDF起始手柄反向跨页](validation/pdf-start-handle-crosspage-ios-physical-20261202.json)以一次原生反向拖动
+  保存[9,187)/[0,14)单条跨页批注，第二页终点14保持，193字符引文/逐页revision经
+  独立源核对；2841→2849完整恢复及正文RGB保持。Page2原生节点与文字可为兄弟，
+  输入定位需核页面/文本几何，不能假定语义祖先等同渲染归属。不扩大为边缘停留/RTL。
+- [iPhone12 PDF手柄跨页真机](validation/pdf-end-handle-crosspage-ios-physical-20261202.json)用正式Release实际长按与结束手柄
+  保存两页[9,187)/[0,22)单条批注，页revision与201字符引文经独立源核对；新PID
+  完整批注/位置及正文RGB保持。仅正向可见跨页，不替代反向/边缘停留/复杂PDF。
+
 ## 阅读书签
 
 - 书签保存独立 ID、出版物、用户名称、格式专属 locator 与创建时间。文字范围、
@@ -348,10 +443,68 @@ presentation -> application -> domain <- data / infrastructure
   `pdfrx.loadStructuredText` 同时用于选择、矩形投影和原文跳转，避免混用原始文本偏移。
   页内文本改变、页码或字符矩形失效时跳过高亮，跳转前校验全部选区并保留当前位置。
   原文、颜色与笔记仍可管理、导出和备份。旧 `pdf-page` 页码进度与书签继续兼容，
-  复用 schema 9 的 locator 字段，数据库 schema 保持 11。
+  复用既有 locator 字段，不为该范围扩展新增数据库 schema。
+- PDF独立手柄靠近视口边缘时，通过pdfrx公开回调与控制器持续滚动；按抓取偏移
+  投影移动端并保持固定端。异步取字后重新核对最新指针，松手、取消、第二指针、
+  离开页面和后台生命周期均停止，迟到结果不得覆盖新会话。菜单点击在按下时读取
+  真实选区并消费区域单击，避免保存清除选区后延迟触发上一页。
+  [iPad原生对照与恢复](validation/pdf-edge-scroll-and-menu-ipad-native-20261128.json)
+  已补垂直结束手柄停留及普通第二页高亮；
+  [Android与两端菜单跟进](validation/pdf-edge-scroll-and-menu-android-native-20261128.json)
+  再补Android实际4019ms边缘停留与离线恢复。跨视口菜单锚点越界时优先使用可见端
+  字符矩形，两端都不可见则使用视口中部，正常锚点保持；复制权限与平台默认操作保留。
+  菜单内部通过显式子节点语义边界保证跨栏手柄结束后平台仍能获得按钮；最外层Align
+  保持不变，因为pdfrx按顶层控件判断是否执行额外定位。
+  [Android复杂PDF双向跨栏对照](validation/pdf-column-drag-android-native-20261128.json)
+  已核对独立起止手柄的[169,3651)／[176,3651)、固定端、规范引文、四个原生菜单节点
+  和三条完整记录离线恢复；首次未保存组及外层边界失败候选保留。
+  [iPad同修复双向跨栏](validation/pdf-column-drag-ipad-native-20261128.json)也通过两次
+  独立[169,3651)、固定端、八个完整原生菜单节点和离线两条完整记录恢复；未运行旧
+  iPad包，不追认其失败。复杂PDF跨页拖动和实际VoiceOver／TalkBack完整流程仍待验。
+  [Android反向边缘](validation/pdf-reverse-edge-android-native-20261128.json)另补起始手柄
+  固定终点与同指针停留期滚动、两条完整批注离线恢复；
+  [Android横向边缘](validation/pdf-horizontal-edge-android-native-20261128.json)再补两侧
+  独立手柄停留、固定端与离线偏好恢复。
+  [短位移独立复现](validation/pdf-short-handle-system-cancel-android-native-20261128.json)
+  已确认系统返回区抢占后通过平台PointerCancel结束拖动，边缘时钟正确停止并保留范围；
+  避开本机78px系统区域且仍在手柄内的起点通过。历史原组缺事件路由，保留原失败，
+  不追认其事件链。
+  [iPad方向补验](validation/pdf-edge-directions-ipad-native-20261128.json)另补顶部反向与
+  横向两侧停留、固定端、精确引文及三条完整记录／横向偏好离线恢复；六张停留画面
+  联合证明活动指针期间正文移动。
+  [Android双页横向跨组](validation/pdf-double-horizontal-android-native-20261128.json)再补
+  四页独立身份样本的两侧停留、固定端和单条四页范围；页码2／双页横向偏好及两条
+  完整记录离线恢复。PDF进度仍只保存页码，重开按该页适配双页组，本轮RGB水平对齐
+  不相同，不算精确视口恢复。
+  [iPad同样本双页横向](validation/pdf-double-horizontal-ipad-native-20261128.json)也通过
+  两侧独立手柄、四页精确引文、八个原生菜单按钮及双批注／双页横向偏好／页码2离线
+  恢复。请求中两次图证明同坐标move期间正文移动，不声明精确原生停留毫秒。
+  本轮独立PNG/RGB相同，原生树水平边界仍有2pt偏差，原因未定位；两类证据分别保留，
+  不将本轮结果覆盖Android差异。复杂PDF跨页、RTL、真机与完整无障碍流程仍待验。
+- [Android公开复杂PDF跨页](validation/pdf-complex-crosspage-android-native-20261129.json)补齐
+  结束手柄下缘同指针4009ms至四页，实际保存单条18501 UTF-16范围/引文及逐页revision；
+  固定起点169保持。离线新进程完整行及页码3定位恢复；RGB视口不同单列，
+  不以页码恢复证明精确视口。
+  [Android独立反向起始手柄](validation/pdf-complex-reverse-android-native-20261129.json)补齐
+  第4页Residual末端1821固定、上缘4009ms实际跨至第1页，单条四页13344 UTF-16
+  引文/范围精确，离线完整记录及页码2恢复；RGB视口不同单列。iPad/RTL/真机及
+  完整无障碍仍待补。
+  [iPad复杂PDF双向跨页](validation/pdf-complex-crosspage-ipad-native-20261129.json)再补
+  独立结束/起始手柄的两页8955/7293 UTF-16精确范围及固定起点169/终点3089；
+  同坐标move期间四幅图显示正文移动。离线完整双批注/页码1/默认偏好及文件保持，
+  本组独立正文RGB相同；不覆盖Android差异。RTL/复杂双页横向、真机及完整无障碍另验。
 - PDF 复用批注列表、四色编辑、笔记、筛选及导出。仅在文本允许复制时提供创建入口，
   图像页沿用已有阅读能力。仿真翻页工具栏提供“选择文本/结束选文”，选文期间暂停
   卷曲拖动，保留 PDF 选区、缩放和滚动。批注存入书库数据库。
+- PDF显式跳页按最新导航请求保留待完成目标。键盘收起触发视口变化时沿用该目标，
+  不能用动画途中的可见页重新适配；旧请求完成或失败不得清理后发目标。
+  [Android公开九页双栏PDF验收](validation/pdf-complex-android-native-20261128.json)
+  已核对单词范围、九页全选规范引文及离线完整批注恢复，并通过实际IME跳9和冷恢复。
+  文本层控制值／隐藏页码仍保留，规范引文匹配不等于阅读顺序与去连字符语义已完善；
+  全选不代替复杂PDF手柄跨栏／跨页，其他平台该键盘路径继续补验。
+  [iPad同公开样本](validation/pdf-complex-ipad-native-20261128.json)也通过相同单词和九页
+  规范引文、原生输入9／newline提交与120pt视口恢复、离线完整批注和第9页恢复。
+  本轮普通软键盘节点／按键画面缺失，该部分仍未验，不以原生输入成功替代视觉证据。
 
 ## 批注筛选与导出
 
@@ -379,8 +532,27 @@ presentation -> application -> domain <- data / infrastructure
 - 独立 CJK 设置当前采用缺字后备字体，正文已有字形优先显示。字体变化参与正文
   样式与分页缓存身份，沿用稳定范围保持位置，正文修订和批注坐标版本保持为 1。
 
+- [iPhone12字体真机](validation/reader-font-ios-physical-20261202.json)通过坏TTF拒绝、Georgia本书选择、
+  中文/三emoji缺字降级与新PID精确正文恢复；宿主CoreText同一CGFont查询缺字，
+  不把字体自身glyph0与系统后备实际呈现混为一项。自有font.bin损坏后保留ID/偏好/
+  定位并提示降级，同内容正式重导原子修复同一SHA目录，再次冷恢复通过；单文件覆盖
+  先在自有canary验证，不用目录清空。即时磁盘旧值及量具前置失败保留，非完整字库/
+  VoiceOver验收；最终UI清除本书覆盖，字体导入资产随独立包卸载清理。
+
 ## 排版与单书偏好
 
+[iPhone真实VoiceOver首轮](validation/reader-voiceover-ios-physical-20261202.json)使用
+iOS27+的XCUIVoiceOverService自动化接口，取得系统正文/焦点utterance，产品没有
+新增该框架依赖。完整单页正文以合并节点可读，字号18pt/29%可调项能双向聚焦；
+自动上扫却只观察到焦点变为行高/字号18，不能由可调提示推导实际增减已通过。
+人工窗口没有观测值变化也不能推断用户未操作；当前VoiceOver已还原关闭，增减
+及完整无障碍仍待验，旧原生空树失败不由这组新成功撤销。独立包保留供人工接续，
+应用/驱动已停，新手势须重新准备实际焦点与操作窗口。
+
+- 共用阅读设置容器保留显式子节点语义边界。完整 PDF 控件组合在 iOS 原生查询中
+  曾只剩应用根节点，而 Flutter 语义树仍包含控件；普通容器边界不足以恢复，
+  `container: true` 与 `explicitChildNodes: true` 共同保持原生可访问节点。
+  边界不改变布局、偏好值与保存路径；实际 VoiceOver 与其他平台仍按各自范围验收。
 - 共用阅读设置面板的内容横向留白取 24dp 与对应侧系统手势 inset 的较大值，
   避免零边距滑块的端点进入 Android 边缘返回区；手机、平板居中弹层与桌面侧栏
   沿用既有断点。[Android 原生复验](validation/reader-text-sliders-android-native-20261127.json)
@@ -388,6 +560,18 @@ presentation -> application -> domain <- data / infrastructure
 - 文字滑块拖动时只维护本地预览，松手提交最终值；异步保存期间禁止重复提交，
   保存失败恢复原值及原作用域。业务规则由延迟仓储回归覆盖，系统返回抢占另以
   原生手势验证，不由 Widget 手势成功推断系统行为。
+- iOS 的八项文字排版滑块使用 `Slider.adaptive` 的 Cupertino 分支，避开离散
+  Material 值指示层的原生语义生命周期问题；其他平台继续使用 Material。
+  Cupertino 的语义增减不会调用 `onChangeEnd`，父语义动作按离散步长直接提交一次；
+  合并格式化数值标签保留 `pt/px`，禁用时不暴露增减动作。
+  [iPhone12 Release验收](validation/reader-slider-native-semantics-fixed-ios-physical-20261201.json)
+  覆盖滚动后8个Adjustable、重复关闭与双PID恢复；完整VoiceOver仍未验证。
+  [iPad模拟器补验](validation/reader-slider-native-semantics-fixed-ipad-20261201.json)另覆盖横竖屏、
+  八项连续触摸、单书覆盖清除和新PID完整偏好/位置恢复；不代替真实平板或读屏验收。
+- [macOS原生补验](validation/reader-text-sliders-macos-native-20261130.json)补齐单TXT的
+  八项OS鼠标拖动、单书作用域及新进程设置恢复；规范范围/其余位置字段与正文RGB
+  保持。首行缩进WidgetSpan不进入规范文本，重建后character辅助提示0→1，完整JSON
+  不算精确保持；这与规范范围相同分别记录。仅800×600窗口取样，非全尺寸/格式验收。
 - TXT/EPUB 支持段距、0–4 字首行缩进、默认/起始/两端/居中对齐、字距和上下
   边距。默认对齐继承原呈现规则，零段距保留原段落呈现；字体、字号、行高与
   主题继续沿用共享阅读偏好。
@@ -500,16 +684,39 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
 
 ## 统一书源与搜索
 
-- 主导航提供书库、搜索、收藏、书源与设置。书源按用户配置的实例组织，
-  本地文件、OPDS 和 Mansou 共享入口；Mansou 的内部源保留在服务器下。
+- [远程漫画样本前置](validation/remote-comic-live-prerequisite-20261202.json)中，真实
+  copy_manga搜索成功而两本准确作品详情均HTTP500/PLUGIN_SOURCE_ERROR；前置失败
+  阻止后续章节/图片/双书输入，不从搜索结果推导在线阅读或跨章已验。错误确认到
+  Mansou插件边界，具体上游根因未知；只读请求的健康观测可变化，源配置保持。
+
+- `DriftLibrarySourceRepository.save` 在单条 SQLite upsert 中创建或更新书源，冲突更新
+  只写配置字段，保留首次 `created_at`。书籍仓储在原保存事务中复用此入口，导入、
+  重复保存和编辑书源均不刷新来源创建时间；不改 schema，也不推测修复历史时间。
+
+- 主导航提供书库、书单、浏览、搜索与设置。书源按用户配置的实例组织，
+  经设置统一管理，浏览页保留管理快捷入口。浏览页列OPDS和Audiobookshelf目录，
+  Mansou通过全局搜索的范围选择既有内部源；内部源仍保留在服务器下。
 - 搜索按来源独立维护结果、分页与失败状态。本地立即返回，OPDS 从目录发现
   搜索能力，Mansou 小说按 NDJSON 逐源返回；取消后忽略迟到结果。
+  [真实Mansou平板在线验收](validation/mansou-online-ipad-native-20261203.json)验证实际
+  单内部源勾选/中文软键盘、1654章目录与969/936字原生正文；新PID12表/偏好及第二章
+  完整定位、固定正文区域sRGB保持。首屏目标不可见和即时旧进度观察均保留，未重发查询
+  或补写数据；320小说源核心及既有任务保持。限免认证模拟器，非真实平板或离线验收。
 - 搜索结果与书库出版物具有独立生命周期。只有加入书库或获取文件才持久化
   出版物，凭据仍存安全存储。作品身份包含服务器、内部源与远程作品标识。
 - 远程章节通过阅读会话适配现有阅读器。阅读位置保存章节身份与章内锚点，
   保留旧本地 locator 的编解码。离线下载沿用受管文件与失败清理流程。
 - OPDS 1 使用 OpenSearch 描述，OPDS 2 使用 `query` URI 模板发现搜索能力。
   缺少搜索能力的目录提供浏览入口。
+  搜索命中也可以是导航目录：`CatalogSearchGroup.navigation` 经适配器和注册表保留，
+  结果页按href去重、分页失败保留已有目录；点击以原来源ID和占位endpoint进入既有
+  OPDS浏览页，不自动展开目录或创建书籍。目录不推断漫画/书籍格式，获取仍受支持格式
+  限制。[真实iPad搜索与冷续读](validation/opds-navigation-search-ipad-native-20261203.json)
+  确认Kavita返回subsection时不再误报空结果，受保护目录可继续打开；31直接/64模块、
+  分析与全量5469项通过。修复前下载/冷正文与修复后搜索增量分别留证，非真机矩阵。
+  [iPhone真机搜索补验](validation/opds-navigation-ios-physical-followup-20261203.json)另确认一次
+  配置/目录型查询/导航目录与详情，冷进程无需重录凭据加载目录，12表计数保持；未重复
+  下载。完整URL/密钥不落库，端点主机名按设计保存；原驱动初始化失败单独保留。
 - OPDS 1 的分类可以位于 Atom `entry` 中：无获取链接时，将指向 Atom feed 的链接
   或显式 `subsection`／`navigation` 链接作为导航，使用条目标题。获取条目仍保留为
   书籍，`type=entry` 的完整元数据链接不当作目录；空目标不生成导航。
@@ -521,6 +728,24 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
 - Mansou 在线漫画按章节加载图片清单与图片，小说按章加载正文；会话缓存有界，
   关闭阅读器会释放会话并取消请求。服务器任务身份随作品保存，详情页可以恢复
   状态并执行暂停、继续与取消。小说默认获取 EPUB，原有 TXT 导入入口继续可用。
+  已取消为服务端终态，不显示继续按钮；重新获取使用既有服务器下载入口创建新任务，
+  保留同一书库作品身份。[真实小说契约](validation/mansou-server-task-cancellation-20261129.json)
+  验证运行中取消/上游断开、取消后resume无效及不同新ID的两章成品，404与原任务保持
+  另核；共享UI三尺寸红绿回归覆盖终态操作。
+- [Android系统断网续读](validation/mansou-offline-android-system-network-20261203.json)
+  以正式main/独立API36空库验证真实Mansou任务导入后本地阅读：Wi-Fi/数据关闭、飞行
+  模式开启且无默认网络，新PID从73%书卡恢复完整text-range index1/start391/end391。
+  12表冷启动保持，重开正文1988字语义/原分辨率裁剪/偏好和10251字节EPUB摘要精确；
+  仅新增正常阅读会话。网络、自有包/AVD已还原清理，原服务器任务保持；此为手机尺寸
+  模拟器原生契约，真机/平板和新任务取消不由此通过。无产品改动，不重复全量基线。
+- Mansou漫画导出兼容同步200与异步202；202只表示已排队，客户端核对准确任务及
+  唯一CBZ成品状态，pending/preparing每500ms只读轮询该任务，ready后才读取文件。
+  准备POST只提交一次，整个准备保留五分钟上限；超时/取消中止本地等待和在途请求，
+  不因此取消远端下载任务。准备失败/非法状态/异任务元数据或HTTP错误立即结束，
+  不重试401或提前GET成品。[同镜像真实契约](validation/mansou-async-cbz-export-20261204.json)
+  覆盖202→状态200→文件200和404，真实ZIP CRC/两页SHA一致，23直接及全量5475通过。
+  老任务即便显示completed也可能缺少服务端章节计划；不扫描文件猜补、不擅自修改
+  原任务，缺计划与客户端异步准备是独立边界。
 - 下载任务记录目录身份快照。CBZ 章节文件夹与 EPUB 章节通过该快照映射到在线
   locator，格式变更不改变远程作品身份。无法唯一匹配的文件夹不推断章节 ID。
 
@@ -555,14 +780,118 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   更新通过 `SecItemUpdate` 原子执行，删除不存在的条目视为成功。
 - `SecureCredentialStorage` 集中装配凭据访问，Mansou 与 OPDS 共用。其他平台
   由 `flutter_secure_storage` 提供实现。诊断只记录操作与错误码。
+- OPDS 识别 Kavita `/api/opds/{key}` 和常见密钥查询参数，Basic 与 URL 认证
+  以单个安全存储记录保存；旧 Basic 记录仍可读取。新建密钥来源使用随机 ID，
+  数据库、目录模型、封面和获取项仅保存不含密钥的占位 URL。传输前仅同源还原，
+  返回链接、错误 URI 与下载流异常先脱敏，界面显示 `••••`。普通封面保留缓存路径。
+  旧密钥来源在生产数据库查询门控中迁移：安全记录先保存恢复信息，SQL 事务替换
+  来源引用、封面、获取项和音轨 URL，再替换搜索偏好并清理 SQLite freelist/WAL。
+  安全历史身份用于重复恢复旧备份时复用来源，保留当前配置及既有资源别名；无来源
+  归属的书单封面使用唯一 UUID 命名空间。恢复期间并发查询等待，失败可在同一
+  数据库对象重试；正常已完成来源不因 Keychain 暂不可用阻断离线书库。
+  入口为 `opds_credential_migration.dart` 与 `source_preparation_gate.dart`，经
+  `localDatabaseProvider` 装配，正式备份恢复走 `restoreWithPreparedSources`。
+  未知自定义密钥位置不能自动识别。
+  [Android真实密钥与断网续读](validation/opds-secure-android-system-offline-20261203.json)另在
+  专属API36模拟器验证原生掩码与安全存储跨进程认证、导航型搜索、单次EPUB获取。
+  正常关闭后仅关闭本AVD系统网络，服务器不可达；新进程12表/偏好与完整定位保持，
+  固定正文区域sRGB精确。最终97个沙盒文件含shared_prefs无原始URL/密钥，网络设置
+  已恢复、应用/专属AVD清理；限模拟器功能，不推断硬件Keystore级别或真机验收。
+  [实现与受控 iPhone 验收](validation/opds-url-credentials-security-20261203.json)
+  包含真实 SQLite/元数据备份扫描、下载摘要和完整 locator 冷恢复；最终两个原始
+  HTTP 入口的额外防护由单测、真实契约与全量验证，未再安装真机候选。
+  [旧库迁移与恢复专项](validation/opds-legacy-credentials-migration-20261203.json)补齐
+  真实 SQLite/WAL、旧 ZIP 重复恢复及 iOS 模拟器 Keychain 冷恢复，最终分析与全量
+  5462 项通过；模拟器 12 表冷恢复精确、安装包 208 文件匹配，iPhone12 本轮不可用，
+  不将模拟器原生契约视为真机验收。
+  [iPhone12原生迁移与偏好补验](validation/opds-legacy-preferences-ios-physical-followup-20261203.json)
+  后续覆盖正式main Release合成旧SQL、原生Basic/URL认证及搜索范围映射；原生
+  UserDefaults/CFPreferences/Security与冷进程12表、偏好文件字节和TXT保持。此前
+  偏好缺失已通过无产品启动的复制前后快照定位到清空目录的夹具步骤，原失败保留；
+  不属于已确认的产品迁移丢失。该步骤之后必须重新核对全部持久化前置，不凭原生
+  写入回执或更早快照证明夹具有效。仅受控迁移契约，不代替实际ZIP/UI/网络验收。
+  [Android迁移原生契约](validation/opds-legacy-credentials-android-native-20261203.json)
+  另在全新API36模拟器验证真实加密存储写入/跨进程读、重复旧源同ID复用、8业务文件
+  无假密钥、12表/偏好精确冷恢复；音轨URL改写而时钟/速率/修订保持。此为合成旧SQL
+  和手机尺寸模拟器，不等同原生ZIP恢复、真机或硬件Keystore安全级别。
+  [macOS原生迁移与退出失败](validation/opds-legacy-credentials-macos-native-20261203.json)
+  确认假旧Basic两键经实际登录钥匙串迁入新URL记录，真实读回用户名/密码及history；
+  重复源同ID/第三进程12表和偏好冷恢复保持。该历史候选正常退出触发VM shutdown后的
+  `sqlite3_close_v2` FFI错误；其SIGTERM冷恢复不能覆盖正常退出失败。
+  后续[启动数据库生命周期修复](validation/macos-startup-database-lifetime-20261203.json)以首帧有效
+  对照定位到关闭恢复库再打开主库的触发序列，未证明VM/Drift内部具体根因。
+  `lib/main.dart` 在启动阶段创建生产容器，`lib/app/application_scope.dart` 负责恢复及
+  容器生命周期；恢复与正式UI必须共用同一数据库，不在恢复后关闭并重建连接。
+  恢复失败不销毁数据库，界面卸载才释放容器；恢复后读取设置并初始化日志。
+  正式main独立macOS包三次正常退出均0，原生凭据迁移和12表/偏好冷恢复保持；
+  分析与全量5464项通过。测试进程、业务数据和假账户已清理，前台按各段实际状态还原。
+  仅此macOS专项通过，手机/平板及C整项仍待验。
+  后续[iPad公共启动恢复契约](validation/startup-backup-recovery-ipad-native-20261203.json)补齐
+  同一正式入口下缺失恢复文件时书库可用、待恢复journal保留，文件补回后下一进程恢复
+  字体与设置并清理journal，初始日志读取恢复后的debug级别；12表/偏好/文件冷恢复保持。
+  NSUserDefaults的即时plist快照可能早于完整落盘，须区分内存读回、停机文件与下一进程
+  冷读，不能把单次即时文件缺键直接判为恢复失败。日志观察使用统一日志，VM PID与
+  统一日志、结束后的启动控制器PID交叉核对。仅隔离iPad模拟器journal契约，非原生ZIP
+  全流程或平板真机；失败量具记录与原30秒截止保留，未为转绿重放业务或增大超时。
 - 凭据访问须在实际签名和沙盒构建中验证读、创建、替换、重复删除，以及留空
   Token 的配置保存。Dart 替身测试用于验证接口与界面错误恢复。
 
 
+2026-12-03 [iPhone12自动滚动后台暂停与冷恢复](validation/reader-autoscroll-ios-physical-20261203.json)：独立Release/本地九页PDF、竖屏默认30px/s。原临时构建/签名/导入证据目录及驱动在工具接续时已缺失，先核实际进程/端口，再保留已安装包接续，不重装/重导入，不追认原manifest重验。真实正文约上移97逻辑像素，Home按键经稳定state3/SpringBoard37确认后台，返回同PID3944后原分辨率正文裁剪RGB精确；显式重启再上移97，正文普通触摸暂停后精确静止。3944→3948停止后12表/原件/托管SHA精确，正式书卡恢复完整PDF-page3/比例1⁄3，冷正文静止，辅助面板30px/s与开始按钮成立；plist拷贝失败不推定缺失/相等。Home即时过渡误判、绑定AppInfo、语义缺项及隔离签名share_queue提示分别保留，不算分享/完整无障碍通过。19相关回归、6份SQLite与证据摘要核验；包/会话/驱动清理，原5用户应用版本/URL保持、VoiceOver18pt包保留且关闭；USB0/主动XCTest75单列。无产品修改、不重复全量，无需新技能；仅本轮单PDF范围，C整项仍未完成。
+
+2026-12-02 [macOS自动滚动暂停与冷恢复](validation/reader-autoscroll-macos-native-20261202.json)：505输入冻结正式main独立Debug，九页PDF默认30px/s，热800×700由第1页移动至第3页；Cmd+H隐藏后暂停，Raise返回仍暂停，两帧矩阵/渲染精确。显式重启位移49px，再暂停于第5页静止；97511→10408冷启动由正式书卡恢复第5页且暂停（冷窗口实际800×600）。11表/完整locator/偏好/PDF精确，会话仅时长/更新时间递增，初12表全等断言失败保留；单击未生效与后双击成功分别留证。最终工作区8文件同期变化，含面板/设置容器布局；自动滚动state相同，不称新版界面通过。相关19项复用；自有数据清理、原11文件SHA精确。仅Mac单PDF/默认速度，iPhone及C整项仍待验；无需新技能。
+
+2026-12-02 [自动滚动真机前置未恢复](validation/reader-autoscroll-ios-physical-pending-20261202.json)：当前505个lib/vendor输入/160包文件
+匹配新冻结Release，相关19项通过。仅新身份安装/复制603123字节九页PDF；XCTest
+3491启用automation mode超时，终态65/64.018秒，WDA session未建，应用未启动，
+导入/自动滚动/Home/冷恢复均未执行。当前设备passcodeRequired=false，不反推启动时
+状态或产品根因；原30秒WDA观察失败保留，不扩时或重启转绿。提前启动依赖helper因
+session文件不存在在模块加载即止，量具顺序错误保留。Mac备选只读前置实际锁屏/
+loginwindow，未启动应用或发输入。失败包/自有USB已清，驱动实际65非主动75；原6条
+Fbooks记录（5应用+1 UI测试Runner）元数据精确，旧VoiceOver包保留，私有库字节未比。
+已请用户核手机自动化/信任提示，尚无答复；Android安装仍未重试/XR不使用。本轮无
+产品修改、不重复全量或新增技能，真机及C整项保持未完成。
+
 ## 本地备份与恢复
 
+2026-12-02 [iPhone12独立/配对音频备份恢复](validation/backup-audio-ios-physical-20261202.json)：当前正式main/新备份界面冻结依赖独立Release，
+Files导入TXT及ALPHA，正式给TXT附加BETA，保存6570ms/1.5×与51863ms/1.25×。
+系统分享/Files实际保存4184字节ZIP，三载荷SHA/CRC、10导出表及源12表精确；卸载重装
+仅交接ZIP，新容器12表/Flutter偏好空且无源fixture/M4A，正式预览2书/3文件/0缺失后新增2。
+11表/两完整音轨/两种locator精确，三托管资产ID保持并重定位，额外两行仅旧主路径提示；
+3473→3477冷库12表精确。两轨正式实际续播6570→12642ms、51863→54336ms，速率保持，
+TXT完整定位和另一轨有效时钟保持；正式结束清选择键，最终三文件SHA/无.part核实。
+相关48项/当前分析/Release通过；505个lib/vendor输入、160包文件及六载荷在明确去签名/
+__validation/backup-audio-ios-physical-20261202.jsonEDIT跨度规范后匹配，三生成文件仅格式等价。初次archive依赖漂移候选拒收，离线
+锁定后重建；原生树角色/标签/几何及fat头假设失败保留，不重发成功输入。临时签名无
+AppGroup的share_queue错误始终单列，未验分享扩展/发布签名；只给临时Info开放自有目录。
+新包/会话/驱动清理，原5应用元数据保持/私有库字节未比，VoiceOver关闭且18pt包保留，
+USB0/主动XCTest75单列。静音不计声音/耳机/锁屏，Android许可及其他C范围仍待验；
+本轮无产品修改，不重复全量，文档同步，无需新技能，C整项不勾完。
+
+[iPhone12字体与单书偏好真机恢复](validation/backup-font-ios-physical-20261202.json)通过
+真实系统分享/Files保存ZIP，卸载独立包后新容器仅复制ZIP、正式空库合并恢复；
+Georgia/完整本书偏好与源精确，新PID书卡续读的完整locator及正文sRGB裁剪精确，
+旧阅读会话保持。资产可读ID保持，托管路径正式重定位并保留旧路径来源提示，不称
+资产整表相同。空Preferences目录直接复制失败时，成功归档父Library后才确认其实际
+存在且空；不以CoreDevice7000单独证明缺失。延迟系统提示在输入前阻断，未重复已
+发送动作；独立包/驱动清理。冻结包不验收并行新备份UI，完整VoiceOver仍未覆盖。
+
+[macOS真实字体备份导出](validation/backup-font-macos-native-20261202.json)补齐Georgia及
+本书文字偏好在正式ZIP中的字节/设置/业务表核对。桌面导出使用系统目录选择Open，
+产品在目标目录原子写入ZIP；不是saveFile文件面板。独立空库新进程的恢复入口本轮
+未打开，未选择或执行恢复，不能据导出完整推导字体注册/冷恢复通过。原生输入与AX
+外壳缺口原因未定，测试进程和数据已清理；并行新备份UI不由冻结旧包验收。
+
+随后[独立新组正式恢复](validation/backup-font-restore-macos-native-20261202.json)经真实
+系统Open与正式合并恢复同一ZIP到空库，Georgia/完整本书偏好精确；11表保持，
+可读资产ID保持且托管路径重定位，旧路径另保留为来源提示。新PID冷库12表/偏好/
+文件摘要保持，正式书卡续读的完整locator及稳定正文RGB精确。即时路由横移比较
+失败保留，同PID只读稳定后通过；该成功不撤销旧入口失败或证明其根因。只读现成
+Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业务回调替代原生输入。
+
 - 设置中的数据管理提供 ZIP v1 备份。`manifest.json` 记录应用、数据库版本、
-  九张业务表、设置允许列表、字体清单及 URI 映射，文件存为 `files/<sha256>`。
+  十张业务表、设置允许列表、字体清单及 URI 映射，文件存为 `files/<sha256>`。
   SHA-256 与长度同时校验，拒绝未知版本、重复条目、链接、越界路径、错误引用和
   不支持的设置。schema 10 的恢复待办表与 schema 11 的统计清除代次属于本机
   控制状态。备份包含阅读会话，恢复时重写为目标数据库当前代次。兼容 schema
@@ -594,6 +923,17 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
 - 四格式通过共用 `ReaderAssistance` 接入阅读尺、焦点阅读带、按键与自动滚动。
   阅读尺可拖动并通过设置调整位置，焦点带遮暗带外正文，位置与高度均可调整。
   控制栏隐藏时遮罩覆盖全部正文；显示时保留控制区交互。
+  阅读尺使用独立语义容器，使原生滑块范围限定在24逻辑像素高的交互带，而非合入
+  全屏父范围；可见绘制线保持原样。
+  [Android原生对照](validation/reader-key-repeat-ruler-android-native-20261128.json)已核对
+  45%值保持、2400px全屏节点收敛为63px高及局部RGB不变；其他平台原生边界另验。
+  [iPad正向验收](validation/reader-ruler-ipad-native-20261128.json)记录原生Other/Adjustable、
+  25pt高、一次拖动45%→55%及离线偏好/定位恢复；纵向位置与局部RGB保持，
+  冷恢复首份树横向边界有差异，稳定树已回原边界；首次短暂差异原因未定位。
+  [macOS原生补验](validation/reader-ruler-macos-native-20261130.json)另验证OS R与鼠标
+  45%→55%、AXSlider 800×24pt、新进程偏好/完整进度/绘制线RGB保持；后续可读节点
+  几何相同。冷首轮树缺节点，辅助属性请求返回不支持后才可读，保留观察限制，不算
+  首轮查询或VoiceOver通过；仅800×600单TXT取样，不推广为全格式/尺寸。
 - 自动滚动仅用于连续模式，速度为每秒 5–200 逻辑像素，默认 30。TXT/EPUB 复用
   正文滚动控制器与稳定定位，并跨章继续；漫画在当前章末暂停；PDF 按当前缩放
   映射文档坐标。分页模式通过设置提示切换已有模式，辅助功能自身不改变模式。
@@ -604,8 +944,13 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   PDF 保留原生未重绑按键和缩放/选文操作。A 切换自动滚动，R 切换阅读尺，
   F 切换焦点带。用户可捕获组合键、禁用动作或恢复默认，冲突绑定在保存前拒绝。
   Ctrl/Command+0 的既有缩放动作仍可用，其存在时拒绝将该组合分配给其他动作。
+  普通导航键允许重复事件连续翻页，开关型动作消费重复事件而只执行首次按下。
+  Android受控约400ms重复序列已补首末页边界、R只切换一次、搜索输入rrrr及返回
+  阅读后的导航恢复；这不代替物理键自动连发节奏、更多速率或真机验收。
 - 自定义绑定在当前阅读器拥有焦点时优先分发，避免正文选择控件吞掉组合键。
   文本编辑器与弹出面板保留自身输入，设备键按当前平台收到的事件分发。
+- Android Activity 创建视图后仅一次请求 `FlutterView` 原生焦点，避免冷启动首个
+  PageUp／PageDown 被系统用于恢复焦点而消费；不修改 Dart 编辑焦点或后续按键分发。
 - Android 增加默认关闭的音量键翻页，上键上一页、下键下一页，每次按下翻一页。
   原生 `dispatchKeyEvent` 仅为已就绪的前台阅读器消费按下、重复和对应抬起，
   长按保持单页动作。面板、编辑输入、后台、窗口失焦与离开阅读页交给系统处理。
@@ -619,6 +964,16 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   冲突、编辑输入隔离、失败重试、串行保存及关闭后的完成。macOS 原生验收使用
   独立书库；组合键通过完整 Flutter 键盘分发链注入，单键另经 Cocoa 事件验证。
   三尺寸、四格式滚动、重启与持久化已验证，移动端触摸与硬件设备按键待真机补验。
+
+- [Android原生自动滚动](validation/reader-autoscroll-android-native-20261129.json)补单一PDF
+  默认速度的A启动/实际正文移动、Home后台及同进程返回静止、显式重启和新进程
+  不自动运行。正文位移以字形掩码定位，返回与冷恢复静止图另核RGB；短窗/模拟器
+  证据不替代触摸入口、物理设备及其他格式/速度/长期验收。
+
+- [iPad触摸自动滚动](validation/reader-autoscroll-ipad-native-20261129.json)补同PDF默认速度的
+  设置按钮启动/重启和实际原生暂停、Home后同进程返回及新进程保持停止；正文位移
+  与静止RGB分别核对。量具身份/前台时序/本地化标签失败及接续边界单列，
+  不称首次整组全绿，不扩为真机或所有格式组合。
 
 ## 阅读统计与计时
 
@@ -681,6 +1036,14 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   普通/原始拖动、零边缘和偏移窗格的回归通过。修复后实际拖动联动两书到位置
   646，切回窄屏保留两侧实例，关闭一侧和冷启动均保留各书进度。真实设备的边缘
   返回冲突与帧耗时仍单独验收。
+
+- [iPad单书原生几何对照](validation/reader-toolbar-geometry-ipad-diagnostic-20261202.json)在两个新进程均未复现旧偏移，
+  当前Flutter父32+子8与原生y40一致，元素均可打开实际伴读面板。负例不证明
+  历史语义增量正确，旧几何缺口仍未定因，不增加重建或坐标补偿。
+- [iPad模拟器双书横竖屏](validation/comic-pair-ipad-native-20261202.json)补齐标签/左右分栏旋转、独立前向、
+  右侧联动反向及两书不同非零/零位置的新PID正式入口恢复；不称工作区自动恢复。
+  首次/冷单书伴读按钮原生几何偏低32点，后续重显工具栏现态Flutter/原生一致且
+  元素点击可用，旧失败未定因；不加坐标兜底，不扩大为真实平板/边缘/性能验收。
 
 ## 阅读器设备安全区
 
@@ -768,6 +1131,19 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   打开 PDF、EPUB 与 CBZ，实际阅读窗格对应正确格式，未通过导入回调替代系统交接。
   系统“文件”菜单未及时报告动画结束，XCTest 每步等待约一分钟后仍完成交接；
   全部三项通过。其余文件类型、多文件直接打开及第三方资源目录提供方继续验收。
+  [KF8中心指针诊断](validation/kf8-center-pointer-ios-physical-20261201.json)的两源快照
+  4项80ms输入与同字节/同Files前置顺序真机只读观察均未复现：58.333ms完整Down/Up、
+  无Cancel、派发后额外命中阅读区且控件可用。额外hitTest不代表原始派发路径，也没有
+  旧现场私有手势状态；观察开销未作因果对照，旧原因仍未知，无产品重建/重试兜底。
+  [KF8完整资源补验](validation/kf8-full-images-ios-physical-20261201.json)已核前轮破图来自
+  目录回归样本清空28条资源，非产品解析丢图；完整原样本26图解码/两处真机插图/
+  冷进程规范位置恢复通过，无产品改动。全书页码由实测/估算混合，暖冷3/198与2/197
+  分列；旧初次中心短按失败仍未定因，完整样本同控制顺序成功不能作为因果修复。
+  [iPhone12 MOBI/KF8/FB2](validation/system-open-formats-ios-physical-20261201.json)另补正式
+  Files交接、三书重复去重、加密标记拒绝12表不变、KF8/FB2目录正文与脚注、两冷进程
+  完整位置恢复，四源/三托管SHA精确。初次KF8标题页中心短按两次未显工具栏，后续
+  新进程/正文重复交接可操作但未定因；KF8标题页/正文破图占位待定位，未计图片通过。
+  仅独立本机目录；临时宿主FileSharingEnabled用于暴露样本，Dart/桥接不改，不推广外部提供方。
   2026-11-27 [Files 原生专项](validation/system-open-ios-native-20261127.json)已补八种
   单文件：MOBI6、KF8/AZW3、FB2、Markdown、HTML、MP3、M4A、M4B；五种文字
   再次打开时按真实书籍 ID 等待页码／正文，三种音频等待非零时长，八本未重复。
@@ -777,6 +1153,12 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   修复记录均保留。观察探针不调用会登记依赖的 ModalRoute.of，不注入打开请求。
   共用来源身份修复后，最新 iOS 构建另经真实 Files 菜单导入新 TXT，十本总量、
   原九本身份及正文通过；全仓分析与全量 5331 项通过，完整指纹与早期格式组分开。
+- [iPhone12原生边界对照](validation/system-open-ios-multi-physical-boundary-20261201.json)
+  在iOS27.2.1确认Files双选与菜单2标记后，纯UIKit冷进程仍仅收到Alpha一个URL，
+  30秒只读无第二回调；单文件来件及摘要控制组通过。诊断宿主使用额外文件共享开关
+  展示自建Samples，来件类型/UTI/原位打开声明相同，不称全部Info或所有提供方等价。
+  此路径在Fbooks代码之前缺失完整集合；继续保留直接多文件未完成状态，不根据
+  已收到的单个URL扫描同目录补入其他文件，也不以分享批次替代该验收。
 - 2026-11-27 [Android Files／SAF 专项](validation/system-open-android-native-20261127.json)
   补齐 MOBI、KF8、FB2、Markdown、HTML 与三种音频的受控交接。补充 HTML/Markdown
   精确 MIME 声明，三正一负系统匹配通过；共享文档的 SAF 快照校验包内入口字节，
@@ -921,6 +1303,12 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   端口由系统分配，每次开启生成八位连接口令，口令仅保存在内存。浏览器页面
   提供中英文提示、逐个上传、多选文件、进度和取消。单文件上限 2 GiB，同时
   接收一份文件，正在接收时的其他上传返回忙碌，浏览器可稍后重试。
+- [2GiB真实边界与提前拒绝](validation/wifi-maximum-early-rejection-20261129.json)已验证
+  默认上限的chunked完整字节/独立SHA及仅超限请求头413。提前响应先订阅丢弃未用正文，
+  响应关闭后取消，避免Dart HTTP自动排空未完成正文才返回；正常接收复用原订阅。
+- [实际chunked超限契约](validation/wifi-chunked-overflow-contract-20261129.json)另验证无
+  Content-Length实际接收2GiB+1字节后413、未提交目录清理及同服务下一上传202恢复。
+  使用隔离临时目录和真实回环HTTP，无产品变更；不代替无线网络或首次授权验收。
 - 当前接收 CBZ、EPUB、PDF、TXT、MOBI/AZW3、FB2/FBZ/FB2.ZIP。需要配套资源
   目录的 Markdown/HTML 继续通过已有文件夹入口导入。HTTP 入口提供静态上传
   页面和带口令上传，校验所选地址的 Host、同源 Origin、文件名及实际接收长度。
@@ -950,7 +1338,18 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   后切到系统设置，在真实 paused 生命周期停止服务，回到前台保持停止。新进程
   保留三本正文，待导入队列为空且未启动接收。使用现有网络授权状态，未覆盖首次
   授权提示与拒绝。验收结束已停止接收，本地 ABS 测试服务也已关闭。
-- iOS 首次本地网络授权/拒绝、Windows/Linux 运行、AP 隔离及存储空间耗尽仍待对应环境验收。
+- [2026-11-29真实回环契约](validation/wifi-streaming-concurrency-contract-20261129.json)补64MiB
+  流式接收、并发409及SHA精确、同进程服务重建队列恢复；TCP接收64KiB后主动断开
+  会清理未提交目录，接收槽释放后下一本可直接上传。19项模块及分析通过，无产品修改；
+  不替代2GiB上限、新OS进程、正式导入或真实无线性能验收。
+- iOS Wi-Fi接收器目前只列接口并对手选IPv4做HttpServer.bind、接受电脑的传入TCP，
+  没有Bonjour/主动连接。[Apple TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy)
+  明确这类入站TCP不要求Local Network权限，因此不以首次授权/拒绝弹窗作为其门槛。
+  这不适用于主动访问局域网OPDS/Mansou或未来Bonjour；usage description仍保留。
+  [新身份真机前置](validation/wifi-ios-inbound-privacy-applicability-20261201.json)首次启停
+  无系统许可操作、12表空库保持，但跨子网Mac直连5秒超时，未完成HTTP/收书，不称
+  权限拒绝或AP隔离。真实可达网络首次收书、网络切换、AP隔离、Windows/Linux运行
+  及存储空间耗尽仍待对应环境验收。旧“首次授权未测”是历史记录，以本适用性校正为准。
   HTTP 故障、超限、取消、初始化失败、导入失败恢复及清理日志有自动回归覆盖。
 
 
@@ -1024,6 +1423,11 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   耳机中断订阅。Android/iOS/macOS 提供原生媒体控制，Windows/Linux 提供应用内
   控制。本地播放使用 `just_audio`，Windows/Linux 后端使用 `just_audio_media_kit`
   及平台解码库。初始化失败可重试并保留已创建的 handler。
+- `JustAudioFileInspector` 与 `JustAudioEngine` 共用 `loadAudioDuration`。后端 ready
+  仍可返回未知时长；同一次加载返回 null 后，从重放当前值的 duration 流等待真实正时长，
+  上限三秒，覆盖 Android 暂停态的一秒缓冲检查。订阅在加载完成后建立，避免复用播放器时
+  误收前一文件时长；成功、截止、错误与销毁均释放订阅，已知零时长和后端错误保持失败。
+  时长来自实际后端发现，章节标记仍仅用于导航。
 - schema 11→12 显式创建 `StoredAudioTracks`，普通配对轨道与同 ID 的 `managedAudio`
   资产配对，正文解析入口仅选可阅读文件。导入先复制并实际解码整批音频，全部有效
   后事务提交，失败清理副本。内容去重，原文件重导入可修复丢失或被改写的资产，
@@ -1051,6 +1455,65 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
 
 ## 独立有声书
 
+- Android 独立音轨通过 `AudioFileInspector.supportsSeeking` 读取标准ftyp MP4盒头：
+  当前Media3遇moof且没有sidx时仅从头播放，mfra不作为有效索引；sidx可在片段后。
+  共用现有MP4盒长度检查，跳过载荷、恒定内存，能力不落库、不改变其他平台默认。
+- MP4的ftyp前允许填充或厂商盒，能力识别不能仅检查首盒。无索引碎片的标记需在
+  顶层盒扫描后决定；未识别MP4时保留其他音频原能力，已识别MP4仍严格检查长度。
+  [合法前置盒回归](validation/audio-padded-mp4-seekability-20261202.json)用等PCM真实变体
+  证明旧true→新false；44相关/5414全量通过，不外推本轮Media3/真机播放。
+- `AudioPlayback.canSeek` 同时约束触摸/语义进度条、章节和系统媒体seek；控制器也拒绝
+  缓存的系统跳转命令。首次/新进程从零加载，同次暂停/变速复用加载，到末尾重播需
+  重新加载；实时UI显示当前钟，同修订落库位置取旧值与实际值较大者。主轨同内容
+  restart不清旧checkpoint，替换内容仍可显式建立新修订；无schema迁移。
+- [不可定位音轨验收](validation/audio-start-only-android-20261202.json)以真实Media3和
+  Drift核743→1119ms播放、原7秒保持、坏文件拒绝/恢复；正式main模拟器三尺寸提示、
+  禁用输入、完成后重播及4605→6030完整恢复通过。系统媒体仅在标题/位置核实后取
+  seek位；初始NONE及Pause前采树失败保留，不扩大为真机、声音或发布验收。
+
+- [Android真机策略与章节补验](validation/audio-start-only-android-physical-20261204.json)
+  在当前正式main独立Debug与原锁定依赖上，通过真实选择器导入无索引/复杂编辑两M4B。
+  系统从头PLAYING1519ms而旧7秒两处落盘保持，禁用滑柄真实拖动不改变暂停钟；
+  冷12表/7秒精确，截断失败12表/资产保持且有效文件恢复。4秒暂停跳章、9550ms冷
+  恢复及独立反向PLAYING5280→2026ms成立。原前向尾声结果不能排除自然推进，保留
+  观察缺口；后续恢复隔离归档后的反向场景不与前轮混称连续闭环。原419包名/UID
+  保持，正式停止/卸载/夹具与驱动清理；不证明声音听辨、其他编码或性能。
+
+- `AudioPublicationTracks.prepare` 在已有主轨时仍重新探测当前资产时长与修订，再附着
+  主轨并保留独立时钟；实际进入播放时由控制器调用 `AudioEngine.load`。验收分别记录
+  文件探测与播放引擎加载，不能由数据库已有音轨推断本进程跳过了探测。
+- [桌面联动反向与统计](validation/comic-pair-linked-reverse-statistics-macos-native-20261202.json)
+  以实际活动/可见窗格及5秒写回周期建立基线，左书反向驱动两书3→2页；被动右书
+  仅更新位置，92847ms/1已计页次保持，活动左书正常增长。非零冷库12表精确，真实
+  入口重建两第2页；不宣称工作区/联动开关自动恢复。无产品修改，旧失败范围保留。
+- [桌面双书右窗格反向](validation/comic-pair-reverse-macos-native-20261202.json)在v8原生前台/
+  未遮挡守卫下通过右窗格一次2→1页及另一书完整进度保持，冷库12表精确，经正式
+  入口重建双窗格；旧失败未定因。渲染读取不是OS截图，派发前CG timestamp=0不是
+  应用事件轨迹；即时会话计数与周期/退出落盘分别记录。无新产品修改，不外推更多布局。
+- [音频进度条iPad补验](validation/audio-slider-adaptive-ipad-20261201.json)：正式main Debug
+  在隔离iPad横竖屏与居中弹出面板布局完整，原生滑柄落库、关闭重开及新PID
+  8595ms/完整locator/12表恢复通过。501产品输入与5400基线精确，无新增代码；
+  保留普通导入留书库、方向即时旧子树的量具边界，不外推真实平板或VoiceOver。
+- [iOS音频进度条语义兼容](validation/audio-mp3-adaptive-ios-physical-20261201.json)：正式流程
+  捕获Material浮层空节点先单独发布、后引用却未重发；iOS桥接按根回收后存在缺引用
+  默认节点风险，具体engine内部顺序未插桩。仅iOS进度条用adaptive，触摸预览与
+  松手提交保持；Cupertino语义动作显式按10%提交位置，其他平台保留Material。
+  同流程原生重开/关闭、真实拖动9441ms与冷恢复通过，warm209/cold29批无同类
+  缺引用；4项定向、静态、全量5400通过。其他旧故障不据此一并定因或关闭。
+- [正式MP3跨层观测](validation/audio-semantics-cross-layer-ios-physical-20261201.json)同进程
+  重现失败：当前Flutter30节点/完整子引用和两个语义开关均保持，音频paused/3955ms/
+  error=null；原生仅App根，公开UIKit容器仅3对象、末端零尺寸且无子。缺失在XCTest
+  取树前已存在，收窄至Flutter图发布/engine/iOS暴露路径，具体故障未定；当前图完整
+  不等于增量发布无误。只读观察/原生失败先存、UIKit读取后未恢复，产品未加重建兜底。
+- [MP3语义最小对照](validation/audio-semantics-minimal-ios-physical-20261201.json)中，无Slider、
+  连续Material、自适应三新PID均在相同合成busy错误/页面关闭重开下保留Flutter/原生
+  语义。未接入真实音频/Files/Provider状态，不能解释或修复正式缺口；需联合观测正式
+  流程，不直接将连续Material归为根因或照搬离散排版Slider修复。
+- [iPhone12 MP3真实交接](validation/audio-mp3-ios-physical-20261201.json)补齐静音MP3实际
+  play/pause3857ms、损坏文件拒绝12表不变、重复有效打开与冷进程完整AudioLocator保持。
+  其原进程坏文件拒绝后重复打开存在OS画面正常而原生XML仅App根/accessibleSource空的
+  语义失败；新PID恢复不撤销旧失败，根因待定位。FFprobe24秒与iOS24032ms分列；
+  结束UI已清除、即时磁盘last-track仍旧未取得后续读回，不称持久选择已清空。
 - `PublicationFormat.audio` 将 MP3/M4A/M4B 接入普通文件、URL、OPDS、分享、系统打开
   与 Wi-Fi 导入。`AudioPublicationInspector` 复用真实解码校验，沿用托管主文件生命周期。
   专用播放页复用阅读工具栏、桌面窗口初始化、主题和音轨面板。音频书从双书正文候选中排除。
@@ -1088,6 +1551,11 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
 - 播放面板展示当前章节与按需列表；选择调用已有 seek，继续保留播放或暂停状态，
   同一毫秒时钟进入音轨、AudioLocator 和备份。面板打开后音轨身份或修订变化时
   拒绝旧选择。无章节隐藏入口，解析失败提供独立重试，不阻断音频控制与播放。
+- `AudioController.stop` 结束播放时仍保存当前位置、刷新保存时间并清除当前选择，
+  不清零音轨或 `AudioLocator`；显式结束后的核对需区分位置保持与正常更新时间变化。
+  [iPhone12章节真机验收](validation/audio-chapter-ios-physical-20261201.json)补齐两份既有
+  复杂/碎片样本的暂停与播放中跳章、10364/9142ms保存及两次12表精确冷恢复。
+  该iOS范围不覆盖Android缺sidx定位失败、真实声音听辨或其他编码/编辑率。
 - 自生成 AAC/M4B 夹具同时包含两类目录，测试运行不依赖 FFmpeg。回归覆盖损坏、
   截断、越界、64 位偏移、UTF16、目录优先、失败重试及三尺寸播放/暂停/切轨竞态。
   2026-11-18 macOS 隔离正式根组件通过三尺寸明暗、正式目录控件回调跳章、真实
@@ -1095,6 +1563,13 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   专用模拟器真实触摸、来源删除、冷启动
   7000 ms 暂停恢复及实际续播至自然完成也已通过。非零起点/多段编辑、碎片化
   MP4 与其他章节编码保留后续样本验收，真机物理中断继续延期。
+
+[iPhone12独立有声书锁屏按钮补验](validation/audio-lockscreen-ios-physical-20261203.json)确认
+正式main独立Release的一书两静音轨，通过五次系统原生按钮click完成暂停、恢复、
+下一轨、上一轨及最终暂停；每次验证锁定/全局SpringBoard/测试标题/唯一可见按钮。
+暂停卡片位置保持、恢复时钟推进，最终两轨268421/203187ms，两次12表及源/托管SHA
+精确。短电源HID仅唤醒；系统命令不经测试回调注入。驱动设置还原、自有包/进程清理。
+本轮不新增冷启动或正式UI stop清键结论，不替代TTS锁屏UI、声音或物理中断。
 
 ## Audiobookshelf 来源
 
@@ -1118,6 +1593,21 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
 - 首版通过整本下载接入本地音频播放器。服务端播放会话、进度同步、ebookFile 配对与
   高级章节格式分别保留后续范围。2026-11-17 用户确认使用本地契约服务进行接入验收，
   真实 Audiobookshelf 实例和移动真机验证单独跟踪。
+  [官方真实本机实例契约](validation/audiobookshelf-official-local-contract-20261203.json)以固定
+  v2.38.0源码/Node24/真实SQLite及31本合成双轨媒体验证认证、30+1分页、搜索、详情、
+  下载SHA和无效Token401；正式导入器落库后关闭HTTP，原库恢复轨道/2秒/1.25倍，
+  FFmpeg离线seek解码通过。API源码实例未构建网页前端、未加载可选Unicode扩展，
+  不替代特定部署、真实传输失败恢复或原生音频播放验收。
+  [官方实例中途失效恢复](validation/audiobookshelf-official-recovery-20261203.json)随后以官方API在第一轨响应读完后
+  撤销Key，第二轨真实401；正式导入器清理暂存资产、保留作品元数据与身份，换新Key
+  重试仍一条作品且双轨真实解码/SHA通过。该组验证外部认证中断与恢复，不替代原生
+  播放器离线续播或安全存储UI；macOS独立包已准备但桌面锁屏未启动。
+  [Android官方实例原生补验](validation/audiobookshelf-official-android-native-20261203.json)随后通过正式main的Token一次
+  配置/整本双轨下载，系统断网后3963→7798，12表/偏好精确，第二轨70830→73310ms、
+  1.25倍与另一轨0保持。原生AudioTrack对应UID/PID记录started/paused，后续系统
+  会话PAUSED时钟精确；正式结束播放清选择键，独立环境清理。认证、分页、搜索、多轨
+  下载、失败恢复、离线续播原六项由三组证据共同满足，不再将本项整体列为缺真实实例。
+  结果限官方本机API服务与Android模拟器，不替代Apple原生UI、真机或特定用户部署。
 
 ## 导航与书源职责（2026-11-19）
 
@@ -1156,9 +1646,25 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   未处理的失败期间禁用其他写入，取消仅放弃本次重试目标。加载失败保留已有列表，
   禁止用旧快照编辑；刷新或重试后再开放操作。退出取消未发送工作，已提交远程状态
   不回滚，重开按服务器当前状态读取。
+- [独立required服务与Android原生契约](validation/mansou-required-auth-local-android-native-20261203.json)
+  另以本机真实构建/新数据目录/回环监听验证Bearer认证下的小说和漫画夹具管理，
+  无凭据/无效/撤销Token401及拒绝写入状态保护。专属Android模拟器正式main验证
+  加密凭据冷认证；失效时保留源和已有列表，经正式编辑替换Token后再次冷恢复，
+  来源创建时间与12表保持。原生阶段只读远程状态，写入契约由真实生产适配器验证；
+  本地源移除后空库，临时数据/凭据/进程/AVD均清理。此为本地构建与合成源契约，
+  不证明NUC同一镜像、社区上游可用、硬件Keystore等级或真机UI。
 - 管理刷新和成功写入使搜索可用源失效。失效的单源选择明确提示并停止提交，
   不静默扩大为全部来源；全局本机搜索范围提示失效项，仅在用户确认保存范围时移除。
   名称／类型／启用／收藏筛选和可见项全选不写服务器；页面始终说明共享修改的作用域。
+- [iPhone12唯一小说源写入](validation/mansou-owned-write-ios-physical-20261201.json)使用正式main
+  最小保护副本与真实UI/客户端，网络前限定服务器与本轮两个小说ID；批量启停、收藏/
+  取消和冷进程读回通过。4次状态调用均属本轮，按rule核身份后清理；原323源核心/
+  订阅配置保持，local计数仅随临时源增加2，结束含count完整恢复。本机移除回空库。
+  该范围不替代真实故障恢复、认证部署或漫画写入；保护/审计不属于产品入口。
+- [iPhone12只读管理验收](validation/mansou-management-ios-physical-20261201.json)补齐正式
+  设置配置、直接NUC连接、拼音逐键/中文候选、类型/状态/收藏筛选及双向长列表滚动。
+  冷启动与移除取消12表精确、确认后回空库；原3漫画/320小说核心配置与订阅保持。
+  该范围没有服务器写操作，不替代真机写入失败恢复、需认证部署或漫画测试源验收。
 - 统一 CustomScrollView 与 SliverList 懒加载承接长列表、长错误和软键盘占用。
   三尺寸明暗、320 项实际滚动、筛选、部分选择、认证／加载失败、原目标重试、
   Provider 凭据隔离和退出取消有回归；隔离 HTTP 服务验证实际写入及多个客户端刷新。
@@ -1286,3 +1792,11 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   滚动和分页均排除锚点中心在当前视口上方的段落，选择后续可见正文的规范字符。
 - 此规则只影响新阅读位置的采集，不改变旧locator结构／revision或批注范围；
   不改写既有记录，原恢复和兼容预检继续执行。
+
+2026-12-03 [音频保存后书库进度刷新修复](validation/audio-library-progress-refresh-macos-native-20261203.json)：定位昨日浮层保存50%而卡片仍20%为FutureProvider缓存未失效；控制器成功写入后通知app刷新对应书籍，失败不通知并保留恢复。新增真实内存SQLite/Provider缓存20→50→10%与失败恢复回归，定向15项/分析通过；首全量因排队文件运行中消失加载失败、快照漏图标两次环境/量具失败保留，最终当前工作区全量5424通过，1333相关输入SHA未漂移。原界面仅叠加两实现修复的独立Mac包，实际同路径20→50%，关闭面板后截图卡片50%，正式stop后AX仍50%，239975ms完整AudioLocator落盘且选择键清空；候选进程/数据清理，原11文件SHA精确。无平台/schema/依赖改动；仅Mac受控复验，不外推真实声音或完整无障碍。原冻结失败记录保持，文档已补，无需新技能。
+
+2026-12-03 [真实来源与设备前置复核](validation/live-source-device-prerequisites-20261203.json)：copy_manga同jiqimao单次详情仍500/PLUGIN_SOURCE_ERROR（req-cqz）；非凡看书仍启用，但准确首章只读预览20秒超时，均未继续原生阅读。漫画3源核心配置、小说320源除quality外全部字段保持；不称动态健康统计或服务状态字节不变，未改源/插件/认证或新建下载。iPhone12有线连接但passcodeRequired=true，已异步请求重新解锁/处理可能提示；Android连接且未锁，但USB安装重试许可未确认，不重试；XR排除。无新包/驱动或产品修改，不重复5424基线；真实来源/真机仍未完成，既有延期不提前，无需新技能。
+
+2026-12-02 [macOS音频进度条与冷恢复](validation/audio-slider-macos-native-20261202.json)：冻结正式main独立Debug，800×600逻辑窗口，音频19输入与当前一致；系统面板导入单M4A，主进度条实际正反拖动206271→约95秒，原生43%→20%与完整AudioLocator/落盘一致。12272→13149停止后冷启动12表/偏好/音频SHA精确，正式书卡恢复1:35；浮层控制面板再拖至239975ms/50%，关闭重开3:59保持，正式stop清选择键。冷AX树陈旧按截图/数据库留证，不算完整无障碍；面板保存50%后书库卡片仍20%，实时显示未解决，不推断数据丢失。自有进程/数据清理、原11文件SHA精确；无产品修改、不重复全量，无需新技能。仅桌面单文件暂停seek，真实声音/更多尺寸与C仍待验。
+
+2026-12-03 [iPhone12人工VoiceOver字号增减](validation/reader-voiceover-manual-ios-physical-20261203.json)：保留18pt冻结包不重装，用户确认单指上扫后18→19落盘，系统读回36%；原180秒窗口等待下扫时到期并关闭，用户指出节奏不合理，已改为明确“现在开始”后单阶段就绪通知，不沿用倒计时，教训已写入。普通tap/拖动恢复仍19，后续准备读到20守卫失败，变化原因未定；重新确认20pt/43%焦点后，用户两次真实下扫到18/29%，完整本书偏好回基线、VoiceOver关闭。分段证据不算连续18→19→18闭环，19pt冷恢复及完整无障碍仍待验。最终11表精确，仅进度updated_at变化，完整locator/比例与源TXT SHA保持；包保留、会话/驱动清理，USB0/主动XCTest75单列，原6条Fbooks元数据保持/私有库字节未比。无产品修改，不重复全量，无需新技能。

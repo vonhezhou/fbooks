@@ -1,0 +1,862 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_android_physical_start_only_protection_recovery_and_chapter_controls",
+  "scope": "Android23117RK66C/Android16(API36)正式main独立Debug，缺索引碎片M4B从头播放/禁止seek/保护旧7秒、截断拒绝/有效恢复、复杂编辑章节暂停跳转/播放中反向跳转及冷恢复。分段证据，包含一次归档隔离状态恢复，不称连续全流程。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-android-current-physical-20261204",
+  "authorization": {
+    "USBInstallEnabledAndRetryExplicitlyConfirmed": true,
+    "permissionAppliesToRemainingAuthorizedIndependentPackages": true,
+    "earlierInstallUserRestrictedFailureRetained": "docs/validation/audio-start-only-android-physical-pending-20261202.json",
+    "XRUsed": false
+  },
+  "artifact": {
+    "bundle": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "APKBytes": 133242681,
+    "APK_SHA256": "73fc3cc0e0dc5a9943fcb804e10977c08ce2dcbcbbd102300f56f7ba55cb2732",
+    "ABI": "arm64-v8a",
+    "mainActivity": "com.github.vonhezhou.fbooks.MainActivity",
+    "formalMain": true,
+    "debug": true,
+    "signatureVerified": true,
+    "ZIPCRC": "ok",
+    "iconAndShaderIncluded": true,
+    "sourceChangedAfterBuild": [],
+    "originalHostInputsExact": 27,
+    "installAttempted": false,
+    "APKPath": "/private/tmp/fbooks-android-current-physical-20261204/project/build/app/outputs/flutter-apk/app-debug.apk",
+    "packageConfigPackageRootsExact": true,
+    "pubspecLockSHA256": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914"
+  },
+  "artifactQualification": {
+    "currentAndroidProductAndResourcesMatched": 513,
+    "omittedIOSOnlyInputs": 37,
+    "all213PackageConfigRootsMatchWorkspace": true,
+    "originalPubspecLockExact": true,
+    "originalAndroidHostFilesExact": 27,
+    "hostIsolationEditsOnlyTemporaryCopy": [
+      "independent applicationId",
+      "display label",
+      "explicit MainActivity class"
+    ],
+    "noProviderOverrideOrEngineInjection": true,
+    "baselineFlutterTests": 5475,
+    "noProductModificationThisRound": true,
+    "debugNotFramePerformanceAcceptance": true
+  },
+  "verificationPlan": {
+    "unit": "本轮无产品改动，513当前产品/资源输入及原依赖锁定；复用当前全量5475/分析，不为纯验收重跑。",
+    "native": "正式OEM安全文件选择器单次导入，真实媒体会话和系统UI；只在本轮独立库构造旧7秒fixture。一次短播放/暂停、禁用滑柄拖动、两次冷恢复、一次截断错误/有效恢复及章节选择。",
+    "notVerified": "声音听辨、耳机/来电、长期省电、其他M4B编码/真实平板/性能；未读取原应用私有库字节。"
+  },
+  "fixtures": [
+    {
+      "file": "BROKEN.m4b",
+      "bytes": 128,
+      "sha256": "29fe223d3e0a1efe717faa7e744e7de833b486f97d155afc4091f1124c56eba7"
+    },
+    {
+      "file": "SEEKABLE.m4b",
+      "bytes": 52469,
+      "sha256": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e"
+    },
+    {
+      "file": "START-ONLY.m4b",
+      "bytes": 54693,
+      "sha256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b"
+    }
+  ],
+  "imports": {
+    "formalFilePickerUsed": true,
+    "oneStartOnlySelection": true,
+    "oneBrokenAudioAttachmentSelection": true,
+    "oneValidAudioAttachmentSelection": true,
+    "ownedPublicDirectoryOnly": true,
+    "deviceSHAExactBeforeImportAndDeletion": true
+  },
+  "startOnly": {
+    "nativeWarning": "此文件无法跳转或在重新打开后续播，将从头播放；已有进度不会倒退。",
+    "durationMs": 12014,
+    "syntheticOldProgress": {
+      "syntheticOldProgressFixtureOnly": true,
+      "storedPositionMs": 7000,
+      "audioClockLocator": {
+        "track": "b03fe2a2-6cb3-4728-b3bf-e274750461ec:primary-audio",
+        "revision": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+        "positionMs": 7000
+      },
+      "progression": 0.582653570834027,
+      "otherTenTablesExact": true,
+      "databaseQuickCheck": "ok",
+      "copiedDatabaseSHAExact": true
+    },
+    "firstPlayback": {
+      "oldStoredPositionMs": 7000,
+      "actualLiveClockSeconds": 1,
+      "startedBelowStoredProgress": true,
+      "playInputSentOnce": true,
+      "pauseInputSentOnce": true,
+      "observations": [
+        {
+          "elapsedSeconds": 0.49173225,
+          "clockSeconds": [
+            7
+          ],
+          "visiblePauseButtons": 1
+        },
+        {
+          "elapsedSeconds": 1.065734542,
+          "clockSeconds": [
+            0
+          ],
+          "visiblePauseButtons": 1
+        },
+        {
+          "elapsedSeconds": 1.5636333750000002,
+          "clockSeconds": [
+            0
+          ],
+          "visiblePauseButtons": 1
+        },
+        {
+          "elapsedSeconds": 2.019959709,
+          "clockSeconds": [
+            0
+          ],
+          "visiblePauseButtons": 1
+        },
+        {
+          "elapsedSeconds": 2.5635255420000003,
+          "clockSeconds": [
+            1
+          ],
+          "visiblePauseButtons": 1
+        }
+      ]
+    },
+    "systemPlaying": {
+      "ownerPID": 8055,
+      "ownerUID": 10518,
+      "state": "PLAYING",
+      "positionMs": 1519,
+      "bufferedPositionMs": 12014,
+      "speed": 1.0,
+      "systemUptimeMs": 4319174360
+    },
+    "storedTrackAndAudioLocatorAfterPauseMs": 7000,
+    "otherTenTablesExactAfterShortPlayback": true,
+    "nativeSliderDisabledAndRealDragHadNoClockEffect": {
+      "pausedClockBefore": [
+        "0:00:01 / 0:00:12"
+      ],
+      "pausedClockAfter": [
+        "0:00:01 / 0:00:12"
+      ],
+      "disabledNativeSlider": true,
+      "inputSentOnce": true
+    },
+    "chapterMenuDisabled": true,
+    "cold": {
+      "oldPID": 8055,
+      "newPID": 22354,
+      "all12ColdTablesExact": true,
+      "cold7SecondStoredClockAnd58PercentCard": true,
+      "reopenedPausedAtStored7Seconds": true,
+      "startOnlyWarningRetained": true,
+      "noSecondPlaybackInput": true,
+      "observations": [
+        {
+          "elapsed": 0.9891562919999999,
+          "old7ClockAnd58Card": false
+        },
+        {
+          "elapsed": 2.7747593339999996,
+          "old7ClockAnd58Card": true
+        }
+      ]
+    },
+    "qualification": "最初采样仍显示旧7秒，随后0→1秒；旧采样不当作已恢复定位或实际从7秒开始。系统PLAYING1519ms低于旧进度，落盘两处均7000ms。旧进度为隔离合成夹具，不是用户原库升级。"
+  },
+  "failureRecovery": {
+    "broken": {
+      "truncatedFileRejected": true,
+      "nativeError": [
+        "音频操作失败，请重试播放或重新导入源文件。\n(0) Source error"
+      ],
+      "oneSelectionOnly": true,
+      "elapsed": 3.5314671669999997
+    },
+    "preservation": {
+      "all12TablesExact": true,
+      "managedFiles": 1,
+      "originalManagedAudioSHAExact": true,
+      "trackPositionMs": 7000,
+      "noOrphanManagedAudio": true
+    },
+    "validFileImportedOnce": true,
+    "nativeSeekBarAndChapterMenuEnabledAfterValidImport": true,
+    "validSystemPlaying": {
+      "ownerPID": 22354,
+      "ownerUID": 10518,
+      "state": "PLAYING",
+      "positionMs": 1514,
+      "bufferedPositionMs": 12000,
+      "speed": 1.0,
+      "systemUptimeMs": 4319601530
+    },
+    "oldPrimaryTrackRemainedMs": 7000
+  },
+  "chapters": {
+    "realNativeCatalogMappedStartsMs": [
+      1000,
+      4000,
+      8000
+    ],
+    "pausedSelection": {
+      "pausedChapterMappedPositionMs": 4000,
+      "primaryOldPositionMs": 7000,
+      "quickCheck": "ok"
+    },
+    "pausedStatePreserved": true,
+    "initialForwardTailAttempt": {
+      "beforeSystemPositionMs": 5560,
+      "afterSystemPositionMs": 9286,
+      "systemElapsedMs": 3531,
+      "positionDeltaMs": 3726,
+      "excessMs": 195,
+      "naturalProgressCannotBeExcluded": true,
+      "playingJumpFullAcceptancePassed": false,
+      "earlierClaimCorrected": true
+    },
+    "playingBackward": {
+      "positionBeforeMs": 5280,
+      "positionAfterMs": 2026,
+      "systemElapsedMs": 3469,
+      "bothPlaying": true,
+      "naturalForwardProgressExcluded": true,
+      "samePIDAndUID": true
+    },
+    "playingBackwardInputAndState": {
+      "chapterTwoMappedMs": 4000,
+      "openingMappedMs": 1000,
+      "playingBeforeAndAfterJump": true,
+      "postJumpLiveClockSeconds": 2,
+      "explicitPauseInputSentOnce": true,
+      "before": [
+        {
+          "elapsed": 0.5544377910000001,
+          "mainClock": [
+            4
+          ],
+          "playingUI": true
+        },
+        {
+          "elapsed": 0.9299373750000001,
+          "mainClock": [
+            4
+          ],
+          "playingUI": true
+        },
+        {
+          "elapsed": 1.3504980409999998,
+          "mainClock": [
+            4
+          ],
+          "playingUI": true
+        },
+        {
+          "elapsed": 1.7414066249999998,
+          "mainClock": [
+            4
+          ],
+          "playingUI": true
+        },
+        {
+          "elapsed": 2.169083583,
+          "mainClock": [
+            5
+          ],
+          "playingUI": true
+        }
+      ],
+      "after": [
+        {
+          "elapsed": 0.4054213750000004,
+          "mainClock": [
+            1
+          ],
+          "playingUI": true
+        },
+        {
+          "elapsed": 0.8047854160000005,
+          "mainClock": [
+            1
+          ],
+          "playingUI": true
+        },
+        {
+          "elapsed": 1.2265810830000001,
+          "mainClock": [
+            1
+          ],
+          "playingUI": true
+        },
+        {
+          "elapsed": 1.6314824159999999,
+          "mainClock": [
+            2
+          ],
+          "playingUI": true
+        }
+      ]
+    },
+    "nonzeroColdRecovery": {
+      "oldPID": 22354,
+      "newPID": 23148,
+      "all12ColdTablesExact": true,
+      "validTrackPositionMs": 9550,
+      "primaryTrackPreservedMs": 7000,
+      "completeAudioLocatorExact": true,
+      "coldReopenedPaused": true,
+      "nativeSeekBarEnabled": true,
+      "observations": [
+        {
+          "elapsed": 1.1526075829999998,
+          "bookCardCount": 0
+        },
+        {
+          "elapsed": 3.053459125,
+          "bookCardCount": 1
+        }
+      ]
+    },
+    "qualification": "前向尾声输入有回执，但差值不足排除自然推进，不计该跳转通过；恢复已归档的本轮数据库/偏好/两托管文件后，补新的反向5→2秒场景，前后PLAYING且系统时钟正向，证据成立。9550ms冷恢复与反向场景分别成立，不合成同PID连续闭环。"
+  },
+  "cleanupFirstPhase": {
+    "formalAudioStopAndSelectionCleared": true,
+    "ownProcessAbsent": true,
+    "ownedPackageUninstalled": true,
+    "threeVerifiedFixtureFilesAndDirectoryRemoved": true,
+    "verifiedNativeDumpJarRemoved": true,
+    "original419PackageNamesAndUIDsExact": true,
+    "originalApplicationPrivateDataRead": false,
+    "originalAndroidHostFilesModified": false
+  },
+  "cleanupFollowup": {
+    "secondFormalStopClearedSelection": true,
+    "ownProcessAndPackageRemoved": true,
+    "verifiedNativeDriverRemoved": true,
+    "original419PackageNamesAndUIDsExact": true,
+    "primaryStoredMs": 7000,
+    "validStoredMs": 2421,
+    "bothManagedAudioHashesExact": true,
+    "onlyArchivedOwnFixtureRestored": true,
+    "noPublicFixtureRepush": true
+  },
+  "finalState": {
+    "ownedPackageAndProcessAbsent": true,
+    "nativeDriverRemoved": true,
+    "ownedPublicFixtureDirectoryRemoved": true,
+    "original419PackagesNamesAndUIDsExact": true,
+    "formalStopsClearedSelectionInBothPhases": true,
+    "finalPrimaryMs": 7000,
+    "finalValidMs": 2421,
+    "localAPKRetainedForOtherAuthorizedWork": true
+  },
+  "retainedFailures": [
+    {
+      "case": "临时离线pub解析把archive4.6.0换为4.7.1并改镜像URL",
+      "classification": "构建环境漂移，尚未构建APK",
+      "resolution": "恢复原锁，指定原PUB_HOSTED_URL并enforce-lockfile；213包root及锁文件与工作区一致后才唯一构建。"
+    },
+    {
+      "case": "文件选择器两个scrollable导致唯一列表守卫失败",
+      "classification": "量具前置假设，未发送滚动",
+      "resolution": "按真实目录RecyclerView的resource-id与矩形接续首次滚动。"
+    },
+    {
+      "case": "导入/打开/选择后即时旧树或空列表",
+      "classification": "原生异步加载/转场观察",
+      "resolution": "只读原次结果，不重复导入、打开或选择。"
+    },
+    {
+      "case": "前向尾声选择被过早宣称播放中跳章通过",
+      "classification": "本轮证据归因错误",
+      "resolution": "系统位置增量3726ms仅比耗时3531ms多195ms，不足排除自然推进；已更正用户说明，原阶段保持未通过。新的反向场景以5280→2026ms、系统耗时3469ms独立证明，不覆盖旧缺口。"
+    },
+    {
+      "case": "媒体审计首版按首个ownerPid匹配到系统监听者且使用过严前向差值断言",
+      "classification": "量具归属/证据条件错误",
+      "resolution": "按精确package与ownerPid/UID关联；前向证据不转绿，改审计已独立执行的反向事件。"
+    },
+    {
+      "case": "只读构建状态Python探针else0语法错误",
+      "classification": "量具语法，未执行状态查询",
+      "resolution": "仅修正只读探针，不重启构建。"
+    },
+    {
+      "case": "最终只读SQL审计调用当前Python不支持的Connection.deserialize",
+      "classification": "量具运行时API差异，未检查或修改数据库",
+      "resolution": "改用临时文件的SQLite mode=ro逐一quick_check，九份快照均ok；原业务动作不重发。"
+    }
+  ],
+  "visual": {
+    "originalPixels": [
+      1080,
+      2400
+    ],
+    "originalFormat": "PNG",
+    "originalBytes": 144010,
+    "previewPixels": [
+      630,
+      1400
+    ],
+    "previewFormat": ".jpg",
+    "previewBytes": 79839,
+    "previewPath": "/private/tmp/fbooks-android-current-physical-20261204/95-final-audio.jpg",
+    "originalRetained": true
+  },
+  "visualQualification": "先比较144010字节PNG和79839字节JPEG，上传630×1400副本；主播放器/原生滑柄/章节/双音轨及浮层布局可辨识，未覆盖所有尺寸。",
+  "knowledgeReview": "补强播放中切章须用系统时钟不连续排除自然推进；依赖源与锁定/实际包身份/逐项回执规则复用。资料同步，无需新增或修改技能。",
+  "evidence": [
+    {
+      "path": "artifact-result.json",
+      "bytes": 726,
+      "sha256": "e3d88cce81a01b2506c6ef64c9758cabc2e0cae8e0217cbe946a7fcf5b8579cd"
+    },
+    {
+      "path": "prepare-result.json",
+      "bytes": 289,
+      "sha256": "0ee7841e322acef60843681e2bb74a33acd1f344ad05b7f985b80e16984834ad"
+    },
+    {
+      "path": "android-product-inputs.json",
+      "bytes": 64437,
+      "sha256": "7965f6641d1952651987f09c9b557a255d2ecfa852cb8db954feca2f4cc5c3f8"
+    },
+    {
+      "path": "original-host-inputs.json",
+      "bytes": 3219,
+      "sha256": "39df43b23b97ce60d46f894febfe72c2ff6c33a96de12082aafe7b79b1ceabab"
+    },
+    {
+      "path": "pub-get.log",
+      "bytes": 7571,
+      "sha256": "0116422a0308331dba9f55812dd3c459ef19bcd6fa762c1f0f4a19cd54df5085"
+    },
+    {
+      "path": "pub-get-locked.log",
+      "bytes": 448,
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    {
+      "path": "build.log",
+      "bytes": 1765,
+      "sha256": "3cc2380c50ff22825a0f844a5ec65e26d29423e9035a8f670ea4f6fab6010b6f"
+    },
+    {
+      "path": "apk-badging.txt",
+      "bytes": 5360,
+      "sha256": "5ac01659d5e8e393b71faa03adfbf8e7c06a175c8e545bdc70f3852e0251c52b"
+    },
+    {
+      "path": "apk-signature.txt",
+      "bytes": 343,
+      "sha256": "b0a1af67205efcd284e5bbae691ebf4a0d296b4fcae02cd28e7e0509d0e0efbc"
+    },
+    {
+      "path": "fixtures.json",
+      "bytes": 414,
+      "sha256": "7eb0bb289560b03565f86618028a06909006e380383e7f8ee28c76fe8f32fdf4"
+    },
+    {
+      "path": "01-packages-before.log",
+      "bytes": 19094,
+      "sha256": "e08f08468d08a23db58ef0519e1be27213efcc73fa9dcc8524e274970f9d8558"
+    },
+    {
+      "path": "04-install-result.json",
+      "bytes": 289,
+      "sha256": "ca1f99fb4c4cb77692f013a841d279423ddb0b32fbadb417130e5573c36530c1"
+    },
+    {
+      "path": "07-fixtures-pushed.json",
+      "bytes": 121,
+      "sha256": "7f868d71a654afebf47c4aa3af485fbbc04d9fcaf11a230f697ab7b4ba99a769"
+    },
+    {
+      "path": "22-confirm-file-input.json",
+      "bytes": 79,
+      "sha256": "ec9099a266dd626cca95654c0a696c8e7322568a80a0ecf7be8494de4633bcd7"
+    },
+    {
+      "path": "29-audio-settled.xml",
+      "bytes": 14442,
+      "sha256": "c61cbf884295bef5457070b9a5e32228ba01a9c073f7821f264e24fe0260faaa"
+    },
+    {
+      "path": "32-old-progress-contract.json",
+      "bytes": 408,
+      "sha256": "6e2a3a7dba3cdee2f395062b3c76acc22a7f7b4993025037c24879227c8f9e4a"
+    },
+    {
+      "path": "32-old-progress-tables.json",
+      "bytes": 2812,
+      "sha256": "7921f0f6dd159e30a97f23afa92f3028372fcabda12ad172d336e4c1ff420dbf"
+    },
+    {
+      "path": "35-play-input.json",
+      "bytes": 587,
+      "sha256": "7de0ed2382861cf47f84608b7972b8f16edfad56526a01f2003914a67ed08787"
+    },
+    {
+      "path": "36-play-observations.json",
+      "bytes": 565,
+      "sha256": "4c66d991651067be7cdf978c522fd306d84bbda9130313c332b0d285a6a47d2b"
+    },
+    {
+      "path": "38-pause-input.json",
+      "bytes": 587,
+      "sha256": "9bfe409bece81ea74df0960eff2a08dd6e985a88dad6b73c43c7f17b50812f2e"
+    },
+    {
+      "path": "40-play-result.json",
+      "bytes": 818,
+      "sha256": "8c01a5df996fd90f213410d07ad1ee523f026e11ad3849dd40e67e95a5b34765"
+    },
+    {
+      "path": "40-after-pause-tables.json",
+      "bytes": 2812,
+      "sha256": "a37e429d6a36216c147e109e29eb6e36eb0f4a567eca4e60ad4561c53868bb51"
+    },
+    {
+      "path": "43-disabled-drag-input.json",
+      "bytes": 88,
+      "sha256": "107f6b9b1a1916db6ea8ef9fd070edfa4bf6b3de6a23fe3a96b9e2dc7e5856c2"
+    },
+    {
+      "path": "45-disabled-drag-result.json",
+      "bytes": 166,
+      "sha256": "164c28247ca3c6b8ed4bfd26f39f5c79dea11ba8e8a2cab5f737a0d534741307"
+    },
+    {
+      "path": "48-stopped-process.json",
+      "bytes": 55,
+      "sha256": "30851d16805d713dee4e5c965cec699c6d27bb2c0a45764a312904601da2caf5"
+    },
+    {
+      "path": "53-cold-result.json",
+      "bytes": 423,
+      "sha256": "6e91621dec7548fd8d2b7fcc1f246765ef7cdf21639805a6a1332137105d43c7"
+    },
+    {
+      "path": "58-confirm-broken-input.json",
+      "bytes": 79,
+      "sha256": "092c28581108874dbff4bf94c8775f431d30a7f28245f73c5323f085700b724b"
+    },
+    {
+      "path": "60-broken-result.json",
+      "bytes": 208,
+      "sha256": "a53960c25884f4446b62604aae1450a5c8ef159d6a1965b648a9fb848cb5723d"
+    },
+    {
+      "path": "60-broken-preservation.json",
+      "bytes": 150,
+      "sha256": "447cc7a5695435156585ca2a0a535b50d43da17ec8c2425d11e0739228ee1014"
+    },
+    {
+      "path": "65-confirm-valid-input.json",
+      "bytes": 80,
+      "sha256": "7277aac1334aaf25476ff95738d30e16daa29eb30efc7e76eb09475bca2ec4c5"
+    },
+    {
+      "path": "69-valid-play-observations.json",
+      "bytes": 675,
+      "sha256": "6ac1a9c6a3db27b82599aef803601fd178d8d77fbad6327c1a0e3a3fd12a32a3"
+    },
+    {
+      "path": "71-pause-valid-input.json",
+      "bytes": 588,
+      "sha256": "6e93f9f79c8a90d796b44502a35a88f2ac3037dfac98e35fb9c0c6b5b62662a7"
+    },
+    {
+      "path": "75-audio-chapter-menu.xml",
+      "bytes": 8537,
+      "sha256": "de222961a94547030e00769739065507753d499cd22bd004bdeed13c1aba2b9b"
+    },
+    {
+      "path": "76-paused-chapter-two-input.json",
+      "bytes": 601,
+      "sha256": "597b7782529d923bf5e1113a43910b908a0edb397dd6aec67c8076aefe6c7674"
+    },
+    {
+      "path": "78-paused-chapter-result.json",
+      "bytes": 211,
+      "sha256": "ca2f03487daffae16adb90f6a968f4d03e0a47f82c41588b9d07bcf2ea1c3187"
+    },
+    {
+      "path": "83-playing-select-tail-input.json",
+      "bytes": 597,
+      "sha256": "0dd7554654bb34d9954dcb1048909c7f401d8d9656f36d344e81f099cee05b59"
+    },
+    {
+      "path": "87-playing-jump-result.json",
+      "bytes": 965,
+      "sha256": "2b160f0d983f4989fe2e210e2a7dd3dd1ffe9fd548f9ce300d7ad4a802254513"
+    },
+    {
+      "path": "94-valid-cold-result.json",
+      "bytes": 405,
+      "sha256": "cef7a31ad351c2e1b23276c71cfb41cdfe6abe01cdfd3b9261970e26da303240"
+    },
+    {
+      "path": "95-final-audio-visual.json",
+      "bytes": 319,
+      "sha256": "6814197fb63f5fa51cf2cfc4180991558c55852c39eb5d43fb4df4c7f86a4289"
+    },
+    {
+      "path": "96-formal-stop-input.json",
+      "bytes": 594,
+      "sha256": "4bc28c9d37c9b37bd1e25dd7e43a6a619b33ecf0a6b282d097484aed15ff6fc7"
+    },
+    {
+      "path": "98-final-persistence-audit.json",
+      "bytes": 363,
+      "sha256": "96372b06b72d15627591b5a04d510ac9bdccd3e55ede998c0ba7a85d44944576"
+    },
+    {
+      "path": "99-cleanup-result.json",
+      "bytes": 346,
+      "sha256": "70a7d684edb095ff847c0b3195b2d74b4aca47c1fcff1d16f02967ce9be77c7d"
+    },
+    {
+      "path": "100-tail-jump-observation-limit.json",
+      "bytes": 262,
+      "sha256": "50fedd473bdd9d469538611de146a0e11cbfc101130a54296665b2ab70655c09"
+    },
+    {
+      "path": "102-followup-restore-result.json",
+      "bytes": 283,
+      "sha256": "017dc3a1d0bdc1d4345b8014638e88a5f51dc79028c5fce0648a7ace65d20c29"
+    },
+    {
+      "path": "107-followup-prepare-chapter-two-input.json",
+      "bytes": 601,
+      "sha256": "75055ccd0da82b933471386e6a7485d88b32621e5102cc813faea810a278f41e"
+    },
+    {
+      "path": "109-play-from-chapter-two-input.json",
+      "bytes": 587,
+      "sha256": "fe542d07758b1878375a9cbf49fd079c32d85c6757930193f915a0946110099e"
+    },
+    {
+      "path": "110-before-playing-jump-observations.json",
+      "bytes": 495,
+      "sha256": "9597077b8724fd70df78310dde0d0f0cb8680f123b3aa78f3de6c099ef71bce1"
+    },
+    {
+      "path": "113-playing-select-tail-input.json",
+      "bytes": 595,
+      "sha256": "f62654e978b14a15e89d09347f010633cc87325e6ff818a8b8ebd0701bb9a654"
+    },
+    {
+      "path": "114-after-playing-jump-observations.json",
+      "bytes": 402,
+      "sha256": "fabc6325b6e749ebfd81af60e5187a59a0b66911615dfab8a4f059398ceeee5f"
+    },
+    {
+      "path": "115-pause-after-tail-input.json",
+      "bytes": 587,
+      "sha256": "92de0da79aeb2930d57affe214a2dc4f332b16ff52eae045bb6fa8bd44756432"
+    },
+    {
+      "path": "117-playing-jump-result.json",
+      "bytes": 1221,
+      "sha256": "5a76b98986237f742a20a249470d19121f2b524e49dd5a361f6f2fa618e52a34"
+    },
+    {
+      "path": "118-native-media-audit.json",
+      "bytes": 1554,
+      "sha256": "d0ef4cf3de14e251228fad4e1986c024801f719d1faa0d7b85cab3b4931c6cb3"
+    },
+    {
+      "path": "119-followup-formal-stop-input.json",
+      "bytes": 594,
+      "sha256": "1e8936b124cb37ff4a74d3ae4f8ebd86801263af5ac2866a0f5e7b21bfe26490"
+    },
+    {
+      "path": "122-followup-cleanup-result.json",
+      "bytes": 337,
+      "sha256": "05196fc65c968b05cac75cad7a997e5809d67912aa6779ff6f411bd609bffae4"
+    },
+    {
+      "path": "123-paused-chapter-audit.json",
+      "bytes": 97,
+      "sha256": "ee5fe2ebc3dda02ebc599b463cb58d40aca4d5c3f7b6d5184165d194eb781da2"
+    },
+    {
+      "path": "25-imported-storage.tar",
+      "bytes": 173056,
+      "sha256": "f2dcc6c067d2929b7bb7ffd5a4d7f4af19500d11f3253e1a086dd29be6b351b6"
+    },
+    {
+      "path": "30-audio-settled-storage.tar",
+      "bytes": 174080,
+      "sha256": "0159dc18dcb8efe48d86a8048e37bb56079e0813f306ecc43b0a23789b4bb336"
+    },
+    {
+      "path": "31-stopped-baseline.tar",
+      "bytes": 174080,
+      "sha256": "0159dc18dcb8efe48d86a8048e37bb56079e0813f306ecc43b0a23789b4bb336"
+    },
+    {
+      "path": "34-old-progress-cold-storage.tar",
+      "bytes": 174080,
+      "sha256": "3e701bf84089cbb531335ef936a4387735796e3f0da51fe850a3a8620f934c1b"
+    },
+    {
+      "path": "40-after-pause-storage.tar",
+      "bytes": 193536,
+      "sha256": "cd7002092707ea21d0f426c983cef57754ef31c631860f6882dbddabf565b090"
+    },
+    {
+      "path": "45-disabled-drag-storage.tar",
+      "bytes": 193536,
+      "sha256": "cd7002092707ea21d0f426c983cef57754ef31c631860f6882dbddabf565b090"
+    },
+    {
+      "path": "47-before-cold.tar",
+      "bytes": 193536,
+      "sha256": "cd7002092707ea21d0f426c983cef57754ef31c631860f6882dbddabf565b090"
+    },
+    {
+      "path": "50-cold-storage.tar",
+      "bytes": 194048,
+      "sha256": "361b7a59f1486e4618df72f45dc343d6051c5d5d6b77dd504fd87d71523ad98d"
+    },
+    {
+      "path": "53-cold-reopened-storage.tar",
+      "bytes": 194048,
+      "sha256": "361b7a59f1486e4618df72f45dc343d6051c5d5d6b77dd504fd87d71523ad98d"
+    },
+    {
+      "path": "60-after-broken-storage.tar",
+      "bytes": 194048,
+      "sha256": "0d80e22625d9eb20c6ca13a8e5828d7646afc518269dbbd0ab6cda575715fc93"
+    },
+    {
+      "path": "67-recovered-storage.tar",
+      "bytes": 247296,
+      "sha256": "92fb5b613610bc302241e6e11f7dacd4fc69f6c857a9ad36c62ca3e39f7fe609"
+    },
+    {
+      "path": "73-valid-paused-storage.tar",
+      "bytes": 247296,
+      "sha256": "264babd162f669970aae9557136c741901078e50f1358967d33601190638cc11"
+    },
+    {
+      "path": "78-paused-chapter-storage.tar",
+      "bytes": 247296,
+      "sha256": "25025b1a994bf95de35acf355ba0de9ded38714729cff7e639d030c01fa808df"
+    },
+    {
+      "path": "87-playing-jump-storage.tar",
+      "bytes": 247296,
+      "sha256": "5092de175e74dc368b0febb29ea1218152827812ac5531a7cb1b8968bac9af89"
+    },
+    {
+      "path": "89-before-valid-cold.tar",
+      "bytes": 247296,
+      "sha256": "5092de175e74dc368b0febb29ea1218152827812ac5531a7cb1b8968bac9af89"
+    },
+    {
+      "path": "91-after-valid-cold.tar",
+      "bytes": 247808,
+      "sha256": "bd7ec52e92c4576581b1683a7524ca0bd1df4e8e2a806e7702e0311f2b3d3db5"
+    },
+    {
+      "path": "94-valid-cold-open-storage.tar",
+      "bytes": 247808,
+      "sha256": "bd7ec52e92c4576581b1683a7524ca0bd1df4e8e2a806e7702e0311f2b3d3db5"
+    },
+    {
+      "path": "98-final-stopped-storage.tar",
+      "bytes": 247808,
+      "sha256": "b598168c6c3dafae6ed4842bd09b49621428a7dd8e6dca57c0f02e4f87fc9a5b"
+    },
+    {
+      "path": "117-playing-jump-storage.tar",
+      "bytes": 246272,
+      "sha256": "8fc91b45fe5d40b71b5b92bacfffe5bd413a1b47591404f508998994ed1ea891"
+    },
+    {
+      "path": "121-followup-final-storage.tar",
+      "bytes": 246272,
+      "sha256": "94b9d5429afd34bae4c9d76fc834727c2c2c15969c3dbf7708a99f46431d2ba2"
+    },
+    {
+      "path": "native.py",
+      "bytes": 2609,
+      "sha256": "f960daca9af52838ce098e1bad4ba090b1ad3d4f7aab863c48fb04aae87ff4b8"
+    },
+    {
+      "path": "picker.py",
+      "bytes": 1061,
+      "sha256": "6f73f2266f5b2cbf5e342076b018fb9a551d28ab6220db388d7de2f8d950bbe8"
+    },
+    {
+      "path": "seed-old-progress.py",
+      "bytes": 2569,
+      "sha256": "e621f3efcf8075d9bfafc3cb0035b96546ee30381d93b7344daf5b45aba191e3"
+    },
+    {
+      "path": "play-protected-progress.py",
+      "bytes": 1638,
+      "sha256": "92bc0ae6f0696bf95177d55a3df25688a201002d41fcbbee5301f382817b38dd"
+    },
+    {
+      "path": "cold-start-only.py",
+      "bytes": 2665,
+      "sha256": "fceb28b8106bd98e220909865663091ebd5eb30d3f1dd89b9d8d8ed050563d41"
+    },
+    {
+      "path": "import-broken.py",
+      "bytes": 1066,
+      "sha256": "06ec0ee3412fd4435bd340c1346bb1515ec0b46008120006ef3007f0dd53b0f8"
+    },
+    {
+      "path": "select-seekable.py",
+      "bytes": 1481,
+      "sha256": "717735ddc534d925efd906d87c92cfc07ec72deae90fe0fb34469cc5c59a1519"
+    },
+    {
+      "path": "playing-chapter-jump.py",
+      "bytes": 2121,
+      "sha256": "9aa0c13806e10ee0f81c131d643362da7fda798f93f690ddbd8530a161012bc2"
+    },
+    {
+      "path": "cold-valid-track.py",
+      "bytes": 2615,
+      "sha256": "faea69a774bb6ac3b4d03bfb86f3b0279896925cf50691e431e7c658c09bb2dc"
+    },
+    {
+      "path": "cleanup.py",
+      "bytes": 2720,
+      "sha256": "9d374d4890a066917788490067cd4a30bfcf4332fe2f259ddf452185d8a1848b"
+    },
+    {
+      "path": "restore-followup.py",
+      "bytes": 1838,
+      "sha256": "a75af7f2e32fbb17b30f655f0c5c979d7b42e492ca48d43e8a9f0dee63ece7b8"
+    },
+    {
+      "path": "playing-backward-chapter.py",
+      "bytes": 2220,
+      "sha256": "0df8f566324ea16d27e44a6337eaaf96a444d46bfeedea65a9560d2250adedd1"
+    },
+    {
+      "path": "cleanup-followup.py",
+      "bytes": 2267,
+      "sha256": "32c6ab64ab087a9b0893fd47f5c1b8e877042afc38fbadf9ca6d1aa5e4942c3f"
+    }
+  ]
+}

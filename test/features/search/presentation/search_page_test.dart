@@ -6,6 +6,9 @@ import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
+import 'package:fbooks/application/opds/opds_catalog.dart';
+import 'package:fbooks/application/opds/opds_catalog_request.dart';
+import 'package:fbooks/features/opds/presentation/opds_catalog_page.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/features/search/presentation/search_page.dart';
@@ -30,7 +33,9 @@ void main() {
   late FakeSourceCatalog catalog;
   late MemorySearchScope scope;
   late MemorySearchHistory history;
+  final openedCatalogs = <OpdsCatalogRequest>[];
   setUp(() {
+    openedCatalogs.clear();
     publications = MemoryMansouPublications();
     catalog = FakeSourceCatalog();
     scope = MemorySearchScope();
@@ -51,9 +56,19 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          librarySourcesProvider.overrideWith((ref) async => [source]),
+          librarySourcesProvider.overrideWith(
+            (ref) async => [onlySource ?? source],
+          ),
           publicationRepositoryProvider.overrideWithValue(publications),
           sourceCatalogProvider.overrideWithValue(catalog),
+          opdsCatalogProvider.overrideWith((ref, request) async {
+            openedCatalogs.add(request);
+            return const OpdsCatalog(
+              title: 'Matched directory',
+              publications: [],
+              navigation: [],
+            );
+          }),
           searchScopeRepositoryProvider.overrideWithValue(scope),
           searchHistoryRepositoryProvider.overrideWithValue(history),
         ],
@@ -81,6 +96,84 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
   }
+
+  final opds = LibrarySource(
+    id: 'protected-opds',
+    kind: LibrarySourceKind.opds,
+    name: 'Protected catalog',
+    endpoint: Uri.parse(
+      'https://catalog.test/api/opds/__fbooks_opds_secret_0__',
+    ),
+  );
+  final firstNavigation = OpdsNavigationLink(
+    title: 'Complex reading',
+    href: Uri.parse('${opds.endpoint}/series/1'),
+  );
+  for (final width in [390.0, 834.0, 1280.0]) {
+    testWidgets(
+      'OPDS directory results open their credential-owning catalog at $width',
+      (tester) async {
+        catalog.onSearch = (request, _) => Stream.value(
+          CatalogSearchGroup(
+            id: opds.id,
+            source: opds,
+            label: opds.name,
+            navigation: [firstNavigation],
+          ),
+        );
+        await pump(tester, width: width, onlySource: opds);
+        await submit(tester, 'Complex');
+        await tester.pumpAndSettle();
+        expect(find.text('Complex reading'), findsOneWidget);
+        expect(find.text('没有找到相关作品'), findsNothing);
+        await tester.tap(find.text('Complex reading'));
+        await tester.pumpAndSettle();
+        expect(find.byType(OpdsCatalogPage), findsOneWidget);
+        expect(openedCatalogs.single.sourceId, opds.id);
+        expect(openedCatalogs.single.endpoint, firstNavigation.href);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+  testWidgets(
+    'OPDS directory pagination preserves results on failure and deduplicates retry',
+    (tester) async {
+      var fail = true;
+      catalog.onSearch = (request, _) async* {
+        if (request.next != null && fail) {
+          fail = false;
+          throw StateError('temporary remote failure');
+        }
+        yield CatalogSearchGroup(
+          id: opds.id,
+          source: opds,
+          label: opds.name,
+          navigation: [
+            firstNavigation,
+            if (request.next != null)
+              OpdsNavigationLink(
+                title: 'Second directory',
+                href: Uri.parse('${opds.endpoint}/series/2'),
+              ),
+          ],
+          next: request.next == null ? 'page-two' : null,
+        );
+      };
+      await pump(tester, onlySource: opds);
+      await submit(tester, 'Complex');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, '加载更多'));
+      await tester.pumpAndSettle();
+      expect(find.text('Complex reading'), findsOneWidget);
+      expect(find.text('此书源请求失败，可以重试'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, '重试'));
+      await tester.pumpAndSettle();
+      expect(catalog.requests.last.next, 'page-two');
+      expect(find.text('Complex reading'), findsOneWidget);
+      expect(find.text('Second directory'), findsOneWidget);
+      expect(find.text('没有找到相关作品'), findsNothing);
+    },
+  );
 
   testWidgets(
     'an unavailable single-source choice does not silently search all sources',

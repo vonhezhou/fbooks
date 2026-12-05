@@ -1,0 +1,403 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_emulator_contract",
+  "scope": "Android 独立模拟器：单份备份系统交接、取消、损坏输入拒绝、独立空库恢复及三书冷续读",
+  "environment": {
+    "serial": "emulator-5560",
+    "avd": "FbooksShareAcceptance20261204",
+    "api": 36,
+    "abi": "arm64-v8a",
+    "physicalDeviceUsed": false,
+    "sourcePackage": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "targetPackage": "com.github.vonhezhou.fbooks.backupRestoreAcceptance20261204",
+    "receiverPackage": "com.fbooks.acceptance.sharereceiver20261204"
+  },
+  "verificationPlan": {
+    "unit": "无产品变化，沿用已通过的5481项全量与静态分析，不重复执行。",
+    "realContract": "正式界面真实Chooser交接单份ZIP；取消、截断ZIP拒绝与有效ZIP经系统本机存储选择；独立空库合并、冷启和三书续读。",
+    "excluded": "连续备份延迟读取、物理真机、第三方云盘、字体/音频/非空设置、完整无障碍与布局矩阵另验。"
+  },
+  "backup": {
+    "books": 3,
+    "packagedFiles": 4,
+    "exportTables": 10,
+    "schema": 14,
+    "bytes": 5478,
+    "actualReceivedZIP": "/private/tmp/fbooks-backup-android-emulator-20261204/29-received-backup.zip",
+    "sha256": "797a03c3139fd2171e650ca1dd29a98c2bf881c5f233f11a7c23f665c88407a9",
+    "receiverSequence": 7,
+    "readAfterCallbackAtLeastMs": 30000,
+    "consecutiveBackupSharesVerified": false
+  },
+  "limitationsAndFailures": [
+    {
+      "classification": "量具就绪失败",
+      "detail": "短标签Backup and restore未匹配合并语义，5秒内未发输入；改完整标签后首次有效进入。"
+    },
+    {
+      "classification": "系统提供方路径未通过，根因未定",
+      "detail": "Downloads提供方自制目录显示No items，实际文件存在且SHA已核；改本机存储根→Download→自制目录才实际选择。未放宽ZIP过滤或权限，原失败保留。"
+    },
+    {
+      "classification": "量具目录就绪失败",
+      "detail": "坏ZIP预置后的即时目录断言失败，原选择未发；稳定本机存储路径后首次选择截断ZIP。"
+    },
+    {
+      "classification": "范围限制",
+      "detail": "仅一份待接收备份通过，不能推定连续备份生命周期正确；真机C整项未完成。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/14-backup-cancel-contract.json",
+      "sha256": "414be64de4abc21e7b7fa6ec7e005bc0ee528bb0c0f3df2acab71a41cb9d60a0",
+      "result": {
+        "formalSystemChooserCancelled": true,
+        "defaultIncludesBookFiles": true,
+        "backupOriginalStagingRemoved": true,
+        "all12TablesExact": true,
+        "archiveZIP_CRC": "ok",
+        "threeBooks": 3
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/15-backup-content-contract.json",
+      "sha256": "5211cef14a36afe2879f01c35693774f3700af6d9e996cfe900be8f78f34972b",
+      "result": {
+        "normalizedAll10ExportTablesExact": true,
+        "normalization": "Drift camelCase keys -> SQL snake_case, DateTime epoch ms -> SQL seconds",
+        "all4PayloadsByteExact": [
+          {
+            "digest": "6ffd5ac684f5c8dbc0731ff1781990c9512242776dd5d47b8de5331ab016bda9",
+            "size": 998,
+            "originalArchiveMember": "files/fbooks/library/b0bf3df3-2f02-497d-b49f-2a842c054233.md"
+          },
+          {
+            "digest": "c5c142cc987e94b4fbb84906fa15150365867e6d3f8c984b67344ee21bda2a82",
+            "size": 1333,
+            "originalArchiveMember": "files/fbooks/library/cb7d8d85-d527-4e23-b9c9-f9b48351ab27.html"
+          },
+          {
+            "digest": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85",
+            "size": 731,
+            "originalArchiveMember": "files/fbooks/library/a69a93c7-f1fc-409e-8ea9-cf6533b93a7d.cbz"
+          },
+          {
+            "digest": "613f6ccf4e86cabb5edf6f0f5bcd0072e81547d0dfce249a99b39e197c9071e8",
+            "size": 840,
+            "originalArchiveMember": "files/fbooks/library/7686cf91-698a-47ab-bc03-f2e0fd3e5445.png"
+          }
+        ],
+        "zipCRC": "ok",
+        "threeBooks": 3,
+        "missingFiles": 0,
+        "schema": 14,
+        "original12TablesUnaffected": true,
+        "cancelledArchiveInspectedButNotCountedAsSuccessfulHandoff": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/22-backup-handoff-contract.json",
+      "sha256": "b73156c7d7433f3d7935d34aafcee7ac460ac3e2f4608405992557e18a22cb4b",
+      "result": {
+        "sequence": 7,
+        "receivedButNotRead": true,
+        "actualReadGrantServiceHeld": true,
+        "sourceCallbackComplete": true,
+        "callbackVerifiedElapsedMs": 2343700,
+        "sourceOriginalBackupStagingRemoved": true,
+        "providerCopy": {
+          "path": "cache/share_plus/fbooks-backup-2026-12-04T12-36-54.965105Z.zip",
+          "bytes": 5478,
+          "sha256": "797a03c3139fd2171e650ca1dd29a98c2bf881c5f233f11a7c23f665c88407a9"
+        },
+        "all12TablesExact": true,
+        "nativePanelLabels": [
+          "Backup and restore",
+          "Close",
+          "Export backup",
+          "Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.",
+          "Include available local book files",
+          "Export to a folder or system share sheet",
+          "Restore from backup",
+          "Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.",
+          "Choose and validate a backup",
+          "Backup handed to the system share sheet."
+        ]
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/30-backup-system-contract.json",
+      "sha256": "bc6ab5fc96c83e33bf26cbe7fc864b97e9f2cc43069c80e43976d37bc95320c0",
+      "result": {
+        "senderOldPID": "5059",
+        "senderNewPID": "6804",
+        "sourceDeathConfirmedBeforeRestart": true,
+        "actualSystemRecipientReadAfterCallbackAtLeastMs": 30000,
+        "readResult": {
+          "sequence": 7,
+          "readStartedElapsedMs": 2517176,
+          "delayMs": 175142,
+          "receiverPID": 6588,
+          "grantedRead": true,
+          "bytes": 5478,
+          "sha256": "797a03c3139fd2171e650ca1dd29a98c2bf881c5f233f11a7c23f665c88407a9",
+          "status": "read_success",
+          "readFinishedElapsedMs": 2517198
+        },
+        "receivedArchiveSHA256Exact": true,
+        "ZIP_CRC": "ok",
+        "all10ExportTablesAnd4PayloadsMatchPriorSourceValidation": true,
+        "all12SourceTablesExact": true,
+        "sourceOriginalDiscardedButCurrentProviderCopyReadable": true,
+        "onlyOnePendingBackupShareNoConsecutiveBackupClaim": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/target/10-cancel-contract.json",
+      "sha256": "c56500cc0e14e23576333896e0d3b8e53c0c6e6349de4a5d2e76a54016d91c3e",
+      "result": {
+        "systemFilePickerCancelled": true,
+        "all12EmptyTablesExact": true,
+        "noRestorePlanApplied": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/target/20-invalid-contract.json",
+      "sha256": "04414e53c68a3da3eee904423d302a8d28a2c69f593ac6e72c5005214674b82d",
+      "result": {
+        "actualSystemSelected128ByteTruncatedArchive": true,
+        "all12EmptyTablesExact": true,
+        "noRestoreApplied": true,
+        "localInternalStorageProviderUsed": true,
+        "downloadsProviderDidNotExposeADBFixtures": true,
+        "actualLabels": [
+          "Backup and restore",
+          "Close",
+          "Export backup",
+          "Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.",
+          "Include available local book files",
+          "Export to a folder or system share sheet",
+          "Restore from backup",
+          "Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.",
+          "Choose and validate a backup",
+          "Backup operation failed. FormatException: Backup manifest missing or too large"
+        ]
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/target/24-preview-contract.json",
+      "sha256": "2eaa8157f71b7f4a7e914195b30fd8917e92bc80cef958900812f6cdb21f9d35",
+      "result": {
+        "actualReceivedZIPSelectedViaSystemFiles": true,
+        "all12TablesStillEmptyBeforeMerge": true,
+        "labels": [
+          "Backup and restore",
+          "Close",
+          "Export backup",
+          "Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.",
+          "Include available local book files",
+          "Export to a folder or system share sheet",
+          "Restore from backup",
+          "Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.",
+          "Choose and validate a backup",
+          "3 books · 0 bookmarks · 0 annotations\n4 packaged files · 0 unpackaged or unavailable files",
+          "Books without packaged files retain source hints. Relink them using Repair in the library.",
+          "Merge and restore"
+        ]
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/target/27-restore-ui-contract.json",
+      "sha256": "5da63166e5def1ccd6adf5fe3ae03a7bb6b8cdd346ab6f9053e1c1a5af36d5b4",
+      "result": {
+        "selectedActualReceivedBackup": true,
+        "addedBooks": 3,
+        "keptBooks": 0,
+        "noPendingRestoreJournal": true,
+        "actualLabels": [
+          "Backup and restore",
+          "Close",
+          "Export backup",
+          "Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.",
+          "Include available local book files",
+          "Export to a folder or system share sheet",
+          "Restore from backup",
+          "Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.",
+          "Choose and validate a backup",
+          "Added 3 books and kept 0 local books."
+        ]
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/target/28-restore-data-contract.json",
+      "sha256": "d335e951a0aaf707ea064907f2b94c47c668c772087dbd379d3fba79154ea8d1",
+      "result": {
+        "all11OtherTablesExact": [
+          "stored_library_sources",
+          "stored_publications",
+          "stored_reading_progresses",
+          "stored_reading_bookmarks",
+          "stored_reading_annotations",
+          "stored_book_collections",
+          "stored_collection_publications",
+          "stored_backup_restores",
+          "stored_reading_sessions",
+          "stored_reading_statistics_states",
+          "stored_audio_tracks"
+        ],
+        "original8AssetIDsAndAllNonLocationFieldsExact": true,
+        "fourPayloadsRelocatedInsideIndependentTarget": [
+          {
+            "assetID": "b0bf3df3-2f02-497d-b49f-2a842c054233",
+            "targetPath": "files/fbooks/backup-restores/fbbb43c7-a641-42c6-97d0-15e7cbc84b0b/library/d70283c3-2f75-451e-a225-0b658392e803/b0bf3df3-2f02-497d-b49f-2a842c054233.md",
+            "sha256": "6ffd5ac684f5c8dbc0731ff1781990c9512242776dd5d47b8de5331ab016bda9",
+            "bytes": 998
+          },
+          {
+            "assetID": "cb7d8d85-d527-4e23-b9c9-f9b48351ab27",
+            "targetPath": "files/fbooks/backup-restores/fbbb43c7-a641-42c6-97d0-15e7cbc84b0b/library/e69e15ac-ac6c-4e8c-9cc1-b3425b2bcb58/cb7d8d85-d527-4e23-b9c9-f9b48351ab27.html",
+            "sha256": "c5c142cc987e94b4fbb84906fa15150365867e6d3f8c984b67344ee21bda2a82",
+            "bytes": 1333
+          },
+          {
+            "assetID": "a69a93c7-f1fc-409e-8ea9-cf6533b93a7d",
+            "targetPath": "files/fbooks/backup-restores/fbbb43c7-a641-42c6-97d0-15e7cbc84b0b/library/bfe8411d-382e-46d0-ac92-3aede19d4094/a69a93c7-f1fc-409e-8ea9-cf6533b93a7d.cbz",
+            "sha256": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85",
+            "bytes": 731
+          },
+          {
+            "assetID": "7686cf91-698a-47ab-bc03-f2e0fd3e5445",
+            "targetPath": "files/fbooks/backup-restores/fbbb43c7-a641-42c6-97d0-15e7cbc84b0b/library/ef7d38de-dc54-42f9-9535-ac43e6761544/7686cf91-698a-47ab-bc03-f2e0fd3e5445.png",
+            "sha256": "613f6ccf4e86cabb5edf6f0f5bcd0072e81547d0dfce249a99b39e197c9071e8",
+            "bytes": 840
+          }
+        ],
+        "extra3ImportedSourceHintsOnly": true,
+        "oldReadableLocationsRetainedAsHints": true,
+        "foreignKeyCheck": "ok",
+        "noSourceAppDataClear": true,
+        "settingsExpected": {}
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/target/36-target-cold-contract.json",
+      "sha256": "0a4dcd0be9868ed14469c88264d39ba3abbbf88351c76f08649f78c0d350eaf4",
+      "result": {
+        "oldPID": "7052",
+        "newPID": "8674",
+        "UID": "10215",
+        "actualTargetDeathConfirmed": true,
+        "all12TargetTablesExact": true,
+        "fourRelocatedPayloadsSHAExact": true,
+        "threeNativeBookCardsVisible": true,
+        "sourceLibraryNotCleared": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/target/52-restored-reader-contracts.json",
+      "sha256": "df1d286b8d7656841f719ef5d7fa5bdcb98203f1e87913cfef93749aadecf607",
+      "result": [
+        {
+          "publicationID": "87d708bc-32c6-4faf-9d59-ee553b86b286",
+          "title": "AndroidShareAcceptance",
+          "bodyOrComicPage2Visible": true,
+          "fullLocatorAndProgressionExact": true,
+          "progressAtOpen": {
+            "publication_id": "87d708bc-32c6-4faf-9d59-ee553b86b286",
+            "locator_type": "comic-fingerprint",
+            "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"ae5e9d32823037fe0ae262a1e0b9a34a5e4ab77c366aa0306d601b8859bdb4af\",\"fingerprint\":\"zip-crc32-v1:3374799907:839\"}",
+            "progression": 0.6666666666666666,
+            "updated_at": 1796381116
+          },
+          "readerStage": "37"
+        },
+        {
+          "publicationID": "480cb87e-3550-4b2f-9bb3-bfe8ed9c0e2b",
+          "title": "HTML SAF Acceptance",
+          "bodyOrComicPage2Visible": true,
+          "fullLocatorAndProgressionExact": true,
+          "progressAtOpen": {
+            "publication_id": "480cb87e-3550-4b2f-9bb3-bfe8ed9c0e2b",
+            "locator_type": "text-range",
+            "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"html:second.html\",\"version\":1,\"key\":\"html:second.html\",\"revision\":\"76-3697c581-845826fb\",\"start\":0,\"end\":0}",
+            "progression": 1.0,
+            "updated_at": 1796381016
+          },
+          "readerStage": "42"
+        },
+        {
+          "publicationID": "97f1ebf0-27a9-4cb7-b8bc-61c13e0669ee",
+          "title": "SAF Markdown Acceptance",
+          "bodyOrComicPage2Visible": true,
+          "fullLocatorAndProgressionExact": true,
+          "progressAtOpen": {
+            "publication_id": "97f1ebf0-27a9-4cb7-b8bc-61c13e0669ee",
+            "locator_type": "text-range",
+            "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"markdown:second.md\",\"version\":1,\"key\":\"markdown:second.md\",\"revision\":\"70-5630bfc7-83723379\",\"start\":0,\"end\":0}",
+            "progression": 1.0,
+            "updated_at": 1796380602
+          },
+          "readerStage": "47"
+        }
+      ]
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/target/54-historical-session-contract.json",
+      "sha256": "26fb840407dfb51b5d9aa4c4dfbd477d0b6c5389b729e0c9899e88104dc615e8",
+      "result": {
+        "historicalCount": 9,
+        "afterReadingCount": 11,
+        "historicalRowsPreserved": true,
+        "newSessionCount": 2
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/33-source-preservation-contract.json",
+      "sha256": "6fd2d71e557fe3b8ce42846d9b2b71429a6a9a472ef2cda08cd1a4f84a249781",
+      "result": {
+        "all12SourceTablesExactThroughoutTargetRestoreAndThreeReaderChecks": true,
+        "sourcePackageNeverClearedOrUninstalled": true,
+        "receiver7ActualOutputArchived": true,
+        "ownGrantHolderStoppedAfterReadComplete": true,
+        "threeOwnPackagesKeptForFurtherEmulatorChecks": true,
+        "physicalDeviceNotUsed": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-backup-android-emulator-20261204/34-source-artifact-audit.json",
+      "sha256": "70e15f589c53fa498c46cf4c7b88270c0c60f819718ab02197d8fbe4a0590381",
+      "result": {
+        "productInputsExactInRootAndTarget": 548,
+        "nativeInputsExactInRoot": 18,
+        "nativeCodeAndResourcesMatchTargetExceptIsolatedManifestLabel": true,
+        "newTargetApplicationIDAndLabelOnlyInTemporaryHost": true,
+        "sourceFormalMainAPK": "a91ebcbb7c95da89d3f4eb0c33b0af8903e47491040d13bf00927a7fc1137d56",
+        "targetArtifact": {
+          "path": "/private/tmp/fbooks-backup-android-emulator-20261204/restore-project/build/app/outputs/flutter-apk/app-debug.apk",
+          "bytes": 133247057,
+          "sha256": "65625ad097b3c10f9fd93c4507ddaa60523e4c9be8a6807610e2b6733231e6b1",
+          "package": "com.github.vonhezhou.fbooks.backupRestoreAcceptance20261204",
+          "formalMain": true,
+          "productAndNativeCodeSameAsSource": true
+        },
+        "newProductChanges": false,
+        "noDependencyOrSchemaChange": true,
+        "existing5481BaselineNotRerunForUnchangedProduct": true
+      }
+    }
+  ],
+  "state": {
+    "sourceNeverClearedOrUninstalled": true,
+    "source12TablesPreserved": true,
+    "receiverServiceStopped": true,
+    "threeOwnPackagesAndDedicatedAVDKeptForNextChecks": true
+  },
+  "documentationAssessment": "同步已授权报告、清单与roadmap，现有lessons已覆盖边界，无需新技能。architecture分享更新仍等额外授权。",
+  "productChanges": false,
+  "commitOrPush": false,
+  "followup": {
+    "report": "backup-consecutive-share-android-emulator-20261204.json",
+    "result": "后续独立场景已复现并修复连续备份副本失效；不追认本单份验收已覆盖双分享。"
+  }
+}

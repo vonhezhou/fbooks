@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-03",
+  "status": "passed_scoped_physical_directory_search_and_cold_authentication",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-navigation-followup-20261203",
+  "scope": "用户确认已解锁并刚开启UI自动化后，接续iPhone12正式main独立Release；不使用XR。",
+  "verificationPlan": {
+    "unit": "无产品改动，548输入及公共509项匹配既有5469基线，不重跑全量。",
+    "realNative": "配置一次、目录型搜索、目录内详情、终止后冷认证；不重复下载已有验收EPUB。",
+    "errorContract": "复用既有真实无效密钥401契约；上轮驱动初始化失败完整保留。"
+  },
+  "artifact": {
+    "bundle": "com.github.vonhezhou.fbooks.opdsSearchPhysical20261203",
+    "formalMain": true,
+    "release": true,
+    "productInputsMatched": 548,
+    "commonInputsMatching5469": 509,
+    "localSignedFilesMatched": 160,
+    "installedBundleIndependentlyCompared": false
+  },
+  "native": {
+    "configurationInputsOnce": true,
+    "credentialReadbackExact": true,
+    "screenshotsDuringCredentialInput": false,
+    "searchQuery": "Complex",
+    "querySubmittedOnce": true,
+    "navigationResult": "Complex reading",
+    "navigationOpened": true,
+    "directoryTitle": "Complex reading - Storyline",
+    "bookOpened": "⭘ Complex reading - Complex reading",
+    "detailVisible": [
+      "出版物详情",
+      "加入书库",
+      "下载到本机",
+      "File Type: epub+zip - 269 KB"
+    ],
+    "downloadRequested": false
+  },
+  "cold": {
+    "pidBefore": 7578,
+    "pidBeforeEvidence": "original start-session stdout",
+    "pidAfter": 7584,
+    "sourceConfiguredOnce": true,
+    "noCredentialReentry": true,
+    "authenticatedCatalogVisible": true,
+    "tableCountsBefore": {
+      "stored_library_sources": 1,
+      "stored_publications": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_annotations": 0,
+      "stored_publication_assets": 0,
+      "stored_book_collections": 0,
+      "stored_collection_publications": 0,
+      "stored_backup_restores": 0,
+      "stored_reading_sessions": 0,
+      "stored_reading_statistics_states": 0,
+      "stored_audio_tracks": 0
+    },
+    "tableCountsAfter": {
+      "stored_library_sources": 1,
+      "stored_publications": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_annotations": 0,
+      "stored_publication_assets": 0,
+      "stored_book_collections": 0,
+      "stored_collection_publications": 0,
+      "stored_backup_restores": 0,
+      "stored_reading_sessions": 0,
+      "stored_reading_statistics_states": 0,
+      "stored_audio_tracks": 0
+    },
+    "fullURLAndSecretValuesAbsent": true,
+    "hostnameRetainedInEndpointByDesign": true,
+    "initialProbeFailure": "overbroad privacy assertion treated non-secret endpoint hostname as forbidden; same snapshots reassessed without replaying cold launch"
+  },
+  "cleanup": {
+    "driverTerminalExit": 75,
+    "driverInterruptedAfterValidation": true,
+    "ownedProcessesAbsent": true,
+    "ownedPackagesUninstalled": true,
+    "originalFbooksAppMetadataExact": true,
+    "voiceOver18ptPackageRetained": true,
+    "productInputsMatched": 548,
+    "signedFilesMatched": 160,
+    "USBTerminationRequested": 1198,
+    "XRUsed": false,
+    "AndroidInstallRetried": false,
+    "originalUserLibraryBytesRead": false
+  },
+  "limitations": [
+    "仅限定真实目录搜索与冷认证，不代表手机全部验收矩阵。",
+    "安装后包字节未独立拉取比较；本地签名包160文件与548输入保持。",
+    "原始主机名允许存在来源endpoint；完整私密URL和密钥不进入数据库。"
+  ],
+  "retainedFailures": [
+    {
+      "case": "上轮WDA启用automation mode超时/exit65",
+      "classification": "环境前置；本轮用户明确改变UI自动化开关后重新开始",
+      "report": "opds-navigation-ios-physical-pending-20261203.json"
+    },
+    {
+      "case": "当前沙箱CoreDevice初始化超时、回环socket PermissionError",
+      "classification": "量具访问权限",
+      "resolution": "核实未安装/未创建会话后授权访问服务；原驱动未重启。"
+    },
+    {
+      "case": "冷启动末尾隐私断言将主机名也视为密钥",
+      "classification": "量具断言错误",
+      "resolution": "分别核对完整URL/密钥和非秘密主机名，只重读同次快照，冷启动未重放。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "signed-manifest.json",
+      "bytes": 23688,
+      "sha256": "d078914f1650b8057b732bb1ad8ef23c0fbe7f6e5f384a652d15bdaa6fba93c4"
+    },
+    {
+      "path": "19-private-input-contract.json",
+      "bytes": 82,
+      "sha256": "e83e0663592be4cb688d0179b99c763676b8ae658031e5e8c732ba60b749aa03"
+    },
+    {
+      "path": "33-result-nodes.json",
+      "bytes": 23495,
+      "sha256": "a4fc02346c98628e48f291bfc0c263e8361875de0d26fe7d1928b2af3fa3c2a2"
+    },
+    {
+      "path": "35-directory-nodes.json",
+      "bytes": 9804,
+      "sha256": "2867309cb4181543f0cb5db15b946143c9a34454ee5c8cb204d874826b734451"
+    },
+    {
+      "path": "37-book-details-nodes.json",
+      "bytes": 7092,
+      "sha256": "d468166e9b99a8b0dc21e7afa05c54ecb783fdd9941d0e9cb02ba48fae790e85"
+    },
+    {
+      "path": "cold-result.json",
+      "bytes": 8890,
+      "sha256": "db5e309ab4b6b2fe831a5d3d902e14eec2d6011f23b7d9dce9e2cf802e921753"
+    },
+    {
+      "path": "cleanup-result.json",
+      "bytes": 413,
+      "sha256": "db0e1bf21377b244ea50fc87da85c4a1dac6cfb54e86af747dc6fd1b6e499705"
+    },
+    {
+      "path": "wda-exit.json",
+      "bytes": 16,
+      "sha256": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+    }
+  ]
+}

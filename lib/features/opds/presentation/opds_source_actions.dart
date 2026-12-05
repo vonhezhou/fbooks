@@ -1,6 +1,7 @@
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/opds/opds_credentials.dart';
+import 'package:fbooks/application/opds/opds_url_credentials.dart';
 import 'package:fbooks/application/opds/opds_source_manager.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -72,7 +73,7 @@ class _OpdsSourceEditor extends ConsumerStatefulWidget {
 
 class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
   late final _endpoint = TextEditingController(
-    text: widget.source?.endpoint.toString(),
+    text: OpdsUrlCredentials.displayEndpoint(widget.source?.endpoint),
   );
   final _username = TextEditingController();
   final _password = TextEditingController();
@@ -81,6 +82,7 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
   bool _saving = false;
   bool _credentialsLoaded = false;
   String? _error;
+  OpdsUrlCredentials? _urlCredentials;
 
   @override
   void initState() {
@@ -102,6 +104,7 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
           .read(opdsCredentialsRepositoryProvider)
           .load(widget.source!.id);
       if (!mounted) return;
+      _urlCredentials = credentials?.url;
       _username.text = credentials?.username ?? '';
       _password.text = credentials?.password ?? '';
       setState(() {
@@ -131,10 +134,18 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
   Future<void> _save() async {
     if (_saving || _loading || !_credentialsLoaded) return;
     final l10n = AppLocalizations.of(context);
-    final endpoint = Uri.tryParse(_endpoint.text.trim());
+    final endpointText = _endpoint.text.trim();
+    final unchanged =
+        widget.source != null &&
+        endpointText ==
+            OpdsUrlCredentials.displayEndpoint(widget.source!.endpoint);
+    final endpoint = unchanged
+        ? widget.source!.endpoint
+        : Uri.tryParse(endpointText);
     final username = _username.text.trim();
     final password = _password.text;
-    if (endpoint == null ||
+    if ((!unchanged && endpointText.contains(OpdsUrlCredentials.displayMask)) ||
+        endpoint == null ||
         !endpoint.hasAuthority ||
         endpoint.host.isEmpty ||
         endpoint.userInfo.isNotEmpty ||
@@ -159,19 +170,31 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
       endpoint: endpoint,
     );
     try {
-      await ref
+      final saved = await ref
           .read(opdsSourceManagerProvider)
           .save(
             source,
-            username.isEmpty
+            username.isEmpty && _urlCredentials == null
                 ? null
-                : OpdsCredentials(username: username, password: password),
+                : OpdsCredentials(
+                    username: username,
+                    password: password,
+                    url:
+                        unchanged ||
+                            endpoint.origin ==
+                                    widget.source?.endpoint?.origin &&
+                                endpoint.toString().contains(
+                                  OpdsUrlCredentials.marker,
+                                )
+                        ? _urlCredentials
+                        : null,
+                  ),
             creating: widget.source == null,
           );
       ref.invalidate(librarySourcesProvider);
       ref.invalidate(opdsCatalogProvider);
       ref.invalidate(sourceCoverHeadersProvider);
-      if (mounted) Navigator.pop(context, source);
+      if (mounted) Navigator.pop(context, saved);
     } catch (error) {
       if (mounted) {
         setState(() {

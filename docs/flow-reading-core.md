@@ -214,6 +214,14 @@ EPUB 栈，项目保留 `html 0.15.6`、`xml 6.6.1` overrides，根入口的 XML
 其他测试使用自生成 MOBI6 容器，完整字体样本仅在仓库外用于本机验收。
 [上游样本](https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/mobi/alice-kf8.azw3)
 
+[2026-12-01 KF8资源资格与真机补验](validation/kf8-full-images-ios-physical-20261201.json)
+进一步逐项比较96条PDB记录：上述目录fixture仅64..91共28条资源被置为4字节零值，
+其余68条精确相同，解析图片数为0；因此其图片占位不能作为产品丢图证据。完整原样本
+969042字节与上述SHA精确一致，可提取24GIF/2JPEG；正式转换14章与26图Flutter解码
+契约通过，iPhone12正式main独立Release的标题插图/白兔、正文分页及冷进程恢复通过。
+完整样本保留在仓库外，不将字体/图片资源补回目录fixture。全书逐图视觉与其他设备
+未由该取样覆盖；目录fixture初次中心输入失败仍保留未定因，不用完整样本成功追认。
+
 ## FB2 接入
 
 FB2 使用现有 XML 6 与 ZIP 依赖解析，支持 `.fb2`、`.fbz` 和 `.fb2.zip`。

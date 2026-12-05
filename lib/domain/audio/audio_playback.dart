@@ -60,6 +60,7 @@ class AudioPlayback {
     this.duration = Duration.zero,
     this.rate = 1,
     this.status = AudioPlaybackStatus.idle,
+    this.canSeek = true,
     this.error,
   });
   final AudioTrack? track;
@@ -69,6 +70,7 @@ class AudioPlayback {
   final Duration duration;
   final double rate;
   final AudioPlaybackStatus status;
+  final bool canSeek;
   final Object? error;
   bool get running =>
       status == AudioPlaybackStatus.playing ||
@@ -109,6 +111,7 @@ abstract interface class AudioEngine {
 abstract interface class AudioFileInspector {
   Future<Duration> inspect(Uri file);
   Future<String> revision(Uri file);
+  Future<bool> supportsSeeking(Uri file);
 }
 
 abstract interface class AudioSelectionRepository {

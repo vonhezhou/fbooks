@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-01",
+  "status": "ios_physical_local_files_handoff_contract_passed",
+  "scope": "iPhone12正式main独立Release：分享书籍CBZ及有效元数据JSON，经系统保存到独立应用Files目录；取消/交接/冷启动缓存生命周期。C整项保持未完成。",
+  "evidenceRoot": "/private/tmp/fbooks-file-share-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "package": "/private/tmp/fbooks-comic-shader-edge-fixed-ios-physical-20261201/FbooksComicShaderEdgeFixed.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "productCodeChanged": false,
+    "audits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "boundary": "独立空分享队列/钥匙串，未部署分享接收扩展；不访问原应用私有库、不发给他人、不选择云盘，不算分享接收或发布验收。"
+  },
+  "verificationPlan": {
+    "localRules": "沿用local_publication_file_exporter、platform_publication_file_actions及publication_file_menu已有取消清理、success/unknown保留、平台异常恢复与七日到期测试；产品沿用5395项基线，本轮无产品修改，不重复全量。",
+    "realContract": "系统分享真实取消、CBZ及有效元数据JSON保存到独立本机Files；真实目标文件与原件/数据库交叉核对。无远端服务。",
+    "notVerified": [
+      "Android/平板真机分享",
+      "第三方接收方在分享回调后延迟读取",
+      "七日真实时间到期",
+      "云盘/外部提供方/长期权限",
+      "本轮非CBZ格式矩阵",
+      "中文拼音逐键输入",
+      "平台success/unknown枚举独立读取",
+      "原应用私有库逐字节比较",
+      "分享接收扩展/发布签名"
+    ]
+  },
+  "fixture": {
+    "file": "ALPHA.cbz",
+    "bytes": 38561,
+    "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+    "publicationId": "d8d31213-8a85-46ee-b5ee-0aa067ce6c57",
+    "effectiveMetadata": {
+      "version": 1,
+      "title": "ALPHA",
+      "authors": [
+        "分享作者",
+        "第二作者"
+      ],
+      "format": "comicArchive",
+      "description": null,
+      "publishedAt": null,
+      "tags": [],
+      "publisher": null,
+      "language": null,
+      "identifier": null,
+      "series": null,
+      "seriesNumber": null,
+      "rating": 4
+    },
+    "authorInput": "原生value输入中文及换行，原生读回后正式保存；非拼音逐键输入验收"
+  },
+  "cancel": {
+    "all12TablesExact": true,
+    "cancelledRequestDirectoryRemoved": true,
+    "menuBusyCleared": true
+  },
+  "beforeTargetSelectionDelay": {
+    "observedDelayMs": 40461.78076171875,
+    "sameRequestAndAllFileSHA": true,
+    "boundary": "系统分享面板选Files目标前等待；不是模拟第三方目标在回调后读取"
+  },
+  "bookSave": {
+    "all12TablesExact": true,
+    "savedName": "book-ALPHA.cbz",
+    "savedBytes": 38561,
+    "savedSHA": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+    "sourceByteExact": true,
+    "selectedHandoffCacheRetained": true
+  },
+  "metadataSave": {
+    "all12TablesExact": true,
+    "effectiveMetadataExact": true,
+    "savedMetadataBytes": 305,
+    "savedMetadataSHA256": "eb73d48bf2f9d7b7041e0f852ba5c9e1c305e80a6282de853e579538d9e610b6",
+    "savedBookByteExact": true
+  },
+  "coldAndFinal": {
+    "all12TablesExact": true,
+    "oldPID": 1461,
+    "newPID": 1469,
+    "noReadingSessionsOrProgress": true,
+    "sourceDocumentsAndManagedAndSavedCBZByteExact": true,
+    "managedLocation": "file:///var/mobile/Containers/Data/Application/DAFB2F15-C2CF-4DBD-9138-3C566E90F50E/Library/Application%20Support/fbooks/library/05a9f030-349a-46be-bf90-3396029bcb73.cbz",
+    "effectiveMetadataExact": true,
+    "savedMetadataByteExact": true,
+    "bothRetainedRequestsAndMarkersByteExact": true,
+    "cancelledRequestAbsent": true,
+    "audits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ]
+  },
+  "cacheContract": {
+    "actualRoot": "Library/Caches/fbooks-publication-share",
+    "cancelledRequest": "request-kssEnC",
+    "retainedRequests": [
+      "request-YDvaRJ",
+      "request-2vg7sh"
+    ],
+    "createdMarkersByteExact": true,
+    "sevenDayExpiry": "已有规则单测，本轮不等待七日，不称真机到期通过"
+  },
+  "observationsAndLimits": [
+    {
+      "stage": "05-book-menu",
+      "classification": "原因未定",
+      "observation": "初始网格书籍操作点击后仍书库；未采输入前OS图/alert，不推定产品根因。保留原段，正式切列表后进入详情。"
+    },
+    {
+      "stage": "06-editor-label-guard.json",
+      "classification": "量具标签假设",
+      "observation": "错误编辑标签被守卫在输入前拒绝；核正式标签编辑书籍信息后继续，未重复错误输入。"
+    },
+    {
+      "stage": "16-book-save-picker",
+      "classification": "系统面板过渡",
+      "observation": "保存尚未稳定时只读等待，进入独立应用文件夹后才保存。"
+    },
+    {
+      "stage": "21-meta-save-to-files-input.json",
+      "classification": "坐标边界",
+      "observation": "分享动作bounds为popover局部坐标；使用fresh source+唯一visible原生element click，不将局部bounds当屏幕坐标。"
+    },
+    {
+      "stage": "archive-field-count",
+      "classification": "归档量具断言错误",
+      "observation": "首次归档检查误以为有效元数据有14键，实际白名单为13键；独立解析及保存文件均正确，改为核对准确字段集合，不重发分享。"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 81826,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 81784,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "processTerminalExitCodes": {
+      "usb": 0,
+      "xcode": 75
+    },
+    "xcodeExitMeaning": "按计划SIGINT清理，不称整套XCTest通过"
+  },
+  "documentationAssessment": "本轮补齐真机保存目标、取消/保留及冷保持边界，同步backlog/roadmap；现有测试与工具足够，无需新增技能。",
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-file-share-ios-physical-20261201/evidence-manifest.json",
+    "count": 482,
+    "sha256": "9a2453e6c53b7c266835666b6d57b3689b705ad453774c16e538e772a454bae1"
+  }
+}

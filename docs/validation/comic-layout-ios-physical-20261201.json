@@ -1,0 +1,959 @@
+{
+  "date": "2026-12-01",
+  "scope": "iPhone12竖屏：正式入口CBZ导入、LTR单页/RTL双页Mesh OS触摸、横向冷恢复、冷进程第4页切纵向及第5页冷恢复",
+  "result": "受控功能范围通过；无产品代码修改，C整项继续未完成",
+  "verificationPlan": {
+    "businessRules": "沿用既有回归，本轮不新增镜像测试；11/30全量5387仅为历史结果，不称本轮新执行或全部旧包字节匹配",
+    "realContract": "独立Release包正式lib/main.dart，系统文件选择器导入自制5页CBZ，WDA原生触摸、截图、SQLite/偏好/托管字节及独立ZIP指纹交叉验证",
+    "archive": "最终再次核对501项输入/160项签名包摘要、证据JSON/链接与Git差异",
+    "notVerified": [
+      "Shader",
+      "横屏/平板",
+      "系统边缘返回",
+      "双书偏移窗格",
+      "iOS翻页中间动画",
+      "性能帧P95/长期负载",
+      "物理人手手感",
+      "VoiceOver",
+      "分享功能/发布产物"
+    ]
+  },
+  "provenance": {
+    "evidenceRoot": "/private/tmp/fbooks-comic-ios-physical-20261201",
+    "device": {
+      "udid": "00008101-000110183612001E",
+      "model": "iPhone12",
+      "os": "27.2.1",
+      "logicalSize": [
+        390,
+        844
+      ],
+      "screenshotSize": [
+        1170,
+        2532
+      ]
+    },
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "entry": "lib/main.dart",
+    "buildMode": "Release",
+    "renderer": "默认Mesh，本轮未切换Shader",
+    "sourceAndPackageAudit": [
+      {
+        "manifest": "product-inputs.json",
+        "files": 501,
+        "allSHA256Exact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "files": 160,
+        "allSHA256Exact": true
+      }
+    ],
+    "sourceFilesUnchanged": true,
+    "productCodeChangedThisGroup": false,
+    "preparationReport": "comic-ios-physical-preparation-20261201.json"
+  },
+  "temporaryHostBoundary": {
+    "signing": "现有L7BGRFYW5L通配开发描述文件，含目标设备；无新账号/AppID注册",
+    "certificateSHA1": "343D05013B9818D5F65C518C82D59ECD59436BC5",
+    "build": "--release --no-pub --no-codesign后签副本，codesign --verify --deep --strict通过",
+    "isolation": {
+      "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+      "shareExtension": "built but removed from deployment",
+      "appGroup": null,
+      "team": "L7BGRFYW5L",
+      "entry": "lib/main.dart",
+      "temporaryOnly": true,
+      "shareQueue": "temporary native private ApplicationSupport empty queue",
+      "signing": "existing wildcard development profile, no new account/AppID"
+    },
+    "reason": "通配描述文件无App Group；仅临时原生宿主ShareInbox.shared改为空私有ApplicationSupport队列、移除App Group entitlement/部署分享扩展，独立钥匙串；不访问原App Group",
+    "dependencyBoundary": "enforce-lockfile报告203依赖变化后未放宽锁定或升级，复用当前已解析package_config及现有生成SwiftPM装配；非独立干净依赖解析验证"
+  },
+  "nativeInput": {
+    "driver": "预装WebDriverAgentRunner，Xcode test-without-building启动，appium-ios-device USB转发127.0.0.1:18126至设备8100",
+    "guard": "每次输入核对独立前台bundle与未锁屏",
+    "kind": "W3C touch down/pause/move/up；非人工手指，未采应用内pointer-ID轨迹",
+    "import": "添加书籍→本地文件→浏览→独立Fbooks Comic Physical目录→选择comic-physical.cbz→实际打开→书库卡片进入阅读器",
+    "horizontalGestures": [
+      {
+        "from": [
+          330,
+          420
+        ],
+        "to": [
+          70,
+          420
+        ],
+        "durationMs": 700,
+        "result": "LTR第2页"
+      },
+      {
+        "from": [
+          70,
+          420
+        ],
+        "to": [
+          330,
+          420
+        ],
+        "durationMs": 850,
+        "result": "RTL第5页左/第4页右"
+      }
+    ],
+    "verticalGestures": [
+      {
+        "from": [
+          195,
+          300
+        ],
+        "to": [
+          195,
+          480
+        ],
+        "durationMs": 1000,
+        "result": "正文实际像素变化，仍第4页"
+      },
+      {
+        "from": [
+          195,
+          650
+        ],
+        "to": [
+          195,
+          200
+        ],
+        "durationMs": 800,
+        "result": "第5页，progression=1.0"
+      }
+    ]
+  },
+  "fixture": {
+    "bytes": 52229,
+    "sha256": "7f6bd7d17935dc76d44b8ca186394ee93dfdbffbf3b6550212e845a589105ea9",
+    "pages": "1/2/3/5为1200×1600，4为1600×900，四边彩标",
+    "bookId": "60807197-6d0b-4d56-8a0e-99191796f9fc",
+    "managedSource": {
+      "sourceSha256": "7f6bd7d17935dc76d44b8ca186394ee93dfdbffbf3b6550212e845a589105ea9",
+      "managedFile": "final-application-support/fbooks/library/7a6ef76f-6f39-4d97-a628-c4b0f5797c05.cbz",
+      "managedBytes": 52229,
+      "bytesExact": true
+    }
+  },
+  "results": {
+    "horizontal": "第1页进入，第2页LTR；设置真实选择双页/RTL后第3页左/第2页右；翻至第5页左/第4页右，保存index3/progression0.8",
+    "horizontalCold": {
+      "pids": [
+        951,
+        986
+      ],
+      "fullLocatorAndProgressionExact": true,
+      "bookRowExact": true,
+      "preferencesExact": true,
+      "sourceDocumentSHAExact": true,
+      "bodyCrop": [
+        0,
+        150,
+        1170,
+        2300
+      ],
+      "rgbExact": true,
+      "differenceBox": null
+    },
+    "verticalSwitch": "PID986从第4页选择上下滚动，异步布局稳定仍index3；横页适宽四边完整，邻页可见；关闭按钮随设置重排从354,83移至354,132，按新树关闭",
+    "verticalVisibleMovement": {
+      "crop": [
+        0,
+        150,
+        1170,
+        2300
+      ],
+      "differenceBox": [
+        0,
+        0,
+        1170,
+        2114
+      ],
+      "actualBodyChanged": true
+    },
+    "verticalCold": {
+      "pids": [
+        986,
+        990
+      ],
+      "fullLocatorAndProgressionExact": true,
+      "bookRowExact": true,
+      "preferencesExact": true,
+      "pageIndex": 4,
+      "withinPageOffsetNotStored": true
+    },
+    "verticalLimit": "仅存页号，不存页内偏移；最终第五页完整且前面第四页仍可见为视口clamp布局，不称纵向RGB精确恢复",
+    "geometry": {
+      "horizontalCases": [
+        {
+          "stage": "09-reader-open",
+          "page": 1,
+          "cell": [
+            0,
+            141,
+            1170,
+            2430
+          ],
+          "measuredBounds": [
+            0,
+            506,
+            1170,
+            2065
+          ],
+          "expectedBounds": [
+            0.0,
+            505.5,
+            1170.0,
+            2065.5
+          ],
+          "markers": {
+            "top": {
+              "bounds": [
+                0,
+                506,
+                1170,
+                528
+              ],
+              "pixels": 25740
+            },
+            "bottom": {
+              "bounds": [
+                0,
+                2043,
+                1170,
+                2065
+              ],
+              "pixels": 25740
+            },
+            "left": {
+              "bounds": [
+                0,
+                529,
+                23,
+                2042
+              ],
+              "pixels": 34799
+            },
+            "right": {
+              "bounds": [
+                1147,
+                529,
+                1170,
+                2042
+              ],
+              "pixels": 34799
+            }
+          }
+        },
+        {
+          "stage": "10-ltr-next",
+          "page": 2,
+          "cell": [
+            0,
+            141,
+            1170,
+            2430
+          ],
+          "measuredBounds": [
+            0,
+            506,
+            1170,
+            2065
+          ],
+          "expectedBounds": [
+            0.0,
+            505.5,
+            1170.0,
+            2065.5
+          ],
+          "markers": {
+            "top": {
+              "bounds": [
+                0,
+                506,
+                1170,
+                528
+              ],
+              "pixels": 25740
+            },
+            "bottom": {
+              "bounds": [
+                0,
+                2043,
+                1170,
+                2065
+              ],
+              "pixels": 25740
+            },
+            "left": {
+              "bounds": [
+                0,
+                529,
+                23,
+                2042
+              ],
+              "pixels": 34799
+            },
+            "right": {
+              "bounds": [
+                1147,
+                529,
+                1170,
+                2042
+              ],
+              "pixels": 34799
+            }
+          }
+        },
+        {
+          "stage": "13-rtl-spread",
+          "page": 3,
+          "cell": [
+            0,
+            141,
+            579,
+            2430
+          ],
+          "measuredBounds": [
+            0,
+            900,
+            579,
+            1671
+          ],
+          "expectedBounds": [
+            0.0,
+            899.5,
+            579.0,
+            1671.5
+          ],
+          "markers": {
+            "top": {
+              "bounds": [
+                0,
+                900,
+                579,
+                911
+              ],
+              "pixels": 6369
+            },
+            "bottom": {
+              "bounds": [
+                0,
+                1660,
+                579,
+                1671
+              ],
+              "pixels": 6369
+            },
+            "left": {
+              "bounds": [
+                0,
+                912,
+                11,
+                1659
+              ],
+              "pixels": 8217
+            },
+            "right": {
+              "bounds": [
+                568,
+                912,
+                579,
+                1659
+              ],
+              "pixels": 8217
+            }
+          }
+        },
+        {
+          "stage": "13-rtl-spread",
+          "page": 2,
+          "cell": [
+            591,
+            141,
+            1170,
+            2430
+          ],
+          "measuredBounds": [
+            591,
+            900,
+            1170,
+            1671
+          ],
+          "expectedBounds": [
+            591.0,
+            899.5,
+            1170.0,
+            1671.5
+          ],
+          "markers": {
+            "top": {
+              "bounds": [
+                591,
+                900,
+                1170,
+                911
+              ],
+              "pixels": 6369
+            },
+            "bottom": {
+              "bounds": [
+                591,
+                1660,
+                1170,
+                1671
+              ],
+              "pixels": 6369
+            },
+            "left": {
+              "bounds": [
+                591,
+                912,
+                602,
+                1659
+              ],
+              "pixels": 8217
+            },
+            "right": {
+              "bounds": [
+                1159,
+                912,
+                1170,
+                1659
+              ],
+              "pixels": 8217
+            }
+          }
+        },
+        {
+          "stage": "14-rtl-last",
+          "page": 5,
+          "cell": [
+            0,
+            141,
+            579,
+            2430
+          ],
+          "measuredBounds": [
+            0,
+            900,
+            579,
+            1671
+          ],
+          "expectedBounds": [
+            0.0,
+            899.5,
+            579.0,
+            1671.5
+          ],
+          "markers": {
+            "top": {
+              "bounds": [
+                0,
+                900,
+                579,
+                911
+              ],
+              "pixels": 6369
+            },
+            "bottom": {
+              "bounds": [
+                0,
+                1660,
+                579,
+                1671
+              ],
+              "pixels": 6369
+            },
+            "left": {
+              "bounds": [
+                0,
+                912,
+                11,
+                1659
+              ],
+              "pixels": 8217
+            },
+            "right": {
+              "bounds": [
+                568,
+                912,
+                579,
+                1659
+              ],
+              "pixels": 8217
+            }
+          }
+        },
+        {
+          "stage": "14-rtl-last",
+          "page": 4,
+          "cell": [
+            591,
+            141,
+            1170,
+            2430
+          ],
+          "measuredBounds": [
+            591,
+            1123,
+            1170,
+            1448
+          ],
+          "expectedBounds": [
+            591.0,
+            1122.65625,
+            1170.0,
+            1448.34375
+          ],
+          "markers": {
+            "top": {
+              "bounds": [
+                591,
+                1123,
+                1170,
+                1131
+              ],
+              "pixels": 4632
+            },
+            "bottom": {
+              "bounds": [
+                591,
+                1440,
+                1170,
+                1448
+              ],
+              "pixels": 4632
+            },
+            "left": {
+              "bounds": [
+                591,
+                1132,
+                599,
+                1439
+              ],
+              "pixels": 2456
+            },
+            "right": {
+              "bounds": [
+                1162,
+                1132,
+                1170,
+                1439
+              ],
+              "pixels": 2456
+            }
+          }
+        }
+      ],
+      "verticalLandscape": {
+        "stage": "20-vertical-stable",
+        "page": 4,
+        "cell": [
+          0,
+          219,
+          1170,
+          882
+        ],
+        "measuredBounds": [
+          0,
+          222,
+          1170,
+          879
+        ],
+        "expectedBounds": [
+          0.0,
+          221.4375,
+          1170.0,
+          879.5625
+        ],
+        "markers": {
+          "top": {
+            "bounds": [
+              0,
+              222,
+              1170,
+              239
+            ],
+            "pixels": 19890
+          },
+          "bottom": {
+            "bounds": [
+              0,
+              862,
+              1170,
+              879
+            ],
+            "pixels": 19890
+          },
+          "left": {
+            "bounds": [
+              0,
+              239,
+              17,
+              862
+            ],
+            "pixels": 10591
+          },
+          "right": {
+            "bounds": [
+              1153,
+              239,
+              1170,
+              862
+            ],
+            "pixels": 10591
+          }
+        }
+      },
+      "colorSpace": "保留iPhone截图嵌入ICC；先ImageCms转换为sRGB，再以每通道3级容差识别源图颜色",
+      "containPixelTolerance": 2,
+      "fourEdgesObservable": true,
+      "renderer": "iPhone当前默认Mesh；本轮未切Shader",
+      "safeViewport": [
+        0,
+        141,
+        1170,
+        2430
+      ],
+      "limit": "布局几何与边标可见性，非性能或物理人手手感"
+    },
+    "zipFingerprints": [
+      {
+        "stage": "10-ltr-next",
+        "pageIndex": 1,
+        "entry": "002.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "13-rtl-spread",
+        "pageIndex": 1,
+        "entry": "002.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "14-rtl-last",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "16-horizontal-reopened-library",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "17-horizontal-cold",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "19-vertical-setting",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "20-vertical-stable",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "21-vertical-scroll-back",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "22-vertical-end",
+        "pageIndex": 4,
+        "entry": "005.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "24-vertical-reopened-library",
+        "pageIndex": 4,
+        "entry": "005.png",
+        "fingerprintExact": true
+      },
+      {
+        "stage": "25-vertical-cold",
+        "pageIndex": 4,
+        "entry": "005.png",
+        "fingerprintExact": true
+      }
+    ],
+    "database": "各已采集数据库快照quick_check=ok",
+    "imageMetrics": [
+      {
+        "original": "08-imported/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 508661,
+        "hasICC": false,
+        "preview": "08-imported/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 27938,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "09-reader-open/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 327024,
+        "hasICC": false,
+        "preview": "09-reader-open/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 7100,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "10-ltr-next/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 325353,
+        "hasICC": false,
+        "preview": "10-ltr-next/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 8888,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "13-rtl-spread/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 343599,
+        "hasICC": false,
+        "preview": "13-rtl-spread/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 9318,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "14-rtl-last/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 331452,
+        "hasICC": false,
+        "preview": "14-rtl-last/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 10436,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "17-horizontal-cold/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 331514,
+        "hasICC": false,
+        "preview": "17-horizontal-cold/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 10506,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "20-vertical-stable/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 376067,
+        "hasICC": false,
+        "preview": "20-vertical-stable/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 13048,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "21-vertical-scroll-back/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 378673,
+        "hasICC": false,
+        "preview": "21-vertical-scroll-back/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 13218,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "22-vertical-end/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 391540,
+        "hasICC": false,
+        "preview": "22-vertical-end/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 14238,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      },
+      {
+        "original": "25-vertical-cold/original.png",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 391291,
+        "hasICC": false,
+        "preview": "25-vertical-cold/preview.webp",
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewFormat": "WebP",
+        "previewBytes": 14208,
+        "previewColor": "original ICC converted to sRGB before resize if present",
+        "quality": 82,
+        "source": "WDA原生iPhone截图，先本地优化后查看"
+      }
+    ]
+  },
+  "failuresRetained": [
+    {
+      "category": "环境/临时宿主",
+      "detail": "前置SwiftPM、路径、锁文件、签名、RemoteXPC及锁屏失败详见准备报告；解锁后原XCTest自动接续，未靠重启/增大超时转绿"
+    },
+    {
+      "category": "量具路由错误",
+      "detail": "旧/wda/tap/0返回404，未发输入；修正为当前/wda/tap。02-add-menu实际仍书库，03才为菜单",
+      "evidence": "failed-tap-route.json"
+    },
+    {
+      "category": "量具文件路径错误",
+      "detail": "pixel_contract.py初稿引用Android旧stage路径FileNotFound，修正实际iOS路径后6项横向及1项纵向几何通过，非产品失败"
+    },
+    {
+      "category": "主动收尾中断",
+      "detail": "功能完成后SIGINT停止Xcode，exit75/TEST EXECUTE INTERRUPTED，不称整套XCTest通过"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "originalFbooksAppMetadataExact": true,
+    "originalFbooksAppCount": 5,
+    "originalPrivateDataByteComparison": "未执行：本轮只操作独立容器，不以应用元数据代替库数据逐字节证明",
+    "preinstalledWDARetained": true,
+    "ownNativeSessionDeleted": true,
+    "ownedServerProcessesSignalled": [
+      {
+        "pid": 5351,
+        "command": "node /Users/von/.cache/fbooks-ios-automation/node_modules/.bin/appium --port 18512 --log-timestamp",
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 8625,
+        "command": "/opt/homebrew/bin/node /private/tmp/fbooks-comic-ios-physical-20261201/usb-forward.cjs",
+        "signal": "SIGTERM"
+      }
+    ],
+    "xcodePID": 5680,
+    "xcodeSignal": "SIGINT",
+    "otherAppsNotLaunchedOrModified": true,
+    "processExitCodes": {
+      "usbForward": 0,
+      "appium": 0,
+      "xcodeTest": 75
+    },
+    "xcodeExitMeaning": "功能验证完成后SIGINT主动停止，TEST EXECUTE INTERRUPTED；不称整套XCTest通过"
+  },
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-comic-ios-physical-20261201/evidence-manifest.json",
+    "sha256": "f78913ecfff3cd01efa436f2eecbbe6718f10bcb4b6a290ed2a102202ca663fc",
+    "files": 198,
+    "excluded": [
+      "FbooksComicPhysicalAcceptance.app",
+      "__pycache__",
+      "host",
+      "wda.xcresult"
+    ],
+    "retention": "证据位于临时目录，未打包提交原截图/私有容器；仓库保留验收摘要和manifest摘要，不承诺临时目录永久留存"
+  },
+  "documentationAndSkillAssessment": "同步清单、路线图、前置报告接续状态与量具经验；无需新技能，未创建或修改技能文件"
+}

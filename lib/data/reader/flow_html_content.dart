@@ -1147,6 +1147,7 @@ Uint8List? _inlineImage(String source) {
       'image/gif',
       'image/webp',
       'image/bmp',
+      'image/x-ms-bmp',
       'image/svg+xml',
     }.contains(data.mimeType.toLowerCase())) {
       return null;

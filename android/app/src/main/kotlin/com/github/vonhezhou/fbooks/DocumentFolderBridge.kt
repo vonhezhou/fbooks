@@ -2,6 +2,7 @@ package com.github.vonhezhou.fbooks
 
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.DocumentsContract
 import io.flutter.plugin.common.MethodCall
@@ -14,6 +15,7 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
     companion object { const val TREE = 43171; const val ENTRY = 43172 }
     private var pending: MethodChannel.Result? = null
     private var root: Uri? = null
+    private var pickerPackage: String? = null
     private var extensions = emptyList<String>()
     private var imageFolder = false
     private val leases = mutableMapOf<String, Uri>()
@@ -27,8 +29,13 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
                 imageFolder = call.argument<String>("mode") == "imageFolder"
                 extensions = call.argument<List<String>>("extensions") ?: emptyList()
                 try {
-                    activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
-                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), TREE)
+                    val picker = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    // 两阶段沿用同一选择器，避免 OEM 默认文件管理器改用另一提供方。
+                    pickerPackage = activity.packageManager.resolveActivity(picker,
+                        PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
+                        ?.takeUnless { it == "android" }
+                    activity.startActivityForResult(picker, TREE)
                 } catch (error: Exception) { finish(error = error) }
             }
             "release" -> { leases.remove(call.arguments as? String); result.success(null) }
@@ -85,6 +92,7 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
                     return true
                 }
                 activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    pickerPackage?.let { setPackage(it) }
                     type = "*/*"
                     addCategory(Intent.CATEGORY_OPENABLE)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -132,7 +140,7 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
 
     private fun finish(value: Any? = null, error: Exception? = null) {
         val callback = pending
-        pending = null; root = null; imageFolder = false
+        pending = null; root = null; pickerPackage = null; imageFolder = false
         if (error == null) callback?.success(value)
         else callback?.error("document_folder", "Choose an entry document within the selected directory", null)
     }

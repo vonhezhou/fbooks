@@ -120,6 +120,7 @@ class SourceCatalogRegistry implements SourceCatalog {
         source: group.source,
         label: group.label,
         books: List.unmodifiable(books),
+        navigation: List.unmodifiable(group.navigation),
         next: group.next,
         error: group.error,
         browseOnly: group.browseOnly,

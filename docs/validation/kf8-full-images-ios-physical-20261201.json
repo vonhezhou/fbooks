@@ -1,0 +1,533 @@
+{
+  "date": "2026-12-01",
+  "status": "confirmed_stripped_fixture_image_cause_and_passed_full_source_scoped_physical_images",
+  "scope": "定位上一轮KF8破图：仓库目录回归样本已主动清空资源，完整公开样本逐记录/SHA核对、正式资源解析/26图Flutter解码、iPhone12正式main Release真实Files导入与两处插图/正文/冷恢复。旧初次中心输入失败仍未定因，C不勾完。",
+  "diagnosticRoot": "/private/tmp/fbooks-kf8-resource-diagnostic-20261201",
+  "physicalEvidenceRoot": "/private/tmp/fbooks-kf8-full-ios-physical-20261201",
+  "sourceDiagnosis": {
+    "fixture": "test/fixtures/mobi/kf8-navigation.azw3",
+    "fixtureSHA256": "79081fced6ab90adcf0c3294980774dcf073c74437680f85a74f19f5a24ab9ef",
+    "documentedPurpose": "docs/flow-reading-core.md明确该文件保留公版文字与KF8索引、清空28条图片/字体资源用于目录锚点回归",
+    "independentRecordComparison": {
+      "all96RecordsCompared": true,
+      "sameRecords": 68,
+      "onlyDifferences": [
+        {
+          "index": 64,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 16650,
+          "strippedAllZero": true
+        },
+        {
+          "index": 65,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 8081,
+          "strippedAllZero": true
+        },
+        {
+          "index": 66,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 29926,
+          "strippedAllZero": true
+        },
+        {
+          "index": 67,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 11059,
+          "strippedAllZero": true
+        },
+        {
+          "index": 68,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 29972,
+          "strippedAllZero": true
+        },
+        {
+          "index": 69,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 15650,
+          "strippedAllZero": true
+        },
+        {
+          "index": 70,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 24537,
+          "strippedAllZero": true
+        },
+        {
+          "index": 71,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 20948,
+          "strippedAllZero": true
+        },
+        {
+          "index": 72,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 10140,
+          "strippedAllZero": true
+        },
+        {
+          "index": 73,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 16469,
+          "strippedAllZero": true
+        },
+        {
+          "index": 74,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 28959,
+          "strippedAllZero": true
+        },
+        {
+          "index": 75,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 28229,
+          "strippedAllZero": true
+        },
+        {
+          "index": 76,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 83844,
+          "strippedAllZero": true
+        },
+        {
+          "index": 77,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 4872,
+          "strippedAllZero": true
+        },
+        {
+          "index": 78,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 20631,
+          "strippedAllZero": true
+        },
+        {
+          "index": 79,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 13613,
+          "strippedAllZero": true
+        },
+        {
+          "index": 80,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 23917,
+          "strippedAllZero": true
+        },
+        {
+          "index": 81,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 17440,
+          "strippedAllZero": true
+        },
+        {
+          "index": 82,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 30417,
+          "strippedAllZero": true
+        },
+        {
+          "index": 83,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 7875,
+          "strippedAllZero": true
+        },
+        {
+          "index": 84,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 12645,
+          "strippedAllZero": true
+        },
+        {
+          "index": 85,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 18839,
+          "strippedAllZero": true
+        },
+        {
+          "index": 86,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 17032,
+          "strippedAllZero": true
+        },
+        {
+          "index": 87,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 12704,
+          "strippedAllZero": true
+        },
+        {
+          "index": 88,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 26251,
+          "strippedAllZero": true
+        },
+        {
+          "index": 89,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 25988,
+          "strippedAllZero": true
+        },
+        {
+          "index": 90,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 131871,
+          "strippedAllZero": true
+        },
+        {
+          "index": 91,
+          "same": false,
+          "strippedBytes": 4,
+          "fullBytes": 161309,
+          "strippedAllZero": true
+        }
+      ],
+      "sourceOnlyResourceRemovalConfirmed": true
+    },
+    "strippedParserImages": 0,
+    "missingImageReferences": [
+      "kindle:embed:0005?mime=image/gif",
+      "kindle:embed:0004?mime=image/gif"
+    ],
+    "conclusion": "上一轮破图来自已清空资源的测试样本，无产品图片丢失修复依据；不把旧样本当完整图片验收资格"
+  },
+  "original": {
+    "url": "https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/mobi/alice-kf8.azw3",
+    "method": "GitHub connector fetch_file base64",
+    "gitBlobSHA": "23547b121b1e5df5ed5b12331b41e7d584ebe629",
+    "bytes": 969042,
+    "sha256": "7a97102cea9f1dab5f8372857a4e699f455725cddea5e66d23bfcee2ce64f2fc",
+    "matchesDocumentedOriginal": true,
+    "parsedImages": {
+      "gif": 24,
+      "jpg": 2
+    },
+    "originalKeptOutsideRepository": true
+  },
+  "verificationPlan": {
+    "mockAndUnit": "无产品修改，不新增重复仓库测试；临时真实本地资源契约验证正式MobiFlowBook全14章图片块及26图Flutter解码",
+    "real": "iPhone12正式main独立Release；复用MOBI新增/重复→首次KF8的Files顺序，首次中心点击/目录、图片后正文分页、新PID/文件SHA",
+    "notExecuted": [
+      "全书26图逐页真机视觉",
+      "所有字体/布局/主题和尺寸",
+      "原回归样本初次输入失败应用内指针轨迹",
+      "Android/平板真机",
+      "原应用私有库逐字节比较"
+    ],
+    "baseline": "501产品输入与已通过分析/5399项基线精确，无产品改动不重复全量"
+  },
+  "resourceContract": {
+    "passed": true,
+    "chapterCount": 14,
+    "decodedImages": [
+      {
+        "path": "image00001.gif",
+        "bytes": 16650,
+        "width": 640,
+        "height": 503
+      },
+      {
+        "path": "image00002.gif",
+        "bytes": 8081,
+        "width": 174,
+        "height": 480
+      },
+      {
+        "path": "image00003.gif",
+        "bytes": 29926,
+        "width": 640,
+        "height": 530
+      },
+      {
+        "path": "image00004.gif",
+        "bytes": 11059,
+        "width": 320,
+        "height": 480
+      },
+      {
+        "path": "image00005.gif",
+        "bytes": 29972,
+        "width": 440,
+        "height": 633
+      },
+      {
+        "path": "image00006.gif",
+        "bytes": 15650,
+        "width": 640,
+        "height": 419
+      },
+      {
+        "path": "image00007.gif",
+        "bytes": 24537,
+        "width": 640,
+        "height": 477
+      },
+      {
+        "path": "image00008.gif",
+        "bytes": 20948,
+        "width": 640,
+        "height": 435
+      },
+      {
+        "path": "image00009.gif",
+        "bytes": 10140,
+        "width": 301,
+        "height": 448
+      },
+      {
+        "path": "image00010.gif",
+        "bytes": 16469,
+        "width": 392,
+        "height": 480
+      },
+      {
+        "path": "image00011.gif",
+        "bytes": 28959,
+        "width": 640,
+        "height": 448
+      },
+      {
+        "path": "image00012.gif",
+        "bytes": 28229,
+        "width": 640,
+        "height": 483
+      },
+      {
+        "path": "image00013.jpg",
+        "bytes": 83844,
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "path": "image00014.jpg",
+        "bytes": 4872,
+        "width": 180,
+        "height": 240
+      },
+      {
+        "path": "image00015.gif",
+        "bytes": 20631,
+        "width": 407,
+        "height": 480
+      },
+      {
+        "path": "image00016.gif",
+        "bytes": 13613,
+        "width": 329,
+        "height": 482
+      },
+      {
+        "path": "image00017.gif",
+        "bytes": 23917,
+        "width": 644,
+        "height": 610
+      },
+      {
+        "path": "image00018.gif",
+        "bytes": 17440,
+        "width": 427,
+        "height": 480
+      },
+      {
+        "path": "image00019.gif",
+        "bytes": 30417,
+        "width": 640,
+        "height": 480
+      },
+      {
+        "path": "image00020.gif",
+        "bytes": 7875,
+        "width": 202,
+        "height": 480
+      },
+      {
+        "path": "image00021.gif",
+        "bytes": 12645,
+        "width": 334,
+        "height": 480
+      },
+      {
+        "path": "image00022.gif",
+        "bytes": 18839,
+        "width": 398,
+        "height": 480
+      },
+      {
+        "path": "image00023.gif",
+        "bytes": 17032,
+        "width": 363,
+        "height": 480
+      },
+      {
+        "path": "image00024.gif",
+        "bytes": 12704,
+        "width": 342,
+        "height": 480
+      },
+      {
+        "path": "image00025.gif",
+        "bytes": 26251,
+        "width": 640,
+        "height": 487
+      },
+      {
+        "path": "image00026.gif",
+        "bytes": 25988,
+        "width": 640,
+        "height": 482
+      }
+    ],
+    "chapterImageBlockCounts": [
+      1,
+      3,
+      4,
+      2,
+      4,
+      5,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "XRNotUsed": true,
+    "lockedPrecondition": "首次导航只读观察30秒超时，后续全局SpringBoard与locked=true确认，未发Files浏览点击；用户明确解锁后继续同一驱动/会话，未重启或延长截止"
+  },
+  "package": {
+    "path": "/private/tmp/fbooks-reader-slider-native-fixed-ios-physical-20261201/FbooksReaderSliderNativeFixed.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "displayName": "Fbooks Comic Physical",
+    "UIFileSharingEnabled": true,
+    "formalMainRelease": true,
+    "entry": "lib/main.dart",
+    "releaseFrozenSignedFiles": 160,
+    "product501InputsExact": true,
+    "providerOrPointerCallbackInjection": false,
+    "hostDifference": "临时宿主FileSharingEnabled=true用于暴露Fixtures；不是仓库完整宿主声明相等"
+  },
+  "physicalContracts": {
+    "passedWithinScope": true,
+    "mobiControlRepeatedSameIdentityAssetsAndSource": true,
+    "coldDatabase12TablesExact": true,
+    "coldFullLocatorsAndProgressionsExact": true,
+    "coldPIDs": [
+      1763,
+      1775
+    ],
+    "twoOriginalSourcesExact": true,
+    "managedFiles": [
+      {
+        "source": "01-physical-mobi6.mobi",
+        "sha256": "a99559bc723853f3858f163c1bcec875ce22a73f8fc692c34199b8a2ec2c5158"
+      },
+      {
+        "source": "02-full-kf8.azw3",
+        "sha256": "7a97102cea9f1dab5f8372857a4e699f455725cddea5e66d23bfcee2ce64f2fc"
+      }
+    ],
+    "fullKF8FirstCenterTapNativeRequest": {
+      "request": {
+        "x": 195,
+        "y": 690
+      },
+      "result": null
+    },
+    "fullKF8TitleIllustrationAndRabbitVisible": true,
+    "coldRabbitVisibleAfterRealPreviousPage": true,
+    "titleAndFirstChapterOnly": "不扩大为全书26图逐页真机展示",
+    "oldStrippedSampleInitialTapFailure": "仍未定因；此次换资源与进程且没有应用内轨迹，不作因果结论",
+    "noFrameworkErrorsInArchivedLog": true,
+    "originalDriverWaitRestored": {
+      "waitForIdleTimeout": 10,
+      "animationCoolOffTimeout": 2
+    }
+  },
+  "visual": {
+    "titleImage": "08-full-kf8-title真实纸牌人物插图，不再是破图占位",
+    "firstChapterImage": "10-full-kf8-body真实The White Rabbit插图",
+    "nextPage": "实际下一页至Alice was beginning正文",
+    "cold": "1763→1775库12表完整一致；真实书卡重开正文完整locator/progression保持，上一页白兔再次可见",
+    "globalPageCounts": "暖进程白兔3/198，冷进程白兔2/197。FlowPageIndex会话内实测与章节估算混合；仅规范locator/进度作为恢复契约，不称总页码精确不变",
+    "imageUpload": "保留原PNG，模型前按ICC转sRGB（如有）并缩为最大1280×1600/WebP82；每份image-metrics.json记录字节与尺寸，查看3幅关键图"
+  },
+  "retainedFailures": [
+    {
+      "case": "26图契约首轮",
+      "classification": "量具类型筛选错误",
+      "result": "原先只筛GIF却要求全部26图，实际24GIF/2JPEG；保留first-failure.log，核原解析清单后覆盖全部真实类型再通过，不按少数改低总量"
+    },
+    {
+      "case": "首次设备导航观察",
+      "classification": "设备锁屏环境",
+      "result": "原30秒超时与错误前台守卫保留，依赖点击未发；用户解锁后接续同一会话"
+    },
+    {
+      "case": "上一轮原目录样本中心点击",
+      "classification": "原因未定",
+      "result": "本轮相同控制顺序且(195,690)首次点击成功，但资源/进程都不同且无应用内轨迹，不据此宣称旧输入缺陷修复"
+    }
+  ],
+  "productChanges": "无；仅文档与验收记录",
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 42741,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 42729,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "主动SIGINT结束本轮XCTest驱动"
+  },
+  "documentationAndSkillAssessment": "同步backlog/roadmap/architecture、流式格式文档与样本资格经验；保留历史报告并追加后续结论，无需新增技能",
+  "centerInputDiagnosticFollowUp": {
+    "record": "kf8-center-pointer-ios-physical-20261201.json",
+    "result": "同字节目录样本/同MOBI前置顺序只读观察包未复现；真实58.333ms、无Cancel/额外命中1及工具栏通过。两源快照4项80ms通过；旧失败原因仍未知，不称修复。"
+  }
+}

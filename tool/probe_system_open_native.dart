@@ -21,8 +21,13 @@ import 'package:window_manager/window_manager.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final identity = await const MethodChannel('fbooks.acceptance/identity')
-      .invokeMethod<String>('bundleIdentifier');
+  final String? identity;
+  if (Platform.isAndroid) {
+    identity = await waitForAndroidAcceptanceHost();
+  } else {
+    identity = await const MethodChannel('fbooks.acceptance/identity')
+        .invokeMethod<String>('bundleIdentifier');
+  }
   if (identity != 'com.github.vonhezhou.fbooks.systemOpenAcceptance') {
     throw StateError('Use the dedicated system-open acceptance application');
   }
@@ -130,6 +135,35 @@ Future<void> main() async {
       busy = false;
     }
   });
+}
+
+Future<String> waitForAndroidAcceptanceHost() async {
+  // 音频服务可先预热引擎；Activity进入前台后才开始计算通道就绪截止。
+  const channel = MethodChannel('fbooks.acceptance/identity');
+  final ready = Completer<String>();
+  final foreground = Completer<void>();
+  final lifecycle = AppLifecycleListener(
+    onStateChange: (state) {
+      if (state == AppLifecycleState.resumed && !foreground.isCompleted) {
+        foreground.complete();
+      }
+    },
+  );
+  if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+    foreground.complete();
+  }
+  channel.setMethodCallHandler((call) async {
+    if (call.method == 'ready' && !ready.isCompleted) {
+      ready.complete(call.arguments as String);
+    }
+  });
+  try {
+    await foreground.future;
+    return await ready.future.timeout(const Duration(seconds: 10));
+  } finally {
+    lifecycle.dispose();
+    channel.setMethodCallHandler(null);
+  }
 }
 
 class _ObservedSource implements SystemFileOpenSource {

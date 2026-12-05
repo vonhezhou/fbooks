@@ -1,0 +1,388 @@
+{
+  "date": "2026-11-28",
+  "scope": "iPad PDF单页顶部反向与横向两侧独立手柄边缘停留",
+  "status": "三组业务验收通过，WDA收尾失败单列",
+  "verificationPlan": {
+    "unit": "无产品修改，417项输入匹配此前已通过5378项全量版本，不重复运行",
+    "native": "同冻结App/两页PDF，三组原生独立手柄、固定端/精确引文、菜单、活动指针停留截图；来源停止后新进程恢复与原库保护",
+    "notCovered": "双页横向边缘、复杂PDF、真机、VoiceOver/TalkBack与所有系统手势组合"
+  },
+  "device": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "physical": false,
+    "points": [
+      820,
+      1180
+    ],
+    "pixels": [
+      1640,
+      2360
+    ],
+    "excludedIPhoneNotUsed": true,
+    "otherBootedSimulatorNotOperated": true
+  },
+  "product": {
+    "inputs": "product-inputs.json",
+    "count": 417,
+    "currentFilesMatch": true,
+    "reusedFrozenApp": "/private/tmp/fbooks-pdf-menu-anchor-ipad-native-20261128/final-product.app",
+    "appFileManifest": "/private/tmp/fbooks-pdf-menu-anchor-ipad-native-20261128/final-app-manifest.json",
+    "appFiles": 216,
+    "allAppFilesMatch": true,
+    "appManifestSha256": "1957f63abd2e1daa4b5416cf8ff3e0300c3208e92a9257179da057280c098489",
+    "noProductChanges": true
+  },
+  "groups": [
+    {
+      "group": "reverseVertical",
+      "contract": {
+        "record": {
+          "id": "a8aee1e1-4525-4d52-b326-4d8eebf2d4e0",
+          "publication_id": "26e81f6d-aedd-44c8-8e4e-ed9615c7e40c",
+          "locator_type": "pdf-text-range",
+          "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":0,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":22,\"version\":1}]}",
+          "quote": "PDF Range Page 1\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha",
+          "color": "yellow",
+          "note": "",
+          "created_at": 1795870933,
+          "updated_at": 1795870933
+        },
+        "fixedEnd": 22,
+        "quoteMatchesExactSourceRanges": true,
+        "pageOneRetained": true
+      }
+    },
+    {
+      "group": "forwardHorizontal",
+      "contract": {
+        "record": {
+          "id": "a583b922-aa91-49bf-9d5f-53890e6644bc",
+          "publication_id": "26e81f6d-aedd-44c8-8e4e-ed9615c7e40c",
+          "locator_type": "pdf-text-range",
+          "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":17,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":43,\"version\":1}]}",
+          "quote": "Alpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha bravo charlie delta.",
+          "color": "yellow",
+          "note": "",
+          "created_at": 1795871072,
+          "updated_at": 1795871072
+        },
+        "fixedStart": 17,
+        "quoteMatchesExactSourceRanges": true,
+        "pageTwoRetained": true,
+        "priorRecordUnchanged": true
+      }
+    },
+    {
+      "group": "reverseHorizontal",
+      "contract": {
+        "record": {
+          "id": "c15cfab8-3014-4479-8be7-52fc17dfead8",
+          "publication_id": "26e81f6d-aedd-44c8-8e4e-ed9615c7e40c",
+          "locator_type": "pdf-text-range",
+          "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":44,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":48,\"version\":1}]}",
+          "quote": "Echo foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha bravo charlie delta.\nEcho",
+          "color": "yellow",
+          "note": "",
+          "created_at": 1795871138,
+          "updated_at": 1795871138
+        },
+        "fixedEnd": 48,
+        "quoteMatchesExactSourceRanges": true,
+        "pageOneRetained": true,
+        "priorFullRecordsUnchanged": true
+      }
+    }
+  ],
+  "menuAndRequestTiming": [
+    {
+      "group": "12-reverse-vertical",
+      "menuButtons": [
+        {
+          "label": "复制",
+          "x": 8.0,
+          "y": 48.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "全选",
+          "x": 70.0,
+          "y": 48.0,
+          "width": 64.0,
+          "height": 58.0
+        },
+        {
+          "label": "高亮",
+          "x": 133.0,
+          "y": 48.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "添加笔记",
+          "x": 196.0,
+          "y": 48.0,
+          "width": 94.0,
+          "height": 58.0
+        }
+      ],
+      "driver": {
+        "requestSeconds": 4.556866292,
+        "captures": [
+          {
+            "requestElapsed": 1.2035520419999999,
+            "requestStillRunning": true,
+            "file": "12-reverse-vertical-during-1.2-original.png"
+          },
+          {
+            "requestElapsed": 3.504986625,
+            "requestStillRunning": true,
+            "file": "12-reverse-vertical-during-3.5-original.png"
+          }
+        ],
+        "errors": [],
+        "requestCompleted": true,
+        "stationaryMoveRequestedMs": 4000
+      }
+    },
+    {
+      "group": "20-horizontal-forward",
+      "menuButtons": [
+        {
+          "label": "复制",
+          "x": 260.0,
+          "y": 178.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "全选",
+          "x": 323.0,
+          "y": 178.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "高亮",
+          "x": 386.0,
+          "y": 178.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "添加笔记",
+          "x": 449.0,
+          "y": 178.0,
+          "width": 93.0,
+          "height": 58.0
+        }
+      ],
+      "driver": {
+        "requestSeconds": 4.6071187909999995,
+        "captures": [
+          {
+            "requestElapsed": 1.2085612499999998,
+            "requestStillRunning": true,
+            "file": "20-horizontal-forward-during-1.2-original.png"
+          },
+          {
+            "requestElapsed": 3.501942041,
+            "requestStillRunning": true,
+            "file": "20-horizontal-forward-during-3.5-original.png"
+          }
+        ],
+        "errors": [],
+        "requestCompleted": true,
+        "stationaryMoveRequestedMs": 4000
+      }
+    },
+    {
+      "group": "24-horizontal-reverse",
+      "menuButtons": [
+        {
+          "label": "复制",
+          "x": 8.0,
+          "y": 243.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "全选",
+          "x": 70.0,
+          "y": 243.0,
+          "width": 64.0,
+          "height": 58.0
+        },
+        {
+          "label": "高亮",
+          "x": 133.0,
+          "y": 243.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "添加笔记",
+          "x": 196.0,
+          "y": 243.0,
+          "width": 94.0,
+          "height": 58.0
+        }
+      ],
+      "driver": {
+        "requestSeconds": 4.606311333,
+        "captures": [
+          {
+            "requestElapsed": 1.210012458,
+            "requestStillRunning": true,
+            "file": "24-horizontal-reverse-during-1.2-original.png"
+          },
+          {
+            "requestElapsed": 3.5101175,
+            "requestStillRunning": true,
+            "file": "24-horizontal-reverse-during-3.5-original.png"
+          }
+        ],
+        "errors": [],
+        "requestCompleted": true,
+        "stationaryMoveRequestedMs": 4000
+      }
+    }
+  ],
+  "visualDuringHold": {
+    "files": [
+      "12-during-1.2.webp",
+      "12-during-3.5.webp",
+      "20-during-1.2.webp",
+      "20-during-3.5.webp",
+      "24-during-1.2.webp",
+      "24-during-3.5.webp"
+    ],
+    "activeMagnifierAndHandleVisibleInAllSix": true,
+    "contentMovesDuringStationaryInterval": true,
+    "interpretation": "每组同一W3C pointer序列，200ms接近后同坐标move4000ms；在请求1.2/3.5秒采集且均未完成，两图均可见活动手柄与放大镜，正文投影变化。不是只凭pause或HTTP耗时推断滚动，也未读取最终PID的VM时钟，不声明精确原生停留时长",
+    "originalsRetained": true,
+    "optimizedBeforeViewing": true
+  },
+  "offlineRestart": {
+    "oldPid": 41080,
+    "newPid": 41771,
+    "records": 3,
+    "fullAnnotationRowsIdentical": true,
+    "sourceAndAssetRowsIdentical": true,
+    "pageOneProgressRestored": true,
+    "horizontalPreferencesIdentical": true,
+    "flutterPreferences": {
+      "flutter.pdf-invert-colors": false,
+      "flutter.pdf-scroll-direction": "vertical",
+      "flutter.pdf-double-page": false,
+      "flutter.pdf-page-fit": "page",
+      "flutter.pdf-reading-style": "horizontalScroll",
+      "flutter.pdf-page-shadow": true,
+      "flutter.pdf-page-gap": 8.0,
+      "flutter.pdf-background": "gray"
+    },
+    "managedFilesSha256": {
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/399775E2-4782-48A6-AA4E-CC33583FAA7C/Library/Application Support/fbooks/library/a53f7f9b-ec37-4f77-bc4d-2b133cc2f0fe.pdf": "c5e66c30b5611281d5b63f8ee43090ce9baf2122caf333b6a9bad52dd52b3c98",
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/399775E2-4782-48A6-AA4E-CC33583FAA7C/Library/Application Support/fbooks/library/12ffa3e2-a220-402b-a7eb-12eac1c87851.png": "fc24684ab07854d2f4261889cf4652272830b917ec56cb4ccd6f89fbc47d051b"
+    },
+    "sourceStoppedPid": 40948
+  },
+  "restoredVisual": {
+    "crop": [
+      130,
+      270,
+      850,
+      2050
+    ],
+    "rgbDifferenceBoundingBox": null,
+    "originalPixels": [
+      1640,
+      2360
+    ],
+    "originalBytes": 196783,
+    "optimizedPixels": [
+      1112,
+      1600
+    ],
+    "optimizedBytes": 19494
+  },
+  "visualInspection": "32-restored.webp第一页面首及三条叠加高亮可见；RGB正文裁剪与重启前相同",
+  "cleanup": {
+    "testBundleUninstalled": true,
+    "allTestDataRemoved": true,
+    "originalContainerUnchanged": true,
+    "originalFilesUnchanged": 34,
+    "archiveMembers": 12,
+    "archiveFiles": [
+      {
+        "path": "Documents/fbooks.sqlite",
+        "bytes": 110592,
+        "sha256": "c01ed5be0258c880d8a97c47a378a20560d4a838163c497647f33102dd83091f"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/12ffa3e2-a220-402b-a7eb-12eac1c87851.png",
+        "bytes": 15025,
+        "sha256": "fc24684ab07854d2f4261889cf4652272830b917ec56cb4ccd6f89fbc47d051b"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/a53f7f9b-ec37-4f77-bc4d-2b133cc2f0fe.pdf",
+        "bytes": 2581,
+        "sha256": "c5e66c30b5611281d5b63f8ee43090ce9baf2122caf333b6a9bad52dd52b3c98"
+      },
+      {
+        "path": "Library/Application Support/system-open-native-20261127-01/state.json",
+        "bytes": 1168,
+        "sha256": "f900d840bb7f5df11306e6b20b2bd49292ec7fcb04b7037bfc8c4b3c09f45a87"
+      },
+      {
+        "path": "Library/Preferences/com.github.vonhezhou.fbooks.mansouCancelAcceptance.plist",
+        "bytes": 351,
+        "sha256": "8051a926d7043b62591890ad0a1f26891e3099e5f04f6ff1d90d8bc5d9294ed5"
+      }
+    ],
+    "archiveBytes": 153600,
+    "quickCheck": "ok",
+    "archiveDatabaseRowsIdentical": true,
+    "archiveAnnotationCount": 3,
+    "simulatorShutdown": true,
+    "runnerTerminationPid": 40902,
+    "driverExitCode": 73,
+    "driverCleanupFailure": "SIGINT后xcresult的1_Test日志等待30秒仍未完成；发生时模拟器仍在运行，不以提前关机定因",
+    "driverStoppedBeforeSimulatorShutdown": true,
+    "originalFilesUnchangedAfterShutdown": 34
+  },
+  "sourceExitCode": 130,
+  "wdaExitCode": 73,
+  "retainedFailures": [
+    {
+      "failure": "WDA /wda/tap/0返回404 unknown command",
+      "classification": "验收驱动不支持的端点",
+      "resolution": "未发送触摸；保留原调用错误，核对仍在正文后单次使用已支持的W3C pointer序列"
+    },
+    {
+      "failure": "URI中Application%20Support未解码，托管文件摘要读取失败",
+      "classification": "验收路径解析",
+      "evidence": "restart.log",
+      "resolution": "失败在停止来源/应用之前，保留日志；使用unquote后在同一进程接续未执行的冷启动，见restart-after-uri-fix.log"
+    },
+    {
+      "failure": "SIGINT后xcresult的1_Test日志等待30秒未完成，xcodebuild退出73",
+      "classification": "驱动收尾环境问题",
+      "evidence": "wda.log",
+      "resolution": "本轮等待驱动终态后才关闭模拟器；失败发生时设备仍运行，不能归因于提前关机，不称XCTest整套通过"
+    }
+  ],
+  "limitations": [
+    "仅此两页PDF/单页布局/iPad纵屏模拟器，不推广所有设备或格式",
+    "历史iPad/Android失败及计时校准声明分别保留，不被本次成功覆盖",
+    "双页横向边缘、复杂PDF、真机和无障碍仍待验"
+  ],
+  "documentationAssessment": "同步架构、路线图、清单与现有URI/驱动收尾规则，无需新增技能",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-edge-directions-ipad-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 111,
+    "sha256": "b0f4230975c1d623ff77ec6f571148fa93336f542cb52fdb7c51025c57051af0"
+  }
+}

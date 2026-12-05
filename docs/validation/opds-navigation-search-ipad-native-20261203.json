@@ -1,0 +1,620 @@
+{
+  "date": "2026-12-03",
+  "status": "fixed-and-native-delta-verified-with-recorded-failures",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-secure-ipad-20261203",
+  "summary": "真实密钥OPDS来源在iPad完成配置、浏览、单次下载与冷续读；发现并修复搜索丢弃导航目录而误报空结果，修复版原生搜索和目录跟随通过。",
+  "environment": {
+    "platform": "iOS26.5 iPad Pro11-inch(M4)隔离模拟器，834×1210逻辑尺寸、1668×2420原图",
+    "entrypoint": "lib/main.dart",
+    "build": "Debug, 独立bundle",
+    "candidateInputs": 545,
+    "candidateBundleFiles": 213,
+    "devicesNotUsed": [
+      "iPhone12",
+      "Android physical",
+      "iPhone XR"
+    ],
+    "repositoryPlatformFilesChanged": false
+  },
+  "verificationPlan": {
+    "mock": "HTTP边界桩保留真实OpenSearch→Atom解析→SourceCatalogRegistry，验证受保护导航与next不漏密钥；Widget测试验证三宽度跳转归属、分页失败保留和重试去重。",
+    "real": "复用既有HTTP成功/认证失败契约；原生配置和浏览、单次受控下载、冷认证/续读；只读诊断根目录/描述/搜索的200响应结构；修复后仅复验搜索和目录跟随，不重做下载矩阵。",
+    "excluded": "不改服务端源/内容，不做服务器写操作，不操作真机或既有书库；不把本轮模拟器/Widget视觉视为手机/桌面原生或完整无障碍验收。"
+  },
+  "rootCause": {
+    "nativeBeforeFix": "一次键盘提交Complex，页面显示搜索完成但没有找到相关作品。",
+    "realResponse": {
+      "query": "Complex",
+      "description": true,
+      "requests": [
+        {
+          "stage": "83-root",
+          "status": 200,
+          "bytes": 3147,
+          "elapsed": 0.023748917
+        },
+        {
+          "stage": "84-description",
+          "status": 200,
+          "bytes": 645,
+          "elapsed": 0.003415208000000003
+        },
+        {
+          "stage": "85-search",
+          "status": 200,
+          "bytes": 1551,
+          "elapsed": 0.014165708999999999
+        }
+      ],
+      "entries": [
+        {
+          "title": "Complex reading",
+          "links": [
+            {
+              "rel": "subsection",
+              "type": "application/atom+xml;profile=opds-catalog;kind=navigation",
+              "hrefHasSecret": true
+            },
+            {
+              "rel": "http://opds-spec.org/image",
+              "type": "image/jpeg",
+              "hrefHasSecret": true
+            },
+            {
+              "rel": "http://opds-spec.org/image/thumbnail",
+              "type": "image/jpeg",
+              "hrefHasSecret": true
+            }
+          ]
+        }
+      ],
+      "entryCount": 1
+    },
+    "code": "HttpOpdsSourceCatalog只传catalogBooks(result)，未传result.navigation；注册表和结果页也只保留出版物，匹配的subsection目录被丢弃。",
+    "fix": [
+      "CatalogSearchGroup增加navigation，适配器与注册表保留该列表。",
+      "分页按href去重，失败/重试保留已有目录结果。",
+      "结果页展示文件夹/浏览/箭头，点击以原来源ID和密钥占位endpoint打开既有OpdsCatalogPage；导航结果不创建出版物或自动展开下载。",
+      "目录没有可确定的出版物格式，不推断漫画/书籍类型；进入目录后仍沿用现有支持格式边界。"
+    ]
+  },
+  "checks": {
+    "directTests": 31,
+    "moduleTests": 64,
+    "flutterAnalyze": "No issues found",
+    "fullTests": 5469,
+    "addedRegressions": 5,
+    "realFontThreeWidthCases": 3,
+    "widths": [
+      390,
+      834,
+      1280
+    ],
+    "formalMainSimulatorBuild": "passed",
+    "diffCheck": "passed"
+  },
+  "preFixNative": {
+    "sourceInput": {
+      "urlReadbackExact": true,
+      "nameReadbackExact": true,
+      "URLTypedOnce": true,
+      "nameTypedOnce": true,
+      "privateDriverTypingUsed": true,
+      "at": 1796285003.3104682
+    },
+    "maskedEditor": {
+      "privateTokenNotExposed": true,
+      "maskVisible": true,
+      "saveEnabled": true
+    },
+    "download": {
+      "bytes": 275456,
+      "sha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+      "matchesPriorDeploymentAndContract": true,
+      "managedFiles": 1,
+      "remoteAndCoverURLsUseMarkers": true,
+      "publicationId": "eda39ab8-e610-46ed-81b3-6d3e0e35d41f",
+      "quickCheck": "ok",
+      "tables": 12,
+      "sourceCount": 1,
+      "sourceIDOpaque": true,
+      "sourceEndpointSecretMarkerPresent": true,
+      "privateURLAndTokenAbsentFromContainer": true,
+      "scannedFiles": 10
+    },
+    "navigation": "真实认证根目录→All Libraries→Fbooks Ebooks→Complex reading→唯一出版物；仅一次下载。",
+    "coldLibrary": {
+      "all12TablesExact": true,
+      "newPID": 63647,
+      "noCredentialReentry": true,
+      "quickCheck": "ok",
+      "tables": 12,
+      "sourceCount": 1,
+      "sourceIDOpaque": true,
+      "sourceEndpointSecretMarkerPresent": true,
+      "privateURLAndTokenAbsentFromContainer": true,
+      "scannedFiles": 55
+    },
+    "coldAuthentication": {
+      "newPID": 63647,
+      "authenticatedRootCatalogVisible": true,
+      "credentialReentry": false,
+      "newDownloadInput": false
+    },
+    "locator": {
+      "fullLocatorAndProgressionExact": true,
+      "changedProgressFields": [
+        "updated_at"
+      ],
+      "updatedAtIncreasedOnReopen": true,
+      "originalEntireRowAssertionFailed": true,
+      "noRepeatOpen": true,
+      "incompleteImageHashAttempt": "Cold image did not yet exist because prior assertion interrupted capture; its false/empty hash artifact is invalid, not a measured image difference."
+    },
+    "pixels": {
+      "crop": [
+        48,
+        90,
+        1572,
+        2220
+      ],
+      "colorSpace": "sRGB",
+      "hotRGBA_SHA256": "2f7a9de7854a419eb529e5b07f3d3b79c31bb8293ac4fec3613c1699d32cf3d0",
+      "coldRGBA_SHA256": "2f7a9de7854a419eb529e5b07f3d3b79c31bb8293ac4fec3613c1699d32cf3d0",
+      "bodyPixelsExact": true
+    },
+    "closeState": {
+      "unchangedOther10Tables": true,
+      "changedTables": [
+        "stored_reading_progresses",
+        "stored_reading_sessions"
+      ],
+      "fullLocatorAndProgressionExact": true,
+      "newReadingSessionRows": 1,
+      "comparisonSource": "actual SQLite snapshots, not redacted JSON",
+      "priorComparisonFailure": "raw table compared against privacy-redacted display JSON; not business mutation"
+    }
+  },
+  "fixedCandidate": {
+    "upgrade": {
+      "oldPID": 63647,
+      "newPID": 68197,
+      "beforeLaunchAll12TablesExact": true,
+      "postLaunchOther11TablesExact": true,
+      "onlyManagedAssetContainerPrefixRelocated": true,
+      "assetIDsAndFullLocatorPreserved": true,
+      "installedBundleFilesMatched": 213,
+      "currentInputsMatched": 545,
+      "changedProductFiles": [
+        "lib/features/search/presentation/search_page.dart",
+        "lib/application/sources/source_catalog_registry.dart",
+        "lib/application/sources/source_catalog.dart",
+        "lib/data/sources/http_opds_source_catalog.dart"
+      ],
+      "observations": [
+        {
+          "at": 1796287119.356559,
+          "PID": 68197,
+          "ready": true
+        }
+      ]
+    },
+    "search": {
+      "nativeNavigationResultPresent": true,
+      "falseEmptyStateAbsent": true,
+      "query": "Complex",
+      "pid": 68197,
+      "credentialsNotRetyped": true,
+      "downloadsNotRepeated": true
+    },
+    "follow": {
+      "matchedNavigationOpened": true,
+      "authenticatedAcquisitionEntryVisible": true,
+      "credentialReentry": false,
+      "noDownloadInput": true,
+      "pid": 68197
+    },
+    "scope": "545输入中仅4个搜索文件改变；覆盖后不重录凭据、不重下载、不重做翻页。旧包的阅读像素证据不冒称修复包重验。",
+    "finalLibrary": "修复包搜索及目录跟随后12表与修复启动快照精确；全文定位/资产ID保持，托管文件275456字节和SHA不变。"
+  },
+  "privacy": {
+    "publicSourceID": "不含原始网址的不透明标识",
+    "sourceCoverAcquisitionEndpoints": "仅密钥占位符，Keychain保留认证值",
+    "finalContainerFilesScanned": 55,
+    "rawURLAndTokenAbsentInOwnedContainer": true,
+    "driverStandardOutputFiltered": true,
+    "privateTyping": "复用Type private input与shouldRedact:YES的原生驱动；配置未开启自动截图/录屏。",
+    "secretEnteredOnce": true,
+    "credentialsNotRetypedAfterColdOrUpgrade": true,
+    "controlledDocumentContainsPrivateAddress": false
+  },
+  "visual": {
+    "native": "详情封面、首屏正文/表格、翻页后插图、最终搜索文件夹/箭头/文字均已查看；限本样本纵屏。",
+    "widget": "390/834/1280真实字体文字布局与导航行无溢出；MaterialIcons为测试占位方框，不计图标字形通过，图标由最终原生图核验。",
+    "imageProcessing": "原图本地保留；sips生成1400px JPEG/PNG副本并比较实际字节，按可辨识度选择较小者；热正文JPEG526820字节大于原PNG437829，实际提交435455字节缩小PNG；原生导航截图选择55269字节JPEG。",
+    "exactCrop": "初次sips侧栏裁剪为空，未据此判断UI缺失；改用CGImage精确裁剪确认可见图标，仅提交不含私有来源行的顶部局部。"
+  },
+  "failuresRetained": [
+    {
+      "case": "private WDA build",
+      "classification": "环境问题",
+      "detail": "宿主CPATH=/usr/local/include引发交叉编译-Werror；仅清空命令环境后同派生目录仍失败；显式空CPATH构建设置加全新派生目录后通过。不证明前次残留的内部具体原因，不关闭警告。原普通驱动构建成功但未用于私有输入。"
+    },
+    {
+      "case": "premature driver start",
+      "classification": "量具依赖检查缺失",
+      "detail": "脱敏构建未产出xctestrun时启动脚本StopIteration；未启动驱动/未输入。后续在构建成功后首次启动。"
+    },
+    {
+      "case": "Pillow import",
+      "classification": "量具环境缺依赖",
+      "detail": "/usr/bin/python3无PIL，最初节点helper导入失败；改用系统sips/CGImage，不新增依赖或重发输入。"
+    },
+    {
+      "case": "editor mask literal",
+      "classification": "量具断言错误",
+      "detail": "预期********，实际为产品••••；原密钥未暴露。只读确认后接续取消，未重存来源。"
+    },
+    {
+      "case": "navigation/body transition",
+      "classification": "观察时点问题",
+      "detail": "返回设置时浏览节点尚未出现，读取稳定树后仅补尚未发出的点击；冷开书即时正文断言失败后仅观察已有打开状态，未再开书。"
+    },
+    {
+      "case": "progress exact row",
+      "classification": "量具范围过宽",
+      "detail": "重新开书只改变updated_at，完整locator和比例精确；原整行相等断言保留，未重做业务动作。"
+    },
+    {
+      "case": "incomplete image hash",
+      "classification": "量具依赖执行错误",
+      "detail": "前置进度断言中断截图，后续shell仍调用Swift处理不存在冷图，崩溃并留下空hash/false产物；该产物标无效，不是像素差异。改顺序检查输入存在与退出码后，实际两幅图RGBA摘要精确。"
+    },
+    {
+      "case": "raw tables vs redacted JSON",
+      "classification": "量具比较基准错误",
+      "detail": "关闭后把原始SQLite行与脱敏展示JSON比较而失败；改只读比较两份真实SQLite，只有updated_at和新增一条阅读会话变化，其余10表精确。"
+    },
+    {
+      "case": "upgrade container identity",
+      "classification": "量具对平台假设错误",
+      "detail": "覆盖安装实际更换容器路径，原路径相等断言失败；后续搜索guard在SpringBoard阻止输入。未重新安装，发现新路径后停止状态12表精确；正式启动现有iOS重定位仅改变托管资产路径前缀，其余11表精确。"
+    },
+    {
+      "case": "XCTest teardown",
+      "classification": "工具收尾问题",
+      "detail": "主动SIGINT后TEST EXECUTE INTERRUPTED；Xcode30秒未写完1_Test action log，结果包保存失败，终态73。保留原生逐步证据/截图/SQLite，不能算整套XCTest通过，不为转绿重跑。"
+    }
+  ],
+  "cleanup": {
+    "ownedPackageUninstalled": true,
+    "ownedSimulatorShutdownAndDeleted": true,
+    "ownedCurrentAndPreviousContainersAbsent": true,
+    "ownedDriverWrapperAndChildAbsent": true,
+    "ownedPort18220Closed": true,
+    "businessArchiveFiles": 47,
+    "archiveHashesVerified": true,
+    "driverExit": 73,
+    "driverExitReason": "Active XCTest interrupted by our SIGINT; Xcode could not finish 1_Test action log recording within its own30s teardown, result bundle save failed. Not a full XCTest suite pass.",
+    "nativeOperationEvidenceRetainedOutsideResultBundle": true,
+    "physicalDevicesOperated": false,
+    "originalUserLibraryAccessed": false,
+    "desktopForegroundChanged": false,
+    "temporaryIgnoredVisualTestRemoved": true,
+    "current545InputsMatched": true
+  },
+  "limits": [
+    "真实平板/Android真机/手机新搜索UI及完整无障碍仍未验，XR保持排除。",
+    "未切换模拟器网络，不声称物理断网/无线异常。",
+    "只覆盖这一真实目录、受控EPUB和纵屏；C整项仍未完成。",
+    "初始与冷阅读证据属于修复前候选；最终4文件增量以修复版真实搜索/跟随及数据保持验收。"
+  ],
+  "knowledgeReview": "架构补齐目录型搜索结果的传递/分页/跳转边界；清单与路线图同步。量具须从真实SQLite比对，不拿脱敏JSON作身份基准；图片依赖应逐步检查。无需新技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/passed.json",
+      "bytes": 648,
+      "sha256": "8f0d29a9fcc7afa7e64bebae226cd56c2f880f539c547dd364985e40f2d4a82e"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/cleanup.json",
+      "bytes": 748,
+      "sha256": "0beea98084cf1dd89e8376089c613c6a71a4b6a5eb9715f7fc5937fdae8a89a3"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/fix-check-results.json",
+      "bytes": 193,
+      "sha256": "9ba8f865098ec2f9dcbcf5fdb0f188588d175b027069348c86fc55a3aa03301b"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/navigation-direct-tests.log",
+      "bytes": 5623,
+      "sha256": "1b71ff1d13a0571b55d8b5f565083a5600363fbd70b65bbda95320f1c8f45803"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/navigation-module-tests.log",
+      "bytes": 11162,
+      "sha256": "2c0bfaf6820358016a8c4f6087a1aaf6f953722c198c35ca5793e8047ebb29e6"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/navigation-analyze.log",
+      "bytes": 96,
+      "sha256": "cccfcb904b3c0f749349d3d3632e5dbc1b316ec61b7bd344838b5bd5becec4aa"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/navigation-full-tests.log",
+      "bytes": 1292486,
+      "sha256": "7bc687ec61a14913fa3116fddcd438f7b4c3d1dec3a6b07bc67ab405ffc1c6a3"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/navigation-visual-tests.log",
+      "bytes": 401,
+      "sha256": "77a6e773c967abd2aa6a4ffbc245edb7947f9bbff7c0c05c3a72f2243c418aba"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/fixed-build-result.json",
+      "bytes": 42,
+      "sha256": "af18a85be901aa1fad2f4481cb22abd08882daebdb4cfd316dc873e162690d9e"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/fixed-build.log",
+      "bytes": 461,
+      "sha256": "76038ee0a0be736a410f2e5b0fd36b977ee22e0727c2a2ede014225f4283b263"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/product-inputs.json",
+      "bytes": 68805,
+      "sha256": "22bde63c8e2a2b80d0dff327c8d4c05fc7c8012c81eb88181a49865839e8fee3"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/fixed-product-inputs.json",
+      "bytes": 68805,
+      "sha256": "77b9c56e182440df93900ebdeac51673fd97e97dabb5f7e6966a1faaa2ef4934"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/product-input-delta.json",
+      "bytes": 279,
+      "sha256": "b452673c65f4ba510ca43b7312d98517afda73f999461f4d0a485d9ff54733ca"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/app-manifest.json",
+      "bytes": 31190,
+      "sha256": "d66ef126b2b462bbb3457ea3e74966a2092dbc6761202283dc3db9ac7b5ba84f"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/fixed-app-manifest.json",
+      "bytes": 31190,
+      "sha256": "174859c08fe2111a241659c65c4360d8dc7e66b0cb11553b1a55b4a27f42205d"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/archive-manifest.json",
+      "bytes": 14162,
+      "sha256": "f4b0ccd22e9b9d8ff0192c2fa3d8cfd4846d64d2614163557644ff1c075a501b"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/11-input-contract.json",
+      "bytes": 157,
+      "sha256": "24eee2dba6bfa52cb1ff9dae75978c46b4d952c7d45fc1ebf29c8df3bd47cb32"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/18-editor-contract.json",
+      "bytes": 74,
+      "sha256": "0fb6d8db4a8be9ccf9fe1ba4f7e045424daca8ab16bd575c82fe850d249cb585"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/18-editor-assertion-failure.json",
+      "bytes": 149,
+      "sha256": "7a637e6a496f717cd669349100f7afcebb9a80b4086282bff398b1e0487d8041"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/21-navigation-observer-failure.json",
+      "bytes": 138,
+      "sha256": "580903e9fb90328469b42e5069c54fa6240858cc8311153cdc8e40d0479a1ce2"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/37-download-contract.json",
+      "bytes": 466,
+      "sha256": "b1eae4ad0ddff809c8d30195d1ecc79708c66caec331ff3170d5b6080ae34890"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/52-cold-start-contract.json",
+      "bytes": 229,
+      "sha256": "60e023d22671c0a29b56ae2612ee297e54b7e70ac51c1289153a7afb3ade53b7"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/53-cold-storage-contract.json",
+      "bytes": 280,
+      "sha256": "b7d2e778f426cacddb4776f064cb48bade16db55a539db56dd35f4a032353602"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/58-cold-auth-contract.json",
+      "bytes": 113,
+      "sha256": "1d2013a49a1aea42ff4d54ae9d0f236e6b1771280ba3590f03c52be54555c9fe"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/63-visual-library-input.json",
+      "bytes": 157,
+      "sha256": "0fc36294cd2332cce2092bedb8b0586674aa1edeede82f77ffab888deb37e910"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/67-body-observer-failure.json",
+      "bytes": 174,
+      "sha256": "710474f734a7f2f87928cf3a0c3ea63cd534968eb179ae4a6d06616a6deb41d3"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/69-locator-contract.json",
+      "bytes": 385,
+      "sha256": "b23adc373e44e7c500b98df257c0852e66a1870739889de87ce1147219a495f3"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/69-body-pixel-contract.json",
+      "bytes": 282,
+      "sha256": "8ce7ffc3eaefa47fbbb1e37d622b1b12e8073146fd0fe7d13807eff6dd9936a9"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/69-invalid-incomplete-image-contract.json",
+      "bytes": 216,
+      "sha256": "acf3679ac1572e3815cbd3e8743bc30cdfd0bca0c58bc6ab04866b75950d5d82"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/72-close-storage-contract.json",
+      "bytes": 376,
+      "sha256": "09e11d9f426065176b6282d92159b1ee2dfd0e092780e141fbaa9bd92fb2ff3c"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/80-search-input.json",
+      "bytes": 92,
+      "sha256": "c22350bc1043cf5064c97eceb7b0e66747bcfb32b7a2a66b9215fc403e8fe3c0"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/85-search-response-contract.json",
+      "bytes": 969,
+      "sha256": "b71c159d6ebe388aa5fb14d9d476ceadddf78353e2e0cc147c1da602398e6d80"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/86-replacement-container-observer-failure.json",
+      "bytes": 196,
+      "sha256": "b3a8574329c568870dda5845441a55dd0f13521b6e3c9525f685abba49931856"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/87-upgrade-contract.json",
+      "bytes": 645,
+      "sha256": "ee6606d7de2d3c9e99d06302a609e9fb48bad3626275874ae8c2f8927a1db683"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/94-fixed-search-input.json",
+      "bytes": 128,
+      "sha256": "837363d85303c8fac352e7261952ffd5c93ee0d1d6370a7a4a9d69b931cf7ce7"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/96-fixed-search-contract.json",
+      "bytes": 165,
+      "sha256": "3beb8d533615b7a6db1bd36401b33f255d6be80bc6320f28054ea074c917f462"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/100-navigation-follow-contract.json",
+      "bytes": 158,
+      "sha256": "577ecd446ccd9f6fb74534840dbfa0d3b57a99dc21b639036b8a9fda8ea059d4"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/private-driver-build-environment-failure.json",
+      "bytes": 40,
+      "sha256": "b1da4a0b8f41eddacd3b61da5aa12540805652f003beedea856a96f8b5d3b998"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/private-driver-clean-build-result.json",
+      "bytes": 110,
+      "sha256": "f6117431bb7391f0fd7ff1802ad75b930a0375351788ac5058c070d92329c65c"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/driver-exit.json",
+      "bytes": 16,
+      "sha256": "d0d35b2446827534daa4e5380ece1ab64da277b4412c5e993cff75d27fd34bb2"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/driver-stop-request.json",
+      "bytes": 102,
+      "sha256": "0549c2b7b3863b2cb8216b2671eb6df4fbb5790c749dd61b121d32c51b2d708f"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/driver-config.json",
+      "bytes": 125,
+      "sha256": "2c006c712a1ca6d16cabcd5997006e247147501259b530f051ffaf7c8d1d2977"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/34-detail-frame.json",
+      "bytes": 592,
+      "sha256": "cfe408c838632104891f90e57d7cbe1e8b108efcdf89d092c63be53c3591526c"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/42-reader-initial-frame.json",
+      "bytes": 533,
+      "sha256": "d31d2c86b38d895b2c665995dc6beca606d7ac6164517648973c9d266e251aaf"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/47-image-selection.json",
+      "bytes": 256,
+      "sha256": "bec6478fd6c4ec99e9e799326a4c234664d828ec9bf402365ebebb91d1fcb49c"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/69-cold-reader-frame.json",
+      "bytes": 759,
+      "sha256": "378d7f0e4d4c29f2c6efe8423b89948df3d0f4f4ac841cd68d76bed4f6da4c6c"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/97-fixed-navigation-result-frame.json",
+      "bytes": 940,
+      "sha256": "ee6bfeac5c72b4925431952637c1afea9e1a11f853f1ff9dd215293edd1f3d2f"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/navigation-390.png",
+      "bytes": 19787,
+      "sha256": "495fb1bbaee5979eb6593b405c8a5b99ab6988e69a879e50a8df2297e8364fd0"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/navigation-834.png",
+      "bytes": 22225,
+      "sha256": "2c5fbdaf3735287ada7b022f5b84f2661d967d440dbf626f462e248aad1bccf3"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/navigation-1280.png",
+      "bytes": 24271,
+      "sha256": "f14a151556fae6b13005afcfacbc6100dcedf59431cdddf445da45ffe6c0f8de"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/97-fixed-navigation-result.jpg",
+      "bytes": 55269,
+      "sha256": "a123356f17ca2d01b2744d661aefa602940684a12e50d7d5b3b0886d48716f91"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/setup.py",
+      "bytes": 2057,
+      "sha256": "baeca0574f2f37d6a5b6f6603d2414b39a605fbf8dd99e1e8c85c8abf31a1690"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/build-private-driver.py",
+      "bytes": 961,
+      "sha256": "e6cddfff8e64bb5c44c8d934c4715243a2df6165f3fcad1b1a33246edaf96e87"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/start-driver.py",
+      "bytes": 1783,
+      "sha256": "97ee764c2ba577b91bfeb90f2a1a27d69ad5a0fdd5ff2dee3a58e9b01d3bd4ae"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/storage.py",
+      "bytes": 2317,
+      "sha256": "0b29356dcca9ab5df925374fb9d6e71f266bf6142016e7eab38efe45f2ded14b"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/image-check.swift",
+      "bytes": 1214,
+      "sha256": "a0b0e081e1e408197a6b779c6ad75c904905df4f5c955fd45baac578eb9751dd"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/install-fixed.py",
+      "bytes": 3886,
+      "sha256": "607a609bf900b442dac9002165ee8ba3504d3b3af31d1897202e202743cfb733"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/resume-upgrade.py",
+      "bytes": 2396,
+      "sha256": "57a0e139b9180218568605b6b0272e39e21c8d41a487fccaf7691d068fde5f9b"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/finish.py",
+      "bytes": 3559,
+      "sha256": "c7dbc5342a4dc4d4b4768fdf8231a7912c0ef33b6ca882febdb0ae7468f8b610"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/cleanup.py",
+      "bytes": 2861,
+      "sha256": "737735c2571541843349d10fad95d7663bdc1dfc28d3caa7c098227a6a5f6c50"
+    },
+    {
+      "path": "/private/tmp/fbooks-opds-secure-ipad-20261203/visual-test-copy.dart",
+      "bytes": 21300,
+      "sha256": "73c6632fca340714775b6597bb791c1f517e3fc93dbbe16485e2fbd93f1f0241"
+    }
+  ]
+}

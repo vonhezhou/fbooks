@@ -1,0 +1,606 @@
+{
+  "date": "2026-12-03",
+  "status": "controlled_required_auth_backend_and_android_native_passed",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-auth-local-20261203",
+  "scope": "本机独立真实Mansou构建实例启用required认证，补生产Fbooks适配器及Android专属模拟器Token配置/失效恢复。唯一小说规则和最小漫画插件都是本轮夹具。",
+  "verificationPlan": {
+    "mockUnit": "业务规则沿用现有Mock/失败恢复单测；本轮无产品逻辑修改，公共509项与5469基线精确，不重复全量或逐业务分支真实验证。",
+    "realContract": "官方交互式CLI初始化、登录/Token夹具准备；生产适配器读写唯一小说/漫画源，有效Token成功，无Token/无效Token/撤销Token401及拒绝写入不改状态。",
+    "native": "专属API36正式main配置一次、冷认证；仅撤销测试Token触发真实401，正式编辑更新一次并冷恢复，最后正式本机移除。原生阶段不发服务器源写入。",
+    "excluded": "不验证NUC同一镜像required部署、真实社区漫画上游/阅读/图片、真机UI或硬件Keystore安全级别，不实施延期安装/更新功能。"
+  },
+  "isolatedServer": {
+    "realImplementation": "复用既有venera_web/apps/server/dist和工作区依赖，未stub服务器路由、鉴权、SQLite、插件运行时或源管理实现。",
+    "runtime": "现有Node22.23.5，ABI127；内存探针SQLite3.53.1。默认Node26及依赖缓存保持。",
+    "authMode": "required",
+    "bindHost": "127.0.0.1",
+    "data": "仅本轮临时目录，已删除",
+    "compiledInputFilesMatched": 162,
+    "sourceGitCommitVerified": false,
+    "sameAsNUCImmutableImageVerified": false,
+    "noDockerDeploymentClaimed": true,
+    "administratorSetup": "官方admin init伪终端，无密码参数/回显；临时Cookie/CSRF只供夹具准备、Token撤销和清理。生产适配器用真实Bearer Token。",
+    "fixtures": "唯一默认禁用小说规则及唯一三属性ComicSource插件，通过实际运行时加载；插件无网络方法。没有修改用户现有源或访问NUC。"
+  },
+  "backendContracts": {
+    "productionAdapter": "HttpMansouSourceAdministration / HttpMansouCatalog",
+    "credentialBoundary": "探针使用可替换内存Token仓储，仅模拟安全存储边界；HTTP、鉴权、源管理和SQLite均为真实实现。",
+    "novel": {
+      "productionAdapterUsed": true,
+      "authModeRequired": true,
+      "noTokenListRejected401": true,
+      "validTokenListAndEnabledFavoriteWritesPassed": true,
+      "invalidTokenWriteRejected401": true,
+      "rejectedWritePreservedFlags": true,
+      "otherSourceCoreMetadataExact": true,
+      "revokedTokenListRejected401": true,
+      "fixtureAdminRevocationHTTP": 200,
+      "finalOwnedEnabled": false,
+      "finalOwnedFavorite": false,
+      "requestCount": 17,
+      "statuses": [
+        401,
+        401,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        401,
+        200,
+        200,
+        200,
+        200,
+        401,
+        401
+      ]
+    },
+    "comic": {
+      "productionAdapterUsed": true,
+      "kind": "comic",
+      "authModeRequired": true,
+      "noTokenListRejected401": true,
+      "validTokenListAndEnabledFavoriteWritesPassed": true,
+      "invalidTokenWriteRejected401": true,
+      "rejectedWritePreservedFlags": true,
+      "otherSourceCoreMetadataExact": true,
+      "revokedTokenListRejected401": true,
+      "fixtureAdminRevocationHTTP": 200,
+      "finalOwnedEnabled": false,
+      "finalOwnedFavorite": false,
+      "requestCount": 17,
+      "statuses": [
+        401,
+        401,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        401,
+        200,
+        200,
+        200,
+        200,
+        401,
+        401
+      ]
+    },
+    "writeOwnership": "生产探针在发网前限制回环origin和唯一目标ID；仅四次有效启停/收藏写入/种类，另一次无效Token写入被401拒绝。其他源核心字段精确。",
+    "temporaryCLIScope": "沿dart-build-cli-app技能使用bin入口、ArgParser、非零失败退出和finally释放；探针仅作本轮自动化真实契约，不发布或引入项目依赖。"
+  },
+  "androidNative": {
+    "formalMain": true,
+    "debug": true,
+    "API": 36,
+    "AVD": "FbooksMansouAuth20261203",
+    "phoneDimensions": [
+      1080,
+      2400
+    ],
+    "artifact": {
+      "apk": "/private/tmp/fbooks-opds-secure-android-20261203/formal-main.apk",
+      "bytes": 209413331,
+      "sha256": "cba93d4d46e50429ba748b4ed754438f2f61cc2886fedff3381bf49304b04c45",
+      "productInputFiles": 531,
+      "installedSHA256Exact": true
+    },
+    "firstCredentialInputCount": 1,
+    "tokenFieldProtected": true,
+    "firstSaveSentOnce": true,
+    "firstCold": {
+      "firstPID": "3834",
+      "coldPID": "5328",
+      "all12TablesExact": true,
+      "allSharedPreferencesFilesSHA256Exact": true,
+      "encryptedSecureStorageFilesPresent": true,
+      "tokenInputCount": 1,
+      "coldProtectedListWithoutRetypingToken": true,
+      "exactOwnedNovelAndComicVisible": true,
+      "nativeServerRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/sources/metadata",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/novels/sources",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/sources/metadata",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/novels/sources",
+          "status": 200
+        }
+      ],
+      "remoteWritesFromNativeUI": 0
+    },
+    "realRevocationFailure": {
+      "HTTP401Visible": true,
+      "local12TablesExact": true,
+      "all4PreviouslyLoadedRowsRetained": true,
+      "sourceIdentityAndCreatedAtExact": true
+    },
+    "recovery": {
+      "beforePID": "5328",
+      "coldPID": "6314",
+      "HTTP401ObservedBeforeCredentialEdit": true,
+      "same12BusinessTablesAndSourceCreatedAtExact": true,
+      "secureStorageCiphertextChangedForReplacement": true,
+      "allSharedPreferencesFilesExactAfterReplacementColdStart": true,
+      "replacementInputCount": 1,
+      "replacementColdAuthWithoutRetyping": true,
+      "nativeRecoveryRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/novels/sources",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/sources/metadata",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/sources/metadata",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/novels/sources",
+          "status": 200
+        }
+      ],
+      "remoteSourceWrites": 0
+    },
+    "rawCredentialScans": [
+      {
+        "stage": "25-stopped-before-cold",
+        "files": 11
+      },
+      {
+        "stage": "34-cold-native-snapshot",
+        "files": 11
+      },
+      {
+        "stage": "54-replacement-saved",
+        "files": 11
+      },
+      {
+        "stage": "63-recovered-cold-snapshot",
+        "files": 11
+      }
+    ],
+    "sourceRemoval": "正式本机菜单确认移除后12表空/quick_check=ok，未独立dump Keystore；随后卸载应用并删除整个专属AVD。",
+    "allNativeServerSourceWrites": 0
+  },
+  "visual": {
+    "managementPage": "单手机纵屏四行、筛选/选择/收藏与开关相关图标可见，未见相关布局溢出；未扩为全无障碍验收。",
+    "imageOptimization": {
+      "originalSize": [
+        1080,
+        2400
+      ],
+      "originalBytes": 267175,
+      "previewPath": "/private/tmp/fbooks-mansou-auth-local-20261203/android-native/35-cold-management-visual.jpg",
+      "previewSize": [
+        630,
+        1400
+      ],
+      "previewBytes": 125346,
+      "candidates": {
+        "35-cold-management-visual.png": 267175,
+        "35-cold-management-visual.jpg": 125346,
+        "35-cold-management-visual-small.png": 246819
+      }
+    },
+    "uploadedPreview": "仅查看本地生成的630×1400 JPEG，125346字节；原1080×2400 PNG267175字节保留，候选PNG246819字节。未在Token输入期间截图。"
+  },
+  "retainedFailures": [
+    {
+      "case": "默认Node26载入SQLite原生模块失败",
+      "classification": "环境ABI不匹配/已解决",
+      "detail": "模块127与运行时147不匹配；显式使用已有Node22/127，不重装依赖或重编译其他仓库缓存。"
+    },
+    {
+      "case": "返回来源页的即时菜单节点断言",
+      "classification": "量具观察时点/已解决",
+      "detail": "单次Back后即时0节点；读取同一次返回的稳定来源页后仅补未发送编辑动作，未重复Back、Token输入或保存。"
+    },
+    {
+      "case": "清理时监听地址数值断言",
+      "classification": "量具输出格式/已解决",
+      "detail": "lsof默认解析localhost导致127.0.0.1断言失败；源/Token/会话已清理。对同一PID加-nP确认仅回环监听后正常停止，未重复HTTP删除或登出。"
+    }
+  ],
+  "cleanup": {
+    "serverExitCode": 0,
+    "emulatorExitCode": 0,
+    "ownServerProcessAbsent": true,
+    "loopbackServicePortClosed": true,
+    "ownAVDDeleted": true,
+    "testPackageUninstalled": true,
+    "activeTemporaryDataRemoved": true,
+    "temporaryCredentialFileRemoved": true,
+    "temporaryTokensRevokedAndBrowserLoggedOut": true,
+    "serverCompiledInputsMatched": 162,
+    "productInputsMatched": 548,
+    "androidInputsMatched": 531,
+    "installedAndLocalAPKHashExact": true,
+    "evidenceFilesCredentialScanned": 291,
+    "loginSecretsAbsentFromServerDataBeforeRemoval": true,
+    "generatedCredentialsAbsentFromRetainedEvidence": true,
+    "serverCSRFStorageQualification": "数据库会话设计可保存CSRF值；扫描数据目录仅要求密码/Token/会话凭据无明文，CSRF不作为独立登录凭据。会话已登出且数据目录最终删除。",
+    "originalNUCServiceAccessed": false,
+    "originalUserDataAccessed": false,
+    "physicalAndroidInstallRetried": false,
+    "XRUsed": false
+  },
+  "checks": {
+    "realDartContractRuns": 2,
+    "realProductionRequests": 34,
+    "probeCompileAndHelpPassed": true,
+    "probeFormatted": true,
+    "newProductTestsAdded": false,
+    "unitOrFullFlutterTestsRerun": false,
+    "matchingFullTestBaseline": 5469,
+    "productInputsMatched": 548,
+    "androidInputsMatched": 531,
+    "commonLibVendorMatched": 509,
+    "serverCompiledInputsMatched": 162,
+    "productCodeChanged": false,
+    "commitOrPushPerformed": false
+  },
+  "remaining": "B1的本地required实例和合成漫画源真实后端写入已补受控契约；NUC当前镜像的required模式、可用社区漫画源/在线阅读、两端真机与C整项仍按原边界待验。iPhone UI自动化和Android真机安装许可未据此放行。",
+  "documentationAndSkillAssessment": "更新本机独立认证实例可执行条件、清单/路线图和架构证据。既有CLI技能足够；补充隔离验证的经验，不创建或修改技能。",
+  "evidence": [
+    {
+      "path": "prepare-result.json",
+      "bytes": 311,
+      "sha256": "8d0814193113a2c4cceb7cf6cc212f4925abefe21be4c093f328b54db0d60ffe"
+    },
+    {
+      "path": "server-inputs.json",
+      "bytes": 18864,
+      "sha256": "9ee8567ce187fff84f2ac84be3d773bc421ae01dfe2c92260799cda47e290d3e"
+    },
+    {
+      "path": "product-inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "bootstrap-result-safe.json",
+      "bytes": 731,
+      "sha256": "6086f2b9d85ad5dc90d981f0f1eaec4db0e5deeeac2d91f2048715f1b1929fb2"
+    },
+    {
+      "path": "comic-bootstrap-result-safe.json",
+      "bytes": 954,
+      "sha256": "8334e89f85161d3b4e8d4a59710f4c1d9c2ddd96fc0f59afad2dd90c999b9aa9"
+    },
+    {
+      "path": "baseline-novel-state.json",
+      "bytes": 694,
+      "sha256": "eed56f9e51a68a2459628be173181038fecad01a358e744800c2231130d9f8bb"
+    },
+    {
+      "path": "baseline-comic-state.json",
+      "bytes": 896,
+      "sha256": "3c1296679c80ed01aafdc0263d40240eb7948f20f4307a8dace544b7813b9360"
+    },
+    {
+      "path": "dart-contract-result.json",
+      "bytes": 3418,
+      "sha256": "f0846f65487ff5b5ee2daae5a1e28a13d09d5b562c7279f0ce798b9b67b501f2"
+    },
+    {
+      "path": "dart-comic-contract-result.json",
+      "bytes": 3536,
+      "sha256": "00f27eefe23ff8bb4dbecc911cc6d9d145e963b0eeda23c1d366b49167f33a87"
+    },
+    {
+      "path": "dart-contract-safe.log",
+      "bytes": 50,
+      "sha256": "5cd019b88f4e4a3029f39320ca704308cf5785820b030c9362e48c8aca0f42b8"
+    },
+    {
+      "path": "dart-comic-contract-safe.log",
+      "bytes": 50,
+      "sha256": "5cd019b88f4e4a3029f39320ca704308cf5785820b030c9362e48c8aca0f42b8"
+    },
+    {
+      "path": "admin-cli-safe.log",
+      "bytes": 181,
+      "sha256": "f1c813acec7c16d425f85e256f10c968588af98cf426bc18fbbb7f359551d7a6"
+    },
+    {
+      "path": "server-safe.log",
+      "bytes": 31447,
+      "sha256": "0b5e5522146a6342153e7eacae1d720e29fc82fbc8f8cad93dffec998c1bc05e"
+    },
+    {
+      "path": "server-process.json",
+      "bytes": 112,
+      "sha256": "32e4bd01e2ff05453510db6d0d6747c1ea3ae5f50d895fe3259c9f48f7c13473"
+    },
+    {
+      "path": "server-exit.json",
+      "bytes": 15,
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "path": "listen-name-versus-numeric.txt",
+      "bytes": 57,
+      "sha256": "cfbdeb7cd83e20b09dd4e4f2a706bcda7eec14500a5b43f44467039e674fc2e2"
+    },
+    {
+      "path": "service-cleanup-before-stop.json",
+      "bytes": 962,
+      "sha256": "1554033a2473cadb007b740ce249ac6cc90d7e66ed52026e17a19175896a050f"
+    },
+    {
+      "path": "final-cleanup-result.json",
+      "bytes": 970,
+      "sha256": "d2845e2b0483f4fb38f39c8ce3c503b2eadf7288a4e6ffb8600492a91eff647a"
+    },
+    {
+      "path": "bin/contract.dart",
+      "bytes": 8261,
+      "sha256": "64fa753bd7ab1576fc550ab4b02d925e75a2ca471468c514076869d30f9a23a0"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 3035,
+      "sha256": "ef3107700a6c07447ebbdd3df156b519d7b6b98103a66db054378c3897d2d551"
+    },
+    {
+      "path": "start-server.py",
+      "bytes": 1341,
+      "sha256": "bf73caa66a0f3f58c16b81abc03d8557f5d313a0b92df6510a196b58363b2bce"
+    },
+    {
+      "path": "bootstrap-auth.py",
+      "bytes": 2700,
+      "sha256": "becbc8965d23e3d053b239494dc03122ac2d8af9c77bd7c0c2a546ae015cc366"
+    },
+    {
+      "path": "bootstrap-comic.py",
+      "bytes": 2455,
+      "sha256": "b2742e8403f9e30bb9f487c3fd7bbc8bc8311352d25f082463f64c3ed4ab6050"
+    },
+    {
+      "path": "prepare-android.py",
+      "bytes": 2375,
+      "sha256": "c9f52746ef2faa2341e6a05f1080b29fcdce106e244002577483bd581b529592"
+    },
+    {
+      "path": "revoke-native-token.py",
+      "bytes": 1323,
+      "sha256": "ff4c5324e986e72f5547236d18c64bc8ce1793e5e1756a0982929386723436f2"
+    },
+    {
+      "path": "cleanup-service.py",
+      "bytes": 3818,
+      "sha256": "046d69ff2cf47d8a54d61d00691d20e3ae13155b85264e94f95ed8afa526cdce"
+    },
+    {
+      "path": "finalize.py",
+      "bytes": 3129,
+      "sha256": "f61ffc329c323e2bc4675a3d3001db4c92a9e37feb6523d0787da84d9f54cc2b"
+    },
+    {
+      "path": "write-report.py",
+      "bytes": 10043,
+      "sha256": "caa8c0b57237d2c32e484f9a97f9a74fc884ace9a1b3a29e2f0dc0ef65c04bf6"
+    },
+    {
+      "path": "android-native/artifact.json",
+      "bytes": 241,
+      "sha256": "c2dde31a806a666992744335a9641af43c7d2f980cf06d9d74d5409b99486d3f"
+    },
+    {
+      "path": "android-native/product-inputs.json",
+      "bytes": 66731,
+      "sha256": "5e1e315c4b52d84823e4ccf5c84f744e36b57d03573481cc10c0cf0c4572f876"
+    },
+    {
+      "path": "android-native/device.json",
+      "bytes": 235,
+      "sha256": "21497416c5f49ce8ab481dcd0161f0a232b98bc674b7a0de533b7954e41e62c5"
+    },
+    {
+      "path": "android-native/configure-input-contract.json",
+      "bytes": 211,
+      "sha256": "dfc010110c16b045eb9cd3fe4f57755afbff4adcac5f4f25055555d5cdf65eed"
+    },
+    {
+      "path": "android-native/native-cold-result.json",
+      "bytes": 5152,
+      "sha256": "edf0679ef498bda3b3b1cb0bc625691a9b96413a43a6d97e86892b3a60cb20c9"
+    },
+    {
+      "path": "android-native/native-revocation-safe.json",
+      "bytes": 103,
+      "sha256": "96d142d4adc8e81130901105b3e465fb0046621bf986e8ac869aae81db52c4ec"
+    },
+    {
+      "path": "android-native/native-revoked-error-result.json",
+      "bytes": 180,
+      "sha256": "8ff6025ca08af9a63e8292c21ddba15259fa7767fedf257f9b48a788b113376e"
+    },
+    {
+      "path": "android-native/native-token-update-input.json",
+      "bytes": 180,
+      "sha256": "333d719a810184300efe9b000e34a279d2c8a355ba92cefd700fab100831037e"
+    },
+    {
+      "path": "android-native/native-recovery-result.json",
+      "bytes": 5214,
+      "sha256": "debed0687ad93cb1f154951a43e6fa5c55c2071f2864c24bf7f4e4ee64cee4a0"
+    },
+    {
+      "path": "android-native/cleanup-ui-result.json",
+      "bytes": 244,
+      "sha256": "bd20b31514affa82e246f028d3b5e10d6335db0f1657dd4c11879ee548c01766"
+    },
+    {
+      "path": "android-native/cleanup-avd-result.json",
+      "bytes": 112,
+      "sha256": "63af520c94e8bb26e42f03ee9fd9f7ab67972fd3f1ecdab4cd89ae3aad26b609"
+    },
+    {
+      "path": "android-native/emulator-exit.json",
+      "bytes": 15,
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "path": "android-native/emulator-process.json",
+      "bytes": 58,
+      "sha256": "ecbc474b1ab298cdc821e835577a75abf39b28f53ded6d01ea6af278e157204c"
+    },
+    {
+      "path": "android-native/emulator-stop-request.json",
+      "bytes": 109,
+      "sha256": "af00a6ef24e5e045a9c18dcb7b9b6c33668d32a1ded79704a823aac6ba588f68"
+    },
+    {
+      "path": "android-native/35-cold-management-visual-image-metadata.json",
+      "bytes": 416,
+      "sha256": "c5f0c1da596953f96ed4344a97efdb36b5ca6c794ba7c5826bd77cc39ccdf3fc"
+    },
+    {
+      "path": "android-native/35-cold-management-visual.png",
+      "bytes": 267175,
+      "sha256": "363fcda834eb518888d6153a9ce69a8e2476f45e1977f4307f14cc9b22e73f46"
+    },
+    {
+      "path": "android-native/35-cold-management-visual.jpg",
+      "bytes": 125346,
+      "sha256": "bdf71b9b79946201c82a8a6c7f20dbb5a66df1e4b61f53d4bdd1fc0b59d5d08d"
+    },
+    {
+      "path": "android-native/25-stopped-before-cold.tar",
+      "bytes": 160729600,
+      "sha256": "6e725be86468ca3a2850bef1c9a2a864f666f998bba6240a947e185f15c66ba8"
+    },
+    {
+      "path": "android-native/34-cold-native-snapshot.tar",
+      "bytes": 160730112,
+      "sha256": "da525e446ff0ee69b2bf467858fbb311b1cb72c26e08ba6b738087e42ea68986"
+    },
+    {
+      "path": "android-native/38-revoked-error-snapshot.tar",
+      "bytes": 160730112,
+      "sha256": "da525e446ff0ee69b2bf467858fbb311b1cb72c26e08ba6b738087e42ea68986"
+    },
+    {
+      "path": "android-native/54-replacement-saved.tar",
+      "bytes": 160730112,
+      "sha256": "1262c1dc5fb79f4ebbcdd6bf4b3b1bc7c46bcb96398198ce85adc775a6b26a39"
+    },
+    {
+      "path": "android-native/63-recovered-cold-snapshot.tar",
+      "bytes": 160730112,
+      "sha256": "e7c3f350f18f47f1f9820371c2170f4425fb827bb86139340eb6848cd3fa773c"
+    },
+    {
+      "path": "android-native/70-local-source-removed.tar",
+      "bytes": 160730112,
+      "sha256": "2fc55d0088134bf8c00a204aba95976fd31cdb265963762b96fbdeafc6752e0f"
+    },
+    {
+      "path": "android-native/33-cold-protected-list.xml",
+      "bytes": 16230,
+      "sha256": "225d27bd5ca3b4964b7677286184f0a7b936866bc723b431ee00228e50073bdd"
+    },
+    {
+      "path": "android-native/37-revoked-token-error.xml",
+      "bytes": 16942,
+      "sha256": "350085aeabbf111d0b63df385b1d613d5a13b6397c52f8480660ee81803b8514"
+    },
+    {
+      "path": "android-native/39-recovery-source-menu-ready.xml",
+      "bytes": 16612,
+      "sha256": "386d0d3865c24d8ceb3ad5e04049716640d6976b212654b7daf5782e02fec240"
+    },
+    {
+      "path": "android-native/39b-recovery-source-settled.xml",
+      "bytes": 6651,
+      "sha256": "5e8ae838ead66e15a56659aee74f4c81220f49d0a79bcc991baea87b6337e5eb"
+    },
+    {
+      "path": "android-native/62-replacement-cold-list.xml",
+      "bytes": 16230,
+      "sha256": "225d27bd5ca3b4964b7677286184f0a7b936866bc723b431ee00228e50073bdd"
+    },
+    {
+      "path": "android-native/69-local-empty-state.xml",
+      "bytes": 5938,
+      "sha256": "0f16a3d6ca7c7ac7ce68793c0cfb94c88b00ea10181a5d7ac6bde755a25eb1c6"
+    },
+    {
+      "path": "android-native/native.py",
+      "bytes": 5221,
+      "sha256": "dfedde442b92971a6394ad02c138f0a9962aba9bad40c6776552037a3f9b54a8"
+    },
+    {
+      "path": "android-native/configure.py",
+      "bytes": 1860,
+      "sha256": "48bfb27a20c797a0bf230ccc0634f47502fb40a4edc829d242dff97d7e0edf6a"
+    },
+    {
+      "path": "android-native/verify-cold.py",
+      "bytes": 4676,
+      "sha256": "42ff0c852b00adbee9aeb0f13d7f0ed43a859b29fc0706c88275bf681bed3f07"
+    },
+    {
+      "path": "android-native/update-token.py",
+      "bytes": 1626,
+      "sha256": "78b49dbd7e2ac7d71b88d8cc9eaa4aaac6d979c8e6f8877fe79365022b4a47e5"
+    },
+    {
+      "path": "android-native/verify-recovery.py",
+      "bytes": 4264,
+      "sha256": "04267efddc6525a7e7f0f8e5b3d47293c31cb3206b70eec566405f7317f80d03"
+    },
+    {
+      "path": "android-native/cleanup-ui.py",
+      "bytes": 2051,
+      "sha256": "318c2bde03551ba370bf8ad431812b5f917a6fbaa027be64d10d97629a505e6e"
+    }
+  ]
+}

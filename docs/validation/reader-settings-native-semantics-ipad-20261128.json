@@ -1,0 +1,1144 @@
+{
+  "date": "2026-11-28",
+  "scope": "共享阅读设置复杂面板iOS原生语义节点缺失的分组诊断与最小修复",
+  "result": "正式修复后两独立进程的原生设置定位/操作/关闭及数据保持通过；5秒偏好文件观察截止失败单列保留",
+  "environment": {
+    "platform": "iOS26.5 iPad simulator",
+    "device": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "flutter": {
+      "frameworkVersion": "3.47.9",
+      "channel": "stable",
+      "repositoryUrl": "https://mirrors.tuna.tsinghua.edu.cn/git/flutter-sdk.git",
+      "frameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+      "frameworkCommitDate": "2026-10-29 10:10:20 -0400",
+      "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+      "engineCommitDate": "2026-10-27 19:51:20.000Z",
+      "engineContentHash": "9e025265bef30b838c0c1b68cad19decf97048f2",
+      "engineBuildDate": "2026-10-28 04:22:45.983",
+      "dartSdkVersion": "3.13.7",
+      "devToolsVersion": "2.60.0",
+      "flutterVersion": "3.47.9"
+    },
+    "compiledSDK": "iphonesimulator27.2",
+    "package": "com.github.vonhezhou.fbooks.mansouCancelAcceptance"
+  },
+  "originalEvidence": {
+    "pids": [
+      1916,
+      2714
+    ],
+    "nativeSnapshots": [
+      "/private/tmp/fbooks-pdf-handle-spread-ipad-native-20261128/10-settings-actual.json",
+      "/private/tmp/fbooks-pdf-handle-spread-ipad-native-20261128/27-settings-native-missing.json"
+    ],
+    "visual": "设置面板实际可见，原生仅应用根；首次Button谓词截止未发送双页切换，后按截图点实际位置并读回偏好。",
+    "flutterTree": "pdf-flutter-semantics.txt通过现有进程本机VM只读服务导出，含标题、双页、下拉、滑块等完整节点；未热重载或调用业务回调。"
+  },
+  "controlledGroups": {
+    "baseline": [
+      {
+        "component": "material",
+        "pid": 5414,
+        "expectedLabel": "Sheet control",
+        "nativeSemanticsPresent": true,
+        "stage": "material-open",
+        "visibleLabelCount": 5
+      },
+      {
+        "component": "reader",
+        "pid": 5498,
+        "expectedLabel": "Sheet control",
+        "nativeSemanticsPresent": true,
+        "stage": "reader-open",
+        "visibleLabelCount": 5
+      },
+      {
+        "component": "surface",
+        "pid": 5520,
+        "expectedLabel": "Actual reader settings container",
+        "nativeSemanticsPresent": true,
+        "stage": "surface-open",
+        "visibleLabelCount": 9
+      }
+    ],
+    "outerOverlay": [
+      {
+        "component": "material",
+        "pid": 6509,
+        "expectedLabel": "Sheet control",
+        "nativeSemanticsPresent": true,
+        "stage": "material-open",
+        "visibleLabelCount": 5
+      },
+      {
+        "component": "reader",
+        "pid": 6557,
+        "expectedLabel": "Sheet control",
+        "nativeSemanticsPresent": true,
+        "stage": "reader-open",
+        "visibleLabelCount": 5
+      },
+      {
+        "component": "surface",
+        "pid": 6580,
+        "expectedLabel": "Actual reader settings container",
+        "nativeSemanticsPresent": true,
+        "stage": "surface-open",
+        "visibleLabelCount": 9
+      }
+    ],
+    "fullControls": [
+      {
+        "component": "tall",
+        "pid": 7952,
+        "expectedLabel": "Sheet control",
+        "nativeSemanticsPresent": true,
+        "stage": "tall-open",
+        "visibleLabelCount": 5
+      },
+      {
+        "component": "pdf-controls",
+        "pid": 8004,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": false,
+        "stage": "pdf-controls-open",
+        "visibleLabelCount": 1
+      }
+    ],
+    "components": [
+      {
+        "component": "mode",
+        "pid": 8740,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-mode",
+        "visibleLabelCount": 11
+      },
+      {
+        "component": "layout",
+        "pid": 8783,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-layout",
+        "visibleLabelCount": 10
+      },
+      {
+        "component": "background",
+        "pid": 8806,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-background",
+        "visibleLabelCount": 9
+      },
+      {
+        "component": "time",
+        "pid": 8827,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-time",
+        "visibleLabelCount": 8
+      },
+      {
+        "component": "fit",
+        "pid": 8849,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-fit",
+        "visibleLabelCount": 10
+      },
+      {
+        "component": "slider",
+        "pid": 8870,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-slider",
+        "visibleLabelCount": 10
+      },
+      {
+        "component": "switches",
+        "pid": 8895,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-switches",
+        "visibleLabelCount": 10
+      }
+    ],
+    "halves": [
+      {
+        "component": "mode,layout,background,time",
+        "pid": 9695,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-mode,layout,background,time",
+        "visibleLabelCount": 14
+      },
+      {
+        "component": "fit,slider,switches",
+        "pid": 9729,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "component-fit,slider,switches",
+        "visibleLabelCount": 14
+      }
+    ],
+    "fullWithoutOuterOverlay": [
+      {
+        "component": "pdf-controls",
+        "pid": 10536,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": false,
+        "stage": "pdf-controls-open",
+        "visibleLabelCount": 1
+      }
+    ],
+    "standardFlutterForm": [
+      {
+        "component": "flutter-form",
+        "pid": 11292,
+        "expectedLabel": "Flutter only form",
+        "nativeSemanticsPresent": true,
+        "stage": "flutter-form-open",
+        "visibleLabelCount": 15
+      }
+    ],
+    "semanticBoundary": [
+      {
+        "component": "pdf-controls",
+        "pid": 12039,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": false,
+        "stage": "pdf-controls-open",
+        "visibleLabelCount": 1
+      },
+      {
+        "component": "boundary-false",
+        "pid": 12080,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": false,
+        "stage": "boundary-false",
+        "visibleLabelCount": 1
+      },
+      {
+        "component": "boundary-true",
+        "pid": 12107,
+        "expectedLabel": "阅读设置",
+        "nativeSemanticsPresent": true,
+        "stage": "boundary-true",
+        "visibleLabelCount": 20
+      }
+    ]
+  },
+  "conclusion": "完整Fbooks设置组合才稳定复现。单控件/上下半组/等高度简单面板/普通Material表单正常；移除外层Overlay仍失败，排除其为必要条件。普通语义容器仍失败，显式子节点边界恢复20个可见节点。内部Flutter/iOS桥接丢失的更细机制未宣称已完全证明；修复的是设置容器需要独立子节点暴露的契约。",
+  "productChange": {
+    "file": "lib/features/reader/presentation/reader_settings_surface.dart",
+    "diff": "将既有Theme面板保留为局部值，返回Semantics(container:true, explicitChildNodes:true, child:panel)。4行差异；不改布局、控件、偏好值或保存路径。",
+    "before": "reader_settings_surface-before.dart",
+    "after": "reader_settings_surface-after.dart",
+    "actualEntry": "最终使用正式FbooksApp/数据库/偏好实现的隔离宿主，只增加既有身份及只读观察器；不宣称正式main启动验收。"
+  },
+  "validation": {
+    "plan": "原生桥接缺失由保留失败的真实iOS正反对照与正式页面复验；不添加仅断言包装层的Widget测试。既有面板/工具栏与三阅读器接线183项通过；按项目要求分析和全量。",
+    "module": "product-reader-module.log：183项通过（初始等价语义包装版本；最终全量覆盖同模块）。",
+    "analyze": "product-analyze.log：No issues found，5.0秒。",
+    "full": "product-full-test.log：5364项通过，1分48秒。",
+    "native": {
+      "pids": [
+        13758,
+        13900
+      ],
+      "nativeSettingsBothProcesses": true,
+      "nativeSingleThenDoubleAndClose": true,
+      "fullAnnotationRowsIdentical": true,
+      "sourceRowsIdentical": true,
+      "managedAssetBytesIdentical": true,
+      "doublePageRestored": true,
+      "currentAppDataContainer": "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/9DF8DA1D-4AC5-40C5-8B9C-84C0FB78032D",
+      "snapshotDirectory": "/private/tmp/fbooks-pdf-handle-spread-ipad-native-20261128",
+      "initialFiveSecondPreferenceObservationFailed": true,
+      "followup": "read-only persisted true, then new-process true; no repeat toggle"
+    },
+    "preferenceFollowup": {
+      "pid": 13758,
+      "uiSelectedDouble": true,
+      "filePreference": true,
+      "readTime": 1795859293.7998421,
+      "plistMtime": 1795859227.1503594,
+      "oldFailureTime": 1795859223.3938434,
+      "newInputSent": false,
+      "oldFiveSecondFailureRetained": true
+    },
+    "sourceInputs": "final-product-inputs.json：416项，除共享设置文件外匹配此前5364项版本。"
+  },
+  "failures": [
+    {
+      "classification": "已有产品原生语义缺陷，本轮修复",
+      "cause": "完整面板原生查询缺失；原始失败/完整最小复现/普通边界失败保留，正式修复后另验两个PID。"
+    },
+    {
+      "classification": "临时量具编译",
+      "file": "build-full-controls.log",
+      "cause": "首次完整对照缺既有必填controlKey，编译失败未安装；补齐后新日志构建成功。"
+    },
+    {
+      "classification": "偏好文件观察截止，精确落盘延迟未证明",
+      "file": "formal-fix-failure.json",
+      "cause": "单→双的原生操作后5秒文件检查截止；失败原生快照已Selected双页，后续只读文件为true，新进程亦恢复true。未重复切换/增大截止，原失败保持。无产品数据丢失证据。"
+    }
+  ],
+  "limits": [
+    "仅iPad模拟器的XCTest/WDA原生查询及操作；实际VoiceOver未验。",
+    "手机/Android/桌面平台原生手工未补；三尺寸自动回归不升级为这些平台手工通过。",
+    "原像素/范围手势组先用旧产品版本；最终修复包另核完整记录、偏好、来源及托管字节，并检查两页可见高亮RGB裁剪相同。"
+  ],
+  "cleanup": {
+    "bothTestBundlesUninstalled": true,
+    "allTestDataRemovedByUninstall": true,
+    "originalFilesUnchanged": 34,
+    "originalContainerUnchanged": true,
+    "httpSourceAlreadyStopped": true,
+    "simulatorShutdown": true,
+    "runnerTerminationPids": [
+      1728
+    ],
+    "pdfDataArchive": "/private/tmp/fbooks-pdf-handle-spread-ipad-native-20261128/final-test-data.tar",
+    "axDataArchive": "/private/tmp/fbooks-reader-settings-ax-ios-native-20261128/final-probe-data.tar"
+  },
+  "knowledgeReview": "按持续授权更新架构、roadmap、backlog与lessons；采用Widget验证与静态分析技能，未创建或修改技能。",
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-reader-settings-ax-ios-native-20261128",
+    "manifest": [
+      {
+        "file": "01-material-baseline.json",
+        "bytes": 6513,
+        "sha256": "2b1e8928b449f80649f28cfd3060ffc2e82d1019dd73749c1e286ebcd36ea7cf"
+      },
+      {
+        "file": "01-material-closed.json",
+        "bytes": 6513,
+        "sha256": "bc43c035a39d80c4d95521869572a12b28d797c2b27485a7e69b1396bd9b1819"
+      },
+      {
+        "file": "01-material-opened.json",
+        "bytes": 7352,
+        "sha256": "34fd222fb359cd83143bebe3bf2073ec7dc2358a84af7d9055d0071bd82abe4a"
+      },
+      {
+        "file": "02-reader-baseline.json",
+        "bytes": 6513,
+        "sha256": "e9005657491b764ce078c15900a52c9617a82ecba2bd3ab258790262a111f397"
+      },
+      {
+        "file": "02-reader-closed.json",
+        "bytes": 6514,
+        "sha256": "43aa748e1fdfac79af25b0cc30e4320ab244363851bcda6cfce98539c4a335eb"
+      },
+      {
+        "file": "02-reader-opened.json",
+        "bytes": 7352,
+        "sha256": "6818e039c78376c5005a0dc513f1b18c32d0c0c60d2a40a096c2e35ff36fbafa"
+      },
+      {
+        "file": "03-surface-baseline.json",
+        "bytes": 6512,
+        "sha256": "7dc6fc505e5a2f976d7fc0d0483bee768a44e51aeb4226d4bedb54a0a122a191"
+      },
+      {
+        "file": "03-surface-opened.json",
+        "bytes": 10603,
+        "sha256": "a516ce2ac619636a51c38a073c6d83dd8938b93022272bb56807f7fe66f4cf70"
+      },
+      {
+        "file": "baseline-Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 75532520,
+        "sha256": "9f59a6af79824fc410fcd154cb66ee41caac17c70a78db883862cf41d853854e"
+      },
+      {
+        "file": "baseline-Runner.app/Info.plist",
+        "bytes": 3055,
+        "sha256": "c632a1dbfdf44724f7284e9116ad7c6d3118a91ef2b3ad35c921984f262af037"
+      },
+      {
+        "file": "baseline-Runner.app/Runner",
+        "bytes": 89600,
+        "sha256": "31eb5fb252c0a1eff64d8c11e9d2a9c9ddb2972881ac00e8770c0e93a053f2f5"
+      },
+      {
+        "file": "baseline-Runner.app/Runner.debug.dylib",
+        "bytes": 12782464,
+        "sha256": "79a872c935f683656ec656726ac7c2d38160a03020f2de07c6f0c17d7ae315f6"
+      },
+      {
+        "file": "baseline-control-results.json",
+        "bytes": 574,
+        "sha256": "6a9ade2674c814c1857e4ef2cb267d5949f61fb6fcd4f46240273f5e32722e05"
+      },
+      {
+        "file": "baseline-controls.log",
+        "bytes": 2550,
+        "sha256": "f80441839dbebf9bba38e29bf9a198928e00d52af600de3c6fe527644f209fac"
+      },
+      {
+        "file": "baseline-probe.dart",
+        "bytes": 2600,
+        "sha256": "7e38783dc2978f6bb8f19e4d58696ec47086790e9149fd1dac7b4f2158f2f427"
+      },
+      {
+        "file": "boundaries-01-pdf-controls-baseline.json",
+        "bytes": 15617,
+        "sha256": "2907d6b1bd8f8d4439a69885ed9670aac5cb5628060003354b7577853a3142ab"
+      },
+      {
+        "file": "boundaries-01-pdf-controls-opened.json",
+        "bytes": 2751,
+        "sha256": "b27dafa2d165fd2f6b28666ac4d7e70de83b3e61db40580b1fcb9ec88a151f38"
+      },
+      {
+        "file": "boundaries-02-boundary-false-baseline.json",
+        "bytes": 15617,
+        "sha256": "4dc02a0f66a11ee3293a59032ea6a91783cf50a016b6b114603d872dd52e2e3b"
+      },
+      {
+        "file": "boundaries-02-boundary-false-opened.json",
+        "bytes": 2748,
+        "sha256": "a0e52c37fa2db2cdc40f95eb311a191b13328d55666d8ee9a9fd30bf182093ab"
+      },
+      {
+        "file": "boundaries-03-boundary-true-baseline.json",
+        "bytes": 15618,
+        "sha256": "74f20bd4455c62c8c14918ad014230bdbbf14e7a17cb568bcfd1ca8201e4d093"
+      },
+      {
+        "file": "boundaries-03-boundary-true-opened.json",
+        "bytes": 18456,
+        "sha256": "1b836e1c62f215bd8bb5dc253cdf2ce41f6d7fa89edc0bf8db7e4c25010f36b6"
+      },
+      {
+        "file": "boundaries-probe.dart",
+        "bytes": 8009,
+        "sha256": "6973603c585b009472067c483432a816cbf6631db47adf1b0dce5b6747b3bcad"
+      },
+      {
+        "file": "boundaries-variant.json",
+        "bytes": 704,
+        "sha256": "55b6d5d2cbc8d2e03b635035b1a5e74326e0e57404ff53ddb46e443bd8f386be"
+      },
+      {
+        "file": "build-boundaries.log",
+        "bytes": 488,
+        "sha256": "8459226a21cc9c3c7aa0c29bef4437a4aa3aa17123121820e210d89cdfc1099b"
+      },
+      {
+        "file": "build-components.log",
+        "bytes": 488,
+        "sha256": "02cccfa21c567a76cef8baad9a7615399d2afea6c3f6cfda3f3883d3ece8addf"
+      },
+      {
+        "file": "build-final-product.log",
+        "bytes": 484,
+        "sha256": "51c7dd773f584d42a8a1598f8a4e9760a9dced35783e01fb01fa87fc886bab25"
+      },
+      {
+        "file": "build-flutter-only.log",
+        "bytes": 488,
+        "sha256": "02cccfa21c567a76cef8baad9a7615399d2afea6c3f6cfda3f3883d3ece8addf"
+      },
+      {
+        "file": "build-full-controls-fixed.log",
+        "bytes": 488,
+        "sha256": "31bde3683d742caca980e936b96f6994011b0245cea6f23320b1cd9a44b5b5c7"
+      },
+      {
+        "file": "build-full-controls.log",
+        "bytes": 2107,
+        "sha256": "4cd33cfc7d08c48e9bc0b1f96ed0a810a0e32dca0b0a690cc41d23eb3c30e873"
+      },
+      {
+        "file": "build-full-no-overlay.log",
+        "bytes": 488,
+        "sha256": "fe9108a3e0d51391e82f87ddffa7f17d70fb1f75e2d21ceb011b3ba80b70e34e"
+      },
+      {
+        "file": "build-halves.log",
+        "bytes": 488,
+        "sha256": "8459226a21cc9c3c7aa0c29bef4437a4aa3aa17123121820e210d89cdfc1099b"
+      },
+      {
+        "file": "build-outer-overlay.log",
+        "bytes": 488,
+        "sha256": "514ceb0d1d7bf92b8d3ef0a93745e647760cf3a1ba5c0e9534bb43d20c0b0aa9"
+      },
+      {
+        "file": "build.log",
+        "bytes": 1193,
+        "sha256": "b98b8fbd95ed9ae087a37a6ebb24520afd2c5131c4cded3e8e5b23a80136d0f4"
+      },
+      {
+        "file": "cleanup-contract.json",
+        "bytes": 464,
+        "sha256": "72f9c3918813d4620ba91f7977390563d8d9e6e4a2b7b74e2c78c8bb173aa90e"
+      },
+      {
+        "file": "cleanup.log",
+        "bytes": 436,
+        "sha256": "a626c4ba06a9d86523c2af67a310c735c21703f95aa6f0a624fe6984b46112c8"
+      },
+      {
+        "file": "cleanup.py",
+        "bytes": 2893,
+        "sha256": "2051cc677f78e27179429f2b849730560d6b9dbf488e359b7382df9925ee74db"
+      },
+      {
+        "file": "components-01-mode-baseline.json",
+        "bytes": 11956,
+        "sha256": "1693784645b61f5669f29b3455c061da1c49c7552fa9b81c92cc8e56d4f96669"
+      },
+      {
+        "file": "components-01-mode-opened.json",
+        "bytes": 11709,
+        "sha256": "97f7ee224de2172cbe50f1b86b788fc88b4c776ddb95476993787756fccf940f"
+      },
+      {
+        "file": "components-02-layout-baseline.json",
+        "bytes": 11956,
+        "sha256": "350d867a4f806d2c6742cc10e390043f7f78f607fb81d96e07bf271ce0cca421"
+      },
+      {
+        "file": "components-02-layout-opened.json",
+        "bytes": 11082,
+        "sha256": "01c215d2c502cf51f42491e7f7ce771d4ce7a95aadde54ba4de6cc87ff7faee2"
+      },
+      {
+        "file": "components-03-background-baseline.json",
+        "bytes": 11956,
+        "sha256": "6c3d8b8c315ecc5c7efd28e6fae787ac3ba7ee9bca594ee4461f165055a4eb79"
+      },
+      {
+        "file": "components-03-background-opened.json",
+        "bytes": 10458,
+        "sha256": "c5ef7aa21da6a5214e2bc3010f55764bf7afa4c5bcdbdbe145d9450a747767ad"
+      },
+      {
+        "file": "components-04-time-baseline.json",
+        "bytes": 11956,
+        "sha256": "de9ece31e324f6a53d2b77a158943f14531163e282876c9468407d80ea2f14b2"
+      },
+      {
+        "file": "components-04-time-opened.json",
+        "bytes": 9957,
+        "sha256": "e55ebbb77ab0bff13b49a29403c22f3d9482311c10208c191df094f6eff3947c"
+      },
+      {
+        "file": "components-05-fit-baseline.json",
+        "bytes": 11956,
+        "sha256": "9213398be2011750194a07875d4d4f796f0355ead6b44e7b9be28f792d12cea2"
+      },
+      {
+        "file": "components-05-fit-opened.json",
+        "bytes": 11180,
+        "sha256": "7d2262cb8a6599f5ed2592cbbd18f488f6860de6132203b0c0231442188257e1"
+      },
+      {
+        "file": "components-06-slider-baseline.json",
+        "bytes": 11957,
+        "sha256": "d4ca861e292e9bdb07f75624729151925ad87ba0d4908385fba8cb5f564d6966"
+      },
+      {
+        "file": "components-06-slider-opened.json",
+        "bytes": 12072,
+        "sha256": "551d860b95471cb1c9146fccdc86ad5fc7c47747a6d1f3424cc795bea6c7e443"
+      },
+      {
+        "file": "components-07-switches-baseline.json",
+        "bytes": 11957,
+        "sha256": "a583f3dc5327c857429e7ef09abf924bfc7ff1de239110c4ecae50954d6d4621"
+      },
+      {
+        "file": "components-07-switches-opened.json",
+        "bytes": 11253,
+        "sha256": "0adeaa068e3b5494fca24c01ad062a90f113f14aa518c7e53ce9a190aefc4d62"
+      },
+      {
+        "file": "components-Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 75546384,
+        "sha256": "c9093f631ac130ed7d7ef7311f0a57967648c91a130cf710c117507ff563d834"
+      },
+      {
+        "file": "components-Runner.app/Info.plist",
+        "bytes": 3055,
+        "sha256": "efe49586aa120b903aaa88792143903af2b15c950ca276347dd44239b6446883"
+      },
+      {
+        "file": "components-Runner.app/Runner",
+        "bytes": 89600,
+        "sha256": "1fe40fddbbd8e0ff52c30f1c91ac8bd9781c3027bb8980d810706e04f3730783"
+      },
+      {
+        "file": "components-Runner.app/Runner.debug.dylib",
+        "bytes": 12782464,
+        "sha256": "79a872c935f683656ec656726ac7c2d38160a03020f2de07c6f0c17d7ae315f6"
+      },
+      {
+        "file": "components-probe.dart",
+        "bytes": 5476,
+        "sha256": "05fb2721f65504bf245e5df9aa05e7f1f2abe433f5f2f5105ce4702ceb5025c4"
+      },
+      {
+        "file": "components-variant.json",
+        "bytes": 701,
+        "sha256": "0ccfcadab1150dd43eba81e14746c34e32bf695afccb9f5a4875740b2d231e11"
+      },
+      {
+        "file": "continue_product.py",
+        "bytes": 5188,
+        "sha256": "58b68a857638638ab6abd7e3cdd78d3642500d95d7ea1c06b64e9665e8c1741e"
+      },
+      {
+        "file": "control-results-boundaries.json",
+        "bytes": 620,
+        "sha256": "7426ff700cb55592367d23a12778040f3e5bb496e28bb2f6d1c1de7e0a8fa5b8"
+      },
+      {
+        "file": "control-results-components.json",
+        "bytes": 1392,
+        "sha256": "8bfe7c95a5c37700ff7be40bbbb728181088c2cb50373113127777b1ea5f2d99"
+      },
+      {
+        "file": "control-results-flutter-only.json",
+        "bytes": 203,
+        "sha256": "3c62d8a4e0ed7e79890adadd59ff6be84864c20d48d33a03d8d3fcc4e0c1794b"
+      },
+      {
+        "file": "control-results-full-controls.json",
+        "bytes": 387,
+        "sha256": "4d70a0a3d6e702cca829b7076b0abbd77c4f26f471bb8ca9a67b5fe0c13772ec"
+      },
+      {
+        "file": "control-results-full-no-overlay.json",
+        "bytes": 210,
+        "sha256": "234f29ef119132f518afcefa030ad8dc66f4ad2322ce3c9c958ee94a3645de44"
+      },
+      {
+        "file": "control-results-halves.json",
+        "bytes": 469,
+        "sha256": "65d0454aae73ab2e290207c8a84a643c9a5985e5369e4ff9c932bcde1c439ba8"
+      },
+      {
+        "file": "control-results-outer-overlay.json",
+        "bytes": 574,
+        "sha256": "882448de67ae2e03f5ef527ddb7b25d9e6d56d964b0eb44eeea68fc4e134cd91"
+      },
+      {
+        "file": "control-results.json",
+        "bytes": 574,
+        "sha256": "6a9ade2674c814c1857e4ef2cb267d5949f61fb6fcd4f46240273f5e32722e05"
+      },
+      {
+        "file": "controls-boundaries.log",
+        "bytes": 3448,
+        "sha256": "cfab3c47cb0d7d2e0de176bb4920da0724fc296e0c6bb3100db5e7bab62f5cce"
+      },
+      {
+        "file": "controls-components.log",
+        "bytes": 7180,
+        "sha256": "8c797971f2e63e7645b058b2a40d19e6dcf9985e96a5a355503dd0f4029751ca"
+      },
+      {
+        "file": "controls-flutter-only.log",
+        "bytes": 1186,
+        "sha256": "8a7e9c80476ad8ef81c3d18742d5ea477b80da7541676d0a2a18851ec7ab6935"
+      },
+      {
+        "file": "controls-full-controls.log",
+        "bytes": 1799,
+        "sha256": "8a119b9c7b3883703829da21164ed82969f9c9f814f75b13a4e7ac7df06e33ec"
+      },
+      {
+        "file": "controls-full-no-overlay.log",
+        "bytes": 997,
+        "sha256": "919de7e7c82e4a486970ed2c47fdf7472d81a9e582e871883b3e5b520ad78d13"
+      },
+      {
+        "file": "controls-halves.log",
+        "bytes": 2484,
+        "sha256": "478682d4c6cc8b31b5974c1ee55380eed0f8cf9e9dae6957b75779f6c12f30f1"
+      },
+      {
+        "file": "controls-outer-overlay.log",
+        "bytes": 2838,
+        "sha256": "18775b615d9106b8d0bf3196c52c0547edd83b11979db93070397e16ae9f8f78"
+      },
+      {
+        "file": "controls.log",
+        "bytes": 2550,
+        "sha256": "f80441839dbebf9bba38e29bf9a198928e00d52af600de3c6fe527644f209fac"
+      },
+      {
+        "file": "controls.py",
+        "bytes": 3127,
+        "sha256": "9948bf5b3a9b592c71580c1d49021e204201380e1f298de61a7486c442fb1101"
+      },
+      {
+        "file": "final-probe-data.tar",
+        "bytes": 3072,
+        "sha256": "932daa4e9c017d81a053bacb7d505de4124f1b19f314443477b8fe9318cfdbb0"
+      },
+      {
+        "file": "final-product-Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 148140600,
+        "sha256": "21f3a40c7b42204a7d6b067bbda5ea06b593ca39fce94213a0c7373ef392b2d2"
+      },
+      {
+        "file": "final-product-Runner.app/Info.plist",
+        "bytes": 3051,
+        "sha256": "38738bd8060a6d15ddb43c625185b8e93d3bac20932684a4fbd7969b9a3f75e4"
+      },
+      {
+        "file": "final-product-Runner.app/Runner",
+        "bytes": 89600,
+        "sha256": "18b553de22d56c61b7e32c8a4cdc7e6fda9c214262f44c964d109ef8371d60de"
+      },
+      {
+        "file": "final-product-Runner.app/Runner.debug.dylib",
+        "bytes": 12781712,
+        "sha256": "7d59441ed0bff846d95d1db86e1f00a1118304f11ff992d06a896cd66408e0e8"
+      },
+      {
+        "file": "final-product-inputs.json",
+        "bytes": 64897,
+        "sha256": "366b9d3c20a8653ea4d96c4d0e7512412f991f78db43cd97c9b03a4da224844b"
+      },
+      {
+        "file": "flutter-only-01-flutter-form-baseline.json",
+        "bytes": 13925,
+        "sha256": "686ef2725939c468ab333a866bc2b3133e46634fb95163899a91176701b46621"
+      },
+      {
+        "file": "flutter-only-01-flutter-form-opened.json",
+        "bytes": 14382,
+        "sha256": "b83f568dc16b95d4fe417617bf4cacf967f359ac15e72f7966d8cab3adfce464"
+      },
+      {
+        "file": "flutter-only-Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 75552664,
+        "sha256": "06018b61dd24038c52b261cc94c01e51d13e70c671b2106bc715d34b5a6be356"
+      },
+      {
+        "file": "flutter-only-Runner.app/Info.plist",
+        "bytes": 3055,
+        "sha256": "8e679bb13b2999ee38a4f77451f68fc330e7dfce0380d38ef0dbe7f215dcecf2"
+      },
+      {
+        "file": "flutter-only-Runner.app/Runner",
+        "bytes": 89600,
+        "sha256": "0f12da5ce89f8dbb614ad213f8c8cef54123e305761d9833b6c023f51dfd2e03"
+      },
+      {
+        "file": "flutter-only-Runner.app/Runner.debug.dylib",
+        "bytes": 12782464,
+        "sha256": "075978612572bd475ff6dadf496d96546df9f9dd8d19b16937c5736cd74efe19"
+      },
+      {
+        "file": "flutter-only-probe.dart",
+        "bytes": 7636,
+        "sha256": "677b9cdac92c90db85aa35419deca1211ad157b250d1c65a3f6072ca2c707e24"
+      },
+      {
+        "file": "flutter-only-variant.json",
+        "bytes": 706,
+        "sha256": "54e322c0b9f35fccfecc83c8fe4651b3f5d9ed19b6f2c42e2a8c8cf3b62898e9"
+      },
+      {
+        "file": "flutter-version.json",
+        "bytes": 577,
+        "sha256": "f791c17152efafabf16a93632341204fff530577170f0a9ce3cc92247c3b4ff0"
+      },
+      {
+        "file": "formal-before-fix.json",
+        "bytes": 1813,
+        "sha256": "bd1cad862778fc8a33079b55c889e5fd76002eba0c1529b49e59ee64be4e9762"
+      },
+      {
+        "file": "formal-continuation.log",
+        "bytes": 3871,
+        "sha256": "2423ef748cb874f50a16ef29745b1efae21a94dabf7bd18afc9abeea24f08bfc"
+      },
+      {
+        "file": "formal-fix-failure.json",
+        "bytes": 261,
+        "sha256": "1f9df9e0586dbc2ec7ae009f873622d589c4f887ec5e825f1b8b94f9e53421cb"
+      },
+      {
+        "file": "formal-fixed-contract.json",
+        "bytes": 674,
+        "sha256": "0bba24d1c0073f33e0d58f5f244cf3aa2c80b9e830208a5e733f9776df38475b"
+      },
+      {
+        "file": "formal-preference-readonly-followup.json",
+        "bytes": 248,
+        "sha256": "62c39ea1f4c670f26cb8c07cb23833a912e301d051cff2ca0cf75658460f8458"
+      },
+      {
+        "file": "formal-verification.log",
+        "bytes": 3357,
+        "sha256": "18fd283722144fe60d1662a226aac15fec61697894d9980392b31513d2d94332"
+      },
+      {
+        "file": "full-controls-01-tall-baseline.json",
+        "bytes": 7710,
+        "sha256": "e53536fc1d05fee1ce8a725ebd5d88c40054996a81cc3931e77d09257dfff0b5"
+      },
+      {
+        "file": "full-controls-01-tall-closed.json",
+        "bytes": 7711,
+        "sha256": "1c00b0c0f51144286fcbb4487b702e0dd1e76285836a4359c7a7bb3b27ac68e0"
+      },
+      {
+        "file": "full-controls-01-tall-opened.json",
+        "bytes": 7374,
+        "sha256": "634485ad9e5b07c1a113f635fe4fe80027af45d6739eda18b2cda916d7db087a"
+      },
+      {
+        "file": "full-controls-02-pdf-controls-baseline.json",
+        "bytes": 7710,
+        "sha256": "f54ea7a0bab8aa2e87626087e1d761e783483c69049c5ac352aea175656569c6"
+      },
+      {
+        "file": "full-controls-02-pdf-controls-opened.json",
+        "bytes": 2746,
+        "sha256": "90c40eae6a621a5ad9d14a972a2baaf795d3beabb8dd6c98fdd6ae10d3b953fd"
+      },
+      {
+        "file": "full-controls-Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 75543920,
+        "sha256": "98eb97cfe88ff0dd34f2fe9f62f10d339151c8da22395c644b8301068f6f013c"
+      },
+      {
+        "file": "full-controls-Runner.app/Info.plist",
+        "bytes": 3055,
+        "sha256": "5b0a9ff5801485b5e25fbbf18addb6910cfeb7acc7d1c39030ffc83740e5b50d"
+      },
+      {
+        "file": "full-controls-Runner.app/Runner",
+        "bytes": 89600,
+        "sha256": "b498b59d4983e7a7b43ee1cbaeb1176f1b6c10df25ca3edc63f0456e6860e6e9"
+      },
+      {
+        "file": "full-controls-Runner.app/Runner.debug.dylib",
+        "bytes": 12782464,
+        "sha256": "79a872c935f683656ec656726ac7c2d38160a03020f2de07c6f0c17d7ae315f6"
+      },
+      {
+        "file": "full-controls-probe.dart",
+        "bytes": 4740,
+        "sha256": "b4ee063f2e0ebb79277e79d923125eeb87efea1d17b514935a267948ca6d0d68"
+      },
+      {
+        "file": "full-controls-variant.json",
+        "bytes": 704,
+        "sha256": "1e04226ea78a0c1cd50bcfdc9d4e8abb73f2acdfefedf0bed573b14432770824"
+      },
+      {
+        "file": "full-no-overlay-01-pdf-controls-baseline.json",
+        "bytes": 13312,
+        "sha256": "89d9126a77280911bce48d48cc8a74f6d643b189a966751a514898e5c8361bca"
+      },
+      {
+        "file": "full-no-overlay-01-pdf-controls-opened.json",
+        "bytes": 2752,
+        "sha256": "8df42dc40faf8b1cb9d83247f8f6b2513f65011a4b93b8b194f470eb8479dacf"
+      },
+      {
+        "file": "full-no-overlay-Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 75546856,
+        "sha256": "099b56e1733f7552458262c7e9241158ca959b37a01671a6c82cf58a99621e87"
+      },
+      {
+        "file": "full-no-overlay-Runner.app/Info.plist",
+        "bytes": 3055,
+        "sha256": "fcbafdc8c07f41231652268647b2d9fe1b9b9c7cc755c802647e228815b94bde"
+      },
+      {
+        "file": "full-no-overlay-Runner.app/Runner",
+        "bytes": 89600,
+        "sha256": "4439f9615b0f19ed44eb6a953b58353304ac456528340ec168d5df53005ff6a8"
+      },
+      {
+        "file": "full-no-overlay-Runner.app/Runner.debug.dylib",
+        "bytes": 12782464,
+        "sha256": "075978612572bd475ff6dadf496d96546df9f9dd8d19b16937c5736cd74efe19"
+      },
+      {
+        "file": "full-no-overlay-probe.dart",
+        "bytes": 5688,
+        "sha256": "b1ea5102ec008efe392e662fa026759c01e6e7b98f642eb4d999da84f932a86a"
+      },
+      {
+        "file": "full-no-overlay-variant.json",
+        "bytes": 709,
+        "sha256": "8e9eafe232da69fb053829b5c7dea821c834897e33b0f397e3c23d2db12b261d"
+      },
+      {
+        "file": "halves-01-mode,layout,background,time-baseline.json",
+        "bytes": 13309,
+        "sha256": "342d589297431b2b4301c2575b63d16702505b3d094564da6a16693526e0ad09"
+      },
+      {
+        "file": "halves-01-mode,layout,background,time-opened.json",
+        "bytes": 13338,
+        "sha256": "9e3846c489d579c670c15db7157f9fcd06a33e0c9bee3089b1efff14e3a90a7f"
+      },
+      {
+        "file": "halves-02-fit,slider,switches-baseline.json",
+        "bytes": 13308,
+        "sha256": "dae96ee13d73488dfb002c6ecedbdaa4ce83a56009792916a787d4bcff14589c"
+      },
+      {
+        "file": "halves-02-fit,slider,switches-opened.json",
+        "bytes": 14596,
+        "sha256": "4a821b2cdd08fbbb80bbf1c126f1c8618929f9d768f4f384adc669a9e19574b8"
+      },
+      {
+        "file": "halves-Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 75547104,
+        "sha256": "1be7f06f247d70dba215c2acb8dacea274945130ab27208f25b6cacd6b001fac"
+      },
+      {
+        "file": "halves-Runner.app/Info.plist",
+        "bytes": 3055,
+        "sha256": "be6b8479b01fd352f57b5e525a77e052785fe9ef18d90e5cace640f653b938ac"
+      },
+      {
+        "file": "halves-Runner.app/Runner",
+        "bytes": 89600,
+        "sha256": "f82d5e5cacf475e4a587569612e273f4944765fa61882438aea303582f393e6e"
+      },
+      {
+        "file": "halves-Runner.app/Runner.debug.dylib",
+        "bytes": 12782464,
+        "sha256": "79a872c935f683656ec656726ac7c2d38160a03020f2de07c6f0c17d7ae315f6"
+      },
+      {
+        "file": "halves-probe.dart",
+        "bytes": 5688,
+        "sha256": "b1ea5102ec008efe392e662fa026759c01e6e7b98f642eb4d999da84f932a86a"
+      },
+      {
+        "file": "halves-variant.json",
+        "bytes": 697,
+        "sha256": "9084c65caa714feaf56b3dea18df6d708fa7c676e331d2531700b7c023fbeb61"
+      },
+      {
+        "file": "instance.json",
+        "bytes": 426,
+        "sha256": "4168bc97fb2ccf83da9005d9d0905cb487d3088e73f7fb5ad7f1d8ddf247d6de"
+      },
+      {
+        "file": "native-system.log",
+        "bytes": 187690,
+        "sha256": "2b182c9016e3b90fb6e3c2c38d6451aba6efabc639208993dedff91c848298c8"
+      },
+      {
+        "file": "native_driver.py",
+        "bytes": 3614,
+        "sha256": "eb45fdecb52f1eeb6f98a3b075f8618bb9e500ed8e227391611dfdd4c8ce0431"
+      },
+      {
+        "file": "original-before.json",
+        "bytes": 10063,
+        "sha256": "8cda0dd491f9f0e25c38dabfdd0629f652e7b436bf2a7d0a01f50ec244af842f"
+      },
+      {
+        "file": "outer-overlay-01-material-baseline.json",
+        "bytes": 6538,
+        "sha256": "b3308540423436eaf8e9e0332e68c352c5bb2ddc2c5bd87f5c7b251c3ed90b65"
+      },
+      {
+        "file": "outer-overlay-01-material-closed.json",
+        "bytes": 6539,
+        "sha256": "6f42a7e920c7746a50faa5be2ab3502c44777cba0908ea7c449c4cd54695b225"
+      },
+      {
+        "file": "outer-overlay-01-material-opened.json",
+        "bytes": 7378,
+        "sha256": "95e896394a69dcd1e382780e0ed9570a50e403ab285858dedf20349868ab314f"
+      },
+      {
+        "file": "outer-overlay-02-reader-baseline.json",
+        "bytes": 6538,
+        "sha256": "b03408772fc1cec5a78dee59a4922b928619535770ba31e0b80d3f292cd25a61"
+      },
+      {
+        "file": "outer-overlay-02-reader-closed.json",
+        "bytes": 6539,
+        "sha256": "6b3a2d4a61fd19e0d92dd621b007e42f936a97ec49130c92d8b3d742934d6fba"
+      },
+      {
+        "file": "outer-overlay-02-reader-opened.json",
+        "bytes": 7378,
+        "sha256": "3839d8ad4616c801e25b0f44c4d295e54833e165007798a83f1e75ffbca6e101"
+      },
+      {
+        "file": "outer-overlay-03-surface-baseline.json",
+        "bytes": 6538,
+        "sha256": "91134e0f013e7619269b41f82cc2032b566cb7e313575efc272ad7378af5f692"
+      },
+      {
+        "file": "outer-overlay-03-surface-opened.json",
+        "bytes": 10630,
+        "sha256": "a78131cc5c7ceaefcf8714b746feca3060ed952970d90dde2e3df611812581e8"
+      },
+      {
+        "file": "outer-overlay-Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 75532904,
+        "sha256": "2cb5ea99b81c5529c66e23878794876c166a2413f3430a5434b981efc4994e4a"
+      },
+      {
+        "file": "outer-overlay-Runner.app/Info.plist",
+        "bytes": 3055,
+        "sha256": "2e83c741def7d3f01c489ead6c9f0d47c3cf9a7dd169dca9ddfa2222dad921eb"
+      },
+      {
+        "file": "outer-overlay-Runner.app/Runner",
+        "bytes": 89600,
+        "sha256": "f31f75702b65d9af2fdd0339406f954c767bf18372b88228e7240381f02e4e98"
+      },
+      {
+        "file": "outer-overlay-Runner.app/Runner.debug.dylib",
+        "bytes": 12782464,
+        "sha256": "79a872c935f683656ec656726ac7c2d38160a03020f2de07c6f0c17d7ae315f6"
+      },
+      {
+        "file": "outer-overlay-probe.dart",
+        "bytes": 2784,
+        "sha256": "85ab23b6108eb67fafec52e03782d87cad75a58208e86c724d28e394eeac9d9c"
+      },
+      {
+        "file": "outer-overlay-variant.json",
+        "bytes": 704,
+        "sha256": "f1a342d20e3d018048edbd68e8ccf8b4fc6ad1516e239e5059a8c83092aecf5f"
+      },
+      {
+        "file": "pdf-flutter-semantics.json",
+        "bytes": 9639,
+        "sha256": "92fff1880480be8240998ced808f5f9552b54d6b53c46ecf8b28b01ca95f0640"
+      },
+      {
+        "file": "pdf-flutter-semantics.txt",
+        "bytes": 9207,
+        "sha256": "f84500d7aa0dc6a1021a5d3a24a40fcf71323cddc8a84372210942083b241c29"
+      },
+      {
+        "file": "pdf-isolate.json",
+        "bytes": 823360,
+        "sha256": "faa5804848b47b48071c58a1124ef20b1cee1db163ac64ea1338bdf7974538a4"
+      },
+      {
+        "file": "pdf-vm.json",
+        "bytes": 2396,
+        "sha256": "835e330eab889fbb9cc78bf9289e8f3f581a1f904f8e5abd7affa28d0cbfe473"
+      },
+      {
+        "file": "product-analyze.log",
+        "bytes": 96,
+        "sha256": "bc96785da13b677c41e17505c91ed1b122b147036f2005a982ff02c125f34d76"
+      },
+      {
+        "file": "product-full-test.log",
+        "bytes": 1331451,
+        "sha256": "7df7385a83098d1cae28d2472c1e0ba2e63e78fd026657132c1c87120279a181"
+      },
+      {
+        "file": "product-reader-module.log",
+        "bytes": 33501,
+        "sha256": "26a2b805df13cbd91e15d198216c313b8ff06cb873cd3ca427274cb76b249154"
+      },
+      {
+        "file": "product-source-change.json",
+        "bytes": 107,
+        "sha256": "6e82935e66c942af4cbeb6aebd008dc0fcc475383c3fc13e78460d01e71ee02a"
+      },
+      {
+        "file": "pub-get.log",
+        "bytes": 8969,
+        "sha256": "8d8ca6b6abe966c46fe4048be67574f2ac61848aa30168ba748caab3e686da46"
+      },
+      {
+        "file": "reader_settings_surface-after.dart",
+        "bytes": 13054,
+        "sha256": "50113cdee7ae426c647d2ed4995be76adc6138d4e18d07eefaa028ab1f0949dd"
+      },
+      {
+        "file": "reader_settings_surface-before.dart",
+        "bytes": 12871,
+        "sha256": "bfa4fdd91f498ab9f5c331b0ec1637f9bb65839def31f40c301c57751903113c"
+      },
+      {
+        "file": "session-delete.json",
+        "bytes": 42,
+        "sha256": "c813ee9b9b57bc2a8d8143cf737bea40b31840381e3c17ca5eeaf4c1f023aa9e"
+      },
+      {
+        "file": "setup.log",
+        "bytes": 410,
+        "sha256": "6aa8b681496a386a0aad07dd5249e79bf47ff2462adf262c06315da1044ca381"
+      },
+      {
+        "file": "setup.py",
+        "bytes": 1411,
+        "sha256": "bcd6da41bd6b63f0bc395d645d31a9384c52036aa90f49eabbd1100e504d9d3c"
+      },
+      {
+        "file": "update-boundaries.log",
+        "bytes": 94,
+        "sha256": "aac2ec8dc51988e2bf97aa1d72e6e1e458c982b9838dcd3e4837d2506fd72411"
+      },
+      {
+        "file": "update-components.log",
+        "bytes": 92,
+        "sha256": "db9cba77d56b87d74cf70e8eb53bde629ba4e4f19113308040cc298bf0451ef0"
+      },
+      {
+        "file": "update-flutter-only.log",
+        "bytes": 94,
+        "sha256": "cfb844657a17343630ff70a46b8e744b1d89af173a5de5b80c4cb2fd4bc256ac"
+      },
+      {
+        "file": "update-full-controls.log",
+        "bytes": 92,
+        "sha256": "8d5108f51d1f07900842920a1630d89eebc6879e4ebb7860a5f8774e890f8c22"
+      },
+      {
+        "file": "update-full-no-overlay.log",
+        "bytes": 94,
+        "sha256": "81d734144b7708d7114bbf3aba792ad2e4380efe0b33def7b3ba0a5a87cf36d4"
+      },
+      {
+        "file": "update-halves.log",
+        "bytes": 92,
+        "sha256": "29e29fc6e3dbda96c9eb178589ad630dbee94170fa9518c43d35b26b77ba8e27"
+      },
+      {
+        "file": "update-outer-overlay.log",
+        "bytes": 92,
+        "sha256": "a844d61995a761cc55fd1b03c28482c6d55fac478163b9225ff84da8ebae060e"
+      },
+      {
+        "file": "update_variant.py",
+        "bytes": 1625,
+        "sha256": "42b3d48aa583ee9391a6b83825f3b72d0271030ccbbd6065acf75a55c611c280"
+      },
+      {
+        "file": "verify_product.py",
+        "bytes": 5124,
+        "sha256": "6bc8ad83b7f832f593c42a0dae20cb6b5eeb318333ada7a290f546a598e8dd28"
+      }
+    ],
+    "scope": "顶层源码/日志/JSON/数据归档，以及所保留各诊断/最终app的Info.plist、Runner、Runner.debug.dylib和kernel_blob关键载荷；完整app其余文件未递归清单。"
+  },
+  "androidFollowup": {
+    "report": "pdf-handle-spread-android-native-20261128.json",
+    "nativeTreeAndSettingsActionsPassed": true,
+    "coldRestartRestored": true,
+    "talkBackNotVerified": true
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-01",
+  "status": "ios_text_slider_native_semantics_fixed_release_verified",
+  "scope": "iOS八项排版滑块改用Cupertino分支，保留离散步长、格式化标签、松手提交和语义增减提交；独立正式main Release双PID原生验收。C整项不勾完。",
+  "evidenceRoot": "/private/tmp/fbooks-reader-slider-native-fixed-ios-physical-20261201",
+  "minimalEvidenceRoot": "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "temporaryHostAppDelegateRestoredExact": true,
+    "inputComparison": {
+      "total": 501,
+      "changedFromMinimalBaseline": [
+        "lib/features/reader/presentation/flow_reader_page.dart"
+      ],
+      "formalMain": true,
+      "mode": "Release",
+      "temporaryAppDelegateMatchesOriginal": true
+    },
+    "audits": [
+      {
+        "manifest": "/private/tmp/fbooks-reader-slider-native-fixed-ios-physical-20261201/product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "/private/tmp/fbooks-reader-slider-native-fixed-ios-physical-20261201/app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201/app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201/phase2/app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "independentPackageOnly": true,
+    "noSDKOrPlatformHostChange": true
+  },
+  "minimalControls": {
+    "implementation": "纯Flutter离散Slider，8项/10 divisions，初值0.5且最初全部屏外；固定一次原生from(200,740)→(200,300)滚动。",
+    "never": {
+      "scrollControlsRetained": true,
+      "UIKitAfterScroll": 70,
+      "UIKitAfterClose": 3,
+      "closeNativeCollapsed": true,
+      "acceptedAsFix": false,
+      "evidence": [
+        "02-never-contract.json",
+        "04-never-close-contract.json"
+      ]
+    },
+    "adaptive": {
+      "actualCupertinoWidgets": 8,
+      "actualFirstValue": 0.7,
+      "others": 0.5,
+      "scrollChangeCloseMenuRetained": true,
+      "evidence": [
+        "07-adaptive-contract.json",
+        "08-adaptive-value.json",
+        "09-adaptive-contract.json"
+      ]
+    },
+    "defaultMaterial": {
+      "scrollRetained": true,
+      "actualFirstValue": 0.8,
+      "UIKitAfterDrag": 70,
+      "UIKitAfterClose": 3,
+      "widgetsAfterClose": 0,
+      "closeNativeCollapsed": true,
+      "evidence": [
+        "10-default-contract.json",
+        "11-default-value.json",
+        "12-default-interaction-contract.json"
+      ]
+    },
+    "boundary": "最小Material没有复现滚动即丢树；仅证明关闭后的损坏及adaptive对照。两案例最终值不同，不称相同目标。覆盖层增量异常不是完整iOS桥根因证明。"
+  },
+  "implementation": {
+    "file": "lib/features/reader/presentation/flow_reader_page.dart",
+    "onlyIOS": "Slider.adaptive，其他平台保留Slider.new",
+    "sharedArguments": "min/max/divisions/value及onChanged预览/onChangeEnd提交保持单份",
+    "labels": "MergeSemantics合并pt/px等格式化标签，保留Cupertino百分比值和Adjustable",
+    "accessibilityCommit": "Cupertino内部语义动作只调用onChanged；父语义动作按(max-min)/divisions增减并clamp，直接提交一次且清除预览。disabled时动作空。"
+  },
+  "validationPlan": {
+    "isolatedWidget": "延迟/失败仓储验证拖动中不写、松手一次、全局/单书隔离、失败恢复；iOS语义增减保存一单位并保留isSlider。",
+    "realContract": "无网络接口改动，不启动真实服务。iPhone12正式Release核原生滚动/退出生命周期与冷恢复。",
+    "notClaimed": [
+      "完整VoiceOver读屏操作",
+      "iPad或桌面尺寸本次手工验收",
+      "iOS以外平台本次原生验收",
+      "全部八滑块本次实际拖动",
+      "原私有书库或托管资产字节比较"
+    ]
+  },
+  "automatedChecks": {
+    "direct": {
+      "passed": 7,
+      "log": "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201/fixed-accessibility-tests.log"
+    },
+    "module": {
+      "passed": 99,
+      "log": "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201/fixed-module-tests.log"
+    },
+    "analyze": {
+      "passed": true,
+      "log": "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201/fixed-analyze-clean.log"
+    },
+    "fullTest": {
+      "passed": 5399,
+      "log": "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201/fixed-all-tests.log"
+    },
+    "laterSliderFlagAssertion": {
+      "passed": 1,
+      "log": "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201/fixed-slider-trait-test.log",
+      "boundary": "仅新增isSlider断言，产品输入未变；定向通过，不为新增断言重复全量。"
+    }
+  },
+  "physical": {
+    "warmPID": 1613,
+    "coldPID": 1618,
+    "sliders": {
+      "11-sliders-stable": {
+        "adjustable": 8,
+        "visibleAdjustable": 6,
+        "labels": [
+          "18 pt",
+          "1.7",
+          "0.0 px",
+          "0",
+          "0.0 px",
+          "16.0 px",
+          "8.0 px",
+          "24 px"
+        ],
+        "closeSettingsVisible": true
+      },
+      "14-lower-settings": {
+        "adjustable": 8,
+        "visibleAdjustable": 8,
+        "labels": [
+          "20 pt",
+          "1.7",
+          "0.0 px",
+          "0",
+          "0.0 px",
+          "16.0 px",
+          "8.0 px",
+          "24 px"
+        ],
+        "closeSettingsVisible": true
+      },
+      "17-reopened-stable": {
+        "adjustable": 8,
+        "visibleAdjustable": 6,
+        "labels": [
+          "20 pt",
+          "1.7",
+          "0.0 px",
+          "0",
+          "0.0 px",
+          "16.0 px",
+          "8.0 px",
+          "24 px"
+        ],
+        "closeSettingsVisible": true
+      },
+      "25-cold-sliders": {
+        "adjustable": 8,
+        "visibleAdjustable": 6,
+        "labels": [
+          "20 pt",
+          "1.7",
+          "0.0 px",
+          "0",
+          "0.0 px",
+          "16.0 px",
+          "8.0 px",
+          "24 px"
+        ],
+        "closeSettingsVisible": true
+      }
+    },
+    "fontDrag": {
+      "fontNativeLabel": "20 pt",
+      "stablePlistFontSize": 20,
+      "stableLabelMatchesPersisted": true,
+      "initialPlistLagRetained": true,
+      "noRepeatedGesture": true
+    },
+    "readerControlsRestoredAfterEveryClose": true,
+    "libraryRestoredWarmAndCold": true,
+    "cold": {
+      "preferencesExact": true,
+      "stableTablesExact": [
+        "stored_publications",
+        "stored_publication_assets",
+        "stored_reading_annotations",
+        "stored_reading_bookmarks",
+        "stored_library_sources"
+      ],
+      "fullLocatorAndProgressionExact": true,
+      "progressBefore": {
+        "publication_id": "e929d57c-c767-421c-8417-63aef37212a2",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"7349-17c025b1-25330047\",\"start\":0,\"end\":0}",
+        "progression": 0.035885980673044236,
+        "updated_at": 1796119096
+      },
+      "progressAfter": {
+        "publication_id": "e929d57c-c767-421c-8417-63aef37212a2",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"7349-17c025b1-25330047\",\"start\":0,\"end\":0}",
+        "progression": 0.035885980673044236,
+        "updated_at": 1796119269
+      },
+      "bodyRGBExact": true,
+      "bodyCropNativePixels": [
+        90,
+        330,
+        1080,
+        2175
+      ],
+      "sessionCountBefore": 1,
+      "sessionCountAfter": 2,
+      "boundary": "只称上述稳定表及位置一致；会话与统计有正常变化，不称全库行相同"
+    },
+    "fixtureSHA256": "ec06df7cf0565687a03be873071be5b7c91421ce6b28f3ae0ba1233e799519ba",
+    "managedAssetBytesComparison": "未执行；归档Documents数据库和入站夹具，未归档ApplicationSupport托管字节，不宣称逐字节保持"
+  },
+  "failuresAndLimits": [
+    {
+      "case": "原产品新语义测试最初用addTearDown释放句柄",
+      "classification": "测试量具错误",
+      "resolution": "try/finally及时释放后旧源码通过；baseline-semantics-final.log保留。"
+    },
+    {
+      "case": "首次Cupertino产品候选",
+      "classification": "本次改动引入",
+      "cause": "Cupertino语义动作不触发onChangeEnd，book.writes为空；另有旧测试中心起点未命中滑柄。",
+      "resolution": "补父语义提交，真实thumb起点和连续移动，保留业务断言。fixed-direct-tests.log/fixed-direct-thumb-tests.log保留。"
+    },
+    {
+      "case": "全局分析unnecessary_import",
+      "classification": "本次测试引入",
+      "resolution": "移除重复semantics导入，原日志保留，复查无问题。"
+    },
+    {
+      "case": "Files确认前8秒原生书卡守卫失败",
+      "classification": "验收脚本错误",
+      "resolution": "原生树确认仍多选状态，仅接续打开确认，未重发夹具选择。"
+    },
+    {
+      "case": "打开阅读器前无线数据警告",
+      "classification": "环境系统警告",
+      "resolution": "守卫阻止输入，独立包选择仅限无线局域网；不混作Local Network入站TCP许可。"
+    },
+    {
+      "case": "即时原生滑块StaticText，稳定后Adjustable",
+      "classification": "短暂状态，具体机制未定位",
+      "resolution": "未增加产品改动，保留两份快照。用固定5秒只读稳定守卫接续，不重复手势。"
+    },
+    {
+      "case": "首次松手plist为18而屏幕20",
+      "classification": "磁盘短快照滞后",
+      "resolution": "保留首次不一致，只读稳定快照20；新PID完整偏好及正文恢复证明最终保存。"
+    },
+    {
+      "case": "关闭阅读器即时仅App根",
+      "classification": "路由返回短暂状态",
+      "resolution": "稳定后书卡恢复；保留即时状态和独立稳定快照，不把一次即时源视为持久丢树。"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 9812,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 9778,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "terminalExitCodes": {
+      "wda": 75,
+      "usb": 0
+    },
+    "wdaExitMeaning": "主动SIGINT结束，不代表完整XCTest套件通过"
+  },
+  "minimalCleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 4833,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 4830,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "terminalExitCodes": {
+      "wda": 75,
+      "usb": 0,
+      "vmPhase1": 0,
+      "vmPhase2": 0
+    },
+    "wdaExitMeaning": "主动SIGINT，不代表完整XCTest套件通过"
+  },
+  "evidenceManifests": [
+    "/private/tmp/fbooks-discrete-slider-semantics-ios-physical-20261201/evidence-manifest.json",
+    "/private/tmp/fbooks-reader-slider-native-fixed-ios-physical-20261201/evidence-manifest.json"
+  ],
+  "documentationAssessment": "同步backlog、roadmap、architecture和lessons；既有技能足够，不新增技能。",
+  "remaining": "完整VoiceOver及C组其他未验项目保留；D组延期与等待用户决定项不推进。"
+}

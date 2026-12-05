@@ -50,6 +50,56 @@ void main() {
     response = 'dev.fluttercommunity.plus/share/unavailable';
     expect(await invoke(), PublicationShareOutcome.unknown);
   });
+  test('Android hands the retained snapshot to its native provider with distinct outcomes', () async {
+    var response = 'selected';
+    var pluginCalls = 0;
+    Map? arguments;
+    messenger.setMockMethodCallHandler(share, (call) async {
+      pluginCalls++;
+      return 'legacy-target';
+    });
+    messenger.setMockMethodCallHandler(files, (call) async {
+      expect(call.method, 'share');
+      arguments = call.arguments as Map;
+      return response;
+    });
+    final platform = PlatformPublicationFileActions(operatingSystem: 'android');
+    Future<PublicationShareOutcome> invoke() =>
+        platform.share(prepared, x: 10, y: 20, width: 48, height: 48);
+    expect(await invoke(), PublicationShareOutcome.selected);
+    expect(arguments, {'path': source.path, 'mimeType': 'text/plain'});
+    response = 'cancelled';
+    expect(await invoke(), PublicationShareOutcome.cancelled);
+    response = 'unknown';
+    expect(await invoke(), PublicationShareOutcome.unknown);
+    response = 'future-status';
+    expect(await invoke(), PublicationShareOutcome.unknown);
+    expect(pluginCalls, 0);
+  });
+
+  test('Android native errors propagate without falling back to the destructive shared cache', () async {
+    var pluginCalls = 0;
+    messenger.setMockMethodCallHandler(share, (call) async {
+      pluginCalls++;
+      return 'legacy-target';
+    });
+    messenger.setMockMethodCallHandler(files, (call) async {
+      throw PlatformException(code: 'share_busy');
+    });
+    final platform = PlatformPublicationFileActions(operatingSystem: 'android');
+    await expectLater(
+      platform.share(prepared, x: 0, y: 0, width: 48, height: 48),
+      throwsA(
+        isA<PlatformException>().having(
+          (error) => error.code,
+          'code',
+          'share_busy',
+        ),
+      ),
+    );
+    expect(pluginCalls, 0);
+  });
+
   test('copy export is atomic, cancellation leaves files alone and retries never overwrite prior output', () async {
     String? destination;
     final platform = PlatformPublicationFileActions(

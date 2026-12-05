@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-03",
+  "status": "passed_official_server_mid_download_revocation_and_identity_preserving_recovery_native_UI_not_started",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-abs-recovery-20261203",
+  "scope": "官方Audiobookshelf v2.38.0源码真实实例与正式Fbooks导入器：第一轨响应完整后撤销API Key，第二轨真实401，清理临时资产并保留元数据；新Key重试同身份成功。",
+  "source": {
+    "fixedCommit": "1430c9fc642d586ff91c8d4cbed20aab2c47e473",
+    "originalSourceFilesExact": 960,
+    "reusePriorBuild": true
+  },
+  "verificationPlan": {
+    "mock": "取消、并发、损坏、内容/轨道变化等规则沿用已有模块单测；不在真实服务逐分支遍历。",
+    "realContract": "真实官方服务/真实控制面API删除Key/生产HTTP客户端与导入器/真实SQLite和文件/FFprobe时长与FFmpeg解码/SHA。只测一个中途失效错误及同书成功恢复。",
+    "notVerified": "macOS原生UI、真实Apple后端播放及离线续播；桌面锁屏未启动应用，不将文件解码等同原生播放。"
+  },
+  "faultBoundary": {
+    "realServerBind": "127.0.0.1:18339",
+    "isolatedConfigMetadataLibrary": true,
+    "externalFaultTrigger": "受控透传HTTP量具在第一轨真实响应体读完后await官方DELETE /api/api-keys/{ownedId}，随后原导入器请求第二轨。",
+    "responseNotStubbed": true,
+    "importerNotMocked": true,
+    "pureDomainRulesNotMocked": true,
+    "tokenRepository": "仅替换安全存储I/O边界为临时内存Token；不声称安全存储或原生Token输入通过。",
+    "fileStore": "临时目录真实文件边界；Inspector执行真实FFprobe/FFmpeg和SHA。"
+  },
+  "failure": {
+    "publicationId": "47b582e1-b1f3-532e-90a2-db962ff9098b",
+    "publicationCount": 1,
+    "metadataRetained": true,
+    "tracks": 0,
+    "stagedFiles": 0,
+    "managedAssets": 0,
+    "firstTrackDownloadedBeforeRevocation": true,
+    "secondTrackHTTP": 401
+  },
+  "recovery": {
+    "officialRealServer": true,
+    "productionClientAndImporter": true,
+    "fault": "official API key revoked after complete first-track response and before second-track request",
+    "realSecondTrack401": true,
+    "failureMetadataRetained": true,
+    "failureStagedFilesCleaned": true,
+    "samePublicationIdAfterRetry": true,
+    "publicationCountAfterRetry": 1,
+    "tracksAfterRetry": [
+      {
+        "title": "01.mp3",
+        "revision": "9c43d3b8c9d2a3c680816e31d981e6ef84ebcb85b84f5cfb97d68a04f1fef7d0",
+        "durationMs": 60023,
+        "positionMs": 0
+      },
+      {
+        "title": "02.mp3",
+        "revision": "a532f06526356341c8b49ba13b66048949e793cac1fa9919e7f2b28650165cd5",
+        "durationMs": 90022,
+        "positionMs": 0
+      }
+    ],
+    "managedFilesAfterRetry": 2,
+    "requests": [
+      {
+        "phase": "failure",
+        "method": "GET",
+        "path": "/api/libraries",
+        "status": 200,
+        "controlPlane": false
+      },
+      {
+        "phase": "failure",
+        "method": "GET",
+        "path": "/api/libraries/6a2fcf16-e037-4a44-bdee-e6307980f90e/search",
+        "status": 200,
+        "controlPlane": false
+      },
+      {
+        "phase": "failure",
+        "method": "GET",
+        "path": "/api/items/886bc041-6010-44f3-b221-c0baa0b59552",
+        "status": 200,
+        "controlPlane": false
+      },
+      {
+        "phase": "failure",
+        "method": "GET",
+        "path": "/api/items/886bc041-6010-44f3-b221-c0baa0b59552/file/46020311/download",
+        "status": 200,
+        "controlPlane": false
+      },
+      {
+        "phase": "failure",
+        "method": "DELETE",
+        "path": "/api/api-keys/8f39924a-7667-4cfe-810f-0fe3525d7e2b",
+        "status": 200,
+        "controlPlane": true
+      },
+      {
+        "phase": "failure",
+        "method": "GET",
+        "path": "/api/items/886bc041-6010-44f3-b221-c0baa0b59552/file/46020312/download",
+        "status": 401,
+        "controlPlane": false
+      },
+      {
+        "phase": "recovery",
+        "method": "POST",
+        "path": "/api/api-keys",
+        "status": 200,
+        "controlPlane": true
+      },
+      {
+        "phase": "recovery",
+        "method": "GET",
+        "path": "/api/items/886bc041-6010-44f3-b221-c0baa0b59552",
+        "status": 200,
+        "controlPlane": false
+      },
+      {
+        "phase": "recovery",
+        "method": "GET",
+        "path": "/api/items/886bc041-6010-44f3-b221-c0baa0b59552/file/46020311/download",
+        "status": 200,
+        "controlPlane": false
+      },
+      {
+        "phase": "recovery",
+        "method": "GET",
+        "path": "/api/items/886bc041-6010-44f3-b221-c0baa0b59552/file/46020312/download",
+        "status": 200,
+        "controlPlane": false
+      }
+    ],
+    "nativePlaybackVerified": false
+  },
+  "credentialCleanup": {
+    "apiKeyRevoked": true,
+    "revokedKey401": true,
+    "authSessionsRemaining": 0,
+    "requests": [
+      {
+        "path": "/api/api-keys/d2f19375-c1ce-44fe-ab00-8f9b986d21f5",
+        "method": "DELETE",
+        "status": 200
+      },
+      {
+        "path": "/api/libraries",
+        "method": "GET",
+        "status": 401
+      },
+      {
+        "path": "/api/me/sessions",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/me/sessions/263997b4-4966-494f-95d3-9b6ecfd1cfaf",
+        "method": "DELETE",
+        "status": 200
+      },
+      {
+        "path": "/api/me/sessions",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  },
+  "cleanup": {
+    "serverTerminalExit": 143,
+    "serverStoppedByOwnedSIGTERM": true,
+    "replacementKeyRevoked": true,
+    "revokedReplacementKey401": true,
+    "authSessionsRemaining": 0,
+    "privateConfigAndMetadataRemoved": true,
+    "credentialsFileRemoved": true
+  },
+  "macOSPreparation": {
+    "rawEvidenceDirectory": "/private/tmp/fbooks-abs-macos-native-20261203",
+    "currentFormalMainDebugBuildExit": 0,
+    "buildLog": "/private/tmp/fbooks-abs-macos-build-20261203.log",
+    "independentBundle": "com.github.vonhezhou.fbooks.absRealMac20261203",
+    "productInputsMatched": 548,
+    "hostInputFiles": 18,
+    "localSignedFiles": 85,
+    "preflight": {
+      "accessibilityTrusted": true,
+      "frontBundle": "com.apple.loginwindow",
+      "frontPID": 414,
+      "postEventAccess": true,
+      "sessionLocked": true
+    },
+    "appNotStarted": true,
+    "desktopForegroundNotChanged": true,
+    "keyboardMouseOrAXInputSent": false,
+    "credentialsConfiguredInMacOSApp": false,
+    "containerCreated": false,
+    "userQuestion": "已异步询问解锁桌面或暂不使用桌面，未收到答案；不将等待当解锁或授权。"
+  },
+  "baseline": {
+    "productCodeChanged": false,
+    "commonInputsMatching5469": 509,
+    "temporaryRealContractTestsPassed": 1,
+    "fullSuiteRerun": false,
+    "flutterAnalyzeRerun": false,
+    "macOSBuildPassed": true,
+    "generatedPlatformTrackedDiff": false
+  },
+  "retainedFailures": [
+    {
+      "case": "临时desktop.swift编译因)==.success缺空格失败",
+      "classification": "量具编译错误",
+      "resolution": "仅修正临时Swift源码并编译成功；随后只读probe。没有应用启动或输入重放。"
+    },
+    {
+      "case": "macOS现有候选比当前源码少四个搜索相关变更",
+      "classification": "产物不匹配/未接收为当前验收包",
+      "resolution": "当前正式main --no-pub重新构建，548产品输入/18宿主输入/85本地签名文件固定；没有沿用旧包扩大结论。"
+    }
+  ],
+  "knowledgeReview": "现有外部边界/真实契约与Mock职责、逐项回执、产物一致性规则已覆盖；同步清单与架构的真实恢复边界，无需新增技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/source-audit.json",
+      "bytes": 125,
+      "sha256": "9dbe905e14dbc5c1ec37f9bc79437220e092821fa343fb6628a79940b7a5cf10"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/setup-safe.json",
+      "bytes": 542,
+      "sha256": "6926624bd073e57a59f0eeec6f8b27a631e254e53f3483fa044fa424148391b9"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/failed-state.json",
+      "bytes": 212,
+      "sha256": "6a3cf63e873cedb7762e53b11e5cfbbe1af9672f0d0ca1671cf560fc6f88b551"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/recovery_contract_test.dart",
+      "bytes": 7932,
+      "sha256": "2a3c0223bc7d9fc56f8839916d2ce8e86a79dd40509ed29eab96f0c3427bdec5"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/recovery-test.log",
+      "bytes": 219,
+      "sha256": "77c1503fdb44511990853c969e503dd59f2fd7f5104761b744d68706db0a0634"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/recovery-result.json",
+      "bytes": 2619,
+      "sha256": "c88ce53077c31559314c7fa2c074b53e374c91cfda3c88d7b84ca9702315d34e"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/revoke-result.json",
+      "bytes": 627,
+      "sha256": "366f06d175d64a2662ae3dc1a1927e7d80e7a5072f28b0dbbe74148de60e2c5a"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/stop-request.json",
+      "bytes": 113,
+      "sha256": "92a044d125430d113c8d4f3a0eaaae1800be35c1856ff7027e8fd64215f29740"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-recovery-20261203/cleanup-result.json",
+      "bytes": 3794,
+      "sha256": "c391377c02635c2828d8c33b9dcd71eb1793cc9da488909debbe535a0f16d293"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/product-inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/host-inputs.json",
+      "bytes": 2184,
+      "sha256": "d48890cfa0129b79030db4e544c6eef3036f0b6335c763c48cdcc683acff09cc"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/app-manifest.json",
+      "bytes": 13953,
+      "sha256": "52971c77337dbbaa34060c405b661e82e5b33396f36727f3207c510a9ca77192"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/candidate.json",
+      "bytes": 399,
+      "sha256": "705d1427d45fb4d6617188d2777f4cf9c9372ecdaf4dceaab67c4c1412935374"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/preflight.json",
+      "bytes": 127,
+      "sha256": "9843a7a7d99ccf1d6862705cba09cb90ac80255d475eee897dde58b372805724"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/desktop.swift",
+      "bytes": 3450,
+      "sha256": "8ec2cd2d163c84d6b8c75ade306b664de639158ddb905dda9bbec808bc3e7bf8"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/desktop-build.log",
+      "bytes": 3044,
+      "sha256": "5f7a9f1669b4466ecc39c04aaaa8b26afbf99d28fb970eb4b4ac1a44a8ebc9a7"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/desktop-build-fixed.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-native-20261203/sign.log",
+      "bytes": 94,
+      "sha256": "25ae50a18a607d42ac9429a4ef77844df126d4dec82925a0317c0b1c25fcb3e9"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-macos-build-20261203.log",
+      "bytes": 344,
+      "sha256": "da051f001f7e778df567c566d36c3467f461de726c442ef502bfe7a0fb842e91"
+    }
+  ]
+}

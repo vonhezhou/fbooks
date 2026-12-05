@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-02",
+  "scope": "iPhone12正式main独立Release，既有Mansou完成任务EPUB原生导入与本地冷恢复；在线正文前置单列失败",
+  "result": "既有任务导入与本地新进程恢复通过；真实在线正文未执行，C整项未完成",
+  "verificationPlan": {
+    "mockUnit": "无产品规则或协议修改，不新增重复单测。沿用冻结源码5414项通过基线；并行新备份UI不在本轮包内。",
+    "realContract": "只读核准确单源搜索/目录/预览、已有完成任务EPUB导出、任务及书源保留，不创建或控制服务器任务。",
+    "native": "空库本机配置→既有任务准确行EPUB导入→详情→目录第二章→一次下一页→结束旧PID→新PID书卡续读。",
+    "notVerified": "物理断网、在线取章UI、下载新任务/取消、认证、漫画、真机中文逐键输入与完整无障碍未计通过。"
+  },
+  "host": {
+    "device": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "os": "27.2.1",
+    "bundle": "com.github.vonhezhou.fbooks.mansouOnlinePhysical20261202",
+    "endpoint": "http://<private-ip-1>:3210/",
+    "authMode": "none",
+    "newIdentityPreservesVoiceOverBundle": true
+  },
+  "onlinePreflight": {
+    "sourceId": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+    "sourceName": "非凡看书",
+    "search": "HTTP200 NDJSON，嵌套source.status=ok，唯一准确《斗破苍穹》/天蚕土豆/80368匹配",
+    "catalog": {
+      "chapterCount": 1654,
+      "tocComplete": true
+    },
+    "preview": "首次第一章HTTP422；诊断请求保留20秒截止并TimeoutError。422正文未被首量具保存，具体服务/上游原因未知；无第二章请求，不以历史成功代替本轮正文。",
+    "nativeOnlineFlowExecuted": false
+  },
+  "accepted": [
+    "通过正式设置保存本机免认证连接；原生任务页读取既有列表，仅准确《凡人修仙传》任务行发送一次EPUB导入；未操作同页漫画及另一小说任务。",
+    "10,251字节EPUB与真实服务器参考及20261128历史SHA一致；zip CRC通过，正式完成态显示查看已导入书籍，详情两章/托管文件/来源正确。",
+    "导入前后完整来源行（含created_at）精确，唯一书与托管资产匹配，无.part；托管文件实际在Library/Application Support，未将Documents空命中当导入失败。",
+    "第一章优化OS图中文/段落可读；正式阅读操作菜单打开两章目录，跳第二章并一次下一页，实际页码9→10，保存完整text-range index1/start315/end315。",
+    "PID3411结束状态1→新PID3421，正式书卡70%已下载续读；完整定位/比例、来源/书籍/资产行与正文sRGB裁剪精确。网络保持可用，不称物理断网恢复。"
+  ],
+  "importContract": {
+    "sourceRowExact": true,
+    "bookCount": 1,
+    "exportBytes": 10251,
+    "managedSHA256": "7303ce757750bd7829bddde99ea55c00653f077e498fff1c1d6e99f748cea11b",
+    "file": "20-support/fbooks/library/a4ef1c73-10e5-426a-ab01-6297c125a8f6.epub",
+    "noPartFiles": true
+  },
+  "coldContract": {
+    "fullLocatorAndProgressionExact": true,
+    "sourceRowExact": true,
+    "publicationRowExact": true,
+    "assetRowExact": true,
+    "bodySRGBCrop": [
+      36,
+      330,
+      1134,
+      2200
+    ],
+    "bodyRGBExact": true,
+    "diffBounds": null,
+    "locator": {
+      "publication_id": "6d71a332-bd0d-5a4e-a497-c01871d1a904",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter-2.xhtml#\",\"version\":1,\"key\":\"epub:chapter-2.xhtml#\",\"revision\":\"1942-5d54a32d-ee11b213\",\"start\":315,\"end\":315}",
+      "progression": 0.701841218163016,
+      "updated_at": 1796204982
+    },
+    "limits": "手机网络保持可用；不是物理断网验收。source快照偶尔仅根，不声称完整无障碍通过。"
+  },
+  "provenance": {
+    "sourceFormalMainRelease": "/private/tmp/fbooks-pdf-start-handle-ios-physical-20261202/FbooksPDFReverse.app",
+    "sourceBaselineTestCount": 5414,
+    "frozenSourceInputs": 501,
+    "currentDifferentInputs": [
+      "lib/features/settings/presentation/backup_settings.dart",
+      "lib/l10n/app_localizations.dart",
+      "lib/l10n/app_localizations_en.dart",
+      "lib/l10n/app_localizations_zh.dart"
+    ],
+    "protectedInputsExact": 137,
+    "originalPackageFilesExact": 160,
+    "newIdentityPackageChangedFiles": [
+      "Frameworks/App.framework/App",
+      "Frameworks/CSQLite.framework/CSQLite",
+      "Frameworks/Flutter.framework/Flutter",
+      "Frameworks/PDFium.framework/PDFium",
+      "Frameworks/objective_c.framework/objective_c",
+      "Info.plist",
+      "Runner",
+      "_CodeSignature/CodeResources"
+    ],
+    "unsignedExecutablePayloadsExact": [
+      {
+        "path": "Frameworks/App.framework/App",
+        "unsignedPayloadSHA256": "d352a540cc73d02c6eacc4df1998dbff460c7f3a244eafb5d299a79dded0c4fe",
+        "equalAfterSignatureRemoval": true
+      },
+      {
+        "path": "Frameworks/CSQLite.framework/CSQLite",
+        "unsignedPayloadSHA256": "6cd8a71558267ec6c6c53dd94643ce06fdec77f86a037fc5f2ed44d0cdeebca9",
+        "equalAfterSignatureRemoval": true
+      },
+      {
+        "path": "Frameworks/Flutter.framework/Flutter",
+        "unsignedPayloadSHA256": "0406959cf46e7b47a2342458187257acfdccea351a633656b0698491f5930970",
+        "equalAfterSignatureRemoval": true
+      },
+      {
+        "path": "Frameworks/PDFium.framework/PDFium",
+        "unsignedPayloadSHA256": "a2a82f4dd602cbd6abfe636a6c96712021ccd3744c21ed3d366812391b4d391d",
+        "equalAfterSignatureRemoval": true
+      },
+      {
+        "path": "Frameworks/objective_c.framework/objective_c",
+        "unsignedPayloadSHA256": "d092dfc44ebfb63e844cc8446328b62460e92a066607182d92964586af73d561",
+        "equalAfterSignatureRemoval": true
+      },
+      {
+        "path": "Runner",
+        "unsignedPayloadSHA256": "60a1e26aeb83b18fcfb6886de4f50cf3fef2fdd303acd3adf20270344356411a",
+        "equalAfterSignatureRemoval": true
+      }
+    ]
+  },
+  "serverPreservation": {
+    "novelDownloadsFullJSONExact": true,
+    "novelSourceCoreExact": true,
+    "novelSources": 320,
+    "subscriptionsExact": true,
+    "noNewTaskOrServerConfigurationWrites": true,
+    "healthAndQualityMayNaturallyChange": true
+  },
+  "cleanup": {
+    "ownAppTerminatedAndUninstalled": true,
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "voiceOverRemainsFalse": true,
+    "voiceOverBaselinePackageRetained": true,
+    "originalFbooksMetadataExact": true,
+    "originalFbooksCount": 6,
+    "originalPrivateLibraryBytesCompared": false,
+    "XRNotUsed": true,
+    "AndroidInstallNotRetried": true
+  },
+  "drivers": {
+    "USBExitCode": 0,
+    "WDAExitCode": 75,
+    "WDAMeaning": "本轮主动SIGINT结束，不计整套XCTest通过"
+  },
+  "retainedFailures": [
+    {
+      "classification": "真实服务契约前置失败，根因未定",
+      "detail": "预览422后诊断20秒超时。未改客户端/源规则、未扩大超时或继续重试转绿，在线UI未执行。"
+    },
+    {
+      "classification": "量具原生树结构假设错误，输入前阻断",
+      "detail": "书名Other与导入按钮为几何同一行而非父子节点，首断言失败未发导入；改用准确书名及行范围唯一原生按钮。"
+    },
+    {
+      "classification": "量具托管目录假设错误",
+      "detail": "Documents副本未命中EPUB；按资产契约只读复制Library/Application Support后字节匹配，无重发导入。"
+    },
+    {
+      "classification": "量具入口与角色假设错误",
+      "detail": "目录在阅读操作菜单；第二章正文节点为Other而非StaticText。等待失败后只读核树/locator，只接续未发送动作。"
+    },
+    {
+      "classification": "量具签名边界假设错误",
+      "detail": "新身份重签名会改Runner与五个framework的Mach-O签名字节；原160文件冻结一致，六个临时副本移除签名后载荷SHA逐一一致。"
+    },
+    {
+      "classification": "原生语义观察限制",
+      "detail": "若干即时及冷正文snapshot仅应用根；成功等待及其他只读树见正文、OS图正确，不宣称完整VoiceOver或持续语义可见性通过。"
+    }
+  ],
+  "validation": {
+    "sqliteQuickChecks": 12,
+    "evidenceHashesVerified": 211,
+    "temporaryPythonScriptsCompiled": 28,
+    "noProductCodeChanges": true,
+    "noFullSuiteRerun": "无产品代码修改，不重复全量；本轮新报告/文档检查JSON/链接/diff及证据摘要。"
+  },
+  "limits": [
+    "只核原5个Fbooks应用元数据，原私有库字节未比较。",
+    "旧VoiceOver独立包和18pt人工基线保留，VoiceOver仍关闭；本轮新包/会话/自有驱动已清理，XR未使用、Android安装未重试。",
+    "冻包的137相关领域/阅读器/数据/来源输入匹配；当前4个并行备份UI/本地化源码差异未验，不扩大为这些新UI通过。"
+  ],
+  "knowledgeReview": "既有lessons已覆盖真实契约门槛、树角色/几何、托管目录、签名载荷与快照边界，无需新技能；在既有backlog/roadmap/architecture同步本轮实际结果和未验范围。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-online-ios-physical-20261202"
+}

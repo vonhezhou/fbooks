@@ -3633,6 +3633,15 @@ class _TextPreferenceSlider extends StatefulWidget {
 class _TextPreferenceSliderState extends State<_TextPreferenceSlider> {
   double? _draft;
 
+  void _adjust(double direction) {
+    final value =
+        ((_draft ?? widget.value) +
+                direction * (widget.max - widget.min) / widget.divisions)
+            .clamp(widget.min, widget.max);
+    setState(() => _draft = null);
+    widget.onChangeEnd?.call(value);
+  }
+
   @override
   void didUpdateWidget(covariant _TextPreferenceSlider oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -3647,26 +3656,45 @@ class _TextPreferenceSliderState extends State<_TextPreferenceSlider> {
   Widget build(BuildContext context) {
     final value = _draft ?? widget.value;
     final label = widget.valueLabel(value);
+    // iOS 使用原生风格滑块，避开离散 Material 值浮层关闭后的语义树丢失。
+    final nativeSlider = Theme.of(context).platform == TargetPlatform.iOS;
+    final createSlider = nativeSlider ? Slider.adaptive : Slider.new;
+    final slider = createSlider(
+      value: value,
+      min: widget.min,
+      max: widget.max,
+      divisions: widget.divisions,
+      label: label,
+      // 拖动只更新预览；松手再保存，避免异步保存禁用滑块而截断手势。
+      onChanged: widget.onChangeEnd == null
+          ? null
+          : (value) => setState(() => _draft = value),
+      onChangeEnd: widget.onChangeEnd == null
+          ? null
+          : (value) {
+              setState(() => _draft = null);
+              widget.onChangeEnd?.call(value);
+            },
+    );
     return ReaderSettingsField(
       label: widget.label,
       valueLabel: label,
-      child: Slider(
-        value: value,
-        min: widget.min,
-        max: widget.max,
-        divisions: widget.divisions,
-        label: label,
-        // 拖动只更新预览；松手再保存，避免异步保存禁用滑块而截断手势。
-        onChanged: widget.onChangeEnd == null
-            ? null
-            : (value) => setState(() => _draft = value),
-        onChangeEnd: widget.onChangeEnd == null
-            ? null
-            : (value) {
-                setState(() => _draft = null);
-                widget.onChangeEnd?.call(value);
-              },
-      ),
+      // Cupertino 默认只读百分比，合并标签以保留 pt / px 等原有格式化数值。
+      child: nativeSlider
+          ? MergeSemantics(
+              child: Semantics(
+                label: label,
+                // Cupertino 的语义动作只回调 onChanged，需直接提交一次。
+                onIncrease: widget.onChangeEnd == null
+                    ? null
+                    : () => _adjust(1),
+                onDecrease: widget.onChangeEnd == null
+                    ? null
+                    : () => _adjust(-1),
+                child: slider,
+              ),
+            )
+          : slider,
     );
   }
 }

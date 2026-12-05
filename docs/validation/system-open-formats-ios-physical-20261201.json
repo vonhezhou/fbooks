@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-01",
+  "status": "passed_scoped_import_dedup_recovery_with_unresolved_initial_kf8_taps_and_image_placeholders",
+  "scope": "iPhone12正式main独立Release，经真实Files长按/打开方式交接MOBI6、KF8/AZW3、FB2及加密MOBI；三书正文、逐格式重复交接去重、FB2脚注、两次冷启动完整位置恢复。初次KF8中心输入未生效及破图占位未解决，不称完整视觉/交互通过，C不勾完。",
+  "evidenceRoot": "/private/tmp/fbooks-system-open-formats-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "os": "27.2.1",
+    "XRNotUsed": true,
+    "androidPreflight": "c7a3d160 showing=true, SCREEN_STATE_OFF, INTERACTIVE_STATE_SLEEP；未尝试解锁"
+  },
+  "package": {
+    "path": "/private/tmp/fbooks-reader-slider-native-fixed-ios-physical-20261201/FbooksReaderSliderNativeFixed.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "displayName": "Fbooks Comic Physical",
+    "UIFileSharingEnabled": true,
+    "formalMainRelease": true,
+    "signedPackage160FilesExact": true,
+    "product501InputsExact": true,
+    "temporaryEntryOrProviderOverride": false,
+    "hostDifference": "临时宿主UIFileSharingEnabled=true用于Files暴露自己的Fixtures；仓库Info未设置，不称完整宿主相同；正式Dart与文件桥接未修改"
+  },
+  "fixtures": [
+    {
+      "path": "01-physical-mobi6.mobi",
+      "bytes": 804,
+      "sha256": "a99559bc723853f3858f163c1bcec875ce22a73f8fc692c34199b8a2ec2c5158"
+    },
+    {
+      "path": "02-physical-kf8.azw3",
+      "bytes": 119286,
+      "sha256": "79081fced6ab90adcf0c3294980774dcf073c74437680f85a74f19f5a24ab9ef"
+    },
+    {
+      "path": "03-physical-fb2.fb2",
+      "bytes": 3314,
+      "sha256": "f1e94cde3004a102897d732125e1405264667e8de276933c8b8aa6e481f4c901"
+    },
+    {
+      "path": "04-physical-encrypted.mobi",
+      "bytes": 804,
+      "sha256": "029b8696a1185f828f621346391166e360fafa2fc52b4eed64e237a5e467369c"
+    }
+  ],
+  "fixtureProvenance": {
+    "MOBI6": "复用test/support/mobi_fixture.dart默认构造",
+    "KF8": "原样test/fixtures/mobi/kf8-navigation.azw3",
+    "FB2": "复用test/support/fb2_fixture.dart，paragraphs:20",
+    "encryptedMOBI": "同既有mobiFixture(encrypted:true)构造；测试加密标记拒绝，非真实渠道DRM解密验收"
+  },
+  "verificationPlan": {
+    "mock": "本轮无产品修改，不新增机械测试；既有格式解析/DRM/导入恢复规则沿用已通过基线",
+    "real": "Files原生触摸→打开方式→独立App；SQLite、正文、系统截图、重复交接、两次冷PID、源/托管SHA交叉验证",
+    "notExecuted": [
+      "第三方/外部security-scoped提供方",
+      "直接多文件成功",
+      "Markdown/HTML及MP3本轮真机",
+      "全部KF8目录项/混排/全尺寸",
+      "原应用私有数据逐字节比较",
+      "KF8初次中心短按失败根因与破图根因"
+    ],
+    "baseline": "501产品输入SHA与已通过分析/5399项基线精确，无产品改动不重复全量"
+  },
+  "contracts": {
+    "passedWithinScope": true,
+    "dedupChecks": [
+      {
+        "before": "09-mobi6-library",
+        "after": "10-mobi6-library",
+        "samePublicationAssetsSources": true,
+        "allCompleteLocatorAndProgressionExact": true,
+        "count": 1
+      },
+      {
+        "before": "23-fb2-library",
+        "after": "24-fb2-library",
+        "samePublicationAssetsSources": true,
+        "allCompleteLocatorAndProgressionExact": true,
+        "count": 3
+      },
+      {
+        "before": "24-fb2-library",
+        "after": "25-kf8-library",
+        "samePublicationAssetsSources": true,
+        "allCompleteLocatorAndProgressionExact": true,
+        "count": 3
+      }
+    ],
+    "encryptedRejection12TablesExact": true,
+    "firstCold12TablesExact": true,
+    "secondCold12TablesExact": true,
+    "coldReopenedKF8AndFB2CompleteLocatorsExact": true,
+    "allFourSourceFilesExact": true,
+    "managedBooks": [
+      {
+        "publication": "MOBI Fixture",
+        "source": "01-physical-mobi6.mobi",
+        "managedSha256": "a99559bc723853f3858f163c1bcec875ce22a73f8fc692c34199b8a2ec2c5158"
+      },
+      {
+        "publication": "Alice's Adventures in Wonderland",
+        "source": "02-physical-kf8.azw3",
+        "managedSha256": "79081fced6ab90adcf0c3294980774dcf073c74437680f85a74f19f5a24ab9ef"
+      },
+      {
+        "publication": "FB2 Fixture 中文",
+        "source": "03-physical-fb2.fb2",
+        "managedSha256": "f1e94cde3004a102897d732125e1405264667e8de276933c8b8aa6e481f4c901"
+      }
+    ],
+    "coldPIDs": [
+      1728,
+      1741,
+      1744
+    ],
+    "unresolved": "初次KF8标题页两个中心短按后工具栏未出现；新进程与后续Files重复交接通过，未定因，旧失败不追认为通过"
+  },
+  "visibleChecks": {
+    "mobi6": "Repeated text斜体、第二段中文/emoji、Second section与Ambiguous链接可见；本轮未点击MOBI链接",
+    "kf8": "正式目录I. Down the Rabbit-Hole→第2/14章；实际Alice was beginning正文，页码2/196；标题页与正文均见破图占位，不计图片呈现通过",
+    "fb2": "正式目录First section→第2/4章；中文/emoji/俄文、bold/italic、中文段落与Note链接可见，页码2/6；实际Note→脚注Footnote text./关闭→原正文恢复",
+    "cold": "1728→1741→1744；两次静止书库12表精确，KF8/FB2书卡重开规范完整locator与progression保持"
+  },
+  "retainedFailures": [
+    {
+      "case": "09返回控件",
+      "classification": "量具假设错误",
+      "result": "原生中心tap已展示工具栏，但实际标签关闭，量具误等返回；保留原树，仅接续未发送关闭，不重发tap"
+    },
+    {
+      "case": "12/13首次KF8工具栏",
+      "classification": "原因未定，不能归为本轮改动或环境",
+      "result": "初次Files导入标题页，native tap(195,690)及后续单独W3C 80ms短按(195,500)均无阅读控件，固定5秒只读失败/OS图保持。未发送依赖的目录点击；新PID1741在(195,450)及后续重复Files正文交接可操作，不撤销旧失败。缺应用内指针轨迹，后续继续定位。"
+    },
+    {
+      "case": "KF8图片",
+      "classification": "原因未定",
+      "result": "12标题页、20正文截图有破图占位；未证明源本身缺图或解析/路径/解码哪个边界错误，不计图片通过。"
+    }
+  ],
+  "logs": {
+    "unexpectedFrameworkErrors": false,
+    "expectedDRMFailureLogged": true,
+    "importsAndDedups": "3次新增，MOBI6/FB2/KF8各1次重复，无加密残留"
+  },
+  "driver": {
+    "temporaryIdleAndAnimationWaitZero": true,
+    "originalSettingsRestoredAndReadback": {
+      "restored": {
+        "waitForIdleTimeout": 10,
+        "animationCoolOffTimeout": 2
+      },
+      "result": {
+        "snapshotMaxDepth": 50,
+        "elementResponseAttributes": "type,label",
+        "autoClickAlertSelector": "",
+        "keyboardPrediction": 0,
+        "includeCustomActionsInPageSource": false,
+        "waitForIdleTimeout": 10,
+        "animationCoolOffTimeout": 2,
+        "keyboardAutocorrection": 0,
+        "useFirstMatch": false,
+        "mjpegFixOrientation": false,
+        "screenshotQuality": 3,
+        "accessibilityDeadline": 0,
+        "dismissAlertButtonSelector": "",
+        "snapshotMaxChildren": 2147483647,
+        "mjpegServerScreenshotQuality": 25,
+        "activeAppDetectionPoint": "78.00,78.00",
+        "currentDisplayId": 1,
+        "boundElementsByIndex": false,
+        "screenshotOrientation": "auto",
+        "enforceCustomSnapshots": false,
+        "acceptAlertButtonSelector": "",
+        "keyboardWaitTimeout": 0,
+        "useClearTextShortcut": true,
+        "includeNativeAccessibilityElementInPageSource": false,
+        "defaultActiveApplication": "auto",
+        "limitXPathContextScope": true,
+        "reduceMotion": false,
+        "mjpegServerFramerate": 10,
+        "shouldUseCompactResponses": true,
+        "mjpegScalingFactor": 100,
+        "defaultAlertAction": "",
+        "includeHittableInPageSource": false,
+        "includeMinMaxValueInPageSource": false,
+        "respectSystemAlerts": false,
+        "maxTypingFrequency": 60,
+        "includeNativeFrameInPageSource": false
+      }
+    },
+    "noAppGestureCallbackOrURLInjection": true
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 36678,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 36665,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "主动SIGINT结束本轮驱动"
+  },
+  "imageProcessing": "WDA原PNG保留；进入模型前按ICC转sRGB（如有）、最大1280×1600 WebP82，逐份image-metrics.json记录尺寸/字节；仅6幅关键图在本轮查看",
+  "documentationAndSkillAssessment": "同步backlog/roadmap/architecture与边界经验，初次KF8输入与图片列为待定位；无需新增技能",
+  "followUp": {
+    "record": "kf8-full-images-ios-physical-20261201.json",
+    "imagePlaceholdersResolved": "已证实目录回归样本的28条图片/字体资源被主动清空；完整原样本26图解析解码、真机两处图片与冷恢复通过，无产品图片修复",
+    "initialCenterTaps": "旧失败未定因；完整样本新进程同顺序首次tap通过，不撤销旧记录"
+  },
+  "centerInputDiagnosticFollowUp": {
+    "record": "kf8-center-pointer-ios-physical-20261201.json",
+    "result": "同字节目录样本/同MOBI前置顺序只读观察包未复现；真实58.333ms、无Cancel/额外命中1及工具栏通过。两源快照4项80ms通过；旧失败原因仍未知，不称修复。"
+  }
+}

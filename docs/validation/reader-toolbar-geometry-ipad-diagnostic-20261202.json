@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-02",
+  "status": "not_reproduced_in_two_new_processes_old_failure_unresolved",
+  "scope": "已冻结正式main独立Debug包，新的iPad Pro11 M5/iOS26.5专用模拟器；未更改产品或注入回调。",
+  "evidenceRoot": "/private/tmp/fbooks-toolbar-geometry-ipad-20261202",
+  "previousReport": "comic-pair-ipad-native-20261202.json",
+  "verificationPlan": {
+    "unit": "无产品变更；501输入与5400通过基线精确，不重复全量",
+    "native": "正式Files两CBZ导入→书卡→真实正文点击显示工具栏→原生伴读元素；返回、新PID、快速重新开书并重复这一流程",
+    "notVerified": [
+      "旧偏移触发条件与根因",
+      "历史失败时刻Flutter或engine语义增量",
+      "真实iPad/发布包/VoiceOver/性能"
+    ]
+  },
+  "frozenAppFiles": 165,
+  "productInputs": 501,
+  "nativeGeometryObservations": [
+    {
+      "stage": "07-first-toolbar",
+      "pid": 29614,
+      "nativeRect": [
+        204.0,
+        40.0,
+        48.0,
+        48.0
+      ]
+    },
+    {
+      "stage": "11-cold-fast-toolbar",
+      "pid": 55576,
+      "nativeRect": [
+        204.0,
+        40.0,
+        48.0,
+        48.0
+      ]
+    },
+    {
+      "stage": "12-cold-toolbar-semantics-stage",
+      "pid": 55576,
+      "nativeRect": [
+        204.0,
+        40.0,
+        48.0,
+        48.0
+      ]
+    }
+  ],
+  "coldProcess": {
+    "oldPID": 29614,
+    "newPID": 55576,
+    "library12TablesExact": true,
+    "openToSnapshotSeconds": 2.3941143749980256
+  },
+  "vmIdentities": [
+    {
+      "pid": 29614,
+      "port": 57617,
+      "authFromExactPublishedBundleService": true,
+      "pidAndListeningPortVerified": true
+    },
+    {
+      "pid": 55576,
+      "port": 58848,
+      "authFromExactPublishedBundleService": true,
+      "pidAndListeningPortVerified": true
+    }
+  ],
+  "flutterColdMatrix": {
+    "parentY": 32,
+    "buttonLocalY": 8,
+    "computedLogicalY": 40,
+    "rootDPR": 2,
+    "nativeY": 40,
+    "currentTreeOnly": true
+  },
+  "elementClicksOpenedRealDialogInBothProcesses": true,
+  "conclusion": "新建实例首次与快速冷启动均未复现；两次原生元素均打开实际伴读面板。旧组部分按钮y72/实际图标y64中心的失败保持，不能由负例撤销，也不能定因于SafeArea、engine或WDA。不修改产品，不加重建/坐标兜底。",
+  "failuresRetained": [
+    {
+      "case": "清理前CBZ总数守卫",
+      "classification": "量具数量假设",
+      "detail": "原预期4，Files插件在tmp另留2份，共6份；源/托管/tmp三对SHA只含2种，各一一匹配。拒绝发生在终止/卸载前，仅接续未执行清理。"
+    }
+  ],
+  "sourceAndManagedAndTemporaryHashes": [
+    {
+      "path": "Documents/Fixtures/ALPHA.cbz",
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "bytes": 38561
+    },
+    {
+      "path": "Documents/Fixtures/BRAVO.cbz",
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+      "bytes": 67601
+    },
+    {
+      "path": "Library/Application Support/fbooks/library/92e4d5e6-807c-4e7b-927a-b3b8fe9dd0bd.cbz",
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+      "bytes": 67601
+    },
+    {
+      "path": "Library/Application Support/fbooks/library/bd9dbaa4-f137-4d5b-811f-75fe9a2b3a55.cbz",
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "bytes": 38561
+    },
+    {
+      "path": "tmp/ALPHA.cbz",
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "bytes": 38561
+    },
+    {
+      "path": "tmp/BRAVO.cbz",
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+      "bytes": 67601
+    }
+  ],
+  "cleanup": {
+    "coldDialogVerified": true,
+    "flutterButtonLogicalY": 40,
+    "nativeButtonY": "40",
+    "sourceCountGuardFailure": "预期4，实际Files插件另留两tmp，共6；只读确认三对SHA相同，未重复导入",
+    "frozenApp165FilesExact": 165,
+    "product501InputsExact": 501,
+    "orientationRestored": "PORTRAIT",
+    "driverSettingsExact": true,
+    "appTerminatedPID": 55576,
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "appUninstalled": true,
+    "wdaSIGINT": 29205,
+    "wdaExitCode": 73,
+    "wdaResult": "主动SIGINT中断，不算整套XCTest通过",
+    "ownedSimulatorDeleted": true,
+    "originalIPhone17RemainsBooted": true
+  },
+  "evidenceFiles": [
+    "app-manifest.json",
+    "product-inputs.json",
+    "07-first-toolbar/state.json",
+    "07-flutter-semantics.json",
+    "07-vm-identity.json",
+    "08-companion-element.json",
+    "08-companion-observed/state.json",
+    "09-library/state.json",
+    "10-cold-library/state.json",
+    "11-process-contract.json",
+    "11-cold-fast-toolbar/state.json",
+    "12-flutter-semantics.json",
+    "12-decoded-semantics.json",
+    "12-cold-toolbar-semantics-stage/state.json",
+    "12-vm-identity.json",
+    "13-cold-companion-element.json",
+    "13-cold-companion-observed/state.json",
+    "14-source-managed-sha.json",
+    "14-cleanup.json",
+    "15-final-simulators.json",
+    "wda-exit.json"
+  ],
+  "assessment": "补充现有验收记录和触发资格；无需新技能，旧问题/C继续未完成。",
+  "evidenceHashes": {
+    "app-manifest.json": "9cc0534289d5ff4e7a889f4cf3fa79f2cf9df3062c66ae32123fe88ee9f9fa8e",
+    "product-inputs.json": "3f4973e525fe33112b106b4c163caca7a9cda7a1121eda2763c709a81cddee39",
+    "07-first-toolbar/state.json": "788ee8129d1e88f37dea39020fed8843103f673429095a9b26a679f6dbb043e3",
+    "07-flutter-semantics.json": "02336a9aaecd135e6e9a96275afa0405805de2bd730adb73b0677843fff73b22",
+    "07-vm-identity.json": "3e4eb9c8dd1587057d067c9df1d8eea4dda496b0e3d9f895fbe443bdd91825af",
+    "08-companion-element.json": "67e674cf74b10ef6122f3580317ef5acb32d64b1717759caf542a02f6cb85639",
+    "08-companion-observed/state.json": "04bd645a2dc79bbd81e349366bd2fa891932553f3f43f42fd4a1bacf344cfea1",
+    "09-library/state.json": "0a8da754c25b6ecc88291548e339a4378df1be8bb68dd8e0d61bb742c583b488",
+    "10-cold-library/state.json": "3878f28700efb7bc2d8d0419f26436ccb19259bd316c6bd633854d6b8c8d9797",
+    "11-process-contract.json": "357a77193c522fdfada76ff1b094591e72c18354f155c7f8255c4879966be739",
+    "11-cold-fast-toolbar/state.json": "914a9c3bb6206b9a91ec11979bcd8b9e015050ae7ece56beacee471cc2923154",
+    "12-flutter-semantics.json": "c05303facd9bcb4805172cdd59a485375753ed79adf6fc8660022307a46ad4a5",
+    "12-decoded-semantics.json": "d4d2d4d55c57d4fc8233ab0b81976da0f28e477630e1726fb5a5247a1ef93358",
+    "12-cold-toolbar-semantics-stage/state.json": "014b47915a67d559984745391d5c68cc3dc6b9a3a1996a9e07fd2b9c43894b53",
+    "12-vm-identity.json": "25608a909afb9bc4cdef045b27ba441775e0a600e16b2daf6e02e0927f9f7ecb",
+    "13-cold-companion-element.json": "67e674cf74b10ef6122f3580317ef5acb32d64b1717759caf542a02f6cb85639",
+    "13-cold-companion-observed/state.json": "b9118d6720ef246b6e02008baebcce0bb1274306742a6da5e97e7fdfd3fd7015",
+    "14-source-managed-sha.json": "ad6be2218921aa9790becc8d3a6f804af96f81f2ead49e6c13aa9c93089038dd",
+    "14-cleanup.json": "832743f44046ca2eb1fea8d1c4e8acabcce2290a3a86fcd33055bb4ba5c12456",
+    "15-final-simulators.json": "ad8a20c7f92bc65804236ec71410d7584531ab8cfc0e4ce01147161ba340f926",
+    "wda-exit.json": "d0d35b2446827534daa4e5380ece1ab64da277b4412c5e993cff75d27fd34bb2"
+  }
+}

@@ -6,7 +6,8 @@
   "license": "MIT",
   "modifiedFiles": [
     "lib/src/epub_reader.dart",
-    "pubspec.yaml"
+    "pubspec.yaml",
+    "lib/src/entities/epub_content_type.dart"
   ],
   "patch": "../../docs/validation/epub-open-archive-api-prototype-20261124.patch",
   "filesSha256": {
@@ -34,7 +35,7 @@
     "lib/src/entities/epub_chapter.dart": "e36de589819fdc92bc02be87be116dc87966225cec4c274da8f7ca805c68336c",
     "lib/src/entities/epub_content.dart": "b59fc090a613184f0c4f7c109276ec774d527222b5e6bed2e7037f95b5cd5e85",
     "lib/src/entities/epub_content_file.dart": "2f4bc4d40fc8523a53517bec72111b8f0f8401d1275a586ceaa04818b6bba4f4",
-    "lib/src/entities/epub_content_type.dart": "cc1e87a2708b0e7df4fddc19dfa2e9aaade68acbb66aab8ee1177bfed8bff48c",
+    "lib/src/entities/epub_content_type.dart": "ae1253e252c9f8bedcc2c291810bf2e8997cd663bc1a208f14be2fa9b40dadb5",
     "lib/src/entities/epub_schema.dart": "d6c28cb59964dcd4202e6cfd7d1e12ddc44d4fb4c9176ad6c5bd3d71211edcab",
     "lib/src/entities/epub_text_content_file.dart": "75d364b64f4c71f280ac13993939cac3c15fd5f40b4737e0367d1a345e58840f",
     "lib/src/epub_reader.dart": "d707957a68aaa2f9dafb6967c77a247f2ac6553c93237501eb3f1a9d06e1c002",
@@ -52,7 +53,7 @@
     "lib/src/ref_entities/epub_byte_content_file_ref.dart": "a5110529f1c1b197c05c5ba2186cb602b89a98412d11c345fde06d521f8d5f6d",
     "lib/src/ref_entities/epub_chapter_ref.dart": "61cf5aa81a73873160d8df97f381bae4d18532a23a71ace1daa6cfa8fe76730b",
     "lib/src/ref_entities/epub_chapter_split_ref.dart": "f7b908e4f9a316d1856e90f9e99b3249f674a6a3cfe916e0b02fd293f834b6c7",
-    "lib/src/ref_entities/epub_content_file_ref.dart": "6caada025e0128c7d241961c2e9bc0a33f3d9c2fd8ae3a00f03e32ffba14e89a",
+    "lib/src/ref_entities/epub_content_file_ref.dart": "a65d4ecb1fe14e5168be9ce479a2fd208c460f4f03b4f25d27a47340ea556172",
     "lib/src/ref_entities/epub_content_ref.dart": "09b3bc047ca4bcfd5e91ac526c4f8cb6523ee3b2b36345f8c1722116a4d16c48",
     "lib/src/ref_entities/epub_text_content_file_ref.dart": "e92ef365d61e47e6dd3cc9087b637e7c64d82f39293f9eb293adfa43019a59dd",
     "lib/src/schema/navigation/epub_metadata.dart": "0a026f6112e8685b622f078a90f50820fb9b712ec7373efe1b1fa36741b738be",
@@ -103,6 +104,24 @@
   "publishedArchiveSha256": "2f405dcf31e45abf4e714acf99ca85e6bea61643160f5a51239f3077f6d3f06a",
   "originalModifiedFilesSha256": {
     "pubspec.yaml": "61de66a19d21cfce4eacb204f53b8e93c4d751909f13b7f0b0996652be09f531",
-    "lib/src/epub_reader.dart": "b9691c1c8611d551649e6710c42739f0cd843f5edfe558ad2494258ad6a63f79"
-  }
+    "lib/src/epub_reader.dart": "b9691c1c8611d551649e6710c42739f0cd843f5edfe558ad2494258ad6a63f79",
+    "lib/src/entities/epub_content_type.dart": "cc1e87a2708b0e7df4fddc19dfa2e9aaade68acbb66aab8ee1177bfed8bff48c"
+  },
+  "additionalPatches": [
+    {
+      "date": "2026-12-01",
+      "file": "lib/src/entities/epub_content_type.dart",
+      "change": "将公开 EPUB 使用的 image/x-ms-bmp MIME 别名归入已有 imageBMP；不改变包版本或格式能力。",
+      "validation": "test/data/reader/epub_public_image_compatibility_test.dart"
+    }
+  ],
+  "manifestCorrections": [
+    {
+      "date": "2026-12-01",
+      "file": "lib/src/ref_entities/epub_content_file_ref.dart",
+      "previousRecordedSHA256": "6caada025e0128c7d241961c2e9bc0a33f3d9c2fd8ae3a00f03e32ffba14e89a",
+      "committedAndCurrentSHA256": "a65d4ecb1fe14e5168be9ce479a2fd208c460f4f03b4f25d27a47340ea556172",
+      "reason": "归档核对发现HEAD内原有摘要不匹配；文件与HEAD逐字节相同，本轮未修改代码，仅校正现状摘要，不据此断言与上游原件一致。"
+    }
+  ]
 }

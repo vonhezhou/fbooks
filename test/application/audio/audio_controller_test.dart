@@ -17,7 +17,9 @@ void main() {
   late TestAudioInspector inspector;
   late TestAudioMedia media;
   late AudioController controller;
+  late List<Duration> savedPositions;
   setUp(() {
+    savedPositions = [];
     tracks = MemoryAudioTracks()
       ..items['first'] = testAudioTrack('first')
       ..items['second'] = testAudioTrack('second');
@@ -32,12 +34,124 @@ void main() {
       inspector: inspector,
       publications: speech.SpeechTestPublications(),
       media: media,
+      onProgressSaved: (_) =>
+          savedPositions.add(tracks.items['first']!.position),
     );
   });
   tearDown(() async {
     await controller.close();
     await tracks.changes.close();
   });
+
+  test(
+    'progress notifications follow successful saves and recover after failure',
+    () async {
+      await controller.preparePublication('book');
+      await controller.seek(const Duration(seconds: 9));
+      expect(savedPositions, [const Duration(seconds: 9)]);
+      tracks.failSave = true;
+      await controller.seek(const Duration(seconds: 15));
+      expect(controller.state.status, AudioPlaybackStatus.failed);
+      expect(savedPositions, [const Duration(seconds: 9)]);
+      expect(tracks.items['first']!.position, const Duration(seconds: 9));
+      tracks.failSave = false;
+      await controller.seek(const Duration(seconds: 12));
+      expect(savedPositions, [
+        const Duration(seconds: 9),
+        const Duration(seconds: 12),
+      ]);
+    },
+  );
+
+  test(
+    'start-only audio preserves checkpoints and resumes its loaded session',
+    () async {
+      tracks.items['first'] = testAudioTrack(
+        'first',
+        position: const Duration(seconds: 9),
+      );
+      inspector.seekable = false;
+      await controller.select('first');
+      expect(controller.state.canSeek, isFalse);
+      expect(engine.loadPositions, [Duration.zero]);
+      expect(controller.state.position, Duration.zero);
+      engine.at(const Duration(seconds: 5));
+      await controller.pause();
+      expect(tracks.items['first']!.position, const Duration(seconds: 9));
+      await controller.play();
+      expect(engine.loadPositions, [Duration.zero]);
+      expect(controller.state.position, const Duration(seconds: 5));
+      await controller.seek(const Duration(seconds: 20));
+      expect(engine.seekPositions, isEmpty);
+      expect(controller.state.position, const Duration(seconds: 5));
+      expect(tracks.items['first']!.position, const Duration(seconds: 9));
+      await controller.setRate(1.5);
+      expect(engine.loadPositions, [Duration.zero]);
+      engine.at(const Duration(seconds: 12));
+      await controller.pause();
+      expect(tracks.items['first']!.position, const Duration(seconds: 12));
+      expect(tracks.items['first']!.rate, 1.5);
+      await controller.select('first', fromStart: true);
+      expect(engine.loadPositions, [Duration.zero, Duration.zero]);
+      expect(tracks.items['first']!.position, const Duration(seconds: 12));
+      await controller.stop();
+      selection.value = 'first';
+      final coldEngine = TestAudioEngine();
+      final restored = AudioController(
+        engine: coldEngine,
+        tracks: tracks,
+        selection: selection,
+        inspector: inspector,
+        publications: speech.SpeechTestPublications(),
+        media: TestAudioMedia(),
+      );
+      await restored.initialize();
+      expect(restored.state.position, const Duration(seconds: 12));
+      expect(restored.state.canSeek, isFalse);
+      await restored.play();
+      expect(coldEngine.loadPositions, [Duration.zero]);
+      await restored.close();
+      expect(tracks.items['first']!.position, const Duration(seconds: 12));
+    },
+  );
+
+  test(
+    'start-only seek before loading cannot replace a restored checkpoint',
+    () async {
+      tracks.items['first'] = testAudioTrack(
+        'first',
+        position: const Duration(seconds: 9),
+      );
+      selection.value = 'first';
+      inspector.seekable = false;
+      await controller.seek(const Duration(seconds: 20));
+      expect(engine.loadPositions, isEmpty);
+      expect(engine.seekPositions, isEmpty);
+      expect(tracks.items['first']!.position, const Duration(seconds: 9));
+      inspector.seekable = true;
+      await controller.select('second');
+      expect(controller.state.canSeek, isTrue);
+      await controller.seek(const Duration(seconds: 3));
+      expect(tracks.items['second']!.position, const Duration(seconds: 3));
+    },
+  );
+
+  test(
+    'completed start-only audio reloads at zero without erasing completion',
+    () async {
+      tracks.items.remove('second');
+      inspector.seekable = false;
+      await controller.select('first');
+      engine.at(const Duration(seconds: 30), completed: true);
+      await speech.speechTick();
+      await speech.speechTick();
+      expect(controller.state.status, AudioPlaybackStatus.completed);
+      await controller.play();
+      expect(engine.loadPositions, [Duration.zero, Duration.zero]);
+      expect(controller.state.position, Duration.zero);
+      expect(tracks.items['first']!.position, const Duration(seconds: 30));
+    },
+  );
 
   test('pause stores the real clock and restoration remains paused until requested', () async {
     await controller.select('first');

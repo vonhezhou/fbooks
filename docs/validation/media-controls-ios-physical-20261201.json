@@ -1,0 +1,339 @@
+{
+  "date": "2026-12-01",
+  "status": "standalone_audio_control_center_physical_acceptance_passed",
+  "scope": "iPhone12独立Release正式main：一书两段静音M4A，正式导入与附加、控制中心可见暂停/继续/下一轨/上一轨/最终暂停，应用与新进程精确暂停恢复；不扩大为锁屏或所有媒体引擎通过，C整项不勾完",
+  "evidenceRoot": "/private/tmp/fbooks-media-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "package": "/private/tmp/fbooks-opds-images-ios-physical-20261201/FbooksOpdsImagesPhysicalAcceptance.app",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "productCodeChanged": false,
+    "inputs": 501,
+    "appFiles": 160,
+    "allFinalSHAExact": true,
+    "boundary": "既有独立钥匙串/私有空分享队列/移除部署分享扩展；不访问原App Group，不计接收分享或发布签名验收"
+  },
+  "verificationPlan": {
+    "localRules": "沿用正式AudioController/SystemSpeechMedia命令队列、持久化及异常回归和5390项基线，本轮无代码修改不重复全量、不改测试超时",
+    "realContract": "FFmpeg自制静音AAC/M4A、独立FFprobe时长/格式；正式Files导入主有声书及附加音轨、真实Apple后端播放；错误/缺失音频已有专门后端契约，本轮只补系统UI接线",
+    "physical": "系统命令只在无会话全局activeAppInfo=SpringBoard、未锁屏、正确测试音轨标题及唯一visible按钮时输入；驱动defaultActiveApplication单独设系统以取真实树，返回恢复auto。所有命令为原生元素click，无回调或媒体handler注入",
+    "notVerified": [
+      "独立有声书锁屏卡片触摸/锁屏切轨",
+      "TTS锁屏人工UI",
+      "本轮其他两引擎/Android/平板",
+      "自然播完/跨轨自动推进",
+      "嵌入式M4B章节触摸",
+      "物理声音听辨/耳机/真实来电/长期省电",
+      "VoiceOver/性能",
+      "原应用私有库逐字节比较",
+      "分享/发布签名"
+    ]
+  },
+  "fixtures": [
+    {
+      "name": "MEDIA-ALPHA.m4a",
+      "bytes": 84227,
+      "sha256": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5",
+      "durationSeconds": 480,
+      "silence": true,
+      "sampleRate": 22050
+    },
+    {
+      "name": "MEDIA-BETA.m4a",
+      "bytes": 91589,
+      "sha256": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f",
+      "durationSeconds": 480,
+      "silence": true,
+      "sampleRate": 24000
+    }
+  ],
+  "formalImport": {
+    "publication": {
+      "id": "a9e1a25c-a6d1-4e24-9bfc-d94bb780d273",
+      "source_id": "local-library",
+      "title": "MEDIA-ALPHA",
+      "authors_json": "[]",
+      "format": "audio",
+      "description": null,
+      "cover_uri": null,
+      "published_at": null,
+      "tags_json": "[]",
+      "metadata_json": "{\"publisher\":null,\"language\":null,\"identifier\":null,\"series\":null,\"seriesNumber\":null}",
+      "user_metadata_json": "{}",
+      "created_at": 1796101632,
+      "updated_at": 1796101632
+    },
+    "tracks": [
+      {
+        "id": "a9e1a25c-a6d1-4e24-9bfc-d94bb780d273:primary-audio",
+        "asset_id": "daeac1ff-ff58-4e1c-b1e8-43b972cb37a3",
+        "publication_id": "a9e1a25c-a6d1-4e24-9bfc-d94bb780d273",
+        "title": "MEDIA-ALPHA",
+        "source_location": "file:///private/var/mobile/Containers/Data/Application/BE048AA0-42DE-4E46-95A1-2ADF792AF913/tmp/MEDIA-ALPHA.m4a",
+        "revision": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5",
+        "sort_index": -1,
+        "duration_ms": 479950,
+        "position_ms": 0,
+        "rate": 1.0,
+        "created_at": 1796101733,
+        "updated_at": 1796101733
+      },
+      {
+        "id": "987a5f54-5caf-4cb7-b7b7-e9b36d1cff90",
+        "asset_id": "987a5f54-5caf-4cb7-b7b7-e9b36d1cff90",
+        "publication_id": "a9e1a25c-a6d1-4e24-9bfc-d94bb780d273",
+        "title": "MEDIA-BETA",
+        "source_location": "file:///private/var/mobile/Containers/Data/Application/BE048AA0-42DE-4E46-95A1-2ADF792AF913/tmp/MEDIA-BETA.m4a",
+        "revision": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f",
+        "sort_index": 0,
+        "duration_ms": 479954,
+        "position_ms": 0,
+        "rate": 1.0,
+        "created_at": 1796101793,
+        "updated_at": 1796101793
+      }
+    ],
+    "route": "Files选MEDIA-ALPHA为主有声书→正式菜单打开播放器→导入音频文件附加MEDIA-BETA",
+    "audioDurationContract": "FFprobe两轨480秒；Apple正式inspector分别479950/479954ms，保留AAC尾部/后端差异，UI向下显示7:59，不改源或伪造480000ms",
+    "inputSourcesAndManagedFiles": {
+      "bothTrackRowsAnd12TablesExactAfterReopen": true,
+      "uiPaused": true,
+      "managedFiles": [
+        {
+          "track": "MEDIA-ALPHA",
+          "kind": "managedFile",
+          "bytes": 84227,
+          "sha256": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5"
+        },
+        {
+          "track": "MEDIA-BETA",
+          "kind": "managedAudio",
+          "bytes": 91589,
+          "sha256": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f"
+        }
+      ],
+      "harnessFailure": "initial file loop only selected managedFile and got1; actual attached track is managedAudio, per domain enum. Only copied remaining Beta; no import/play replay"
+    }
+  },
+  "systemControls": {
+    "globalSystemPID": 37,
+    "globalBundle": "com.apple.springboard",
+    "entry": "真实右上向下系统手势，媒体页可见MEDIA-ALPHA；未编辑控制中心布局、网络或音量控件",
+    "fiveCommands": [
+      {
+        "global": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 37,
+          "bundleId": "com.apple.springboard"
+        },
+        "titleGuard": "MEDIA-ALPHA",
+        "label": "暂停",
+        "element": {
+          "ELEMENT": "75010000-0000-0000-2500-000000000000",
+          "element-6066-11e4-a52e-4f735466cecf": "75010000-0000-0000-2500-000000000000"
+        },
+        "result": null
+      },
+      {
+        "global": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 37,
+          "bundleId": "com.apple.springboard"
+        },
+        "titleGuard": "MEDIA-ALPHA",
+        "label": "播放",
+        "element": {
+          "ELEMENT": "75010000-0000-0000-2500-000000000000",
+          "element-6066-11e4-a52e-4f735466cecf": "75010000-0000-0000-2500-000000000000"
+        },
+        "result": null
+      },
+      {
+        "global": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 37,
+          "bundleId": "com.apple.springboard"
+        },
+        "titleGuard": "MEDIA-ALPHA",
+        "label": "下一个",
+        "element": {
+          "ELEMENT": "76010000-0000-0000-2500-000000000000",
+          "element-6066-11e4-a52e-4f735466cecf": "76010000-0000-0000-2500-000000000000"
+        },
+        "result": null
+      },
+      {
+        "global": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 37,
+          "bundleId": "com.apple.springboard"
+        },
+        "titleGuard": "MEDIA-BETA",
+        "label": "上一个",
+        "element": {
+          "ELEMENT": "74010000-0000-0000-2500-000000000000",
+          "element-6066-11e4-a52e-4f735466cecf": "74010000-0000-0000-2500-000000000000"
+        },
+        "result": null
+      },
+      {
+        "global": {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 37,
+          "bundleId": "com.apple.springboard"
+        },
+        "titleGuard": "MEDIA-ALPHA",
+        "label": "暂停",
+        "element": {
+          "ELEMENT": "75010000-0000-0000-2500-000000000000",
+          "element-6066-11e4-a52e-4f735466cecf": "75010000-0000-0000-2500-000000000000"
+        },
+        "result": null
+      }
+    ],
+    "pause": {
+      "allTrackRowsExactWhilePaused": true,
+      "alphaPositionMs": 193272,
+      "systemControl": "visible Play after actual Pause"
+    },
+    "resume": {
+      "pausedMs": 193272,
+      "resumedMs": 199274,
+      "sameAlphaTrack": true,
+      "systemButtonChangedToPause": true
+    },
+    "next": {
+      "systemTitle": "MEDIA-BETA",
+      "betaPositionMs": 6252,
+      "sameBookBothTracks": true
+    },
+    "previous": "20-system-previous-alpha显示Alpha/暂停按钮；Alpha从原246809ms附近续播，Beta持久化47588ms",
+    "finalPause": {
+      "finalPausedTrackPositionsExact": true,
+      "alphaMs": 262817,
+      "betaMs": 47588,
+      "systemInputs": [
+        "pause Alpha",
+        "play Alpha",
+        "next to Beta",
+        "previous to Alpha",
+        "pause Alpha"
+      ]
+    },
+    "timelineLimit": "source在复制SQLite之前采集，UI时钟与稍后数据库采样不是同一瞬间，不要求毫秒值相等，也不计作延迟性能测量"
+  },
+  "returnAndColdRecovery": {
+    "return": "关闭手势后全局仍SpringBoard，未通过前台守卫；保留观察并仅激活自有包返回，不把手势返回计通过",
+    "sourceScopeRestore": "defaultActiveApplication恢复原auto，30再次确认",
+    "selection": {
+      "selection": {
+        "flutter.audio-playback.last-track": "a9e1a25c-a6d1-4e24-9bfc-d94bb780d273:primary-audio"
+      },
+      "plistSHA": "7ee14af0fe20cf91b81cde9ca114e78e7cc36ca132639ffaec1fb2aa1fe004af",
+      "keyCount": 1
+    },
+    "cold": {
+      "oldPID": 1280,
+      "newPID": 1286,
+      "all12TablesExact": true,
+      "completeCopiedPreferencesDictionaryExact": true
+    },
+    "player": "27/28真实菜单重开，Alpha显示已暂停4:22、Beta47秒，十二表保持、无自动播放；完整已取得偏好字典精确",
+    "finalStop": {
+      "ownPlaybackUIEnded": true,
+      "trackPositionRateRevisionUnchanged": true,
+      "sourceDriverDefaultRestored": "auto",
+      "selectionInCopiedPlist": {},
+      "selectionDictionaryObservedAfterStop": "29 was stale, 30 is later read-only evidence; do not use UI alone to prove file flush",
+      "inputs": 501,
+      "appFiles": 160,
+      "allSHAExact": true
+    }
+  },
+  "imageOptimization": {
+    "mediaControlsView": "只查看本地从原生图裁剪的媒体区域，不上传完整控制中心图",
+    "metrics": {
+      "sourceSize": [
+        1170,
+        2532
+      ],
+      "sourceBytes": 755922,
+      "cropBox": [
+        108,
+        1350,
+        1062,
+        2199
+      ],
+      "cropSize": [
+        954,
+        849
+      ],
+      "cropBytes": 10826,
+      "format": "WebP82",
+      "iccConverted": false
+    },
+    "otherSnapshots": "原图保留；有ICC则转sRGB，本地长边1600/WebP82，逐阶段指标留存"
+  },
+  "retainedHarnessFailures": [
+    "05卡片原生click后仍在书库，30秒只读等待播放器失败；根因未定。改由明确菜单打开成功，旧组不追认通过",
+    "15系统元素查询命中屏幕外visible=false(y=-602)与可见(y=576)两个暂停按钮；唯一守卫拒绝，未发输入。追加visible==1后仅接续暂停，未重复已执行命令",
+    "23关闭控制中心手势后全局仍SpringBoard，不推断是主页还是控制中心；保留source和守卫失败，明确只激活独立包返回",
+    "28文件量具只数managedFile而漏掉附加轨managedAudio；据领域枚举接续未复制的Beta，两SHA均匹配，无重复导入/播放",
+    "29结束播放后UI已停止但即时plist仍有选择键；30只读再采已清除，不用旧文件或UI单独证明落盘"
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 44159,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 44157,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeClassification": "主动SIGINT收尾，TEST EXECUTE INTERRUPTED；诊断保留，不称整套XCTest通过"
+  },
+  "skillsAndDocumentationAssessment": "现有原生驱动/可见性守卫与归档能力足够，无需新增技能；补齐真机证据、清单/路线图及媒体文档的独立有声书范围，并在既有lessons记录系统前台/屏幕外同名元素和偏好落盘边界。"
+}

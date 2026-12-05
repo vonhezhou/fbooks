@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-01",
+  "status": "preflight_partial_native_pair_not_verified",
+  "scope": "桌面双书漫画偏移窗格专项前置；未执行双书拖动，不计功能通过",
+  "evidenceRoot": "/private/tmp/fbooks-comic-pair-macos-native-20261201",
+  "verificationPlan": {
+    "intended": "正式main独立Debug包，两份自制CBZ系统打开导入→实际双书入口→左右窗格OS鼠标拖动及独立进度→新进程恢复",
+    "executed": "当前源码macOS构建、独立副本签名严格检查、原生书库/SQLite/导入日志与打开阅读会话",
+    "notExecuted": "伴读入口/双窗格拖动/独立进度/冷恢复/视觉；原生树及截图不可观察后未盲发输入",
+    "unitTests": "无产品逻辑变更，不新增镜像控件用例、不重复既有全量"
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPairAcceptance20261201",
+    "pid": 15792,
+    "entry": "lib/main.dart",
+    "mode": "Debug",
+    "build": "flutter build macos --debug --no-pub成功；flutter_tts无SwiftPM支持警告保留，不称发布构建",
+    "signedAppFiles": 79,
+    "productInputs": 501,
+    "generatedFormatOnly": [
+      {
+        "path": "lib/l10n/app_localizations.dart",
+        "formatOnlyConfirmed": true,
+        "restoredOriginalSHA256": "4092b3d4f4903c2314b50c882062a8176d871e5c97f79ea35ec1015f5af26570",
+        "builtSHA256": "3405a44c2e435fb4d8eac1c2eb082d56dd94fc094885fb8316657f9b4fd055a3"
+      },
+      {
+        "path": "lib/l10n/app_localizations_en.dart",
+        "formatOnlyConfirmed": true,
+        "restoredOriginalSHA256": "221191aa34885e17015abfa6f5142b53664844067898068eadba8e351ea13f54",
+        "builtSHA256": "9ce6547791dd15a308154a5abb84f38e59b52b8ea569acaed3dc76702dc78400"
+      },
+      {
+        "path": "lib/l10n/app_localizations_zh.dart",
+        "formatOnlyConfirmed": true,
+        "restoredOriginalSHA256": "ad9055f590c2ad316a7be9cee183ba719f4ef87d493055032f580c05402768b7",
+        "builtSHA256": "837a509e1e432566263b05c2b7c915d658e9ba14672967ff1deb6a20b75ac2db"
+      }
+    ],
+    "inputLimit": "构建自动格式化3份l10n生成文件，以原文件经dart format结果逐字节匹配确认纯格式差异；包记录实际构建输入，工作区恢复原字节，不能称所有构建输入最终逐字节匹配工作区"
+  },
+  "results": {
+    "imports": [
+      {
+        "path": "/private/tmp/fbooks-comic-pair-macos-native-20261201/ALPHA.cbz",
+        "bytes": 38561,
+        "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889"
+      },
+      {
+        "path": "/private/tmp/fbooks-comic-pair-macos-native-20261201/BRAVO.cbz",
+        "bytes": 67601,
+        "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493"
+      }
+    ],
+    "library": "04-imported/tree.json原生显示ALPHA/BRAVO，SQLite两本，日志各imported=1",
+    "reader": "系统鼠标点击ALPHA后日志Comic reader session opened: pages=5",
+    "gestures": "仅书库卡片点击432,450和正文中心点击740,500；未尝试双书拖动",
+    "window": "AX/CGWindow确认1280×800，窗口[100,100,1280,800]",
+    "screenshot": "screencapture -l497和-R100,100,1280,800均返回could not create image；无图片产物，没有上传或视觉通过结论"
+  },
+  "failures": [
+    {
+      "category": "量具编译",
+      "detail": "临时Swift ==.success空白和CFDictionary强转语法错误，编译期失败无输入；修正后编译通过"
+    },
+    {
+      "category": "量具前台守卫",
+      "detail": "首次resize在激活未完成时拒绝，无输入；改为同调用激活后等待0.5秒并核前台，resize通过；原shell未截断导致随后只读快照仍执行，非产品输入"
+    },
+    {
+      "category": "构建输入守卫",
+      "detail": "初次prepare因3份自动格式化生成文件SHA不同拒绝，未建立应用；核对纯格式差异后按实际输入留证，已恢复原文件"
+    },
+    {
+      "category": "环境/量具，根因未定",
+      "detail": "书库原生树正常，进入阅读后仅空语义节点；窗口/区域截图均失败，无法确认正文点击后的可见控制栏或伴读入口。没有证据归因为产品或屏幕录制权限，未扩展权限/重试手势转绿"
+    },
+    {
+      "category": "量具依赖步骤",
+      "detail": "窗口截图返回1后旧shell仍运行压缩，FileNotFound；无预览产物，不称图像优化已完成"
+    }
+  ],
+  "cleanup": {
+    "ownProcessTerminated": true,
+    "ownSupportDocumentsAndPreferencesRemoved": true,
+    "temporaryPackageRetainedForEvidence": true,
+    "originalTrackedFiles": 11,
+    "originalTrackedFilesSHA256Exact": true,
+    "originalComparisonLimit": "只比较原应用预检记录的11文件；未宣称所有系统容器文件或其他验收bundle全量一致",
+    "noCredentialsOrOriginalApplicationsUsed": true
+  },
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-comic-pair-macos-native-20261201/evidence-manifest.json",
+    "sha256": "8c5da7931c40a1d70ddac186f4f1291ac00d554b169d6ed9fc2fb79c8e048801",
+    "files": 38,
+    "retention": "临时证据不承诺永久保存；包由独立app-manifest留证"
+  },
+  "next": "具备可观察的原生正文/工具栏或截图后仅接续未完成双书步骤；Android仍锁屏，XR排除；C整项未完成",
+  "documentationAndSkills": "同步本次未验范围，无需新增技能",
+  "followUp": {
+    "report": "comic-pair-macos-native-20261201.json",
+    "status": "controlled_forward_linked_and_cold_passed_reverse_incomplete",
+    "detail": "恢复只读Flutter渲染观察后已补左右前向/独立进度/联动及冷恢复；反向原失败及用户空闲组输入前拒绝保留；所有自有进程/数据清理。原status/results保留为前置历史。"
+  }
+}

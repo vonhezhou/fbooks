@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:fbooks/data/audio/audio_duration_loader.dart';
+import 'package:fbooks/data/audio/mp4_audio_chapter_reader.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
@@ -22,14 +24,17 @@ AudioPlayer _player() {
 
 class JustAudioFileInspector implements AudioFileInspector {
   @override
+  Future<bool> supportsSeeking(Uri file) async =>
+      !Platform.isAndroid || await mp4AudioSupportsAndroidSeeking(file);
+
+  @override
   Future<Duration> inspect(Uri file) async {
     final player = _player();
     try {
-      final duration = await player.setFilePath(file.toFilePath());
-      if (duration == null || duration <= Duration.zero) {
-        throw StateError('Audio duration unavailable');
-      }
-      return duration;
+      return await loadAudioDuration(
+        load: () => player.setFilePath(file.toFilePath()),
+        durationStream: player.durationStream,
+      );
     } finally {
       await player.dispose();
     }
@@ -92,15 +97,19 @@ class JustAudioEngine implements AudioEngine {
     }
     _clipStart = clipStart ?? Duration.zero;
     final source = AudioSource.uri(file);
-    final duration = await _audio!.setAudioSource(
-      clipStart == null && clipEnd == null
-          ? source
-          : ClippingAudioSource(child: source, start: clipStart, end: clipEnd),
-      initialPosition: position - _clipStart,
+    final duration = await loadAudioDuration(
+      load: () => _audio!.setAudioSource(
+        clipStart == null && clipEnd == null
+            ? source
+            : ClippingAudioSource(
+                child: source,
+                start: clipStart,
+                end: clipEnd,
+              ),
+        initialPosition: position - _clipStart,
+      ),
+      durationStream: _audio!.durationStream,
     );
-    if (duration == null || duration <= Duration.zero) {
-      throw StateError('Audio duration unavailable');
-    }
     return duration + _clipStart;
   }
 

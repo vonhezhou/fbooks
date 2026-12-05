@@ -117,6 +117,10 @@ class TestAudioSelection implements AudioSelectionRepository {
 }
 
 class TestAudioInspector implements AudioFileInspector {
+  bool seekable = true;
+  @override
+  Future<bool> supportsSeeking(Uri file) async => seekable;
+
   bool changed = false;
   bool missing = false;
   @override
@@ -136,6 +140,8 @@ class TestAudioInspector implements AudioFileInspector {
 }
 
 class TestAudioEngine implements AudioEngine {
+  final loadPositions = <Duration>[];
+  final seekPositions = <Duration>[];
   final events = StreamController<AudioEngineState>.broadcast(sync: true);
   @override
   AudioEngineState state = const AudioEngineState(
@@ -165,6 +171,7 @@ class TestAudioEngine implements AudioEngine {
     Duration? clipStart,
     Duration? clipEnd,
   }) async {
+    loadPositions.add(position);
     await loadGate?.future;
     state = AudioEngineState(
       position: position,
@@ -186,7 +193,11 @@ class TestAudioEngine implements AudioEngine {
   }
 
   @override
-  Future<void> seek(Duration position) async => at(position, playing: false);
+  Future<void> seek(Duration position) async {
+    seekPositions.add(position);
+    at(position, playing: false);
+  }
+
   @override
   Future<void> setRate(double rate) async {}
   @override

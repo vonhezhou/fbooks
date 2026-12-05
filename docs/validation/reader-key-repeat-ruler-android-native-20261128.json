@@ -1,0 +1,639 @@
+{
+  "date": "2026-11-28",
+  "scope": "Android原生重复键导航/开关/编辑接管、阅读尺语义边界修复与离线恢复",
+  "status": "受控重复键和原生阅读尺边界通过，物理翻页器/真机与其他速率仍未验",
+  "verificationPlan": {
+    "unit": "先试真实Widget语义几何；初始句柄清理错误保留，正确旧实现也通过，故移除无效回归，不镜像container配置；现有阅读辅助/工具栏44项、分析与全量5379项作为基线",
+    "native": "受控四页PDF，原生InputManager KeyEvent统一downTime/递增repeatCount/真实UP；PageDown/Up边界、R只切换一次、搜索编辑接管和返回阅读；旧/新APK同偏好对照原生滑块边界；停止来源后恢复",
+    "notCovered": "物理按键/翻页器、系统自行产生的repeat节奏、更高速/长期连发、中文输入法、iPad和桌面原生阅读尺边界、TalkBack完整流程"
+  },
+  "device": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "physical": false,
+    "pixels": [
+      1080,
+      2400
+    ],
+    "density": 420,
+    "diskProof": {
+      "pid": 55354,
+      "command": "55354 /Users/von/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless -avd Codex_Font_Visual_API_36 -datadir /private/tmp/fbooks-pdf-android-native-20261128/isolated-device -data /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img -cache /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img -encryption-key /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img -port 5556 -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim -memory 3072",
+      "disks": [
+        {
+          "fd": "30",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img.qcow2"
+        },
+        {
+          "fd": "31",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img"
+        },
+        {
+          "fd": "32",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img.qcow2"
+        },
+        {
+          "fd": "33",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img"
+        },
+        {
+          "fd": "34",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img.qcow2"
+        },
+        {
+          "fd": "35",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img"
+        }
+      ]
+    },
+    "otherTask5554Untouched": true,
+    "excludedIPhoneNotUsed": true
+  },
+  "product": {
+    "oldApkSha256": "030305a46c90afe978b17f5241be0d971993acafb448258ff9885bc8520b9842",
+    "fixedApkSha256": "679cad2130540af400607b536373ecf255fa3530a47b860588d1122fe2e35889",
+    "inputCount": 417,
+    "oldInputManifest": "product-inputs.json",
+    "fixedInputManifest": "product-inputs-ruler.json",
+    "currentFixedInputsMatch": true,
+    "changedProductFiles": [
+      "lib/features/reader/presentation/reader_assistance.dart"
+    ],
+    "change": "阅读尺Semantics仅增加container:true，独立语义边界；未修改快捷键规则或重复事件分发",
+    "trialTestRetained": false
+  },
+  "fixture": {
+    "file": "four-page-fixture.pdf",
+    "bytes": 3610,
+    "sha256": "e38d356b8bf540a9c51ed91eb0372d9695b88b629ad7041c53e1a5ac9c922e1a",
+    "pageCount": 4,
+    "sourceEvidence": "pdf-double-horizontal-android-native-20261128.json:sourceEvidence"
+  },
+  "nativeDriver": {
+    "source": "NativeKeyHold.java",
+    "sourceSha256": "0bfdffd45e901ca6726ae0a79eacbbc0274ca671a8786b0c62fe7318228c3b0c",
+    "jar": "native-key-hold.jar",
+    "jarSha256": "cbf4b0cf2b730c20b9dc1e75680cf43278f90d3f2672cdf0ce3147ad4401923a",
+    "sourceType": "InputDevice.SOURCE_KEYBOARD",
+    "allowedCodes": [
+      92,
+      93,
+      46
+    ],
+    "sameDownTime": true,
+    "requestedRepeats": 3,
+    "requestedIntervalMs": 400,
+    "interpretation": "外部原生OS注入一次初始DOWN、repeatCount1/2/3的DOWN和UP；不是多次DOWN/UP短按或Flutter回调注入。轨迹记录注入事件，不声称应用收到的全部系统事件均已独立逐项记录",
+    "sequences": [
+      {
+        "name": "11-page-down",
+        "version": "old",
+        "driver": {
+          "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+          "requestedIntervalMs": 400,
+          "requestedRepeats": 3,
+          "trace": [
+            {
+              "action": 0,
+              "keyCode": 93,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 194909,
+              "downTimeMs": 194905
+            },
+            {
+              "action": 0,
+              "keyCode": 93,
+              "repeatCount": 1,
+              "flags": 136,
+              "eventTimeMs": 195315,
+              "downTimeMs": 194905
+            },
+            {
+              "action": 0,
+              "keyCode": 93,
+              "repeatCount": 2,
+              "flags": 8,
+              "eventTimeMs": 195712,
+              "downTimeMs": 194905
+            },
+            {
+              "action": 0,
+              "keyCode": 93,
+              "repeatCount": 3,
+              "flags": 8,
+              "eventTimeMs": 196114,
+              "downTimeMs": 194905
+            },
+            {
+              "action": 1,
+              "keyCode": 93,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 196513,
+              "downTimeMs": 194905
+            }
+          ]
+        },
+        "injectedHeldDurationMs": 1604
+      },
+      {
+        "name": "12-page-up",
+        "version": "old",
+        "driver": {
+          "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+          "requestedIntervalMs": 400,
+          "requestedRepeats": 3,
+          "trace": [
+            {
+              "action": 0,
+              "keyCode": 92,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 248197,
+              "downTimeMs": 248192
+            },
+            {
+              "action": 0,
+              "keyCode": 92,
+              "repeatCount": 1,
+              "flags": 136,
+              "eventTimeMs": 248598,
+              "downTimeMs": 248192
+            },
+            {
+              "action": 0,
+              "keyCode": 92,
+              "repeatCount": 2,
+              "flags": 8,
+              "eventTimeMs": 248997,
+              "downTimeMs": 248192
+            },
+            {
+              "action": 0,
+              "keyCode": 92,
+              "repeatCount": 3,
+              "flags": 8,
+              "eventTimeMs": 249399,
+              "downTimeMs": 248192
+            },
+            {
+              "action": 1,
+              "keyCode": 92,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 249801,
+              "downTimeMs": 248192
+            }
+          ]
+        },
+        "injectedHeldDurationMs": 1604
+      },
+      {
+        "name": "13-ruler",
+        "version": "old",
+        "driver": {
+          "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+          "requestedIntervalMs": 400,
+          "requestedRepeats": 3,
+          "trace": [
+            {
+              "action": 0,
+              "keyCode": 46,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 293368,
+              "downTimeMs": 293363
+            },
+            {
+              "action": 0,
+              "keyCode": 46,
+              "repeatCount": 1,
+              "flags": 136,
+              "eventTimeMs": 293774,
+              "downTimeMs": 293363
+            },
+            {
+              "action": 0,
+              "keyCode": 46,
+              "repeatCount": 2,
+              "flags": 8,
+              "eventTimeMs": 294170,
+              "downTimeMs": 293363
+            },
+            {
+              "action": 0,
+              "keyCode": 46,
+              "repeatCount": 3,
+              "flags": 8,
+              "eventTimeMs": 294570,
+              "downTimeMs": 293363
+            },
+            {
+              "action": 1,
+              "keyCode": 46,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 294972,
+              "downTimeMs": 293363
+            }
+          ]
+        },
+        "injectedHeldDurationMs": 1604
+      },
+      {
+        "name": "21-editing-r",
+        "version": "fixed",
+        "driver": {
+          "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+          "requestedIntervalMs": 400,
+          "requestedRepeats": 3,
+          "trace": [
+            {
+              "action": 0,
+              "keyCode": 46,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 829408,
+              "downTimeMs": 829402
+            },
+            {
+              "action": 0,
+              "keyCode": 46,
+              "repeatCount": 1,
+              "flags": 136,
+              "eventTimeMs": 829807,
+              "downTimeMs": 829402
+            },
+            {
+              "action": 0,
+              "keyCode": 46,
+              "repeatCount": 2,
+              "flags": 8,
+              "eventTimeMs": 830214,
+              "downTimeMs": 829402
+            },
+            {
+              "action": 0,
+              "keyCode": 46,
+              "repeatCount": 3,
+              "flags": 8,
+              "eventTimeMs": 830614,
+              "downTimeMs": 829402
+            },
+            {
+              "action": 1,
+              "keyCode": 46,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 831012,
+              "downTimeMs": 829402
+            }
+          ]
+        },
+        "injectedHeldDurationMs": 1604
+      },
+      {
+        "name": "23-return-down",
+        "version": "fixed",
+        "driver": {
+          "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+          "requestedIntervalMs": 400,
+          "requestedRepeats": 3,
+          "trace": [
+            {
+              "action": 0,
+              "keyCode": 93,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 906211,
+              "downTimeMs": 906206
+            },
+            {
+              "action": 0,
+              "keyCode": 93,
+              "repeatCount": 1,
+              "flags": 136,
+              "eventTimeMs": 906614,
+              "downTimeMs": 906206
+            },
+            {
+              "action": 0,
+              "keyCode": 93,
+              "repeatCount": 2,
+              "flags": 8,
+              "eventTimeMs": 907020,
+              "downTimeMs": 906206
+            },
+            {
+              "action": 0,
+              "keyCode": 93,
+              "repeatCount": 3,
+              "flags": 8,
+              "eventTimeMs": 907414,
+              "downTimeMs": 906206
+            },
+            {
+              "action": 1,
+              "keyCode": 93,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 907815,
+              "downTimeMs": 906206
+            }
+          ]
+        },
+        "injectedHeldDurationMs": 1604
+      },
+      {
+        "name": "24-return-up",
+        "version": "fixed",
+        "driver": {
+          "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+          "requestedIntervalMs": 400,
+          "requestedRepeats": 3,
+          "trace": [
+            {
+              "action": 0,
+              "keyCode": 92,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 914818,
+              "downTimeMs": 914814
+            },
+            {
+              "action": 0,
+              "keyCode": 92,
+              "repeatCount": 1,
+              "flags": 136,
+              "eventTimeMs": 915221,
+              "downTimeMs": 914814
+            },
+            {
+              "action": 0,
+              "keyCode": 92,
+              "repeatCount": 2,
+              "flags": 8,
+              "eventTimeMs": 915622,
+              "downTimeMs": 914814
+            },
+            {
+              "action": 0,
+              "keyCode": 92,
+              "repeatCount": 3,
+              "flags": 8,
+              "eventTimeMs": 916025,
+              "downTimeMs": 914814
+            },
+            {
+              "action": 1,
+              "keyCode": 92,
+              "repeatCount": 0,
+              "flags": 8,
+              "eventTimeMs": 916424,
+              "downTimeMs": 914814
+            }
+          ]
+        },
+        "injectedHeldDurationMs": 1606
+      }
+    ]
+  },
+  "navigation": {
+    "initialDown": {
+      "beforePage": 1,
+      "afterPage": 4,
+      "terminalBoundaryRespected": true,
+      "frameworkErrors": []
+    },
+    "initialUp": {
+      "beforePage": 4,
+      "afterPage": 1,
+      "initialBoundaryRespected": true,
+      "frameworkErrors": []
+    },
+    "afterEditingDown": {
+      "beforePage": 1,
+      "afterPage": 4,
+      "navigationResumedAfterEditing": true,
+      "originalPreferencesExact": true
+    },
+    "afterEditingUp": {
+      "beforePage": 4,
+      "afterPage": 1,
+      "navigationResumedAfterEditing": true,
+      "originalPreferencesExact": true
+    }
+  },
+  "rulerRepeat": {
+    "beforeRuler": false,
+    "afterRuler": true,
+    "repeatDidNotToggleAgain": true,
+    "pageOneRetained": true
+  },
+  "rulerBoundary": {
+    "visualOld": {
+      "rgbDifferenceBounds": [
+        0,
+        1084,
+        1080,
+        1089
+      ],
+      "crop": [
+        0,
+        1054,
+        1080,
+        1119
+      ],
+      "nativeSeekBarBounds": [
+        0,
+        0,
+        1080,
+        2400
+      ],
+      "originalBytes": 135124,
+      "optimizedBytes": 532
+    },
+    "nativeComparison": {
+      "oldBounds": [
+        0,
+        0,
+        1080,
+        2400
+      ],
+      "newBounds": [
+        0,
+        1055,
+        1080,
+        1118
+      ],
+      "heightLogical": 24,
+      "heightPixels": 63,
+      "originalValueRetained": true,
+      "pageOneRetained": true,
+      "rgbCrop": [
+        0,
+        1030,
+        1080,
+        1140
+      ],
+      "visibleLineRgbUnchanged": true,
+      "originalBytes": 135505,
+      "optimizedBytes": 572
+    },
+    "upgrade": {
+      "oldPid": 3183,
+      "newPid": 4534,
+      "fiveTablesIdentical": true,
+      "preferencesIdentical": true,
+      "managedFiles": {
+        "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/99acc77d-b9c4-481e-a5ed-e61ef437ae55.pdf": "e38d356b8bf540a9c51ed91eb0372d9695b88b629ad7041c53e1a5ac9c922e1a",
+        "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/8356cf5b-58e7-4bc8-aba0-6d1f31bd264d.png": "fc24684ab07854d2f4261889cf4652272830b917ec56cb4ccd6f89fbc47d051b"
+      },
+      "oldApkSha256": "030305a46c90afe978b17f5241be0d971993acafb448258ff9885bc8520b9842",
+      "newApkSha256": "679cad2130540af400607b536373ecf255fa3530a47b860588d1122fe2e35889"
+    },
+    "oldValueAndLocationRetained": true,
+    "oldNativeNode": {
+      "label": "45%, Reading ruler",
+      "className": "android.widget.SeekBar",
+      "bounds": [
+        0,
+        0,
+        1080,
+        2400
+      ]
+    },
+    "fixedNativeNode": {
+      "label": "45%, Reading ruler",
+      "className": "android.widget.SeekBar",
+      "bounds": [
+        0,
+        1055,
+        1080,
+        1118
+      ]
+    },
+    "actualPaintHeightPixels": 5,
+    "interactiveHeightLogical": 24,
+    "widgetTrial": "widget-trial-not-a-regression.dart",
+    "widgetTrialOutcome": "正确释放句柄后旧实现通过几何断言，Widget层无法复现平台全屏节点；不保留为虚假的产品回归",
+    "nativeRootExplanation": "缺少独立语义容器时平台节点扩展到父范围；同状态升级后仅container:true使边界收敛为实际24逻辑像素，值/像素保持"
+  },
+  "reset": {
+    "originalPreferencesExact": true,
+    "rulerNodeAbsent": true,
+    "pageOneRetained": true
+  },
+  "editing": {
+    "actualQuery": "rrrr",
+    "focused": true,
+    "imeShownBeforeSequence": true,
+    "originalPreferencesExact": true,
+    "pageOneRetained": true,
+    "rulerNotTriggered": true
+  },
+  "offlineRestore": {
+    "oldPid": 4534,
+    "newPid": 5643,
+    "completeAnnotationRowsIdentical": true,
+    "sourceRowsIdentical": true,
+    "assetRowsIdentical": true,
+    "managedFilesSha256": {
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/99acc77d-b9c4-481e-a5ed-e61ef437ae55.pdf": "e38d356b8bf540a9c51ed91eb0372d9695b88b629ad7041c53e1a5ac9c922e1a",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/8356cf5b-58e7-4bc8-aba0-6d1f31bd264d.png": "fc24684ab07854d2f4261889cf4652272830b917ec56cb4ccd6f89fbc47d051b"
+    },
+    "pageOneProgressRestored": true,
+    "singlePageDefaultRetained": true,
+    "verticalPreferencesIdentical": true,
+    "sourceStoppedPid": 55402
+  },
+  "tests": {
+    "module": {
+      "passed": 44,
+      "exitCode": 0,
+      "log": "ruler-module-tests.log"
+    },
+    "analysis": {
+      "result": "No issues found",
+      "exitCode": 0,
+      "log": "ruler-analyze.log"
+    },
+    "full": {
+      "passed": 5379,
+      "exitCode": 0,
+      "log": "ruler-full-tests.log"
+    }
+  },
+  "cleanup": {
+    "allBusinessTablesEqualBaseline": true,
+    "originalPreferencesUnchanged": true,
+    "managedFilesAbsent": [
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/99acc77d-b9c4-481e-a5ed-e61ef437ae55.pdf",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/8356cf5b-58e7-4bc8-aba0-6d1f31bd264d.png"
+    ],
+    "installedApkSha256": "679cad2130540af400607b536373ecf255fa3530a47b860588d1122fe2e35889",
+    "quickCheck": "ok",
+    "archiveMembers": [
+      {
+        "path": "final-archive.sqlite",
+        "bytes": 155648,
+        "sha256": "10e67b8db7896fef4b7fc4b2c073f32aacb3b138dafc4817e6db2cf63a707f39"
+      },
+      {
+        "path": "final-preferences.xml",
+        "bytes": 926,
+        "sha256": "2c7bb79532e3ffdbdfca9ee5569c8a35a44cc09fa1b879c040ed3c9fa508fec6"
+      },
+      {
+        "path": "32-removed.json",
+        "bytes": 13717,
+        "sha256": "d100d72c91b3f5c82b958dba51ab352657cdc587b2a05a931670f63bd594ee65"
+      },
+      {
+        "path": "27-restart-contract.json",
+        "bytes": 711,
+        "sha256": "07e5b7914bbd5f5c9e5e080062cd3e4dd27d6a2b0dff3b77d49b79dd7a3a2149"
+      }
+    ],
+    "archiveScope": "consistent SQLite backup, exact preferences and business evidence; excludes Flutter assets",
+    "guestSynced": true,
+    "appForceStopped": true,
+    "emulatorKillRequested": true,
+    "device": "emulator-5556"
+  },
+  "emulatorExitCode": 0,
+  "sourceExitCode": 130,
+  "retainedFailures": [
+    {
+      "failure": "阅读尺原生SeekBar属性/45%值合入全屏[0,0,1080,2400]范围",
+      "classification": "已有产品语义边界缺陷",
+      "resolution": "单行独立container修复；同状态升级后63px高边界包含5px绘制线，原值与局部RGB不变",
+      "evidence": "13-ruler-after.json与16-ruler-native-contract.json"
+    },
+    {
+      "failure": "Widget试验结束仍有活跃SemanticsHandle",
+      "classification": "测试清理错误",
+      "evidence": "ruler-semantics-red.log",
+      "resolution": "finally中dispose后旧实现通过，见ruler-widget-old-implementation.log；原红无产品几何失败，不算有效红例，移除试验用例并保留原生对照"
+    }
+  ],
+  "limitations": [
+    "仅此四页PDF/Android手机模拟器和约400ms受控重复事件；不替代物理键自动连发、真实设备、其他速率或全格式导航",
+    "只核对阅读尺原生标签/值/边界及视觉线不变，未执行TalkBack整套操作或其他平台原生几何验收",
+    "搜索通过原生键事件输入rrrr，不是软键盘逐键点击或中文输入法验收；IME显示状态已记录"
+  ],
+  "documentationAssessment": "同步架构、路线图、清单及有效红例/语义句柄释放经验；单行修复沿用现有组件，原生对照有复用价值，无需新增技能",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-reader-key-repeat-android-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 261,
+    "sha256": "be001128de110ee7a756867ceaaf5af38edc3c13327990dcaa6b343ad19a25e2"
+  }
+}

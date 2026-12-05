@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-04",
+  "status": "prepared_not_installed_waiting_for_iphone_unlock",
+  "scope": "Mansou手机在线取章与冷恢复的前置；不重复iPad已通过专项，不代表真机阅读通过。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-online-physical-20261204",
+  "verificationPlan": {
+    "businessRules": "无产品修改，复用现有Mansou会话/搜索/定位/失败恢复单测和5469基线，不重跑全量。",
+    "realContract": "真实既有服务只读检查启用源与准确首章，原20秒契约时限；源核心配置及既有下载任务只读归档。",
+    "nativeNext": "正式main独立包配置既有免认证来源，搜索范围只勾目标源；一次准确搜索，真实打开两章，对照正文摘要与完整locator，再冷进程恢复及核对服务配置/任务。",
+    "notVerified": "尚未安装或启动包/驱动，未操作手机、未做取章UI/冷恢复、声音、无线网络变更或Android安装。"
+  },
+  "server": {
+    "healthOK": true,
+    "novelSourceCount": 320,
+    "targetSourceID": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+    "targetSourceEnabled": true,
+    "firstChapter": {
+      "status": 200,
+      "elapsedSeconds": 3.7333340644836426,
+      "characters": 969,
+      "utf8SHA256": "402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e"
+    },
+    "comic": {
+      "status": 500,
+      "errorCode": "PLUGIN_SOURCE_ERROR",
+      "requestID": "req-f36",
+      "rootCauseUnconfirmed": true
+    },
+    "configurationPreservation": {
+      "comicCoreExact": true,
+      "novelExceptQualityHealthExact": true
+    },
+    "serverConfigurationOrTaskWrites": 0,
+    "taskBaselines": {
+      "13-baseline-comic-tasks-body.json": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc",
+      "14-baseline-novel-tasks-body.json": "16ff62aa6dfc8aa6fcdeb8a24d7cc06894ec26a5668b78b3b59087077dbbf3d4"
+    }
+  },
+  "artifact": {
+    "bundle": "com.github.vonhezhou.fbooks.mansouOnlinePhysical20261204",
+    "formalMain": true,
+    "release": true,
+    "inputsMatchingCurrent": 548,
+    "signedFiles": 160,
+    "independentKeychainIdentity": true,
+    "noAppGroup": true,
+    "productInputMutation": false
+  },
+  "device": {
+    "target": "iPhone12",
+    "passcodeRequired": true,
+    "packageAlreadyInstalled": false,
+    "installRequestsSent": 0,
+    "driverLaunchRequestsSent": 0,
+    "applicationLaunchRequestsSent": 0,
+    "XRUsed": false,
+    "AndroidInstallRetried": false,
+    "VoiceOver18ptPackageNotModified": true
+  },
+  "retainedPreparationFailures": [
+    {
+      "case": "codesign sandbox no identity found",
+      "classification": "环境权限",
+      "resolution": "保留失败，仅对已复制临时包使用获准签名身份完成签名并深度验证。"
+    },
+    {
+      "case": "py_compile外部默认缓存写入被拒绝",
+      "classification": "量具缓存路径",
+      "resolution": "改用内存compile检查所有临时Python脚本语法，不改应用或放宽权限。"
+    }
+  ],
+  "pendingUserAction": "解锁请求已发，未将无回复当作允许继续设备操作。",
+  "knowledgeReview": "沿用逐项回执、原始截止与独立身份规则，无需新增或修改技能；准备报告同步清单。",
+  "evidence": [
+    {
+      "path": "requests.json",
+      "bytes": 1195,
+      "sha256": "b3002bdb3276c9571f1bf752b199c63ff87cfeb30dc9467298fc78447531a3b3"
+    },
+    {
+      "path": "result.json",
+      "bytes": 1803,
+      "sha256": "31678c51856a27cfcec0675fc277b3f6a82ca6e33feac3543bd3a3b88a861877"
+    },
+    {
+      "path": "05-preview-body.json",
+      "bytes": 2988,
+      "sha256": "8d4b63a90165a5f62e15b3caea04ab91c7843f702e8594e294591c15011a690a"
+    },
+    {
+      "path": "08-current-lock.json",
+      "bytes": 632,
+      "sha256": "60cb78d76f67ecdb98f95f5e50a2b782cdd43b16bdf16432cf4928c7b084d9de"
+    },
+    {
+      "path": "09-current-apps.json",
+      "bytes": 6105,
+      "sha256": "d94b8f2060ec6bfbaaa7ba24e9b56a61ba453d5276e4c760e0d3b8a2fcd57132"
+    },
+    {
+      "path": "inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "signed-manifest.json",
+      "bytes": 23688,
+      "sha256": "cd30f8058fe95b92f250610e0ac05f3598854c88037959b284c1afec5cd5afdc"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 134,
+      "sha256": "f05b5ddc47b9f654970bcca254b09d3f6797bad8a662e3ab6d1db281db90ee67"
+    },
+    {
+      "path": "backend-requests.json",
+      "bytes": 655,
+      "sha256": "20c73d6c8bb287e420a57cfd5bf448dbcba67d623d8ead9203ac504d8c119038"
+    },
+    {
+      "path": "11-baseline-novels-body.json",
+      "bytes": 143448,
+      "sha256": "4dacdd71a8c65e75a39bdc6623d57e35842902c4eaa263716966a74b72cfefe2"
+    },
+    {
+      "path": "12-baseline-comics-body.json",
+      "bytes": 2864,
+      "sha256": "3e07ba5a611981058e5d9868156b7df8979975e486c45f00f1112e635fbebe05"
+    },
+    {
+      "path": "13-baseline-comic-tasks-body.json",
+      "bytes": 991,
+      "sha256": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc"
+    },
+    {
+      "path": "14-baseline-novel-tasks-body.json",
+      "bytes": 1608,
+      "sha256": "16ff62aa6dfc8aa6fcdeb8a24d7cc06894ec26a5668b78b3b59087077dbbf3d4"
+    },
+    {
+      "path": "native.py",
+      "bytes": 5017,
+      "sha256": "03398e3f9e56bb087101102bdba67671e4bc59f3e4474edfa4d94be5528317a3"
+    },
+    {
+      "path": "storage.py",
+      "bytes": 1252,
+      "sha256": "2550aa253408a5fde00dc007763bba6ee61504a71642bcc688289d8e47f664bb"
+    },
+    {
+      "path": "flows.py",
+      "bytes": 627,
+      "sha256": "c472dd1b80b388bd3bdb7c512e21e5033103520d8fa17945093ca8eaddb04285"
+    },
+    {
+      "path": "configure.py",
+      "bytes": 2198,
+      "sha256": "29ab2d26b757c700ad768f30bd9c2d4820dc1147328f8ef913634342300d80e2"
+    },
+    {
+      "path": "read-first.py",
+      "bytes": 2287,
+      "sha256": "11aae01d676fe6bb0aae4ce5252c38cdb40397424d65c020fdac5d52fa39fa6e"
+    },
+    {
+      "path": "read-second.py",
+      "bytes": 2210,
+      "sha256": "aae0d7861f7944820b231bd8e06f15751abe8f9e33f4f7f1e6ffa67ce8b1c239"
+    },
+    {
+      "path": "search-one-source.py",
+      "bytes": 2300,
+      "sha256": "83875d311501a96c30b5d8d6f26f7bd2e06f793eb730ea9f4b2f18798b128994"
+    },
+    {
+      "path": "private-driver.xctestrun",
+      "bytes": 4425,
+      "sha256": "b99efec339f07be20647145b232ce5a2beb80709b40aedd51b52b8b089a81a41"
+    }
+  ]
+}

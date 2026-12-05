@@ -208,27 +208,44 @@ void main() {
     },
   );
 
-  testWidgets(
-    'server pause resume and cancel act on persisted task and stop polling',
-    (tester) async {
-      catalog.taskStatus = 'paused';
-      await pump(tester);
-      await tester.tap(find.text('服务器下载'));
-      await tester.pumpAndSettle();
-      expect(find.text('服务器下载已暂停'), findsOneWidget);
-      await tester.tap(find.text('继续服务器下载'));
-      await tester.pump();
-      await tester.pump();
-      final pause = find.text('暂停服务器下载');
-      await tester.ensureVisible(pause);
-      await tester.tap(pause);
-      await tester.pumpAndSettle();
-      expect(find.text('服务器下载已暂停'), findsOneWidget);
-      await tester.tap(find.text('取消服务器下载'));
-      await tester.pumpAndSettle();
-      expect(find.text('服务器下载已取消'), findsOneWidget);
-      expect(publications.items, hasLength(1));
-      expect(tester.takeException(), isNull);
-    },
-  );
+  for (final size in const [Size(390, 844), Size(800, 1000), Size(1280, 900)]) {
+    testWidgets(
+      'server cancellation is terminal and a fresh download preserves the book at ${size.width}',
+      (tester) async {
+        catalog.taskStatus = 'paused';
+        await pump(tester, size: size);
+        await tester.tap(find.text('服务器下载'));
+        await tester.pumpAndSettle();
+        expect(find.text('服务器下载已暂停'), findsOneWidget);
+        await tester.tap(find.text('继续服务器下载'));
+        await tester.pump();
+        await tester.pump();
+        final pause = find.text('暂停服务器下载');
+        await tester.ensureVisible(pause);
+        await tester.tap(pause);
+        await tester.pumpAndSettle();
+        expect(find.text('服务器下载已暂停'), findsOneWidget);
+        await tester.tap(find.text('取消服务器下载'));
+        await tester.pumpAndSettle();
+        expect(find.text('服务器下载已取消'), findsOneWidget);
+        expect(find.text('继续服务器下载'), findsNothing);
+        expect(publications.items, hasLength(1));
+        final id = publications.items.single.id;
+        await captureSourcePreview(
+          tester,
+          const Key('catalog-details-preview'),
+          '/tmp/fbooks-details-cancelled-${size.width.toInt()}.png',
+        );
+        catalog.taskStatus = 'completed';
+        final download = find.text('服务器下载');
+        await tester.ensureVisible(download);
+        await tester.tap(download);
+        await tester.pumpAndSettle();
+        expect(catalog.downloads, 2);
+        expect(publications.items, hasLength(1));
+        expect(publications.items.single.id, id);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 }

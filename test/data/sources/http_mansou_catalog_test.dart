@@ -240,6 +240,76 @@ void main() {
     expect((await catalog.download(novel)).id, 'task');
   });
 
+  test(
+    'novel task cancellation preserves source credentials and task identity',
+    () async {
+      final requests = <http.Request>[];
+      final client = MockClient((request) async {
+        requests.add(request);
+        if (request.method == 'POST') return http.Response('{}', 200);
+        return http.Response(
+          '[{"id":"own/task ?","status":"cancelled","completed":1,"total":2}]',
+          200,
+        );
+      });
+      addTearDown(client.close);
+      final catalog = HttpMansouCatalog(client, tokens);
+      final book = CatalogBook(
+        source: source,
+        sourceKey: 'novel',
+        key: 'https://novel.test/book',
+        title: 'Novel',
+        format: PublicationFormat.text,
+      );
+      const task = MansouDownload(
+        id: 'own/task ?',
+        title: 'Novel',
+        kind: MansouDownloadKind.novel,
+      );
+      await catalog.controlDownload(book, task, 'cancel');
+      expect(
+        requests.single.url.toString(),
+        'https://server.test/base/api/v1/novels/downloads/own%2Ftask%20%3F/cancel',
+      );
+      expect(jsonDecode(requests.single.body), isEmpty);
+      expect(requests.single.headers['Authorization'], 'Bearer secret');
+      final status = await catalog.downloadStatus(book, task);
+      expect(status.status, 'cancelled');
+      expect(status.fraction, .5);
+      expect(requests.last.url.path, '/base/api/v1/novels/downloads');
+      expect(requests.last.headers['Authorization'], 'Bearer secret');
+    },
+  );
+
+  test('server task cancellation errors remain failures', () async {
+    final client = MockClient((_) async => http.Response('{}', 404));
+    addTearDown(client.close);
+    await expectLater(
+      HttpMansouCatalog(client, tokens).controlDownload(
+        CatalogBook(
+          source: source,
+          sourceKey: 'novel',
+          key: 'https://novel.test/book',
+          title: 'Novel',
+          format: PublicationFormat.text,
+        ),
+        const MansouDownload(
+          id: 'missing-task',
+          title: 'Novel',
+          kind: MansouDownloadKind.novel,
+        ),
+        'cancel',
+      ),
+      throwsA(
+        isA<MansouRequestException>().having(
+          (error) => error.statusCode,
+          'statusCode',
+          404,
+        ),
+      ),
+    );
+  });
+
   test('cancelled request does not send credentials or start IO', () async {
     var requests = 0;
     final client = MockClient((_) async {

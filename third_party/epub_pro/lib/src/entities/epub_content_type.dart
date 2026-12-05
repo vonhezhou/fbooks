@@ -28,7 +28,7 @@ enum EpubContentType {
         'image/jpeg' => imageJPEG,
         'image/png' => imagePNG,
         'image/svg+xml' => imageSVG,
-        'image/bmp' => imageBMP,
+        'image/bmp' || 'image/x-ms-bmp' => imageBMP,
         'font/truetype' => fontTrueType,
         'font/opentype' || 'application/vnd.ms-opentype' => fontOpenType,
         _ => other,

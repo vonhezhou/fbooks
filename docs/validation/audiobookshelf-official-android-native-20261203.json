@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-03",
+  "status": "passed_official_audiobookshelf_native_download_and_offline_cold_resume_with_scoped_limits",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-abs-android-native-20261203",
+  "scope": "官方v2.38.0真实本机实例，仅回环；专属Android API36无窗口模拟器正式main Debug，一次Token配置和整本双轨下载，系统断网后新进程真实音频续播。",
+  "completionAudit": [
+    {
+      "requirement": "认证",
+      "proved": true,
+      "evidence": [
+        "configure-input-contract.json",
+        "52-library-actual.xml"
+      ],
+      "qualification": "正式界面一次Token配置、真实认证书库；不声称硬件密钥保护级别。"
+    },
+    {
+      "requirement": "分页",
+      "proved": true,
+      "report": "audiobookshelf-official-local-contract-20261203.json",
+      "qualification": "官方v2.38.0真实31本书，30+1页，无重复。"
+    },
+    {
+      "requirement": "搜索",
+      "proved": true,
+      "report": "audiobookshelf-official-local-contract-20261203.json",
+      "qualification": "正式适配器真实搜索与详情；本轮不重复原生搜索。"
+    },
+    {
+      "requirement": "整本多轨下载",
+      "proved": true,
+      "evidence": [
+        "57-download-observations.json",
+        "58-download-result.json"
+      ],
+      "qualification": "正式main原生整本按钮仅一次，两个真实托管文件SHA精确。"
+    },
+    {
+      "requirement": "失败恢复",
+      "proved": true,
+      "report": "audiobookshelf-official-recovery-20261203.json",
+      "qualification": "第一轨后官方API撤销Key→第二轨401→清理且身份保留→新Key同书重试。"
+    },
+    {
+      "requirement": "离线续播",
+      "proved": true,
+      "evidence": [
+        "offline-network-proof.json",
+        "85-cold-result.json",
+        "95-offline-resume-result.json"
+      ],
+      "qualification": "API36系统无默认网络/Ping失败；新PID/完整库偏好保持，真实AudioTrack时钟推进，非仅文件解码。"
+    }
+  ],
+  "verificationPlan": {
+    "existingBusinessTests": "取消/并发/内容变更等规则沿用既有单元覆盖；当前531输入与5469公共509项匹配，无产品改动，不新增镜像测试或重跑全量。",
+    "realContract": "认证/分页/搜索/中途401恢复沿用前两官方实例报告；本轮最小新增原生配置、整本下载、系统断网/冷启动/实际续播。",
+    "notVerified": "Android真机、iOS/macOS官方服务原生UI、硬件安全级别、声音/耳机/来电、特定用户部署；已延期服务端进度同步和ebookFile配对保持延期。"
+  },
+  "officialServer": {
+    "commit": "1430c9fc642d586ff91c8d4cbed20aab2c47e473",
+    "originalSourceFilesMatched": 960,
+    "bind": "127.0.0.1:18340",
+    "nativeEndpointAlias": "Android emulator10.0.2.2 routes to host loopback",
+    "noHTTPStubs": true,
+    "synthesizedSilentAudio": true,
+    "APIOnlyNoFrontend": true,
+    "optionalNunicodeLoaded": false
+  },
+  "artifact": {
+    "apk": "/private/tmp/fbooks-opds-secure-android-20261203/formal-main.apk",
+    "bytes": 209413331,
+    "sha256": "cba93d4d46e50429ba748b4ed754438f2f61cc2886fedff3381bf49304b04c45",
+    "productInputFiles": 531,
+    "installedSHA256Exact": true,
+    "byteProofSource": "02-install-byte-observation.json: same original installation; no reinstall",
+    "formalMain": true,
+    "debug": true,
+    "productInputsUnchanged": 531,
+    "commonInputsMatching5469": 509,
+    "exclusiveAVD": "FbooksAbsNative20261203",
+    "API": 36,
+    "noPhysicalDeviceInstall": true,
+    "XRUsed": false
+  },
+  "configuration": {
+    "URLInputOnce": true,
+    "tokenInputCount": 1,
+    "tokenFieldProtected": true,
+    "nameInputOnce": true,
+    "saveSentOnce": true,
+    "at": 1796305873.293795
+  },
+  "download": {
+    "publicationId": "78b4b77c-8a07-5563-9441-eae2fdb12d17",
+    "sourceId": "audiobookshelf:http://10.0.2.2:18340/",
+    "tracks": [
+      {
+        "id": "78b4b77c-8a07-5563-9441-eae2fdb12d17:primary-audio",
+        "asset_id": "78bba35f-0561-4500-8aad-3b3c70bfe741",
+        "publication_id": "78b4b77c-8a07-5563-9441-eae2fdb12d17",
+        "title": "01.mp3",
+        "source_location": "http://10.0.2.2:18340/api/items/2b71197b-d4c5-4ecd-b5cc-5f7aba65f290/file/46021320/download",
+        "revision": "9c43d3b8c9d2a3c680816e31d981e6ef84ebcb85b84f5cfb97d68a04f1fef7d0",
+        "sort_index": -1,
+        "duration_ms": 60055,
+        "position_ms": 0,
+        "rate": 1.0,
+        "created_at": 1796306032,
+        "updated_at": 1796306032
+      },
+      {
+        "id": "84078e04-5b9a-5a21-947b-e916a7ade1c7",
+        "asset_id": "84078e04-5b9a-5a21-947b-e916a7ade1c7",
+        "publication_id": "78b4b77c-8a07-5563-9441-eae2fdb12d17",
+        "title": "02.mp3",
+        "source_location": "http://10.0.2.2:18340/api/items/2b71197b-d4c5-4ecd-b5cc-5f7aba65f290/file/46021321/download",
+        "revision": "a532f06526356341c8b49ba13b66048949e793cac1fa9919e7f2b28650165cd5",
+        "sort_index": 0,
+        "duration_ms": 90048,
+        "position_ms": 0,
+        "rate": 1.0,
+        "created_at": 1796306032,
+        "updated_at": 1796306032
+      }
+    ],
+    "downloadedFiles": [
+      {
+        "path": "files/fbooks/library/78bba35f-0561-4500-8aad-3b3c70bfe741.mp3",
+        "bytes": 240449,
+        "sha256": "9c43d3b8c9d2a3c680816e31d981e6ef84ebcb85b84f5cfb97d68a04f1fef7d0"
+      },
+      {
+        "path": "files/fbooks/library/67ebd172-6faf-4318-8aab-4c91867b9abe.mp3",
+        "bytes": 360429,
+        "sha256": "a532f06526356341c8b49ba13b66048949e793cac1fa9919e7f2b28650165cd5"
+      }
+    ],
+    "originalSHAExact": true,
+    "libraryCount": 1
+  },
+  "cold": {
+    "oldPID": "3963",
+    "coldPID": "7798",
+    "networkDefaultNone": true,
+    "all12TablesExact": true,
+    "allSharedPreferencesFileSHAExact": true,
+    "retainedTrack": {
+      "id": "84078e04-5b9a-5a21-947b-e916a7ade1c7",
+      "asset_id": "84078e04-5b9a-5a21-947b-e916a7ade1c7",
+      "publication_id": "78b4b77c-8a07-5563-9441-eae2fdb12d17",
+      "title": "02.mp3",
+      "source_location": "http://10.0.2.2:18340/api/items/2b71197b-d4c5-4ecd-b5cc-5f7aba65f290/file/46021321/download",
+      "revision": "a532f06526356341c8b49ba13b66048949e793cac1fa9919e7f2b28650165cd5",
+      "sort_index": 0,
+      "duration_ms": 90048,
+      "position_ms": 70830,
+      "rate": 1.25,
+      "created_at": 1796306032,
+      "updated_at": 1796306312
+    },
+    "noTokenReentry": true,
+    "sourceAndBookIdentityExact": true
+  },
+  "offlineResume": {
+    "coldPID": "7798",
+    "positionBeforeMs": 70830,
+    "positionAfterMs": 73310,
+    "durationMs": 90048,
+    "rate": 1.25,
+    "trackIdRevisionAssetExact": true,
+    "otherTrackPositionMs": 0,
+    "fullProgress": {
+      "publication_id": "78b4b77c-8a07-5563-9441-eae2fdb12d17",
+      "locator_type": "audio-clock",
+      "locator_value": "{\"track\":\"84078e04-5b9a-5a21-947b-e916a7ade1c7\",\"revision\":\"a532f06526356341c8b49ba13b66048949e793cac1fa9919e7f2b28650165cd5\",\"positionMs\":73310}",
+      "progression": 0.8884899035995283,
+      "updated_at": 1796306430
+    },
+    "systemNetworkDefaultNoneBeforeAndAfter": true,
+    "nativeAudioTrack": {
+      "applicationUID": 10213,
+      "PID": "7798",
+      "piid": 135,
+      "creation": "12-03 22:00:28:325 new player piid:135 uid/pid:10213/7798 package:com.github.vonhezhou.fbooks type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0xA00 tags= bundle=null session:185",
+      "started": "12-03 22:00:28:326 player piid:135 event:started",
+      "paused": "12-03 22:00:30:392 player piid:135 event:paused",
+      "sampleRate": 24000
+    },
+    "earlyMediaSessionState": "NONE(0), not accepted as playing proof",
+    "laterMediaSessionState": "state=PlaybackState {state=PAUSED(2), position=73310, buffered position=90048, speed=1.25, updated=875952, actions=3670015, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=1, error=null}",
+    "pausedAfterResume": true,
+    "originalOfflinePlaybackNotRepeated": true
+  },
+  "formalStop": {
+    "formalUIStop": true,
+    "selectionKeyCleared": true,
+    "selectionObservations": [
+      {
+        "at": 1796306659.8695412,
+        "selectionKeyAbsent": true
+      }
+    ],
+    "positionPreservedMs": 73310,
+    "completeLocatorPreserved": true,
+    "originalNetworkSettingsRestored": true,
+    "applicationForceStoppedAfterUIStop": true
+  },
+  "nativeAudioProof": "冷PID7798/UID10213/AudioTrack piid135在无默认网络时started→paused；早期媒体会话NONE未计playing，后续PAUSED(2)/73310ms/1.25倍一致。",
+  "privacyAndFiles": [
+    {
+      "snapshot": "58-downloaded",
+      "quickCheck": "ok",
+      "businessFilesScannedForPlainJWT": 6,
+      "sourceSHAExactForBothManagedTracks": true,
+      "rawTokenEqualityScan": "本轮清理前未另存原始Token用于最终逐值比对；只按JWT结构检查数据库/偏好/音轨，输入日志由运行中的真实Token脱敏。"
+    },
+    {
+      "snapshot": "82-stopped",
+      "quickCheck": "ok",
+      "businessFilesScannedForPlainJWT": 8,
+      "sourceSHAExactForBothManagedTracks": true,
+      "rawTokenEqualityScan": "本轮清理前未另存原始Token用于最终逐值比对；只按JWT结构检查数据库/偏好/音轨，输入日志由运行中的真实Token脱敏。"
+    },
+    {
+      "snapshot": "85-cold-library",
+      "quickCheck": "ok",
+      "businessFilesScannedForPlainJWT": 8,
+      "sourceSHAExactForBothManagedTracks": true,
+      "rawTokenEqualityScan": "本轮清理前未另存原始Token用于最终逐值比对；只按JWT结构检查数据库/偏好/音轨，输入日志由运行中的真实Token脱敏。"
+    },
+    {
+      "snapshot": "91-offline-resumed",
+      "quickCheck": "ok",
+      "businessFilesScannedForPlainJWT": 8,
+      "sourceSHAExactForBothManagedTracks": true,
+      "rawTokenEqualityScan": "本轮清理前未另存原始Token用于最终逐值比对；只按JWT结构检查数据库/偏好/音轨，输入日志由运行中的真实Token脱敏。"
+    },
+    {
+      "snapshot": "97-formal-stop-stopped",
+      "quickCheck": "ok",
+      "businessFilesScannedForPlainJWT": 8,
+      "sourceSHAExactForBothManagedTracks": true,
+      "rawTokenEqualityScan": "本轮清理前未另存原始Token用于最终逐值比对；只按JWT结构检查数据库/偏好/音轨，输入日志由运行中的真实Token脱敏。"
+    }
+  ],
+  "visual": {
+    "originalSize": [
+      1080,
+      2400
+    ],
+    "originalBytes": 120804,
+    "previewPath": "/private/tmp/fbooks-abs-android-native-20261203/android-native/77-player-controls.jpg",
+    "previewSize": [
+      630,
+      1400
+    ],
+    "previewBytes": 72805,
+    "candidates": {
+      "77-player-controls.png": 120804,
+      "77-player-controls.jpg": 72805,
+      "77-player-controls-small.png": 126925
+    },
+    "optimizedPreviewViewed": true,
+    "tokenInputScreenshots": false,
+    "qualification": "只检查实际速率控件位置及暂停播放器状态；不称全尺寸/全平台视觉通过。"
+  },
+  "cleanup": {
+    "emulatorExitCode": 0,
+    "serverExitCode": 143,
+    "serverStoppedByOwnedSIGTERM": true,
+    "keyRevokedAnd401": true,
+    "authSessionsRemaining": 0,
+    "appPackageUninstalled": true,
+    "dedicatedAVDDeleted": true,
+    "avdFilesRemoved": 23,
+    "credentialsFileRemoved": true,
+    "privateConfigAndMetadataRemoved": true
+  },
+  "retainedFailures": [
+    {
+      "case": "首次安装字节断言失败",
+      "classification": "量具/观察未明；不是产品实现变化",
+      "resolution": "没有重装；原次安装路径、实际209413331字节和SHA重新独立读回精确，初失败未追认为通过。"
+    },
+    {
+      "case": "导航/配置时语义树瞬时0或4根节点，URL后Token字段读取失败两次",
+      "classification": "原生语义量具瞬时就绪边界",
+      "resolution": "逐项审计确认URL一次、Token未发；既有5秒窗口只读等待完整字段后接续首次Token/名称/Save。"
+    },
+    {
+      "case": "Fbooks contract library精确独立标签等待失败",
+      "classification": "量具标签假设",
+      "resolution": "实际组合为Audiobook libraries换行书库名且已选中；直接打开已出现测试书，不重载书库。"
+    },
+    {
+      "case": "1.0×语义框覆盖整行，中心点击未打开菜单；1.25×等待失败",
+      "classification": "原生语义几何边界",
+      "resolution": "先正式暂停保护非零时钟，截图本地优化后确认实际右侧控件，点击740/1018后首次选择1.25倍；原中心点击不计速率成功。"
+    },
+    {
+      "case": "离线原次播放额外要求早期媒体会话state=3的断言失败，实际NONE(0)",
+      "classification": "量具采样边界；不据此归为产品错误，未复现稳定错误",
+      "resolution": "未重播；原库实际70830→73310，AudioTrack对应UID/PID记录started/paused，后续媒体会话PAUSED(2)与时钟/速率一致；保留NONE样本。"
+    },
+    {
+      "case": "UID旧userId字段解析失败",
+      "classification": "量具API36字段兼容",
+      "resolution": "同次已取得音频日志保留，实际字段appId=10213，按UID/PID关联原次历史，不重播。"
+    },
+    {
+      "case": "临时播放探针有无效条件断言",
+      "classification": "量具冗余表达式",
+      "resolution": "该表达式未承担有效验收判断；保留原执行脚本，删除无效行，结果由独立实际身份/时钟/原生事件核对证明，不重复播放。"
+    }
+  ],
+  "knowledgeReview": "按原六项逐项审计后本地官方实例验收满足，其他设备/部署边界保留。复用既有阶段回执/就绪/图片规则，无需新增技能；文档同步真实原生与契约边界。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/artifact.json",
+      "bytes": 340,
+      "sha256": "3d5731f1d4f4b03bc785039cfade59cd86ab94b7ef7b3bbca1ec4918117a58fc"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/product-inputs.json",
+      "bytes": 66731,
+      "sha256": "5e1e315c4b52d84823e4ccf5c84f744e36b57d03573481cc10c0cf0c4572f876"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/source-audit.json",
+      "bytes": 95,
+      "sha256": "66b4a26701329254dde3f5a6b21a6366abb421e3b89dce0da0c9fb3ad245a76e"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/02-install-byte-observation.json",
+      "bytes": 449,
+      "sha256": "6bb4f22be4fded5108881ee9c407fca4254dd3003ff50be3a6aa9c5ad0e5b75a"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/configure-input-contract.json",
+      "bytes": 157,
+      "sha256": "89c00cd016a3e872d05c2a47a70b45727ec673ca77086249c96049dc2dd77d1f"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/52-library-actual.xml",
+      "bytes": 9953,
+      "sha256": "9083d8aa8cecc89368d0ef1fba2e3f8b1efcfc22254de124f495b35b059dcd83"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/57-download-observations.json",
+      "bytes": 933,
+      "sha256": "9c39d9305e65d97204fb5c8ebed22440af2a929dfdb246b45360388056ee6e8c"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/58-download-result.json",
+      "bytes": 1771,
+      "sha256": "a98d30d060766055b48acaf03df706eb696621d13cc2193af439fb214824816a"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/77-player-controls-image-metadata.json",
+      "bytes": 387,
+      "sha256": "9bf13176f5edef132ddac9144a4fafaa1d695f78dd53d32bfc76acba72b8ac6a"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/80-online-position-result.json",
+      "bytes": 1641,
+      "sha256": "bc177f9e54ed9f8c28891700f64d4b1a7d50aaa9b736ebae8c34e9fb39400a07"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/offline-network-proof.json",
+      "bytes": 584,
+      "sha256": "a15dd63166d8ddcb90910356fc5620a9a8fe31d559747caf95cf7f8b6201c508"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/85-cold-result.json",
+      "bytes": 778,
+      "sha256": "0fa83460c56aa922d3585c7d11c1b4212a996c81e2556bf47ec1664cd91f115c"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/92-offline-observation-checks.json",
+      "bytes": 2061,
+      "sha256": "e4a448dfb637e42861f6305b91f3d38667dd46acdf42ebdbe233914d73083ab0"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/93b-audio-service-summary.json",
+      "bytes": 3907,
+      "sha256": "7e3debd4191fb29c5accab341fb79dce7bbec0505d624cad4e1f98de2c7d4edb"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/94-paused-media-session-private.txt",
+      "bytes": 3052,
+      "sha256": "63e1d51db2d406bd1cf9a81caca5d23fd0eac27da9a0ebb5099184d9e53fd943"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/95-offline-resume-result.json",
+      "bytes": 1508,
+      "sha256": "ac758b2b0a7a3f96b20a8831c087de0a1f8642a2a72a0795d101730c3dd1824a"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/97-stop-result.json",
+      "bytes": 325,
+      "sha256": "56332135165e410f122b272c16e22a335ef61e0efbd8ebc821a30928d31d9da2"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/98-package-uninstalled.json",
+      "bytes": 85,
+      "sha256": "af444ff639dace920db1b5f3cc635359032bd519aab6c2257acc360a83d96fa4"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/emulator-exit.json",
+      "bytes": 15,
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/network-restoration.json",
+      "bytes": 1210,
+      "sha256": "592780d45317bac291b9303f861150bfe6ebe71d028bbcccb69864d7807d2c6f"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/99-business-file-audit.json",
+      "bytes": 10220,
+      "sha256": "dc02daa3e665126132261c64585e143512b9d8ed7edf5b6260368b967e2ff897"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/play-offline-executed.py",
+      "bytes": 2695,
+      "sha256": "01143a1303d7f84b639a8df5a39835dddefa2cdc81c108334968508572a60fec"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/android-native/assess-offline.py",
+      "bytes": 2818,
+      "sha256": "b4b9f7f768a0a107d888e37aedf6f7fea776f96e00c404416f231d12b229261a"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/setup-safe.json",
+      "bytes": 542,
+      "sha256": "b8b8d8dadfde04d2f5dc8c9ba68eeba41148db557bfeb99f3a2d076f9a15ad4e"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/revoke-result.json",
+      "bytes": 627,
+      "sha256": "185616afb54267a76e3993523ab048c8a2090250502a76903030456d9715f069"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/stop-request.json",
+      "bytes": 105,
+      "sha256": "cfb4e9b75285e3a875e9afaea82e61bcb659504893e41ed2b9710bba7a3266ac"
+    },
+    {
+      "path": "/private/tmp/fbooks-abs-android-native-20261203/cleanup-result.json",
+      "bytes": 3863,
+      "sha256": "1af9ab3c257ab0b568e9b0f695965328ac33c0eefa6a2d3b650d712c2328eaf7"
+    }
+  ]
+}

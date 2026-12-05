@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-04",
+  "status": "formal_start_stop_passed_direct_LAN_connect_timeout_before_HTTP",
+  "scope": "iPhone12全新独立Release正式main：Wi-Fi接收开启/停止和空库保持通过；真实LAN首次GET在原5秒connect截止失败，未执行鉴权/上传/阅读，C不勾完",
+  "evidenceRoot": "/private/tmp/fbooks-wifi-ios-physical-20261204",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "XRUsed": false,
+    "resumedUnlockedConfirmed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.wifiPhysical20261204",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "sourceManifestInputs": 548,
+    "currentMatched": 547,
+    "unrelatedCurrentDifference": [
+      "lib/data/mansou/http_mansou_client.dart"
+    ],
+    "wifiImplementationExact": true,
+    "signedFiles": 160,
+    "sourcePackageManifestExact": true,
+    "ownKeychainAndNoAppGroup": true,
+    "XRUsed": false
+  },
+  "verificationPlan": {
+    "rules": "沿用既有接收/鉴权/队列/断流/超限回归；本轮无产品改动，不重复全量或2GiB契约。冻结包547/548输入匹配当前，唯一Mansou HTTP导出差异与Wi-Fi无关，不称整个冻结包等于5475项当前源码。",
+    "real": "正式UI开启接收；Mac直连GET200后才进入错误口令401与一次TXT202，成功后导入/阅读及SHA；实际首次连接失败，后置全部停止。",
+    "notVerified": [
+      "页面HTTP200/错误口令401/上传202/正式导入阅读",
+      "网络切换/AP隔离及具体阻断位置",
+      "Local Network拒绝态（本路径为入站TCP，不制造额外主动访问触发权限）",
+      "中国区域无线数据拒绝",
+      "原应用私有库字节/分享/发布/真实平板"
+    ]
+  },
+  "start": {
+    "startedFromFormalUI": true,
+    "pid": 8214,
+    "singleIPv4HTTPAddress": true,
+    "eightDigitCode": true,
+    "URLAndCodeReadFromOtherValue": true,
+    "initialLabelOnlyProbeRejected": true,
+    "startActionRepeated": false,
+    "systemAlertAbsent": true
+  },
+  "LAN": {
+    "pagePassed": false,
+    "laterRequestsExecuted": false,
+    "failure": {
+      "stage": "15-page",
+      "method": "GET",
+      "path": "/",
+      "directLAN": true,
+      "HTTPProxy": false,
+      "USBTunnel": false,
+      "socketTimeoutSeconds": 5,
+      "errorType": "timeout",
+      "errno": null,
+      "HTTPStatusReceived": false,
+      "elapsedSeconds": 5.004788208
+    },
+    "wrongCodeUploadAndReadingNotExecuted": true,
+    "originalDeadlinePreserved": true
+  },
+  "route": {
+    "outboundInterface": "en0",
+    "phoneInMacInterfaceSubnet": false,
+    "privateDetailsKeptOutsideRepository": true,
+    "APIsolationOrFirewallCauseDetermined": false
+  },
+  "storageAndStop": {
+    "all12TablesExactAfterTimeout": true,
+    "all12TablesExactAfterFormalStop": true,
+    "publications": 0,
+    "formalStartStopPassed": true,
+    "noSystemAlertBeforeStop": true
+  },
+  "cleanup": {
+    "originalFbooksAppMetadataExact": true,
+    "originalFbooksAppCount": 6,
+    "originalPrivateLibraryBytesCompared": false,
+    "voiceOver18ptPackageRetained": true,
+    "ownedPackagesUninstalled": true,
+    "ownedProcessesAbsent": true,
+    "driverExit": 75,
+    "driverInterruptedAfterValidation": true,
+    "USBTerminationRequested": 53083,
+    "signedFilesExact": 160,
+    "currentSourceInputsExact": 547,
+    "unrelatedCurrentDifference": [
+      "lib/data/mansou/http_mansou_client.dart"
+    ],
+    "XRUsed": false
+  },
+  "USBTerminal": {
+    "exitCode": 0,
+    "listener18180Absent": true,
+    "usedOnlyForWDAControl": true,
+    "bookTrafficNeverForwardedOverUSB": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "measurement",
+      "case": "接收URL/口令的原生label为空，首次label探针断言失败",
+      "handling": "启动已有回执且停止按钮存在；只读Other.value取得唯一地址/8位口令，不重复启动。原样保留13节点和13b接续证据。"
+    },
+    {
+      "classification": "environment_transport",
+      "case": "真实LAN GET /，5秒socket connect超时，无HTTP状态",
+      "handling": "没有重试/扩截止/HTTP代理/USB传书；错误口令、上传和阅读未执行。不同子网不证明AP隔离、权限或路由是根因。"
+    }
+  ],
+  "knowledgeReview": "现有原生value/输入回执及LAN隐私经验足够，无需新技能或重复规则；更新验收证据/清单/路线图，保留旧20261201失败。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/prepare-result.json",
+      "bytes": 406,
+      "sha256": "50612807bc2a687256cf920d7d3bdb1f0abb9fbddbbaa36f17c20e516095c203"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/signed-manifest.json",
+      "bytes": 23688,
+      "sha256": "c65a9b7d861cdb565594e71661c7eaaba65cf2db2686323750e1ef748ab66bbd"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/01-lock.json",
+      "bytes": 620,
+      "sha256": "20bbe05e98515a822707a67c4c77dc4e8fbf7bce8ade5435d5669465bae590a2"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/04-empty-baseline/tables.json",
+      "bytes": 412,
+      "sha256": "7100389b900f13ab37218a9ca329bbb96f205e6bd76ee77a9a8e37763ba7fe69"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/11-start-receiving-input.json",
+      "bytes": 66,
+      "sha256": "5ee6ffd1e3b7a4b8fce94a3baf3d955f753db1e4c745c786d5d7f4a26a2b70f7"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/13-start-result.json",
+      "bytes": 249,
+      "sha256": "81120054aaefd5ba3246324a6545f1b2d6f8e884fe6ee1cf32abaec5567c625b"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/15-lan-requests.json",
+      "bytes": 289,
+      "sha256": "1e44bf5171784e5a865243c9daadf8bd9bbfbfacb7635f6d3028fcb7ce5c965d"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/16-lan-result.json",
+      "bytes": 442,
+      "sha256": "59e6a9d0cac58058a8e023aa9c93ae7a2153cfcded12e56f0433cb452677ab29"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/19-route-summary.json",
+      "bytes": 166,
+      "sha256": "f21c66832622118b342a490a727323f777aa3035f0ace4da1eb9a1bf2aec4a6e"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/21-after-failed-connection/tables.json",
+      "bytes": 412,
+      "sha256": "7100389b900f13ab37218a9ca329bbb96f205e6bd76ee77a9a8e37763ba7fe69"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/22-stop-receiving-input.json",
+      "bytes": 66,
+      "sha256": "f90c5d86d5e1bc1ebc12d3dc1040811eb6744c388a09f086aad828eb3b47f80d"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/24-after-stop/tables.json",
+      "bytes": 412,
+      "sha256": "7100389b900f13ab37218a9ca329bbb96f205e6bd76ee77a9a8e37763ba7fe69"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/24-storage-result.json",
+      "bytes": 174,
+      "sha256": "85e43c9f8ceeee2be33ead2bd1c126cbee885700d0e13dcc7eec0c9ee9b85612"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/25-termination.json",
+      "bytes": 257,
+      "sha256": "04afa8876a81c4dc0f96acee87f541a900246e4c7c5cff306c673c56e0c31f72"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-ios-physical-20261204/29-cleanup-result.json",
+      "bytes": 497,
+      "sha256": "45a79efc9f15802b27eaf88349a832fadc47477ff5487364dc8194fe2ddb15f9"
+    }
+  ]
+}

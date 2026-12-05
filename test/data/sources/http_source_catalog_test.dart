@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/opds/opds_credentials.dart';
+import 'package:fbooks/application/opds/opds_url_credentials.dart';
+import 'package:fbooks/application/sources/source_catalog_registry.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
 import 'package:fbooks/data/opds/http_opds_catalog_client.dart';
 import 'package:fbooks/data/sources/http_opds_source_catalog.dart';
@@ -13,6 +15,76 @@ import 'package:http/testing.dart';
 import '../../support/opds_fakes.dart';
 
 void main() {
+  test('authenticated OpenSearch navigation survives parsing and registry dispatch', () async {
+    final raw = Uri.parse('https://catalog.test/api/opds/synthetic-search-key');
+    final vault = OpdsUrlCredentials.fromEndpoint(raw)!;
+    final origin = LibrarySource(
+      id: 'opaque-source',
+      kind: LibrarySourceKind.opds,
+      name: 'Protected catalog',
+      endpoint: vault.conceal(raw),
+    );
+    final credentials = FakeOpdsCredentialsRepository()
+      ..values[origin.id] = OpdsCredentials(url: vault);
+    final client = MockClient((request) async {
+      expect(request.url.toString(), contains('synthetic-search-key'));
+      if (request.url == raw) {
+        return http.Response(
+          '<feed xmlns="http://www.w3.org/2005/Atom">'
+          '<title>Catalog</title><link rel="search" '
+          'type="application/opensearchdescription+xml" '
+          'href="${raw.path}/description"/></feed>',
+          200,
+        );
+      }
+      if (request.url.path.endsWith('/description')) {
+        return http.Response(
+          '<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">'
+          '<Url type="application/atom+xml" '
+          'template="${raw.path}/search?query={searchTerms}"/>'
+          '</OpenSearchDescription>',
+          200,
+        );
+      }
+      expect(request.url.queryParameters['query'], 'Complex');
+      return http.Response(
+        '<feed xmlns="http://www.w3.org/2005/Atom">'
+        '<title>Results</title>'
+        '<link rel="next" href="${raw.path}/search?query=Complex&amp;page=2"/>'
+        '<entry><title>Complex reading</title><link rel="subsection" '
+        'type="application/atom+xml;profile=opds-catalog;kind=navigation" '
+        'href="${raw.path}/series/1"/></entry></feed>',
+        200,
+      );
+    });
+    addTearDown(client.close);
+    final registry = SourceCatalogRegistry({
+      LibrarySourceKind.opds: HttpOpdsSourceCatalog(
+        HttpOpdsCatalogClient(client),
+        credentials,
+        client,
+      ),
+    });
+    final result = await registry
+        .search(
+          CatalogSearchRequest(keyword: 'Complex', source: origin),
+          MansouImportCancellation(),
+        )
+        .single;
+    expect(result.books, isEmpty);
+    expect(result.navigation.single.title, 'Complex reading');
+    expect(
+      result.navigation.single.href,
+      vault.conceal(raw.resolve('${raw.path}/series/1')),
+    );
+    expect(
+      result.navigation.single.href.toString(),
+      isNot(contains('synthetic-search-key')),
+    );
+    expect(result.next, contains('__fbooks_opds_secret_'));
+    expect(result.next, isNot(contains('synthetic-search-key')));
+  });
+
   test('OPDS 2 query templates support basic and advanced variable lists', () {
     for (final template in [
       'https://catalog.test/search{?query}',

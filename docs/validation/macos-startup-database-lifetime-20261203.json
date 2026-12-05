@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-03",
+  "status": "passed-with-scope-limits",
+  "summary": "启动恢复和正式界面共用生产 ProviderContainer 与 LocalDatabase，消除 macOS 正常退出的已复现 FFI 崩溃触发序列。",
+  "historicalFailure": "opds-legacy-credentials-macos-native-20261203.json",
+  "diagnosis": {
+    "method": "同一独立最小宿主等待首帧实际绘制后，以 NSRunningApplication.terminate 请求正常退出。",
+    "results": [
+      {
+        "mode": "none",
+        "pid": 49679,
+        "terminationRequestSent": true,
+        "exitCode": 0,
+        "elapsedSeconds": 2.230985792,
+        "VMShutdownFFICrash": false,
+        "readyState": {
+          "mode": "none",
+          "pid": 49679,
+          "databaseOpened": false,
+          "databaseClosed": false,
+          "firstFrameRasterized": true,
+          "startupDatabaseClosedBeforePrimaryOpen": false
+        }
+      },
+      {
+        "mode": "background",
+        "pid": 49686,
+        "terminationRequestSent": true,
+        "exitCode": 0,
+        "elapsedSeconds": 1.002577417,
+        "VMShutdownFFICrash": false,
+        "readyState": {
+          "mode": "background",
+          "pid": 49686,
+          "databaseOpened": true,
+          "databaseClosed": false,
+          "firstFrameRasterized": true,
+          "startupDatabaseClosedBeforePrimaryOpen": false
+        }
+      },
+      {
+        "mode": "raw",
+        "pid": 49690,
+        "terminationRequestSent": true,
+        "exitCode": 0,
+        "elapsedSeconds": 1.021542041,
+        "VMShutdownFFICrash": false,
+        "readyState": {
+          "mode": "raw",
+          "pid": 49690,
+          "databaseOpened": true,
+          "databaseClosed": false,
+          "firstFrameRasterized": true,
+          "startupDatabaseClosedBeforePrimaryOpen": false
+        }
+      },
+      {
+        "mode": "reopened",
+        "pid": 49700,
+        "terminationRequestSent": true,
+        "exitCode": -6,
+        "elapsedSeconds": 1.2085190419999998,
+        "VMShutdownFFICrash": true,
+        "readyState": {
+          "mode": "reopened",
+          "pid": 49700,
+          "databaseOpened": true,
+          "databaseClosed": false,
+          "firstFrameRasterized": true,
+          "startupDatabaseClosedBeforePrimaryOpen": true
+        }
+      },
+      {
+        "mode": "closed",
+        "pid": 49726,
+        "terminationRequestSent": true,
+        "exitCode": 0,
+        "elapsedSeconds": 0.8842419589999997,
+        "VMShutdownFFICrash": false,
+        "readyState": {
+          "mode": "closed",
+          "pid": 49726,
+          "databaseOpened": true,
+          "databaseClosed": true,
+          "firstFrameRasterized": true,
+          "startupDatabaseClosedBeforePrimaryOpen": false
+        }
+      }
+    ],
+    "conclusion": "先开关启动恢复库再打开主库的 reopened 模式复现 exit -6；其余四组 exit 0。定位应用生命周期触发序列，未证明 Dart VM / Drift 内部具体根因，未归因于本轮 URL 逻辑。",
+    "earlyExploration": "未等待首帧的早期四组均 exit 0，仅作探索，不替代最终五组对照。"
+  },
+  "implementation": {
+    "files": [
+      "lib/main.dart",
+      "lib/app/application_scope.dart",
+      "test/app/application_scope_test.dart"
+    ],
+    "behavior": [
+      "恢复与界面使用同一生产容器和数据库；恢复后读取设置、初始化日志，再挂载界面。",
+      "恢复失败保留待恢复状态且不销毁数据库；整个界面卸载时释放容器。",
+      "启动异常释放容器；不新增提前关闭数据库的退出钩子，不改变阅读页保存流程。"
+    ],
+    "unchanged": [
+      "schema",
+      "dependencies",
+      "platform hosts",
+      "generated files"
+    ]
+  },
+  "validationPlan": {
+    "unitAndWidget": "真实内存 SQLite 验证同一实例、卸载关闭一次、外部清理失败后数据库仍可用；模块回归覆盖应用接线、备份和旧密钥迁移。",
+    "nativeContract": "独立 macOS 正式 main 三段启动：迁移、重复旧来源、冷恢复；读取真实登录钥匙串和持久化状态，正常退出。",
+    "excluded": "不访问真实服务，不重放所有业务分支；本轮不重装手机和平板，不能外推真机验收。"
+  },
+  "checks": {
+    "directTests": 2,
+    "moduleTests": 89,
+    "flutterAnalyze": "No issues found",
+    "flutterTestPassed": 5464,
+    "formalMainBuild": "passed",
+    "inputFilesMatched": 527,
+    "signedBundleFilesMatched": 85
+  },
+  "native": {
+    "bundle": "com.github.vonhezhou.fbooks.opdsSharedDatabaseFinalMac20261203",
+    "build": "macOS Debug, lib/main.dart",
+    "results": {
+      "normalExitPassedForAll3Starts": true,
+      "noVMShutdownFFICrash": true,
+      "all12TablesColdExact": true,
+      "scopeAndNativeCredentialMigrationRetained": true
+    },
+    "normalExitCodes": [
+      0,
+      0,
+      0
+    ],
+    "termination": "全部 NSRunningApplication.terminate，无 SIGTERM 替代。",
+    "uiReadiness": "VM PID 对应当前独立进程；isWidgetTreeReady 为 true；摘要树有 ApplicationScope / FbooksApp；书卡准确 key 的 getDetailsSubtree 核对标题与40%。退出前 disposeGroup 释放观察器引用。",
+    "preserved": [
+      "旧 Basic 两键迁移并删除，原生用户名/密码/URL vault/history读回正确。",
+      "重复旧源复用 UUID，保留当前名称与公开地址，其余11表精确。",
+      "第三进程12表与偏好字节精确，1200字节托管 TXT SHA保持。"
+    ],
+    "logLimit": "合成 .invalid 封面有预期 DNS 失败；仅确认无原 VM shutdown FFI 崩溃，不声称日志全部无错误。"
+  },
+  "failedObservations": {
+    "directory": "/private/tmp/fbooks-macos-shared-database-native-20261203",
+    "classification": "验收量具问题，失败原始记录保留；不计为最终完整三段验收。",
+    "events": [
+      "首轮30秒 UI readiness 失败，迁移及凭据已成功；未记录正常退出码，不称该轮 exit 0。",
+      "一度推断正则转义错误，后经 AST 与实际日志核对更正：原 matcher 能匹配。",
+      "摘要树只有 Text 类型和 key，不含文本值；qualify-observer 字面量检查失败，退出0且无FFI。",
+      "qualify-observer-details 首帧书卡未出现导致节点数断言失败，退出0。",
+      "qualify-observer-details-ready 在原15秒窗口只读等待书卡，以详细属性验证通过，退出0；未增加超时或重放业务动作。",
+      "最终另用全新身份和沙盒完成三段原生复验，不把量具诊断称为凭据完整验收。"
+    ]
+  },
+  "cleanup": {
+    "processesAbsent": 4,
+    "businessData": "自有 Documents、专属 Application Support 与 prefs 已归档后删除；系统容器壳和缓存保留。",
+    "keychain": "两个 shared-db 沙盒共8次精确账户不存在检查，非8个不同账户；最终复验本轮4账户均不存在。",
+    "foreground": "每段按启动前实际 PID 还原，未固定假定为 Codex。",
+    "candidate": "冻结包保留仓库外供诊断。",
+    "originalPrivateLibraryAccessed": false,
+    "physicalDevicesOperated": false
+  },
+  "limits": [
+    "仅本轮 macOS Debug 原生启动/退出与合成旧库契约通过。",
+    "手机、平板启动装配本轮未重新安装验证；C整项与其他真机事项保持未完成。"
+  ],
+  "documentationAssessment": "共享启动容器与数据库的生命周期约束写入架构；无需新增技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-macos-sqlite-exit-diagnostic-20261203/results-rasterized.json",
+      "bytes": 1982,
+      "sha256": "4b0773ed34fac6c7bb48d943ea6256a429eef346df3dd2a7f748bbd0c76c18d3"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-sqlite-exit-diagnostic-20261203/fix-cleanup.json",
+      "bytes": 2908,
+      "sha256": "b22b65470bfb4078cb84318fa852b8432704ed7562aad50936d6539616ec402d"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-sqlite-exit-diagnostic-20261203/scope-tests.log",
+      "bytes": 329,
+      "sha256": "8f57c6972ff736db2d16d477ffac02ceb7fed6fbe565f9f37e260bcf6ac2e0a3"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-sqlite-exit-diagnostic-20261203/fix-module-tests.log",
+      "bytes": 71662,
+      "sha256": "49eb54e459a781c96326c0d8fbc18a7dbe0449c54422e0e36a6f6ff48bd8f5f2"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-sqlite-exit-diagnostic-20261203/fix-analyze-final.log",
+      "bytes": 177,
+      "sha256": "de96bca01c8defe0f5fbdac7dc210badd1a220134170ec2828625211232a5a8a"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-sqlite-exit-diagnostic-20261203/fix-full-tests.log",
+      "bytes": 1303762,
+      "sha256": "6915044ed2a250aa3c31195db028d74f9c68a9bc26e67cb90e49a5dad8d5cd0c"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-sqlite-exit-diagnostic-20261203/fixed-main-build.log",
+      "bytes": 344,
+      "sha256": "da051f001f7e778df567c566d36c3467f461de726c442ef502bfe7a0fb842e91"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/passed.json",
+      "bytes": 160,
+      "sha256": "3fd8f71b3f5e3882a58cd6d016b41a2acf04211c77dd0f62ef0a53d208ba845d"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/results.json",
+      "bytes": 4076,
+      "sha256": "91ab6a64fdf4144f46d28fbe606fe348d84222cd201220a23b14f7242a8a564e"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/app-manifest.json",
+      "bytes": 13953,
+      "sha256": "38cdc3e84e25a27133c1629dea34005bb4259bbb66da8621ba167830d9da0ccb"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/product-inputs.json",
+      "bytes": 66234,
+      "sha256": "7b2629bb258ac7c3a4988dd6cbb34f982a12df53537fb3cf2d06c5ead69c1752"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/front-restoration.json",
+      "bytes": 353,
+      "sha256": "86a64a1aef882fd9801dda6cd0cb71dc73119e20398ffff8043cb744d9cc6923"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/keychain-cleanup.json",
+      "bytes": 561,
+      "sha256": "9e2284cf29fc9bb2e9642c4113a8826ee47b13c4ad9831955dd19b6b79027e09"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/01-migration-exit.json",
+      "bytes": 104,
+      "sha256": "6cad0773484bc19055f0ed03271df1d8c17f764b0348ebbf288d272f427801ff"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/03-repeat-exit.json",
+      "bytes": 104,
+      "sha256": "277e381ebac62a3a5c21888362672f5b35d8a188a3d07169326f945bd366ba2b"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/05-cold-exit.json",
+      "bytes": 104,
+      "sha256": "8995c3d40c399e6128457aa23737a198052e9106d7bbcaaaffd4be77c4258eeb"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/01-migration-ui-ready.json",
+      "bytes": 249,
+      "sha256": "839957b541f2c348e3ffe20ec65d2e3562b641b09a70156eca0d43ad7890530c"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/03-repeat-ui-ready.json",
+      "bytes": 248,
+      "sha256": "d210dc50e4c6d96cf6cbb2963d1145539d5a071256f2a92317c3ba0636228540"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/05-cold-ui-ready.json",
+      "bytes": 248,
+      "sha256": "12b4e43ed5fa11b4cdd831ec3774d74cb64106d0b2c184f6536a3e1423fe7782"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/02-migrated-stopped-tables.json",
+      "bytes": 4368,
+      "sha256": "362c98794111c3a85953c697333dbd148cba36f84f50573fd9ca3de39945880a"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/04-repeat-stopped-tables.json",
+      "bytes": 4306,
+      "sha256": "84a008fdca8ca978cec8ec136fcb881092e74f5f7a4cc4309b82804909b21b40"
+    },
+    {
+      "path": "/private/tmp/fbooks-macos-shared-database-final-20261203/06-cold-stopped-tables.json",
+      "bytes": 4306,
+      "sha256": "84a008fdca8ca978cec8ec136fcb881092e74f5f7a4cc4309b82804909b21b40"
+    }
+  ]
+}

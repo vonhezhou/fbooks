@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-02",
+  "scope": "iPhone12自动滚动/后台暂停真机前置与Mac备选只读前置",
+  "status": "native_acceptance_not_started_due_to_environment_prerequisites",
+  "verificationPlan": {
+    "businessRules": "相关ReaderAssistance与偏好19项通过；无产品修改，不新增镜像测试。",
+    "nativeIntended": "实际触摸启动/正文移动→Home→同进程回读暂停→显式重启→新进程暂停恢复。",
+    "executedBoundary": "仅独立包签名/安装及自有PDF复制，原生驱动未初始化，应用未启动；Mac只读前置锁屏，未启动应用或派发输入。",
+    "notVerified": "自动滚动真机行为、原生正文位移、Home/返回/冷恢复、任何视觉/交互均未计通过。"
+  },
+  "iPhone": {
+    "udid": "00008101-000110183612001E",
+    "bundle": "com.github.vonhezhou.fbooks.autoScrollPhysical20261202",
+    "currentUnlocked": {
+      "deviceIdentifier": "81D41584-8C4B-5BF9-9DCE-461E7C8C1ED9",
+      "passcodeRequired": false,
+      "unlockedSinceBoot": true
+    },
+    "XCTestFailure": "WebDriverAgentRunner-Runner PID3491，XCTFuture Code1000: Timed out while enabling automation mode.",
+    "XCTestElapsedSeconds": 64.018,
+    "cause": "未定因；当前未锁屏不能反推驱动启动当时锁定状态，也不能归为产品错误。",
+    "driverTerminal": {
+      "WDAExitCode": 65,
+      "USBExitCode": 0,
+      "nativeSessionSetupExitCode": 1,
+      "inputBootstrapExitCode": 1,
+      "testDriverMeaning": "真实XCTest初始化失败，未主动中断转为75或计整套通过"
+    },
+    "runnerProcessesAbsentAfterFailure": true,
+    "missingNativeSessionFile": true,
+    "userQuestion": "已异步请用户确认手机是否存在自动化/信任提示，尚未收到答复；不因等待推断已处理。"
+  },
+  "macOSAlternative": {
+    "preflight": {
+      "foregroundBundle": "com.apple.loginwindow",
+      "foregroundPID": 424,
+      "postEventPermission": true,
+      "screenCapturePermission": false,
+      "sessionLocked": true
+    },
+    "notStartedApp": true,
+    "noKeyboardOrMouseInputSent": true,
+    "screenCapturePermissionNotRequested": true
+  },
+  "provenance": {
+    "sourceRelease": "../fbooks-backup-audio-ios-physical-20261202/FbooksBackupAudio.app",
+    "formalMainRelease": true,
+    "currentLibraryAndVendorInputsExact": 505,
+    "newPackageManifestFilesExact": 160,
+    "sameFrozenDependencyBuildReused": true,
+    "identityAndSharingVisibilityOnly": "临时副本独立身份/显示名/自有Documents可见；仓库平台文件未改，AppGroup分享入口不在本轮范围。"
+  },
+  "fixture": {
+    "name": "resnet-cvpr2016.pdf",
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "pages": 9
+  },
+  "retainedFailures": [
+    {
+      "classification": "真实原生验收环境前置失败",
+      "detail": "XCTest驱动启用自动化超时，终态65；WDA/status原30秒截止内RemoteDisconnected，session未创建。未扩大超时、重启驱动或继续发导入/手势。"
+    },
+    {
+      "classification": "量具依赖顺序错误，应用输入未执行",
+      "detail": "native会话建立的unified session仍running时提前启动import helper；模块加载因native-session.json不存在立即失败，没有应用输入或数据库快照。后续已等待原session终态1并核驱动终态65，不以文件名推断导入发生。"
+    },
+    {
+      "classification": "量具应用计数口径",
+      "detail": "原清理前后全部Fbooks元数据相等断言通过，但5的计数字段混入UI测试Runner得到false；实际6条=5普通应用+1 UI测试Runner，独立枚举核对后修正记录，不归为应用变化。"
+    }
+  ],
+  "cleanup": {
+    "ownNeverLaunchedPackageUninstalled": true,
+    "nativeSessionNeverCreated": true,
+    "driverFailureTerminal65": true,
+    "ownedRunnerProcessesAbsentAfterFailure": true,
+    "originalPrivateLibraryBytesCompared": false,
+    "voiceOverBaselineBundleRetained": true,
+    "XRNotUsed": true,
+    "noAndroidInstallRetry": true,
+    "originalFbooksAppMetadataExact": true,
+    "originalFbooksAppCount": 6
+  },
+  "validation": {
+    "relatedTests": 19,
+    "currentSourceFilesExact": 505,
+    "appFilesExact": 160,
+    "evidenceHashesVerified": 42,
+    "noProductCodeChanges": true,
+    "fullTestsNotRepeated": "当前源码无产品变化，沿用上一轮分析与构建，不因设备前置失败重复全量。"
+  },
+  "knowledgeReview": "既有前置/状态/无输入边界规则继续适用；将真实XCTest失败、Mac锁屏及会话未ready不得启动依赖步骤写入本轮证据。无需新技能，持续同步清单/路线图/架构，不扩测试或产品范围。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-autoscroll-ios-physical-20261202",
+  "macPreflightDirectory": "/private/tmp/fbooks-autoscroll-macos-native-20261202"
+}

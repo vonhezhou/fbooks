@@ -81,6 +81,7 @@ class CatalogSearchGroup {
     required this.source,
     required this.label,
     this.books = const [],
+    this.navigation = const [],
     this.next,
     this.error,
     this.browseOnly = false,
@@ -89,6 +90,7 @@ class CatalogSearchGroup {
   final LibrarySource source;
   final String label;
   final List<CatalogBook> books;
+  final List<OpdsNavigationLink> navigation;
   final String? next;
   final Object? error;
   final bool browseOnly;

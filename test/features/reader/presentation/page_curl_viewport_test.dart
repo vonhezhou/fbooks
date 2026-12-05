@@ -214,6 +214,33 @@ void main() {
   );
 
   testWidgets(
+    'replacing a viewport keeps its controller bound to the new state',
+    (tester) async {
+      final controller = PageCurlController();
+      final turns = <int>[];
+      await tester.pumpWidget(
+        _app(
+          onTurn: turns.add,
+          controller: controller,
+          viewportKey: const ValueKey('before-layout-change'),
+        ),
+      );
+      await tester.pumpWidget(
+        _app(
+          onTurn: turns.add,
+          controller: controller,
+          viewportKey: const ValueKey('after-layout-change'),
+        ),
+      );
+      final turn = controller.turn(1);
+      await tester.pumpAndSettle();
+      await turn;
+      expect(turns, [1]);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'button controller uses the same release and commits a landing image once',
     (tester) async {
       final controller = PageCurlController();
@@ -380,6 +407,74 @@ void main() {
   );
 
   for (final rawDrag in [false, true]) {
+    for (final direction in TextDirection.values) {
+      testWidgets(
+        'iOS route back gesture excludes curl with rawDrag=$rawDrag and $direction',
+        (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = const Size(390, 700);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          addTearDown(tester.view.resetPhysicalSize);
+          final navigator = GlobalKey<NavigatorState>();
+          final turns = <int>[];
+          var prepared = 0;
+          await tester.pumpWidget(
+            MaterialApp(
+              navigatorKey: navigator,
+              theme: ThemeData(platform: TargetPlatform.iOS),
+              builder: (context, child) =>
+                  Directionality(textDirection: direction, child: child!),
+              home: const Scaffold(body: Text('Library')),
+            ),
+          );
+          final route = MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              body: PageCurlViewport(
+                revision: 0,
+                rawDrag: rawDrag,
+                paperColor: Colors.white,
+                prepareTurn: (_) async {
+                  prepared++;
+                  return pages();
+                },
+                onTurn: turns.add,
+                child: const ColoredBox(color: Colors.white),
+              ),
+            ),
+          );
+          unawaited(navigator.currentState!.push(route));
+          await tester.pumpAndSettle();
+          expect(route.popGestureEnabled, isTrue);
+          final start = direction == TextDirection.ltr
+              ? const Offset(1, 300)
+              : const Offset(389, 300);
+          final intoPage = direction == TextDirection.ltr
+              ? const Offset(100, 0)
+              : const Offset(-100, 0);
+          final back = await tester.startGesture(start);
+          await back.moveTo(start + intoPage);
+          await tester.pump();
+          expect(route.popGestureInProgress, isTrue);
+          expect(prepared, 0);
+          expect(find.byKey(const Key('reader-page-curl')), findsNothing);
+          await back.moveTo(start);
+          await back.up();
+          await tester.pumpAndSettle();
+          expect(route.isCurrent, isTrue);
+          expect(turns, isEmpty);
+          await tester.dragFrom(const Offset(350, 300), const Offset(-280, 0));
+          await tester.pumpAndSettle();
+          expect(turns, [1]);
+          expect(prepared, 1);
+          await tester.dragFrom(start, intoPage * 3);
+          await tester.pumpAndSettle();
+          expect(route.isCurrent, isFalse);
+          expect(prepared, 1);
+          expect(turns, [1]);
+        },
+      );
+    }
+
     testWidgets('offset reader reserves window edges with rawDrag=$rawDrag', (
       tester,
     ) async {
@@ -402,6 +497,28 @@ void main() {
       expect(turns, [1, -1]);
     });
   }
+
+  testWidgets('iOS first route keeps edge page turns without a back route', (
+    tester,
+  ) async {
+    final turns = <int>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(platform: TargetPlatform.iOS),
+        home: PageCurlViewport(
+          revision: 0,
+          rawDrag: true,
+          prepareTurn: (_) async => pages(),
+          onTurn: turns.add,
+          paperColor: Colors.white,
+          child: const ColoredBox(color: Colors.white),
+        ),
+      ),
+    );
+    await tester.dragFrom(const Offset(1, 300), const Offset(650, 0));
+    await tester.pumpAndSettle();
+    expect(turns, [-1]);
+  });
 
   testWidgets('offset reader accepts drags without system gesture insets', (
     tester,
@@ -447,6 +564,7 @@ Widget _app({
   bool slide = false,
   PageCurlRenderer renderer = PageCurlRenderer.mesh,
   PageCurlController? controller,
+  Key? viewportKey,
   Widget? child,
 }) => MaterialApp(
   home: Align(
@@ -461,6 +579,7 @@ Widget _app({
           systemGestureInsets: EdgeInsets.symmetric(horizontal: reservedEdges),
         ),
         child: PageCurlViewport(
+          key: viewportKey,
           revision: revision,
           rtl: rtl,
           rawDrag: rawDrag,

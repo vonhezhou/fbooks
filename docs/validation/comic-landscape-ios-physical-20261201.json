@@ -1,0 +1,557 @@
+{
+  "date": "2026-12-01",
+  "status": "comic_phone_landscape_rtl_spread_controlled_acceptance_passed",
+  "scope": "iPhone12竖屏→横屏→竖屏→横屏的本地CBZ RTL双页布局、横屏内翻页及刘海侧返回取消、横屏新进程恢复；末页提示局部遮挡单列，C整项不勾完",
+  "evidenceRoot": "/private/tmp/fbooks-comic-landscape-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "portraitLogicalSize": [
+      390,
+      844
+    ],
+    "landscapeLogicalSize": [
+      844,
+      390
+    ],
+    "portraitScreenshotSize": [
+      1170,
+      2532
+    ],
+    "landscapeScreenshotSize": [
+      2532,
+      1170
+    ],
+    "rotationMethod": "WDA→XCUIDevice原生方向请求，非人工物理旋转",
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "package": "/private/tmp/fbooks-comic-shader-edge-fixed-ios-physical-20261201/FbooksComicShaderEdgeFixed.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "renderer": "Mesh默认，独立测试包正式设置RTL/双页；未改原应用或产品默认值",
+    "productCodeChangedThisRound": false,
+    "audit": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "boundary": "沿用已有独立钥匙串/私有空分享队列/移除部署分享扩展，不访问原App Group，不计分享或发布签名验收"
+  },
+  "verificationPlan": {
+    "rules": "沿用布局/定位/控制器解绑与边缘手势现有回归，产品lib/third_party仍为5395项已通过版本；本轮无产品改动，不新增镜像测试或重复全量。",
+    "realContract": "Files导入自制5页CBZ，实际设置双页/RTL，W3C触摸和原生方向切换；原生PNG/完整SQL位置/全部12表/plist/独立ZIP页指纹/托管字节交叉核对。",
+    "notVerified": [
+      "横屏帧耗时或P95/长时负载/人工人手手感",
+      "平板/Android本轮横屏",
+      "双书横屏偏移窗格",
+      "Shader本轮横屏",
+      "UI RTL（本轮中文UI LTR、漫画RTL）",
+      "末页提示整边无遮挡",
+      "原应用私有库逐字节比较/VoiceOver/分享/发布"
+    ]
+  },
+  "fixture": {
+    "name": "ALPHA.cbz",
+    "bytes": 38561,
+    "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+    "pages": 5,
+    "sizes": "1/2/3/5页1200×1600，第4页1600×900，自制四边标记及大页码"
+  },
+  "portraitBaseline": "07真实设置双页/从右向左均value1；08原生右拖后保存page1，第3页左/第2页右。",
+  "rotation": {
+    "landscapeLogicalSize": [
+      844,
+      390
+    ],
+    "portraitLogicalSize": [
+      390,
+      844
+    ],
+    "pageIndex": 3,
+    "progressAndFullPreferencesExactAcross": [
+      "13-after-notch-cancel",
+      "14-portrait-return",
+      "15-landscape-return"
+    ],
+    "notchCancelProgressExact": true,
+    "rotations": "原生UIDevice方向请求；非人工物理旋转，清理时恢复初始PORTRAIT"
+  },
+  "landscapeInterior": "x80→750/y195，900ms移动，末组第5页左/第4页右，完整comic-fingerprint page3/progression0.8。",
+  "notchReturnCancel": {
+    "input": "x30→180/900ms→30/500ms，y195，原生touch down/move/up；截图请求700ms后，接收早于动作返回。",
+    "result": "12中间截图见底层横屏书库及右移阅读器，没有卷页白条；13稳定完整进度与11相同。中文UI返回起始侧仍为左，不按漫画RTL反转。",
+    "safeAreaEvidence": "16横屏工具栏x47、宽750，关闭按钮x59；结合截图和正式SafeArea/4逻辑像素双页间隔，几何按左右47、底21推导。不是额外私有API读回。"
+  },
+  "geometry": {
+    "nativePixels": true,
+    "colorBoundary": "源几何/冷恢复比较，非色彩保真验收；原PNG无ICC",
+    "checks": [
+      {
+        "stage": "08-portrait-spread",
+        "page": 3,
+        "sourceSize": [
+          1200,
+          1600
+        ],
+        "cellNativePixels": [
+          0,
+          141,
+          579,
+          2430
+        ],
+        "actualBorderBounds": [
+          0,
+          900,
+          579,
+          1671
+        ],
+        "expectedContainBounds": [
+          0.0,
+          899.5,
+          579.0,
+          1671.5
+        ],
+        "maxNativePixelError": 0.5,
+        "fourMarkersPresent": true,
+        "occlusion": "未见提示遮挡"
+      },
+      {
+        "stage": "08-portrait-spread",
+        "page": 2,
+        "sourceSize": [
+          1200,
+          1600
+        ],
+        "cellNativePixels": [
+          591,
+          141,
+          1170,
+          2430
+        ],
+        "actualBorderBounds": [
+          591,
+          900,
+          1170,
+          1671
+        ],
+        "expectedContainBounds": [
+          591.0,
+          899.5,
+          1170.0,
+          1671.5
+        ],
+        "maxNativePixelError": 0.5,
+        "fourMarkersPresent": true,
+        "occlusion": "未见提示遮挡"
+      },
+      {
+        "stage": "09-landscape-spread",
+        "page": 3,
+        "sourceSize": [
+          1200,
+          1600
+        ],
+        "cellNativePixels": [
+          141,
+          0,
+          1260,
+          1107
+        ],
+        "actualBorderBounds": [
+          284,
+          0,
+          1117,
+          1107
+        ],
+        "expectedContainBounds": [
+          285.375,
+          0.0,
+          1115.625,
+          1107.0
+        ],
+        "maxNativePixelError": 1.375,
+        "fourMarkersPresent": true,
+        "occlusion": "未见提示遮挡"
+      },
+      {
+        "stage": "09-landscape-spread",
+        "page": 2,
+        "sourceSize": [
+          1200,
+          1600
+        ],
+        "cellNativePixels": [
+          1272,
+          0,
+          2391,
+          1107
+        ],
+        "actualBorderBounds": [
+          1415,
+          0,
+          2248,
+          1107
+        ],
+        "expectedContainBounds": [
+          1416.375,
+          0.0,
+          2246.625,
+          1107.0
+        ],
+        "maxNativePixelError": 1.375,
+        "fourMarkersPresent": true,
+        "occlusion": "未见提示遮挡"
+      },
+      {
+        "stage": "13-after-notch-cancel",
+        "page": 5,
+        "sourceSize": [
+          1200,
+          1600
+        ],
+        "cellNativePixels": [
+          141,
+          0,
+          1260,
+          1107
+        ],
+        "actualBorderBounds": [
+          284,
+          0,
+          1117,
+          1107
+        ],
+        "expectedContainBounds": [
+          285.375,
+          0.0,
+          1115.625,
+          1107.0
+        ],
+        "maxNativePixelError": 1.375,
+        "fourMarkersPresent": true,
+        "occlusion": "末组ReaderEndNotice可挡少量边线；标记存在和contain几何不代表整边无遮挡"
+      },
+      {
+        "stage": "13-after-notch-cancel",
+        "page": 4,
+        "sourceSize": [
+          1600,
+          900
+        ],
+        "cellNativePixels": [
+          1272,
+          0,
+          2391,
+          1107
+        ],
+        "actualBorderBounds": [
+          1272,
+          240,
+          2391,
+          870
+        ],
+        "expectedContainBounds": [
+          1272.0,
+          238.78125,
+          2391.0,
+          868.21875
+        ],
+        "maxNativePixelError": 1.78125,
+        "fourMarkersPresent": true,
+        "occlusion": "末组ReaderEndNotice可挡少量边线；标记存在和contain几何不代表整边无遮挡"
+      },
+      {
+        "stage": "14-portrait-return",
+        "page": 5,
+        "sourceSize": [
+          1200,
+          1600
+        ],
+        "cellNativePixels": [
+          0,
+          141,
+          579,
+          2430
+        ],
+        "actualBorderBounds": [
+          0,
+          900,
+          579,
+          1671
+        ],
+        "expectedContainBounds": [
+          0.0,
+          899.5,
+          579.0,
+          1671.5
+        ],
+        "maxNativePixelError": 0.5,
+        "fourMarkersPresent": true,
+        "occlusion": "末组ReaderEndNotice可挡少量边线；标记存在和contain几何不代表整边无遮挡"
+      },
+      {
+        "stage": "14-portrait-return",
+        "page": 4,
+        "sourceSize": [
+          1600,
+          900
+        ],
+        "cellNativePixels": [
+          591,
+          141,
+          1170,
+          2430
+        ],
+        "actualBorderBounds": [
+          591,
+          1123,
+          1170,
+          1448
+        ],
+        "expectedContainBounds": [
+          591.0,
+          1122.65625,
+          1170.0,
+          1448.34375
+        ],
+        "maxNativePixelError": 0.34375,
+        "fourMarkersPresent": true,
+        "occlusion": "末组ReaderEndNotice可挡少量边线；标记存在和contain几何不代表整边无遮挡"
+      },
+      {
+        "stage": "15-landscape-return",
+        "page": 5,
+        "sourceSize": [
+          1200,
+          1600
+        ],
+        "cellNativePixels": [
+          141,
+          0,
+          1260,
+          1107
+        ],
+        "actualBorderBounds": [
+          284,
+          0,
+          1117,
+          1107
+        ],
+        "expectedContainBounds": [
+          285.375,
+          0.0,
+          1115.625,
+          1107.0
+        ],
+        "maxNativePixelError": 1.375,
+        "fourMarkersPresent": true,
+        "occlusion": "末组ReaderEndNotice可挡少量边线；标记存在和contain几何不代表整边无遮挡"
+      },
+      {
+        "stage": "15-landscape-return",
+        "page": 4,
+        "sourceSize": [
+          1600,
+          900
+        ],
+        "cellNativePixels": [
+          1272,
+          0,
+          2391,
+          1107
+        ],
+        "actualBorderBounds": [
+          1272,
+          240,
+          2391,
+          870
+        ],
+        "expectedContainBounds": [
+          1272.0,
+          238.78125,
+          2391.0,
+          868.21875
+        ],
+        "maxNativePixelError": 1.78125,
+        "fourMarkersPresent": true,
+        "occlusion": "末组ReaderEndNotice可挡少量边线；标记存在和contain几何不代表整边无遮挡"
+      }
+    ]
+  },
+  "geometrySummary": {
+    "checks": 10,
+    "landscapeChecks": 6,
+    "portraitChecks": 4,
+    "maximumNativePixelError": 1.78125,
+    "meaning": "原生PNG识别四边标记并独立BoxFit.contain计算，每页最大允许2原生像素；布局比例/居中通过，不冒充色彩保真或整边无遮挡。"
+  },
+  "endNoticeLimit": "11/13/15及冷重开末组的ReaderEndNotice按现有规则持续到翻回前页；在横屏覆盖第5页右/第4页左边线的一小段。四边标记存在与contain几何通过不消除这项遮挡，未修改提示策略。",
+  "coldLibrary": {
+    "oldPID": 1435,
+    "newPID": 1441,
+    "all12TablesExact": true,
+    "fullPreferenceDictionaryExact": true,
+    "orientation": "LANDSCAPE"
+  },
+  "coldReader": {
+    "allNonSessionTablesExact": true,
+    "oldSessionRowsExact": true,
+    "oneNewReadingSession": true,
+    "fullProgressExact": true,
+    "bodyAndEndNoticeRGBExact": true,
+    "nativeCrop": [
+      141,
+      0,
+      2391,
+      1107
+    ],
+    "observation": "21打开后源树仍有x10路由过渡，22只读稳定快照接纳；未重复打开"
+  },
+  "managedAndFingerprints": {
+    "managedAndSourceSHAExact": true,
+    "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+    "zipFingerprints": [
+      {
+        "stage": "08-portrait-spread",
+        "pageIndex": 1,
+        "entry": "002.png",
+        "fingerprint": "zip-crc32-v1:3174631948:16870"
+      },
+      {
+        "stage": "09-landscape-spread",
+        "pageIndex": 1,
+        "entry": "002.png",
+        "fingerprint": "zip-crc32-v1:3174631948:16870"
+      },
+      {
+        "stage": "11-landscape-mixed",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprint": "zip-crc32-v1:2838230605:13281"
+      },
+      {
+        "stage": "13-after-notch-cancel",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprint": "zip-crc32-v1:2838230605:13281"
+      },
+      {
+        "stage": "14-portrait-return",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprint": "zip-crc32-v1:2838230605:13281"
+      },
+      {
+        "stage": "15-landscape-return",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprint": "zip-crc32-v1:2838230605:13281"
+      },
+      {
+        "stage": "19-cold-landscape-library",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprint": "zip-crc32-v1:2838230605:13281"
+      },
+      {
+        "stage": "22-cold-landscape-stable",
+        "pageIndex": 3,
+        "entry": "004.png",
+        "fingerprint": "zip-crc32-v1:2838230605:13281"
+      }
+    ],
+    "audits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ]
+  },
+  "retainedFailures": [
+    {
+      "case": "最初书籍菜单",
+      "classification": "UI/量具观察，原因未定",
+      "evidence": {
+        "menuTapReturnedButLibraryRemained": true,
+        "openGuardRejectedBeforeInput": true,
+        "readerSnapshotNeverCreated": true,
+        "dependentViewAttempt": "失败命令后错误尝试读取不存在的05-reader预览；未发设备输入，随后新采05-menu-observation核实际画面。",
+        "cause": "未定，改走真实书卡入口，不复发菜单以覆盖失败"
+      },
+      "resolution": "05新采快照确认书库；从真实书卡接续，06实际正文可见，不重发菜单覆盖失败。"
+    },
+    {
+      "case": "失败命令后的预览读取",
+      "classification": "本轮工具串联错误",
+      "detail": "exec_command非零结果不会自动抛出JavaScript异常，曾继续view不存在05-reader路径；未发设备输入。后续先核exit_code==0才读取依赖图片，缺失文件不计为画面。"
+    },
+    {
+      "case": "横屏开书过渡",
+      "classification": "只读观察时序",
+      "detail": "21源树仍见x10路由过渡；22只读稳定快照接纳，无重新开书，正文/末页提示RGB与15精确。"
+    },
+    {
+      "case": "末页提示局部遮挡",
+      "classification": "既有UI限制",
+      "detail": "明确保留，不以几何通过称全边可见。"
+    },
+    {
+      "case": "XCTest结束",
+      "classification": "主动收尾",
+      "detail": "SIGINT75，非整套XCTest通过。"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 69724,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 69491,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeMeaning": "功能验收后主动SIGINT，不称整套XCTest通过",
+    "originalOrientationRestored": {
+      "original": "PORTRAIT",
+      "beforeCleanup": "PORTRAIT",
+      "restoreResult": null,
+      "after": "PORTRAIT"
+    }
+  },
+  "finalOrientation": "24实际竖屏书库390×844，45确认恢复初始PORTRAIT；随后才卸载/删除自有会话及驱动",
+  "imageHandling": "原图均本地保留；有ICC则转sRGB，静态预览竖屏长边1600/横屏1280、动作帧横屏1600，WebP82；每阶段或动作JSON记录实际尺寸/字节。只上传必要画面，RGB比较使用同设备原PNG。",
+  "skillsAndDocumentationAssessment": "复用现有原生/隔离/图像与布局规则，无需新增技能。更新清单/路线图，明确原生方向并非物理手旋、末页叠层与contain区分；补充functions.exec依赖结果要显式核exit_code的量具防呆。",
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-comic-landscape-ios-physical-20261201/evidence-manifest.json",
+    "count": 221,
+    "sha256": "8417f08d0f776612e31d9b6a63821d0be3f7f0cc060f3bda1ff1a5f8497cbd9b"
+  }
+}

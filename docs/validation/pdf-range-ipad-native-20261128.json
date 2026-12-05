@@ -1,0 +1,228 @@
+{
+  "date": "2026-11-28",
+  "scope": "独立iPad模拟器PDF范围拖选、高亮、笔记取消保存与编辑、批注跳转及新进程恢复",
+  "result": "受控范围通过；不等同于手机/真机、跨页或复杂PDF全部验收",
+  "verificationPlan": {
+    "mock": "本轮无产品代码改动，沿用现有PDF范围编码、文本修订失效和空范围拒绝单测；不新增镜像实现测试，不重复全量5353项。",
+    "real": "本机HTTP实际下载两页自建PDF，经正式链接导入及正式书库打开；本轮无第三方PDF服务契约变化。",
+    "native": "WDA实际长按、结束手柄拖动、保存高亮、笔记ASCII输入读回、取消/保存、编辑颜色和文字、列表跳转、两次新OS进程恢复。",
+    "notVerified": "手机/平板实机、中文逐键输入、跨页范围、超长文档、加密PDF、写库故障注入及所有PDF变体未验；既有自动测试不升级为本轮原生通过。"
+  },
+  "host": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pids": [
+      71861,
+      72136,
+      72385
+    ],
+    "bookId": "4fccda1f-b9eb-4046-ba5f-2d86a01fe2b4",
+    "normalArtifacts": {
+      "Runner": "a0ba17063941adf8429413e3620ce7159cb6187dc56935222597ecb96424e720",
+      "Runner.debug.dylib": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7",
+      "Frameworks/App.framework/flutter_assets/kernel_blob.bin": "a27b5cddc4e952f6db8573ed4dc016d90dbb604e71bf05dbdb47ee640ecce14e"
+    }
+  },
+  "fixture": {
+    "pages": 2,
+    "sha256": "c5e66c30b5611281d5b63f8ee43090ce9baf2122caf333b6a9bad52dd52b3c98",
+    "method": "ReportLab生成，pypdf提取页数和正文，Poppler首页面渲染并优化后视觉检查；实际iPad再次验证字体与布局。"
+  },
+  "accepted": [
+    "本机PDF链接与输入值准确读回，正式导入新增唯一测试书；原两书保留。",
+    "Alpha长按建立单词选区，再按局部原图中的结束手柄实际几何拖至charlie；高亮引文准确为Alpha bravo charlie。数据库保存pdf-text-range，page1/revision a340f606…/start17/end36/version1。",
+    "Echo实际长按打开笔记，原生ASCII输入读回Cancel PDF draft 20261128后取消；全部原批注行不变。软键盘可见，不声明逐键手指输入或中文输入法验收。",
+    "同一Echo选区保存Saved PDF note 20261128，第二条pdf-text-range准确为page1/start44/end48，颜色yellow。局部视觉确认两个高亮只覆盖目标引文。",
+    "PID72136正式重开同一PDF，两条完整记录与PID71861完全一致，局部高亮像素相同；从第二页选择Echo笔记跳回Page1。",
+    "列表行编辑菜单进入已有笔记，读回原值后追加 updated并选绿色；同一记录ID、created_at、引文与完整range不变，仅内容/颜色/更新时间更新。",
+    "PID72385再次书库重开，两条编辑后完整批注行相同，绿色Echo与黄色Alpha bravo charlie局部视觉通过，框架错误为空。",
+    "正式移除range-fixture后书籍/批注/托管PDF/封面均已清理；原两书、两远程源和完整进度不变。原库额外保留系统创建的空local-library来源，原EPUB在切换前正常收尾增加4999ms阅读时间，未回滚这些正常数据。SQLite quick_check为ok。"
+  ],
+  "cleanup": {
+    "originalTablesEqualExcept": [
+      "stored_library_sources",
+      "stored_reading_sessions"
+    ],
+    "originalSourceRowsUnchanged": true,
+    "createdLocalLibrarySourceRetained": [
+      {
+        "id": "local-library",
+        "kind": "local",
+        "name": "Local library",
+        "endpoint": null,
+        "created_at": 1795840146
+      }
+    ],
+    "existingReadingSessionCompletion": [
+      {
+        "id": "d52898ad-17a0-4490-a9e3-0bde050a29b8",
+        "publication_id": "5579eeb1-2ec1-45bd-9918-d4e835596f5e",
+        "addedDurationMs": 4999
+      }
+    ],
+    "originalProgressesUnchanged": true,
+    "testPublicationAndAnnotationsRemoved": true,
+    "testManagedPDFAndCoverRemoved": true,
+    "books": 2,
+    "remoteSources": 2,
+    "localSources": 1,
+    "quickCheck": "ok",
+    "sourcePDFSha256": "c5e66c30b5611281d5b63f8ee43090ce9baf2122caf333b6a9bad52dd52b3c98"
+  },
+  "failures": [
+    {
+      "classification": "工具依赖/渲染环境",
+      "case": "临时Python缺少fitz；捆绑Poppler的Fontconfig缺配置和不可写缓存并输出告警",
+      "resolution": "改用捆绑Poppler完成首页面渲染，退出0且图像可读；以实际iPad渲染另核对字形。不把渲染工具告警归为产品问题。"
+    },
+    {
+      "classification": "量具点击区假设",
+      "case": "首次展开工具栏误点击右侧区域，实际按正式契约转到第二页",
+      "resolution": "保留实际导航结果，读代码确认后用中心区展开；随后批注列表从第二页跳回第一页实际通过。"
+    },
+    {
+      "classification": "量具菜单层级",
+      "case": "批注行编辑按钮先打开操作菜单，尚未出现笔记输入框",
+      "resolution": "定位守卫停止，按实际菜单选择编辑后读回原文并继续；未重发已成功输入。"
+    },
+    {
+      "classification": "量具确认按钮假设",
+      "case": "链接导入属本地来源，移除框仅有从书库中移除，没有OPDS的删除下载文件按钮",
+      "resolution": "核对range-fixture后按正式单一确认移除，实际托管PDF和封面已清理。"
+    },
+    {
+      "classification": "量具整库相等假设",
+      "case": "清理后逐表断言发现新增local-library来源和旧EPUB计时正常收尾",
+      "resolution": "保留差异，逐字段确认只多一条空本地来源、旧会话duration增加4999ms及更新时间；其余原表包括完整进度均相同，不恢复旧库。"
+    }
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-pdf-ipad-native-20261128",
+  "manifest": [
+    {
+      "file": "range-fixture.pdf",
+      "bytes": 2581,
+      "sha256": "c5e66c30b5611281d5b63f8ee43090ce9baf2122caf333b6a9bad52dd52b3c98"
+    },
+    {
+      "file": "08-long-press.json",
+      "bytes": 20581,
+      "sha256": "28c7b5a312391f59d476dafeeeabddd71f5a15717ff60b9e2f431e287393f168"
+    },
+    {
+      "file": "09-end-handle-drag.json",
+      "bytes": 20582,
+      "sha256": "c69846d9c2ec1930d180e705e96c989bd6cefe19f9ef8061fbacc8522523c8a5"
+    },
+    {
+      "file": "11-highlight-db.json",
+      "bytes": 478,
+      "sha256": "a392c6bf69453db122af2e2365aa2bd4b3bff366b8167caacb1ef4501bc49ab4"
+    },
+    {
+      "file": "13-note-cancel-draft.json",
+      "bytes": 61131,
+      "sha256": "02fc3e48cb53961d54b905492f29e94022eb0e0f19df7d9a8f5f0605033bb8b3"
+    },
+    {
+      "file": "14-cancel-contract.json",
+      "bytes": 48,
+      "sha256": "841fda907a0ed6e2c2b9892c2bd730cd4a39f6834a4af3015b6ebe49d7398e64"
+    },
+    {
+      "file": "17-saved-annotations.json",
+      "bytes": 962,
+      "sha256": "45d6de175f926ed29ff52e1504e47d8b8f22f5707a87f4f0397e5b30d8010033"
+    },
+    {
+      "file": "20-restored-contract.json",
+      "bytes": 1130,
+      "sha256": "ae7f4d616c424e975f9e1fd8bfc71a06a47da7d1d915cc85c4a3ce72b7002277"
+    },
+    {
+      "file": "21-restored-pixels.json",
+      "bytes": 77,
+      "sha256": "06b31fb901a505270714a5cfe26cb561648338bab8b3a8c80a1131c1b4684ea8"
+    },
+    {
+      "file": "25-annotations-panel.json",
+      "bytes": 15388,
+      "sha256": "d34d6bf03587345598dde661a7fc4d61dc2fb0d9e2c705816b86ecdce8692336"
+    },
+    {
+      "file": "27-jump-ready.json",
+      "bytes": 20316,
+      "sha256": "871cf910fbb213d8c2825ad3e3005a8b26809966261a308dc078abb6208cb098"
+    },
+    {
+      "file": "29-existing-note-editor.json",
+      "bytes": 9385,
+      "sha256": "82d5ec60b0c962f2e85caec77e72af0e96ca4d8e09477760c2fe1d213a30a52a"
+    },
+    {
+      "file": "31-note-edited-readback.json",
+      "bytes": 60774,
+      "sha256": "6b61dd0f1603fc805abee4a00be7036318303b01f9d365dddd165e102a6fb0e5"
+    },
+    {
+      "file": "33-edited-annotations.json",
+      "bytes": 969,
+      "sha256": "e70a203265926e6202430036d625b1c27f161e24f28943852b27693cf8c4937f"
+    },
+    {
+      "file": "35-edited-restart-contract.json",
+      "bytes": 1076,
+      "sha256": "47fbf0f8f9f03b7076345602128cd0377627c85fb1f634c1f6927ce6cf07ce18"
+    },
+    {
+      "file": "36-edited-restored-ready.json",
+      "bytes": 14911,
+      "sha256": "33cd69f81985975f3da80fb1672d81772ff4c7c94dfff8b5c26659fcd2c7d7b1"
+    },
+    {
+      "file": "40-remove-test-confirm.json",
+      "bytes": 13383,
+      "sha256": "94937aacee7ef6e7f3a5121b58b2ca900bf7d5f0e9908b09d2810bdb44fdb92e"
+    },
+    {
+      "file": "43-db-differences.json",
+      "bytes": 7966,
+      "sha256": "d3ef1fef0657cc1e7d15df57b16e6d0bf9eee767d978557db51a3c88f21695a6"
+    },
+    {
+      "file": "44-cleanup-contract.json",
+      "bytes": 834,
+      "sha256": "d845a86026bc3de219c5d1b102a4d6910326055ff7e3f18d72cccb8e7fcd5a75"
+    }
+  ],
+  "imageOptimization": {
+    "selectionCrop": {
+      "originalPixels": [
+        1640,
+        2360
+      ],
+      "originalBytes": 200743,
+      "cropPixels": [
+        840,
+        400
+      ],
+      "webpBytes": 14216
+    },
+    "firstHighlightCrop": {
+      "originalBytes": 192653,
+      "cropPixels": [
+        790,
+        250
+      ],
+      "webpBytes": 9804
+    },
+    "editedHighlightCrop": {
+      "originalBytes": 193278,
+      "cropPixels": [
+        790,
+        250
+      ],
+      "webpBytes": 9778
+    }
+  },
+  "knowledgeReview": "无需新增技能。复用PDF技能、现有原生驱动与只读SQLite验证；清单和roadmap补齐PDF受控范围，真实设备与跨页仍保留。归档明确正常来源创建和计时收尾，避免用整库回滚清理测试。"
+}

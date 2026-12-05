@@ -292,162 +292,165 @@ class LocalLibraryBackup implements LibraryBackup {
   }
 
   @override
-  Future<BackupRestoreResult> restore(String planId) => _exclusive(() async {
-    final prepared = _plans[planId];
-    if (prepared == null) throw StateError('Backup plan no longer exists');
-    final manifest = prepared.manifest;
-    final root = await _root();
-    final directory = Directory(
-      path.join(root.path, 'backup-restores', planId),
-    );
-    await verifyBackupPayloads(
-      manifest,
-      directory.path,
-      copies: prepared.copies,
-    );
-    final definitions = backupTables(database);
-    final input = manifest['tables'] as Map<String, List<Map<String, dynamic>>>;
-    final preferences = await _preferences();
-    await preferences.reload();
-    var added = 0;
-    var kept = 0;
-    await database.transaction(() async {
-      final existingSources = {
-        for (final row in await definitions[0].read(database)) row['id']: row,
-      };
-      final existingBooks = (await definitions[1].read(database))
-          .map((row) => row['id'] as String)
-          .toSet();
-      final sources = <String, String>{};
-      for (final row in input['stored_library_sources']!) {
-        final id = row['id'] as String;
-        final local = existingSources[id];
-        final conflict =
-            local != null &&
-            (local['kind'] != row['kind'] ||
-                local['endpoint'] != row['endpoint']);
-        final identity = sha256
-            .convert(
-              utf8.encode(jsonEncode([id, row['kind'], row['endpoint']])),
-            )
-            .toString();
-        final target = conflict ? 'restored-$identity' : id;
-        final matching = existingSources[target];
-        if (matching != null &&
-            (matching['kind'] != row['kind'] ||
-                matching['endpoint'] != row['endpoint'])) {
-          throw const FormatException('Backup source identity conflict');
+  Future<BackupRestoreResult> restore(String planId) => _exclusive(
+    () => database.restoreWithPreparedSources(() async {
+      final prepared = _plans[planId];
+      if (prepared == null) throw StateError('Backup plan no longer exists');
+      final manifest = prepared.manifest;
+      final root = await _root();
+      final directory = Directory(
+        path.join(root.path, 'backup-restores', planId),
+      );
+      await verifyBackupPayloads(
+        manifest,
+        directory.path,
+        copies: prepared.copies,
+      );
+      final definitions = backupTables(database);
+      final input =
+          manifest['tables'] as Map<String, List<Map<String, dynamic>>>;
+      final preferences = await _preferences();
+      await preferences.reload();
+      var added = 0;
+      var kept = 0;
+      await database.transaction(() async {
+        final existingSources = {
+          for (final row in await definitions[0].read(database)) row['id']: row,
+        };
+        final existingBooks = (await definitions[1].read(database))
+            .map((row) => row['id'] as String)
+            .toSet();
+        final sources = <String, String>{};
+        for (final row in input['stored_library_sources']!) {
+          final id = row['id'] as String;
+          final local = existingSources[id];
+          final conflict =
+              local != null &&
+              (local['kind'] != row['kind'] ||
+                  local['endpoint'] != row['endpoint']);
+          final identity = sha256
+              .convert(
+                utf8.encode(jsonEncode([id, row['kind'], row['endpoint']])),
+              )
+              .toString();
+          final target = conflict ? 'restored-$identity' : id;
+          final matching = existingSources[target];
+          if (matching != null &&
+              (matching['kind'] != row['kind'] ||
+                  matching['endpoint'] != row['endpoint'])) {
+            throw const FormatException('Backup source identity conflict');
+          }
+          sources[id] = target;
+          await definitions[0].insert(database, {...row, 'id': target});
         }
-        sources[id] = target;
-        await definitions[0].insert(database, {...row, 'id': target});
-      }
-      final newBooks = <String>{};
-      for (final row in input['stored_publications']!) {
-        final id = row['id'] as String;
-        if (existingBooks.contains(id)) {
-          kept++;
-          continue;
-        }
-        await definitions[1].insert(database, {
-          ...row,
-          'sourceId': sources[row['sourceId']],
-          'coverUri': _location(
-            'book:$id',
-            row['coverUri'] as String?,
-            directory,
-            prepared,
-          ),
-        });
-        newBooks.add(id);
-        added++;
-      }
-      final statisticsGeneration = await DriftReadingStatisticsRepository(
-        database,
-      ).generation();
-      for (final definition in definitions.skip(2)) {
-        for (final row in input[definition.name]!) {
-          final data = Map<String, dynamic>.from(row);
-          if (definition.name == 'stored_audio_tracks' &&
-              !newBooks.contains(row['publicationId'])) {
+        final newBooks = <String>{};
+        for (final row in input['stored_publications']!) {
+          final id = row['id'] as String;
+          if (existingBooks.contains(id)) {
+            kept++;
             continue;
           }
-          if (definition.name == 'stored_reading_sessions') {
-            data['generation'] = statisticsGeneration;
-          }
-          if (definition.name == 'stored_publication_assets') {
-            if (!newBooks.contains(row['publicationId'])) continue;
-            final kind = PublicationAssetKind.values.byName(
-              row['kind'] as String,
-            );
-            if (kind.isReadableLocalFile || kind.isManagedByFbooks) {
-              data['location'] = _location(
-                'book:${row['publicationId']}',
-                row['location'] as String,
-                directory,
-                prepared,
-              );
-              if (kind.isReadableLocalFile) {
-                data['kind'] = PublicationAssetKind.managedFile.name;
-                await definition.insert(database, {
-                  ...row,
-                  'id': const Uuid().v4(),
-                  'kind': PublicationAssetKind.importedSource.name,
-                });
-              }
-            }
-          }
-          if (definition.name == 'stored_book_collections') {
-            data['coverUri'] = _location(
-              'collection:${row['id']}',
+          await definitions[1].insert(database, {
+            ...row,
+            'sourceId': sources[row['sourceId']],
+            'coverUri': _location(
+              'book:$id',
               row['coverUri'] as String?,
               directory,
               prepared,
-            );
+            ),
+          });
+          newBooks.add(id);
+          added++;
+        }
+        final statisticsGeneration = await DriftReadingStatisticsRepository(
+          database,
+        ).generation();
+        for (final definition in definitions.skip(2)) {
+          for (final row in input[definition.name]!) {
+            final data = Map<String, dynamic>.from(row);
+            if (definition.name == 'stored_audio_tracks' &&
+                !newBooks.contains(row['publicationId'])) {
+              continue;
+            }
+            if (definition.name == 'stored_reading_sessions') {
+              data['generation'] = statisticsGeneration;
+            }
+            if (definition.name == 'stored_publication_assets') {
+              if (!newBooks.contains(row['publicationId'])) continue;
+              final kind = PublicationAssetKind.values.byName(
+                row['kind'] as String,
+              );
+              if (kind.isReadableLocalFile || kind.isManagedByFbooks) {
+                data['location'] = _location(
+                  'book:${row['publicationId']}',
+                  row['location'] as String,
+                  directory,
+                  prepared,
+                );
+                if (kind.isReadableLocalFile) {
+                  data['kind'] = PublicationAssetKind.managedFile.name;
+                  await definition.insert(database, {
+                    ...row,
+                    'id': const Uuid().v4(),
+                    'kind': PublicationAssetKind.importedSource.name,
+                  });
+                }
+              }
+            }
+            if (definition.name == 'stored_book_collections') {
+              data['coverUri'] = _location(
+                'collection:${row['id']}',
+                row['coverUri'] as String?,
+                directory,
+                prepared,
+              );
+            }
+            await definition.insert(database, data);
           }
-          await definition.insert(database, data);
+        }
+        final settings = selectBackupPreferences(
+          Map<String, Object?>.from(manifest['settings'] as Map),
+          readBackupPreferences(preferences),
+          existingBooks,
+          sources,
+        );
+        await database
+            .into(database.storedBackupRestores)
+            .insert(
+              StoredBackupRestoresCompanion.insert(
+                id: planId,
+                pendingJson: jsonEncode({
+                  'settings': settings,
+                  'fonts': manifest['fonts'],
+                  'files': manifest['files'],
+                  'uris': manifest['uris'],
+                }),
+                createdAt: DateTime.now(),
+              ),
+            );
+      });
+      _plans.remove(planId);
+      var pending = false;
+      try {
+        await _finish(planId);
+      } catch (_) {
+        pending = true;
+      }
+      if (!pending) {
+        try {
+          await _cleanDirectories();
+        } catch (_) {
+          _logger.warning('Backup cleanup remains pending.');
         }
       }
-      final settings = selectBackupPreferences(
-        Map<String, Object?>.from(manifest['settings'] as Map),
-        readBackupPreferences(preferences),
-        existingBooks,
-        sources,
+      return BackupRestoreResult(
+        addedBooks: added,
+        keptBooks: kept,
+        settingsPending: pending,
       );
-      await database
-          .into(database.storedBackupRestores)
-          .insert(
-            StoredBackupRestoresCompanion.insert(
-              id: planId,
-              pendingJson: jsonEncode({
-                'settings': settings,
-                'fonts': manifest['fonts'],
-                'files': manifest['files'],
-                'uris': manifest['uris'],
-              }),
-              createdAt: DateTime.now(),
-            ),
-          );
-    });
-    _plans.remove(planId);
-    var pending = false;
-    try {
-      await _finish(planId);
-    } catch (_) {
-      pending = true;
-    }
-    if (!pending) {
-      try {
-        await _cleanDirectories();
-      } catch (_) {
-        _logger.warning('Backup cleanup remains pending.');
-      }
-    }
-    return BackupRestoreResult(
-      addedBooks: added,
-      keptBooks: kept,
-      settingsPending: pending,
-    );
-  });
+    }),
+  );
 
   Future<void> _finish(String id) async {
     final operation = await (database.select(

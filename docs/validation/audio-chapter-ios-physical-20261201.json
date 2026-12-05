@@ -1,0 +1,703 @@
+{
+  "date": "2026-12-01",
+  "status": "passed_scoped_physical_ios_chapter_interaction_with_retained_harness_errors",
+  "scope": "iPhone12正式main独立Release：既有复杂编辑和碎片M4B的实际目录、暂停跳章、播放中跳尾声保持播放、显式暂停及新PID精确恢复。无产品修改，C不勾完。",
+  "evidenceRoot": "/private/tmp/fbooks-audio-chapter-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "os": "27.2.1",
+    "build": "24B156",
+    "XRNotUsed": true,
+    "systemVolumeNotChanged": true
+  },
+  "package": {
+    "path": "/private/tmp/fbooks-reader-slider-native-fixed-ios-physical-20261201/FbooksReaderSliderNativeFixed.app",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "productInputs": 501,
+    "files": 160,
+    "allSHAExact": true,
+    "noRebuildRequired": true
+  },
+  "verificationPlan": {
+    "mockAndWidget": "本轮无产品改动，不新增镜像单测；迟到时长、章节映射、失败恢复和状态竞态沿用既有单元/Widget覆盖。501正式输入精确匹配已通过分析及5399项全量的版本，不重复全量。",
+    "nativeContract": "既有两份自生成M4B，FFprobe只独立核章节基线；正式Files多选导入，原生目录和按钮/WDA触摸验证暂停及播放状态，SQLite与完整AudioLocator核位置，冷进程恢复。",
+    "notVerified": [
+      "声音听辨或扬声器/耳机输出质量",
+      "真实来电或物理耳机中断",
+      "自然播完",
+      "锁屏或控制中心操作",
+      "Android同文件实际定位",
+      "其他编辑率/编码/全部章节边界"
+    ]
+  },
+  "fixtures": [
+    {
+      "name": "chapters-complex-edits.m4b",
+      "bytes": 52469,
+      "sha256": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e"
+    },
+    {
+      "name": "chapters-fragmented.m4b",
+      "bytes": 54693,
+      "sha256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b"
+    }
+  ],
+  "complex": {
+    "chapters": [
+      [
+        "开篇",
+        1000
+      ],
+      [
+        "Chapter two",
+        4000
+      ],
+      [
+        "尾声",
+        8000
+      ]
+    ],
+    "pausedTailMs": 8000,
+    "pausedHeadMs": 1000,
+    "playback": {
+      "passedNativeRunningStatePreserved": true,
+      "tailRequestedMs": 8000,
+      "nativeTailChapterAfterSeek": true,
+      "pauseInputSentOnce": true,
+      "trace": [
+        {
+          "stage": "10-complex-playing-toc",
+          "node": {
+            "type": "XCUIElementTypeButton",
+            "name": "目录 · 开篇",
+            "label": "目录 · 开篇",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "20",
+            "y": "391",
+            "width": "350",
+            "height": "48",
+            "index": "1",
+            "traits": "Button"
+          },
+          "point": [
+            195.0,
+            415.0
+          ],
+          "method": "WDA real viewport tap at fresh native node center",
+          "hostBefore": 1796122027.422914,
+          "hostAfter": 1796122028.3748229,
+          "result": null
+        },
+        {
+          "stage": "10-complex-playing-tail",
+          "node": {
+            "type": "XCUIElementTypeButton",
+            "name": "尾声\n0:00:08",
+            "label": "尾声\n0:00:08",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "0",
+            "y": "453",
+            "width": "390",
+            "height": "73",
+            "index": "3",
+            "traits": "Button"
+          },
+          "point": [
+            195.0,
+            489.5
+          ],
+          "method": "WDA real viewport tap at fresh native node center",
+          "hostBefore": 1796122028.776253,
+          "hostAfter": 1796122029.7119281,
+          "result": null
+        },
+        {
+          "stage": "10-complex-pause",
+          "node": {
+            "type": "XCUIElementTypeButton",
+            "name": "暂停",
+            "label": "暂停",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "330",
+            "y": "55",
+            "width": "48",
+            "height": "48",
+            "index": "4",
+            "traits": "Button"
+          },
+          "point": [
+            354.0,
+            79.0
+          ],
+          "method": "WDA real viewport tap at fresh native node center",
+          "hostBefore": 1796122031.3613079,
+          "hostAfter": 1796122032.3052769,
+          "result": null
+        }
+      ],
+      "actualMSStillRequiresSQLiteCheck": true
+    },
+    "saved": {
+      "playingSeekRequestedMs": 8000,
+      "savedPositionMs": 10364,
+      "durationMs": 13000,
+      "advancedPastRequestedChapterWhilePlaying": true,
+      "track": {
+        "id": "f8a0689a-733f-44aa-86a8-23576ed2071b:primary-audio",
+        "asset_id": "9344c117-067e-4a7e-8b2c-48f7b35ad9a9",
+        "publication_id": "f8a0689a-733f-44aa-86a8-23576ed2071b",
+        "title": "chapters-complex-edits",
+        "source_location": "file:///private/var/mobile/Containers/Data/Application/4B5FC286-CCF1-46E2-BC81-FB9A6B02138F/tmp/chapters-complex-edits.m4b",
+        "revision": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+        "sort_index": -1,
+        "duration_ms": 13000,
+        "position_ms": 10364,
+        "rate": 1.0,
+        "created_at": 1796121802,
+        "updated_at": 1796122032
+      }
+    },
+    "coldProcess": {
+      "before": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 1656,
+        "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+      },
+      "terminate": true,
+      "launch": null,
+      "after": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 1661,
+        "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+      },
+      "foregroundObservations": [
+        {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 1661,
+          "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+        }
+      ]
+    },
+    "cold": {
+      "trackRowsExact": true,
+      "savedPositionMs": 10364,
+      "allTablesExact": true,
+      "exactTables": [
+        "stored_audio_tracks",
+        "stored_backup_restores",
+        "stored_book_collections",
+        "stored_collection_publications",
+        "stored_library_sources",
+        "stored_publication_assets",
+        "stored_publications",
+        "stored_reading_annotations",
+        "stored_reading_bookmarks",
+        "stored_reading_progresses",
+        "stored_reading_sessions",
+        "stored_reading_statistics_states"
+      ],
+      "tableCount": 12
+    },
+    "coldPreferencesExact": true,
+    "platformDuration": "FFprobe音频format12秒；实际iOS引擎/播放器13秒，保留既有平台差异，不用章节推算时长。"
+  },
+  "fragmented": {
+    "chapters": [
+      [
+        "开篇",
+        0
+      ],
+      [
+        "Chapter two",
+        3000
+      ],
+      [
+        "尾声",
+        7000
+      ]
+    ],
+    "pausedTailMs": 7000,
+    "pausedHeadMs": 0,
+    "playback": {
+      "passedNativeRunningStatePreserved": true,
+      "tailRequestedMs": 7000,
+      "nativeTailChapterAfterSeek": true,
+      "pauseInputSentOnce": true,
+      "trace": [
+        {
+          "stage": "10-fragment-playing-toc",
+          "node": {
+            "type": "XCUIElementTypeButton",
+            "name": "目录 · 开篇",
+            "label": "目录 · 开篇",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "20",
+            "y": "391",
+            "width": "350",
+            "height": "48",
+            "index": "1",
+            "traits": "Button"
+          },
+          "point": [
+            195.0,
+            415.0
+          ],
+          "method": "WDA real viewport tap at fresh native node center",
+          "hostBefore": 1796122200.3397892,
+          "hostAfter": 1796122201.558469,
+          "result": null
+        },
+        {
+          "stage": "10-fragment-playing-tail",
+          "node": {
+            "type": "XCUIElementTypeButton",
+            "name": "尾声\n0:00:07",
+            "label": "尾声\n0:00:07",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "0",
+            "y": "453",
+            "width": "390",
+            "height": "73",
+            "index": "3",
+            "traits": "Button"
+          },
+          "point": [
+            195.0,
+            489.5
+          ],
+          "method": "WDA real viewport tap at fresh native node center",
+          "hostBefore": 1796122201.871827,
+          "hostAfter": 1796122202.7229812,
+          "result": null
+        },
+        {
+          "stage": "10-fragment-pause",
+          "node": {
+            "type": "XCUIElementTypeButton",
+            "name": "暂停",
+            "label": "暂停",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "330",
+            "y": "55",
+            "width": "48",
+            "height": "48",
+            "index": "4",
+            "traits": "Button"
+          },
+          "point": [
+            354.0,
+            79.0
+          ],
+          "method": "WDA real viewport tap at fresh native node center",
+          "hostBefore": 1796122204.2641542,
+          "hostAfter": 1796122205.0897121,
+          "result": null
+        }
+      ],
+      "actualMSStillRequiresSQLiteCheck": true
+    },
+    "saved": {
+      "playingSeekRequestedMs": 7000,
+      "savedPositionMs": 9142,
+      "durationMs": 12000,
+      "advancedPastRequestedChapterWhilePlaying": true,
+      "complexPositionMsPreserved": 10364,
+      "track": {
+        "id": "fc7b5da9-6b29-44db-b082-bb286894ba62:primary-audio",
+        "asset_id": "b60c7200-cf3a-4214-96f6-fbb331cf4d87",
+        "publication_id": "fc7b5da9-6b29-44db-b082-bb286894ba62",
+        "title": "chapters-fragmented",
+        "source_location": "file:///private/var/mobile/Containers/Data/Application/4B5FC286-CCF1-46E2-BC81-FB9A6B02138F/tmp/chapters-fragmented.m4b",
+        "revision": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+        "sort_index": -1,
+        "duration_ms": 12000,
+        "position_ms": 9142,
+        "rate": 1.0,
+        "created_at": 1796122150,
+        "updated_at": 1796122204
+      }
+    },
+    "coldProcess": {
+      "before": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 1661,
+        "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+      },
+      "terminate": true,
+      "launch": null,
+      "after": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 1668,
+        "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+      },
+      "foregroundObservations": [
+        {
+          "processArguments": {
+            "env": {},
+            "args": []
+          },
+          "name": "",
+          "pid": 1668,
+          "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+        }
+      ]
+    },
+    "cold": {
+      "all12TablesExact": true,
+      "audioTracksExact": [
+        {
+          "id": "f8a0689a-733f-44aa-86a8-23576ed2071b:primary-audio",
+          "asset_id": "9344c117-067e-4a7e-8b2c-48f7b35ad9a9",
+          "publication_id": "f8a0689a-733f-44aa-86a8-23576ed2071b",
+          "title": "chapters-complex-edits",
+          "source_location": "file:///private/var/mobile/Containers/Data/Application/4B5FC286-CCF1-46E2-BC81-FB9A6B02138F/tmp/chapters-complex-edits.m4b",
+          "revision": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+          "sort_index": -1,
+          "duration_ms": 13000,
+          "position_ms": 10364,
+          "rate": 1.0,
+          "created_at": 1796121802,
+          "updated_at": 1796122150
+        },
+        {
+          "id": "fc7b5da9-6b29-44db-b082-bb286894ba62:primary-audio",
+          "asset_id": "b60c7200-cf3a-4214-96f6-fbb331cf4d87",
+          "publication_id": "fc7b5da9-6b29-44db-b082-bb286894ba62",
+          "title": "chapters-fragmented",
+          "source_location": "file:///private/var/mobile/Containers/Data/Application/4B5FC286-CCF1-46E2-BC81-FB9A6B02138F/tmp/chapters-fragmented.m4b",
+          "revision": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+          "sort_index": -1,
+          "duration_ms": 12000,
+          "position_ms": 9142,
+          "rate": 1.0,
+          "created_at": 1796122150,
+          "updated_at": 1796122204
+        }
+      ],
+      "coldTailChapterVisible": true,
+      "coldToolbarShowsPlayPaused": true,
+      "preferenceDictionaryExact": true,
+      "preferencesBefore": {
+        "flutter.audio-playback.last-track": "fc7b5da9-6b29-44db-b082-bb286894ba62:primary-audio"
+      },
+      "preferencesAfter": {
+        "flutter.audio-playback.last-track": "fc7b5da9-6b29-44db-b082-bb286894ba62:primary-audio"
+      }
+    },
+    "platformDuration": "FFprobe12.023220秒；实际iOS12000ms，不以小数差异改写原始值。"
+  },
+  "preservation": {
+    "complexAcrossFragmentPositionMs": 10364,
+    "fragmentPositionMs": 9142,
+    "bothRevisionsAndManagedSHAsExact": [
+      {
+        "publication": "chapters-fragmented",
+        "assetID": "b60c7200-cf3a-4214-96f6-fbb331cf4d87",
+        "file": "/private/tmp/fbooks-audio-chapter-ios-physical-20261201/managed/b60c7200-cf3a-4214-96f6-fbb331cf4d87.m4b",
+        "bytes": 54693,
+        "sha256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+        "fixtureExact": true
+      },
+      {
+        "publication": "chapters-complex-edits",
+        "assetID": "9344c117-067e-4a7e-8b2c-48f7b35ad9a9",
+        "file": "/private/tmp/fbooks-audio-chapter-ios-physical-20261201/managed/9344c117-067e-4a7e-8b2c-48f7b35ad9a9.m4b",
+        "bytes": 52469,
+        "sha256": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+        "fixtureExact": true
+      }
+    ],
+    "sourceCopiesAndRepositoryFixturesExact": true,
+    "coldState": "两次均暂停、尾声目录及全部12表精确恢复；碎片组另核完整偏好字典一致。",
+    "formalStop": {
+      "initialFullRowsAssertionFailed": true,
+      "classification": "量具对正式结束播放操作的全表不变断言过强",
+      "onlyChangedFields": "碎片音轨及audio-clock进度的updated_at",
+      "businessFieldsAndFullAudioLocatorsExact": true,
+      "allOther10TablesExact": true,
+      "finalSelectionPreferencesEmpty": true,
+      "sourceEvidence": [
+        "lib/application/audio/audio_controller.dart:336 stop→_captureProgress→_save",
+        "lib/data/audio/drift_audio_track_repository.dart:282 saveProgress写入DateTime.now并保存AudioLocator"
+      ],
+      "noProductChangeOrRepeatedStop": true
+    }
+  },
+  "driver": {
+    "capabilities": {
+      "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+      "shouldWaitForQuiescence": false,
+      "arguments": [],
+      "environment": {}
+    },
+    "duringInteraction": {
+      "waitForIdleTimeout": 0,
+      "animationCoolOffTimeout": 0
+    },
+    "reason": "两份短音轨需避免驱动等待idle直到自然播完；所有输入仍有独立包/未锁/无系统警告与新鲜原生节点守卫。",
+    "inputTypes": "暂停组为唯一原生元素click；播放组的播放按钮按工具栏几何消歧，目录/章节/暂停按当次原生节点中心发出真实WDA viewport tap，未调用Dart播放/seek回调。",
+    "restoration": {
+      "expected": {
+        "waitForIdleTimeout": 10,
+        "animationCoolOffTimeout": 2
+      },
+      "actual": {
+        "waitForIdleTimeout": 10,
+        "animationCoolOffTimeout": 2
+      },
+      "restored": true,
+      "noFrameworkErrors": true,
+      "result": {
+        "snapshotMaxDepth": 50,
+        "elementResponseAttributes": "type,label",
+        "autoClickAlertSelector": "",
+        "keyboardPrediction": 0,
+        "includeCustomActionsInPageSource": false,
+        "waitForIdleTimeout": 10,
+        "animationCoolOffTimeout": 2,
+        "keyboardAutocorrection": 0,
+        "useFirstMatch": false,
+        "mjpegFixOrientation": false,
+        "screenshotQuality": 3,
+        "accessibilityDeadline": 0,
+        "dismissAlertButtonSelector": "",
+        "snapshotMaxChildren": 2147483647,
+        "mjpegServerScreenshotQuality": 25,
+        "activeAppDetectionPoint": "78.00,78.00",
+        "currentDisplayId": 1,
+        "boundElementsByIndex": false,
+        "screenshotOrientation": "auto",
+        "enforceCustomSnapshots": false,
+        "acceptAlertButtonSelector": "",
+        "keyboardWaitTimeout": 0,
+        "useClearTextShortcut": true,
+        "includeNativeAccessibilityElementInPageSource": false,
+        "defaultActiveApplication": "auto",
+        "limitXPathContextScope": true,
+        "reduceMotion": false,
+        "mjpegServerFramerate": 10,
+        "shouldUseCompactResponses": true,
+        "mjpegScalingFactor": 100,
+        "defaultAlertAction": "",
+        "includeHittableInPageSource": false,
+        "includeMinMaxValueInPageSource": false,
+        "respectSystemAlerts": false,
+        "maxTypingFrequency": 60,
+        "includeNativeFrameInPageSource": false
+      }
+    },
+    "timings": {
+      "startedAtPhase": "08暂停跳章之前，非完整导入流程",
+      "count": 309,
+      "allRecordedCallsSucceeded": true,
+      "maxSeconds": 1.2163549160031835,
+      "notAppPerformanceMetric": true
+    }
+  },
+  "observationsAndFailures": [
+    {
+      "case": "独立包无线数据警告",
+      "classification": "环境系统提示，非音频加载故障或Local Network入站权限",
+      "resolution": "输入前明确守卫，独立包选择仅限无线局域网后接续，本轮不修改系统网络/音量。",
+      "evidence": "05-alert-before-reader.json"
+    },
+    {
+      "case": "归档脚本NameError Path",
+      "classification": "验收脚本错误",
+      "resolution": "发生于托管复制和结束播放前；补显式导入，仅接续未执行收尾，不重复播放或跳章。",
+      "evidence": "20-archive-script-failure.json"
+    },
+    {
+      "case": "结束播放后全表完全一致断言失败",
+      "classification": "验收脚本预期过强，产品既有行为",
+      "resolution": "实际只刷新碎片音轨及audio-clock的updated_at；stop→_captureProgress→_save和saveProgress的DateTime.now代码佐证。完整身份/位置/其余业务字段精确，其他10表精确。冷恢复12表一致的独立契约保持通过。",
+      "evidence": [
+        "21-stop-row-differences.json",
+        "21-stop-contract.json"
+      ]
+    }
+  ],
+  "audit": {
+    "currentProductInputsExact": 501,
+    "frozenReleaseFilesExact": 160,
+    "fixturesSourceAndCopiesExact": 2,
+    "managedFilesExact": [
+      {
+        "publication": "chapters-fragmented",
+        "assetID": "b60c7200-cf3a-4214-96f6-fbb331cf4d87",
+        "file": "/private/tmp/fbooks-audio-chapter-ios-physical-20261201/managed/b60c7200-cf3a-4214-96f6-fbb331cf4d87.m4b",
+        "bytes": 54693,
+        "sha256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+        "fixtureExact": true
+      },
+      {
+        "publication": "chapters-complex-edits",
+        "assetID": "9344c117-067e-4a7e-8b2c-48f7b35ad9a9",
+        "file": "/private/tmp/fbooks-audio-chapter-ios-physical-20261201/managed/9344c117-067e-4a7e-8b2c-48f7b35ad9a9.m4b",
+        "bytes": 52469,
+        "sha256": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+        "fixtureExact": true
+      }
+    ],
+    "sqliteQuickCheckArchives": [
+      "05-import-baseline/Documents/fbooks.sqlite",
+      "10-complex-paused-saved/Documents/fbooks.sqlite",
+      "10-fragment-paused-saved/Documents/fbooks.sqlite",
+      "11-complex-library-before-cold/Documents/fbooks.sqlite",
+      "12-complex-cold-restored/Documents/fbooks.sqlite",
+      "17-fragment-library-before-cold/Documents/fbooks.sqlite",
+      "18-fragment-cold-restored/Documents/fbooks.sqlite",
+      "20-final-library/Documents/fbooks.sqlite"
+    ],
+    "complexColdPreferencesExact": true,
+    "complexCold12Tables": {
+      "trackRowsExact": true,
+      "savedPositionMs": 10364,
+      "allTablesExact": true,
+      "exactTables": [
+        "stored_audio_tracks",
+        "stored_backup_restores",
+        "stored_book_collections",
+        "stored_collection_publications",
+        "stored_library_sources",
+        "stored_publication_assets",
+        "stored_publications",
+        "stored_reading_annotations",
+        "stored_reading_bookmarks",
+        "stored_reading_progresses",
+        "stored_reading_sessions",
+        "stored_reading_statistics_states"
+      ],
+      "tableCount": 12
+    },
+    "fragmentCold12Tables": {
+      "all12TablesExact": true,
+      "audioTracksExact": [
+        {
+          "id": "f8a0689a-733f-44aa-86a8-23576ed2071b:primary-audio",
+          "asset_id": "9344c117-067e-4a7e-8b2c-48f7b35ad9a9",
+          "publication_id": "f8a0689a-733f-44aa-86a8-23576ed2071b",
+          "title": "chapters-complex-edits",
+          "source_location": "file:///private/var/mobile/Containers/Data/Application/4B5FC286-CCF1-46E2-BC81-FB9A6B02138F/tmp/chapters-complex-edits.m4b",
+          "revision": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+          "sort_index": -1,
+          "duration_ms": 13000,
+          "position_ms": 10364,
+          "rate": 1.0,
+          "created_at": 1796121802,
+          "updated_at": 1796122150
+        },
+        {
+          "id": "fc7b5da9-6b29-44db-b082-bb286894ba62:primary-audio",
+          "asset_id": "b60c7200-cf3a-4214-96f6-fbb331cf4d87",
+          "publication_id": "fc7b5da9-6b29-44db-b082-bb286894ba62",
+          "title": "chapters-fragmented",
+          "source_location": "file:///private/var/mobile/Containers/Data/Application/4B5FC286-CCF1-46E2-BC81-FB9A6B02138F/tmp/chapters-fragmented.m4b",
+          "revision": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+          "sort_index": -1,
+          "duration_ms": 12000,
+          "position_ms": 9142,
+          "rate": 1.0,
+          "created_at": 1796122150,
+          "updated_at": 1796122204
+        }
+      ],
+      "coldTailChapterVisible": true,
+      "coldToolbarShowsPlayPaused": true,
+      "preferenceDictionaryExact": true,
+      "preferencesBefore": {
+        "flutter.audio-playback.last-track": "fc7b5da9-6b29-44db-b082-bb286894ba62:primary-audio"
+      },
+      "preferencesAfter": {
+        "flutter.audio-playback.last-track": "fc7b5da9-6b29-44db-b082-bb286894ba62:primary-audio"
+      }
+    },
+    "stopContract": {
+      "initialFullRowsAssertionFailed": true,
+      "classification": "量具对正式结束播放操作的全表不变断言过强",
+      "onlyChangedFields": "碎片音轨及audio-clock进度的updated_at",
+      "businessFieldsAndFullAudioLocatorsExact": true,
+      "allOther10TablesExact": true,
+      "finalSelectionPreferencesEmpty": true,
+      "sourceEvidence": [
+        "lib/application/audio/audio_controller.dart:336 stop→_captureProgress→_save",
+        "lib/data/audio/drift_audio_track_repository.dart:282 saveProgress写入DateTime.now并保存AudioLocator"
+      ],
+      "noProductChangeOrRepeatedStop": true
+    },
+    "observedWDACallTiming": {
+      "startedAtPhase": "08暂停跳章之前，非完整导入流程",
+      "count": 309,
+      "allRecordedCallsSucceeded": true,
+      "maxSeconds": 1.2163549160031835,
+      "notAppPerformanceMetric": true
+    },
+    "noProductCodeChange": true,
+    "analyzeAnd5399BaselineReused": true
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 29594,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 29590,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "terminalExitCodes": {
+      "wda": 75,
+      "usb": 0
+    },
+    "wdaExitMeaning": "主动SIGINT结束，不代表完整XCTest套件通过"
+  },
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-audio-chapter-ios-physical-20261201/evidence-manifest.json",
+    "count": 196
+  },
+  "documentationAssessment": "补backlog、roadmap、architecture的真机范围和结束播放时间戳契约；已有原生输入/重复标签/直接导入规则足够，无需新增技能或重复追加经验。",
+  "remaining": "真实声音听辨、Android缺sidx无法定位及待用户选择的支持策略独立保留，更多章节/编码/真平板仍待验，C整项未完成。"
+}

@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-02",
+  "status": "linked_left_reverse_active_passive_statistics_and_nonzero_cold_restore_passed",
+  "scope": "macOS正式main独立Debug包，1280×800两窗格；开启联动，右书前向两次建立第3页前置，切左书后一次反向至第2页，右书跟随。活动/被动统计边界与非零冷进程恢复通过；无产品代码修改。",
+  "evidenceRoot": "/private/tmp/fbooks-comic-pair-linked-reverse-macos-native-20261202",
+  "provenance": {
+    "parent": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201",
+    "package": {
+      "bundle": "com.github.vonhezhou.fbooks.comicPairReverseAcceptance20261201",
+      "app": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201/FbooksComicPairReverse.app",
+      "formalMainDebug": true,
+      "helper": "prior v8 main RunLoop activation candidate; owned input guards retained"
+    },
+    "frozenPackageSHAExact": true,
+    "product501InputsExactWith5400Baseline": true,
+    "generatedFormatting": [
+      {
+        "path": "lib/l10n/app_localizations.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "3405a44c2e435fb4d8eac1c2eb082d56dd94fc094885fb8316657f9b4fd055a3"
+      },
+      {
+        "path": "lib/l10n/app_localizations_en.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "9ce6547791dd15a308154a5abb84f38e59b52b8ea569acaed3dc76702dc78400"
+      },
+      {
+        "path": "lib/l10n/app_localizations_zh.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "837a509e1e432566263b05c2b7c915d658e9ba14672967ff1deb6a20b75ac2db"
+      }
+    ]
+  },
+  "verificationPlan": {
+    "unit": "无产品修改，501输入与静态/5400基线精确，复用既有读写/计时规则回归，不新增镜像测试或重复全量",
+    "real": "正式系统打开两CBZ，书卡/伴读、联动开关、header激活及CGEvent原生拖动；只读VM字段核active/visible，SQLite核完整locator与会话计时；新进程经书卡/伴读实际恢复第2页",
+    "timing": "实现明确定义统计每5秒/退出提交；切活动窗格后等一轮5秒保存周期才取inactive基线，动作后再等同周期，不用前次活动时间的迟写判断本轮增长。页码仍原5秒截止，每次拖动仅一次。",
+    "notVerified": [
+      "远程跨章节/其他格式/RTL双页/纵向/其他尺寸",
+      "OS截图、人手触感、帧性能、完整应用内pointer-ID时序",
+      "旧失败原因与旧版helper同环境因果对照",
+      "自动恢复双书工作区或联动开关；本轮显式重建后开关关闭"
+    ]
+  },
+  "nativeInputs": {
+    "enableLink": {
+      "exitCode": 0,
+      "stdout": "{\n  \"command\" : \"click\",\n  \"coordinates\" : [\n    1320,\n    124\n  ],\n  \"emitted\" : [\n    {\n      \"timestamp\" : 0,\n      \"type\" : 5,\n      \"x\" : 1320,\n      \"y\" : 124\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 1,\n      \"x\" : 1320,\n      \"y\" : 124\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 2,\n      \"x\" : 1320,\n      \"y\" : 124\n    }\n  ],\n  \"pid\" : 13494,\n  \"source\" : \"CGEvent HID, local mouse suppressed only during owned input, keyboard unchanged; emitted OS event trace, no full app pointer trace\"\n}\n",
+      "stderr": ""
+    },
+    "activateLeft": {
+      "exitCode": 0,
+      "stdout": "{\n  \"command\" : \"click\",\n  \"coordinates\" : [\n    420,\n    164\n  ],\n  \"emitted\" : [\n    {\n      \"timestamp\" : 0,\n      \"type\" : 5,\n      \"x\" : 420,\n      \"y\" : 164\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 1,\n      \"x\" : 420,\n      \"y\" : 164\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 2,\n      \"x\" : 420,\n      \"y\" : 164\n    }\n  ],\n  \"pid\" : 13494,\n  \"source\" : \"CGEvent HID, local mouse suppressed only during owned input, keyboard unchanged; emitted OS event trace, no full app pointer trace\"\n}\n",
+      "stderr": ""
+    },
+    "leftLinkedReverse": {
+      "exitCode": 0,
+      "stdout": "{\n  \"command\" : \"drag\",\n  \"coordinates\" : [\n    220,\n    540,\n    650,\n    540,\n    800\n  ],\n  \"emitted\" : [\n    {\n      \"timestamp\" : 0,\n      \"type\" : 5,\n      \"x\" : 220,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 1,\n      \"x\" : 220,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 230.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 241.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 252.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 263,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 273.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 284.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 295.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 306,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 316.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 327.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 338.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 349,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 359.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 370.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 381.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 392,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 402.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 413.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 424.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 435,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 445.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 456.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 467.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 478,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 488.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 499.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 510.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 521,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 531.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 542.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 553.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 564,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 574.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 585.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 596.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 607,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 617.75,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 628.5,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 639.25,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 650,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 2,\n      \"x\" : 650,\n      \"y\" : 540\n    }\n  ],\n  \"pid\" : 13494,\n  \"source\" : \"CGEvent HID, local mouse suppressed only during owned input, keyboard unchanged; emitted OS event trace, no full app pointer trace\"\n}\n",
+      "stderr": ""
+    },
+    "guards": "每次发送前v8核系统会话、前台PID、两端点归属且未遮挡；派发前CGEvent timestamp=0不作为真实事件时钟"
+  },
+  "observation": {
+    "beforeSwitch": {
+      "comicControls": [
+        "true",
+        "false"
+      ],
+      "pages": [
+        "2",
+        "2"
+      ],
+      "statistics": [
+        {
+          "publicationId": "7aa238f2-d153-4afd-99a9-d35832256020",
+          "paneActive": "false",
+          "visible": "false",
+          "positionReady": "true"
+        },
+        {
+          "publicationId": "9a1268b6-e0cb-4bb9-a6a9-e8570d1d9df0",
+          "paneActive": "true",
+          "visible": "true",
+          "positionReady": "true"
+        }
+      ],
+      "active": "9a1268b6-e0cb-4bb9-a6a9-e8570d1d9df0",
+      "navigationEnabled": true,
+      "navigationActive": "9a1268b6-e0cb-4bb9-a6a9-e8570d1d9df0"
+    },
+    "beforeReverse": {
+      "comicControls": [
+        "true",
+        "false"
+      ],
+      "pages": [
+        "2",
+        "2"
+      ],
+      "statistics": [
+        {
+          "publicationId": "7aa238f2-d153-4afd-99a9-d35832256020",
+          "paneActive": "true",
+          "visible": "true",
+          "positionReady": "true"
+        },
+        {
+          "publicationId": "9a1268b6-e0cb-4bb9-a6a9-e8570d1d9df0",
+          "paneActive": "false",
+          "visible": "false",
+          "positionReady": "true"
+        }
+      ],
+      "active": "7aa238f2-d153-4afd-99a9-d35832256020",
+      "navigationEnabled": true,
+      "navigationActive": "7aa238f2-d153-4afd-99a9-d35832256020"
+    },
+    "afterReverse": {
+      "comicControls": [
+        "true",
+        "false"
+      ],
+      "pages": [
+        "1",
+        "1"
+      ],
+      "statistics": [
+        {
+          "publicationId": "7aa238f2-d153-4afd-99a9-d35832256020",
+          "paneActive": "true",
+          "visible": "true",
+          "positionReady": "true"
+        },
+        {
+          "publicationId": "9a1268b6-e0cb-4bb9-a6a9-e8570d1d9df0",
+          "paneActive": "false",
+          "visible": "false",
+          "positionReady": "true"
+        }
+      ],
+      "active": "7aa238f2-d153-4afd-99a9-d35832256020",
+      "navigationEnabled": true,
+      "navigationActive": "7aa238f2-d153-4afd-99a9-d35832256020"
+    },
+    "readOnly": "getObject/getIsolate与Flutter inspector当前树/渲染；无业务/导航/计时回调调用，不force semantics，不改读写仓储",
+    "renderBoundary": "仅自有Debug进程Flutter渲染，不是OS截图；仅3幅页码标签局部进入模型，原PNG保留，先从原图按ICC如有转sRGB再裁剪WebP82"
+  },
+  "statisticsAndPositions": {
+    "leftLinkedReversePage3To2Passed": true,
+    "activeAlphaBeforeMs": 5423,
+    "activeAlphaAfterMs": 15404,
+    "activeAlphaPagesBefore": 1,
+    "activeAlphaPagesAfter": 2,
+    "inactiveBravoBeforeMs": 92847,
+    "inactiveBravoAfterMs": 92847,
+    "inactiveBravoPagesBefore": 1,
+    "inactiveBravoPagesAfter": 1,
+    "inactiveBravoSessionIdsExact": true,
+    "inactiveBravoPageIndexFollowedTo": 1,
+    "completeProgressAfter": {
+      "7aa238f2-d153-4afd-99a9-d35832256020": {
+        "publication_id": "7aa238f2-d153-4afd-99a9-d35832256020",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8255a4f6c4e63213d3483c2cbfe8be21053c21324ccbaba58c94ef50f37f52a8\",\"fingerprint\":\"zip-crc32-v1:3174631948:16870\"}",
+        "progression": 0.4,
+        "updated_at": 1796175408
+      },
+      "9a1268b6-e0cb-4bb9-a6a9-e8570d1d9df0": {
+        "publication_id": "9a1268b6-e0cb-4bb9-a6a9-e8570d1d9df0",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"f3dc8d8539b4fb14dc3c4adf6e1fc5b8caac0e259316a2aa846b55f76b265792\",\"fingerprint\":\"zip-crc32-v1:2934892484:22812\"}",
+        "progression": 0.4,
+        "updated_at": 1796175408
+      }
+    },
+    "saveCycleSeconds": 5,
+    "pageDeadlineSeconds": 5,
+    "nativeReverseIssuedOnce": true,
+    "readOnlyActiveAndVisibilityGuards": true
+  },
+  "cold": {
+    "oldPID": 13494,
+    "newPID": 14650,
+    "coldLibraryAll12TablesExact": true,
+    "nonzeroPageValuesAfterRealRebuild": [
+      1,
+      1
+    ],
+    "completeProgressRowsExact": true,
+    "oldSessionRowsExact": true,
+    "navigationEnabledAfterRebuild": false,
+    "scope": "书卡/伴读入口重建，非双书布局或联动开关自动持久化"
+  },
+  "assets": [
+    {
+      "title": "ALPHA",
+      "sourceBytes": 38561,
+      "sourceAndManagedSHA256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "pages": [
+        {
+          "name": "001.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "5e8ea6e998bd917d5e59312b175a55d52a98cab27339e66a89c9e184716ca7cf"
+        },
+        {
+          "name": "002.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "89d04ef6f6cf8402c697db65a582580e69b56e0708f4ea67b4a799024858361e"
+        },
+        {
+          "name": "003.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "1117452526c48275b426cb1d67d05a4b7a364952077c62840c844f99f85581dc"
+        },
+        {
+          "name": "004.png",
+          "size": [
+            1600,
+            900
+          ],
+          "sha256": "6cfef11bb1c8bd64f249b3e7c951c8c8fcdcc5023e3bfce6c9e6bdb74e18807c"
+        },
+        {
+          "name": "005.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "bca5b0292b63cb9015810d3d0e7fac579cd820bd77f00e7f24eee17a46576b5e"
+        }
+      ]
+    },
+    {
+      "title": "BRAVO",
+      "sourceBytes": 67601,
+      "sourceAndManagedSHA256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+      "pages": [
+        {
+          "name": "001.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "eb05dad5d7f7d9261dc2005731afce3dbf7d852f26a7befa277336465c764da8"
+        },
+        {
+          "name": "002.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "f3dfe3b8969abd68e50bd38c066b4521c6e736ec7c55ca8d25df10f34f996e31"
+        },
+        {
+          "name": "003.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "914742fee384334673845b1d73aed81a6eab4c6d1de3108f9a4371e17d6796c1"
+        },
+        {
+          "name": "004.png",
+          "size": [
+            1600,
+            900
+          ],
+          "sha256": "97266a47a69070fa1d5ae001f934560e7dcd7cb29fb0fec6005447e24b426844"
+        },
+        {
+          "name": "005.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "16c2c58ce9914911b025618be1a213517843dae3041818e675327f02f12632ad"
+        }
+      ]
+    }
+  ],
+  "visualReviewed": [
+    "08-aligned-page3",
+    "11-linked-reverse",
+    "20-cold-pair"
+  ],
+  "observedResult": "ALPHA3/BRAVO3→ALPHA2/BRAVO2；活动Alpha5423→15404ms、页次1→2；被动Bravo92847ms/1页保持，只有位置跟随。冷重建仍两第2页。",
+  "cleanup": {
+    "warmPIDTerminalBeforeCold": true,
+    "coldPIDTerminal": true,
+    "ownDocumentsSupportPreferencesRemoved": true,
+    "temporaryPackageRetainedAsEvidence": true,
+    "originalTrackedFiles": 11,
+    "originalTrackedSHAExact": true,
+    "product501InputsStillExactWith5400Baseline": true,
+    "sourceAndBothManagedSHAExact": true,
+    "sourceZipPageFingerprints": 10,
+    "XRNotUsed": true,
+    "noOriginalAppLaunched": true
+  },
+  "retainedFailures": "本组没有新增失败；此前独立反向组的工具栏/VM表达式/即时会话计数失败不撤销，也不由本组成功推定其根因。",
+  "documentationAndSkillAssessment": "补齐backlog/roadmap/architecture及旧桌面报告的联动反向和非零恢复引用；既有lessons覆盖inactive基线与周期写回，不新增技能或重复经验规则。",
+  "remaining": "仅受控本地双书；C组真实平板、其他系统、远程跨章、无障碍与性能范围继续保留。"
+}

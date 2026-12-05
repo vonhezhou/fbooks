@@ -8,6 +8,7 @@ import 'package:fbooks/application/sources/source_catalog.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/features/library/presentation/publication_details_page.dart';
+import 'package:fbooks/features/opds/presentation/opds_catalog_page.dart';
 import 'package:fbooks/features/sources/presentation/catalog_book_details_page.dart';
 import 'package:fbooks/features/sources/presentation/sources_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -46,6 +47,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
   Future<void> _loadScope() async {
     try {
+      await ref.read(librarySourcesProvider.future);
       final scope = await ref.read(searchScopeRepositoryProvider).load();
       if (mounted && _generation == 0 && _scope == null) {
         setState(() => _scope = scope);
@@ -193,16 +195,21 @@ class _SearchPageState extends ConsumerState<SearchPage> {
             )
             .toList();
         setState(() {
-          final old = _groups[group.id]?.books ?? const <CatalogBook>[];
+          final old = _groups[group.id];
           if (groupId == source.id && group.error == null) {
             _groups.remove(groupId);
           }
-          final merged = previous == null ? books : [...old, ...books];
+          final merged = previous == null ? books : [...?old?.books, ...books];
+          final navigation = previous == null
+              ? group.navigation
+              : [...?old?.navigation, ...group.navigation];
           _groups[group.id] = CatalogSearchGroup(
             id: group.id,
             source: source,
             label: group.label,
             books: {for (final book in merged) book.identity: book}.values
+                .toList(),
+            navigation: {for (final link in navigation) link.href: link}.values
                 .toList(),
             next: group.error == null ? group.next : previous?.next,
             error: group.error,
@@ -220,6 +227,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           source: source,
           label: previous?.label ?? source.name,
           books: previous?.books ?? const [],
+          navigation: previous?.navigation ?? const [],
           next: previous?.next,
           error: error,
         ),
@@ -256,6 +264,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final selected = _scope == null
         ? {'library', ...sources.map((item) => item.id)}
         : {..._scope!};
+    selected.removeWhere(
+      (key) =>
+          key != 'library' &&
+          !sources.any(
+            (source) => key == source.id || _scopeForSource(key, source.id),
+          ),
+    );
     for (final source in sources.where(
       (source) => source.kind == LibrarySourceKind.mansou,
     )) {
@@ -780,7 +795,24 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                         ),
                       for (final book in group.books)
                         CatalogBookTile(book: book),
+                      for (final link in group.navigation)
+                        ListTile(
+                          leading: const Icon(Icons.folder_outlined),
+                          title: Text(link.title),
+                          subtitle: Text(l10n.browse),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => OpdsCatalogPage(
+                                source: group.source,
+                                endpoint: link.href,
+                              ),
+                            ),
+                          ),
+                        ),
                       if (group.books.isEmpty &&
+                          group.navigation.isEmpty &&
                           group.error == null &&
                           !group.browseOnly)
                         Padding(

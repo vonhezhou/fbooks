@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-01",
+  "status": "ios_route_edge_conflict_fixed_and_physical_revalidated",
+  "scope": "iPhone12竖屏本地单页CBZ：Shader选项内页翻页/原生动画取样、左边缘返回取消/完整返回避免并行卷页、完整进度与偏好/正文冷恢复；C整项不勾完",
+  "evidenceRoots": {
+    "beforeFix": "/private/tmp/fbooks-comic-shader-edge-ios-physical-20261201",
+    "fixed": "/private/tmp/fbooks-comic-shader-edge-fixed-ios-physical-20261201"
+  },
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "bug": {
+    "trigger": "已保存第2页，左边缘x1拖入返回：原始指针卷页与Cupertino路由同时响应",
+    "before": "14-edge-cancel与16-edge-back原生中间截图同时显示底层书库、右移阅读器和卷页白条；最终进度未错，但双动画仍为产品问题。",
+    "cause": "PageCurlViewport只避让MediaQuery.systemGestureInsets；iOS页面返回识别器另有起始侧max(20,安全区)热区。漫画rawDrag绕过手势竞技场，所以路由赢得手势也不能自动阻止卷页准备。",
+    "fix": "在_start按整个View逻辑宽度/安全区及UI Directionality判断起始侧热区；仅iOS且ModalRoute.popGestureEnabled时避让，首路由/正文内部/Android现有声明边缘行为保持。书籍阅读方向不替代UI方向。",
+    "productFile": "lib/features/reader/presentation/page_curl/page_curl_viewport.dart",
+    "sdkEvidence": {
+      "flutter": "3.47.9",
+      "routeFiles": [
+        "/Users/von/fvm/default/packages/flutter/lib/src/cupertino/route.dart",
+        "/Users/von/fvm/default/packages/flutter/lib/src/widgets/routes.dart"
+      ],
+      "contract": "Cupertino _kBackGestureWidth=20、max(directional MediaQuery.padding,20)，ModalRoute.popGestureEnabled排除首路由/不可返回/未完成入场等"
+    }
+  },
+  "verificationPlan": {
+    "businessAndIntegration": "真实Navigator+MaterialPageRoute/iOS过渡，不mock路由；普通/原始拖动×UI左右方向四组，返回中不准备贴图/无卷页绘制，取消保持、正文下一页及完整返回；另首路由边缘仍可翻页。",
+    "realContract": "无新网络接口；正式main独立Release，两组相同自制CBZ/同一WDA手指输入参数，不通过业务回调模拟触摸。SQLite、plist、原生PNG、托管CBZ及独立ZIP页指纹交叉核对。",
+    "requiredBaseline": "卷页24项、漫画/双书53项、静态分析及全量5395项；Release独立构建与既有签名验证，源501项仅viewport产品文件较旧包变化。",
+    "notVerified": [
+      "build/raster帧耗时或FPS/长期热负载",
+      "物理人手手感",
+      "横屏/刘海侧物理安全区/平板",
+      "双书偏移窗格系统边缘",
+      "Android物理边缘返回",
+      "UI RTL物理返回（Widget覆盖双方向）",
+      "实际GPU Shader分支独立读回：仅选项/持久化/动画功能通过，不排除未独立检测的Mesh回退",
+      "VoiceOver/分享/发布签名",
+      "原应用私有库逐字节比较"
+    ]
+  },
+  "regressions": {
+    "red": "原版4组中普通识别器2组通过，rawDrag=true左右两组实际prepare=1、预期0失败；与真机双动画吻合。未改测试截止。",
+    "green": [
+      {
+        "file": "/private/tmp/fbooks-comic-shader-edge-ios-physical-20261201/22-viewport-tests.log",
+        "passed": 24,
+        "sha256": "5f8885b6a544e80933ba8eb5db06ab8c5b94f2863d7ab0c6152ffcbc01f42598"
+      },
+      {
+        "file": "/private/tmp/fbooks-comic-shader-edge-ios-physical-20261201/24-comic-tests.log",
+        "passed": 53,
+        "sha256": "f7ee719a598a5b320d03f165d08e2bdc1ab344b9eca55995af464742099870aa"
+      },
+      {
+        "file": "/private/tmp/fbooks-comic-shader-edge-ios-physical-20261201/25-full-tests.log",
+        "passed": 5395,
+        "sha256": "969fe54064d8ccb6d2baec871924671286a6f70215129c5de277b3bc322ff042"
+      }
+    ],
+    "analysis": {
+      "file": "/private/tmp/fbooks-comic-shader-edge-ios-physical-20261201/23-analyze.log",
+      "result": "No issues found!"
+    },
+    "initialRunnerInterruption": {
+      "testCasesExecuted": 0,
+      "reason": "Flutter SDK automatic git fetch waiting before test output",
+      "stoppedOwnProcesses": [
+        {
+          "pid": 48436,
+          "signal": "SIGTERM",
+          "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/git fetch --tags"
+        },
+        {
+          "pid": 48407,
+          "signal": "SIGTERM",
+          "command": "/Users/von/fvm/versions/stable/bin/cache/dart-sdk/bin/dartvm --resolved_executable_name=/Users/von/fvm/versions/stable/bin/cache/dart-sdk/bin/dart --executable_name=/Users/von/fvm/versions/stable/bin/cache/dart-sdk/bin/dart --packages=/Users/von/fvm/versions/stable/packages/flutter_tools/.dart_tool/package_config.json /Users/von/fvm/versions/stable/bin/cache/flutter_tools.snapshot test test/features/reader/presentation/page_curl_viewport_test.dart --plain-name iOS route back gesture excludes curl"
+        }
+      ]
+    },
+    "formatAndDiff": "dart format两目标文件0修改，git diff --check通过"
+  },
+  "provenance": {
+    "beforePackage": "/private/tmp/fbooks-opds-images-ios-physical-20261201/FbooksOpdsImagesPhysicalAcceptance.app",
+    "fixedPackage": "/private/tmp/fbooks-comic-shader-edge-fixed-ios-physical-20261201/FbooksComicShaderEdgeFixed.app",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "isolatedHost": "复用/tmp宿主及正式lib/third_party符号链接构建，不修改仓库iOS工程；旧冻结包保留。既有独立钥匙串/私有空分享队列/移除部署分享扩展，不访问原App Group，不计分享或发布。",
+    "buildAndSign": "build ios --release --no-pub --no-codesign；沿用现有通配profile/证书签副本、codesign --verify --deep --strict通过。未新增账号/注册AppID。",
+    "inputAudit": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "delta": {
+      "changedFromBaseline": [
+        "lib/features/reader/presentation/page_curl/page_curl_viewport.dart"
+      ],
+      "count": 501
+    }
+  },
+  "fixture": {
+    "name": "ALPHA.cbz",
+    "pages": 5,
+    "bytes": 38561,
+    "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889"
+  },
+  "beforeFix": {
+    "progressUnchangedAcrossCancelledAndCompletedBack": true,
+    "cancelledBackImageObserved": "14中间截图可同时见底层书库、右移阅读器与卷页白条，最终15正文RGB与13相同",
+    "completedBackLibraryVisible": true,
+    "bug": "iOS返回手势和卷页同时可见，未计边缘验收通过",
+    "shaderPreference": {
+      "flutter.reader-show-time-in-fullscreen": false,
+      "flutter.reader-page-curl-renderer": "shader"
+    },
+    "manifests": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ]
+  },
+  "physicalRevalidation": {
+    "interior": "Shader按钮value=1、plist shader；x330→60/1800ms实际翻至第2页，单次并发截图捕获卷页中间面。",
+    "edgeCancel": "x1→100/900ms→1/500ms，取消后完整进度与正文RGB保持，返回过程只路由位移，无原白条。",
+    "edgeBack": "x1→330/1100ms完整返回书库，完整进度行保持第2页。",
+    "sameGestureBodies": {
+      "coldBodyRGBExact": true,
+      "nativeCrop": [
+        0,
+        520,
+        1170,
+        2000
+      ],
+      "edgeComparisons": [
+        {
+          "old": "14-edge-cancel",
+          "fixed": "09-edge-cancel",
+          "inputBodyExact": true,
+          "sampleDuringGestureRequest": true,
+          "whitePixelsInSameNativeCrop": {
+            "before": 3375,
+            "after": 0,
+            "crop": [
+              400,
+              1000,
+              950,
+              1800
+            ]
+          },
+          "visualMeaning": "修复前纸面内部卷页白条，修复后只有路由位移；纯几何/亮度辅助，不作为Shader执行或颜色保真证明"
+        },
+        {
+          "old": "16-edge-back",
+          "fixed": "11-edge-back",
+          "inputBodyExact": true,
+          "sampleDuringGestureRequest": true,
+          "whitePixelsInSameNativeCrop": {
+            "before": 5175,
+            "after": 0,
+            "crop": [
+              400,
+              1000,
+              950,
+              1800
+            ]
+          },
+          "visualMeaning": "修复前纸面内部卷页白条，修复后只有路由位移；纯几何/亮度辅助，不作为Shader执行或颜色保真证明"
+        }
+      ]
+    },
+    "cold": {
+      "oldPID": 1364,
+      "newPID": 1373,
+      "all12TablesExact": true,
+      "fullPreferenceDictionaryExact": true,
+      "progressAtPageIndex": 1
+    },
+    "managedAndFingerprint": {
+      "progress": {
+        "publication_id": "f01baf1b-3e2e-48d1-b37e-5afb390cf8ae",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8255a4f6c4e63213d3483c2cbfe8be21053c21324ccbaba58c94ef50f37f52a8\",\"fingerprint\":\"zip-crc32-v1:3174631948:16870\"}",
+        "progression": 0.4,
+        "updated_at": 1796105961
+      },
+      "managedSHA": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "managedSourceExact": true,
+      "zipFingerprintExact": true,
+      "entry": "002.png",
+      "audit": [
+        {
+          "manifest": "product-inputs.json",
+          "count": 501,
+          "allSHAExact": true
+        },
+        {
+          "manifest": "app-manifest.json",
+          "count": 160,
+          "allSHAExact": true
+        }
+      ],
+      "sourceDelta": {
+        "changedFromBaseline": [
+          "lib/features/reader/presentation/page_curl/page_curl_viewport.dart"
+        ],
+        "count": 501
+      }
+    },
+    "coldBody": "15-cold-reader正文与08-forward-final原生RGB裁剪精确；经正式书籍菜单开书，不以数据库单独证明画面。",
+    "finalClose": "18最终关闭输入后快照空树属于路由过渡，随后清理，不称该快照已显示书库。"
+  },
+  "retainedFailures": [
+    {
+      "case": "首次书卡未打开",
+      "classification": "UI/量具观察，根因未定",
+      "evidence": "旧05实际仍书库，后续中心tap亦在书库；阅读设置守卫未输入就拒绝。保留原段，改用正式书籍菜单接续。"
+    },
+    {
+      "case": "MJPEG首帧未就绪",
+      "classification": "驱动/量具",
+      "evidence": {
+        "firstFrameDeadlineSeconds": 5,
+        "frames": 0,
+        "gestureSent": false,
+        "classification": "WDA MJPEG量具未就绪，原因未定；未扩大截止或将截图流称为应用帧率"
+      },
+      "resolution": "未发送原翻页；恢复驱动原设置并核精确。改用一次真实动作与一次并发截图，记录请求/返回时刻；没有扩大5秒截止、未将截图流当应用帧率。"
+    },
+    {
+      "case": "自动SDK版本检查",
+      "classification": "环境前置",
+      "evidence": "最初Flutter父进程git fetch --tags等待，尚无用例；核自有命令后SIGTERM143。禁用版本检查/依赖解析的新运行真实红例随后绿，不是重跑失败用例掩盖结果。"
+    },
+    {
+      "case": "XCTest结束",
+      "classification": "主动收尾中断",
+      "evidence": "两轮xcodebuild均SIGINT75，不称整套XCTest通过。"
+    }
+  ],
+  "imageHandling": "原生PNG1170×2532保留；本地读取ICC有则转sRGB、长边1600/WebP82后查看。每次直接动作记录original/preview尺寸与实际字节；只查看决定下一步的关键帧。亮度白条计数只辅助几何比较，不作颜色/GPU执行证明。",
+  "cleanup": {
+    "before": {
+      "ownPackageAbsent": true,
+      "ownNativeSessionDeleted": true,
+      "originalFbooksAppCount": 5,
+      "originalFbooksAppBundleVersionURLExact": true,
+      "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+      "preinstalledWDARetained": true,
+      "signals": [
+        {
+          "pid": 46397,
+          "signal": "SIGTERM"
+        },
+        {
+          "pid": 46396,
+          "signal": "SIGINT"
+        }
+      ],
+      "processTerminalExitCodesPending": false,
+      "originalAppsNotLaunchedOrWrittenByThisRun": true,
+      "usbForwardExitCode": 0,
+      "xcodebuildExitCode": 75,
+      "xcodeMeaning": "功能完成后主动SIGINT，TEST EXECUTE INTERRUPTED；不称整套XCTest通过"
+    },
+    "fixed": {
+      "ownPackageAbsent": true,
+      "ownNativeSessionDeleted": true,
+      "originalFbooksAppCount": 5,
+      "originalFbooksAppBundleVersionURLExact": true,
+      "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+      "preinstalledWDARetained": true,
+      "signals": [
+        {
+          "pid": 51229,
+          "signal": "SIGTERM"
+        },
+        {
+          "pid": 51212,
+          "signal": "SIGINT"
+        }
+      ],
+      "processTerminalExitCodesPending": false,
+      "originalAppsNotLaunchedOrWrittenByThisRun": true,
+      "usbForwardExitCode": 0,
+      "xcodebuildExitCode": 75,
+      "xcodeMeaning": "功能完成后主动SIGINT，TEST EXECUTE INTERRUPTED；不称整套XCTest通过"
+    }
+  },
+  "skillsAndDocumentationAssessment": "应用既有flutter-add-widget-test和dart-run-static-analysis技能，无需新增技能。已补可返回iOS路由边缘契约、真机动画证据及清单/路线图；将仅落盘保持不足以判断手势互斥的经验补入lessons。",
+  "evidenceManifests": [
+    {
+      "path": "/private/tmp/fbooks-comic-shader-edge-ios-physical-20261201/evidence-manifest.json",
+      "sha256": "adb7b578014397a65630b1817650a148b69b2fa08225de67eb9b5ccdd91e3e8c",
+      "count": 154
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-shader-edge-fixed-ios-physical-20261201/evidence-manifest.json",
+      "sha256": "d47f77d2a902e182bb7f7259a0feaa611e2ad23ca663b51125e5d9fba450b3a5",
+      "count": 152
+    }
+  ]
+}

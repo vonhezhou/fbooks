@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-01",
+  "status": "public_source_contract_passed",
+  "source": {
+    "officialSite": "https://www.ebooksgratuits.com/",
+    "endpoint": "https://www.ebooksgratuits.com/opds/",
+    "authentication": "public; all requests omit Authorization"
+  },
+  "evidenceRoot": "/private/tmp/fbooks-opds-live-preflight-20261201",
+  "verificationPlan": "复用正式HttpOpdsCatalogClient/HttpOpdsSourceCatalog；真实目录、下一页、OpenSearch成功与无效目录错误契约，不遍历真实环境业务分支",
+  "accepted": {
+    "date": "2026-12-01",
+    "acceptedStages": [
+      "root navigation",
+      "latest acquisition page",
+      "linked next page",
+      "formal OpenSearch adapter Alice query",
+      "invalid catalog URL rejected"
+    ],
+    "rootNavigationCount": 5,
+    "latestCount": 100,
+    "nextCount": 100,
+    "search": {
+      "keyword": "Alice",
+      "browseOnly": false,
+      "next": null,
+      "books": [
+        {
+          "title": "Alice au Pays des Merveilles",
+          "authors": [
+            "Carroll, Lewis"
+          ],
+          "format": "epub",
+          "key": "https://www.ebooksgratuits.com/newsendbook.php?id=133&format=epub",
+          "acquisitions": [
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=133&format=epub",
+              "type": "application/epub+zip"
+            },
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=133&format=mp",
+              "type": "application/x-mobipocket-ebook"
+            },
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=133&format=pdf",
+              "type": "application/pdf"
+            }
+          ]
+        },
+        {
+          "title": "Alice’s Adventures in Wonderland - Version originale anglaise",
+          "authors": [
+            "Carroll, Lewis"
+          ],
+          "format": "epub",
+          "key": "https://www.ebooksgratuits.com/newsendbook.php?id=134&format=epub",
+          "acquisitions": [
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=134&format=epub",
+              "type": "application/epub+zip"
+            },
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=134&format=mp",
+              "type": "application/x-mobipocket-ebook"
+            },
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=134&format=pdf",
+              "type": "application/pdf"
+            }
+          ]
+        },
+        {
+          "title": "Belladonna et autres contes",
+          "authors": [
+            "Chambrier, Alice de"
+          ],
+          "format": "epub",
+          "key": "https://www.ebooksgratuits.com/newsendbook.php?id=2540&format=epub",
+          "acquisitions": [
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=2540&format=epub",
+              "type": "application/epub+zip"
+            },
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=2540&format=mp",
+              "type": "application/x-mobipocket-ebook"
+            },
+            {
+              "href": "https://www.ebooksgratuits.com/newsendbook.php?id=2540&format=pdf",
+              "type": "application/pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "invalidCatalog": {
+      "actualRedirectStatuses": [
+        302,
+        301,
+        200
+      ],
+      "finalContentType": "text/html; charset=UTF-8",
+      "formalErrorType": "XmlParserException",
+      "independentXMLParseRejected": true
+    },
+    "harnessFailureRetained": "formal-contract.json originally assumed missing path must404; actual official site redirects toHTML. No client change, response retry, timeout increase or rerun of accepted requests.",
+    "httpRequests": 9,
+    "allAuthorizationHeadersAbsent": true
+  },
+  "acquisition": {
+    "opdsTitle": "Alice’s Adventures in Wonderland - Version originale anglaise",
+    "requestedURL": "https://www.ebooksgratuits.com/newsendbook.php?id=134&format=epub",
+    "finalURL": "https://www.ebooksgratuits.com/epub/carroll_alice_aux_pays_des_merveilles_vo.epub",
+    "status": 200,
+    "bytes": 1601464,
+    "sha256": "840f966feef0288410374b61d93b99f238a2d618ac918a13b0b5b3c52f9d0e21",
+    "contentType": "application/epub+zip",
+    "zipEntries": 71,
+    "opf": "content.opf",
+    "opfTitles": [
+      "Alice's Adventures in Wonderland"
+    ],
+    "languages": [
+      "fr"
+    ]
+  },
+  "retainedFailures": [
+    "Gutenberg本次GET仍503维护，未重试",
+    "初版量具假定未知目录404，实际302→301→200 HTML，由正式XML解析拒绝；保留formal-contract.json的passed:false"
+  ],
+  "notVerified": [
+    "Basic认证/受认证部署",
+    "真实第三方源故障恢复",
+    "Mansou与Audiobookshelf"
+  ]
+}

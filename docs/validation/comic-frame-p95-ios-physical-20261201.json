@@ -1,0 +1,429 @@
+{
+  "date": "2026-12-01",
+  "status": "comic_phone_profile_frame_p95_controlled_acceptance_passed",
+  "scope": "iPhone12竖屏单页LTR自制5页CBZ，Mesh/Shader各新进程、每组第1/2页交替30次原生触摸；60Hz下build/raster P95通过。Shader长帧保留，不扩大为所有布局/格式/设备或无卡顿，C不勾完",
+  "evidenceRoot": "/private/tmp/fbooks-comic-frames-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "package": "/private/tmp/fbooks-comic-frames-ios-physical-20261201/FbooksComicFramesProfile.app",
+    "mode": "Profile",
+    "entry": "tool/probe_comic_reading_frames.dart",
+    "normalStartup": "观察入口调用正式lib/main.dart，所有阅读/进度/贴图/渲染仍为正式产品路径，不注入按钮/翻页/位置回调",
+    "observerFlag": "--dart-define=FBOOKS_COMIC_FRAME_PROBE=true",
+    "host": "复用独立通配签名/独立钥匙串/私有空分享队列/移除部署分享扩展，未访问原App Group，不计分享/发布；只在临时AppDelegate添加bundle/pid/热状态/省电/前台只读通道，冻结后恢复临时宿主原文件，未改仓库iOS工程。",
+    "nativeProbeSource": "/private/tmp/fbooks-comic-frames-ios-physical-20261201/AppDelegate-profile.swift",
+    "nativeReadOnlyChannel": "fbooks.acceptance/comicFrames: state → bundle,pid,thermalState,lowPowerMode,applicationState,maximumFramesPerSecond",
+    "buildCommand": "flutter --no-version-check build ios --profile --no-pub --no-codesign -t tool/probe_comic_reading_frames.dart --dart-define=FBOOKS_COMIC_FRAME_PROBE=true",
+    "audits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 503,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ],
+    "productChangesThisRound": "仅新增tool/probe_comic_reading_frames.dart；lib/third_party沿用上一轮5395项通过的边缘修复版本，无额外产品修改。"
+  },
+  "verificationPlan": {
+    "rules": "复用epub_reading_performance_metrics.dart按引擎帧号/刷新率核对应与P95计算；6项直接回归覆盖缺失/重复/乱序/预算等，静态通过。正式产品仍为上一轮5395项基线，本轮只增加诊断入口不重复全量。",
+    "realContract": "Flutter真实FrameTiming/Profile VM只读扩展、临时原生身份/热状态通道、WDA真实W3C触摸；书库state及同进程重复start均实际拒绝。成功两组没有缺帧或吞错误。",
+    "notVerified": [
+      "其他漫画/分辨率/超大图片/双页/RTL/纵向/双书布局",
+      "横屏/平板/Android/其他物理设备",
+      "Release帧耗时等价性/无观察器扰动基线",
+      "首次开书/系统或GPU全冷缓存/长期热负载/真实人手手感",
+      "Shader31长帧的根因/无卡顿",
+      "原应用私有库逐字节比较/分享/发布"
+    ]
+  },
+  "protocol": {
+    "version": 1,
+    "perRendererNewProcess": true,
+    "inputs": 30,
+    "sequence": "第1→2→1页交替15轮，含每个新进程首次拖动，不用自动预热替代",
+    "bodyCoordinates": {
+      "forward": [
+        [
+          320,
+          420
+        ],
+        [
+          60,
+          420
+        ]
+      ],
+      "reverse": [
+        [
+          60,
+          420
+        ],
+        [
+          320,
+          420
+        ]
+      ]
+    },
+    "moveMs": 350,
+    "settleMs": 450,
+    "positionProofDeadlineMs": 4000,
+    "groupDeadlineMs": 148000,
+    "timingDrainDeadlineMs": 2000,
+    "noScreenshotsDuringWindow": true,
+    "thermalBoundary": "每组开始/结束原生thermalState均0、低电量false、前台0；未声称连续温度采样。外部每次输入仍核准确前台包及未锁屏。",
+    "frameDefinition": "从start到stop实际persistent frame callback登记引擎frameNumber/实际display.refreshRate，按真实timings对应，批量迟到通过控制帧排空；控制帧/窗口外timings保留但不进入登记集合，缺失/重复拒收，不降低分母。",
+    "rendererProof": "真实组件树首次活跃CustomPaint分别为CurlPainter/CurlShaderPainter，不仅以设置选项判断；观察树开销原样计入，不从帧耗时中扣除。",
+    "p95Rule": "各刷新率组分别nearest-rank P95 build/raster <=1000000/Hz，不相加；独立Python从原始timings再次复算。",
+    "comparisonLimit": "两组输入和初始正文RGB一致，但顺序为Mesh后Shader；不是随机交叉因果收益比较，不计算性能收益百分比。"
+  },
+  "fixture": {
+    "name": "ALPHA.cbz",
+    "bytes": 38561,
+    "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+    "pages": 5,
+    "measuredPages": [
+      1,
+      2
+    ],
+    "managedSourceExact": true
+  },
+  "groups": [
+    {
+      "renderer": "mesh",
+      "pid": 1395,
+      "frameCount": 1899,
+      "independentMetricsExact": true,
+      "nativeTouchSequenceValid": true,
+      "all30PositionsVerified": true,
+      "observerUs": 4799,
+      "sceneUs": 43526771,
+      "metrics": {
+        "refreshRateHz": 60,
+        "frameBudgetUs": 16666.666666666668,
+        "frameCount": 1899,
+        "buildP95Us": 5201,
+        "rasterP95Us": 693,
+        "buildMaxUs": 12776,
+        "rasterMaxUs": 955,
+        "buildOverBudgetCount": 0,
+        "rasterOverBudgetCount": 0,
+        "buildOverBudgetFraction": 0,
+        "rasterOverBudgetFraction": 0,
+        "buildP95Passed": true,
+        "rasterP95Passed": true
+      },
+      "allOverBudgetFrames": [],
+      "thermalBefore": 0,
+      "thermalAfter": 0
+    },
+    {
+      "renderer": "shader",
+      "pid": 1398,
+      "frameCount": 1889,
+      "independentMetricsExact": true,
+      "nativeTouchSequenceValid": true,
+      "all30PositionsVerified": true,
+      "observerUs": 7686,
+      "sceneUs": 43011677,
+      "metrics": {
+        "refreshRateHz": 60,
+        "frameBudgetUs": 16666.666666666668,
+        "frameCount": 1889,
+        "buildP95Us": 1239,
+        "rasterP95Us": 13694,
+        "buildMaxUs": 6015,
+        "rasterMaxUs": 175317,
+        "buildOverBudgetCount": 0,
+        "rasterOverBudgetCount": 31,
+        "buildOverBudgetFraction": 0,
+        "rasterOverBudgetFraction": 0.01641079936474325,
+        "buildP95Passed": true,
+        "rasterP95Passed": true
+      },
+      "allOverBudgetFrames": [
+        {
+          "frame": 107,
+          "buildUs": 459,
+          "rasterUs": 175317
+        },
+        {
+          "frame": 118,
+          "buildUs": 148,
+          "rasterUs": 35353
+        },
+        {
+          "frame": 152,
+          "buildUs": 666,
+          "rasterUs": 16933
+        },
+        {
+          "frame": 154,
+          "buildUs": 474,
+          "rasterUs": 17985
+        },
+        {
+          "frame": 258,
+          "buildUs": 430,
+          "rasterUs": 19880
+        },
+        {
+          "frame": 577,
+          "buildUs": 180,
+          "rasterUs": 17523
+        },
+        {
+          "frame": 578,
+          "buildUs": 71,
+          "rasterUs": 17956
+        },
+        {
+          "frame": 615,
+          "buildUs": 152,
+          "rasterUs": 19208
+        },
+        {
+          "frame": 634,
+          "buildUs": 551,
+          "rasterUs": 19426
+        },
+        {
+          "frame": 995,
+          "buildUs": 171,
+          "rasterUs": 19114
+        },
+        {
+          "frame": 1063,
+          "buildUs": 154,
+          "rasterUs": 17639
+        },
+        {
+          "frame": 1106,
+          "buildUs": 149,
+          "rasterUs": 20819
+        },
+        {
+          "frame": 1145,
+          "buildUs": 436,
+          "rasterUs": 18607
+        },
+        {
+          "frame": 1168,
+          "buildUs": 159,
+          "rasterUs": 16973
+        },
+        {
+          "frame": 1353,
+          "buildUs": 471,
+          "rasterUs": 18401
+        },
+        {
+          "frame": 1355,
+          "buildUs": 140,
+          "rasterUs": 17436
+        },
+        {
+          "frame": 1377,
+          "buildUs": 135,
+          "rasterUs": 17127
+        },
+        {
+          "frame": 1399,
+          "buildUs": 429,
+          "rasterUs": 17735
+        },
+        {
+          "frame": 1503,
+          "buildUs": 129,
+          "rasterUs": 17831
+        },
+        {
+          "frame": 1628,
+          "buildUs": 227,
+          "rasterUs": 17380
+        },
+        {
+          "frame": 1630,
+          "buildUs": 154,
+          "rasterUs": 20519
+        },
+        {
+          "frame": 1649,
+          "buildUs": 475,
+          "rasterUs": 21385
+        },
+        {
+          "frame": 1669,
+          "buildUs": 563,
+          "rasterUs": 19850
+        },
+        {
+          "frame": 1708,
+          "buildUs": 586,
+          "rasterUs": 18087
+        },
+        {
+          "frame": 1728,
+          "buildUs": 648,
+          "rasterUs": 23269
+        },
+        {
+          "frame": 1730,
+          "buildUs": 195,
+          "rasterUs": 19466
+        },
+        {
+          "frame": 1755,
+          "buildUs": 120,
+          "rasterUs": 20508
+        },
+        {
+          "frame": 1757,
+          "buildUs": 99,
+          "rasterUs": 16706
+        },
+        {
+          "frame": 1948,
+          "buildUs": 166,
+          "rasterUs": 16963
+        },
+        {
+          "frame": 1989,
+          "buildUs": 903,
+          "rasterUs": 17428
+        },
+        {
+          "frame": 1991,
+          "buildUs": 457,
+          "rasterUs": 17512
+        }
+      ],
+      "thermalBefore": 0,
+      "thermalAfter": 0
+    }
+  ],
+  "rawProof": {
+    "sameInputBodies": true,
+    "initialBodyRGBExact": true,
+    "steps": [
+      "07-mesh-steps.json",
+      "12-shader-steps.json"
+    ],
+    "rawResults": [
+      "07-mesh-result.json",
+      "12-shader-result.json"
+    ],
+    "all30PositionsPerGroupVerified": true,
+    "totalRegisteredFrames": 3788,
+    "totalNativeGestures": 60,
+    "noPointerCancel": true,
+    "noFrameworkErrors": true,
+    "sameProcessesWithinGroups": true
+  },
+  "longFrames": "Shader31/1889个raster超16.667ms，最大175.317ms；Mesh0个。所有超预算frameNumber/buildUs/rasterUs已列入groups并保留原件；不推断编译/纹理/温度因果，不因P95通过称无卡顿。",
+  "negativeContracts": {
+    "libraryState": "02-vm-library-state.json.error.txt：Exactly one comic reader required，未发翻页",
+    "repeatStart": "13-repeat-start-rejected.json.error.txt：Use a new process for each measured scene，未复用同一进程再测"
+  },
+  "retainedFailures": [
+    {
+      "case": "初始静态分析",
+      "classification": "本轮诊断入口编译错误，已修正",
+      "detail": "误用registerServiceExtension API及一条花括号lint；改用dart:developer.registerExtension，后续最终分析/Profile构建与真实VM契约通过。"
+    },
+    {
+      "case": "控制台发现VM URL",
+      "classification": "量具接续",
+      "detail": "初始console1386被WDA显式Terminate，当前1395运行；console未给URL。按独立包精确mDNS服务找到端口，USB转发后核专有扩展及PID。旧console和mDNS结束状态保留，测量尚未开始，不将其当应用崩溃或启动另一组来覆盖。"
+    },
+    {
+      "case": "WDA收尾",
+      "classification": "主动中断",
+      "detail": "XCTest SIGINT75，非整套XCTest通过；USB及两代VM转发均0。"
+    }
+  ],
+  "validation": {
+    "metricsTests": {
+      "count": 6,
+      "log": "metrics-tests.log",
+      "passed": true
+    },
+    "analyze": {
+      "log": "analyze-final.log",
+      "passed": true
+    },
+    "profileBuildAndSign": "Profile构建/现有证书签副本/codesign --verify --deep --strict通过",
+    "sourceAndFiles": {
+      "managedSourceExact": true,
+      "managedSHA": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "finalProgress": {
+        "publication_id": "8caca004-5b13-481b-b5cc-fab217c49fca",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":0,\"chapter\":null,\"revision\":\"8255a4f6c4e63213d3483c2cbfe8be21053c21324ccbaba58c94ef50f37f52a8\",\"fingerprint\":\"zip-crc32-v1:410987284:15529\"}",
+        "progression": 0.2,
+        "updated_at": 1796107492
+      },
+      "audits": [
+        {
+          "manifest": "product-inputs.json",
+          "count": 503,
+          "allSHAExact": true
+        },
+        {
+          "manifest": "app-manifest.json",
+          "count": 160,
+          "allSHAExact": true
+        }
+      ],
+      "repeatStartRejected": true,
+      "nonReaderStateRejected": true
+    }
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 58668,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 58575,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "meshVMForwardExitCode": 0,
+    "shaderVMForwardExitCode": 0,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeMeaning": "功能完成后主动SIGINT，不称整套XCTest通过",
+    "initialConsoleExitCode": 1,
+    "initialConsoleMeaning": "测量前WDA会话重启独立应用1386→1395，日志明确Terminate:1386；旧console记录signal9，不是被测场景失败",
+    "ownMDNSBrowseExitCode": 143
+  },
+  "imageHandling": "只在窗口外采原生PNG1170×2532，保留原件，进入模型前按ICC有则转sRGB、长边1600/WebP82；Mesh/Shader初始正文RGB裁剪精确。测量窗口无截图。",
+  "skillsAndDocumentationAssessment": "现有静态分析与帧指标/原生守卫流程足够，无需新增技能。新增只读Profile观察入口并补清单/路线图/架构使用边界；记录精确包mDNS及WDA重启控制台进程的经验，不将实验室或选项通过替代正式组件实际分支。",
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-comic-frames-ios-physical-20261201/evidence-manifest.json",
+    "count": 326,
+    "sha256": "c0428c636f0315facfd4c141a52d8659f7e5d05b2750faf3cf37da77ec77b607",
+    "localOnly": "原生图像及帧/输入原始记录在临时目录；VM临时认证连接信息不列入归档，不承诺临时目录永久保留。"
+  }
+}

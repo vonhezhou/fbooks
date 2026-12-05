@@ -1,0 +1,706 @@
+{
+  "date": "2026-12-01",
+  "status": "not_reproduced_in_scoped_snapshot_widget_and_readonly_physical_pointer_probe",
+  "scope": "定位旧iPhone12首次KF8中心tap未显控件：两真实源章节快照/iOS390×844四项显式80msWidget输入通过；同字节目录样本、MOBI新增/重复前置顺序的正式main只读观察Release真机首次中心tap通过。未取得旧失败的指针轨迹，不声称修复或旧组通过，C保持未完成。",
+  "widgetEvidenceRoot": "/private/tmp/fbooks-kf8-center-diagnostic-20261201",
+  "physicalEvidenceRoot": "/private/tmp/fbooks-kf8-center-ios-physical-20261201",
+  "verificationPlan": {
+    "isolated": "真实PackagedFlowReadingSession解析14章后用既有测试快照接线渲染，iOS/390×844/47顶部34底部安全区；两源×两个原失败坐标，按实际事件断言Down0/Up80000µs并核命中路径/工具栏",
+    "real": "独立bundle/main只读包装，实际Files交接相同804字节MOBI新增/重复和119286字节KF8目录样本，原生tap(195,690)、正式目录正文/关闭、原始指针/生命周期、SQLite与文件SHA",
+    "notExecuted": [
+      "原失败现场的应用内历史指针回溯",
+      "私有ReaderTapRegion _pointers状态读取",
+      "没有观察器的同一进程A/B因果对照",
+      "worker实时I/O/生命周期的Widget证明",
+      "性能/VoiceOver/其他设备/长期压力",
+      "原应用私有库逐字节比较"
+    ],
+    "baseline": "无产品修改，501输入SHA与已通过分析/5399项基线精确，不重复全量"
+  },
+  "widget": {
+    "passedCases": 4,
+    "cases": [
+      {
+        "source": "stripped",
+        "y": 690.0,
+        "events": [
+          {
+            "type": "PointerDownEvent",
+            "pointer": 1,
+            "x": 195.0,
+            "y": 690.0,
+            "buttons": 1,
+            "time": 0
+          },
+          {
+            "type": "PointerUpEvent",
+            "pointer": 1,
+            "x": 195.0,
+            "y": 690.0,
+            "buttons": 0,
+            "time": 80000
+          }
+        ],
+        "hitTypes": [
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderExcludeSemantics",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderStack",
+          "RenderPadding",
+          "RenderStack",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "AutomatedTestWidgetsFlutterBinding"
+        ],
+        "toolbarMatches": 1
+      },
+      {
+        "source": "stripped",
+        "y": 500.0,
+        "events": [
+          {
+            "type": "PointerDownEvent",
+            "pointer": 2,
+            "x": 195.0,
+            "y": 500.0,
+            "buttons": 1,
+            "time": 0
+          },
+          {
+            "type": "PointerUpEvent",
+            "pointer": 2,
+            "x": 195.0,
+            "y": 500.0,
+            "buttons": 0,
+            "time": 80000
+          }
+        ],
+        "hitTypes": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderExcludeSemantics",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderStack",
+          "RenderPadding",
+          "RenderStack",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "AutomatedTestWidgetsFlutterBinding"
+        ],
+        "toolbarMatches": 1
+      },
+      {
+        "source": "full",
+        "y": 690.0,
+        "events": [
+          {
+            "type": "PointerDownEvent",
+            "pointer": 3,
+            "x": 195.0,
+            "y": 690.0,
+            "buttons": 1,
+            "time": 0
+          },
+          {
+            "type": "PointerUpEvent",
+            "pointer": 3,
+            "x": 195.0,
+            "y": 690.0,
+            "buttons": 0,
+            "time": 80000
+          }
+        ],
+        "hitTypes": [
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderExcludeSemantics",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderStack",
+          "RenderPadding",
+          "RenderStack",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "AutomatedTestWidgetsFlutterBinding"
+        ],
+        "toolbarMatches": 1
+      },
+      {
+        "source": "full",
+        "y": 500.0,
+        "events": [
+          {
+            "type": "PointerDownEvent",
+            "pointer": 4,
+            "x": 195.0,
+            "y": 500.0,
+            "buttons": 1,
+            "time": 0
+          },
+          {
+            "type": "PointerUpEvent",
+            "pointer": 4,
+            "x": 195.0,
+            "y": 500.0,
+            "buttons": 0,
+            "time": 80000
+          }
+        ],
+        "hitTypes": [
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderExcludeSemantics",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderStack",
+          "RenderPadding",
+          "RenderStack",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "AutomatedTestWidgetsFlutterBinding"
+        ],
+        "toolbarMatches": 1
+      }
+    ],
+    "boundary": "真实解析结果的章节快照；渲染/ReaderTapRegion实际执行，worker实时I/O与Files时序不由该层证明；临时测试文件生成于test且finally删除，不新增永久镜像测试"
+  },
+  "package": {
+    "path": "/private/tmp/fbooks-kf8-center-ios-physical-20261201/FbooksCenterObserver.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "mode": "Release",
+    "signedFiles": 160,
+    "product501InputsExact": true,
+    "entryWrapper": "observer.dart→未改的package:fbooks/main.dart",
+    "changes": [
+      "运行前校验独立bundle，注册global pointer route和lifecycle观察",
+      "实际事件记录type/pointer/event timestamp/坐标/按钮；额外只读hitTestInView与ReaderTapRegion身份/附着/命中",
+      "Documents定时落盘，3000项上限及dropped显式计数"
+    ],
+    "notUsed": [
+      "Provider override",
+      "点击/翻页/进度回调注入",
+      "窗口重建或取消后兜底",
+      "SDK修改"
+    ],
+    "entryAnalysis": "passed",
+    "hostIdentityMethodChannel": "仅临时宿主，只读Bundle.main.bundleIdentifier，构建finally恢复原AppDelegate",
+    "diagnosticImpact": "观察器增加启动、遍历/命中和落盘开销；本轮没有同进程无观察器对照，不能排除观测影响，不将未复现当修复"
+  },
+  "physical": {
+    "pid": 1790,
+    "totalEvents": 36,
+    "dropped": 0,
+    "baselineEventCount": 26,
+    "baselinePrefixExact": true,
+    "initialKF8CenterTap": {
+      "down": {
+        "hostObservedMicros": 1796127938510764,
+        "kind": "pointer",
+        "type": "PointerDownEvent",
+        "pointer": 5,
+        "view": 0,
+        "eventMicros": 43381106136,
+        "x": 195.0,
+        "y": 690.0,
+        "buttons": 1,
+        "readerRegions": [
+          {
+            "stateId": 983092193,
+            "mounted": true,
+            "renderType": "RenderPointerListener",
+            "attached": true,
+            "freshHitAfterDispatch": true
+          }
+        ],
+        "freshHitTypesAfterDispatch": [
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderExcludeSemantics",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderStack",
+          "RenderPadding",
+          "RenderStack",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderStack",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderStack",
+          "_RenderTheater",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ]
+      },
+      "up": {
+        "hostObservedMicros": 1796127938577714,
+        "kind": "pointer",
+        "type": "PointerUpEvent",
+        "pointer": 5,
+        "view": 0,
+        "eventMicros": 43381164469,
+        "x": 195.0,
+        "y": 690.0,
+        "buttons": 0,
+        "readerRegions": [
+          {
+            "stateId": 983092193,
+            "mounted": true,
+            "renderType": "RenderPointerListener",
+            "attached": true,
+            "freshHitAfterDispatch": true
+          }
+        ],
+        "freshHitTypesAfterDispatch": [
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderExcludeSemantics",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderStack",
+          "RenderPadding",
+          "RenderStack",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderStack",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderStack",
+          "_RenderTheater",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ]
+      },
+      "cancelCount": 0,
+      "eventDurationMicros": 58333,
+      "freshHitReaderRegionCountAfterDownDispatch": 1,
+      "toolbarVisibleAfterTap": true
+    },
+    "lifecycleEvents": [
+      {
+        "hostObservedMicros": 1796127801087042,
+        "kind": "lifecycle",
+        "state": "inactive"
+      },
+      {
+        "hostObservedMicros": 1796127801928154,
+        "kind": "lifecycle",
+        "state": "hidden"
+      },
+      {
+        "hostObservedMicros": 1796127801928161,
+        "kind": "lifecycle",
+        "state": "paused"
+      },
+      {
+        "hostObservedMicros": 1796127876686037,
+        "kind": "lifecycle",
+        "state": "hidden"
+      },
+      {
+        "hostObservedMicros": 1796127876686053,
+        "kind": "lifecycle",
+        "state": "inactive"
+      },
+      {
+        "hostObservedMicros": 1796127877104746,
+        "kind": "lifecycle",
+        "state": "resumed"
+      },
+      {
+        "hostObservedMicros": 1796127884229561,
+        "kind": "lifecycle",
+        "state": "inactive"
+      },
+      {
+        "hostObservedMicros": 1796127885053519,
+        "kind": "lifecycle",
+        "state": "hidden"
+      },
+      {
+        "hostObservedMicros": 1796127885053523,
+        "kind": "lifecycle",
+        "state": "paused"
+      },
+      {
+        "hostObservedMicros": 1796127906840419,
+        "kind": "lifecycle",
+        "state": "hidden"
+      },
+      {
+        "hostObservedMicros": 1796127906840432,
+        "kind": "lifecycle",
+        "state": "inactive"
+      },
+      {
+        "hostObservedMicros": 1796127907289005,
+        "kind": "lifecycle",
+        "state": "resumed"
+      },
+      {
+        "hostObservedMicros": 1796127914447383,
+        "kind": "lifecycle",
+        "state": "inactive"
+      },
+      {
+        "hostObservedMicros": 1796127915270276,
+        "kind": "lifecycle",
+        "state": "hidden"
+      },
+      {
+        "hostObservedMicros": 1796127915270282,
+        "kind": "lifecycle",
+        "state": "paused"
+      },
+      {
+        "hostObservedMicros": 1796127936568455,
+        "kind": "lifecycle",
+        "state": "hidden"
+      },
+      {
+        "hostObservedMicros": 1796127936568465,
+        "kind": "lifecycle",
+        "state": "inactive"
+      },
+      {
+        "hostObservedMicros": 1796127937018144,
+        "kind": "lifecycle",
+        "state": "resumed"
+      }
+    ],
+    "sameControlMobiAddedAndRepeated": true,
+    "finalPublicationCount": 2,
+    "conclusion": "带观察包同字节源/同Files顺序首次中心tap未复现；存在真实完整短按和阅读区命中，不据此修复或撤销旧失败",
+    "hitBoundary": "freshHitAfterDispatch是派发后的额外只读hitTest，不称原始派发路径或私有_pointers状态"
+  },
+  "assets": {
+    "twoOriginalSourcesExact": true,
+    "managedFiles": [
+      {
+        "source": "01-physical-mobi6.mobi",
+        "sha256": "a99559bc723853f3858f163c1bcec875ce22a73f8fc692c34199b8a2ec2c5158"
+      },
+      {
+        "source": "02-stripped-kf8.azw3",
+        "sha256": "79081fced6ab90adcf0c3294980774dcf073c74437680f85a74f19f5a24ab9ef"
+      }
+    ],
+    "noFrameworkErrorsInArchivedLog": true
+  },
+  "retainedFailures": [
+    {
+      "case": "初始真实worker UI接线四项及预读后四项",
+      "classification": "本轮量具页面就绪前置失败",
+      "result": "两轮pumpAndSettle在输入前超时，没有点击事件；真实worker/Future接线未推进到可交互页面，未采集其完整待就绪状态，不外推为产品问题。采用仓库既有真实章节快照方式后四项可交互，不增大超时。"
+    },
+    {
+      "case": "平台override收尾四项",
+      "classification": "本轮量具清理时机错误",
+      "result": "四项实际已显工具栏，但框架检查时debugDefaultTargetPlatformOverride未恢复；改在finally内恢复，保留失败日志。"
+    },
+    {
+      "case": "最初四项绿色观察时间戳",
+      "classification": "证据资格不足",
+      "result": "pump80ms时TestGesture默认Down/Up事件时间戳都是0，旧观察另存zero-timestamp-observations；显式Up80ms并断言后四项再通过，不把fake时钟泵帧等同事件时长。"
+    },
+    {
+      "case": "原始事件汇总",
+      "classification": "本轮量具变量遮蔽错误",
+      "result": "trace数据变量命名all遮蔽Python内置all()，TypeError；改名后仅重读原事件，不重发动作。"
+    },
+    {
+      "case": "旧1728进程中心输入",
+      "classification": "旧问题原因未定",
+      "result": "本轮1790实际Down/Up58333µs、无Cancel和额外命中/工具栏通过；没有旧现场指针或同进程因果对照，旧失败保留。"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 49160,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 49143,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "主动SIGINT结束本轮XCTest"
+  },
+  "documentationAndSkillAssessment": "补齐清单/roadmap/architecture的诊断边界与事件时间戳经验；旧报告追加后续链接，无需新增技能",
+  "evidenceImagePolicy": "本轮只生成本地优化截图留证，判断使用原生树、实际指针和数据库；未向模型重复上传截图"
+}

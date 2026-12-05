@@ -1,0 +1,225 @@
+{
+  "date": "2026-11-28",
+  "scope": "独立iPad真实Mansou完成任务EPUB导入、HTTP拒绝续读及来源创建时间修复",
+  "result": "真实导入与网络拒绝本地续读受控通过；发现并修复已有来源创建时间覆盖缺陷",
+  "verificationPlan": {
+    "unit": "内存SQLite新增两条业务回归：编辑来源和向已有来源连续保存书籍均保留创建时间；原实现两条失败，修复后持久化/Mansou73项通过。",
+    "realContract": "复用现有完成任务8557a1a7…的两章EPUB导出，不新建/控制/删除服务器任务；正式客户端原生导入及准确字节验证。HTTP请求协议未变，不重复故障分支真实验证。",
+    "native": "正式设置/下载任务/导入/详情/阅读/目录/下一页，新PID在主isolateHTTP真实拒绝时续读；修复包只补一次相同任务原生导入的整行来源保持和文件字节契约。",
+    "baseline": "flutter analyze无问题，全量5355项通过。",
+    "notVerified": "真实系统无线断网、其他isolate联网、真机/手机、漫画下载、需认证部署、服务器新任务创建/取消、Mansou传输取消/失败恢复UI未计通过。"
+  },
+  "host": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pids": [
+      72385,
+      73812,
+      73954,
+      75715
+    ],
+    "sourceEndpoint": "http://<private-ip-1>:3210/",
+    "taskId": "8557a1a7-2e07-43bc-960e-3dfb9ebfdd2c",
+    "bookId": "6d71a332-bd0d-5a4e-a497-c01871d1a904"
+  },
+  "accepted": [
+    "只读核对现有两份已完成小说任务，先冻结10,251字节EPUB；正式设置筛选准确服务器、下载任务列表按标题/行几何选择凡人修仙传，不操作同页漫画任务。",
+    "原生EPUB导入新增唯一托管副本，SHA256为7303ce75…，与真实服务器参考字节一致。正式详情开始阅读、目录确认两章，选择第二章青牛镇并下一页。",
+    "第二章完整text-range为index1/start871/end871/revision1942-5d54a32d-ee11b213；PID73812启动前HTTP真实SocketException，新进程书库续读完整locator及1988字原生正文SHA保持。",
+    "网络拒绝前后正文裁剪像素完全相同；优化后视觉检查中文、段落和字形可读，原生语义全文不代表同时可见全章。",
+    "原正常包PID73954恢复，本轮副本经正式准确书名确认后删除，原两书/两远程源/既有空本地来源保持；iOS重装容器路径重绑定保留同一托管资产后缀，原EPUB SHA保持。",
+    "发现旧实现每次保存书籍覆盖来源created_at；两条先红回归证明来源编辑和书籍导入均受影响。改为单条SQLite冲突更新忽略created_at，书籍仓储在原事务内复用来源仓储；不改schema，不猜测回填历史时间。",
+    "修复包PID75715安装后已有来源时间保持，再从正式入口导入同一真实两章EPUB；整条来源行与修复前当前基线完全一致，文件10,251字节及SHA一致。随后正式删除测试副本，完整原进度与来源记录保持，SQLite quick_check为ok，无.part残留。",
+    "小说下载任务前后完整JSON一致，320小说源id/name/enabled/favorite与订阅保持；quality.checkedAt随只读观察改变，原始快照保留，不宣称服务端全部字节不变。"
+  ],
+  "versionBoundary": {
+    "offlineNative": "旧5353项版本完成的离线正文/locator/像素验收。",
+    "fixedNative": "当前5355项版本仅两处持久化源码变化，另补完整来源行保持与字节一致的原生导入。",
+    "notClaimed": "未把旧离线二进制冒充修复包重新执行的离线组。",
+    "fixedArtifacts": {
+      "Runner": "a0bf509f90e8b2208840cb3fcde1035fe078f0b841374dee7166d10ddb68aae7",
+      "Runner.debug.dylib": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7",
+      "Frameworks/App.framework/flutter_assets/kernel_blob.bin": "dd6c430fc5dc97f8a73e00b40d197094959d736e4d8706ec92aa654e103821c3"
+    },
+    "changedProducts": [
+      "lib/data/persistence/drift_library_source_repository.dart",
+      "lib/data/persistence/drift_publication_repository.dart"
+    ]
+  },
+  "originalSourceFailure": {
+    "classification": "已有产品持久化缺陷，已修复",
+    "beforeCreatedAt": 1795792721,
+    "afterOldImportCreatedAt": 1795841089,
+    "fixedKeepsCurrentCreatedAt": 1795841089,
+    "historyPolicy": "原失败保留；修复只阻止未来覆盖，不猜测历史正确时间或写回旧数据库。"
+  },
+  "failures": [
+    {
+      "classification": "业务回归预期失败",
+      "cases": [
+        "editing a source retains its original creation time",
+        "importing books retains the existing source creation time"
+      ],
+      "before": "固定2020创建时间被替换为当前时间，两条失败。",
+      "after": "两条及73项相关、静态和全量5355通过。"
+    },
+    {
+      "classification": "量具服务器整JSON相等假设",
+      "case": "来源快照因quality.checkedAt更新不相等",
+      "resolution": "保留原快照，准确核对320个来源核心配置与订阅，下载任务完整JSON仍相同。"
+    },
+    {
+      "classification": "既有iOS容器迁移边界",
+      "case": "重装后原EPUB托管资产绝对路径变化",
+      "resolution": "只接受相同资产ID/托管后缀且字节SHA相同的恢复，其他原表逐项相等；不是创建重复书籍。"
+    }
+  ],
+  "cleanup": {
+    "originalTablesEqualExceptRebasedAssetLocation": true,
+    "assetRebase": [
+      {
+        "assetId": "650f6cfe-a472-4a02-b9de-53739777fd60",
+        "sameManagedSuffix": true,
+        "sha256": "b02a11e7d7f06da81138d8b60d4ae356c066d0857226db9b5e7ada0acedc2f3f"
+      }
+    ],
+    "sourceCompleteRowUnchangedAfterFixedImport": true,
+    "sourceCreatedAt": 1795841089,
+    "originalProgressRowsEqual": true,
+    "books": 2,
+    "remoteSources": 2,
+    "localSources": 1,
+    "testManagedFileRemoved": true,
+    "noPartFiles": true,
+    "quickCheck": "ok",
+    "ownWdaSessionDeleted": true,
+    "ownWdaRunnerInterrupted": 68392,
+    "onlyOwnIpadShutdown": true
+  },
+  "serverPreservation": {
+    "downloadsExactlyEqual": true,
+    "novelSourcesCoreFieldsEqual": true,
+    "novelSourceCount": 320,
+    "subscriptionsEqual": true,
+    "healthBoundary": "quality.checkedAt观测时间随读取更新，保留原始快照，不宣称全部服务端JSON逐字节一致。"
+  },
+  "visual": {
+    "bodyPixelsEqual": true,
+    "crop": [
+      80,
+      180,
+      1560,
+      2230
+    ],
+    "originalPixels": [
+      1640,
+      2360
+    ],
+    "originalBytes": 693207,
+    "optimizedPixels": [
+      1112,
+      1600
+    ],
+    "optimizedBytes": 205074
+  },
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-offline-ipad-20261128",
+  "serverPreflightDirectory": "/private/tmp/fbooks-mansou-download-preflight-20261128",
+  "manifest": [
+    {
+      "file": "reference.epub",
+      "bytes": 10251,
+      "sha256": "7303ce757750bd7829bddde99ea55c00653f077e498fff1c1d6e99f748cea11b"
+    },
+    {
+      "file": "reference.json",
+      "bytes": 617,
+      "sha256": "760d6d284c78e61652e07e4dc93fca398f8a1a189e38303c6cf060efd83d8278"
+    },
+    {
+      "file": "06-import-integrity.json",
+      "bytes": 1007,
+      "sha256": "9146c3f9f817c3b536e4bfc5138b9d1fdf393abfbe0b8bdf60d0c1c8081aa3d5"
+    },
+    {
+      "file": "14-baseline-contract.json",
+      "bytes": 554,
+      "sha256": "59e895d16155973965b09ff48236d0e1dd5b8aec0a317cdc5a256e985597131f"
+    },
+    {
+      "file": "15-offline-artifacts.json",
+      "bytes": 303,
+      "sha256": "6fc009ae3749322a9aff1f0a29c7ee99cdf9223ffa7b9a87adb69f0c69e7bf22"
+    },
+    {
+      "file": "16-network-proof.json",
+      "bytes": 276,
+      "sha256": "97f2ebb5ee5cf2ab36ae7266ca65d28634ef53d46b14548a80c0fcd9c3c57b5c"
+    },
+    {
+      "file": "18-offline-contract.json",
+      "bytes": 635,
+      "sha256": "f9cda5c8f000b10e47b51c16b3b14bd862c58944348b117d328812bfa7f7fcd5"
+    },
+    {
+      "file": "19-visual-contract.json",
+      "bytes": 230,
+      "sha256": "218b35ae895600da18fbd7861099659edf706e68f9d80db5300c2ea1400b9e9b"
+    },
+    {
+      "file": "23-original-db-differences.json",
+      "bytes": 5191,
+      "sha256": "b14e310b8ff8382d13c9c5b8ae8851d2f2b26354adea0142c1d27b90336b5eb0"
+    },
+    {
+      "file": "24-source-before-fixed.json",
+      "bytes": 169,
+      "sha256": "902589f046a799e7de7b01f06435d4cf7cc8781f275b63dc68e9712f4990597a"
+    },
+    {
+      "file": "25-fixed-artifacts.json",
+      "bytes": 303,
+      "sha256": "60ae6bac92f021aa9e7a4d4ec7a16d27e12ee9937182679ab4897933b275b7b9"
+    },
+    {
+      "file": "25-fixed-source-provenance.json",
+      "bytes": 64517,
+      "sha256": "dd778347b43fde5fe21783cff594596df1b706cdd7da846ef6e3e00dfeb8e1ee"
+    },
+    {
+      "file": "30-fixed-import-contract.json",
+      "bytes": 1000,
+      "sha256": "a6ff6b14a78e5a7403985a999792740f78b43c6afe6e24fe3d18cca005664e77"
+    },
+    {
+      "file": "34-final-state-contract.json",
+      "bytes": 528,
+      "sha256": "9063d7b3ffd135656d2fab7a4e9777f6fbe80ba2c5fe93851d0e719414e94ce8"
+    },
+    {
+      "file": "source-created-at-red.log",
+      "bytes": 2427,
+      "sha256": "6585bd98a4df3491a070a0e6de3df758319e5df902fb27df9f2bac843781b0e7"
+    },
+    {
+      "file": "source-created-at-green.log",
+      "bytes": 17765,
+      "sha256": "b86d223d1dccabc1672c9a38183345ec3fc9278a9c258edea9bf73f594dec420"
+    },
+    {
+      "file": "source-created-at-analyze.log",
+      "bytes": 96,
+      "sha256": "533a1cca14bd2b9ce15ecb6df13bb109ef470be75b8cf08372a52cec5a94ed5e"
+    },
+    {
+      "file": "source-created-at-full.log",
+      "bytes": 1330373,
+      "sha256": "b63c16d04647fd5e1308df47a256f886fa580b7d69afe00dce9d1e8e04381f67"
+    }
+  ],
+  "knowledgeReview": "无需新增技能。复用Dart单测/静态分析与原生驱动；架构文档补来源创建时间保存契约，清单/roadmap补真实下载与离线边界。旧时间覆盖及新源码版本明确保留，服务器质量观测不误作配置变化。",
+  "finalArchive": {
+    "archive": "/private/tmp/fbooks-mansou-offline-ipad-20261128/final-ipad-state.tar",
+    "bytes": 1075200,
+    "sha256": "dad37bdb4ec671d855f150b015fba42068003584ea70cd1385129c279e1b5187"
+  }
+}

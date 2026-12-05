@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-01",
+  "status": "controlled_metadata_and_collection_physical_acceptance_passed",
+  "scope": "iPhone12独立Release正式main：两TXT原生导入、元数据拼音逐键候选/取消/四星保存、中文书单批量两成员、新PID归属恢复、删除取消/确认、恢复来源元数据；C整项不勾完",
+  "evidenceRoot": "/private/tmp/fbooks-library-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "displayName": "Fbooks Comic Physical",
+    "package": "/private/tmp/fbooks-opds-images-ios-physical-20261201/FbooksOpdsImagesPhysicalAcceptance.app",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "finalInputAudit": {
+      "inputs": 501,
+      "appFiles": 160,
+      "allExact": true
+    },
+    "codeChanged": false,
+    "packageBoundary": "既有独立钥匙串、私有空分享队列、移除部署分享扩展；不访问原App Group，不计分享或发布验收"
+  },
+  "verificationPlan": {
+    "unitRules": "沿用已有元数据冲突、SQLite故障、书单事务/失败草稿保留测试；collection_membership_manager_test.dart覆盖第二成员插入失败回滚及删除失败重试需重新确认。本轮无产品改动，不重跑已有5390项基线，不注入真实设备数据库故障",
+    "physical": "真实Files多选两TXT并打开，正式详情编辑与书单Tab；每步OS输入前核独立前台/未锁屏，原生树/SQLite与优化截图交叉验证；中文仅逐键拼音和候选点击，无Unicode/Controller注入",
+    "notVerified": [
+      "Android真机中文输入法",
+      "平板实机",
+      "真机SQLite故障/重试（已有本地故障回归，不扩大真实故障矩阵）",
+      "原应用私有库逐字节比较",
+      "完整偏好plist恢复",
+      "VoiceOver/帧性能/分享/发布签名"
+    ]
+  },
+  "nativeInput": {
+    "initialKeyboard": "English，Next keyboard=简体拼音",
+    "switch": "实际点击Next keyboard切到拼音，中文候选与下一键盘English原生树确认",
+    "authorDraft": {
+      "keys": "zuozhe",
+      "composition": "zuo zhe",
+      "candidate": "作者, 工作的作，记者的者",
+      "selectedValue": "作者",
+      "trace": "12-key-trace.json",
+      "stages": [
+        "12-pinyin-composition.xml",
+        "13-chinese-draft"
+      ]
+    },
+    "authorSaved": {
+      "keys": "zuozhe",
+      "trace": "15-save-composition.json",
+      "overrides": {
+        "authors": [
+          "作者"
+        ],
+        "rating": 4
+      }
+    },
+    "collectionName": {
+      "keys": "yuedu",
+      "composition": "yue du",
+      "candidate": "阅读, 阅读的阅，阅读的读",
+      "selectedValue": "阅读",
+      "trace": "19-collection-composition.json",
+      "stages": [
+        "19-collection-composition.xml",
+        "20-chinese-name"
+      ]
+    },
+    "keyboardReturn": "选择中文书单名后实际点击Next keyboard返回English；未另抓键盘切换后快照，不扩充为系统设置恢复证明"
+  },
+  "accepted": {
+    "import": "系统选择器实际多选ALPHA与BETA，打开后新增2/重复0/不支持0，空库起步",
+    "draftCancellation": "中文候选提交到作者字段后取消，七张业务表与导入后完全相同",
+    "metadataSave": "ALPHA中文作者覆盖值及rating4准确，BETA完整行不变",
+    "collectionCreate": {
+      "collection": {
+        "id": "e2230a1d-e150-4d8d-af12-5e741b166033",
+        "name": "阅读",
+        "kind": "custom",
+        "description": null,
+        "cover_uri": null,
+        "created_at": 1796099350,
+        "updated_at": 1796099350
+      },
+      "members": [
+        {
+          "collection_id": "e2230a1d-e150-4d8d-af12-5e741b166033",
+          "publication_id": "a365b1a3-6407-4bea-a923-6e6cf00c9880",
+          "created_at": 1796099350
+        },
+        {
+          "collection_id": "e2230a1d-e150-4d8d-af12-5e741b166033",
+          "publication_id": "8df449bf-7014-48fa-a50e-d03246ef0176",
+          "created_at": 1796099350
+        }
+      ]
+    },
+    "coldResume": {
+      "oldPID": 1221,
+      "newPID": 1225,
+      "allSevenTablesExact": true
+    },
+    "coldVisibleMembers": "25-cold-members实际重开阅读书单，ALPHA/BETA与2本书标签可见；只验证归属，不拿动画中位移截图断言像素保持",
+    "coldVisibleMetadata": "30-cold-metadata-editor作者字段精确读回作者；评分1..4.value=1、5未选，优化OS截图四颗实星通过",
+    "deleteCancellation": "27-delete-confirm实际显示将移除阅读但书籍保留；取消后七表完整不变",
+    "deleteConfirmation": "同正式入口重新请求确认，删除后书单/成员均0，两书/资产完整保持",
+    "restoreSource": {
+      "allBusinessRowsExactExceptPublicationUpdatedAt": true,
+      "zeroTestCollections": true,
+      "bothSourceMetadataRestored": true
+    },
+    "files": {
+      "managed": [
+        {
+          "title": "BETA",
+          "sha256": "4bd473c7886c12a644df8a3719e50643c3b857822acd7006bbe29413109dfcd6",
+          "bytes": 72
+        },
+        {
+          "title": "ALPHA",
+          "sha256": "8d1020308c3eb3c716ade24ffbe70516e0c6012136612c99eeb79982121a9125",
+          "bytes": 73
+        }
+      ],
+      "bothSourcesExact": true
+    }
+  },
+  "retainedHarnessObservations": [
+    {
+      "stage": "05/06/07",
+      "classification": "首次坐标点击ALPHA书籍操作未出现菜单，真实原因未定；原生树与优化OS截图均保留，不声称产品故障或输入到达；随后只接续该入口的明确原生元素click，菜单出现后正常推进。未改产品或延长截止。"
+    },
+    {
+      "stage": "cleanup",
+      "classification": "模板lastPID原占位0已在操作前改为动态读取真实前台PID；终止始终精确独立bundle。"
+    }
+  ],
+  "imageOptimization": {
+    "method": "原生PNG保留，本地长边1600/WebP82后才查看；有ICC则转sRGB，逐阶段image-metrics.json记录实际像素/字节",
+    "example": {
+      "source": "iPhone WDA原生截图，上传前本地处理",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 869497,
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewBytes": 26008,
+      "iccConverted": false
+    }
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 37766,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 37757,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeClassification": "主动SIGINT收尾，TEST EXECUTE INTERRUPTED；诊断保留，不称整套XCTest通过"
+  },
+  "skillsAndDocumentationAssessment": "本轮纯真机验收，现有原生驱动/归档能力足够，无需新增或更新技能。只同步验收报告、清单和路线图；仍保留Android/平板真机与故障边界。"
+}

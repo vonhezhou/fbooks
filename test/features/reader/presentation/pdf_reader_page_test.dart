@@ -27,6 +27,84 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  testWidgets('PDF page input survives keyboard resize during navigation', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetViewInsets);
+    final directory = await tester.runAsync(
+      () => Directory.systemTemp.createTemp('fbooks-pdf-navigation-'),
+    );
+    final file = File('${directory!.path}/book.pdf');
+    await tester.runAsync(() => file.writeAsBytes([1]));
+    final previousEngine = PdfrxEntryFunctions.instance;
+    final previousCache = Pdfrx.cacheDirectoryPath;
+    PdfrxEntryFunctions.instance = _NavigationPdfEngine();
+    Pdfrx.cacheDirectoryPath = directory.path;
+    addTearDown(() async {
+      PdfrxEntryFunctions.instance = previousEngine;
+      Pdfrx.cacheDirectoryPath = previousCache;
+      await directory.delete(recursive: true);
+    });
+    final progress = _ProgressRepository();
+    await tester.pumpWidget(
+      _app(
+        _PublicationRepository(
+          _publication(
+            assets: [
+              PublicationAsset(
+                id: 'asset',
+                publicationId: 'pdf',
+                kind: PublicationAssetKind.localFile,
+                location: file.uri,
+              ),
+            ],
+          ),
+        ),
+        progressRepository: progress,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(200, 400));
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+    final input = find.byKey(const Key('reader-page-input'));
+    expect(input.hitTestable(), findsOneWidget);
+    await tester.showKeyboard(input);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+    await tester.enterText(input, '9');
+    expect(tester.widget<TextField>(input).controller!.text, '9');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump(const Duration(milliseconds: 32));
+    tester.view.viewInsets = const FakeViewPadding();
+    await tester.pumpAndSettle();
+    final viewer = tester.widget<PdfViewer>(find.byType(PdfViewer));
+    expect(viewer.controller!.pageNumber, 9);
+    expect(tester.widget<TextField>(input).controller!.text, '9');
+    // 旧动画结束时不能清掉后发请求的目标。
+    await tester.showKeyboard(input);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+    await tester.enterText(input, '3');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump(const Duration(milliseconds: 32));
+    await tester.enterText(input, '5');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump(const Duration(milliseconds: 32));
+    tester.view.viewInsets = const FakeViewPadding();
+    await tester.pumpAndSettle();
+    expect(viewer.controller!.pageNumber, 5);
+    expect(tester.widget<TextField>(input).controller!.text, '5');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    expect((progress.saved.last.locator as PdfPageLocator).pageNumber, 5);
+    expect(tester.takeException(), isNull);
+  });
+
   test('explicit PDF navigation can select the last fully visible page in a wide window', () {
     const viewport = Rect.fromLTRB(905.8, 0, 1960, 736);
     const pages = [
@@ -468,4 +546,90 @@ class _PdfPreferencesRepository implements PdfReadingPreferencesRepository {
     if (fail) throw StateError('Storage unavailable');
     preferences = value;
   }
+}
+
+class _NavigationPdfEngine extends _PendingPdfEngine {
+  @override
+  Future<PdfDocument> openFile(
+    String filePath, {
+    PdfPasswordProvider? passwordProvider,
+    bool firstAttemptByEmptyPassword = true,
+    bool useProgressiveLoading = false,
+  }) async => _NavigationDocument();
+}
+
+class _NavigationDocument extends PdfDocument {
+  _NavigationDocument() : super(sourceName: 'memory:navigation');
+  @override
+  late final List<PdfPage> pages = [
+    for (var i = 1; i <= 9; i++) _NavigationPage(this, i),
+  ];
+  @override
+  PdfPermissions? get permissions => null;
+  @override
+  bool get isEncrypted => false;
+  @override
+  Stream<PdfDocumentEvent> get events => const Stream.empty();
+  @override
+  Future<void> dispose() async {}
+  @override
+  Future<void> loadPagesProgressively<T>({
+    PdfPageLoadingCallback<T>? onPageLoadProgress,
+    T? data,
+    Duration loadUnitDuration = const Duration(milliseconds: 250),
+  }) async {}
+  @override
+  Future<List<PdfOutlineNode>> loadOutline() async => [];
+  @override
+  bool isIdenticalDocumentHandle(Object? other) => identical(this, other);
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _NavigationPage extends Fake implements PdfPage {
+  _NavigationPage(this.document, this.pageNumber);
+  @override
+  final PdfDocument document;
+  @override
+  final int pageNumber;
+  @override
+  double get width => 612;
+  @override
+  double get height => 792;
+  @override
+  PdfPageRotation get rotation => PdfPageRotation.none;
+  @override
+  bool get isLoaded => true;
+  @override
+  Future<PdfPageRawText?> loadText() async => null;
+  @override
+  Future<List<PdfLink>> loadLinks({
+    bool compact = false,
+    bool enableAutoLinkDetection = true,
+  }) async => [];
+  @override
+  PdfPageRenderCancellationToken createCancellationToken() =>
+      _NavigationToken();
+  @override
+  Future<PdfImage?> render({
+    int x = 0,
+    int y = 0,
+    int? width,
+    int? height,
+    double? fullWidth,
+    double? fullHeight,
+    int? backgroundColor,
+    PdfPageRotation? rotationOverride,
+    PdfAnnotationRenderingMode annotationRenderingMode =
+        PdfAnnotationRenderingMode.annotationAndForms,
+    int flags = PdfPageRenderFlags.none,
+    PdfPageRenderCancellationToken? cancellationToken,
+  }) async => null;
+}
+
+class _NavigationToken implements PdfPageRenderCancellationToken {
+  @override
+  bool isCanceled = false;
+  @override
+  void cancel() => isCanceled = true;
 }

@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-29",
+  "scope": "default 2GiB Wi-Fi chunked boundary and header-only rejection fix",
+  "problem": "Early reply on an unconsumed request allowed Dart HTTP automatic drain to wait for the whole declared body before writing the rejection response.",
+  "fix": "Early-reply helper subscribes to/discards unused body before writing and cancels that subscription after the nonpersistent response closes; normal receiver replies reuse their existing body subscription.",
+  "sourceInputs": {
+    "count": 417,
+    "file": "product-inputs.json",
+    "changesFromPrevious417": [
+      {
+        "path": "lib/data/import/local_wifi_transfer.dart",
+        "oldSha256": "e29fedfde15209321d2b14ef6c7ee8fb3aa47adf83b11526fc3ba26182f13da0",
+        "newSha256": "73f93854eb3d4c1f5d2b5f563d4d21b0929a89e9e4d9cd7a7dcaa393d3b3d511"
+      }
+    ],
+    "oldSource": "local_wifi_transfer-old.dart",
+    "fixedSource": "local_wifi_transfer-fixed.dart"
+  },
+  "contract": {
+    "maximumFileBytes": 2147483648,
+    "payloadBytes": 2147483648,
+    "chunkBytes": 1048576,
+    "chunkCount": 2048,
+    "transport": "real HTTP chunked, Content-Length absent",
+    "sha256": "6a8f673cd82dde306c92c12770918651aac04b2129469a5b3c0170281f40d229",
+    "referenceSha256": "6a8f673cd82dde306c92c12770918651aac04b2129469a5b3c0170281f40d229",
+    "successStatus": 202,
+    "successBody": {
+      "queued": true
+    },
+    "declaredOversizeBytes": 2147483649,
+    "oversizeStatus": 413,
+    "oversizeBody": {
+      "error": "size"
+    },
+    "oversizeBodyBytesSent": 0,
+    "existingBatchRetainedOnOversize": true,
+    "oversizeCreatedNoPartial": true,
+    "receivedCounterRetained": true,
+    "elapsedMs": 2097,
+    "elapsedInterpretation": "single host loopback observation; no performance threshold",
+    "queueFinished": true,
+    "temporaryDirectoryDeleted": true,
+    "clientClosed": true,
+    "receiverStopped": true
+  },
+  "reference": {
+    "bytes": 2147483648,
+    "chunkBytes": 1048576,
+    "chunks": 2048,
+    "sha256": "6a8f673cd82dde306c92c12770918651aac04b2129469a5b3c0170281f40d229",
+    "freeBytes": 1294336000000,
+    "successTransport": "chunked HTTP payload at default 2GiB limit",
+    "errorTransport": "raw HTTP declared Content-Length=2147483649 rejected before body",
+    "expectedStatusCodes": [
+      202,
+      413
+    ],
+    "expectedInterpretation": "Python hashlib reference from bounded repeated 1MiB pattern; no source file or whole-file memory allocation"
+  },
+  "regression": {
+    "file": "test/data/import/local_wifi_transfer_test.dart",
+    "test": "oversized headers respond before the client sends the body",
+    "red": {
+      "exitCode": 1,
+      "deadlineSeconds": 5,
+      "log": "header-regression-red.log"
+    },
+    "green": {
+      "exitCode": 0,
+      "log": "header-regression-green.log"
+    },
+    "smallLimitBytes": 8,
+    "declaredBytes": 9,
+    "bodyBytesSent": 0,
+    "nextUploadAccepted": true
+  },
+  "validation": {
+    "module": {
+      "passed": 20,
+      "exitCode": 0,
+      "log": "module-tests.log"
+    },
+    "realContract": {
+      "passed": 1,
+      "exitCode": 0,
+      "log": "contract-fixed.log"
+    },
+    "analysis": {
+      "result": "No issues found",
+      "exitCode": 0,
+      "log": "analyze.log"
+    },
+    "full": {
+      "passed": 5381,
+      "exitCode": 0,
+      "log": "full-tests.log"
+    },
+    "format": {
+      "changed": 0,
+      "exitCode": 0,
+      "log": "format.log"
+    }
+  },
+  "retainedFailures": [
+    {
+      "failure": "Initial 2GiB scenario timed out at original30s while waiting for oversize response; response assertion saw empty string during cleanup",
+      "classification": "existing product early-response defect",
+      "evidence": [
+        "contract-initial.log",
+        "wifi_maximum_contract-initial.dart"
+      ],
+      "resolution": "Not counted as a passed2GiB acceptance. Reduced header-only probe and old5s regression reproduced; fixed code later passed same2GiB boundary within unchanged deadline."
+    },
+    {
+      "failure": "Small header-only/one-byte probe still had no response",
+      "classification": "same product automatic body-drain defect",
+      "evidence": [
+        "header-probe.log",
+        "header-probe.json",
+        "sdk-auto-drain.txt"
+      ],
+      "resolution": "Subscribe unused body before response, cancel after closure; normal receiving path explicitly avoids double subscription."
+    }
+  ],
+  "limitations": [
+    "Host loopback HTTP and filesystem only; no mobile native/physical Wi-Fi, AP isolation or network transition",
+    "2GiB payload was streamed with absent Content-Length; error path declared2GiB+1 but sent no body, not an actual2GiB+1 chunked payload",
+    "Generated transport payload not imported as a publication; no publication-reader or database cold-start claim",
+    "Single2097ms descriptive loopback observation; no throughput/RSS or device performance gate"
+  ],
+  "cleanup": {
+    "temporaryDirectoryDeleted": true,
+    "queueFinished": true,
+    "clientClosed": true,
+    "receiverStopped": true,
+    "userLibraryUntouched": true,
+    "devicesUsed": []
+  },
+  "documentationAssessment": "同步架构、路线图与清单；补强HTTP提前响应需先处理请求体订阅的可复用经验，避免用超时增长掩盖协议死等。无需新增技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-wifi-maximum-contract-20261129",
+    "manifest": "manifest.json",
+    "files": 24,
+    "sha256": "a8398bc19c13d493c5fdf35571fc1db3a9926270ff93f23c446bee62183f83cd"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-28",
+  "scope": "独立 iPad 模拟器 OPDS 两时机取消、503失败恢复及主isolate网络拒绝后本地续读",
+  "result": "受控范围通过，平板实机和系统无线断网仍未验证",
+  "verificationPlan": {
+    "mock": "本轮无产品代码修改；503个产品输入文件匹配既有5353项通过版本，沿用35项直接单测、分析及全量结果，不重复运行。",
+    "realContract": "本机HTTP桩只执行headers/body/failure/success四次正式下载请求；验证连接关闭、临时文件清理、失败提示与准确成功字节。",
+    "native": "WDA/XCTest正式配置、输入读回、目录下载、两次取消、失败恢复、清理及不同PID本地EPUB恢复；只操作独立模拟器。",
+    "notVerified": "真实公开服务故障、认证来源、系统无线断网、其他isolate联网、平板实机与真机输入法未验；本轮无新增业务规则，不新增单测。"
+  },
+  "instance": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pids": [
+      69085,
+      70667,
+      71368,
+      71515
+    ],
+    "normalArtifacts": {
+      "Runner": "a0ba17063941adf8429413e3620ce7159cb6187dc56935222597ecb96424e720",
+      "Runner.debug.dylib": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7",
+      "Frameworks/App.framework/flutter_assets/kernel_blob.bin": "a27b5cddc4e952f6db8573ed4dc016d90dbb604e71bf05dbdb47ee640ecce14e"
+    },
+    "productSourceCount": 503,
+    "productSourcesMatch": true
+  },
+  "accepted": [
+    "正式添加唯一iPadCancel20261128本机OPDS来源，URL和名称逐项原生读回；请求无认证信息。",
+    "等待响应头及发送40字节正文后分别原生取消，服务器确认对端断开；正文.part文件删除，两次均未新增书籍。",
+    "本机HTTP503显示“此书源请求失败，可以重试”，切换桩成功后只下载一次1440字节TXT，托管副本与原字节完全一致，详情组合节点显示已下载。",
+    "正式移除唯一测试书及托管副本、唯一测试源后逐表比较原库完全一致，完整旧locator保持；SQLite quick_check为ok且无.part残留。",
+    "正常包PID70667打开原EPUB，临时网络拒绝包PID71368启动前真实HTTP抛SocketException；正式书库重开后完整index4/start/end940 locator及33701字符原生正文SHA保持。",
+    "正常与网络拒绝页正文裁剪像素逐字节一致；优化图已视觉检查，法文重音、斜体及段落布局可读，无框架错误。原生整章语义节点不代表全章同时可见。",
+    "原正常包字节已恢复，PID71515再次正式开书，正文和完整locator一致；原2书/2源与SQLite检查通过。阅读访问时间及视口相关progression可正常更新，不声称恢复前后整库逐字节相同。"
+  ],
+  "cancellation": {
+    "headersSeconds": 0.5048022270202637,
+    "bodySeconds": 0.4885079860687256,
+    "interpretation": "从调用原生取消前到服务器记录连接关闭的单次描述性观测，不宣称普遍性能；固定5秒截止未调整。"
+  },
+  "recoveredBytes": {
+    "id": "af03a385-f3a7-415a-a3b9-95b034b0ea68",
+    "file": "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/3D45D1FC-2192-44AA-814F-87B588273CE0/Library/Application Support/fbooks/library/ab9640de-8d43-411a-8c88-235950ad0d29.txt",
+    "bytes": 1440,
+    "sha256": "303ff7cba0979624aaa8a0b42d3c8506344804998130839583205344085c4e9c"
+  },
+  "offlineBoundary": {
+    "pid": 71368,
+    "boundary": "Dart main-isolate HTTP uses a closed local proxy; simulator radio and host network unchanged",
+    "rejected": true,
+    "error": "SocketException: Connection refused (OS Error: Connection refused, errno = 61), address = 127.0.0.1, port = 55320"
+  },
+  "visual": {
+    "original": {
+      "size": [
+        1640,
+        2360
+      ],
+      "bytes": 459664
+    },
+    "optimized": {
+      "size": [
+        1112,
+        1600
+      ],
+      "bytes": 153536,
+      "file": "/private/tmp/fbooks-ipad-followup-20261128/39-offline-optimized.webp"
+    },
+    "bodyCrop": [
+      80,
+      180,
+      1560,
+      2230
+    ],
+    "bodyPixelsEqual": true
+  },
+  "failures": [
+    {
+      "classification": "环境权限",
+      "case": "沙盒simctl无法访问CoreSimulator服务",
+      "resolution": "授权执行后只读核对并复用专用实例，未归为产品故障。"
+    },
+    {
+      "classification": "量具精确标签假设",
+      "case": "成功下载后等待独立label等于已下载失败",
+      "resolution": "只读真实组合节点和3本书状态，四次请求顺序准确，无重复下载；原失败保留。"
+    },
+    {
+      "classification": "量具资产顺序假设",
+      "case": "将第一条HTTP资产当本地文件，读取/book.txt失败",
+      "resolution": "按file scheme精确选择唯一托管资产，核对1440字节；未重发产品动作。"
+    },
+    {
+      "classification": "量具导航层级假设",
+      "case": "详情返回后仍在目录子页，设置目标未出现",
+      "resolution": "定位守卫停止后续输入，只读确认再返回浏览根页并经实际管理入口清理。"
+    },
+    {
+      "classification": "量具Python依赖",
+      "case": "系统Python未安装Pillow，未执行图像处理",
+      "resolution": "复用已有含Pillow的环境从原截图生成优化副本；未上传原图。"
+    }
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-ipad-followup-20261128",
+  "manifest": [
+    {
+      "file": "14-headers-contract.json",
+      "bytes": 411,
+      "sha256": "48105fa558d1c5123beccc768b72aa5c4354577cf9c7e0ac5076d48803672833"
+    },
+    {
+      "file": "15-body-part.json",
+      "bytes": 277,
+      "sha256": "0cf1054f62a4f7589740e6f2d6595a0387dce6fd38e3d4f82b569b33f445d942"
+    },
+    {
+      "file": "16-body-contract.json",
+      "bytes": 726,
+      "sha256": "e18db302910ccd5267ce29f978b50d94400deda0e891ffacc7049dd248b9606a"
+    },
+    {
+      "file": "17-failure.json",
+      "bytes": 13647,
+      "sha256": "14dfa8af6f612fc0ff3b002a5c4aa2d936897b92fb78e4818547f795b801da1f"
+    },
+    {
+      "file": "18-recovery-observe.json",
+      "bytes": 12686,
+      "sha256": "fb56b0aaa499df58a5ea8794c7452ccb80972e97d85cc95d86b20c403d54cddf"
+    },
+    {
+      "file": "19-recovered-bytes.json",
+      "bytes": 402,
+      "sha256": "fa55a58cef3e70039404e64b62756c78c46dfeff9819d0150786d7d3e1c6a0d2"
+    },
+    {
+      "file": "34-original-state-contract.json",
+      "bytes": 491,
+      "sha256": "83d6fe482c8ab37633db30136de7b8fab35790d214b6a1fe7f29e8aa03a183a9"
+    },
+    {
+      "file": "36-body-contract.json",
+      "bytes": 117,
+      "sha256": "8e7f33ad7e96efa65e8ea587eeae2ba3af07632e037ea123acbe9ce748521347"
+    },
+    {
+      "file": "36-progress.json",
+      "bytes": 858,
+      "sha256": "9860546680c59256a39679ec5a4d042c0986dfa661b94f67cfbcac9dab0cb4d2"
+    },
+    {
+      "file": "37-http-rejected.json",
+      "bytes": 276,
+      "sha256": "3423259aab4062db7eab4644332107fc46c0440454bfbd7f6b37bc6947b51027"
+    },
+    {
+      "file": "39-offline-contract.json",
+      "bytes": 1126,
+      "sha256": "70281f34298f25ab6b23c7486ac6d6e6dabfc89bbf06eab2e503f64fbe04e977"
+    },
+    {
+      "file": "40-visual-contract.json",
+      "bytes": 341,
+      "sha256": "6e9da8775932e11ef5969ce19cc82c666943b514d89525148c991ba71b787603"
+    },
+    {
+      "file": "41-offline-artifacts.json",
+      "bytes": 303,
+      "sha256": "556b3e5c44e551e3a3cc91ba260f44bda48de03d684d86a74ffd6b0dbbd1815d"
+    },
+    {
+      "file": "44-restored-contract.json",
+      "bytes": 208,
+      "sha256": "2031448229debbfaa5c588940bbfa9a363425206a3bce675c37b30515203a5bb"
+    },
+    {
+      "file": "provenance.json",
+      "bytes": 64702,
+      "sha256": "878d2ae2eafc81ccecba89e88843c33cc9501c64dcb519ff66dfc61e729eebe9"
+    },
+    {
+      "file": "server.py",
+      "bytes": 3398,
+      "sha256": "d9ebbdc16cf6846a98df1bdfdb88bd19003c8a80cd0152d4398b3b66291bc12b"
+    },
+    {
+      "file": "server-events.jsonl",
+      "bytes": 702,
+      "sha256": "410c4ef9f98ffd6cdfea1fa19cf3e4edf186783bd3ed35bc595439dc98cd3206"
+    },
+    {
+      "file": "native_driver.py",
+      "bytes": 4377,
+      "sha256": "0406d34e55b6613a317d017512fd52bc1ac3d0ee58d0f70dd8580f493a938c1a"
+    }
+  ],
+  "knowledgeReview": "无需新增技能；沿用现有原生驱动、HTTP桩与明确网络边界。同步清单、roadmap和验收证据；资产按scheme选择及组合标签核验可复用为执行检查，不另建技能。",
+  "followup": "正常包与原书库已恢复，复用同一独立iPad继续PDF原生范围批注；OPDS临时服务结束后不影响后续测试。"
+}

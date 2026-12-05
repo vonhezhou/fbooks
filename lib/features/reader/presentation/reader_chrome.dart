@@ -565,9 +565,16 @@ class ReaderTapRegion extends StatefulWidget {
   static void consumeTap(BuildContext context) {
     final region = context.findAncestorStateOfType<_ReaderTapRegionState>();
     if (region == null) return;
-    region._tapConsumed = true;
-    region._pendingTap?.cancel();
-    region._pendingPosition = null;
+    region._consumeTap();
+  }
+
+  // 子控件先收到按下，外层随后会重置标记；在本轮指针分发完成后消费。
+  static void consumePointerDown(BuildContext context) {
+    final region = context.findAncestorStateOfType<_ReaderTapRegionState>();
+    if (region == null) return;
+    scheduleMicrotask(() {
+      if (region.mounted) region._consumeTap();
+    });
   }
 
   @override
@@ -580,6 +587,12 @@ class _ReaderTapRegionState extends State<ReaderTapRegion> {
   Timer? _pendingTap;
   Offset? _pendingPosition;
   bool _tapConsumed = false;
+
+  void _consumeTap() {
+    _tapConsumed = true;
+    _pendingTap?.cancel();
+    _pendingPosition = null;
+  }
 
   @override
   void dispose() {

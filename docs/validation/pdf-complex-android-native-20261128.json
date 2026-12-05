@@ -1,0 +1,462 @@
+{
+  "date": "2026-11-28",
+  "scope": "Android公开九页复杂PDF范围批注、离线恢复与键盘收起跳页修复",
+  "status": "受控样本通过，C整项保持未完成",
+  "verificationPlan": {
+    "unit": "实际PdfReaderPage和PdfViewer，替身仅隔离PDF文档/渲染I/O；校验键盘视口变化、连续请求及最终保存",
+    "native": "公开原件导入、单词范围、九页全选、实际IME跳9、来源停止后冷进程恢复；SQLite完整行、规范引文和RGB取样",
+    "notCovered": "复杂PDF手柄跨栏/跨页、其他PDF、iPad该修复、真机、无障碍；不对每个业务分支启动真实服务"
+  },
+  "device": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "physical": false,
+    "pixels": [
+      1080,
+      2400
+    ],
+    "density": 420,
+    "diskProof": {
+      "pid": 42629,
+      "command": "42629 /Users/von/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless -avd Codex_Font_Visual_API_36 -datadir /private/tmp/fbooks-pdf-android-native-20261128/isolated-device -data /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img -cache /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img -encryption-key /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img -port 5556 -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim -memory 3072",
+      "disks": [
+        {
+          "fd": "30",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img.qcow2"
+        },
+        {
+          "fd": "31",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img"
+        },
+        {
+          "fd": "32",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img.qcow2"
+        },
+        {
+          "fd": "33",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img"
+        },
+        {
+          "fd": "34",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img.qcow2"
+        },
+        {
+          "fd": "35",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img"
+        }
+      ]
+    },
+    "otherTask5554Untouched": true,
+    "excludedIPhoneNotUsed": true
+  },
+  "source": {
+    "provenance": {
+      "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+      "finalUrl": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+      "landingUrl": "https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": [
+        "Kaiming He",
+        "Xiangyu Zhang",
+        "Shaoqing Ren",
+        "Jian Sun"
+      ],
+      "conference": "CVPR 2016",
+      "pagesInProceedings": "770-778",
+      "retrievedUnix": 1795871725.437957,
+      "bytes": 603123,
+      "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+      "headers": {
+        "Date": "Sat, 28 Nov 2026 13:15:24 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Last-Modified": "Tue, 04 Apr 2017 00:07:36 GMT",
+        "ETag": "\"933f3-54c4c10317b28\"",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "603123",
+        "Connection": "close",
+        "Content-Type": "application/pdf"
+      }
+    },
+    "pdfPages": 9,
+    "features": [
+      "双栏",
+      "公式",
+      "图表",
+      "脚注",
+      "参考文献"
+    ],
+    "independentExtraction": "pdfplumber与pypdfium2；pdfrx_engine规范提取单独保存",
+    "textLayerBoundary": "保留PDF文本层软连字符控制值和隐藏页码；规范引文匹配不等于去连字符语义或全部可视阅读顺序完善"
+  },
+  "product": {
+    "oldApkSha256": "44f493f74060eb2ee26bc057b00e4d6087a138bb16a462bf9f554c1ff88faf01",
+    "newApkSha256": "d00e5512fc3057d02c42ff3be072cefd6d4163dad56fd6a770c041f8e7857a69",
+    "inputCount": 417,
+    "oldManifest": "product-inputs.json",
+    "newManifest": "product-inputs-navigation.json",
+    "changedInputs": [
+      "lib/features/reader/presentation/pdf_reader_page.dart"
+    ],
+    "currentInputsMatch": true
+  },
+  "word": {
+    "record": {
+      "id": "9b5b7f67-332b-4893-924c-ad4cebe54445",
+      "publication_id": "f18a1dfc-ddeb-4964-86ca-29ffcb173fc1",
+      "locator_type": "pdf-text-range",
+      "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":169,\"end\":175,\"version\":1}]}",
+      "quote": "Deeper",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1795872222,
+      "updated_at": 1795872222
+    },
+    "sourceRevisionMatches": true,
+    "quoteAndExactRangeMatch": true,
+    "visual": "13-word-crop.webp仅Deeper高亮"
+  },
+  "selectAll": {
+    "expectedRanges": [
+      {
+        "page": 1,
+        "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+        "start": 0,
+        "end": 4240,
+        "version": 1
+      },
+      {
+        "page": 2,
+        "revision": "6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e",
+        "start": 0,
+        "end": 5441,
+        "version": 1
+      },
+      {
+        "page": 3,
+        "revision": "1c973c78824d11926478944b738059eeb069fd3c1db455a36482b0e1bac69d48",
+        "start": 0,
+        "end": 5389,
+        "version": 1
+      },
+      {
+        "page": 4,
+        "revision": "47c70d7e5c8b1678204ce7464d8ba5fe29fa543caaf8150b69ff4fdbfe5dd8e4",
+        "start": 0,
+        "end": 4558,
+        "version": 1
+      },
+      {
+        "page": 5,
+        "revision": "6dc3ce95355e4014fcc2f398e68b7efcf6161de1c3c0155ded5db931a72723ca",
+        "start": 0,
+        "end": 3873,
+        "version": 1
+      },
+      {
+        "page": 6,
+        "revision": "03f00e4f24c66e2c936a5e5cf84ca99fcba1a083dbfd4a5acc1e7b2e44d000d3",
+        "start": 0,
+        "end": 4551,
+        "version": 1
+      },
+      {
+        "page": 7,
+        "revision": "d82e988aa03bcfb1e3b345107dae7128cc9726ffab8616cd9a2cdf85bcfdcbee",
+        "start": 0,
+        "end": 5076,
+        "version": 1
+      },
+      {
+        "page": 8,
+        "revision": "7c53ae51c2296cd35c4cc8e96669e5bef1d30b2d5907398c97e8809cd4d411b6",
+        "start": 0,
+        "end": 4357,
+        "version": 1
+      },
+      {
+        "page": 9,
+        "revision": "19685ea4f3ea5e6261ca8f96d51fe05f7c555fed813cd6aaeda1aa657b9e7c29",
+        "start": 0,
+        "end": 6259,
+        "version": 1
+      }
+    ],
+    "rangesMatchAllNine": true,
+    "quoteMatches": true,
+    "quoteLengthUtf16": 43752,
+    "quoteSha256": "9043ce19ab85f43407ec15c8d8ec4b0610d2663f823e95fe80079849173c0292",
+    "wordFullRecordUnchanged": true,
+    "fullRecordEvidence": "17-all-contract.json"
+  },
+  "oldOfflineRestore": {
+    "oldPid": 2139,
+    "newPid": 4457,
+    "completeAnnotationRowsIdentical": true,
+    "sourceRowsIdentical": true,
+    "pageOneProgressRestored": true,
+    "singlePageDefaultRetained": true,
+    "verticalPreferencesIdentical": true,
+    "sourceStoppedPid": 42656
+  },
+  "oldVisual": {
+    "crop": [
+      95,
+      245,
+      980,
+      1380
+    ],
+    "rgbDifferenceBoundingBox": null,
+    "originalPixels": [
+      1080,
+      2400
+    ],
+    "originalBytes": 1298538,
+    "optimizedBytes": 206638,
+    "optimizedPixels": [
+      885,
+      1135
+    ]
+  },
+  "navigationFailure": {
+    "actualEnteredNine": "24-page-nine-input.json",
+    "actualResultPage": 2,
+    "result": "25-page-nine.json",
+    "independentDiagnostic": "26-diagnostic-page-eight-input.json",
+    "calls": [
+      {
+        "page": 8,
+        "durationMicros": 200000,
+        "caller": "_goToPage"
+      },
+      {
+        "page": 2,
+        "durationMicros": 0,
+        "caller": "onViewSizeChanged post-frame"
+      }
+    ],
+    "evidence": "27-fit-call-stacks.json",
+    "cause": "键盘收起的视口重排用动画中可见页覆盖显式目标",
+    "originalSourceMatchesFrozenApk": true,
+    "breakpointsRemoved": true,
+    "vmForwardRemoved": true
+  },
+  "fix": {
+    "behavior": "按当前请求保存待完成目标；视口变化沿用目标，仅最新请求完成/失败清理，其他导航使旧请求失效",
+    "source": "lib/features/reader/presentation/pdf_reader_page.dart",
+    "upgrade": {
+      "oldPid": 4457,
+      "newPid": 5587,
+      "oldApkSha256": "44f493f74060eb2ee26bc057b00e4d6087a138bb16a462bf9f554c1ff88faf01",
+      "newApkSha256": "d00e5512fc3057d02c42ff3be072cefd6d4163dad56fd6a770c041f8e7857a69",
+      "allFiveBusinessTablesIdentical": true,
+      "preferencesIdentical": true,
+      "managedFileHashes": {
+        "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/cb9f23f2-03ce-47d2-a90b-5680e9c8e75d.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+        "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/4385e57d-098c-406d-8992-c1f45c3a01b0.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+      },
+      "diagnosticBreakpointRemoved": true,
+      "diagnosticPortForwardRemoved": 52556
+    },
+    "nativeResult": {
+      "actualTypedPage": 9,
+      "savedPage": 9,
+      "pageNineNativeNode": true,
+      "completeAnnotationRowsIdentical": true,
+      "pid": 5587
+    },
+    "offlineRestore": {
+      "oldPid": 5587,
+      "newPid": 6303,
+      "completeAnnotationRowsIdentical": true,
+      "progressLocatorAndProgressionIdentical": true,
+      "progressRows": [
+        {
+          "publication_id": "f18a1dfc-ddeb-4964-86ca-29ffcb173fc1",
+          "locator_type": "pdf-page",
+          "locator_value": "9",
+          "progression": 1.0,
+          "updated_at": 1795873745
+        },
+        {
+          "publication_id": "f18a1dfc-ddeb-4964-86ca-29ffcb173fc1",
+          "locator_type": "pdf-page",
+          "locator_value": "9",
+          "progression": 1.0,
+          "updated_at": 1795873824
+        }
+      ],
+      "progressFullRowsIdentical": false,
+      "sourceRowsIdentical": true,
+      "assetRowsIdentical": true,
+      "preferencesIdentical": true,
+      "pageNineRestored": true,
+      "sourceRemainsStopped": true,
+      "initialPidofFailurePreserved": true,
+      "progressAssertionFailure": {
+        "classification": "test expectation error",
+        "reason": "reader reopen legitimately refreshes updated_at; location and progression unchanged",
+        "noRestartOrNavigationRepeated": true
+      }
+    }
+  },
+  "visual": {
+    "firstPage": "22-restored-page-one.webp双栏、图表文字与脚注高亮抽样",
+    "lastPage": "40-page-nine-crop.webp可见两栏参考文献及778页脚；既有末页提示遮挡部分底部行，不将被遮挡行计为精细视觉通过",
+    "lastPageRgb": {
+      "crop": [
+        95,
+        1040,
+        980,
+        2300
+      ],
+      "mode": "RGB",
+      "same": true,
+      "originalPixels": [
+        1080,
+        2400
+      ],
+      "cropPixels": [
+        885,
+        1260
+      ],
+      "originalBytes": 1303965,
+      "optimizedBytes": 208298
+    },
+    "allNinePagesVisuallyReviewed": false
+  },
+  "tests": {
+    "analysis": {
+      "command": "flutter analyze",
+      "exitCode": 0,
+      "result": "No issues found",
+      "log": "navigation-analyze.log"
+    },
+    "module": {
+      "passed": 52,
+      "exitCode": 0,
+      "log": "navigation-module-tests.log"
+    },
+    "full": {
+      "command": "flutter test",
+      "passed": 5379,
+      "exitCode": 0,
+      "log": "navigation-full-tests.log"
+    },
+    "regression": {
+      "name": "PDF page input survives keyboard resize during navigation",
+      "actualReaderViewerAndNavigation": true,
+      "pdfIoOnlyReplaced": true,
+      "scenarios": [
+        "输入9期间键盘viewInsets 300→0，目标仍为9",
+        "连续3→5，旧动画不清理后发目标，最终落盘5"
+      ],
+      "oldImplementationFails": {
+        "originalSourceSha256": "cecdba0367497c79eeee952b5eb4a379a6d479320107787e7f13b565a5176d14",
+        "candidateRestoredSha256": "199dacf9de465c46b58376e0689386e3c777c35c7b110761c7e998894c0203c7",
+        "originalTestExitCode": 1
+      },
+      "redLog": "navigation-regression-confirmed-red.log"
+    }
+  },
+  "cleanup": {
+    "allBusinessTablesEqualBaseline": true,
+    "originalPreferencesUnchanged": true,
+    "managedFilesAbsent": [
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/cb9f23f2-03ce-47d2-a90b-5680e9c8e75d.pdf",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/4385e57d-098c-406d-8992-c1f45c3a01b0.png"
+    ],
+    "installedApkSha256": "d00e5512fc3057d02c42ff3be072cefd6d4163dad56fd6a770c041f8e7857a69",
+    "quickCheck": "ok",
+    "archiveMembers": [
+      {
+        "path": "final-archive.sqlite",
+        "bytes": 155648,
+        "sha256": "48223ccea34479db8e534a7614c7f9925f94d7980429aac2d448fc28a7cc4fbc"
+      },
+      {
+        "path": "final-preferences.xml",
+        "bytes": 926,
+        "sha256": "2c7bb79532e3ffdbdfca9ee5569c8a35a44cc09fa1b879c040ed3c9fa508fec6"
+      },
+      {
+        "path": "45-removed.json",
+        "bytes": 13713,
+        "sha256": "9e8dfc5bcd18b7313736e967eab16a536c08a8bec088b7d0baf1d1df003c3913"
+      },
+      {
+        "path": "39-fixed-restart-contract.json",
+        "bytes": 1006,
+        "sha256": "61850d4661db01b02e9707d75f45de3b61690714217acd6e4cfc820a2b5ca2e9"
+      }
+    ],
+    "archiveScope": "consistent SQLite backup, exact preferences and business evidence; excludes Flutter assets",
+    "guestSynced": true,
+    "appForceStopped": true,
+    "emulatorKillRequested": true,
+    "device": "emulator-5556"
+  },
+  "emulatorExitCode": 0,
+  "sourceExitCode": 130,
+  "retainedFailures": [
+    {
+      "failure": "Poppler字体缓存目录不可写、pdftotext不可用",
+      "classification": "环境问题",
+      "resolution": "本地fonts.conf和可写font-cache渲染成功；独立Python提取，不重复失败命令刷日志"
+    },
+    {
+      "failure": "提取输出已保存后访问不存在的V_PDFIUM常量",
+      "classification": "量具API错误",
+      "resolution": "读取version.PDFIUM_INFO；pypdfium2 5.13.0 / PDFium153.0.7999.0"
+    },
+    {
+      "failure": "初始Widget测试枚举名错误和工具栏隐藏状态误判",
+      "classification": "测试装配错误",
+      "resolution": "使用PdfPageRotation.none、等待真实350ms显隐并断言hitTestable与真实输入；早期红不算回归，正确旧源码红另留"
+    },
+    {
+      "failure": "原生旧包输入9落在2，独立8→2覆盖",
+      "classification": "已确认产品缺陷",
+      "resolution": "显式目标跨键盘视口变化保留；正确旧源码红、新源码52模块/5379全量与原生9通过"
+    },
+    {
+      "step": "first pidof after am start",
+      "classification": "observer environment timing",
+      "returnCode": 1,
+      "action": "continue observing the same started process; no additional force-stop or am start"
+    },
+    {
+      "failure": "冷恢复要求进度完整行相同，仅updated_at变化",
+      "classification": "测试预期错误",
+      "resolution": "保存两行与原失败；locator和progression完全相同，批注/来源/资产仍完整行相同；不重复冷启动"
+    },
+    {
+      "failure": "工具栏隐藏时点击Close缺失",
+      "classification": "验收编排错误",
+      "resolution": "原生树确认后点顶部显示工具栏，再按正式Close；未重复业务动作"
+    }
+  ],
+  "limitations": [
+    "仅一份公开九页PDF及Android手机模拟器；未证明全部复杂PDF兼容",
+    "全选不替代手柄跨栏或跨页，首末页抽样不替代九页精细视觉",
+    "iPad/桌面该跳页修复、真机与无障碍继续待验"
+  ],
+  "documentationAssessment": "同步架构、路线图、清单和现有lesson；键盘视口/显式目标及测试前提具有复用价值，增强已有经验，无需新增技能",
+  "sourceEvidence": {
+    "directory": "/private/tmp/fbooks-pdf-complex-source-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 18,
+    "sha256": "6d65a6db52d63f356bc214b5362e5bfee053d75dfa309d5614723dea597ea70e"
+  },
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-complex-android-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 262,
+    "sha256": "a61debfcccc2cce4328c431489efc82bfe302507981586b8ef0899159a83c5de"
+  }
+}

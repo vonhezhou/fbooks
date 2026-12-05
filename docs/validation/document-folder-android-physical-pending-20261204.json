@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-04",
+  "status": "blocked_before_SAF_acceptance",
+  "evidenceRoot": "/private/tmp/fbooks-directory-android-physical-20261204",
+  "scope": "Android真机Markdown目录SAF取消/授权/冷恢复前置；未执行目录UI",
+  "installation": {
+    "userPreviouslyEnabledUSBInstallationAndAuthorizedRetry": true,
+    "priorMetadataAndAudioInstallationsPassed": true,
+    "newAttemptCount": 1,
+    "error": "Performing Streamed Install\nadb: failed to install /private/tmp/fbooks-android-current-physical-20261204/project/build/app/outputs/flutter-apk/app-debug.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]",
+    "category": "environment",
+    "nextStep": "等待用户处理新的系统安装拦截，状态变化前不重复安装；不撤销本日元数据和音频已验结果"
+  },
+  "deviceState": {
+    "keyguardShowing": false,
+    "inputRestricted": false,
+    "screenState": "SCREEN_STATE_ON",
+    "interactiveState": "INTERACTIVE_STATE_AWAKE",
+    "notProven": "未知逐次安装确认/安全拦截的具体原因，错误文本不证明用户主动取消"
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "APKBytes": 133242681,
+    "APK_SHA256": "73fc3cc0e0dc5a9943fcb804e10977c08ce2dcbcbbd102300f56f7ba55cb2732",
+    "ABI": "arm64-v8a",
+    "mainActivity": "com.github.vonhezhou.fbooks.MainActivity",
+    "formalMain": true,
+    "debug": true,
+    "signatureVerified": true,
+    "ZIPCRC": "ok",
+    "iconAndShaderIncluded": true,
+    "sourceChangedAfterBuild": [],
+    "originalHostInputsExact": 27,
+    "installAttempted": true,
+    "APKPath": "/private/tmp/fbooks-android-current-physical-20261204/project/build/app/outputs/flutter-apk/app-debug.apk",
+    "packageConfigPackageRootsExact": true,
+    "pubspecLockSHA256": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914"
+  },
+  "fixtures": [
+    {
+      "file": "README.md",
+      "bytes": 2459,
+      "sha256": "dd4e0b3d7d3ced8255d32ce48974c9b2f292bb3bdc632c36f52982b28e5d23d7"
+    },
+    {
+      "file": "second.md",
+      "bytes": 84,
+      "sha256": "4cb8f527bd190e2768aa302141c243600e29edf99e97f3bb74a1a05a4f87c0b6"
+    },
+    {
+      "file": "tile.png",
+      "bytes": 390,
+      "sha256": "6e55df10681a7071439f9fca49d3df45278828cc01a8ef48cbc282c84949b1ef"
+    }
+  ],
+  "sourceInputsExact": 513,
+  "audit": {
+    "originalPackagesAndUIDsExact": true,
+    "originalPackageCount": 420,
+    "independentPackageAbsent": true,
+    "deviceFixturesAndDriverAbsent": true,
+    "defaultIMEExact": true
+  },
+  "notExecuted": [
+    "SAF选择与取消",
+    "目录授权和入口选择",
+    "Markdown资源/正文阅读",
+    "来源修复和删除恢复",
+    "冷启动位置恢复"
+  ],
+  "codeChanged": false,
+  "verification": "本轮只读前置及本地夹具准备，无产品修改，不重复已通过分析/5475项基线",
+  "documentationAssessment": "仅记录当前前置失败及已验边界；既有设备前置/逐项回执经验足够，不新增技能",
+  "followup": "document-folder-android-physical-20261204.json",
+  "historicalFailureRetained": true
+}

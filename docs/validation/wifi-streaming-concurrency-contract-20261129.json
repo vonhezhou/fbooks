@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-29",
+  "scope": "Wi-Fi receiver loopback large-stream/concurrent-busy contract and client-disconnect regression",
+  "productCodeChanges": false,
+  "sourceInputs": {
+    "count": 417,
+    "file": "product-inputs.json",
+    "workspaceMatches": true
+  },
+  "streaming": {
+    "bytes": 67108864,
+    "sourceChunkBytes": 131072,
+    "chunks": 512,
+    "sha256": "f0d79557f6e5861bd5eed178a1853a8ad1ab52d410ce307f17493fe56f041df8",
+    "httpSuccess": 202,
+    "httpConcurrent": 409,
+    "busyBody": {
+      "error": "busy"
+    },
+    "elapsedMs": 76,
+    "elapsedInterpretation": "single loopback transfer including deliberate concurrent-request gate; descriptive only",
+    "progressSamples": 20,
+    "progressMonotonic": true,
+    "receiverRecreated": true,
+    "batchIdentityExact": true,
+    "restoredFileSha256Exact": true,
+    "queueCleaned": true,
+    "scope": "real HTTP and filesystem; receiver recreation in same OS process, no publication import or physical Wi-Fi"
+  },
+  "disconnectRegression": {
+    "file": "test/data/import/local_wifi_transfer_test.dart",
+    "test": "client disconnect discards incomplete bytes and releases the upload slot",
+    "declaredBytes": 131072,
+    "receivedBeforeDisconnect": 65536,
+    "transport": "real TCP socket destroyed by client before Content-Length satisfied",
+    "incompleteBatchDiscarded": true,
+    "partialDirectoryRemoved": true,
+    "serverRemainsRunning": true,
+    "followingUploadAccepted": true,
+    "followingFileExact": true,
+    "errorClearedByFollowingUpload": true
+  },
+  "validation": {
+    "direct": "one new regression passed before module run",
+    "module": {
+      "passed": 19,
+      "exitCode": 0,
+      "log": "module-tests.log"
+    },
+    "largeContract": {
+      "passed": 1,
+      "exitCode": 0,
+      "log": "large-contract.log"
+    },
+    "analysis": {
+      "exitCode": 0,
+      "result": "No issues found",
+      "log": "analyze.log"
+    },
+    "format": {
+      "exitCode": 0,
+      "changed": 0,
+      "log": "format.log"
+    },
+    "fullSuite": "not rerun: no product code changes; only isolated transport regression added; prior 5379 baseline retained as historical"
+  },
+  "limitations": [
+    "64 MiB is this sample size, not proof of successful maximum 2 GiB transfer",
+    "No physical Wi-Fi, AP isolation, address change, iOS permission UI or mobile lifecycle action executed",
+    "Receiver recreated in same OS process; not a new-process cold-start acceptance",
+    "Queue durability and exact file bytes only; generated TXT payload is transport data, not an imported/read publication",
+    "76 ms includes an explicit concurrent-request gate and is only a single host-loopback observation, not throughput or memory acceptance",
+    "No UI changes; no new visual/interaction verification needed"
+  ],
+  "cleanup": {
+    "temporaryInboxDeleted": true,
+    "clientClosed": true,
+    "receiverClosed": true,
+    "userLibraryUntouched": true,
+    "devicesUsed": []
+  },
+  "documentationAssessment": "同步架构、路线图和清单，明确真实TCP断流与接收槽恢复及64MiB边界；既有测试技能足够，无需新增技能或重复经验规则。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-wifi-streaming-contract-20261129",
+    "manifest": "manifest.json",
+    "files": 9,
+    "sha256": "f7689e610381aef3d2b4ea21ff8d3d09040da50ce890860d92cf39c01c42edb1"
+  }
+}

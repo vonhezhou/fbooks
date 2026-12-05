@@ -29,6 +29,13 @@ class AudioPublicationTracks {
     }
     final duration = await inspector.inspect(asset.location);
     final revision = await inspector.revision(asset.location);
+    if (restart && !await inspector.supportsSeeking(asset.location)) {
+      final primary = (await tracks.list(publicationId))
+          .where((track) => track.isPrimary)
+          .firstOrNull;
+      // 同内容的从头播放保留历史位置；替换内容仍可显式建立新修订。
+      if (primary?.revision == revision) restart = false;
+    }
     return tracks.attachPrimary(
       AudioTrack(
         id: '$publicationId:primary-audio',

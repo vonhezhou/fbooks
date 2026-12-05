@@ -1,0 +1,469 @@
+{
+  "date": "2026-11-29",
+  "scope": "Android phone simulator public complex PDF reverse start-handle cross-page edge selection",
+  "device": "emulator-5556",
+  "source": {
+    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+    "file": "resnet-cvpr2016.pdf",
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "pages": 9,
+    "structuredText": "structured-text.json",
+    "structuredTextSha256": "b71fecb5923859b1fa44696fe2a082b71def1e9277581ee042316ee8cec50f45"
+  },
+  "product": {
+    "apk": "frozen-product.apk",
+    "sha256": "679cad2130540af400607b536373ecf255fa3530a47b860588d1122fe2e35889",
+    "inputs": 417,
+    "allInputsMatchWorkspace": true,
+    "noProductChanges": true,
+    "baseline": "same 417 product inputs as previous 44 module/analyze/full5379 passing evidence; no repeat this round"
+  },
+  "isolation": {
+    "pid": 60923,
+    "command": "60923 /Users/von/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless -avd Codex_Font_Visual_API_36 -datadir /private/tmp/fbooks-pdf-android-native-20261128/isolated-device -data /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img -cache /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img -encryption-key /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img -port 5556 -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim -memory 3072",
+    "disks": [
+      {
+        "fd": "30",
+        "access": "u",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img.qcow2"
+      },
+      {
+        "fd": "31",
+        "access": "r",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img"
+      },
+      {
+        "fd": "32",
+        "access": "u",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img.qcow2"
+      },
+      {
+        "fd": "33",
+        "access": "r",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img"
+      },
+      {
+        "fd": "34",
+        "access": "u",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img.qcow2"
+      },
+      {
+        "fd": "35",
+        "access": "r",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img"
+      }
+    ]
+  },
+  "initialSelection": {
+    "page": 4,
+    "word": "Residual",
+    "expectedStart": 1813,
+    "expectedFixedEnd": 1821,
+    "revision": "47c70d7e5c8b1678204ce7464d8ba5fe29fa543caaf8150b69ff4fdbfe5dd8e4",
+    "pdfCharRects": [
+      [
+        309.1202087402344,
+        716.9215698242188,
+        315.98443603515625,
+        707.885498046875
+      ],
+      [
+        316.30322265625,
+        716.9215698242188,
+        320.2982482910156,
+        707.885498046875
+      ],
+      [
+        320.72662353515625,
+        716.9215698242188,
+        324.0740661621094,
+        707.885498046875
+      ],
+      [
+        324.5124206542969,
+        716.9215698242188,
+        326.89349365234375,
+        707.885498046875
+      ],
+      [
+        327.3716735839844,
+        716.9215698242188,
+        332.4426574707031,
+        707.885498046875
+      ],
+      [
+        332.82122802734375,
+        716.9215698242188,
+        338.0117492675781,
+        707.885498046875
+      ],
+      [
+        338.4501037597656,
+        716.9215698242188,
+        343.0627746582031,
+        707.885498046875
+      ],
+      [
+        343.34173583984375,
+        716.9215698242188,
+        345.7227783203125,
+        707.885498046875
+      ]
+    ],
+    "dragPlan": "use actual word and start-handle geometry; move toward top edge and hold once; normalize saved range in page order",
+    "nativeLine": {
+      "index": "120",
+      "text": "",
+      "resource-id": "",
+      "class": "android.view.View",
+      "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "content-desc": "Residual Network. Based on the above plain network, we",
+      "checkable": "false",
+      "checked": "false",
+      "clickable": "false",
+      "enabled": "true",
+      "focusable": "true",
+      "focused": "false",
+      "scrollable": "false",
+      "long-clickable": "false",
+      "password": "false",
+      "selected": "false",
+      "bounds": "[545,648][951,664]",
+      "drawing-order": "0",
+      "hint": ""
+    },
+    "longPress": [
+      575,
+      656,
+      575,
+      656,
+      800
+    ]
+  },
+  "nativeInput": {
+    "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "downTimeMs": 158357,
+    "actualHoldMs": 4009,
+    "requestedDragMs": 200,
+    "trace": [
+      {
+        "action": 0,
+        "x": 525,
+        "y": 625,
+        "uptimeMs": 158357
+      },
+      {
+        "action": 2,
+        "x": 690,
+        "y": 100,
+        "uptimeMs": 158557
+      },
+      {
+        "capture": "start",
+        "startMs": 158604,
+        "endMs": 158890
+      },
+      {
+        "action": 2,
+        "x": 690,
+        "y": 100,
+        "uptimeMs": 158890
+      },
+      {
+        "action": 2,
+        "x": 690,
+        "y": 100,
+        "uptimeMs": 162899
+      },
+      {
+        "capture": "end",
+        "startMs": 162906,
+        "endMs": 163214
+      },
+      {
+        "action": 1,
+        "x": 690,
+        "y": 100,
+        "uptimeMs": 163214
+      }
+    ]
+  },
+  "saved": {
+    "record": {
+      "id": "03668e2b-c880-49b5-bb43-72a195ca4261",
+      "publication_id": "411a073f-b7e5-442c-8005-5342a549dd86",
+      "locator_type": "pdf-text-range",
+      "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":3550,\"end\":4240,\"version\":1},{\"page\":2,\"revision\":\"6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e\",\"start\":0,\"end\":5441,\"version\":1},{\"page\":3,\"revision\":\"1c973c78824d11926478944b738059eeb069fd3c1db455a36482b0e1bac69d48\",\"start\":0,\"end\":5389,\"version\":1},{\"page\":4,\"revision\":\"47c70d7e5c8b1678204ce7464d8ba5fe29fa543caaf8150b69ff4fdbfe5dd8e4\",\"start\":0,\"end\":1821,\"version\":1}]}",
+      "quote": " [10, 41] and thoroughly verified by\nour experiments. Fig. 1 shows a typical example.\nThe degradation (of training accuracy) indicates that not\nall systems are similarly easy to optimize. Let us consider a\nshallower architecture and its deeper counterpart that adds\nmore layers onto it. There exists a solution by construction\nto the deeper model: the added layers are identity mapping,\nand the other layers are copied from the learned shallower\nmodel. The existence of this constructed solution indicates\nthat a deeper model should produce no higher training error\nthan its shallower counterpart. But experiments show that\nour current solvers on hand are unable to find solutions that\n1770\nidentity\nweight layer\nweight layer\nrelu\nrelu\nF(x) + x\nx\nF(x)\nx\nFigure 2. Residual learning: a building block.\nare comparably good or better than the constructed solution\n(or unable to do so in feasible time).\nIn this paper, we address the degradation problem by\nintroducing a deep residual learning framework. In\u0002stead of hoping each few stacked layers directly fit a\ndesired underlying mapping, we explicitly let these lay\u0002ers fit a residual mapping. Formally, denoting the desired\nunderlying mapping as H(x), we let the stacked nonlinear\nlayers fit another mapping of F(x) := H(x)−x. The orig\u0002inal mapping is recast into F(x)+x. We hypothesize that it\nis easier to optimize the residual mapping than to optimize\nthe original, unreferenced mapping. To the extreme, if an\nidentity mapping were optimal, it would be easier to push\nthe residual to zero than to fit an identity mapping by a stack\nof nonlinear layers.\nThe formulation of F(x)+x can be realized by feedfor\u0002ward neural networks with “shortcut connections” (Fig. 2).\nShortcut connections [2, 33, 48] are those skipping one or\nmore layers. In our case, the shortcut connections simply\nperform identity mapping, and their outputs are added to\nthe outputs of the stacked layers (Fig. 2). Identity short\u0002cut connections add neither extra parameter nor computa\u0002tional complexity. The entire network can still be trained\nend-to-end by SGD with backpropagation, and can be eas\u0002ily implemented using common libraries (e.g., Caffe [19])\nwithout modifying the solvers.\nWe present comprehensive experiments on ImageNet\n[35] to show the degradation problem and evaluate our\nmethod. We show that: 1) Our extremely deep residual nets\nare easy to optimize, but the counterpart “plain” nets (that\nsimply stack layers) exhibit higher training error when the\ndepth increases; 2) Our deep residual nets can easily enjoy\naccuracy gains from greatly increased depth, producing re\u0002sults substantially better than previous networks.\nSimilar phenomena are also shown on the CIFAR-10 set\n[20], suggesting that the optimization difficulties and the\neffects of our method are not just akin to a particular dataset.\nWe present successfully trained models on this dataset with\nover 100 layers, and explore models with over 1000 layers.\nOn the ImageNet classification dataset [35], we obtain\nexcellent results by extremely deep residual nets. Our 152-\nlayer residual net is the deepest network ever presented on\nImageNet, while still having lower complexity than VGG\nnets [40]. Our ensemble has 3.57% top-5 error on the\nImageNet test set, and won the 1st place in the ILSVRC\n2015 classification competition. The extremely deep rep\u0002resentations also have excellent generalization performance\non other recognition tasks, and lead us to further win the\n1st places on: ImageNet detection, ImageNet localization,\nCOCO detection, and COCO segmentation in ILSVRC &\nCOCO 2015 competitions. This strong evidence shows that\nthe residual learning principle is generic, and we expect that\nit is applicable in other vision and non-vision problems.\n2. Related Work\nResidual Representations. In image recognition, VLAD\n[18] is a representation that encodes by the residual vectors\nwith respect to a dictionary, and Fisher Vector [30] can be\nformulated as a probabilistic version [18] of VLAD. Both\nof them are powerful shallow representations for image re\u0002trieval and classification [4, 47]. For vector quantization,\nencoding residual vectors [17] is shown to be more effec\u0002tive than encoding original vectors.\nIn low-level vision and computer graphics, for solv\u0002ing Partial Differential Equations (PDEs), the widely used\nMultigrid method [3] reformulates the system as subprob\u0002lems at multiple scales, where each subproblem is respon\u0002sible for the residual solution between a coarser and a finer\nscale. An alternative to Multigrid is hierarchical basis pre\u0002conditioning [44, 45], which relies on variables that repre\u0002sent residual vectors between two scales. It has been shown\n[3, 44, 45] that these solvers converge much faster than stan\u0002dard solvers that are unaware of the residual nature of the\nsolutions. These methods suggest that a good reformulation\nor preconditioning can simplify the optimization.\nShortcut Connections. Practices and theories that lead to\nshortcut connections [2, 33, 48] have been studied for a long\ntime. An early practice of training multi-layer perceptrons\n(MLPs) is to add a linear layer connected from the network\ninput to the output [33, 48]. In [43, 24], a few interme\u0002diate layers are directly connected to auxiliary classifiers\nfor addressing vanishing/exploding gradients. The papers\nof [38, 37, 31, 46] propose methods for centering layer re\u0002sponses, gradients, and propagated errors, implemented by\nshortcut connections. In [43], an “inception” layer is com\u0002posed of a shortcut branch and a few deeper branches.\nConcurrent with our work, “highway networks” [41, 42]\npresent shortcut connections with gating functions [15].\nThese gates are data-dependent and have parameters, in\ncontrast to our identity shortcuts that are parameter-free.\nWhen a gated shortcut is “closed” (approaching zero), the\nlayers in highway networks represent non-residual func\u0002tions. On the contrary, our formulation always learns\nresidual functions; our identity shortcuts are never closed,\nand all information is always passed through, with addi\u0002tional residual functions to be learned. In addition, high\u00022771\nway networks have not demonstrated accuracy gains with\nextremely increased depth (e.g., over 100 layers).\n3. Deep Residual Learning\n3.1. Residual Learning\nLet us consider H(x) as an underlying mapping to be\nfit by a few stacked layers (not necessarily the entire net),\nwith x denoting the inputs to the first of these layers. If one\nhypothesizes that multiple nonlinear layers can asymptoti\u0002cally approximate complicated functions2\n, then it is equiv\u0002alent to hypothesize that they can asymptotically approxi\u0002mate the residual functions, i.e., H(x) − x (assuming that\nthe input and output are of the same dimensions). So\nrather than expect stacked layers to approximate H(x), we\nexplicitly let these layers approximate a residual function\nF(x) := H(x) − x. The original function thus becomes\nF(x)+x. Although both forms should be able to asymptot\u0002ically approximate the desired functions (as hypothesized),\nthe ease of learning might be different.\nThis reformulation is motivated by the counterintuitive\nphenomena about the degradation problem (Fig. 1, left). As\nwe discussed in the introduction, if the added layers can\nbe constructed as identity mappings, a deeper model should\nhave training error no greater than its shallower counter\u0002part. The degradation problem suggests that the solvers\nmight have difficulties in approximating identity mappings\nby multiple nonlinear layers. With the residual learning re\u0002formulation, if identity mappings are optimal, the solvers\nmay simply drive the weights of the multiple nonlinear lay\u0002ers toward zero to approach identity mappings.\nIn real cases, it is unlikely that identity mappings are op\u0002timal, but our reformulation may help to precondition the\nproblem. If the optimal function is closer to an identity\nmapping than to a zero mapping, it should be easier for the\nsolver to find the perturbations with reference to an identity\nmapping, than to learn the function as a new one. We show\nby experiments (Fig. 7) that the learned residual functions in\ngeneral have small responses, suggesting that identity map\u0002pings provide reasonable preconditioning.\n3.2. Identity Mapping by Shortcuts\nWe adopt residual learning to every few stacked layers.\nA building block is shown in Fig. 2. Formally, in this paper\nwe consider a building block defined as:\ny = F(x, {Wi})+ x. (1)\nHere x and y are the input and output vectors of the lay\u0002ers considered. The function F(x, {Wi}) represents the\nresidual mapping to be learned. For the example in Fig. 2\nthat has two layers, F = W2σ(W1x) in which σ denotes\n2This hypothesis, however, is still an open question. See [28].\nReLU [29] and the biases are omitted for simplifying no\u0002tations. The operation F + x is performed by a shortcut\nconnection and element-wise addition. We adopt the sec\u0002ond nonlinearity after the addition (i.e., σ(y), see Fig. 2).\nThe shortcut connections in Eqn.(1) introduce neither ex\u0002tra parameter nor computation complexity. This is not only\nattractive in practice but also important in our comparisons\nbetween plain and residual networks. We can fairly com\u0002pare plain/residual networks that simultaneously have the\nsame number of parameters, depth, width, and computa\u0002tional cost (except for the negligible element-wise addition).\nThe dimensions of x and F must be equal in Eqn.(1).\nIf this is not the case (e.g., when changing the input/output\nchannels), we can perform a linear projection Ws by the\nshortcut connections to match the dimensions:\ny = F(x, {Wi})+ Wsx. (2)\nWe can also use a square matrix Ws in Eqn.(1). But we will\nshow by experiments that the identity mapping is sufficient\nfor addressing the degradation problem and is economical,\nand thus Ws is only used when matching dimensions.\nThe form of the residual function F is flexible. Exper\u0002iments in this paper involve a function F that has two or\nthree layers (Fig. 5), while more layers are possible. But if\nF has only a single layer, Eqn.(1) is similar to a linear layer:\ny = W1x + x, for which we have not observed advantages.\nWe also note that although the above notations are about\nfully-connected layers for simplicity, they are applicable to\nconvolutional layers. The function F(x, {Wi}) can repre\u0002sent multiple convolutional layers. The element-wise addi\u0002tion is performed on two feature maps, channel by channel.\n3.3. Network Architectures\nWe have tested various plain/residual nets, and have ob\u0002served consistent phenomena. To provide instances for dis\u0002cussion, we describe two models for ImageNet as follows.\nPlain Network. Our plain baselines (Fig. 3, middle) are\nmainly inspired by the philosophy of VGG nets [40] (Fig. 3,\nleft). The convolutional layers mostly have 3×3 filters and\nfollow two simple design rules: (i) for the same output\nfeature map size, the layers have the same number of fil\u0002ters; and (ii) if the feature map size is halved, the num\u0002ber of filters is doubled so as to preserve the time com\u0002plexity per layer. We perform downsampling directly by\nconvolutional layers that have a stride of 2. The network\nends with a global average pooling layer and a 1000-way\nfully-connected layer with softmax. The total number of\nweighted layers is 34 in Fig. 3 (middle).\nIt is worth noticing that our model has fewer filters and\nlower complexity than VGG nets [40] (Fig. 3, left). Our 34-\nlayer baseline has 3.6 billion FLOPs (multiply-adds), which\nis only 18% of VGG-19 (19.6 billion FLOPs).\n3772\n7x7 conv, 64, /2\npool, /2\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 128, /2\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 256, /2\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 512, /2\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\navg pool\nfc 1000\nimage\n3x3 conv, 512\n3x3 conv, 64\n3x3 conv, 64\npool, /2\n3x3 conv, 128\n3x3 conv, 128\npool, /2\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\npool, /2\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\npool, /2\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\npool, /2\nfc 4096\nfc 4096\nfc 1000\nimage\noutput \nsize: 112\noutput \nsize: 224\noutput \nsize: 56\noutput \nsize: 28\noutput \nsize: 14\noutput \nsize: 7\noutput \nsize: 1\nVGG-19 34-layer plain\n7x7 conv, 64, /2\npool, /2\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 64\n3x3 conv, 128, /2\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 128\n3x3 conv, 256, /2\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 256\n3x3 conv, 512, /2\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\navg pool\nfc 1000\nimage\n34-layer residual\nFigure 3. Example network architectures for ImageNet. Left: the\nVGG-19 model [40] (19.6 billion FLOPs) as a reference. Mid\u0002dle: a plain network with 34 parameter layers (3.6 billion FLOPs).\nRight: a residual network with 34 parameter layers (3.6 billion\nFLOPs). The dotted shortcuts increase dimensions. Table 1 shows\nmore details and other variants.\nResidual",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1795882597,
+      "updated_at": 1795882597
+    },
+    "ranges": [
+      {
+        "page": 1,
+        "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+        "start": 3550,
+        "end": 4240,
+        "version": 1
+      },
+      {
+        "page": 2,
+        "revision": "6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e",
+        "start": 0,
+        "end": 5441,
+        "version": 1
+      },
+      {
+        "page": 3,
+        "revision": "1c973c78824d11926478944b738059eeb069fd3c1db455a36482b0e1bac69d48",
+        "start": 0,
+        "end": 5389,
+        "version": 1
+      },
+      {
+        "page": 4,
+        "revision": "47c70d7e5c8b1678204ce7464d8ba5fe29fa543caaf8150b69ff4fdbfe5dd8e4",
+        "start": 0,
+        "end": 1821,
+        "version": 1
+      }
+    ],
+    "buttons": [
+      {
+        "label": "Copy",
+        "bounds": [
+          308,
+          180,
+          454,
+          296
+        ]
+      },
+      {
+        "label": "Select all",
+        "bounds": [
+          454,
+          180,
+          652,
+          296
+        ]
+      },
+      {
+        "label": "Highlight",
+        "bounds": [
+          652,
+          180,
+          849,
+          296
+        ]
+      },
+      {
+        "label": "Add note",
+        "bounds": [
+          849,
+          180,
+          1059,
+          296
+        ]
+      }
+    ],
+    "allSelectUsed": false,
+    "fixedEndPreserved": true,
+    "allRevisionsMatch": true,
+    "quoteMatchesExactSource": true,
+    "quoteSha256": "3e7794f41c6f1f4d700554bab0e5203d73bfca6f8f121c7e4b356feeaa035f62",
+    "quoteLengthUtf16": 13344
+  },
+  "offlineRestore": {
+    "oldPid": 2201,
+    "newPid": 4456,
+    "completeAnnotationRowsIdentical": true,
+    "sourceRowsIdentical": true,
+    "pageTwoProgressRestored": true,
+    "singlePageDefaultRetained": true,
+    "verticalPreferencesIdentical": true,
+    "sourceStoppedPid": 60935,
+    "completeReadingLocatorIdentical": true,
+    "managedFilesSha256": {
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/92603e7b-51fa-44e4-ad4e-03535904ffe5.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/656b9021-595e-4561-8c61-403346218186.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+    },
+    "assetRowsIdentical": true
+  },
+  "visual": {
+    "images": [
+      {
+        "path": "12-before-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1024523,
+        "optimized": "12-before-optimized.webp",
+        "optimizedPixels": [
+          540,
+          1200
+        ],
+        "optimizedBytes": 95270
+      },
+      {
+        "path": "13-selected-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1042301,
+        "optimized": "13-selected-optimized.webp",
+        "optimizedPixels": [
+          540,
+          1200
+        ],
+        "optimizedBytes": 97608
+      },
+      {
+        "path": "14-reverse-edge-start-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1027458,
+        "optimized": "14-reverse-edge-start-optimized.webp",
+        "optimizedPixels": [
+          540,
+          1200
+        ],
+        "optimizedBytes": 93826
+      },
+      {
+        "path": "14-reverse-edge-end-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1258198,
+        "optimized": "14-reverse-edge-end-optimized.webp",
+        "optimizedPixels": [
+          540,
+          1200
+        ],
+        "optimizedBytes": 110896
+      },
+      {
+        "path": "17-before-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1372135,
+        "optimized": "17-before-optimized.webp",
+        "optimizedPixels": [
+          540,
+          1200
+        ],
+        "optimizedBytes": 123582
+      },
+      {
+        "path": "19-restored-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1377659,
+        "optimized": "19-restored-optimized.webp",
+        "optimizedPixels": [
+          540,
+          1200
+        ],
+        "optimizedBytes": 122990
+      }
+    ],
+    "bodyCrop": [
+      14,
+      80,
+      1066,
+      2300
+    ],
+    "bodyRgbIdentical": false,
+    "differenceBoundsInCrop": [
+      0,
+      0,
+      1052,
+      2220
+    ],
+    "interpretation": "Pixel restoration reported independently from exact PDF-page locator and complete annotation; no viewport adjustment after restart"
+  },
+  "visualInspection": "Optimized same-pointer start/end frames show page3/4 moving backward to page1/2 while held; cold frame shows restored yellow highlighter. Magnifier obscures a local area; no claim for obscured glyph inspection.",
+  "cleanup": {
+    "allBusinessTablesEqualBaseline": true,
+    "originalPreferencesUnchanged": true,
+    "managedFilesAbsent": [
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/92603e7b-51fa-44e4-ad4e-03535904ffe5.pdf",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/656b9021-595e-4561-8c61-403346218186.png"
+    ],
+    "installedApkSha256": "679cad2130540af400607b536373ecf255fa3530a47b860588d1122fe2e35889",
+    "quickCheck": "ok",
+    "archiveMembers": [
+      {
+        "path": "final-archive.sqlite",
+        "bytes": 155648,
+        "sha256": "4d7e3056c4a1c8f6617687b338869a90652d42435d791bc95eea080b9cbe61aa"
+      },
+      {
+        "path": "final-preferences.xml",
+        "bytes": 926,
+        "sha256": "2c7bb79532e3ffdbdfca9ee5569c8a35a44cc09fa1b879c040ed3c9fa508fec6"
+      },
+      {
+        "path": "22-removed.json",
+        "bytes": 13190,
+        "sha256": "f459f455c9251a84f2447f294e6cb0302f5941a50cee72518397ff5407b1b3dc"
+      },
+      {
+        "path": "19-restart-contract.json",
+        "bytes": 754,
+        "sha256": "b1a6a585d456042df2909f1ff291edb32e3d4e6257152f61575a981a3acf6144"
+      }
+    ],
+    "archiveScope": "consistent SQLite backup, exact preferences and business evidence; excludes Flutter assets",
+    "guestSynced": true,
+    "appForceStopped": true,
+    "emulatorKillRequested": true,
+    "device": "emulator-5556"
+  },
+  "processExitCodes": {
+    "emulator": 0,
+    "source": 130,
+    "prepare": 0,
+    "importDriver": 0,
+    "navigationDriver": 0,
+    "selectionDriver": 0,
+    "holdDriver": 0,
+    "saveDriver": 0,
+    "restartDriver": 0,
+    "cleanupUi": 0,
+    "cleanup": 0
+  },
+  "retainedFailures": [
+    {
+      "failure": "exact body RGB differs after cold restart",
+      "classification": "viewport restoration limitation; complete page2 locator and annotation persist",
+      "evidence": "19-visual-contract.json",
+      "resolution": "original frames retained, no corrective gesture and no pixel pass claim"
+    }
+  ],
+  "limitations": [
+    "One reverse start-handle group on this public PDF/Android phone simulator; independent prior forward group has separate evidence",
+    "Exact fixed end1821, UTF-16/revision/quote and one saved four-page row verified; not full-format compatibility",
+    "Same page2 locator restored but precise RGB viewport restoration failed",
+    "Complete native menu geometry/click verified; iPad, RTL, physical device, other complex files and complete TalkBack remain"
+  ],
+  "documentationAssessment": "同步架构、路线图及清单，区分反向固定端/四页范围、页码恢复及精确视口边界；沿用既有手柄/原生停留经验，无需新增技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-complex-reverse-android-native-20261129",
+    "manifest": "evidence-manifest.json",
+    "files": 182,
+    "sha256": "ac25e7a4593c9a045155319e44411ac439da8ceb16532bf289fadc2c679acad5"
+  }
+}

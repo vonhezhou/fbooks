@@ -1,0 +1,472 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_tts_lockscreen_four_required_behaviors",
+  "scope": "iPhone12正式main独立Release：真实锁屏原生可见按钮暂停、恢复、上一段、下一段；分段证据，不是连续五步闭环。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-tts-lockscreen-physical-20261203",
+  "artifact": {
+    "bundle": "com.github.vonhezhou.fbooks.ttsLockPhysical20261203",
+    "formalMain": true,
+    "release": true,
+    "productInputsMatched": 548,
+    "localSignedFilesMatched": 160,
+    "installedBundleIndependentlyCompared": false,
+    "noProviderOverrideOrMediaHandlerInjection": true,
+    "sharingAppGroupUnavailableByDesign": true
+  },
+  "verificationPlan": {
+    "businessRules": "无产品修改，复用已有回归与5469基线；548输入结束时全部匹配，不新增镜像用例或重跑全量。",
+    "native": "锁屏全局SpringBoard/locked=true/测试标题/唯一可见按钮守卫；元素visible及hittable独立读取后click。暂停基线后下一段以持久化范围和中心按钮状态核对。",
+    "notVerified": "声音听辨、耳机、来电、长期省电、外观人工检查、冷恢复及正式UI清队列；追加最终暂停后置状态未取得。"
+  },
+  "fixture": {
+    "file": "TTS-LOCK.txt",
+    "bytes": 3019,
+    "sha256": "1b136490b9ced2b86e5a7d9d2cd7b28c67a09be857746843c35ebf89187449e7",
+    "paragraphs": 4,
+    "paragraphCharacters": [
+      251,
+      251,
+      251,
+      251
+    ],
+    "maxPassageUnits": 280,
+    "fixturePurpose": "让单段有足够朗读时间核对真实锁屏暂停，再按暂停/恢复/前后段分别留回执，避免自然推进冒充按钮。"
+  },
+  "lockscreen": {
+    "originalRequiredBehaviors": {
+      "pause": {
+        "input": "45-lock-pause",
+        "post": "45-lock-pause-after.json",
+        "expectedCenterAfter": "播放",
+        "range": [
+          0,
+          251
+        ]
+      },
+      "resume": {
+        "input": "48-lock-resume",
+        "post": "48-lock-resume-after.json",
+        "expectedCenterAfter": "暂停",
+        "range": [
+          0,
+          251
+        ]
+      },
+      "previous": {
+        "inputs": [
+          "73-previous-from-end",
+          "75b-previous-middle"
+        ],
+        "rangeEvidence": [
+          "74b-last-stable-checkpoint.json",
+          "76b-middle-sample-1-checkpoint.json"
+        ],
+        "ranges": [
+          [
+            1004,
+            1004
+          ],
+          [
+            753,
+            1004
+          ],
+          [
+            502,
+            753
+          ]
+        ]
+      },
+      "next": {
+        "input": "120-lock-next",
+        "post": "120-lock-next-after.json",
+        "pausedBaseline": [
+          502,
+          753
+        ],
+        "actualRange": [
+          753,
+          1004
+        ],
+        "expectedCenterAfter": "暂停"
+      }
+    },
+    "allOriginalFourBehaviorsProved": true,
+    "additionalFinalPause": {
+      "input": "121-lock-pause",
+      "nativeVisibleAndHittable": true,
+      "postTreeMissing": true,
+      "fullPostconditionPassed": false,
+      "cleanupWillTerminateAndUninstall": true
+    },
+    "segmentedEvidence": true,
+    "continuousRoundTrip": false,
+    "naturalProgressNotCountedAsNavigation": true,
+    "mediaHIDUsedForValidation": false,
+    "successfulLockscreenNativeInputs": [
+      "45-lock-pause",
+      "48-lock-resume",
+      "73-previous-from-end",
+      "75b-previous-middle",
+      "120-lock-next",
+      "121-lock-pause"
+    ],
+    "failedGuardStagesHaveNoInput": [
+      "50-lock-next",
+      "59-lock-next",
+      "63-lock-previous",
+      "77b-resume-middle",
+      "86-resume",
+      "92-resume"
+    ],
+    "finalSpeechCheckpoint": {
+      "version": 1,
+      "index": 0,
+      "voice": null,
+      "rate": 0.5,
+      "queue": [
+        {
+          "id": "6cdb433c-a225-4241-856d-453d4c5fc2e1",
+          "title": "TTS-LOCK",
+          "type": "text-range",
+          "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"1004-26295725-a44f975b\",\"start\":753,\"end\":1004}"
+        }
+      ]
+    },
+    "nativeClicks": [
+      {
+        "stage": "45-lock-pause",
+        "title": "TTS-LOCK",
+        "label": "暂停",
+        "name": "UIA.MediaControls.NowPlaying.CenterButton",
+        "result": null,
+        "locked": true,
+        "at": 1796345942.0545201
+      },
+      {
+        "stage": "48-lock-resume",
+        "title": "TTS-LOCK",
+        "label": "播放",
+        "name": "UIA.MediaControls.NowPlaying.CenterButton",
+        "result": null,
+        "locked": true,
+        "at": 1796346052.1077561
+      },
+      {
+        "stage": "73-previous-from-end",
+        "title": "TTS-LOCK",
+        "label": "上一首",
+        "name": "UIA.MediaControls.NowPlaying.LeftButton",
+        "result": null,
+        "locked": true,
+        "at": 1796346487.523038
+      },
+      {
+        "stage": "75b-previous-middle",
+        "title": "TTS-LOCK",
+        "label": "上一首",
+        "name": "UIA.MediaControls.NowPlaying.LeftButton",
+        "result": null,
+        "locked": true,
+        "at": 1796346601.151111
+      },
+      {
+        "stage": "120-lock-next",
+        "title": "TTS-LOCK",
+        "label": "下一首",
+        "name": "UIA.MediaControls.NowPlaying.RightButton",
+        "result": null,
+        "locked": true,
+        "elementVisible": true,
+        "elementHittable": true,
+        "at": 1796347760.3975291
+      },
+      {
+        "stage": "121-lock-pause",
+        "title": "TTS-LOCK",
+        "label": "暂停",
+        "name": "UIA.MediaControls.NowPlaying.CenterButton",
+        "result": null,
+        "locked": true,
+        "elementVisible": true,
+        "elementHittable": true,
+        "at": 1796347769.166236
+      }
+    ],
+    "globalBundle": "com.apple.springboard",
+    "blackScreenshotDoesNotProveScreenAsleep": true
+  },
+  "persistence": {
+    "quickCheck": "ok",
+    "tables": 12,
+    "managedSourceSHA256": "1b136490b9ced2b86e5a7d9d2cd7b28c67a09be857746843c35ebf89187449e7",
+    "managedSourceBytes": 3019,
+    "stableTables": [
+      "stored_library_sources",
+      "stored_publications",
+      "stored_reading_bookmarks",
+      "stored_reading_annotations",
+      "stored_publication_assets",
+      "stored_book_collections",
+      "stored_collection_publications",
+      "stored_backup_restores",
+      "stored_reading_statistics_states",
+      "stored_audio_tracks"
+    ],
+    "allowedChangingTables": [
+      "stored_reading_progresses",
+      "stored_reading_sessions"
+    ],
+    "sourceFixtureSHA256": "1b136490b9ced2b86e5a7d9d2cd7b28c67a09be857746843c35ebf89187449e7",
+    "sourceAndManagedTXTExact": true,
+    "formalUIQueueClearVerified": false,
+    "queueRemovedByOwnedPackageUninstall": true
+  },
+  "driverSettings": {
+    "waitForIdleTimeout": 10,
+    "animationCoolOffTimeout": 2,
+    "defaultActiveApplication": "auto",
+    "activeAppDetectionPoint": "78.00,78.00"
+  },
+  "cleanup": {
+    "driverTerminalExit": 75,
+    "driverInterruptedAfterValidation": true,
+    "ownedProcessesAbsent": true,
+    "ownedPackagesUninstalled": true,
+    "originalFbooksAppMetadataExact": true,
+    "voiceOver18ptPackageRetained": true,
+    "productInputsMatched": 548,
+    "signedFilesMatched": 160,
+    "USBTerminationRequested": 18152,
+    "XRUsed": false,
+    "AndroidInstallRetried": false,
+    "originalUserLibraryBytesRead": false
+  },
+  "terminalAudit": {
+    "driverExitCode": 75,
+    "driverActivelyInterrupted": true,
+    "USBSessionTerminalExitCode": 0,
+    "port18180NoListener": true
+  },
+  "retainedFailures": [
+    {
+      "case": "沙箱内CoreDeviceService初始化20秒超时，126归档失败",
+      "classification": "环境权限",
+      "resolution": "保留原失败，经获准服务访问以127只读归档成功，未重放产品动作。"
+    },
+    {
+      "case": "应用state=4但全局SpringBoard，独立包无线数据提示覆盖",
+      "classification": "系统覆盖层",
+      "resolution": "优化截图核实后仅为自有包选择无线局域网，过渡期守卫拒绝时不重复输入。"
+    },
+    {
+      "case": "阅读器工具栏默认隐藏，等待阅读操作超时",
+      "classification": "量具前置假设",
+      "resolution": "正文tap显示工具栏后接续，不重导入。"
+    },
+    {
+      "case": "锁屏查询0/树空，排查期间朗读自然结束",
+      "classification": "原生观察和流程时序",
+      "resolution": "保留全部失败，不把自然结束计下一段；已有回执不重发。1004→753→502由两个原生上一段及同PID落盘证明。"
+    },
+    {
+      "case": "上一段立即快照仍旧值，后续同进程已落盘",
+      "classification": "量具读取时序",
+      "resolution": "仅观察原次输入的既有结果，未重发上一段。"
+    },
+    {
+      "case": "控制中心准备播放未实际恢复，关闭手势未使锁屏卡片就绪",
+      "classification": "原生准备前置未满足",
+      "resolution": "不计锁屏行为通过；用户再次解锁后从正式UI播放并暂停建立502–753基线。"
+    },
+    {
+      "case": "追加121暂停有visible/hittable及click回执，但后置树空、卡片消失",
+      "classification": "原生后置观察缺口，产品根因未确认",
+      "resolution": "不计该追加暂停完整通过；原要求暂停由45独立证明。终止并卸载自有包清理，不继续要求人工解锁。"
+    },
+    {
+      "case": "锁屏全黑截图被旧量具用于推断休眠",
+      "classification": "量具推断错误",
+      "resolution": "黑图可能受安全截图边界影响，不据此反复切电源，也不计视觉外观通过。"
+    }
+  ],
+  "remaining": [
+    "原清单四类系统按钮已有分段证据，不外推为连续闭环。",
+    "追加最终暂停后置状态、声音与物理中断仍未验证。",
+    "C其他矩阵、Android安装许可及明确延期范围保持。"
+  ],
+  "knowledgeReview": "修正黑图推断，补充回执和后置证据分开计数；相关验收资料同步。既有工具足够，无需新增或修改技能。",
+  "evidence": [
+    {
+      "path": "inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "signed-manifest.json",
+      "bytes": 23688,
+      "sha256": "14e21949f55b44517baaab02ea9b29880a48697f75afd14ba39bdeb5ca442e87"
+    },
+    {
+      "path": "fixture.json",
+      "bytes": 468,
+      "sha256": "9d693372cbccd92dc432832d36db1c17a58f96ba206066a7ca4c39ebda47395f"
+    },
+    {
+      "path": "124-required-controls-result.json",
+      "bytes": 2295,
+      "sha256": "1a69facd1a90c24095357db378769026c41ca5b55259f1ffa561a2d9e9d908d1"
+    },
+    {
+      "path": "125-termination-result.json",
+      "bytes": 288,
+      "sha256": "b2f765acd824051242886a316531cf8fcebf38b0ac04917d76c46ef54ed285d4"
+    },
+    {
+      "path": "127-data-audit.json",
+      "bytes": 568,
+      "sha256": "05df2abca83f974f9b8e76b5158e252f2fa012037bc6f42a3e6a01728366fbe6"
+    },
+    {
+      "path": "cleanup-result.json",
+      "bytes": 414,
+      "sha256": "9955eb27646ca6a70dcaefc4dcc69c4cf5282f59c7c59ef88a649bd089290761"
+    },
+    {
+      "path": "wda-exit.json",
+      "bytes": 16,
+      "sha256": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+    },
+    {
+      "path": "131-terminal-audit.json",
+      "bytes": 129,
+      "sha256": "c15f01483ea20368110e2335322c275a8b9be0fef54e72bea92d17754796d1c4"
+    },
+    {
+      "path": "118-paused-baseline-1-checkpoint.json",
+      "bytes": 1104,
+      "sha256": "c267c2cbba7bdf96e04964ee1c488be53ff4bc11981579b9acaf086b166c4e1c"
+    },
+    {
+      "path": "119-paused-lock-card.json",
+      "bytes": 7071,
+      "sha256": "aff4f978490356a1388616273841f8f0b1ab997a03f6d46474adfbfb1ef021a5"
+    },
+    {
+      "path": "122b-post-click-checkpoint.json",
+      "bytes": 1100,
+      "sha256": "4b74755f00db54138717f9acf01a8ddec0d26f44ae33c39d9112bb34f3ffce1d"
+    },
+    {
+      "path": "124-final-archive-checkpoint.json",
+      "bytes": 1102,
+      "sha256": "2be7ce91f60c1d8d2e9cae13b43dc14866c2ad7480b1939c2cdfbb6a70f978e7"
+    },
+    {
+      "path": "124-final-archive-business.json",
+      "bytes": 3049,
+      "sha256": "d5fc97e3d3a73af033c4ebc6d6375db7a39ef6b8354f7f7b8ba6613fad67762c"
+    },
+    {
+      "path": "74b-last-stable-checkpoint.json",
+      "bytes": 1100,
+      "sha256": "d69ca0474506e60bb83619a5c80c21bc6e4209f63ed1fbd87c5803437c055e00"
+    },
+    {
+      "path": "76b-middle-sample-1-checkpoint.json",
+      "bytes": 1102,
+      "sha256": "70534730d504acc097ffd31bbbed5501765a8dafe3387a6a212d98ee5ef6d5a8"
+    },
+    {
+      "path": "45-lock-pause-input.json",
+      "bytes": 151,
+      "sha256": "bf94ce087068df6ccc7eef6bb35cbd402f08db5b751f87d09d683652c6f48c69"
+    },
+    {
+      "path": "45-lock-pause-after.json",
+      "bytes": 7070,
+      "sha256": "f85997ff30a4594c157d47528a35157d31085673176b25eabc69ddda0ea9c37f"
+    },
+    {
+      "path": "48-lock-resume-input.json",
+      "bytes": 151,
+      "sha256": "7e727632189645e2e1a8911eafb3246ae6fa5c4bb48e9a71735260001412b9d7"
+    },
+    {
+      "path": "48-lock-resume-after.json",
+      "bytes": 7070,
+      "sha256": "913046b5e948f8b0ea592dec2bb80e696c752a655da140e9f98b59cc04da2ac4"
+    },
+    {
+      "path": "73-previous-from-end-input.json",
+      "bytes": 151,
+      "sha256": "0152b9e342546ad5c04b843b5e46f29e4bc0887776667d32a10dc1013b2c31e1"
+    },
+    {
+      "path": "73-previous-from-end-after.json",
+      "bytes": 7071,
+      "sha256": "9d6601116103a3fca9c838ec532a0c99054a3d8ee4fc1e71ad0319c93427569f"
+    },
+    {
+      "path": "75b-previous-middle-input.json",
+      "bytes": 151,
+      "sha256": "7e533dedc6231f7a92e2ad4acb8832cc0278595d6d2f66e9f3d6444718aa373e"
+    },
+    {
+      "path": "75b-previous-middle-after.json",
+      "bytes": 7070,
+      "sha256": "b0f0ca5997a950fe41d139c4a1abb1e7d1eb4073f552c83467c521f62469258d"
+    },
+    {
+      "path": "120-lock-next-input.json",
+      "bytes": 202,
+      "sha256": "a59052a18115ca12b3e4a6fba48c3890aabfa2449b49290d1fa91ccc5c100b4a"
+    },
+    {
+      "path": "120-lock-next-element-guard.json",
+      "bytes": 119,
+      "sha256": "2cbda4cc01583bcb1e0e836f91481ff3abbc047a9ad68877337fef7666ff442e"
+    },
+    {
+      "path": "120-lock-next-after.json",
+      "bytes": 7070,
+      "sha256": "9ba876b496c8738fc4c20c7319ab1013662b282ca3f5587f8de0cf334ffec422"
+    },
+    {
+      "path": "121-lock-pause-input.json",
+      "bytes": 199,
+      "sha256": "b646868263a3ab73c527910165b33ade3db772fca401721161fe57c1da75536e"
+    },
+    {
+      "path": "121-lock-pause-element-guard.json",
+      "bytes": 119,
+      "sha256": "2cbda4cc01583bcb1e0e836f91481ff3abbc047a9ad68877337fef7666ff442e"
+    },
+    {
+      "path": "121-lock-pause-after.json",
+      "bytes": 219,
+      "sha256": "75e05f7cded58daa5edc3cc43c7771282e2ba245f1e37b6ae85abff0087863eb"
+    }
+  ],
+  "visual": {
+    "original": {
+      "pixels": [
+        1170,
+        2532
+      ],
+      "format": "PNG",
+      "bytes": 557972
+    },
+    "uploadedPreview": {
+      "pixels": [
+        647,
+        1400
+      ],
+      "format": "JPEG",
+      "bytes": 78274
+    },
+    "originalRetained": true,
+    "blackLockscreenImagesUploaded": false,
+    "lockscreenVisualAppearanceVerified": false,
+    "qualification": "仅系统覆盖层判断查看优化截图；锁屏按钮由原生元素和状态验证，黑图不算视觉外观通过。"
+  }
+}

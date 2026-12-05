@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-01",
+  "status": "ios_audio_slider_adaptive_fix_passed_same_native_sequence_and_cold_restore",
+  "scope": "修复iOS音频进度条Material浮层语义引用异常后播放器原生树消失；仅iOS用adaptive，Android/桌面沿用Material，保留拖动预览/松手提交；Cupertino语义增减显式按10%提交。C其他缺口保留。",
+  "evidenceRoot": "/private/tmp/fbooks-mp3-adaptive-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "pids": [
+      1981,
+      1997
+    ],
+    "XRNotUsed": true
+  },
+  "package": {
+    "mode": "Release",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "entry": "同上一组原样转发语义观察器包装正式main；不override Provider，不开启/重发语义，不改SDK",
+    "files": 160,
+    "deepStrictSignature": true,
+    "productInputs": {
+      "inputs": 501,
+      "changed": [
+        "lib/features/audio/presentation/audio_player.dart"
+      ],
+      "other500Exact": true
+    },
+    "observerSHA256": "3d6c65701f4ebd84618447181b86b897c0fc2d4f9f3211d8d5cb813960845c8d",
+    "inputManifest": "/private/tmp/fbooks-mp3-adaptive-ios-physical-20261201/product-inputs.json"
+  },
+  "verificationPlan": {
+    "unit": "既有外部音频/仓储替身，真实Widget手势验证拖动期间不写音轨、松手保存；performAction真实语义增减各3秒并落库且保持暂停，另有390/800/1280既有音频控制回归",
+    "realContract": "同MP3字节、正式Files交接、实际播放暂停、坏文件拒绝、有效重开/关闭、原生滑柄拖动、冷进程恢复和结束播放/磁盘选择键清除",
+    "notExecuted": [
+      "iPad与桌面的本轮人工布局复验；已有三尺寸Widget回归不冒充人工验收",
+      "真实VoiceOver手势；本轮语义增减为Widget performAction，真机只核Adjustable和触摸拖动",
+      "听辨、物理耳机、真实来电、其他编码或系统版本",
+      "engine内部map/对象uid动态插桩；源码解释与遍历模型不冒充完整engine证据",
+      "原有5应用私有库字节比较"
+    ]
+  },
+  "validation": {
+    "directWidgetTests": 4,
+    "staticAnalysis": "No issues found",
+    "wholeFlutterSuite": 5400,
+    "contracts": {
+      "sameFailureSequencePassed": true,
+      "warmPID": 1981,
+      "coldPID": 1997,
+      "nativeObservations": [
+        {
+          "phase": "03-initial-player",
+          "labelledNodes": 21,
+          "adjustableCount": 1
+        },
+        {
+          "phase": "04-paused-after-advance",
+          "labelledNodes": 21,
+          "adjustableCount": 1
+        },
+        {
+          "phase": "05-closed-stable",
+          "labelledNodes": 20,
+          "adjustableCount": 0
+        },
+        {
+          "phase": "06-damaged-rejected",
+          "labelledNodes": 21,
+          "adjustableCount": 0
+        },
+        {
+          "phase": "07-reopened-player",
+          "labelledNodes": 22,
+          "adjustableCount": 1
+        },
+        {
+          "phase": "08-reopened-closed",
+          "labelledNodes": 20,
+          "adjustableCount": 0
+        },
+        {
+          "phase": "09-before-drag",
+          "labelledNodes": 17,
+          "adjustableCount": 1
+        },
+        {
+          "phase": "10-drag-saved",
+          "labelledNodes": 17,
+          "adjustableCount": 1
+        },
+        {
+          "phase": "11-cold-library",
+          "labelledNodes": 20,
+          "adjustableCount": 0
+        },
+        {
+          "phase": "11-cold-player",
+          "labelledNodes": 17,
+          "adjustableCount": 1
+        },
+        {
+          "phase": "12-stopped",
+          "labelledNodes": 15,
+          "adjustableCount": 0
+        }
+      ],
+      "flutterObservations": [
+        {
+          "phase": "00-empty",
+          "pid": 1981,
+          "flutterNodes": 22,
+          "batchTotal": 1,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "03-player",
+          "pid": 1981,
+          "flutterNodes": 30,
+          "batchTotal": 35,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "04-paused",
+          "pid": 1981,
+          "flutterNodes": 30,
+          "batchTotal": 56,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "05-closed",
+          "pid": 1981,
+          "flutterNodes": 29,
+          "batchTotal": 88,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "06-rejected",
+          "pid": 1981,
+          "flutterNodes": 30,
+          "batchTotal": 106,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "07-reopened",
+          "pid": 1981,
+          "flutterNodes": 30,
+          "batchTotal": 139,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "08-reclosed",
+          "pid": 1981,
+          "flutterNodes": 29,
+          "batchTotal": 171,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "09-before-drag",
+          "pid": 1981,
+          "flutterNodes": 29,
+          "batchTotal": 187,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "10-after-drag",
+          "pid": 1981,
+          "flutterNodes": 29,
+          "batchTotal": 209,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "11-cold",
+          "pid": 1997,
+          "flutterNodes": 29,
+          "batchTotal": 1,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "11-cold-player",
+          "pid": 1997,
+          "flutterNodes": 29,
+          "batchTotal": 15,
+          "budgetDrops": 0
+        },
+        {
+          "phase": "12-stopped",
+          "pid": 1997,
+          "flutterNodes": 25,
+          "batchTotal": 29,
+          "budgetDrops": 0
+        }
+      ],
+      "deltaReplay": [
+        {
+          "pid": 1981,
+          "batches": 209,
+          "missingReferences": [],
+          "boundary": "Traversal-reachability/pruning model checks both traversal/hitTest; not instrumented engine map"
+        },
+        {
+          "pid": 1997,
+          "batches": 29,
+          "missingReferences": [],
+          "boundary": "Traversal-reachability/pruning model checks both traversal/hitTest; not instrumented engine map"
+        }
+      ],
+      "all12TablesExactDuringBadAndReopen": true,
+      "cold": {
+        "oldPID": 1981,
+        "newPID": 1997,
+        "all12TablesExact": true,
+        "positionMs": 9441,
+        "nativePlayerAccessible": true
+      },
+      "drag": {
+        "nativeDrag": true,
+        "beforeMs": 4258,
+        "afterMs": 9441,
+        "nativePausedPlayButton": true,
+        "locator": {
+          "publication_id": "f0e0cfaf-3674-43cc-a388-9fa23f4491cb",
+          "locator_type": "audio-clock",
+          "locator_value": "{\"track\":\"f0e0cfaf-3674-43cc-a388-9fa23f4491cb:primary-audio\",\"revision\":\"7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765\",\"positionMs\":9441}",
+          "progression": 0.3928511984021305,
+          "updated_at": 1796132362
+        },
+        "harnessFailure": "隐藏mini被Offstage跳过，原AudioMiniPlayer断言不适用；拖动输入只发一次，当前面板的播放按钮和SQLite位置独立成立"
+      },
+      "stop": {
+        "nativeStopInputOnce": true,
+        "uiCleared": true,
+        "persistentSelectionCleared": true,
+        "originalReadOnlyDeadlineSeconds": 5,
+        "observations": [
+          {
+            "at": 1796132486.523774,
+            "matchingKeys": {}
+          }
+        ]
+      },
+      "fixtures": [
+        {
+          "path": "01-physical-audio.mp3",
+          "bytes": 95963,
+          "sha256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765"
+        },
+        {
+          "path": "02-damaged-audio.mp3",
+          "bytes": 20,
+          "sha256": "dd84353cd8f6774aa22a313e6c6a442922793f86fedbf0a2e90638d475de5b7c"
+        }
+      ],
+      "managedSourceSHAExact": true,
+      "noFrameworkOrDispatcherErrors": true,
+      "productInputs": {
+        "inputs": 501,
+        "changed": [
+          "lib/features/audio/presentation/audio_player.dart"
+        ],
+        "other500Exact": true
+      },
+      "hostRestored": true,
+      "staticAnalysis": "No issues found",
+      "wholeSuitePassed": 5400
+    },
+    "observedOSVisual": "仅查看10-drag-saved优化OS截图，390×844原生面板完整、滑柄/时钟/播放按钮可见，无裁切；不外推其他尺寸",
+    "stopTableChanges": {
+      "stored_audio_tracks": {
+        "updated_at": [
+          1796132362,
+          1796132484
+        ]
+      },
+      "stored_reading_progresses": {
+        "updated_at": [
+          1796132362,
+          1796132484
+        ]
+      }
+    }
+  },
+  "diagnosis": {
+    "baselineReport": "audio-semantics-delta-ios-physical-20261201.json",
+    "baselinePID": 1946,
+    "baseline": "同流程再次失败，112批孤立70被遍历回收、113批引用但未重发，UIKit零尺寸无子；未发失败后的关闭输入",
+    "candidate": "warm209/cold29批无同类缺失引用；同一原生重开/关闭完整成功、真实滑柄4258→9441ms、1981→1997冷库12表精确",
+    "qualification": "候选对照与源码支持该浮层路径的兼容修复；没有声称修复Flutter SDK或证明所有语义丢失均由同因导致，旧失败证据保留"
+  },
+  "failures": {
+    "candidateCompile": "本次引入clamp数值类型错误已修正；测试误用select(play:false)、语义句柄过晚释放、收尾编辑解析错误分别修正，未跳过用例/延时",
+    "analysis": "新测试曾使用弃用pipelineOwner；已改renderViews.single.owner，静态无诊断",
+    "nativeDragHarness": "拖动一次已保存9441ms；观察器跳过Offstage的mini，原断言误要求其可见而失败。保留原日志，不重发拖动；按原生面板播放按钮/SQLite/后续冷读回验证。",
+    "unresolved": "本轮相关产品失败已修复；其他C组及上述未验证范围仍保留"
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 74498,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 74408,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "本轮主动SIGINT结束XCTest"
+  },
+  "documentationAndSkillAssessment": "同步backlog、roadmap、architecture及旧报告后续链接；已有lessons覆盖原生树/增量/守卫和量具资格，无新增技能或重复经验规则。",
+  "imagePolicy": "原PNG保留，进入模型前按ICC如有转sRGB并缩至最大1280×1600 WebP82；本轮只查看一幅优化OS图",
+  "ipadFollowUp": {
+    "report": "audio-slider-adaptive-ipad-20261201.json",
+    "scope": "正式main Debug iPad模拟器横竖屏、居中弹层、真实拖动/关闭/8595ms冷恢复",
+    "qualification": "补齐iPad模拟器人工查看/原生交互，不外推真实平板、桌面或完整VoiceOver；保留原轮未验证边界"
+  }
+}

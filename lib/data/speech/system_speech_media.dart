@@ -344,7 +344,7 @@ class _SharedAudioHandler extends BaseAudioHandler {
       PlaybackState(
         controls: _controls(value.running),
         androidCompactActionIndices: const [0, 1, 2],
-        systemActions: const {MediaAction.seek},
+        systemActions: value.canSeek ? const {MediaAction.seek} : const {},
         updatePosition: value.position,
         bufferedPosition: value.duration,
         speed: value.rate,

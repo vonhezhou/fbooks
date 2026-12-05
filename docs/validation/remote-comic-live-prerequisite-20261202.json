@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-02",
+  "status": "real_remote_comic_search_available_but_both_candidate_details_failed_before_reader_acceptance",
+  "evidenceRoot": "/private/tmp/fbooks-remote-comic-preflight-20261202",
+  "scope": "为清单远程漫画跨章节双书联动寻找真实样本；只读NUC现有已启用copy_manga，不修改已有源、认证或下载任务。搜索成功，两本普通漫画详情均500，前置未满足，不启动独立App或假称跨章通过。",
+  "server": {
+    "endpoint": "http://<private-ip-1>:3210/",
+    "initialAuthMode": "none",
+    "source": "copy_manga",
+    "sourceName": "拷贝漫画",
+    "sourceEnabledAtEntry": true,
+    "authModeEvidence": "同轮初始只读auth/session工具回执，未归档完整session响应"
+  },
+  "verificationPlan": {
+    "mock": "本轮无产品改动，不添加规则镜像测试；复用Mansou真实客户端已有成功/失败回归。",
+    "real": "只读一页搜索、两个准确作品ID的详情前置及源元数据前后核对；失败即不继续图片/阅读/双书输入。",
+    "notVerified": [
+      "正式Fbooks客户端解析/错误UI",
+      "章节目录、图片清单与图片、实际在线阅读/跨章/双书联动/定位恢复",
+      "插件执行失败根因、上游站点与源更新",
+      "真机/声音/外设、并行新版备份界面"
+    ]
+  },
+  "search": {
+    "status": 200,
+    "keyword": "哆啦A梦",
+    "page": "1",
+    "results": 30,
+    "maxPage": 57,
+    "qualification": "动态结果只作本轮样本发现，不作为客户端端到端通过。未访问其他搜索结果或成人源。"
+  },
+  "detailsFailures": [
+    {
+      "id": "jiqimao",
+      "title": "哆啦A夢",
+      "request": {
+        "method": "GET",
+        "path": "comics/copy_manga/jiqimao",
+        "status": 500,
+        "elapsed": 2.6395461559295654,
+        "bytes": 144
+      },
+      "response": {
+        "error": {
+          "code": "PLUGIN_SOURCE_ERROR",
+          "message": "漫画源执行失败，请稍后重试、更新或更换漫画源。",
+          "requestId": "req-b76"
+        }
+      }
+    },
+    {
+      "id": "dlamdcp2",
+      "title": "哆啦A夢大長篇",
+      "request": {
+        "method": "GET",
+        "path": "comics/copy_manga/dlamdcp2",
+        "status": 500,
+        "elapsed": 0.5238847732543945,
+        "bytes": 144
+      },
+      "response": {
+        "error": {
+          "code": "PLUGIN_SOURCE_ERROR",
+          "message": "漫画源执行失败，请稍后重试、更新或更换漫画源。",
+          "requestId": "req-b77"
+        }
+      }
+    }
+  ],
+  "classification": {
+    "kind": "外部服务前置失败",
+    "confirmed": "Mansou HTTP500响应的PLUGIN_SOURCE_ERROR，requestId req-b76/req-b77",
+    "unknown": "未查看服务端私有栈/上游响应，不能断言规则改版、反爬、网络或Fbooks缺陷",
+    "impact": "两本候选均无目录，远程漫画跨章双书验收不能开始",
+    "attempted": "独立HTTP按正式适配器同一路径GET，两个准确ID，前后元数据；未重试同一请求、未延长超时、未绕过健康门禁",
+    "nextCondition": "可正常取得章节及图片的通用漫画样本；现有源修复/插件更新属于既有延期边界，不擅自实施"
+  },
+  "sourcePreservation": {
+    "allThreeSourceMetadataExceptHealthQualityExact": true,
+    "fieldsPreserved": [
+      [
+        "key",
+        "name",
+        "version",
+        "enabled",
+        "script_path",
+        "script_url",
+        "hash",
+        "installed_at",
+        "updated_at",
+        "favorite",
+        "canUninstall",
+        "subscriptionName"
+      ],
+      [
+        "key",
+        "name",
+        "version",
+        "enabled",
+        "script_path",
+        "script_url",
+        "hash",
+        "installed_at",
+        "updated_at",
+        "favorite",
+        "canUninstall",
+        "subscriptionName"
+      ],
+      [
+        "key",
+        "name",
+        "version",
+        "url",
+        "capabilities",
+        "searchOptions",
+        "enabled",
+        "favorite",
+        "canUninstall",
+        "script_path",
+        "script_url",
+        "hash",
+        "installed_at",
+        "updated_at",
+        "subscriptionName",
+        "originalKey"
+      ]
+    ],
+    "writeRequests": 0,
+    "healthChangesAllowed": true,
+    "qualification": "真实GET可更新源健康/质量和搜索缓存，不称全部服务器状态字节不变"
+  },
+  "finalCopyMangaHealth": {
+    "status": "unstable",
+    "observedSince": "2026-11-27T08:38:18.752Z",
+    "checkedAt": "2026-12-02T08:07:58.619Z",
+    "operations": [
+      {
+        "operation": "search",
+        "status": "available",
+        "successCount": 1,
+        "failureCount": 0,
+        "consecutiveFailures": 0,
+        "lastSuccessAt": "2026-12-02T08:05:25.733Z"
+      },
+      {
+        "operation": "comicDetails",
+        "status": "unstable",
+        "successCount": 0,
+        "failureCount": 2,
+        "consecutiveFailures": 2,
+        "lastFailureAt": "2026-12-02T08:06:37.416Z",
+        "lastErrorCode": "PLUGIN_SOURCE_ERROR"
+      }
+    ]
+  },
+  "requestsArchived": [
+    {
+      "method": "GET",
+      "path": "sources/metadata",
+      "status": 200,
+      "elapsed": 0.006456136703491211,
+      "bytes": 1998
+    },
+    {
+      "method": "GET",
+      "path": "search/copy_manga?keyword=%E5%93%86%E5%95%A6A%E6%A2%A6&page=1",
+      "status": 200,
+      "elapsed": 9.347646236419678,
+      "bytes": 7112
+    },
+    {
+      "method": "GET",
+      "path": "sources/metadata",
+      "status": 200,
+      "elapsed": 0.005197048187255859,
+      "bytes": 2376
+    },
+    {
+      "method": "GET",
+      "path": "comics/copy_manga/jiqimao",
+      "status": 500,
+      "elapsed": 2.6395461559295654,
+      "bytes": 144
+    },
+    {
+      "method": "GET",
+      "path": "comics/copy_manga/dlamdcp2",
+      "status": 500,
+      "elapsed": 0.5238847732543945,
+      "bytes": 144
+    },
+    {
+      "method": "GET",
+      "path": "sources/metadata",
+      "status": 200,
+      "elapsed": 0.013167142868041992,
+      "bytes": 2807
+    }
+  ],
+  "devicePreflight": {
+    "iPhone12": "devicectl unavailable，已异步请求重新连接解锁，未重复使用旧解锁答复当可连接证明",
+    "Android_c7a3d160": "ADB connected，showing=true/mScreenOn=false，未输入或安装",
+    "XR": "继续排除"
+  },
+  "cleanup": {
+    "newAppsOrDriversStarted": false,
+    "newServerTasksOrSourcesCreated": false,
+    "sourceWriteRequests": 0,
+    "temporaryNetworkServicesStarted": false,
+    "responsesRetainedLocally": true
+  },
+  "assessment": "本轮确认真实远程漫画剩余项的实际前置阻塞，未追加已通过的本地/模拟器组合。同步backlog/roadmap/architecture；既有外部错误与前置失败停止规则足够，无需新增技能。未提交或推送。",
+  "evidenceHashes": {
+    "01-before-body.json": "45311fb1178fca70929cdc5fcdc6816de5d1fb3c8d305ad2e7cd7a40c9797fa4",
+    "01-before-request.json": "a6b2cd98d3d4b57543f84b5e752a0a6342d6a0086dc32009af6376850dc9dc36",
+    "02-search-body.json": "b0f742946685020e8587bf96d943660df0fd88f55b1179ac75124aab032741d7",
+    "02-search-request.json": "62dcb9b9e8640f51daf89942a059781fb1e83c5011b1ce5e38d7c9ef421d8116",
+    "03-after-body.json": "de1d4b07252169f35924c9fbe9b7bfc5a95978d5fa15da575091fbdb3026b13d",
+    "03-after-request.json": "4a1d1d3f4316ef0da16303578e3c81d5b50be1f7bc6df7c6464799461bc148fb",
+    "04-source-core-preserved.json": "74f9e7121fa61e2b062e0b522cf7c9a2e4cd21470db4c6ea954effe127a1a756",
+    "05-alpha-body.json": "706435089c5302e6be6ffce92401dae00aacaa10c0f87dc1d345e3c075549b1e",
+    "05-alpha-request.json": "cc40e8abb927fb3f03a39f4a8d98c6f28cc35433dabe10b3e344bc1ace9a5a76",
+    "06-bravo-body.json": "e61f5a02c7aa14bd30fb4f1b5f67ab94fb2d643100a6b2e6b9685b2f2ada3649",
+    "06-bravo-request.json": "408f13d12ab99f021f94eca0d9e6e014557d6f392337838a0e736ae9c9f7b5a3",
+    "07-final-metadata-body.json": "33345e3a527c169db120667deb52f40190680a28115c322f48d73b80a9ce8d7a",
+    "07-final-metadata-request.json": "7f4429a8e80e651a6db16080b46f47d1efdb4eb91c451e61edf92a3aebe5f9cd",
+    "08-final-preservation.json": "6bef47f4fa784ca84be109fb1279a1df17cfa2e22d9d2ac1144233653fa17fc3",
+    "archive.py": "6696692e3f117f3d2f2b7e2b6e93e233c1fa71cf669592e901f52e658bce1e9e",
+    "details.py": "368742900d4522f865099b4f81b9072ae4cf7133b6edb18329b24a9a2b7d9a9e"
+  }
+}

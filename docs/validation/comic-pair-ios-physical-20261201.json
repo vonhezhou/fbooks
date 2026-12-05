@@ -1,0 +1,902 @@
+{
+  "date": "2026-12-01",
+  "status": "local_comic_pair_phone_tabs_physical_acceptance_passed",
+  "scope": "iPhone12正式main独立Release包：本地双CBZ窄屏标签、独立前向/联动前向及反向真实触摸、仅活动书计时、各书进度冷恢复；C整项不勾完",
+  "evidenceRoot": "/private/tmp/fbooks-comic-pair-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "package": "/private/tmp/fbooks-opds-images-ios-physical-20261201/FbooksOpdsImagesPhysicalAcceptance.app",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "productCodeChanged": false,
+    "finalAudit": {
+      "exitAll12TablesStable": true,
+      "manifests": [
+        {
+          "manifest": "product-inputs.json",
+          "count": 501,
+          "allSHAExact": true
+        },
+        {
+          "manifest": "app-manifest.json",
+          "count": 160,
+          "allSHAExact": true
+        }
+      ]
+    },
+    "boundary": "独立钥匙串/私有空分享队列/移除部署分享扩展，不访问原App Group；不算分享或发布签名验收"
+  },
+  "verificationPlan": {
+    "rules": "沿用5390项及静态分析已通过的同源码基线；本轮无产品改动，不重复全量。失败恢复/活动书规则已有单测，本轮补真实UI接线。",
+    "realContract": "自制5页CBZ经Files正式导入，真实W3C手指拖动与标签按钮；托管字节SHA、ZIP页CRC/size及完整comic-fingerprint独立核对。无新增远端接口，不启动服务遍历业务分支。",
+    "visual": "保留1170×2532原生PNG；有ICC则转sRGB，缩至长边1600/WebP82后查看；冷恢复正文裁剪按同设备PNG直接RGB核精确。",
+    "notVerified": [
+      ">=900左右同时分栏/偏移窗格拖动",
+      "系统边缘返回",
+      "Shader/帧耗时/人工长期手感",
+      "RTL/双页/平板",
+      "远程漫画跨章节联动",
+      "macOS反向拖动旧失败",
+      "自动重建双书会话布局",
+      "完整偏好字典（CoreDevice7000未取得文件）",
+      "原应用私有库逐字节比较",
+      "分享/发布签名"
+    ]
+  },
+  "fixtures": [
+    {
+      "name": "ALPHA.cbz",
+      "bytes": 38561,
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889"
+    },
+    {
+      "name": "BRAVO.cbz",
+      "bytes": 67601,
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493"
+    }
+  ],
+  "formalImport": {
+    "added": 2,
+    "duplicates": 0,
+    "unsupported": 0,
+    "pagesPerBook": 5,
+    "sourceBytesUnchanged": true
+  },
+  "independentForward": {
+    "bravo": {
+      "bravoPageIndex": 1,
+      "alphaProgressStillAbsent": true,
+      "inactiveAlphaDurationMsExact": 19076,
+      "inactiveAlphaPagesReadExact": 1,
+      "harnessFailure": "initial assertion incorrectly used index; actual comic-fingerprint locator uses page. No gesture replay or field conversion."
+    },
+    "alpha": {
+      "alphaPageIndex": 1,
+      "bravoProgressRowExact": true,
+      "inactiveBravoTimerBaselineAfter5sWriterSettle": "14-alpha-forward"
+    }
+  },
+  "linkedForward": {
+    "pages": {
+      "ALPHA": 2,
+      "BRAVO": 2
+    },
+    "inactiveBravoDurationMs": 96219,
+    "inactiveBravoPagesRead": 2,
+    "inactiveBravoCountsExact": true,
+    "inactiveCurrentPageMayFollow": true
+  },
+  "linkedReverse": {
+    "pages": {
+      "ALPHA": 1,
+      "BRAVO": 1
+    },
+    "driver": "one actual BRAVO previous drag while link enabled"
+  },
+  "unlinkedForward": {
+    "alphaPageIndex": 2,
+    "bravoPageIndex": 1,
+    "bravoFullProgressRowExact": true,
+    "linkDisabled": true
+  },
+  "coldLibrary": {
+    "stableAll12Tables": true,
+    "coldAll12TablesExact": true,
+    "oldPID": 1302,
+    "newPID": 1308
+  },
+  "coldReaders": {
+    "allNonSessionTablesExact": true,
+    "oldSessionRowsRetainedExact": true,
+    "newSessionCount": 2,
+    "progressRowsExact": true,
+    "pixelComparisons": [
+      {
+        "before": "23-before-cold-bravo",
+        "after": "29-cold-pair-bravo",
+        "nativePixelCrop": [
+          180,
+          700,
+          1000,
+          2000
+        ],
+        "RGBExact": true,
+        "colorSpace": "同设备原生PNG直接RGB通道，仅作冷恢复相等比较"
+      },
+      {
+        "before": "24-before-cold-alpha",
+        "after": "30-cold-pair-alpha",
+        "nativePixelCrop": [
+          180,
+          700,
+          1000,
+          2000
+        ],
+        "RGBExact": true,
+        "colorSpace": "同设备原生PNG直接RGB通道，仅作冷恢复相等比较"
+      }
+    ],
+    "managedAssets": [
+      {
+        "name": "ALPHA",
+        "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+        "fingerprint": "zip-crc32-v1:3657572334:17361",
+        "page": 2,
+        "entry": "003.png"
+      },
+      {
+        "name": "BRAVO",
+        "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+        "fingerprint": "zip-crc32-v1:2934892484:22812",
+        "page": 1,
+        "entry": "002.png"
+      }
+    ]
+  },
+  "coldBoundary": "主动退出双书工作区，冷重启后经ALPHA真实书卡/阅读菜单/BRAVO候选重新建立双书视图；仅各书完整进度恢复，不称自动恢复双书工作区。",
+  "finalProgress": [
+    {
+      "publication_id": "cc57fef8-39ba-4816-9ca0-092332b3b97c",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"f3dc8d8539b4fb14dc3c4adf6e1fc5b8caac0e259316a2aa846b55f76b265792\",\"fingerprint\":\"zip-crc32-v1:2934892484:22812\"}",
+      "progression": 0.4,
+      "updated_at": 1796103451
+    },
+    {
+      "publication_id": "c83142ed-b585-4c7b-95c4-2e756cc34ea1",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":2,\"chapter\":null,\"revision\":\"8255a4f6c4e63213d3483c2cbfe8be21053c21324ccbaba58c94ef50f37f52a8\",\"fingerprint\":\"zip-crc32-v1:3657572334:17361\"}",
+      "progression": 0.6,
+      "updated_at": 1796103484
+    }
+  ],
+  "finalSessions": [
+    {
+      "id": "b8066262-c1ca-4228-98ae-6f44d3a9a324",
+      "publication_id": "c83142ed-b585-4c7b-95c4-2e756cc34ea1",
+      "generation": 0,
+      "started_at": 1796103172,
+      "updated_at": 1796103615,
+      "duration_ms": 247994,
+      "pages_read": 4,
+      "page_index": 2,
+      "page_count": 5
+    },
+    {
+      "id": "2b2d1d3c-4f43-4456-9e2e-1fd2a79f6e4b",
+      "publication_id": "cc57fef8-39ba-4816-9ca0-092332b3b97c",
+      "generation": 0,
+      "started_at": 1796103254,
+      "updated_at": 1796103559,
+      "duration_ms": 131781,
+      "pages_read": 3,
+      "page_index": 1,
+      "page_count": 5
+    },
+    {
+      "id": "7fc46a09-de0f-4cc4-85ac-fab9fc5dbedf",
+      "publication_id": "c83142ed-b585-4c7b-95c4-2e756cc34ea1",
+      "generation": 0,
+      "started_at": 1796103784,
+      "updated_at": 1796103922,
+      "duration_ms": 92899,
+      "pages_read": 1,
+      "page_index": 2,
+      "page_count": 5
+    },
+    {
+      "id": "ce8bd25c-cd79-46a0-98df-3effc691a30d",
+      "publication_id": "cc57fef8-39ba-4816-9ca0-092332b3b97c",
+      "generation": 0,
+      "started_at": 1796103835,
+      "updated_at": 1796103859,
+      "duration_ms": 24638,
+      "pages_read": 1,
+      "page_index": 1,
+      "page_count": 5
+    }
+  ],
+  "failuresAndLimits": [
+    {
+      "case": "Files初始匹配",
+      "class": "量具标签假设",
+      "detail": "实际标签保留.cbz后缀，唯一守卫在选择前拒绝；按只读真实标签接续，未发输入。"
+    },
+    {
+      "case": "初始ALPHA菜单element click",
+      "class": "原因未定的UI观察",
+      "detail": "回执后仍书库且无菜单；保留05快照，改走实际书卡正式入口，不推定产品故障。"
+    },
+    {
+      "case": "BRAVO前向断言",
+      "class": "量具字段错误",
+      "detail": "comic-fingerprint字段为page，误用index；接纳原快照，不重拖或转换位置。"
+    },
+    {
+      "case": "偏好复制",
+      "class": "环境/取证未完成",
+      "detail": "CoreDevice7000未取得plist；不能断言文件不存在或偏好完整恢复。"
+    },
+    {
+      "case": "XCTest收尾",
+      "class": "主动驱动中断",
+      "detail": "功能已完成后SIGINT，exit75；不称整套XCTest通过。"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 44754,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 44752,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeConclusion": "功能完成后主动SIGINT，TEST EXECUTE INTERRUPTED；不宣称整套XCTest通过"
+  },
+  "documentationAssessment": "现有原生隔离/守卫/图像流程足够，无需新增技能；同步清单及路线图，补充page字段及窄屏双书恢复边界经验。",
+  "evidenceFiles": [
+    {
+      "path": "01-empty/state.json",
+      "bytes": 6036,
+      "sha256": "a7bb1cd3499f61a63e75fa91581ff7ff1c3a746756d9f4b77a7b29193bf55a11"
+    },
+    {
+      "path": "02-picker-ready.json",
+      "bytes": 950,
+      "sha256": "4fec624ec6cc105cc3c28891b3547fec327ca8eeded007970d3122b5ae1d58c8"
+    },
+    {
+      "path": "03-label-classification.json",
+      "bytes": 226,
+      "sha256": "b0a02d9d468a511b0899192d91f8361931fecd932fe1cb2eb413461260abd238"
+    },
+    {
+      "path": "03-own-folder/state.json",
+      "bytes": 24887,
+      "sha256": "b0aec30363545038323f037fc6c22470155fef78567ce84f21bfd491e19dbc16"
+    },
+    {
+      "path": "04-import-ready.json",
+      "bytes": 680,
+      "sha256": "09c71f14a11bef8ba151244565131c8b7c448a3657d5b228652f55754f14e0d4"
+    },
+    {
+      "path": "04-imported/image-metrics.json",
+      "bytes": 227,
+      "sha256": "61b6b054660b43680f61acb5d45a215600a4956c723a284f6a453469f640aedc"
+    },
+    {
+      "path": "04-imported/original.png",
+      "bytes": 580592,
+      "sha256": "fa056b2779f80f81a8483eafe88ab68f5f958ad15fda9244ec5f17445fb06d19"
+    },
+    {
+      "path": "04-imported/preview.webp",
+      "bytes": 31534,
+      "sha256": "4dff249c0f1cf57dd4154e2734c6d0daefe5215e3873cac52d0ce101f0fabcc4"
+    },
+    {
+      "path": "04-imported/state.json",
+      "bytes": 10645,
+      "sha256": "61d2acf1515ee098d48a86537efce72ad31aa501f6872198082b322f6ab53401"
+    },
+    {
+      "path": "05-after-menu-click/image-metrics.json",
+      "bytes": 227,
+      "sha256": "fea769df81628ee03af9274efd1a99d32e3e4714fd0a31b5c735df638f4459ff"
+    },
+    {
+      "path": "05-after-menu-click/original.png",
+      "bytes": 432879,
+      "sha256": "97e440b4268db62e305ab9fd2ccf6ad555d0b5769b9c2aff74fd71b28d1179d2"
+    },
+    {
+      "path": "05-after-menu-click/preview.webp",
+      "bytes": 17102,
+      "sha256": "537856a23080ae9785575eadfe10d80c722a3b6c657414a95e0a4b2da62a1f1e"
+    },
+    {
+      "path": "05-after-menu-click/state.json",
+      "bytes": 10223,
+      "sha256": "798bc0e9eaa338e2df2be94fb64e784835f8cbc58bf3ce067f718db921aee509"
+    },
+    {
+      "path": "05-alpha-menu-element.json",
+      "bytes": 217,
+      "sha256": "15035caca2cda529934691f1ea96c9bcdf57650dea0d9c12ee6ca9e1c26c0cb3"
+    },
+    {
+      "path": "05-menu-observation.json",
+      "bytes": 232,
+      "sha256": "cf0d159f579399f38f26d242f5e4ed95eecd0c7316688a474c5f98f0ba7b8706"
+    },
+    {
+      "path": "06-alpha-reader/image-metrics.json",
+      "bytes": 226,
+      "sha256": "e9ae7ef7edc2365de5ab5b8e083f3db2f5ac50593f1c5b3d8d07fba40ebeca1e"
+    },
+    {
+      "path": "06-alpha-reader/original.png",
+      "bytes": 323797,
+      "sha256": "b485b837a8d0020ba5e22ca1f1d639e1052a68513f4ebbaec8221235decdb386"
+    },
+    {
+      "path": "06-alpha-reader/preview.webp",
+      "bytes": 7628,
+      "sha256": "0547daddf23999963c05ec56966c59910f85ff5f0563fd8ee7e78257236712e7"
+    },
+    {
+      "path": "06-alpha-reader/state.json",
+      "bytes": 4896,
+      "sha256": "ffd63f41af9c7cf9e5ff2344b9e5c138f17c1707837bee5aa7fa99ccc89284a7"
+    },
+    {
+      "path": "07-companion-picker/state.json",
+      "bytes": 6816,
+      "sha256": "ecc5b09a3ee63f4e0a3c8cfb1559cacdecdfdd8230e987726728c07642437424"
+    },
+    {
+      "path": "08-pair-open/image-metrics.json",
+      "bytes": 227,
+      "sha256": "c684e8e31d016340399a0327b7ed954ab0210d47a44a058513c0d885aa104f1a"
+    },
+    {
+      "path": "08-pair-open/original.png",
+      "bytes": 359959,
+      "sha256": "fa6ed4b424b3b97a8b2407dba66a3e9292bfeacd5d929bc730f2dd9adc9e976e"
+    },
+    {
+      "path": "08-pair-open/preview.webp",
+      "bytes": 11964,
+      "sha256": "112153b6132be2673d8c86adbb5b1ffcb294b47a94f8ff1f9469f661b6e260c1"
+    },
+    {
+      "path": "08-pair-open/state.json",
+      "bytes": 7140,
+      "sha256": "c1bbf0cbd30ec1fedd871a92bf1b16e03efda7b2e1221ff5da6d9bcfda61014e"
+    },
+    {
+      "path": "09-pair-stable/image-metrics.json",
+      "bytes": 227,
+      "sha256": "c684e8e31d016340399a0327b7ed954ab0210d47a44a058513c0d885aa104f1a"
+    },
+    {
+      "path": "09-pair-stable/original.png",
+      "bytes": 359959,
+      "sha256": "fa6ed4b424b3b97a8b2407dba66a3e9292bfeacd5d929bc730f2dd9adc9e976e"
+    },
+    {
+      "path": "09-pair-stable/preview.webp",
+      "bytes": 11964,
+      "sha256": "112153b6132be2673d8c86adbb5b1ffcb294b47a94f8ff1f9469f661b6e260c1"
+    },
+    {
+      "path": "09-pair-stable/state.json",
+      "bytes": 7474,
+      "sha256": "2340fe426dea7ad7e55f2a9b4284bca4d18bf8da745fb4b95f35310ae57fdd10"
+    },
+    {
+      "path": "10-bravo-next-input.json",
+      "bytes": 837,
+      "sha256": "b5591104ab73db2c1b59ad07bedf2f79559ba1725b00bb441bcdb247afb8ff46"
+    },
+    {
+      "path": "11-bravo-forward/image-metrics.json",
+      "bytes": 227,
+      "sha256": "7580db73604799beb1523fcffd0e08da664d7f070d806fd4f898ce200f2de601"
+    },
+    {
+      "path": "11-bravo-forward/original.png",
+      "bytes": 360323,
+      "sha256": "1eb21f2e44b088f5ad6ee91f19cec80c0076e01a10a26a5a3d00813e8b6df4e5"
+    },
+    {
+      "path": "11-bravo-forward/preview.webp",
+      "bytes": 12366,
+      "sha256": "10587bd852add1f8cc234c2e7b83a4e57a3e5d1114f14fb8900c61352e2e39d0"
+    },
+    {
+      "path": "11-bravo-forward/state.json",
+      "bytes": 7857,
+      "sha256": "3d399e1bfdf6fa8135588d6b40a34fcb6cc6f0e0ca7ce21313710e9ddcee5ebe"
+    },
+    {
+      "path": "11-bravo-independent-contract.json",
+      "bytes": 286,
+      "sha256": "cf6dcc173e27d7171c5e9d39aad8cdca2053741d8d74140c3c613abcd1f26b7f"
+    },
+    {
+      "path": "12-alpha-activated/image-metrics.json",
+      "bytes": 227,
+      "sha256": "98edb6d18ccb0a4a968e1b30e278d53375106c367dd97cb7fd50696947624231"
+    },
+    {
+      "path": "12-alpha-activated/original.png",
+      "bytes": 406770,
+      "sha256": "35faba1f86101f2730c58e3aab70d6968f992618d2d45d0f48b2546c983b78fc"
+    },
+    {
+      "path": "12-alpha-activated/preview.webp",
+      "bytes": 14406,
+      "sha256": "75922a6a7dcb13ae9f2955ac22405b9af5d109589763de0727114037c267e873"
+    },
+    {
+      "path": "12-alpha-activated/state.json",
+      "bytes": 10650,
+      "sha256": "2bbaacc591927c408120fd76a82fe1553a856f87fff97b95ce1f4bc4a20ff86a"
+    },
+    {
+      "path": "13-alpha-next-input.json",
+      "bytes": 837,
+      "sha256": "b5591104ab73db2c1b59ad07bedf2f79559ba1725b00bb441bcdb247afb8ff46"
+    },
+    {
+      "path": "14-alpha-forward/image-metrics.json",
+      "bytes": 227,
+      "sha256": "5efe2aeaf6bfd943368c02c771187499f9d87ed7a2651dd5313035eab1efa410"
+    },
+    {
+      "path": "14-alpha-forward/original.png",
+      "bytes": 404664,
+      "sha256": "9b4bac26c9e68b22c8b06bd414dfc302acf188fb2167e5d3f2c3a013ec254db3"
+    },
+    {
+      "path": "14-alpha-forward/preview.webp",
+      "bytes": 14828,
+      "sha256": "76ae6adf7547cea96ac9ba9a5ca0277db210727109f3b7861fc15071c4625fe4"
+    },
+    {
+      "path": "14-alpha-forward/state.json",
+      "bytes": 11016,
+      "sha256": "5fc26b7d7c1ace930d35a1c3b4a3a62410d3f1115fd83743fdb3b766d0e7e271"
+    },
+    {
+      "path": "14-alpha-independent-contract.json",
+      "bytes": 129,
+      "sha256": "8c630223a8ea8725d9b364f2a9748d4c53e32e2307c296e3e975331e70fe4dd0"
+    },
+    {
+      "path": "15-linked-ready/state.json",
+      "bytes": 11046,
+      "sha256": "6fc754002d9046b5245766e50303f2bfddfd6f010ab2d7878f22b70e4981cccd"
+    },
+    {
+      "path": "16-linked-alpha-next-input.json",
+      "bytes": 837,
+      "sha256": "b5591104ab73db2c1b59ad07bedf2f79559ba1725b00bb441bcdb247afb8ff46"
+    },
+    {
+      "path": "17-linked-contract.json",
+      "bytes": 194,
+      "sha256": "a070c592b960a58e9928c15a29d2eba19d5ad7e147f2d9da8f7f8e526f4cc5fe"
+    },
+    {
+      "path": "17-linked-forward/image-metrics.json",
+      "bytes": 227,
+      "sha256": "801e1993a55a07794e6bd6d820b446f04c5b5fa174708909f0b8c19980cf9c3b"
+    },
+    {
+      "path": "17-linked-forward/original.png",
+      "bytes": 404652,
+      "sha256": "ec11973da0c4d3dcfd5a6cb7e42107a44d57ae215cdbe05904bff25e55d37165"
+    },
+    {
+      "path": "17-linked-forward/preview.webp",
+      "bytes": 14764,
+      "sha256": "3ab46e0caae1ec998c1b16d2ade31e485c7ed0fb41726a33e315f0ca14fba658"
+    },
+    {
+      "path": "17-linked-forward/state.json",
+      "bytes": 11047,
+      "sha256": "685a6ab50e91eab253ac213a0916eadb935621f2d2483534b2138fdfc70f89d1"
+    },
+    {
+      "path": "18-bravo-active/image-metrics.json",
+      "bytes": 227,
+      "sha256": "3a8f121e14b10793dfb9484ca40851c0ce4027bdb65d750cceeedb6ae62ea4e2"
+    },
+    {
+      "path": "18-bravo-active/original.png",
+      "bytes": 360510,
+      "sha256": "620c5e8eaa5956e060c869ac91d0bd55690f255553af584d25724ccc7b7c3b5b"
+    },
+    {
+      "path": "18-bravo-active/preview.webp",
+      "bytes": 12106,
+      "sha256": "48201f3fa0479677b6fc6670a3e4ef688d49b84d4757789ac6e28a57776cb194"
+    },
+    {
+      "path": "18-bravo-active/state.json",
+      "bytes": 8267,
+      "sha256": "d4d4ba62c2d48dde2bde69fd96a47cc39867b71ed9a13ae4e9e106f3531dd474"
+    },
+    {
+      "path": "19-linked-bravo-previous-input.json",
+      "bytes": 841,
+      "sha256": "eca127d5c669126d68e39036c681326302b5ab15604923ae1cd43b7e48fce829"
+    },
+    {
+      "path": "20-linked-reverse/image-metrics.json",
+      "bytes": 227,
+      "sha256": "58dc7a27071380e508a4148ffa2eb563f3686bdb263d8ef0d94ad0a103c4f4f1"
+    },
+    {
+      "path": "20-linked-reverse/original.png",
+      "bytes": 359884,
+      "sha256": "6a24374ab842fe6b2967028d8249678d8f82ae793cc9db5c4168679a96565444"
+    },
+    {
+      "path": "20-linked-reverse/preview.webp",
+      "bytes": 12138,
+      "sha256": "23a7bdfac911f16f5733a0303bf6f5010ff28c4f156404ffd9fa15bd016d96cb"
+    },
+    {
+      "path": "20-linked-reverse/state.json",
+      "bytes": 8268,
+      "sha256": "124ba783170f40e3320821829c51a8862c5f33779b3d8993b1a5a897122ab103"
+    },
+    {
+      "path": "20-reverse-contract.json",
+      "bytes": 116,
+      "sha256": "ed6c5032b69b897110ec037354fdf68e86bf37051469df03a454cd70932715f5"
+    },
+    {
+      "path": "21-unlinked-alpha-next-input.json",
+      "bytes": 837,
+      "sha256": "b5591104ab73db2c1b59ad07bedf2f79559ba1725b00bb441bcdb247afb8ff46"
+    },
+    {
+      "path": "22-independent-final-alpha/image-metrics.json",
+      "bytes": 227,
+      "sha256": "77241c24c82e828ca177a7c87de29861d5b1feed74228fbd4a2d85421f5e65cb"
+    },
+    {
+      "path": "22-independent-final-alpha/original.png",
+      "bytes": 406019,
+      "sha256": "edb5bf23115310ffd08dc484a500f3c5b6e0a9afb897fc920f6b2ce11116639b"
+    },
+    {
+      "path": "22-independent-final-alpha/preview.webp",
+      "bytes": 14964,
+      "sha256": "e2d6a7e3d632d1bb397535854377ba896f86879a088b9888e8ee3836db9a274e"
+    },
+    {
+      "path": "22-independent-final-alpha/state.json",
+      "bytes": 11018,
+      "sha256": "3bb62915b30ea49a22a5d8f060e5cb0b0067da70405759896079cab6c0075dba"
+    },
+    {
+      "path": "22-unlinked-contract.json",
+      "bytes": 109,
+      "sha256": "7a766c5ce46fb7a473b64c516b67c54d19a34f66b4348593def902635c80f15b"
+    },
+    {
+      "path": "23-before-cold-bravo/image-metrics.json",
+      "bytes": 227,
+      "sha256": "a778f24b8f04bc51c8a163f9a4d6806cdfeaeaa58caac960db261b5e069cfa1e"
+    },
+    {
+      "path": "23-before-cold-bravo/original.png",
+      "bytes": 360793,
+      "sha256": "5a216d9b37786b3e3a01bfb679b0b2b259365facf77fc4aff8430545b2a50791"
+    },
+    {
+      "path": "23-before-cold-bravo/preview.webp",
+      "bytes": 12376,
+      "sha256": "2d434b93ba6c2a63c2db98de3e5bc7e5a869ca5963651cf3852abb448ff26621"
+    },
+    {
+      "path": "23-before-cold-bravo/state.json",
+      "bytes": 8238,
+      "sha256": "3c634a383a175e14918e19747509072546df8e81a69b64d62a00d1d1694f7647"
+    },
+    {
+      "path": "24-before-cold-alpha/image-metrics.json",
+      "bytes": 227,
+      "sha256": "77241c24c82e828ca177a7c87de29861d5b1feed74228fbd4a2d85421f5e65cb"
+    },
+    {
+      "path": "24-before-cold-alpha/original.png",
+      "bytes": 406019,
+      "sha256": "edb5bf23115310ffd08dc484a500f3c5b6e0a9afb897fc920f6b2ce11116639b"
+    },
+    {
+      "path": "24-before-cold-alpha/preview.webp",
+      "bytes": 14964,
+      "sha256": "e2d6a7e3d632d1bb397535854377ba896f86879a088b9888e8ee3836db9a274e"
+    },
+    {
+      "path": "24-before-cold-alpha/state.json",
+      "bytes": 11018,
+      "sha256": "cbcb54879a4125f321ea9c8b412655121230f15ee95aa1a4c5dd235fb5b38e2a"
+    },
+    {
+      "path": "25-workspace-closed/state.json",
+      "bytes": 7947,
+      "sha256": "0702c88bedee17e7ad5338aaf82000ddd81079d3b56a024bc6a5fece4cad9b7f"
+    },
+    {
+      "path": "26-library-stable/state.json",
+      "bytes": 11659,
+      "sha256": "95ff7cc3fbf773057f1d885e6aff5729e5eb34825e9ef627492baa8f63d6ea38"
+    },
+    {
+      "path": "27-cold-contract.json",
+      "bytes": 99,
+      "sha256": "62e15c0a31988fa73221b1410656da8abc7451036129aa36b5aeae23976bb690"
+    },
+    {
+      "path": "27-cold-launch.json",
+      "bytes": 235,
+      "sha256": "bf212fb7282a4fef2449622cf5d5061bd97f08bcbd6b92d0f20ac4281bfc758b"
+    },
+    {
+      "path": "27-cold-library/state.json",
+      "bytes": 11659,
+      "sha256": "314d5e0b813314a8f1719c178d0e2e2f9a3744bef1e3099301105324507f5e27"
+    },
+    {
+      "path": "28-cold-alpha/image-metrics.json",
+      "bytes": 226,
+      "sha256": "3218ffc4320b0afe19b8379124b673e2b0b201fded6d576f27d1ef731f02407f"
+    },
+    {
+      "path": "28-cold-alpha/original.png",
+      "bytes": 325421,
+      "sha256": "d1a8e0dd2ae284174ac63c7efcd8e7d5ad4cc72e64f60c0a1794337a8e26ae69"
+    },
+    {
+      "path": "28-cold-alpha/preview.webp",
+      "bytes": 7844,
+      "sha256": "b37db0123586fe481e4c29957d3de43c6799ac36fac4911a8a9c9fbc076960e5"
+    },
+    {
+      "path": "28-cold-alpha/state.json",
+      "bytes": 6665,
+      "sha256": "455840fdf40c1c1bf2d35444ad02479e3f0e6de314cadc43f39d21a57566848c"
+    },
+    {
+      "path": "29-cold-pair-bravo/image-metrics.json",
+      "bytes": 227,
+      "sha256": "f4d44160fa398cf6f66aed3b1663e57c41640e240e5930cf36356c6725a2f4b2"
+    },
+    {
+      "path": "29-cold-pair-bravo/original.png",
+      "bytes": 360634,
+      "sha256": "5dd556eeaece6db3ad7d6631a3423ed047ca7da0143d748d9bec84a17cce9102"
+    },
+    {
+      "path": "29-cold-pair-bravo/preview.webp",
+      "bytes": 12144,
+      "sha256": "048adb5f95a9f1bfafc472526abfbb943c2f0bdf886b4790d222f62dfd140dd3"
+    },
+    {
+      "path": "29-cold-pair-bravo/state.json",
+      "bytes": 8905,
+      "sha256": "6cda2bd9552ef6f42e6c64ef434fa8c039a0b2109819e1722acbba4f8664a156"
+    },
+    {
+      "path": "30-cold-pair-alpha/image-metrics.json",
+      "bytes": 227,
+      "sha256": "f257d919cf45e604b328b0862b1e2b8e8f1f1fdbc747073402d6dbbba89d7f06"
+    },
+    {
+      "path": "30-cold-pair-alpha/original.png",
+      "bytes": 405735,
+      "sha256": "9ad7791d16745031b2f80e1a7c581eaae384a09a74444865742dcc1a86e29467"
+    },
+    {
+      "path": "30-cold-pair-alpha/preview.webp",
+      "bytes": 14866,
+      "sha256": "e829a18493dac1a2bbf6ef82dd8257ca711a3b227f5f73de538431bb138903d6"
+    },
+    {
+      "path": "30-cold-pair-alpha/state.json",
+      "bytes": 11686,
+      "sha256": "1f6092f080ffd8f1c09a3406223e480c41661c8b16f6751ae6fdb2dd878769aa"
+    },
+    {
+      "path": "31-cold-recovery-contract.json",
+      "bytes": 1193,
+      "sha256": "7b7dc8da60963f5e92f959e4b2a7cb26b543e9767408260217f347bd8ad594e9"
+    },
+    {
+      "path": "32-final-library/state.json",
+      "bytes": 12327,
+      "sha256": "3052d9e2a5e8238b3979fbc52e43932b3ea42a789f72ad44aba6425c7f8e3adc"
+    },
+    {
+      "path": "33-final-stable/state.json",
+      "bytes": 12327,
+      "sha256": "3052d9e2a5e8238b3979fbc52e43932b3ea42a789f72ad44aba6425c7f8e3adc"
+    },
+    {
+      "path": "34-final-contract.json",
+      "bytes": 254,
+      "sha256": "c17daab83030f08bf2f098dfd60f2029144a28d48e1ece22ede046cea7fae96e"
+    },
+    {
+      "path": "46-native-session-deleted.json",
+      "bytes": 40,
+      "sha256": "ec681a288ce6edc9c0101541a05aeee3570687acf1fb9ca4b1da42ed15067710"
+    },
+    {
+      "path": "46-own-terminated.json",
+      "bytes": 39,
+      "sha256": "9a498c2e1c1d56f7c65ec64b230f0200e11b9e025a35d2c95afb71121e009e58"
+    },
+    {
+      "path": "47-uninstall.json",
+      "bytes": 743,
+      "sha256": "61d0ff11b7473f4b51d16ed4dcda680ff94ae905033d462251d54bdf242f1998"
+    },
+    {
+      "path": "48-apps-after.json",
+      "bytes": 4968,
+      "sha256": "7e32fbd1499222e4fbe3e96a409d0818741cce67b78f2c6d3ec3748aea604913"
+    },
+    {
+      "path": "49-cleanup.json",
+      "bytes": 693,
+      "sha256": "a8a495d2b9e8f64be7ded63f1c3886596149d0e03cff5edd4cd7ffc17763a202"
+    },
+    {
+      "path": "ALPHA-managed.cbz",
+      "bytes": 38561,
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889"
+    },
+    {
+      "path": "ALPHA.cbz",
+      "bytes": 38561,
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889"
+    },
+    {
+      "path": "BRAVO-managed.cbz",
+      "bytes": 67601,
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493"
+    },
+    {
+      "path": "BRAVO.cbz",
+      "bytes": 67601,
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493"
+    },
+    {
+      "path": "action.py",
+      "bytes": 1495,
+      "sha256": "f16e8a6090efd770e4839f017d701527e4dbf9ed10e6fe716e2945a3b968bf54"
+    },
+    {
+      "path": "alert.py",
+      "bytes": 1021,
+      "sha256": "b713a43c4331f1cf702cba37a89e2a27fd2f322c59f962054851a7d91fea760e"
+    },
+    {
+      "path": "app-manifest.json",
+      "bytes": 31825,
+      "sha256": "304cd50d3994f89391a45f4d779a7230195c6865e4f012038a6167db4c8ec557"
+    },
+    {
+      "path": "apps-before.json",
+      "bytes": 4966,
+      "sha256": "542e04e91433e09233df05de76dacf449e66b382c68a471358ceaa4dbad3e390"
+    },
+    {
+      "path": "archive.py",
+      "bytes": 7089,
+      "sha256": "8a64e6c015cfed0e88ec8dafdd076efa8aaa080bb56e845e87131cb1bc556184"
+    },
+    {
+      "path": "cleanup.py",
+      "bytes": 2489,
+      "sha256": "2c9f0e38f7514b551c820041c9a617c5e6388d2ed1e604e6e10ab9352e341552"
+    },
+    {
+      "path": "click.py",
+      "bytes": 1048,
+      "sha256": "42ea8247c691e03072eafae1f035db90231ad634c29e083a378fad5a60b7a033"
+    },
+    {
+      "path": "fixture-manifest.json",
+      "bytes": 272,
+      "sha256": "9f934a307680dbd577ed958689da879b071cd9e508ccc0d886d62d17ac5a3fd1"
+    },
+    {
+      "path": "gesture.py",
+      "bytes": 685,
+      "sha256": "2c1bad3f5aafc32fe4c6cb5168dee31f7859ebc8146013a51fd9281413589d7d"
+    },
+    {
+      "path": "install.json",
+      "bytes": 1111,
+      "sha256": "a8c6dbd6793ede9f0358c3d7ef50e9d9fb674216eec71a8f929cc530cc0d522d"
+    },
+    {
+      "path": "lock.json",
+      "bytes": 592,
+      "sha256": "076611543ff331eb39fc073b2b3884bc5997b103532dfeacbf3e0a0530a6bddd"
+    },
+    {
+      "path": "native-click-trace.json",
+      "bytes": 4989,
+      "sha256": "48d4e894381959f9065339a4d7df62eaf5b0b7cbbc275f6760f758ffb3b76f15"
+    },
+    {
+      "path": "native-session.json",
+      "bytes": 215,
+      "sha256": "8d672911b90b214c2fe179226d0fad1b26a562dc0aa5ff44e1e01e6522cee23f"
+    },
+    {
+      "path": "native.py",
+      "bytes": 4173,
+      "sha256": "ae15b8fbd361d2337067bc47dd530df6ba4eb49eb839bfae0a0036d436c4b44c"
+    },
+    {
+      "path": "probe.py",
+      "bytes": 504,
+      "sha256": "5d5c9e41b03e073f817b1d0d081da91a9f7f5572a13a9ac53e13e7f1e2a18c92"
+    },
+    {
+      "path": "product-inputs.json",
+      "bytes": 79167,
+      "sha256": "98edd2179a1370e302e145da797d60d4440965977f3205f1c2cef404bcecc73b"
+    },
+    {
+      "path": "usb-process.json",
+      "bytes": 13,
+      "sha256": "7e888a4f51f2fda83ce1f103634c32bb001a407874fe2f5e3c660a7777c546cf"
+    },
+    {
+      "path": "wait-label.py",
+      "bytes": 1051,
+      "sha256": "984d48750489b9ca38c814e8a2bbfbe56ea10b4cd6234659c83897fad58b2a04"
+    },
+    {
+      "path": "wda-process.json",
+      "bytes": 562,
+      "sha256": "8479b0490c14ac647815a1a3e4b88789aa51a11b5646d1855bf98accd974a7f5"
+    }
+  ]
+}

@@ -23,6 +23,7 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
     Future<void>? abortTrigger,
   }) async {
     _logger.info('OPDS catalog request started.');
+    endpoint = credentials?.url?.conceal(endpoint) ?? endpoint;
     try {
       final abort = Completer<void>();
       void cancel() {
@@ -36,15 +37,18 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
         final request =
             http.AbortableRequest(
                 'GET',
-                effectiveEndpoint,
+                credentials?.url?.reveal(effectiveEndpoint) ??
+                    effectiveEndpoint,
                 abortTrigger: abort.future,
               )
               ..followRedirects = false
               ..headers.addAll({
                 'Accept': 'application/opds+json, application/atom+xml, application/xml',
-                if (credentials != null &&
-                    effectiveEndpoint.origin == endpoint.origin)
-                  'Authorization': credentials.authorizationHeader,
+                if (credentials?.hasBasic == true &&
+                    effectiveEndpoint.origin == endpoint.origin &&
+                    (credentials?.url == null ||
+                        effectiveEndpoint.origin == credentials!.url!.origin))
+                  'Authorization': credentials!.authorizationHeader,
               });
         final streamed = await _client
             .send(request)
@@ -64,6 +68,8 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
             throw const FormatException('Invalid OPDS redirect');
           }
           effectiveEndpoint = effectiveEndpoint.resolve(location);
+          effectiveEndpoint =
+              credentials?.url?.conceal(effectiveEndpoint) ?? effectiveEndpoint;
           if (!['http', 'https'].contains(effectiveEndpoint.scheme)) {
             throw const FormatException('Invalid OPDS redirect scheme');
           }
@@ -103,13 +109,63 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
         ),
       };
       _logger.info('OPDS catalog request completed.');
-      return catalog;
+      final url = credentials?.url;
+      if (url == null) return catalog;
+      return OpdsCatalog(
+        title: catalog.title,
+        publications: [
+          for (final book in catalog.publications)
+            OpdsPublication(
+              title: book.title,
+              authors: book.authors,
+              description: book.description,
+              publishedAt: book.publishedAt,
+              tags: book.tags,
+              coverUri: book.coverUri == null
+                  ? null
+                  : url.conceal(book.coverUri!),
+              acquisitions: [
+                for (final item in book.acquisitions)
+                  OpdsAcquisition(
+                    href: url.conceal(item.href),
+                    mediaType: item.mediaType,
+                  ),
+              ],
+            ),
+        ],
+        navigation: [
+          for (final link in catalog.navigation)
+            OpdsNavigationLink(title: link.title, href: url.conceal(link.href)),
+        ],
+        next: catalog.next == null ? null : url.conceal(catalog.next!),
+        search: catalog.search == null
+            ? null
+            : OpdsSearchLink(
+                href: url.conceal(Uri.parse(catalog.search!.href)).toString(),
+                description: catalog.search!.description,
+              ),
+      );
     } catch (error, stackTrace) {
       _logger.severe(
         'OPDS catalog request failed: errorType=${error.runtimeType}.',
         null,
         stackTrace,
       );
+      if (credentials?.url != null && error is http.RequestAbortedException) {
+        Error.throwWithStackTrace(
+          http.RequestAbortedException(endpoint),
+          stackTrace,
+        );
+      }
+      if (credentials?.url != null) {
+        Error.throwWithStackTrace(
+          http.ClientException(
+            'Authenticated OPDS request failed (${error.runtimeType})',
+            endpoint,
+          ),
+          stackTrace,
+        );
+      }
       Error.throwWithStackTrace(error, stackTrace);
     }
   }

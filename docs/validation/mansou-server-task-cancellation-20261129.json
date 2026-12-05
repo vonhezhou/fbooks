@@ -1,0 +1,215 @@
+{
+  "date": "2026-11-29",
+  "scope": "real Mansou novel server task cancellation/new task completion and terminal-state UI fix",
+  "problem": "Details offered Resume for cancelled tasks, while both server source contracts and real novel API keep cancellation terminal. Existing Server download action can create a new task.",
+  "fix": "Offer Resume only for paused/failed tasks; keep cancelled status and existing new-download entry. No server/protocol/API signature changes.",
+  "sourceInputs": {
+    "count": 417,
+    "file": "product-inputs.json",
+    "changesFromPrevious417": [
+      {
+        "path": "lib/features/sources/presentation/catalog_book_details_page.dart",
+        "oldSha256": "e1d2892d6c806c42e3bc8c985e240f3d22afdedeb6ca6f533992ee3607a9102d",
+        "newSha256": "bcd431b5c3b08d5d68ee0060faa146591dc26c3e5e752b880a1d1132a246072d"
+      }
+    ]
+  },
+  "validationPlan": {
+    "mock": "HTTP adapter verifies scoped credentials, encoded task id, cancelled status parsing and404; three-size Widget state flow checks cancelled has no Resume and fresh download preserves one library identity.",
+    "real": "One unique enabled two-chapter fixture source on real none-auth NUC; own running task cancellation/upstream socket closure, cancelled resume no-op, distinct new task completion/two EPUB chapters and unknown-task404. Not per-branch full real validation.",
+    "notVerified": "mobile native touch/Chinese input, comic task writes, authentication-required deployment, actual third-party source failure and full-page font rendering"
+  },
+  "live": {
+    "endpoint": "http://<private-ip-1>:3210/",
+    "initialOrchestrator": {
+      "endpoint": "http://<private-ip-1>:3210/",
+      "nonce": "7cd7161ef19646f7b58ce5dcae6899a7",
+      "name": "Fbooks task cancellation 7cd7161ef19646f7b58ce5dcae6899a7",
+      "fixtureBase": "http://<private-ip-2>:55316/7cd7161ef19646f7b58ce5dcae6899a7/",
+      "passed": true,
+      "cleanupPassed": false,
+      "clientExitCode": 0,
+      "stages": {
+        "firstTaskId": "42569613-4b19-420a-8017-24f467b3d722",
+        "runningStatus": "running",
+        "cancelledStatus": "cancelled",
+        "upstreamDisconnected": true,
+        "cancelledResumeRemainsTerminal": true,
+        "secondTaskId": "609f3ff3-bd44-44f9-b348-0da38886a21b",
+        "completedStatus": "completed",
+        "completedExportBytes": 2765,
+        "missingTaskCancelHttp": 404,
+        "passed": true
+      },
+      "exportSha256": "2e322bc3e5ffe200c37eb87aef407d6aef4f668b14d7b091b5fa3fe57f61752b",
+      "exportChapterCount": 2,
+      "cleanupError": "<HTTPError 400: 'Bad Request'>",
+      "fixtureClosed": true
+    },
+    "clientStages": {
+      "firstTaskId": "42569613-4b19-420a-8017-24f467b3d722",
+      "runningStatus": "running",
+      "cancelledStatus": "cancelled",
+      "upstreamDisconnected": true,
+      "cancelledResumeRemainsTerminal": true,
+      "secondTaskId": "609f3ff3-bd44-44f9-b348-0da38886a21b",
+      "completedStatus": "completed",
+      "completedExportBytes": 2765,
+      "missingTaskCancelHttp": 404,
+      "passed": true
+    },
+    "fixtureEvents": "fixture-events.jsonl",
+    "requestingServerAddress": "<private-ip-1>",
+    "export": {
+      "file": "completed.epub",
+      "bytes": 2765,
+      "sha256": "2e322bc3e5ffe200c37eb87aef407d6aef4f668b14d7b091b5fa3fe57f61752b",
+      "independentZipChapterCount": 2
+    },
+    "cleanup": {
+      "cleanupPassed": true,
+      "deletedOwnedTaskIds": [
+        "42569613-4b19-420a-8017-24f467b3d722",
+        "609f3ff3-bd44-44f9-b348-0da38886a21b"
+      ],
+      "deletedOwnedSourceId": "local:63cddf0519b6bace",
+      "originalTaskJsonExact": true,
+      "originalSourceCoreStatesExact": true,
+      "originalSubscriptionsExact": true,
+      "novelSources": 320,
+      "comicSources": 3,
+      "novelTasks": 2,
+      "comicTasks": 1,
+      "previousDeleteFailureRetained": true,
+      "requestFix": "omit Content-Type when request has no body; no task create/cancel repeated"
+    }
+  },
+  "tests": {
+    "red": {
+      "failed": 3,
+      "exitCode": 1,
+      "log": "ui-red.log",
+      "reason": "cancelled state still rendered Resume in390/800/1280"
+    },
+    "module": {
+      "passed": 17,
+      "exitCode": 0,
+      "log": "module-tests.log"
+    },
+    "realClient": {
+      "passed": 1,
+      "exitCode": 0,
+      "log": "client.log"
+    },
+    "visual": {
+      "passed": 3,
+      "exitCode": 0,
+      "log": "visual-tests.log",
+      "finalPortablePathLog": "visual-final-path.log"
+    },
+    "analysis": {
+      "result": "No issues found",
+      "exitCode": 0,
+      "log": "analyze.log"
+    },
+    "full": {
+      "passed": 5385,
+      "exitCode": 0,
+      "log": "full-tests.log"
+    },
+    "format": {
+      "changed": 0,
+      "exitCode": 0,
+      "log": "format.log"
+    }
+  },
+  "visual": {
+    "metadata": {
+      "images": [
+        {
+          "path": "cancelled-390.png",
+          "pixels": [
+            390,
+            844
+          ],
+          "bytes": 27401,
+          "optimized": "cancelled-390.webp",
+          "optimizedPixels": [
+            390,
+            844
+          ],
+          "optimizedBytes": 7738
+        },
+        {
+          "path": "cancelled-800.png",
+          "pixels": [
+            800,
+            1000
+          ],
+          "bytes": 51634,
+          "optimized": "cancelled-800.webp",
+          "optimizedPixels": [
+            800,
+            1000
+          ],
+          "optimizedBytes": 9590
+        },
+        {
+          "path": "cancelled-1280.png",
+          "pixels": [
+            1280,
+            900
+          ],
+          "bytes": 53714,
+          "optimized": "cancelled-1280.webp",
+          "optimizedPixels": [
+            1280,
+            900
+          ],
+          "optimizedBytes": 10232
+        }
+      ],
+      "font": {
+        "path": "/System/Library/Fonts/STHeiti Medium.ttc",
+        "sha256": "2d37f927fb4c24a2ba4d318b903a607f6b7ad4e5f365c26aba6aaccb84038beb"
+      }
+    },
+    "inspection": "390/800/1280 screenshots show readable cancelled status/new download/chapter controls without Resume or overflow. AppBar title and cover decorative text have test font squares; no full-page glyph pass claim."
+  },
+  "retainedFailures": [
+    {
+      "failure": "Original Widget state flow offered Resume for cancelled task in all3 sizes",
+      "classification": "existing product terminal-state UI defect",
+      "resolution": "Paused/failed retain Resume; cancelled uses existing new-download action. Same scoped flow now green and real task API confirmed no-op resume."
+    },
+    {
+      "failure": "Initial cleanup DELETE received400 with JSON Content-Type but no body",
+      "classification": "orchestrator request assembly error",
+      "evidence": [
+        "orchestrator.log",
+        "orchestrator-calls.json",
+        "live-summary.json"
+      ],
+      "resolution": "Kept first failure, removed JSON header for no-body requests; only cleanup continued. Client contract not repeated, exact own task/source identities verified before successful deletes."
+    },
+    {
+      "failure": "First attempt to read screenshot files found none because preview helper disabled without font environment",
+      "classification": "visual harness configuration missing",
+      "resolution": "Enabled existing Chinese font/icons path, generated and inspected3 captures; final test output path portable under/tmp. Not a product rendering failure."
+    }
+  ],
+  "limitations": [
+    "Controlled upstream content through real NUC/runtime, not real third-party source reliability or native mobile UI acceptance",
+    "Source configuration preservation compares original id/name/url/enabled/favorite and exact subscriptions; quality timestamps may change. All original task JSON exactly preserved.",
+    "Temporarily created/enabled one owned source and two owned tasks, then removed; no original source/task was a write target and no user library opened.",
+    "No precise cancellation latency/performance gate; observed upstream TCP disconnect within existing5s contract deadline.",
+    "Widget external catalog stub and real HTTP adapter/service are separately validated; real tasks have distinct IDs while Widget only checks action/book identity."
+  ],
+  "documentationAssessment": "同步架构、路线图、清单和Mansou范围记录；补强终态契约/失败清理经验，现有测试技能足够，无需新增技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-mansou-task-cancel-contract-20261129",
+    "manifest": "manifest.json",
+    "files": 39,
+    "sha256": "25f3b41c4242c3bcdb275725ea104cf77710ba6be137acadc558d22caa235a35"
+  }
+}

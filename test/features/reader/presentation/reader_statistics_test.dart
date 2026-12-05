@@ -33,7 +33,11 @@ void main() {
       pageCount: 10,
     ),
   );
-  Future<void> pump(WidgetTester tester, {ScrollController? scroll}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    ScrollController? scroll,
+    bool compact = false,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -70,14 +74,14 @@ void main() {
                               child: const SizedBox(height: 20000),
                             ),
                           )
-                        : const ReaderStatistics(
+                        : ReaderStatistics(
                             publicationId: 'book',
                             child: Scaffold(
                               appBar: PreferredSize(
-                                preferredSize: Size.fromHeight(56),
-                                child: ReaderTimerButton(),
+                                preferredSize: const Size.fromHeight(56),
+                                child: ReaderTimerButton(compact: compact),
                               ),
-                              body: Center(child: Text('Content')),
+                              body: const Center(child: Text('Content')),
                             ),
                           ),
                   ),
@@ -99,6 +103,34 @@ void main() {
     clock.advance(Duration(seconds: seconds));
     await tester.pump(Duration(seconds: seconds));
     await tester.pump();
+  }
+
+  for (final compact in [true, false]) {
+    testWidgets('timer button owns its state description compact=$compact', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      try {
+        await pump(tester, compact: compact);
+        await advance(tester, 5);
+        final button = find.byKey(const Key('reading-timer-status'));
+        String description() {
+          final data = tester.getSemantics(button).getSemanticsData();
+          return compact ? data.tooltip : data.label;
+        }
+
+        expect(description(), 'Timing 00:05');
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('reading-timer-toggle')));
+        await tester.pump();
+        await tester.tap(find.byTooltip('Close'));
+        await tester.pumpAndSettle();
+        expect(description(), 'Paused 00:05');
+      } finally {
+        semantics.dispose();
+      }
+    });
   }
 
   testWidgets('timer controls and details preserve the reading viewport', (

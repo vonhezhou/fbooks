@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-01",
+  "status": "controlled_backup_annotation_export_statistics_physical_acceptance_passed",
+  "scope": "iPhone12独立Release正式main：TXT高亮/书签/非零位置、原生JSON文件导出、ZIP系统保存、正式移除后恢复、无效备份拒绝与有效合并、冷进程续读、批注/书签导航、手动暂停和显式继续；C整项不勾完",
+  "evidenceRoot": "/private/tmp/fbooks-backup-ios-physical-20261201",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "package": "/private/tmp/fbooks-opds-images-ios-physical-20261201/FbooksOpdsImagesPhysicalAcceptance.app",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "productCodeChanged": false,
+    "inputs": 501,
+    "appFiles": 160,
+    "finalSHAAllExact": true,
+    "boundary": "独立钥匙串/私有空分享队列/移除部署分享扩展；本轮系统保存不发送给他人，不计接收分享扩展或发布验收"
+  },
+  "verificationPlan": {
+    "localRules": "复用备份完整性/引用检查/合并与失败回滚、批注导出编码、ReadingTimer手动暂停与visibility单测；本轮无产品改动，沿用既有5390项基线，不重复全量或注入真实SQLite故障",
+    "realContract": "自制9134字节TXT，通过真实系统文件选择/保存与产品正式备份服务；成功+无效ZIP错误路径，恢复后实际本地读取与SHA",
+    "physical": "原生长按/菜单高亮ALPHA，当前页新增书签；系统JSON导出、ZIP保存、真实删除确认、文件选择/恢复预览/合并、新PID重开、统计暂停/继续；SQLite12表、ZIP与字节/像素交叉核对",
+    "notVerified": [
+      "Android/平板真机",
+      "非默认设置、字体和音频的本轮备份恢复",
+      "跨设备或跨容器恢复",
+      "批注Markdown真机导出",
+      "双书仅活动窗格计时/远程漫画跨章节联动",
+      "手动暂停跨进程语义（本轮仅同一阅读会话）",
+      "完整偏好plist恢复",
+      "原应用私有库逐字节比较",
+      "VoiceOver/帧性能/发布签名"
+    ]
+  },
+  "fixture": {
+    "file": "BACKUP.txt",
+    "bytes": 9134,
+    "sha256": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64",
+    "publicationId": "6f0f85e8-5f1b-4c1c-bea7-601bf67ed1e5",
+    "annotation": {
+      "id": "cbd8cb2c-4132-45e4-8328-deb3b80c312f",
+      "publication_id": "6f0f85e8-5f1b-4c1c-bea7-601bf67ed1e5",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"6551-e2034ee5-9bf03a99\",\"start\":6,\"end\":11}",
+      "quote": "ALPHA",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1796099988,
+      "updated_at": 1796099988
+    },
+    "bookmark": {
+      "id": "d6c7b21c-d585-4e11-8eab-84c9d2a1bc54",
+      "publication_id": "6f0f85e8-5f1b-4c1c-bea7-601bf67ed1e5",
+      "name": "第 1 / 1 章",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":739,\"paragraph\":1,\"character\":518,\"chapter\":null,\"version\":1,\"key\":\"text:body\",\"revision\":\"6551-e2034ee5-9bf03a99\",\"start\":447,\"end\":447}",
+      "created_at": 1796100042
+    },
+    "progressAtBackup": {
+      "publication_id": "6f0f85e8-5f1b-4c1c-bea7-601bf67ed1e5",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":739,\"paragraph\":1,\"character\":518,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"6551-e2034ee5-9bf03a99\",\"start\":447,\"end\":447}",
+      "progression": 0.15397883339533733,
+      "updated_at": 1796100064
+    },
+    "savedSession": {
+      "id": "5eb063c7-cff8-4418-b318-e66003dc150f",
+      "publication_id": "6f0f85e8-5f1b-4c1c-bea7-601bf67ed1e5",
+      "generation": 0,
+      "started_at": 1796099940,
+      "updated_at": 1796100251,
+      "duration_ms": 72478,
+      "pages_read": 2,
+      "page_index": 1,
+      "page_count": 13
+    }
+  },
+  "annotationExport": {
+    "format": "JSON",
+    "nativeRoute": "阅读操作→批注→导出当前筛选批注→JSON→Files独立目录→保存",
+    "same772BytesAndSHA": "51a2a270156da75170eaadbbb73691e30f0b07871c5365ce3d8e3f61a2cb3d5f",
+    "files": [
+      {
+        "name": "BACKUP-annotations.json",
+        "bytes": 772,
+        "sha256": "51a2a270156da75170eaadbbb73691e30f0b07871c5365ce3d8e3f61a2cb3d5f"
+      },
+      {
+        "name": "BACKUP-annotations 2.json",
+        "bytes": 772,
+        "sha256": "51a2a270156da75170eaadbbb73691e30f0b07871c5365ce3d8e3f61a2cb3d5f"
+      }
+    ],
+    "independentlyMatchesStoredAnnotationIDQuoteFullLocator": true,
+    "twoFilesExplanation": "file_picker 10.3.10 saveFileWithName先将字节写入NSDocumentDirectory，再用UIDocumentPickerModeExportToService；同目录保存保留源暂存文件和编号2副本，字节相同。原单文件量具假设失败保留，未重新导出"
+  },
+  "backup": {
+    "nativeRoute": "设置→备份与恢复→打包可用文件→系统分享→保存到文件→独立应用目录",
+    "firstShareAttempt": "坐标点击后面板关闭且未见保存；不计成功。后组source坐标y242与OS截图中底部分享弹层位置不一致，改用唯一原生元素click，新建第二份备份后成功保存。旧组根因不据后组反推为已证明",
+    "file": {
+      "filename": "fbooks-backup-2026-12-01T04-47-38.478613Z.zip",
+      "bytes": 1866,
+      "sha256": "e79387135453661209b321eed00bb34dfc095fc6c24fe3fe74284e422c611afa",
+      "payloadSHA": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64",
+      "payloadBytes": 9134,
+      "allSourceBytesExact": true
+    },
+    "manifestSummary": {
+      "version": 1,
+      "schema": 14,
+      "books": 1,
+      "annotations": 1,
+      "bookmarks": 1,
+      "sessions": 1,
+      "payloadFiles": 1,
+      "missingFiles": 0,
+      "settings": {},
+      "fonts": []
+    },
+    "bookRemovedBeforeRestore": "30-removed实际确认移除后书/资产/进度/批注/书签/计时均0，源文件和已导出文件保留；未声称旧托管路径独立删除检查",
+    "preview": "32-restore-preview实际1本/1书签/1批注/1文件/0缺失",
+    "firstRestore": "新增1/保留0；书/源/完整位置/批注/书签/旧计时6表精确",
+    "assetContract": "原可读assetID保持，恢复服务将location指向backup-restores内托管副本，并新增原来源提示asset；不声称资产表整行相同",
+    "invalidBackup": {
+      "error": [
+        "备份操作失败，FormatException: Backup manifest missing or too large"
+      ],
+      "all12TablesExact": true,
+      "harnessFailure": "initial substring assumed 备份失败; actual l10n 备份操作失败. No repeated file input"
+    },
+    "errorRecoveryMerge": "重新选择原有效ZIP，新增0/保留1，十二表完整不变，无重复书/批注/书签/计时",
+    "coldProcess": {
+      "oldPID": 1237,
+      "newPID": 1256,
+      "all12TablesExact": true
+    },
+    "coldReading": {
+      "locatorExactAfterRendering": true,
+      "annotationsExact": true,
+      "bookmarksExact": true,
+      "savedReadingSessionExact": true,
+      "bodyRGBExact": true,
+      "crop": [
+        32,
+        310,
+        1135,
+        2200
+      ],
+      "diffBox": null
+    },
+    "restoredFile": {
+      "restoredManagedSHA": "7f4c511e961ce76ca257b14ed5da2fd1fa054395e9a440cdd6b08f7fb9b46d64",
+      "restoredManagedBytes": 9134,
+      "sourceExact": true,
+      "pathRemappedByFormalRestore": "file:///var/mobile/Containers/Data/Application/59D08350-0E31-4AD5-9825-BABDC4AEE2AA/Library/Application%20Support/fbooks/backup-restores/e92e2472-3fe7-4e28-aba2-81601dabf346/library/2c4f3db4-53da-4129-aae8-c3471f268428/999c7d9b-1627-4d44-a654-588bf619e87c.txt"
+    },
+    "restoredNavigation": "43实际批注面板→ALPHA，44优化OS截图黄色高亮可见；45书签面板→原书签，46跳回保存页"
+  },
+  "statistics": {
+    "restoredSessionDurationMs": 72478,
+    "restoredSessionPagesRead": 2,
+    "restoredSessionUnchangedAfterNewReading": true,
+    "manualPause": {
+      "manualPausePersistsAcrossPageActivity": true,
+      "durationAndQualifiedPageCountsExact": true,
+      "readingLocatorChanged": true,
+      "currentPageIndexChanges": true,
+      "durationMsBySession": {
+        "5eb063c7-cff8-4418-b318-e66003dc150f": 72478,
+        "376d341e-7ec8-475e-97b3-78922aaf6a15": 107044
+      },
+      "harnessFailure": "initial all-row equality incorrectly included current page_index; ReadingTimer.position/snapshot retain current page while manual pause blocks activity; existing unit test covers this contract. Original assertion retained, no new input replay."
+    },
+    "explicitResume": {
+      "beforeMs": 107044,
+      "afterMs": 130940,
+      "sameSession": true,
+      "requiresPostDialogReadingActivity": true
+    },
+    "readerExit": "55→56期间全部计时行不再变化",
+    "notExpanded": "仅一本TXT及两个独立会话，不替代双书活动窗格规则或复杂生命周期矩阵"
+  },
+  "retainedHarnessFailures": [
+    "04卡片坐标点击后仍在书库，明确原生元素click接续后实际打开，未改产品",
+    "15以为只会有一个导出JSON，实际有插件暂存/编号副本；两份摘要精确，无重复导出",
+    "第一轮系统分享source局部坐标当屏幕坐标点击后面板关闭，没有文件；新组OS画面及native element click成功另记",
+    "35错误文案量具预设备份失败，真实为备份操作失败；据原快照接纳，不重复无效文件输入",
+    "50过强整行计时不变断言包含page_index，实际翻页合法更新位置，但duration/pagesRead保持；按ReadingTimer.position/snapshot及既有回归核对",
+    "52显式继续但尚无面板关闭后的正文活动，仍等待且时长未变；不追认计时恢复，53只接续真实翻页，54同会话增长通过"
+  ],
+  "finalState": {
+    "afterReaderClosedAllSessionRowsExact": true,
+    "originalRestoredSessionExact": true,
+    "oneBookOneAnnotationOneBookmark": true,
+    "currentLocator": {
+      "index": 0,
+      "offset": 2194,
+      "paragraph": 1,
+      "character": 1723,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "6551-e2034ee5-9bf03a99",
+      "start": 1489,
+      "end": 1489
+    },
+    "inputs": 501,
+    "appFiles": 160,
+    "allSHAExact": true
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 41857,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 41820,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeClassification": "主动SIGINT收尾，TEST EXECUTE INTERRUPTED；诊断保留，不称整套XCTest通过"
+  },
+  "imageOptimization": "全部查看前保留1170×2532原生PNG，本地有ICC则转sRGB，长边1600/WebP82，逐阶段image-metrics.json记录实际尺寸/字节；不重复上传相同图",
+  "skillsAndDocumentationAssessment": "本轮无产品修改，现有原生驱动、业务回归和证据归档足够，不新增技能。更新验收记录/清单/路线图；将系统弹出层局部坐标、导出暂存和计时断言边界补入既有lessons。"
+}

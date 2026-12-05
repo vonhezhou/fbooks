@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-01",
+  "status": "multi_file_expectation_failed_before_fbooks_native_boundary",
+  "scope": "iPhone12/iOS27.2.1：Files双选两个自建TXT→长按Alpha→打开方式→独立纯UIKit接收器冷启动；单文件暖进程控制组通过，双文件实际仅交付Alpha。不是正式Fbooks导入通过证据，C不勾完。",
+  "evidenceRoot": "/private/tmp/fbooks-system-open-multi-ios-physical-20261201",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "build": "24B156",
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "displayName": "Fbooks URL Probe",
+    "source": "Probe.swift",
+    "compiled": "直接swiftc链接UIKit/CryptoKit，无Flutter和Fbooks入口",
+    "deploymentTarget": "18.0",
+    "signedPackageFileCount": 4,
+    "documentBoundary": {
+      "exactIncomingDocumentContractKeys": [
+        "CFBundleDocumentTypes",
+        "UTExportedTypeDeclarations",
+        "UTImportedTypeDeclarations",
+        "LSSupportsOpeningDocumentsInPlace"
+      ],
+      "bridgeHashes": [
+        {
+          "path": "ios/Runner/AppDelegate.swift",
+          "sha256": "7945715abf45c7b025c2aaf2166ec24ad9145d06dafeb29fea93e5c14796bb00"
+        },
+        {
+          "path": "ios/Runner/SceneDelegate.swift",
+          "sha256": "e14b0dfae4ba0601a3f0717f0ae0d4a007b5bd1c9e1ecf42acfecf007d9ba330"
+        },
+        {
+          "path": "ios/Runner/Info.plist",
+          "sha256": "ffcde76109ffe94d6a1fd6487b05b53494dcfba5e1f81d6cbddcb271a4848067"
+        }
+      ],
+      "notModifiedByDiagnostic": true,
+      "pureUIKitSourceSHA256": "61ce89827aac2feb091abe3731fb4ef6999c02533861f86d0b1264f75c429c81",
+      "sampleCount": 2,
+      "fixtureSharingDifference": {
+        "key": "UIFileSharingEnabled",
+        "probe": true,
+        "repository": null,
+        "purpose": "独立诊断宿主暴露自建Samples给Files，文件类型与原位打开声明保持；不称整个Info.plist与正式App完全相同。"
+      },
+      "strictAuditInitialFailure": "最初误将独立宿主的文件共享开关纳入全部声明相等；差异保留于06-declaration-difference.json，未更改已安装包。"
+    },
+    "importantDifference": "UIFileSharingEnabled=true仅用于Files展示诊断包自建Samples；仓库Info未设置该项。文件类型/导出导入UTI/原位打开四类来件契约精确匹配，不称整个Info相同，也不推广为所有提供方结果。"
+  },
+  "verificationPlan": {
+    "isolatedRules": "无产品改动，不新增镜像单测；501产品输入及3个iOS桥接/声明文件匹配已有分析及5399项基线，不重复全量。",
+    "realContract": "单文件真实Files打开成功+双选冷启动交接失败，原生回调全量URL集合记录；确认接收器活跃后固定30秒只读，不重复打开。",
+    "excluded": [
+      "分享批次替代直接打开",
+      "通过simctl或回调注入URL",
+      "扫描同目录自动补文件",
+      "第三方文档提供方",
+      "正式应用双文件导入结论",
+      "原私有书库字节比较"
+    ]
+  },
+  "singleControl": {
+    "passed": true,
+    "event": {
+      "count": 1,
+      "kind": "scene-open",
+      "pid": 1639,
+      "time": 1796120963.099087,
+      "urls": [
+        {
+          "bytes": 35,
+          "file": true,
+          "name": "01-batch-alpha.txt",
+          "scopeAccessStarted": true,
+          "sha256": "fb85ae490fbbd168fdc310e18b021f6a53e3f8de7d3f8650604d3e7f18563d02",
+          "url": "file:///private/var/mobile/Containers/Data/Application/BCC4EC21-7D4D-421D-8221-A5CA82FAB340/Documents/Samples/01-batch-alpha.txt"
+        }
+      ]
+    },
+    "expected": {
+      "path": "01-batch-alpha.txt",
+      "bytes": 35,
+      "sha256": "fb85ae490fbbd168fdc310e18b021f6a53e3f8de7d3f8650604d3e7f18563d02"
+    }
+  },
+  "coldPrecondition": {
+    "filesLaunch": null,
+    "receiverPriorPID": 1639,
+    "receiverTerminated": true,
+    "receiverState": 1,
+    "filesActive": {
+      "processArguments": {
+        "env": {},
+        "args": []
+      },
+      "name": "",
+      "pid": 723,
+      "bundleId": "com.apple.DocumentsApp"
+    }
+  },
+  "selection": {
+    "selectedCells": [
+      {
+        "type": "XCUIElementTypeCell",
+        "name": "01-batch-alpha, txt",
+        "label": "01-batch-alpha, txt, 18:22, 35 字节",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "10",
+        "y": "165",
+        "width": "118",
+        "height": "190",
+        "index": "2",
+        "traits": "Selected"
+      },
+      {
+        "type": "XCUIElementTypeCell",
+        "name": "02-batch-beta, txt",
+        "label": "02-batch-beta, txt, 18:22, 34 字节",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "136",
+        "y": "165",
+        "width": "118",
+        "height": "190",
+        "index": "3",
+        "traits": "Selected"
+      }
+    ],
+    "receiverState": 1,
+    "selectionExpected": 2
+  },
+  "multiFile": {
+    "coldPID": 1646,
+    "priorPID": 1639,
+    "stateBeforeTarget": 1,
+    "hostBeforeTarget": 1796121249.227369,
+    "observedSecondsAfterConfirmedReceiverActive": 30.271648083995387,
+    "observations": [
+      {
+        "stage": "15-double-initial",
+        "hostAfter": 1796121271.892011,
+        "eventCount": 5
+      },
+      {
+        "stage": "16-double-followup-1",
+        "hostAfter": 1796121277.1794088,
+        "eventCount": 5
+      },
+      {
+        "stage": "16-double-followup-2",
+        "hostAfter": 1796121282.591858,
+        "eventCount": 5
+      },
+      {
+        "stage": "16-double-followup-3",
+        "hostAfter": 1796121287.868213,
+        "eventCount": 5
+      },
+      {
+        "stage": "16-double-followup-4",
+        "hostAfter": 1796121293.1364532,
+        "eventCount": 5
+      },
+      {
+        "stage": "16-double-followup-5",
+        "hostAfter": 1796121298.403181,
+        "eventCount": 5
+      },
+      {
+        "stage": "16-double-followup-6",
+        "hostAfter": 1796121301.900179,
+        "eventCount": 5
+      }
+    ],
+    "callbackEvents": [
+      {
+        "count": 0,
+        "kind": "application-launch",
+        "pid": 1646,
+        "time": 1796121271.227199,
+        "urls": []
+      },
+      {
+        "count": 1,
+        "kind": "scene-connect",
+        "pid": 1646,
+        "time": 1796121271.240546,
+        "urls": [
+          {
+            "bytes": 35,
+            "file": true,
+            "name": "01-batch-alpha.txt",
+            "scopeAccessStarted": true,
+            "sha256": "fb85ae490fbbd168fdc310e18b021f6a53e3f8de7d3f8650604d3e7f18563d02",
+            "url": "file:///private/var/mobile/Containers/Data/Application/BCC4EC21-7D4D-421D-8221-A5CA82FAB340/Documents/Samples/01-batch-alpha.txt"
+          }
+        ]
+      }
+    ],
+    "deliveredUniqueURLs": 1,
+    "receivedSamples": [
+      {
+        "bytes": 35,
+        "file": true,
+        "name": "01-batch-alpha.txt",
+        "scopeAccessStarted": true,
+        "sha256": "fb85ae490fbbd168fdc310e18b021f6a53e3f8de7d3f8650604d3e7f18563d02",
+        "url": "file:///private/var/mobile/Containers/Data/Application/BCC4EC21-7D4D-421D-8221-A5CA82FAB340/Documents/Samples/01-batch-alpha.txt"
+      }
+    ],
+    "selectedFileCount": 2,
+    "multiFileExpectationPassed": false,
+    "priorSingleEventsRetainedExact": true,
+    "noRepeatedOpenInput": true
+  },
+  "sourceSamples": {
+    "bothOriginalSamplesSHAExact": true,
+    "fileCount": 2,
+    "files": [
+      {
+        "path": "01-batch-alpha.txt",
+        "bytes": 35,
+        "sha256": "fb85ae490fbbd168fdc310e18b021f6a53e3f8de7d3f8650604d3e7f18563d02"
+      },
+      {
+        "path": "02-batch-beta.txt",
+        "bytes": 34,
+        "sha256": "25b7402fad9c84a039b8942702ab9098b6c4a554e10c9894ecb5c2c531395816"
+      }
+    ]
+  },
+  "sourceAndImageAudit": {
+    "productInputsExact": 501,
+    "bridgeAndFileDeclarationInputsExact": 3,
+    "signedPackageExact": 4,
+    "doubleSelectedAndContextCountVerified": true,
+    "originalPNGsAndOptimizedWebPsPreserved": true,
+    "images": [
+      {
+        "stage": "11-double-selected",
+        "source": "iPhone WDA原生截图，上传前本地处理",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalBytes": 117381,
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewBytes": 18956,
+        "iccConverted": false
+      },
+      {
+        "stage": "12-double-context",
+        "source": "iPhone WDA原生截图，上传前本地处理",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalBytes": 206550,
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewBytes": 27764,
+        "iccConverted": false
+      },
+      {
+        "stage": "13-double-targets",
+        "source": "iPhone WDA原生截图，上传前本地处理",
+        "originalSize": [
+          1170,
+          2532
+        ],
+        "originalBytes": 310327,
+        "previewSize": [
+          739,
+          1600
+        ],
+        "previewBytes": 31050,
+        "iccConverted": false
+      }
+    ],
+    "visualModelInclusion": "本轮结构化标签、Selected和菜单数量已足够，未向模型再次上传截图。"
+  },
+  "findings": [
+    "暖进程1639的scene-open收到Alpha一个URL，35字节与SHA精确，真实security-scope读取成功。",
+    "Files仅两个自建样本，全选后两个Cell均Selected、标题2项；上下文及打开方式子菜单均有2标记。接收器state=1证明目标选择前未运行。",
+    "目标选择后新PID1646的application-launch无URL、scene-connect仅Alpha；确认活跃后30.271648秒内无其他URL事件，Beta34字节未收到。",
+    "原生接收器没有Fbooks/Flutter代码，记录所有回调集合后才做样本摘要核对；当前缺失已在Fbooks处理之前。",
+    "两样本最终字节/SHA保持；不把iPad模拟器旧结论未经验证外推，本轮补足当前真机路径证据。"
+  ],
+  "failures": [
+    {
+      "case": "双文件直接打开验收",
+      "classification": "系统Files→原生UIKit交接边界未达预期；非本轮产品改动引入",
+      "expected": "选中的Alpha+Beta两个URL均交付",
+      "actual": "scene-connect仅Alpha一个URL；固定30秒后仍无Beta",
+      "resolution": "未解决；保留C条目，不添加猜测其他文件的补入逻辑，不改用分享冒充直接打开。"
+    },
+    {
+      "case": "Files返回后查找独立包目录的5秒守卫",
+      "classification": "验收脚本路径假设错误",
+      "cause": "实际返回浏览根页，而非我的iPhone",
+      "resolution": "后续独立包目录点击未发；保存树后仅接续我的iPhone入口。"
+    },
+    {
+      "case": "初次声明完全相等审计",
+      "classification": "验收量具边界表述错误",
+      "cause": "把独立宿主用于展示夹具的UIFileSharingEnabled额外开关纳入整体相等；当前仓库未设置。",
+      "resolution": "初次差异与原声明均保留；四项来件类型/原位打开契约精确核对，显式承认共享差异，仅支持该诊断宿主路径结论，未修改包来掩盖差异。"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 27410,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 27339,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "terminalExitCodes": {
+      "wda": 75,
+      "usb": 0
+    },
+    "wdaExitMeaning": "主动SIGINT结束，不代表完整XCTest套件通过"
+  },
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-system-open-multi-ios-physical-20261201/evidence-manifest.json",
+    "count": 126
+  },
+  "documentationAssessment": "更新backlog、roadmap、architecture的真机系统交接事实与宿主差异；已有原生回调边界及输入守卫规则足够，无需新增技能。",
+  "remaining": "直接多文件打开继续未完成；其他iOS版本/设备/提供方未泛化，分享批次能力分别验收。已延期范围与XR排除保持。"
+}

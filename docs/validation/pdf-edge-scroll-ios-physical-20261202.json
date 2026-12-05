@@ -1,0 +1,456 @@
+{
+  "date": "2026-12-02",
+  "status": "physical_iphone_pdf_forward_bottom_edge_scroll_range_and_cold_restore_passed",
+  "scope": "iPhone12 当前源码正式 main 独立Release，单页纵向PDF结束手柄底边停留。无观察器/Provider override；不扩大为反向边缘、复杂PDF或完整无障碍。",
+  "evidenceRoot": "/private/tmp/fbooks-pdf-edge-ios-physical-20261202",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "package": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "formalMainReleaseNoObserver": true,
+    "frozenPackageReusedFrom": "/private/tmp/fbooks-pdf-start-handle-ios-physical-20261202/FbooksPDFReverse.app",
+    "currentProductInputs": 501,
+    "frozenFiles": 160,
+    "baselineTests": 5414,
+    "privateEmptyShareQueue": true,
+    "shareExtensionNotDeployed": true,
+    "qualification": "独立宿主/entitlements，不作为系统分享或发布验收"
+  },
+  "verificationPlan": {
+    "unit": "无产品修改，501输入精确匹配5414项通过基线，不新增镜像测试或重复全量",
+    "physical": "Files确认导入→正式书卡打开→第一页Alpha长按→结束手柄一次底边停留→唯一高亮菜单保存→实际旧进程终止/新PID恢复",
+    "independent": "独立源逐页文本切片及revision SHA、原件与托管SHA、SQLite quick_check、两张请求未返回时的OS截图",
+    "notCovered": [
+      "反向/顶部边缘",
+      "复杂PDF/双页横向/RTL",
+      "完整VoiceOver、全部设备、性能、应用内原始指针时钟",
+      "原应用私有库逐字节比较"
+    ]
+  },
+  "fixture": {
+    "createdFor": "隔离PDF真机手柄验收",
+    "pages": [
+      "PAGE ONE\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end ONE.",
+      "PAGE TWO\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end TWO.",
+      "PAGE THREE\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end THREE.",
+      "PAGE FOUR\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end FOUR."
+    ],
+    "sha256": "a864873ab15b7b887ae6c9ad3fe4886db48bdaf29a6d04304b6c1a9f30329e9b",
+    "bytes": 3521,
+    "pageSize": [
+      400,
+      600
+    ],
+    "independentPdfplumberExact": true,
+    "render": "Poppler每页PNG后合并4页WebP，未提交原图",
+    "contactBytes": 50498,
+    "inputCount": 501,
+    "packageFiles": 160
+  },
+  "inputQualification": {
+    "longpress": {
+      "target": {
+        "type": "XCUIElementTypeStaticText",
+        "value": "Alpha bravo charlie delta.",
+        "name": "Alpha bravo charlie delta.",
+        "label": "Alpha bravo charlie delta.",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "35",
+        "y": "132",
+        "width": "211",
+        "height": "19",
+        "index": "2",
+        "traits": "StaticText"
+      },
+      "point": [
+        57,
+        142
+      ],
+      "request": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "pdf-edge-select",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 57,
+                "y": 142,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 750
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      },
+      "result": null
+    },
+    "endHandle": {
+      "request": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "pdf-end-edge-hold",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 91,
+                "y": 160,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 150
+              },
+              {
+                "type": "pointerMove",
+                "duration": 800,
+                "x": 200,
+                "y": 807,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerMove",
+                "duration": 4000,
+                "x": 200,
+                "y": 807,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      },
+      "result": null,
+      "times": {
+        "actionStart": 100481.027002041,
+        "actionEnd": 100486.483252625
+      }
+    },
+    "selectAllUsed": false,
+    "fixedStartHandleUntouched": true,
+    "timing": "4000ms同坐标move为请求参数；仅记录宿主HTTP请求/回执，不冒充应用内时钟"
+  },
+  "pendingFrames": {
+    "times": {
+      "actionStart": 100481.027002041,
+      "actionEnd": 100486.483252625
+    },
+    "frames": [
+      {
+        "stage": "07-pending-1",
+        "requestStart": 100482.38715875,
+        "requestEnd": 100482.596609875,
+        "returnedBeforeAction": true
+      },
+      {
+        "stage": "07-pending-2",
+        "requestStart": 100484.537136125,
+        "requestEnd": 100484.74810175,
+        "returnedBeforeAction": true
+      }
+    ],
+    "qualification": "仅HTTP请求/回执时刻；同坐标4000ms为原生请求参数，不是应用内指针时钟"
+  },
+  "visualDuringAction": {
+    "first": "07-pending-1/preview.webp：第1/2页",
+    "second": "07-pending-2/preview.webp：第2/3页",
+    "afterRelease": "07-after-edge/preview.webp：第4页标题可见",
+    "qualification": "两张截图均在动作请求返回前取得，正文可见位移；不作为帧性能结论"
+  },
+  "rangeContract": {
+    "ranges": [
+      {
+        "page": 1,
+        "revision": "31e00d3ffaf0c4b32469499a5a08599a74578f7a639d291dad0981c6ac70a4d1",
+        "start": 9,
+        "end": 187,
+        "version": 1
+      },
+      {
+        "page": 2,
+        "revision": "10509fef7f9042214a833831304a92b6ad1f93cdd032e5796ed467e2841291ff",
+        "start": 0,
+        "end": 187,
+        "version": 1
+      },
+      {
+        "page": 3,
+        "revision": "b8cb626e0c894a681f1f88ca25aeb16380a9cfb8cc21d241e2d91ca904854520",
+        "start": 0,
+        "end": 191,
+        "version": 1
+      },
+      {
+        "page": 4,
+        "revision": "05173905a74714f5d59887bbe83663055ba2050f80722f763a335332f9ea5819",
+        "start": 0,
+        "end": 103,
+        "version": 1
+      }
+    ],
+    "fixedStart": 9,
+    "quoteUtf16": 662,
+    "quoteAndPageRevisionExactWithIndependentSource": true,
+    "allIntermediatePagesComplete": true,
+    "singleAnnotation": true,
+    "pendingScreenshotsBothBeforeActionReturned": true,
+    "menuNoUnexpectedPageTurnAfterOneSecond": true,
+    "progressBeforeAfterMenu": [
+      {
+        "publication_id": "2045623e-ce6f-4536-8c50-ac724520490f",
+        "locator_type": "pdf-page",
+        "locator_value": "3",
+        "progression": 0.75,
+        "updated_at": 1796186160
+      },
+      {
+        "publication_id": "2045623e-ce6f-4536-8c50-ac724520490f",
+        "locator_type": "pdf-page",
+        "locator_value": "3",
+        "progression": 0.75,
+        "updated_at": 1796186160
+      }
+    ]
+  },
+  "coldRestore": {
+    "oldPID": 2867,
+    "newPID": 2871,
+    "oldProcessConfirmedTerminalBeforeLaunch": true,
+    "coldLibraryAll12TablesExact": true,
+    "annotationCompleteRowExact": true,
+    "locatorAndProgressionExact": true,
+    "progressUpdatedAt": [
+      1796186160,
+      1796186374
+    ],
+    "coreTablesExact": [
+      "stored_publications",
+      "stored_library_sources",
+      "stored_publication_assets",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks"
+    ],
+    "oldSessionRowsExact": true,
+    "stablePageGeometryObservations": [
+      {
+        "at": 1796186375.197091,
+        "rect": {
+          "x": "9",
+          "y": "147",
+          "width": "376",
+          "height": "563"
+        }
+      },
+      {
+        "at": 1796186375.551926,
+        "rect": {
+          "x": "7",
+          "y": "147",
+          "width": "376",
+          "height": "563"
+        }
+      },
+      {
+        "at": 1796186375.916867,
+        "rect": {
+          "x": "7",
+          "y": "147",
+          "width": "376",
+          "height": "563"
+        }
+      },
+      {
+        "at": 1796186376.2977679,
+        "rect": {
+          "x": "7",
+          "y": "147",
+          "width": "376",
+          "height": "563"
+        }
+      }
+    ],
+    "bodySRGBComparison": {
+      "physicalCrop": [
+        36,
+        162,
+        1164,
+        2430
+      ],
+      "exact": false,
+      "diffBounds": [
+        0,
+        10,
+        1127,
+        2268
+      ],
+      "statusBarExcluded": true
+    }
+  },
+  "coldVisual": {
+    "yellowHighlightVisible": true,
+    "pageAndProgressionPreserved": [
+      3,
+      0.75
+    ],
+    "bodyRGBExact": false,
+    "qualification": "PDF持久化页号，不保存页内偏移；冷重开视口不同，不调整视口/重发输入转绿。progress.updated_at正常刷新。"
+  },
+  "systemAlert": {
+    "text": null,
+    "inputSent": false
+  },
+  "sqliteArchives": [
+    {
+      "path": "01-empty/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "04-imported/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "05-pdf-open/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "07-after-edge/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "08-highlight-saved/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "08-menu-settled/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "09-before-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "10-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "11-cold-pdf/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "12-final-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    }
+  ],
+  "cleanup": {
+    "orientationExact": true,
+    "driverSettingsExact": true,
+    "sourceAndManagedSHA256": "a864873ab15b7b887ae6c9ad3fe4886db48bdaf29a6d04304b6c1a9f30329e9b",
+    "sourceBytes": 3521,
+    "product-inputs.json": {
+      "count": 501,
+      "allSHAExact": true
+    },
+    "app-manifest.json": {
+      "count": 160,
+      "allSHAExact": true
+    },
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "ownPackageUninstalled": true,
+    "originalFbooksMetadataExact": true,
+    "originalFbooksCount": 5,
+    "originalPrivateLibraryBytesCompared": false,
+    "USBForwardExitCode": 0,
+    "WDAExitCode": 75,
+    "WDAMeaning": "功能结束后主动SIGINT，不是整套XCTest通过"
+  },
+  "failuresRetained": [
+    {
+      "case": "首次收尾在沙箱内连接本机WDA被拒",
+      "classification": "环境权限",
+      "inputSent": false,
+      "detail": "input_guard读取前台时PermissionError，未发送tap；保留cleanup-owned.log，授权执行同一收尾后完成。"
+    }
+  ],
+  "assessment": "补齐真机正向底边停留/四页精确引文/菜单无误翻页与冷恢复。既有技能和守卫足够，无需新增技能；同步三份现有文档，C保持未完成。",
+  "evidenceHashes": {
+    "product-inputs.json": "7f07ac2cd31c05c402ad31b12184f8690f83a95c94ca2da941e512437c8a3b2f",
+    "app-manifest.json": "de8141aa99eb83562c4ea99355e9ddd1bc54699eff21bdc2fec62b23c6b571b1",
+    "signed-package.json": "b5ba083d368d73abdb17772918faeb9877b3ad699e45062ef17fe4e6438ea65c",
+    "host-isolation-inputs.json": "1c2168ddca3a1ca52a67f535822c798c2b60a29c581b06fa2947da049e98f811",
+    "fixture-provenance.json": "6e5db42902adffbb86046cdd2e837529598ea00f5bcc15372a48e03aa9ff8d9d",
+    "06-first-alpha-input.json": "8a1e0de57f98a9f2ee9d5e7a78c3f50ec8605c8d37e1fffda88b8a3fc8d81667",
+    "07-edge-input.json": "60ec68a8445b613fd7286fa83f86790b5547f09c8675cd912ec1d5bb0d77d83a",
+    "07-pending-timing.json": "45c46a522e0a040b79f80626e09afc9e2cc1920c72ca143b04bf2ccf3ec6ce66",
+    "08-range-contract.json": "0ba9856d45a15e6d55a38b582d5ab3bc331737bfb6ff1e62c9355f409317a448",
+    "08-save-highlight.json": "0d6db7c9f36f86fc36ebd6e0ebac13be273b55550881ed621df4fb9f4a094f64",
+    "11-cold-contract.json": "62bb59896c0348db57306450f711bc8cba743e195426718f4f599e74888ee43b",
+    "13-cleanup.json": "777d7ef76140dd260b30ff13e24fc71a8cfedd982f8381f7b4587643dc7f2eb1",
+    "driver-terminal.json": "e340df770f9fc0549d9b2dd079a55e49f7c484affc3b123bee9d205cda4d534f",
+    "apps-before.json": "71431a0aedc0e7bee55f025b2645060c2f4dcdc05067a901ac4c5becd9f49f96",
+    "apps-after.json": "5129fc45d62dbde65593a934c19748284395acb781493135ea5a96daee7116be",
+    "cleanup-owned.log": "548c46bde32291449cd16353610d50e4bf1d0f22a903248f43f65ab639d09998",
+    "cleanup-owned-authorized.log": "af84e48e9c195b7a07e968de492c490f38659b1570ab86f7b6bec32b61c1c46e",
+    "02-picker/image-metrics.json": "bf2034f7ce2abfa9fd6241cd3b7983650629bf593cc2232b3ecb559113700ab0",
+    "05-pdf-open/image-metrics.json": "07700be1f95801568b1595a2d54ab6dc32b8a48e9f8c20b60802acd3547166ee",
+    "06-first-alpha-selected/image-metrics.json": "2824e179ca73d7da6a872cfa9fbf2693e00936e3049dda56fb26764b60b603fd",
+    "07-after-edge/image-metrics.json": "8b2480bbf7361f042039264faa9d09b6683acf7e0b0603004df0ee07aa99a49e",
+    "07-pending-1/image-metrics.json": "b3fd1fcaa9877cafb6c48876c69ca3b84af8e9684d316aac66a85f3a189bb52e",
+    "07-pending-2/image-metrics.json": "8d3fdf38cadb71f89f8bc5b61e41f44aa483d54113de53270da737e95cb9f074",
+    "08-highlight-saved/image-metrics.json": "68b6d3c8134b77d695999fe724da1d484f747e9d82994eacaa4b4e33fcd19c7c",
+    "11-cold-pdf/image-metrics.json": "3763794be011e96866b92d34d21e20ac44c499db33cff8b0a6649067593ecd75",
+    "01-empty/state.json": "5e660a2f37966dd7d22283330eb2cd9897d1036fee242ce1a3446b2ebef6330c",
+    "02-picker/state.json": "c7b6fe56ca1f6817e211bafdbac4112ee6ce297e7dc3e2861b52704b2511bc02",
+    "04-imported/state.json": "5a6f3559e57e928fdcbd2e413881cc945d66d4adf98ce45680853003fe52919a",
+    "05-pdf-open/state.json": "8891c43a6ae18d06e1da759e44d01303676d77f42ed3f51c80e10ec7ac88b86c",
+    "06-first-alpha-selected/state.json": "31ebc7a5c3a27fa912b8fa8f49f10c2d0ec18771d9df2ab349b90d2e35f7db6b",
+    "07-after-edge/state.json": "e232e5425341e20adfdac252cfcdad0349a29c753e76aebbfdada6594c6dd18d",
+    "08-highlight-saved/state.json": "71b2e31d7bdb95ba1e1a85ca018b9520ced24343c6d8d886595385a77d8916cd",
+    "08-menu-settled/state.json": "71b2e31d7bdb95ba1e1a85ca018b9520ced24343c6d8d886595385a77d8916cd",
+    "09-before-cold-library/state.json": "b3932078748967fa8dac3b316c1c0756346af7ef79d9558442ed817001e84b39",
+    "10-cold-library/state.json": "8f06c0f7dc5f1979065c7c646534e4091a0d220b692e1aadc5a925b479c33422",
+    "11-cold-pdf/state.json": "a308b0282101bf005e64abfb5017c2ed3182145540baa28120b9682572a59a2a",
+    "12-final-library/state.json": "1f24bc37a08d331fad30ea45cd72110094767bf65589bf708b448a85d2bc5767",
+    "07-pending-1/original.png": "01a2ab7c78d681c98b61e643739f93e49456106431fad0285d0e74efd8c42c66",
+    "07-pending-2/original.png": "c37dd74527aeb1fe5672ab5800d8324c21ffc4ebedaacb98a9b2adcf09507c18",
+    "11-cold-pdf/original.png": "c1298ac744a57101ec03fa5a3a98ac1f17f42ad15f8e5bb7bc728348f67a32db"
+  }
+}

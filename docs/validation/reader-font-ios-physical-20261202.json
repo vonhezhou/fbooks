@@ -1,0 +1,717 @@
+{
+  "date": "2026-12-02",
+  "status": "physical_iphone_font_import_missing_glyph_fallback_managed_corruption_repair_and_cold_restore_verified_with_retained_harness_failures",
+  "scope": "iPhone12/390×844正式main独立Release，自制单页TXT、39字节坏TTF与一份Georgia TTF。正式Files坏字体拒绝/有效导入，本书字体偏好、中文与三emoji缺字降级、托管字节损坏后新进程降级、同内容正式重导修复与再次冷恢复。",
+  "evidenceRoot": "/private/tmp/fbooks-font-ios-physical-20261202",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "package": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "formalMainReleaseNoObserver": true,
+    "providerOverridesInjected": false,
+    "frozenPackageReusedFrom": "/private/tmp/fbooks-pdf-start-handle-ios-physical-20261202/FbooksPDFReverse.app",
+    "currentProductInputsExact": 501,
+    "frozenPackageFilesExact": 160,
+    "automatedBaseline": 5414,
+    "productCodeChangesThisRound": false,
+    "privateEmptyShareQueue": true,
+    "shareExtensionNotDeployed": true,
+    "qualification": "独立宿主/entitlements，仅阅读字体验收，不作为分享/发布验收"
+  },
+  "verificationPlan": {
+    "mockUnit": "无产品代码变化，501输入匹配5414项通过基线，沿用字体校验/注册/可用性与偏好既有回归，不新增镜像单测或重复全量",
+    "realContract": "真实iOS Files选择坏TTF错误路径与有效Georgia成功路径；真实FontLoader呈现、冷进程字体注册、受控自有托管文件损坏/正式重导原子修复",
+    "independent": "宿主CoreText对同一CGFont字节查glyph（不请求级联字体）与sfnt Unicode cmap格式；固定SHA、原件/托管字节、SQLite quick_check、P3→sRGB正文裁剪比较",
+    "notCovered": [
+      "OTF/TTC/可变字体、40MiB边界与全部字符集",
+      "显式自定义后备字体、更多格式/设备/完整VoiceOver",
+      "托管文件缺失或来源文件删除：本轮故障是托管字节损坏",
+      "原5应用私有库逐字节比较"
+    ]
+  },
+  "fixture": {
+    "createdFor": "iPhone独立字体导入与缺字降级验收",
+    "text": "FONT COVERAGE ACCEPTANCE\n\nLatin: AMWimn 0123456789 Georgia serif.\nChinese fallback: 中文阅读，段落与标点。\nEmoji fallback: 😀 😄 🎉\nCyrillic: Привет мир.\n\nThe managed font must survive a real process restart.\nThe quote and reading locator must remain unchanged.\n",
+    "files": [
+      {
+        "name": "BAD-COVERAGE.ttf",
+        "bytes": 39,
+        "sha256": "5765b5ea6f2374b9555cf94a6843bab622774d54eca911630ac50d48db25dbac"
+      },
+      {
+        "name": "FONT-COVERAGE.txt",
+        "bytes": 288,
+        "sha256": "33cdb873529fd282a8b6ea2d5b1c3a6c4f227cb10f351de0c6f9bcc0fe49d45e"
+      },
+      {
+        "name": "GEORGIA-COVERAGE.ttf",
+        "bytes": 379588,
+        "sha256": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218"
+      }
+    ],
+    "fontSource": "/System/Library/Fonts/Supplemental/Georgia.ttf",
+    "fontSourceUnmodified": true
+  },
+  "independentFontCoverage": {
+    "fontFamily": "Georgia",
+    "mapping": {
+      "🎉": {
+        "complete": false,
+        "glyphs": [
+          0,
+          0
+        ],
+        "utf16": [
+          55356,
+          57225
+        ]
+      },
+      "😀": {
+        "complete": false,
+        "glyphs": [
+          0,
+          0
+        ],
+        "utf16": [
+          55357,
+          56832
+        ]
+      },
+      "😄": {
+        "complete": false,
+        "glyphs": [
+          0,
+          0
+        ],
+        "utf16": [
+          55357,
+          56836
+        ]
+      },
+      "A": {
+        "complete": true,
+        "glyphs": [
+          36
+        ],
+        "utf16": [
+          65
+        ]
+      },
+      "П": {
+        "complete": true,
+        "glyphs": [
+          503
+        ],
+        "utf16": [
+          1055
+        ]
+      },
+      "中": {
+        "complete": false,
+        "glyphs": [
+          0
+        ],
+        "utf16": [
+          20013
+        ]
+      }
+    },
+    "postscriptName": "Georgia",
+    "qualification": "CoreText maps only the loaded CGFont; no cascade font requested",
+    "source": "/private/tmp/fbooks-font-ios-physical-20261202/Fixtures/GEORGIA-COVERAGE.ttf",
+    "bytes": 379588,
+    "sha256": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+    "unicodeCmapFormats": [
+      {
+        "platform": 0,
+        "encoding": 3,
+        "format": 4
+      },
+      {
+        "platform": 3,
+        "encoding": 1,
+        "format": 4
+      }
+    ],
+    "initialFontToolsUnavailable": true
+  },
+  "badFont": {
+    "nativeError": "字体导入失败，请选择 40 MiB 以内的有效 TTF 或 OTF 文件后重试。",
+    "selectedByNativeFilesElement": {
+      "label": "BAD-COVERAGE.ttf, ttf, 14:30, 39 字节",
+      "type": "XCUIElementTypeCell",
+      "method": "unique visible WDA native element click",
+      "observedBounds": {
+        "x": "10",
+        "y": "181",
+        "width": "118",
+        "height": "190"
+      },
+      "result": null
+    },
+    "contract": {
+      "publicationId": "920bd079-d059-40b4-a2cb-0e3d6569b5bb",
+      "coreTablesExact": [
+        "stored_publications",
+        "stored_publication_assets",
+        "stored_library_sources",
+        "stored_reading_annotations",
+        "stored_reading_bookmarks"
+      ],
+      "bookPreferenceKey": "flutter.text-book-preferences.920bd079-d059-40b4-a2cb-0e3d6569b5bb",
+      "bookPreferencesExact": true,
+      "bookPreferences": {
+        "version": 1,
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "automatic",
+        "fontSize": 18.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light"
+      },
+      "managedFontFiles": 0,
+      "temporaryPartFiles": 0,
+      "qualification": "仅支持目录托管字体无残留，不声称file_picker系统暂存文件不存在",
+      "readingLocatorAndProgressionExact": true
+    },
+    "qualification": "无托管字体或.part残留；不声称file_picker缓存不存在"
+  },
+  "goodFont": {
+    "selectedByNativeFilesElement": {
+      "label": "GEORGIA-COVERAGE.ttf, ttf, 14:30, 380 KB",
+      "type": "XCUIElementTypeCell",
+      "method": "unique visible WDA native element click",
+      "observedBounds": {
+        "x": "262",
+        "y": "181",
+        "width": "118",
+        "height": "190"
+      },
+      "result": null
+    },
+    "contract": {
+      "fontId": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+      "selectedBookPreferences": {
+        "version": 1,
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "automatic",
+        "fontSize": 18.0,
+        "fontId": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light"
+      },
+      "onlyFontIdChanged": true,
+      "fallbackFontIdEmpty": true,
+      "managedFont": "fbooks/fonts/4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218/font.bin",
+      "managedFontSHAExact": true,
+      "partFiles": 0,
+      "publicationAndLocatorExact": true,
+      "globalFontKeys": {},
+      "preferenceBaseline": "09-georgia-body；09-georgia-text即时旧fontId保留，未重发导入"
+    },
+    "visible": "Latin/Cyrillic由系统无衬线变Georgia衬线；中文阅读与三个彩色emoji可辨，CoreText目标中/😀/😄/🎉皆为glyph0，A为36、П为503",
+    "bookOnly": true,
+    "explicitFallbackFontId": "",
+    "firstColdRestore": {
+      "oldPID": 3044,
+      "newPID": 3065,
+      "oldProcessTerminal": true,
+      "coldLibrary12TablesExact": true,
+      "publicationLocatorAndProgressionExact": true,
+      "bookPreferenceExact": true,
+      "selectedFontId": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+      "bodySRGBCrop": [
+        36,
+        330,
+        1134,
+        1900
+      ],
+      "bodyRGBExact": true,
+      "diffBounds": null
+    }
+  },
+  "managedCorruption": {
+    "singleFileCopyCanary": {
+      "steps": [
+        {
+          "step": 0,
+          "destination": "Documents/Fixtures/font-owned-canary.bin",
+          "bytes": 24,
+          "sha256": "84869e8b1bf45bcbb8afe3462e38748088d58e9f0de27a1666c02bbdef65b3b5",
+          "readbackExact": true
+        },
+        {
+          "step": 1,
+          "destination": "Documents/Fixtures/font-owned-canary.bin",
+          "bytes": 52,
+          "sha256": "069e2fe93233917ea5cff4d7562b754a6d050c4091093080a2894fa5218950f0",
+          "readbackExact": true
+        },
+        {
+          "step": 2,
+          "destination": "Documents/Fixtures/font-owned-canary.bin",
+          "bytes": 24,
+          "sha256": "84869e8b1bf45bcbb8afe3462e38748088d58e9f0de27a1666c02bbdef65b3b5",
+          "readbackExact": true
+        }
+      ],
+      "removeExistingContentUsed": false
+    },
+    "contract": {
+      "oldPID": 3065,
+      "newPID": 3070,
+      "oldProcessTerminal": true,
+      "managedDestination": "Library/Application Support/fbooks/fonts/4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218/font.bin",
+      "originalManagedSHAExact": true,
+      "faultSHA256": "5765b5ea6f2374b9555cf94a6843bab622774d54eca911630ac50d48db25dbac",
+      "faultBytes": 39,
+      "singleFileOverwriteReadbackExact": true,
+      "removeExistingContentUsed": false,
+      "coldLibrary12TablesExact": true,
+      "fontSelectionAndBookPreferencesExact": true,
+      "publicationLocatorAndProgressionExact": true,
+      "qualification": "托管字体字节损坏，非源文件删除/托管文件暂缺；仅自有测试字体"
+    },
+    "nativeUnavailable": "正文字体\nGEORGIA-COVERAGE.ttf (不可用)",
+    "nativeFallbackNotice": "所选字体不可用，当前使用系统后备字体。",
+    "visual": {
+      "crop": [
+        36,
+        330,
+        1134,
+        1900
+      ],
+      "defaultVsUnavailableFallbackRGBExact": true,
+      "diffBounds": null,
+      "originalsPreserved": true
+    },
+    "qualification": "仅独立包自有font.bin替换为39字节已知坏样本；先终止旧进程，原件和name.json/字体ID保持；没有删除源字体或清除目录"
+  },
+  "repair": {
+    "selectedByNativeFilesElement": {
+      "label": "GEORGIA-COVERAGE.ttf, ttf, 14:30, 380 KB",
+      "type": "XCUIElementTypeCell",
+      "method": "unique visible WDA native element click",
+      "observedBounds": {
+        "x": "10",
+        "y": "378",
+        "width": "118",
+        "height": "191"
+      },
+      "result": null
+    },
+    "contract": {
+      "sameFontId": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+      "managedFontCount": 1,
+      "managedSHAExact": true,
+      "partFiles": 0,
+      "bookPreferencesExact": true,
+      "repairViaProductImport": true,
+      "bodyCrop": [
+        36,
+        330,
+        1134,
+        1900
+      ],
+      "bodyRGBExactToOriginalGeorgia": true,
+      "diffBounds": null
+    },
+    "coldRestore": {
+      "oldPID": 3070,
+      "newPID": 3075,
+      "oldProcessTerminal": true,
+      "coldLibrary12TablesExact": true,
+      "publicationLocatorAndProgressionExact": true,
+      "bookPreferenceExact": true,
+      "selectedFontId": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+      "bodySRGBCrop": [
+        36,
+        330,
+        1134,
+        1900
+      ],
+      "bodyRGBExact": true,
+      "diffBounds": null
+    },
+    "qualification": "通过产品同内容导入修复已有SHA目录，非CLI回写有效字体；仍一份托管字体、无.part，同一fontId/本书偏好与定位保持"
+  },
+  "defaultsRestored": {
+    "oldPID": 3075,
+    "newPID": 3076,
+    "bookOverrideRemovedViaUI": true,
+    "bookOverrideAbsentAfterCold": true,
+    "globalFontKeysAbsent": true,
+    "finalColdLibrary12TablesExact": true,
+    "qualification": "字体目录留作独立包内导入资产，随后归档并卸载；不称手动删除了托管字体"
+  },
+  "readingLocator": [
+    {
+      "publication_id": "920bd079-d059-40b4-a2cb-0e3d6569b5bb",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"213-71699ae-5a72166\",\"start\":0,\"end\":0}",
+      "progression": 1.0,
+      "updated_at": 1796195030
+    }
+  ],
+  "visualEvidence": {
+    "initialDefault": "05-text-open/preview.webp",
+    "good": "09-georgia-body/preview.webp",
+    "goodCold": "11-cold-georgia-body/preview.webp",
+    "unavailableFallback": "13-fallback-body/preview.webp",
+    "repaired": "14-repaired-body/preview.webp",
+    "repairedCold": "16-repaired-cold-body/preview.webp",
+    "colorQualification": "原图保留，先按嵌入ICC转sRGB，再本地缩至739×1600/WebP82供查看，实际尺寸/字节见各image-metrics.json；正文RGB裁剪使用原图ICC转换后的RGB"
+  },
+  "systemAlert": {
+    "text": "允许“Fbooks Comic Physical”使用无线数据？\n关闭无线数据时，部分功能可能无法使用。",
+    "inputSent": true,
+    "buttons": [
+      "无线局域网与蜂窝网络",
+      "仅限无线局域网",
+      "不允许"
+    ],
+    "selected": "仅限无线局域网",
+    "result": null
+  },
+  "cleanup": {
+    "orientationExact": true,
+    "driverSettingsExact": true,
+    "managedFontCount": 1,
+    "managedFontSHA256": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+    "managedTXTSourceSHA256": "33cdb873529fd282a8b6ea2d5b1c3a6c4f227cb10f351de0c6f9bcc0fe49d45e",
+    "managedTXTMatchingFiles": [
+      "fbooks/library/5f0402a6-f70f-4784-975c-dc01e581fd77.txt"
+    ],
+    "fontPartFiles": 0,
+    "hostSystemFontContentExact": true,
+    "allThreeFixtureDeviceSourceSHAExact": true,
+    "product-inputs.json": {
+      "count": 501,
+      "allSHAExact": true
+    },
+    "app-manifest.json": {
+      "count": 160,
+      "allSHAExact": true
+    },
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "ownPackageUninstalled": true,
+    "originalFbooksMetadataExact": true,
+    "originalFbooksCount": 5,
+    "originalPrivateLibraryBytesCompared": false,
+    "USBForwardExitCode": 0,
+    "WDAExitCode": 75,
+    "WDAMeaning": "功能结束后的主动SIGINT，不是整套XCTest通过"
+  },
+  "failuresRetained": [
+    {
+      "case": "准备系统字体副本时copy2复制文件属性失败，后续安装未被前置失败阻断",
+      "classification": "量具文件属性/依赖守卫缺口",
+      "detail": "字体字节已复制，macOS拒绝chflags；初始stderr仅工具回执。缺临时App入口的安装由CLI拒绝，未部署，install.log.initial/install-owned.log.initial与prepare-initial-failure.json保留。改为只复制字节，先独立核准备和501/160摘要，再单独安装。没有修改系统字体。"
+    },
+    {
+      "case": "FontTools不可用",
+      "classification": "环境依赖",
+      "detail": "bundled Python无fontTools模块，初始错误仅工具回执；未安装依赖，改用CoreText加载同一CGFont直接映射目标UTF-16字形，并独立读取Unicode cmap格式4。inspect-font.swift/inspect-font.log/font-coretext.json留证。"
+    },
+    {
+      "case": "09-georgia-text即时磁盘fontId仍空，首次稳定偏好断言失败",
+      "classification": "量具即时磁盘假设",
+      "detail": "UI已选Georgia/实际衬线渲染，托管SHA正确，但即时plist仍旧值。保留该副本，不重发导入；09-georgia-body后续副本已正确，3044→3065首次真实冷恢复与3070→3075修复冷恢复均完整选择及正文RGB精确，不把旧副本追认为当时落盘成功。"
+    },
+    {
+      "case": "系统Python py_compile尝试写受限缓存目录",
+      "classification": "环境/量具编译入口",
+      "detail": "Apple Python试写/Users/von/Library/Caches/com.apple.python而被拒，stderr仅工具回执；后用bundled Python compile(..., exec)内存编译通过，再单独执行冷恢复。未增权限写缓存或修改产品。"
+    }
+  ],
+  "observationsRetained": [
+    {
+      "case": "第一次面板滚动使字体入口位于顶部裁切区",
+      "detail": "06-font-controls中导入按钮visible=false，未点击；据新树慢速向下滚200点并末端pause后真正可见再打开。两次导航均留原生请求，未改变滑块值。"
+    },
+    {
+      "case": "坏字体选择后即时树尚无错误",
+      "detail": "07-after-bad-selection保留；后仅只读wait_nodes取得07-bad-font-rejected正式错误文案，未重选坏字体。"
+    },
+    {
+      "case": "首次冷正文即时原生树仅应用根",
+      "detail": "11-cold-georgia-body像素已与基线精确，随后11-cold-source-current同PID只读出现正文合并语义，不重开；不扩为完整VoiceOver通过。"
+    },
+    {
+      "case": "修复选择器即时树尚无文件cell",
+      "detail": "14-repair-picker保留；仅只读确认14-repair-picker-stable的Fixtures/Georgia新几何，再发送唯一字体选择，不重复打开。"
+    }
+  ],
+  "assessment": "补齐iPhone真机字体成功/错误/缺字/托管不可用降级/同内容修复及冷恢复。单文件canary、即时磁盘与UI分开判定的既有经验足够，无需新增技能；同步三份现有文档。Android真机/更多字体、格式与完整无障碍及C整组仍未完成。",
+  "sqliteArchives": [
+    {
+      "path": "01-empty/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "04-imported/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "05-text-open/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "06-font-controls/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "06-font-controls-visible/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "06-settings-top/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "07-after-bad-selection/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "07-bad-font-rejected/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "08-good-font-selected/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "09-georgia-body/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "09-georgia-text/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "10-before-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "11-cold-georgia-body/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "11-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "12-before-fault-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "13-fallback-body/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "13-fault-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "13-font-unavailable-settings/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "14-font-repaired-settings/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "14-repaired-body/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "15-before-repaired-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "16-repaired-cold-body/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "16-repaired-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "17-before-final-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "17-inherited-settings/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "18-final-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    }
+  ],
+  "evidenceHashes": {
+    "product-inputs.json": "7f07ac2cd31c05c402ad31b12184f8690f83a95c94ca2da941e512437c8a3b2f",
+    "app-manifest.json": "de8141aa99eb83562c4ea99355e9ddd1bc54699eff21bdc2fec62b23c6b571b1",
+    "signed-package.json": "b5ba083d368d73abdb17772918faeb9877b3ad699e45062ef17fe4e6438ea65c",
+    "host-isolation-inputs.json": "1c2168ddca3a1ca52a67f535822c798c2b60a29c581b06fa2947da049e98f811",
+    "fixture-provenance.json": "bc32236372ba10c320e45f37e0142223d196fc7a0651a79a70ad529f1eedd12c",
+    "prepare-initial-failure.json": "4570654a468e148bf32d741030db7f1e1b4e10dd6f8e2e9b32d230149b4478cb",
+    "install-owned.log.initial": "bbae3df582e3059b61b0be78ee6b47d9f88ab3b6c2e55e7b2184e0c715d7b443",
+    "install.log.initial": "0578d296c35f3561ada19def60e081728f84b0fd3d2e4aa54faba4bb7277cfd2",
+    "font-coverage.json": "3825522be705d9e68ac156f87dd741a7b8980aa3f31da62042a9f5119fec0b9d",
+    "font-coretext.json": "8cb3091edc692744e158a23211251d04ff63d5b3a797853aee06561b10f8503f",
+    "inspect-font.swift": "2cf98feb455467651d8ceff5c14127323c5ead046461f9d433f738d7215c7590",
+    "inspect-font.log": "46cd3569b818a186ec05b7c41fa9c757b1a8f15a871a9e8659cb1b1aee0fc6eb",
+    "07-bad-font-contract.json": "228e4f015331bd46a6a6d974870383d00511dd25c31bb997d10eacceedaf5182",
+    "09-good-font-contract.json": "0ba4117b8176310f5f9b022955c2afb277eab83a6206d6e7e37e014db4b6e1d3",
+    "11-cold-font-contract.json": "eaf903664aae714e29fba00d6277d1365885cf8e8d1a76a23e7c30b1e24ec391",
+    "12-file-copy-canary.json": "d48a882d89a3fa115dc1c1361b01bf9c041b92c2f3003bd0cb3de0dfcd35cde1",
+    "12-old-process-terminal.json": "664bf10f0c2ebe50eeadf58cb0939a604ae2a72c16e0a9ca97d0db57a9996754",
+    "12-managed-before.bin": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+    "12-fault-font-readback.bin": "5765b5ea6f2374b9555cf94a6843bab622774d54eca911630ac50d48db25dbac",
+    "13-fault-contract.json": "5a018c5f5da3a9dd0c115099cb88265c1d995b865c3baaab8f8c7c4d03e773b9",
+    "13-fallback-visual-contract.json": "6d1b7d1801738a8e481090e7d8137c1c21c2036754f5f73f1da9d48953a119b6",
+    "14-repair-contract.json": "51db932752e695a152a105bb100dcd2277ab9981843834f4aa625f46d6dbfaf5",
+    "16-repaired-cold-contract.json": "0c61fd73cf588a2cc4e6d0c62caa1a43315330a517c4f1343b9d4385df12f8a7",
+    "18-defaults-restored.json": "25f817eafa8eb5ee9d396dc00ee168080192a1a37e6a0f8bcd841cf76485b482",
+    "19-cleanup.json": "6b3e4dd67b2002de1597b44f2ef4d8459005004862f46b60c38fef56566b1cc1",
+    "driver-terminal.json": "c08da3c4f0c0e45ad5502fd4fbf73e6173c059f3ff661224cc1955b0e547834e",
+    "apps-before.json": "47cb7b45ae7a4319a3af73041513a31d5f55ffe4b7fc5b9a1bfb9c7e0aa50b19",
+    "apps-after.json": "c9c75f44e66bea7791d19262b8111e2961ee5b2498e2c6e47f6348a600d5862b",
+    "cold-good-font.py": "bbfb77b003e4c28d133ff022bd60bdac7c7c45f04048ef77c1cf8687010172eb",
+    "fault-managed-font.py": "17a89ece6dccb19c478dc6d370d69387351a0bea2385f227f23cb18343d650ba",
+    "repair-font.py": "883090b5456b157cbc39afaa16b98f359e63ee0d171cdd41c4d5f3e2bb918663",
+    "cold-repaired-font.py": "a2215c703c22de04419b83c48bde64edaa9f07eae2a443908db62507fef03295",
+    "restore-font-defaults.py": "d0d3e069c502a82ea936abfbcc66062644020367c1c884f1a8f8c8fd763d2a09",
+    "cleanup-owned.py": "01f36a210341337624c840eecbce55d38bf2dd9363f430b1fce079ff8a4d3663",
+    "02-picker/image-metrics.json": "e023b1874b55ddd4799d4b027ef6f6de0930d0c59e705564cac277a27935a0b2",
+    "05-text-open/image-metrics.json": "2a5e5a17b65566351b4535b9f7272eb10ebd6734afde6aa7717a97922418d4f0",
+    "06-font-controls/image-metrics.json": "c7f5c9bde8c107c23386a20bdf71e795e0b8c19bd08230ca5873971ce9f3488f",
+    "06-font-controls-visible/image-metrics.json": "56b99531d2daa5098babc1ae130ada71385b180a356156aac8f0b9bf11096fa1",
+    "06-settings-top/image-metrics.json": "eed57b61cc3cfe14dc72de91bd7d6a362e4ddac5ee3bc237dd1a73324e9be59b",
+    "07-after-bad-selection/image-metrics.json": "741c494cfba9248ff02cd75d9789c01e0a2caaa9c95aabe74d4d0d6a03d923ea",
+    "07-bad-font-rejected/image-metrics.json": "741c494cfba9248ff02cd75d9789c01e0a2caaa9c95aabe74d4d0d6a03d923ea",
+    "07-font-picker/image-metrics.json": "f315ea3039b53cfffc583482f8e6798faf4ac0de40748a8037ecd93e5a413643",
+    "08-good-font-picker/image-metrics.json": "c06b1b3b6d1766dfdc9afe6b9c2016c1d2791959e521e3220141919912c7c3da",
+    "08-good-font-selected/image-metrics.json": "a33660d659c0c447a23885da10caa338ec41d3eba24a52a2cb0847b7130776b8",
+    "09-georgia-body/image-metrics.json": "90cebc0167bc9adf2f304e8ad9c972e12d27a414efb42b20c281ea3e14063cad",
+    "09-georgia-text/image-metrics.json": "1ff0d9c0b78daf582a7d0916636e36adbba6d109787e5abe3b6586def9d3c9a9",
+    "11-cold-georgia-body/image-metrics.json": "90cebc0167bc9adf2f304e8ad9c972e12d27a414efb42b20c281ea3e14063cad",
+    "13-fallback-body/image-metrics.json": "4832012bc8acf0cc39c59eb5a31e1ddfe0f739dde5641e1ddcff4ecfce1be6e3",
+    "13-font-unavailable-settings/image-metrics.json": "e1a908195f886d09478116055506685a0eff5a6c6f4ad80cff5d1a237daf8339",
+    "14-font-repaired-settings/image-metrics.json": "6a42e380e939de170f379daa1a73e82e795dc6ce276d59e199df7208f1e8a45a",
+    "14-repair-picker/image-metrics.json": "8f957af65b538f832ed96da1e59f8fdda395b4f7b5cf0f1201a90c94467ba67f",
+    "14-repaired-body/image-metrics.json": "cbc65ebb00ce7211b08f0a861ef18108b9862a22e134df5f47dff7be01d53b11",
+    "16-repaired-cold-body/image-metrics.json": "dec6dd856d3862ee9b28fba8b0399f563ad3baaad1222246a2a879f498605da1",
+    "01-empty/state.json": "cbddcc2cf8962cb2e13ac31fd60e8676a7754cb227a1b774315f971cc89e1b00",
+    "02-picker/state.json": "545c260799822ca10681f8505e0acb88e601100b057ef7b482faa8e4e7596e06",
+    "04-imported/state.json": "023de79f08da3cb7cca7f2bee0201cbe58b286c39363dc2018289e83867d87ea",
+    "05-text-open/state.json": "cbc88112c80c1b4993560bcbe00b3ae1c516ffcf63ae0186b7699a3a90ea426d",
+    "06-font-controls/state.json": "795f15cd8b11d85c7843f1d76eb852cfa1d62d6d3c4854b7a3f7a34e49759a93",
+    "06-font-controls-visible/state.json": "93f8a94f8eb132649da90f51698404d1900c8503d89ce5e9cd2da3ddad66b693",
+    "06-settings-top/state.json": "3f8ab2d3f038dd756d5977f7f9551d6676297f45bbad20e487a5208c3e3911d5",
+    "07-after-bad-selection/state.json": "327c25406c716ee60b6437e8c6992f00af22e7699e428db5d45cb7d343611916",
+    "07-bad-font-rejected/state.json": "0432f1c2eac1437a8e456478bd3445f066ffe633685ae6f2f9b5c1abfcee5d11",
+    "07-font-picker/state.json": "f4f8193aa2bb27cf27df064e605b719a7b9d31660f4cbbc4931fb0596a68cb14",
+    "08-good-font-picker/state.json": "ecfeaa64b70de1f1e3dddee70d72ca5b1e4dc1e2a1f72658881c79d6ce8c0b40",
+    "08-good-font-selected/state.json": "40421435dfac542cccb60f63f7888443770978b220e42a68a4f98fe3f068482f",
+    "09-georgia-body/state.json": "e0b4d12a5795d193d35ba3188ddcba8b902b4fcc18a6a9ab14ccdf033955e17e",
+    "09-georgia-text/state.json": "b1f92f98a14b7fdde31f7524b104269ad6e493d493fb4c856b6feb98526e7a01",
+    "10-before-cold-library/state.json": "b5d9e4855371ef7f922edbec36642a730159de09ebe3283f8bc4f42688d99d6d",
+    "11-cold-georgia-body/state.json": "d489010e7ae0ab60cdb93a5ae98473ea1e504dfdb606b861764ca94d307773a4",
+    "11-cold-library/state.json": "b2f334452d4958426f690b95ff454dc9238ae9f69bfb3883e5681eec578bf9a0",
+    "11-cold-source-current/state.json": "8e34669d00a4c8838de9346ddffe19c05253dd48f8ef97fef7031168fe53066c",
+    "12-before-fault-library/state.json": "2dfd167401dc694407e23aa84c5980ffc2659c88000f12379efb392eb165ee0f",
+    "13-fallback-body/state.json": "f02c84a81f52f694d3f9e69aecf85b0f161639e990027faa1a2890af41dcd4eb",
+    "13-fault-library/state.json": "e2bb8b31745b3617825e28379aef23be44372826a48cf71304d73e7420d8a453",
+    "13-font-unavailable-settings/state.json": "58a178be156e43f356708b9e675dae737d4cccc2f0648e25118dbbaa65c1ac1f",
+    "14-font-repaired-settings/state.json": "efdabec31438ab701255044d7ea04714a7057c23d3794a420c211ddadbab600e",
+    "14-repair-picker/state.json": "5c127d7655973a7c1ee2d1290f9e30a15b0969b2ffc10b9483be84f6f2a2ea04",
+    "14-repair-picker-stable/state.json": "31be8d0230da22a7547f2caf677dd491974265e51bc599ece60836b86b0d0e9b",
+    "14-repaired-body/state.json": "bf3bd508d612089b25da2ed10a024e9c36317ad1f814726c267be1781efa58a3",
+    "15-before-repaired-cold-library/state.json": "ad27a95cfcf1120e901f948c931150c24a9dc6fff92ba8aef3bbb8d47b08b545",
+    "16-repaired-cold-body/state.json": "c2fe4f403ec6be607ea6bc809a327d8e9f9d8e4df0d8dfe7e21b6053117a000d",
+    "16-repaired-cold-library/state.json": "11d723489507fbd2a7416bf2bac9aa6640efc56f0bae7c6e629f55110b60cf6d",
+    "17-before-final-library/state.json": "6ea5efa80034f7c6fc7c6c8a34923feb0f3ee434b4e4993cd5f9d74c8dc63e79",
+    "17-inherited-settings/state.json": "28f5d706e183f9ab3f8a5ed9ce685c95bd27d800936ba9ad2e74ee3f02428d3d",
+    "18-final-library/state.json": "e536cde053d652ba1027e4c014ddce077f950c7adef11d2d91767946f43a8e56",
+    "06-font-controls/preferences.plist": "bc11eb97217333a1b2b93e2d561724db41873c2dea6356e559d66248c0b1c971",
+    "06-font-controls-visible/preferences.plist": "bc11eb97217333a1b2b93e2d561724db41873c2dea6356e559d66248c0b1c971",
+    "07-after-bad-selection/preferences.plist": "bc11eb97217333a1b2b93e2d561724db41873c2dea6356e559d66248c0b1c971",
+    "07-bad-font-rejected/preferences.plist": "bc11eb97217333a1b2b93e2d561724db41873c2dea6356e559d66248c0b1c971",
+    "08-good-font-selected/preferences.plist": "bc11eb97217333a1b2b93e2d561724db41873c2dea6356e559d66248c0b1c971",
+    "09-georgia-body/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "09-georgia-text/preferences.plist": "bc11eb97217333a1b2b93e2d561724db41873c2dea6356e559d66248c0b1c971",
+    "10-before-cold-library/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "11-cold-georgia-body/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "11-cold-library/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "12-before-fault-library/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "13-fallback-body/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "13-fault-library/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "13-font-unavailable-settings/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "14-font-repaired-settings/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "14-repaired-body/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "15-before-repaired-cold-library/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "16-repaired-cold-body/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "16-repaired-cold-library/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "17-before-final-library/preferences.plist": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+    "17-inherited-settings/preferences.plist": "8039e6801ec7001be4c6a513deb091e1fad23e50e9e49f166ae27fa69b3af0b1",
+    "18-final-library/preferences.plist": "9261ecceda608ef174256e5fdc774c1e6e3dcf533409c1bc393d490d01c713f1",
+    "06-enable-book-only.json": "b67dc293c3a38832655767581d6e196ee22fdfb29e5e539571a780e80347ded6",
+    "06-font-scroll-back-input.json": "6aeccdf17fba8288f49fb1457ed3cea962dfef1d2cea574bd488eadb0dda5bfc",
+    "06-font-scroll-input.json": "a93662bac6a9bfe3c61b5a61914b08bbeecf4eccb79d16bf8e064f2fd60776c0",
+    "06-open-settings.json": "df02a366e2d63e0b6f0133f6c4bfba7bcf9c05010362397384d0365ab81514b4",
+    "07-font-fixtures.json": "927c57fc17fea52f2340586914d98f42b9baab1d2583ac546b292c2df565c54c",
+    "07-open-font-picker.json": "16ec2fd79e00be465fd189ba42df109069f7926c58d48d38975cf89a498058a7",
+    "07-own-font-folder.json": "5060632c2228d60e882bc0b5cb9432d2e7e814653b51de6b5e011468a4040f97",
+    "07-select-bad-font.json": "b28f4bfe5a591a4c16c2e5e6924ebc3383654db2479d624eea2589e44c747f98",
+    "08-close-settings.json": "668e2e69dadefa4f8b0c98c7be032e1603f95ffe3989fffac9b76faa3b0d7344",
+    "08-open-good-font-picker.json": "16ec2fd79e00be465fd189ba42df109069f7926c58d48d38975cf89a498058a7",
+    "08-select-good-font.json": "15e4b023c774e06fc7beb59291409569af73bfbf56ab1d496120df0c34944f85",
+    "10-old-process-terminal.json": "38076af60b7227ed627b9974036b732cd594235299b5331e9a6a049edaefaef2",
+    "10-return-library.json": "f767604ad0f38577647210988b32cbddd04eea100b0d3b2f0c44fc786a56ada1",
+    "11-reopen-text.json": "44e663b256cf9f040e3cdb91134bf1bee5a6592cdce4faf0536d1da0cf853d26",
+    "12-return-library.json": "f767604ad0f38577647210988b32cbddd04eea100b0d3b2f0c44fc786a56ada1",
+    "13-font-scroll-input.json": "2a92a0b5e00109302cab010be61c4755092902e5404ac01621aac40f46027a67",
+    "13-open-fallback.json": "44e663b256cf9f040e3cdb91134bf1bee5a6592cdce4faf0536d1da0cf853d26",
+    "13-open-settings.json": "df02a366e2d63e0b6f0133f6c4bfba7bcf9c05010362397384d0365ab81514b4",
+    "14-close-settings.json": "668e2e69dadefa4f8b0c98c7be032e1603f95ffe3989fffac9b76faa3b0d7344",
+    "14-open-repair-picker.json": "9101dd510ea82f66234185d377e98074ca9fcbc1d56af4f44fe8c4dae2ff65c1",
+    "14-select-repair-font.json": "1d1b3c4a0c1dff39429c5f7cb58053b38a91eecc13925ebc82354603782b7dfa",
+    "15-repaired-old-process-terminal.json": "0a2ba2de3437b759d4fcc3f27cf041edec206dce40fb96ee384be942f6b7861a",
+    "15-return-library.json": "f767604ad0f38577647210988b32cbddd04eea100b0d3b2f0c44fc786a56ada1",
+    "16-reopen-text.json": "44e663b256cf9f040e3cdb91134bf1bee5a6592cdce4faf0536d1da0cf853d26",
+    "17-close-settings.json": "668e2e69dadefa4f8b0c98c7be032e1603f95ffe3989fffac9b76faa3b0d7344",
+    "17-disable-book-only.json": "7bef134f35014aa97d0aab21fbc0b2008c72323c24de21a582388045223d7744",
+    "17-open-settings.json": "df02a366e2d63e0b6f0133f6c4bfba7bcf9c05010362397384d0365ab81514b4",
+    "17-return-library.json": "f767604ad0f38577647210988b32cbddd04eea100b0d3b2f0c44fc786a56ada1"
+  }
+}

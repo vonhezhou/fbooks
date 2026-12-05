@@ -1,0 +1,443 @@
+{
+  "date": "2026-11-30",
+  "scope": "macOS修复包漫画390×700窄窗与1280×800宽窗实际布局、设置及缩放位置保持",
+  "result": "5项contain几何与四边标记通过；窄窗设置/双页/RTL和窗口变化位置保持通过。后续末组导航未生效，未计通过；C整项仍待真机",
+  "verificationPlan": {
+    "businessRules": "无产品或测试源码变化，复用先前漫画49项/全量5386/静态分析通过版本；不新增镜像UI测试",
+    "nativeContract": "复用同一自制5页CBZ和88文件独立修复包；AX实际调整窗口，CGWindow核尺寸；CGEvent实际展开设置并改RTL/双页，SQLite/偏好/渲染交叉核对；实际PNG对源图做contain几何和边标检查",
+    "notVerified": "物理手机/平板、实际帧耗时、系统边缘、双书手势、VoiceOver、全部模式/尺寸组合与末组导航"
+  },
+  "provenance": {
+    "app": "/private/tmp/fbooks-comic-macos-native-20261130/FbooksComicFixedAcceptance.app",
+    "bundle": "com.github.vonhezhou.fbooks.desktopSlidersAcceptance",
+    "pid": 39215,
+    "productInputCount": 417,
+    "allCurrentProductHashesMatch": true,
+    "appFiles": 88,
+    "allAppHashesMatch": true,
+    "baseline": "前轮flutter analyze无问题；漫画49项与全量5386项通过。本轮无产品变化不重跑",
+    "sourceFixture": "/private/tmp/fbooks-comic-macos-native-20261130/Desktop comic acceptance.cbz",
+    "sourceBytes": 65650,
+    "sourceSha256": "b256322719efa7243ff06cfc1a0ddc0c7ed3c1eb02148c8001a90e26765ca8c2"
+  },
+  "nativeWindows": {
+    "narrow": [
+      390,
+      700
+    ],
+    "wide": [
+      1280,
+      800
+    ],
+    "restoredBeforeExit": [
+      800,
+      600
+    ],
+    "evidence": [
+      "02-narrow-window.json",
+      "15-wide-window.json",
+      "21-narrow-window.json",
+      "28-restored-window.json"
+    ],
+    "mechanism": "AXSetSize并核CGWindow实际宽高；每次操作核bundle/PID/解锁/前台，鼠标只允许窗口内坐标"
+  },
+  "layout": {
+    "cases": [
+      {
+        "stage": "03-narrow",
+        "page": 1,
+        "cell": [
+          0,
+          0,
+          780,
+          1400
+        ],
+        "observedBounds": [
+          0,
+          180,
+          780,
+          1220
+        ],
+        "expectedContainBounds": [
+          0.0,
+          180.0,
+          780.0,
+          1220.0
+        ],
+        "edgeMarkers": {
+          "top": {
+            "box": [
+              0,
+              180,
+              780,
+              195
+            ],
+            "pixels": 11700
+          },
+          "bottom": {
+            "box": [
+              0,
+              1205,
+              780,
+              1220
+            ],
+            "pixels": 11700
+          },
+          "left": {
+            "box": [
+              0,
+              196,
+              15,
+              1204
+            ],
+            "pixels": 15120
+          },
+          "right": {
+            "box": [
+              765,
+              196,
+              780,
+              1204
+            ],
+            "pixels": 15120
+          }
+        },
+        "backgroundPixels": 725401
+      },
+      {
+        "stage": "22-narrow-mixed",
+        "page": 3,
+        "cell": [
+          0,
+          0,
+          386,
+          1400
+        ],
+        "observedBounds": [
+          0,
+          443,
+          386,
+          957
+        ],
+        "expectedContainBounds": [
+          0.0,
+          442.6666666666667,
+          386.0,
+          957.3333333333333
+        ],
+        "edgeMarkers": {
+          "top": {
+            "box": [
+              0,
+              443,
+              386,
+              450
+            ],
+            "pixels": 2702
+          },
+          "bottom": {
+            "box": [
+              0,
+              950,
+              386,
+              957
+            ],
+            "pixels": 2702
+          },
+          "left": {
+            "box": [
+              0,
+              451,
+              7,
+              949
+            ],
+            "pixels": 3486
+          },
+          "right": {
+            "box": [
+              379,
+              451,
+              386,
+              949
+            ],
+            "pixels": 3486
+          }
+        },
+        "backgroundPixels": 174037
+      },
+      {
+        "stage": "22-narrow-mixed",
+        "page": 2,
+        "cell": [
+          394,
+          0,
+          780,
+          1400
+        ],
+        "observedBounds": [
+          394,
+          443,
+          780,
+          957
+        ],
+        "expectedContainBounds": [
+          394.0,
+          442.6666666666667,
+          780.0,
+          957.3333333333333
+        ],
+        "edgeMarkers": {
+          "top": {
+            "box": [
+              394,
+              443,
+              780,
+              450
+            ],
+            "pixels": 2702
+          },
+          "bottom": {
+            "box": [
+              394,
+              950,
+              780,
+              957
+            ],
+            "pixels": 2702
+          },
+          "left": {
+            "box": [
+              394,
+              451,
+              401,
+              949
+            ],
+            "pixels": 3486
+          },
+          "right": {
+            "box": [
+              773,
+              451,
+              780,
+              949
+            ],
+            "pixels": 3486
+          }
+        },
+        "backgroundPixels": 174023
+      },
+      {
+        "stage": "16-wide-rtl",
+        "page": 3,
+        "cell": [
+          0,
+          0,
+          1276,
+          1600
+        ],
+        "observedBounds": [
+          38,
+          0,
+          1238,
+          1600
+        ],
+        "expectedContainBounds": [
+          38.0,
+          0.0,
+          1238.0,
+          1600.0
+        ],
+        "edgeMarkers": {
+          "top": {
+            "box": [
+              38,
+              0,
+              1238,
+              24
+            ],
+            "pixels": 28800
+          },
+          "bottom": {
+            "box": [
+              38,
+              1576,
+              1238,
+              1600
+            ],
+            "pixels": 28800
+          },
+          "left": {
+            "box": [
+              38,
+              24,
+              62,
+              1576
+            ],
+            "pixels": 37248
+          },
+          "right": {
+            "box": [
+              1214,
+              24,
+              1238,
+              1576
+            ],
+            "pixels": 37248
+          }
+        },
+        "backgroundPixels": 1735999
+      },
+      {
+        "stage": "16-wide-rtl",
+        "page": 2,
+        "cell": [
+          1284,
+          0,
+          2560,
+          1600
+        ],
+        "observedBounds": [
+          1322,
+          0,
+          2522,
+          1600
+        ],
+        "expectedContainBounds": [
+          1322.0,
+          0.0,
+          2522.0,
+          1600.0
+        ],
+        "edgeMarkers": {
+          "top": {
+            "box": [
+              1322,
+              0,
+              2522,
+              24
+            ],
+            "pixels": 28800
+          },
+          "bottom": {
+            "box": [
+              1322,
+              1576,
+              2522,
+              1600
+            ],
+            "pixels": 28800
+          },
+          "left": {
+            "box": [
+              1322,
+              24,
+              1346,
+              1576
+            ],
+            "pixels": 37248
+          },
+          "right": {
+            "box": [
+              2498,
+              24,
+              2522,
+              1576
+            ],
+            "pixels": 37248
+          }
+        },
+        "backgroundPixels": 1735830
+      }
+    ],
+    "allFourEdgesVisible": true,
+    "containMaxPixelTolerance": 2,
+    "rtlPageOrderExact": true
+  },
+  "settings": {
+    "narrowActualOpen": "06-settings.png已目检，模式/渲染/单双页/背景/方向/页间距/编码均在可见范围",
+    "actualSelections": "07双页、08 RTL，11稳定偏好true/rightToLeft；13实际下一组显示第3页左、第2页右；UI默认未更改，仅独立测试偏好",
+    "visual": "03窄窗LTR单页、05工具栏、06设置、13窄窗RTL双页、16宽窗RTL双页、22窄窗RTL双页已用本地压缩副本目检"
+  },
+  "position": {
+    "stages": [
+      "13-narrow-rtl-spread",
+      "16-wide-rtl",
+      "20-wide-mixed",
+      "22-narrow-mixed",
+      "26-narrow-last",
+      "27-narrow-last-stable",
+      "29-restored"
+    ],
+    "fullLocatorAndProgressionExact": true,
+    "preferencesExact": true,
+    "pageIndex": 1,
+    "allFrameworkErrorsEmpty": true,
+    "lastSpreadNavigationNotAchieved": true
+  },
+  "observationsAndFailures": [
+    {
+      "evidence": "04-chrome.png /05-chrome-stable.png",
+      "classification": "动画尚未绘制的初次观察",
+      "detail": "首次帧仍无工具栏，仅读取后续稳定帧确认；不重复展开"
+    },
+    {
+      "evidence": "10-narrow-double-observed.json /11-prefs-stable-observed.json",
+      "classification": "偏好落盘短快照不完整",
+      "detail": "首次仅有reading-style；后续只读得到全部5键及实际RTL/双页，未重选"
+    },
+    {
+      "evidence": "17–22 /25–27",
+      "classification": "原生导航未达预期，根因未确认",
+      "detail": "宽窗连续展开/下一组/隐藏后仍index1，第2/3页；回窄窗确认稳定工具栏后单次下一组点击，26/27仍index1。20/22文件名含mixed不能当横竖混合组，26/27含last也非末组。保留未生效动作，不把未记录的输入投递当产品缺陷或通过"
+    },
+    {
+      "evidence": "curl-readonly-inspection.json",
+      "classification": "只读诊断",
+      "detail": "已挂载翻页器_dragging=false/_outerDragging=false/_release=null，animation value0且ticker future/startTime为空；排除所观测时刻的拖动/动画挂起。无应用内pointer或回调轨迹，不能确定按钮输入未生效的具体层；不增加超时或重复点击转绿"
+    }
+  ],
+  "images": {
+    "origin": "应用自身渲染，非OS截图；无录屏权限申请",
+    "metrics": "image-metrics.json",
+    "optimization": "先从PNG生成WebP82副本，长边最多1280，再查看；保留原图。窄窗780×1400→713×1280，宽窗2560×1600→1280×800"
+  },
+  "cleanup": {
+    "ownedPidsStopped": [
+      39215
+    ],
+    "originalLibraryBefore": {
+      "stored_publications": true,
+      "stored_reading_progresses": true,
+      "stored_book_collections": true,
+      "stored_collection_publications": true,
+      "quickCheck": "ok",
+      "preferencesUnchanged": true
+    },
+    "originalLibraryAfter": {
+      "stored_publications": true,
+      "stored_reading_progresses": true,
+      "stored_book_collections": true,
+      "stored_collection_publications": true,
+      "quickCheck": "ok",
+      "preferencesUnchanged": true
+    },
+    "removedExclusiveSupport": true,
+    "removedExclusiveDatabase": true,
+    "removedComicPreferenceKeys": [
+      "flutter.comic-reading-mode",
+      "flutter.comic-reading-style",
+      "flutter.comic-double-page",
+      "flutter.comic-background",
+      "flutter.comic-page-gap"
+    ],
+    "otherAppPreferencesUnchanged": true,
+    "sourceAndAppEvidenceRetained": true
+  },
+  "processExit": "SIGTERM后exec session35918终态143，属于预期收尾，非测试失败",
+  "documentationAndSkillAssessment": "同步清单与路线图；现有原生工具足够，无需新增技能，未修改产品代码、未提交或推送",
+  "followUp": {
+    "date": "2026-11-30",
+    "report": "comic-controller-rebinding-macos-native-20261130.json",
+    "status": "此前未生效导航已定位为旧viewport清空新controller绑定并修复；原未达预期证据保持，新包原5秒三项实际导航通过，分析/全量5387通过"
+  }
+}

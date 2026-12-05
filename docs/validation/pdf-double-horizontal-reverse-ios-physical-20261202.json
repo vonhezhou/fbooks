@@ -1,0 +1,665 @@
+{
+  "date": "2026-12-02",
+  "status": "physical_iphone_pdf_double_horizontal_reverse_start_handle_crossgroup_and_cold_restore_verified",
+  "scope": "iPhone12正式main独立Release，横屏844×390/双页/左右滚动/适合页面，第四页Alpha长按后独立起始手柄一次左边缘停留，固定第四页终点15，单条四页批注与新PID恢复。沿用连续分组，不扩大为所有双页样本/设备通过。",
+  "evidenceRoot": "/private/tmp/fbooks-pdf-double-horizontal-reverse-ios-physical-20261202",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "logicalSize": [
+      844,
+      390
+    ],
+    "XRNotUsed": true
+  },
+  "package": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "formalMainReleaseNoObserver": true,
+    "frozenPackageReusedFrom": "/private/tmp/fbooks-pdf-start-handle-ios-physical-20261202/FbooksPDFReverse.app",
+    "productInputsExact": 501,
+    "packageFilesExact": 160,
+    "currentAutomatedBaseline": 5414,
+    "productChangesThisRound": false,
+    "privateEmptyShareQueue": true,
+    "shareExtensionNotDeployed": true,
+    "qualification": "独立宿主/entitlements，只作阅读验收，不作分享/发布验收"
+  },
+  "verificationPlan": {
+    "unit": "无产品改动，501输入精确匹配5414项已通过基线，不新增镜像单测或重复全量",
+    "physical": "Files正式导入/书卡打开→正式横向双页设置/系统横屏→唯一原生下一页按钮定位末组→第四页Alpha一次长按→起始手柄一次左边缘停留→唯一高亮保存→实际回库/旧进程终止/新PID书卡恢复→UI恢复默认有效值/原方向",
+    "independent": "复用已核ReportLab/Poppler/pdfplumber四页样本与固定SHA，原件/托管SHA，逐页规范范围/revision/引文、SQLite quick_check、请求中OS图",
+    "notCovered": [
+      "复杂PDF双页横向",
+      "完整VoiceOver/性能/全部设备",
+      "原5应用私有库逐字节比较",
+      "固定只显示两页裁切规则未引入"
+    ]
+  },
+  "fixture": {
+    "createdFor": "隔离PDF真机手柄验收",
+    "pages": [
+      "PAGE ONE\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end ONE.",
+      "PAGE TWO\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end TWO.",
+      "PAGE THREE\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end THREE.",
+      "PAGE FOUR\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nQuebec romeo sierra tango.\nUniform victor whiskey xray.\nYankee zulu end FOUR."
+    ],
+    "sha256": "a864873ab15b7b887ae6c9ad3fe4886db48bdaf29a6d04304b6c1a9f30329e9b",
+    "bytes": 3521,
+    "pageSize": [
+      400,
+      600
+    ],
+    "independentPdfplumberExact": true,
+    "render": "Poppler每页PNG后合并4页WebP，未提交原图",
+    "contactBytes": 50498,
+    "inputCount": 501,
+    "packageFiles": 160
+  },
+  "layout": {
+    "nativeHorizontalSelected": true,
+    "nativeDoublePageSelected": true,
+    "fit": "page",
+    "pageBounds": [
+      {
+        "label": "Page 1",
+        "x": "51",
+        "y": "4",
+        "width": "242",
+        "height": "362"
+      },
+      {
+        "label": "Page 2",
+        "x": "296",
+        "y": "4",
+        "width": "242",
+        "height": "362"
+      },
+      {
+        "label": "Page 3",
+        "x": "541",
+        "y": "4",
+        "width": "242",
+        "height": "362"
+      },
+      {
+        "label": "Page 4",
+        "x": "787",
+        "y": "4",
+        "width": "10",
+        "height": "362"
+      }
+    ],
+    "visibilityIssue": {
+      "status": "root_cause_verified_current_continuous_layout_contract",
+      "observed": "横屏按高度适配后，初始第1/2/3页完整可见，第4页窄边。",
+      "qualification": "实现将双页组连续排列，现有回归要求下一组仅隔普通页间距。750宽视口可容纳三页，未发现该观察与现行连续分组契约矛盾；不新增固定两页裁切。"
+    },
+    "settingsScope": "本轮PDF单书设置写独立验收包全局8键，无本书切换开关；正式应用/产品默认未改。",
+    "rtlQualification": "PdfReadingPreferences当前没有RTL方向选项，不声称本轮RTL验收。"
+  },
+  "inputQualification": {
+    "orientation": {
+      "before": "PORTRAIT",
+      "requested": "LANDSCAPE",
+      "result": null
+    },
+    "navigationInitial": [
+      {
+        "name": "hideToolbar",
+        "point": [
+          422,
+          300
+        ],
+        "result": null
+      },
+      {
+        "name": "nextGroup",
+        "point": [
+          780,
+          300
+        ],
+        "result": null
+      }
+    ],
+    "nativeNextGroup": {
+      "label": "下一页",
+      "type": "XCUIElementTypeButton",
+      "method": "unique visible WDA native element click",
+      "observedBounds": {
+        "x": "624",
+        "y": "310",
+        "width": "98",
+        "height": "48"
+      },
+      "result": null
+    },
+    "longpress": {
+      "page": {
+        "type": "XCUIElementTypeOther",
+        "name": "Page 4",
+        "label": "Page 4",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "551",
+        "y": "4",
+        "width": "242",
+        "height": "362",
+        "index": "0",
+        "traits": ""
+      },
+      "text": {
+        "type": "XCUIElementTypeStaticText",
+        "value": "Alpha bravo charlie delta.",
+        "name": "Alpha bravo charlie delta.",
+        "label": "Alpha bravo charlie delta.",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "570",
+        "y": "55",
+        "width": "135",
+        "height": "12",
+        "index": "2",
+        "traits": "StaticText"
+      },
+      "point": [
+        582,
+        61
+      ],
+      "request": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "pdf-double-horizontal-fourth-alpha",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 582,
+                "y": 61,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 750
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      },
+      "result": null
+    },
+    "startHandle": {
+      "request": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "pdf-double-horizontal-reverse-start-edge",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 560,
+                "y": 45,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 150
+              },
+              {
+                "type": "pointerMove",
+                "duration": 800,
+                "x": 60,
+                "y": 45,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerMove",
+                "duration": 4000,
+                "x": 60,
+                "y": 45,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      },
+      "result": null,
+      "times": {
+        "actionStart": 105426.555498875,
+        "actionEnd": 105432.061857333
+      }
+    },
+    "endHandleUntouched": true,
+    "selectAllUsed": false,
+    "timing": "750ms长按、150ms握持、800ms横向移动、4000ms同坐标move均为请求参数，不冒充应用内原始时钟",
+    "handleGeometry": "OS优化图核起始手柄内点560,45，一次移至内容左边缘60,45；按住起点不在系统返回边缘区"
+  },
+  "pendingFrames": {
+    "times": {
+      "actionStart": 105426.555498875,
+      "actionEnd": 105432.061857333
+    },
+    "frames": [
+      {
+        "stage": "07-pending-1",
+        "requestStart": 105427.910895625,
+        "requestEnd": 105428.180666833,
+        "returnedBeforeAction": true
+      },
+      {
+        "stage": "07-pending-2",
+        "requestStart": 105430.056561208,
+        "requestEnd": 105430.332109333,
+        "returnedBeforeAction": true
+      }
+    ],
+    "qualification": "仅HTTP请求/回执时刻；同坐标4000ms为原生请求参数，不是应用内指针时钟"
+  },
+  "visualDuringAction": {
+    "first": "07-pending-1/preview.webp：第2/3/4页",
+    "second": "07-pending-2/preview.webp：第1/2/3页",
+    "qualification": "均在手势请求返回前取得，正文向右移/活动起点向前跨组；不作性能结论"
+  },
+  "rangeContract": {
+    "ranges": [
+      {
+        "page": 1,
+        "revision": "31e00d3ffaf0c4b32469499a5a08599a74578f7a639d291dad0981c6ac70a4d1",
+        "start": 9,
+        "end": 187,
+        "version": 1
+      },
+      {
+        "page": 2,
+        "revision": "10509fef7f9042214a833831304a92b6ad1f93cdd032e5796ed467e2841291ff",
+        "start": 0,
+        "end": 187,
+        "version": 1
+      },
+      {
+        "page": 3,
+        "revision": "b8cb626e0c894a681f1f88ca25aeb16380a9cfb8cc21d241e2d91ca904854520",
+        "start": 0,
+        "end": 191,
+        "version": 1
+      },
+      {
+        "page": 4,
+        "revision": "05173905a74714f5d59887bbe83663055ba2050f80722f763a335332f9ea5819",
+        "start": 0,
+        "end": 15,
+        "version": 1
+      }
+    ],
+    "fixedFourthPageEnd": 15,
+    "quoteUtf16": 574,
+    "quoteAndPageRevisionExactWithIndependentSource": true,
+    "allIntermediatePagesComplete": true,
+    "singleAnnotation": true,
+    "pendingScreenshotsBothBeforeActionReturned": true,
+    "menuNoUnexpectedPageTurnAfterOneSecond": true,
+    "progressBeforeAfterMenu": [
+      {
+        "publication_id": "21b148de-8a91-447e-8017-a29b5df6871b",
+        "locator_type": "pdf-page",
+        "locator_value": "3",
+        "progression": 0.75,
+        "updated_at": 1796191050
+      },
+      {
+        "publication_id": "21b148de-8a91-447e-8017-a29b5df6871b",
+        "locator_type": "pdf-page",
+        "locator_value": "3",
+        "progression": 0.75,
+        "updated_at": 1796191050
+      }
+    ]
+  },
+  "coldRestore": {
+    "oldPID": 2978,
+    "newPID": 2984,
+    "oldProcessConfirmedTerminalBeforeLaunch": true,
+    "coldLibraryAll12TablesExact": true,
+    "annotationCompleteRowExact": true,
+    "locatorAndProgressionExact": true,
+    "progressUpdatedAt": [
+      1796191050,
+      1796191202
+    ],
+    "coreTablesExact": [
+      "stored_publications",
+      "stored_library_sources",
+      "stored_publication_assets",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks"
+    ],
+    "oldSessionRowsExact": true,
+    "geometryObservations": [
+      {
+        "requestStart": 105527.48621575,
+        "requestEnd": 105527.74153775,
+        "rect": {
+          "x": "306",
+          "y": "4",
+          "width": "242",
+          "height": "362"
+        }
+      },
+      {
+        "requestStart": 105527.742007333,
+        "requestEnd": 105528.085199083,
+        "rect": {
+          "x": "306",
+          "y": "4",
+          "width": "242",
+          "height": "362"
+        }
+      },
+      {
+        "requestStart": 105528.086212875,
+        "requestEnd": 105528.410582791,
+        "rect": {
+          "x": "306",
+          "y": "4",
+          "width": "242",
+          "height": "362"
+        }
+      }
+    ],
+    "lastTwoGeometriesExact": true,
+    "geometryQualification": "固定三次只读样本留存，不作为5秒性能门槛；未为通过而重复重启/打开",
+    "bodySRGBComparison": {
+      "physicalCrop": [
+        150,
+        0,
+        2382,
+        1107
+      ],
+      "exact": false,
+      "diffBounds": [
+        0,
+        8,
+        2232,
+        1107
+      ],
+      "statusBarExcluded": true
+    }
+  },
+  "preferencesContract": {
+    "pdfPreferencesBefore": {
+      "flutter.pdf-invert-colors": false,
+      "flutter.pdf-scroll-direction": "vertical",
+      "flutter.pdf-double-page": true,
+      "flutter.pdf-page-fit": "page",
+      "flutter.pdf-reading-style": "horizontalScroll",
+      "flutter.pdf-page-shadow": true,
+      "flutter.pdf-page-gap": 8.0,
+      "flutter.pdf-background": "gray"
+    },
+    "pdfPreferencesAfter": {
+      "flutter.pdf-invert-colors": false,
+      "flutter.pdf-scroll-direction": "vertical",
+      "flutter.pdf-double-page": true,
+      "flutter.pdf-page-fit": "page",
+      "flutter.pdf-reading-style": "horizontalScroll",
+      "flutter.pdf-page-shadow": true,
+      "flutter.pdf-page-gap": 8.0,
+      "flutter.pdf-background": "gray"
+    },
+    "exact": true
+  },
+  "coldVisual": {
+    "yellowHighlightVisible": true,
+    "pageAndProgressionRestored": [
+      3,
+      0.75
+    ],
+    "bodyRGBExact": false,
+    "qualification": "等面积可见页并列时保留当前页3，不以起点页1代替进度。PDF仅保存页号，冷重开按页3适配组，横向偏移/RGB不同保留，不调视口/重发输入转绿。"
+  },
+  "effectiveDefaultsRestored": {
+    "effectivePdfDefaultsRestored": true,
+    "pdfPreferences": {
+      "flutter.pdf-invert-colors": false,
+      "flutter.pdf-scroll-direction": "vertical",
+      "flutter.pdf-double-page": false,
+      "flutter.pdf-page-fit": "page",
+      "flutter.pdf-reading-style": "verticalScroll",
+      "flutter.pdf-page-shadow": true,
+      "flutter.pdf-page-gap": 8.0,
+      "flutter.pdf-background": "gray"
+    },
+    "orientationRestored": "PORTRAIT",
+    "qualification": "独立包全局偏好经UI恢复默认有效值；初始键缺失不等于字节恢复，不宣称原缺失键重新删除。"
+  },
+  "systemAlert": {
+    "text": "允许“Fbooks Comic Physical”使用无线数据？\n关闭无线数据时，部分功能可能无法使用。",
+    "inputSent": true,
+    "buttons": [
+      "无线局域网与蜂窝网络",
+      "仅限无线局域网",
+      "不允许"
+    ],
+    "selected": "仅限无线局域网",
+    "result": null
+  },
+  "cleanup": {
+    "orientationExact": true,
+    "driverSettingsExact": true,
+    "sourceAndManagedSHA256": "a864873ab15b7b887ae6c9ad3fe4886db48bdaf29a6d04304b6c1a9f30329e9b",
+    "sourceBytes": 3521,
+    "product-inputs.json": {
+      "count": 501,
+      "allSHAExact": true
+    },
+    "app-manifest.json": {
+      "count": 160,
+      "allSHAExact": true
+    },
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "ownPackageUninstalled": true,
+    "originalFbooksMetadataExact": true,
+    "originalFbooksCount": 5,
+    "originalPrivateLibraryBytesCompared": false,
+    "USBForwardExitCode": 0,
+    "WDAExitCode": 75,
+    "WDAMeaning": "功能结束后主动SIGINT，不是整套XCTest通过"
+  },
+  "observationsRetained": [],
+  "assessment": "补齐手机双页横向独立起始手柄反向跨组、固定终点、单条四页精确引文、菜单保持与偏好/进度冷恢复。底部可见导航栏区域内的空白并非正文点击区，输入定位应以控件和新鲜矩形为准；现有输入守卫与PDF技能足够，无需新技能。同步三份现有文档，复杂双页/完整无障碍及C整组仍未完成。",
+  "sqliteArchives": [
+    {
+      "path": "01-empty/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "04-imported/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "05-pdf-open/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "05-settings-before/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "05-settings-configured/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "07-after-edge/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "08-highlight-saved/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "08-menu-settled/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "09-before-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "10-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "11-cold-pdf/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "12-final-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "12-settings-restored/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    }
+  ],
+  "evidenceHashes": {
+    "product-inputs.json": "7f07ac2cd31c05c402ad31b12184f8690f83a95c94ca2da941e512437c8a3b2f",
+    "app-manifest.json": "de8141aa99eb83562c4ea99355e9ddd1bc54699eff21bdc2fec62b23c6b571b1",
+    "signed-package.json": "b5ba083d368d73abdb17772918faeb9877b3ad699e45062ef17fe4e6438ea65c",
+    "host-isolation-inputs.json": "1c2168ddca3a1ca52a67f535822c798c2b60a29c581b06fa2947da049e98f811",
+    "fixture-provenance.json": "6e5db42902adffbb86046cdd2e837529598ea00f5bcc15372a48e03aa9ff8d9d",
+    "05-orientation-input.json": "fb2dfc666d62e126353d94f644f90c31ddfdc67f06edeb170a9ed4e550ece01a",
+    "05-navigation-initial-inputs.json": "dca01d554aa7a23e6ac902431f83c3e66354dc4a6136e8fd7435f5e6a7742177",
+    "05-navigation-initial-failed.xml": "70eb906e4c07457bb9ecdec167342386f0ecdee66c6b7fc90fde7674b2247796",
+    "05-next-group-button.json": "fe4a3c26d3ead1c08ef23f63741a9851e6bdbcf33d07bbbc7c787f94e9cc1d28",
+    "select-fourth-alpha.py": "03f0d2727f634e09133da49237c6c5090069b0ce65f6d760a493216e3bc8b8e7",
+    "select-fourth-alpha.log": "e8d6fc471d525d5c0dfcc52e9f2e4886967d1fdbf8aa427d833a79884e18f02c",
+    "select-fourth-alpha-resume.py": "e2f626ddde9e2a8e7ded27062b66b6ac94bbfe734244eb59411b90d040ac4a84",
+    "select-fourth-alpha-resume.log": "64e08b480a2c680b70244ef467110bb57a8efefd3c676a283077b4265727523b",
+    "06-fourth-alpha-input.json": "222a8ba2f96aa0f71917cbf20611059c3d8e315b38702d7d36d55acbb4f9bc71",
+    "07-edge-input.json": "80e076ade2f39fe4910396889dba89605ed494337558198690d0ee28740461ec",
+    "07-pending-timing.json": "d800b99e362c977b9e2b9df2031942835d04773975a12a1209a74afb01795c12",
+    "08-save-highlight.json": "315022b74a9b6cd4ff5523c628963d4424cfcdab7548f6e03dadcb0a1dba75c3",
+    "08-range-contract.json": "784b2751d8699fb0fa2ce72f67c12b5d1936ca649780c805b492ec9fbaf20698",
+    "09-old-process-terminal.json": "3662f97ad31575a8edf3aa252df12b41ca15966233ac29482a11541e896c759b",
+    "11-cold-contract.json": "82564c4b2c55b21f0baf487431468e58e16e2138822accab15a6dbaac388b3fd",
+    "11-preferences-contract.json": "c0156b955cef1a9de7c5390583b7d3f67a09a4e69ef331dea6e776b7fcad4c93",
+    "12-restored-contract.json": "b2056ef833a7ddcf38674341e52e47ccf76cfee0173a73a7e02b6e2857357a54",
+    "13-cleanup.json": "777d7ef76140dd260b30ff13e24fc71a8cfedd982f8381f7b4587643dc7f2eb1",
+    "driver-terminal.json": "a1086a6e25027a100988e4aa5790f8560dea823a5844641383a3359708b8c27e",
+    "apps-before.json": "053837136862b7cb57f9db28b7376eccc3a5b4e6f1bc8ab28e005278ee301046",
+    "apps-after.json": "8817cabeecd5cff1e1fddf155b7e3e71f5f4e36657b68ef3687af90e13096904",
+    "02-picker/image-metrics.json": "cbc8b9e62172af09dcbd8d0b75c6ac9e13c5df388550f83fe6137ed4f1d1a0ca",
+    "05-landscape-controls/image-metrics.json": "f7d53810e8d3b3156c52c5769a67cf3558f27cff8779d903e6791135310f616f",
+    "05-last-group/image-metrics.json": "09d77ec8d7ccc14f94d1cf065c1a8f76884fc6844042978d012ea5e991fda2ad",
+    "05-pdf-open/image-metrics.json": "ffbef5378365ced3b98dc4fa6fca3cad6540cad4616d59109d9ecfc9645b65e9",
+    "05-settings-before/image-metrics.json": "ecce3ea0d4f559067364db24bdae8eaa8da99f356c64c531f1ba0e48e0111abf",
+    "05-settings-configured/image-metrics.json": "85beb29619f8e40b61c042166ce581444544c2f4d45bdf36e272614c953ef3bf",
+    "06-fourth-alpha-selected/image-metrics.json": "f3f61bd9498a858fc5e6f9641d77332f5ac309cef08dd63ede08b130b7ecb46b",
+    "07-after-edge/image-metrics.json": "d28870a08f6c26c16b8695c83b8aef0da0f5f90ebf772deb40f66cf1714fdcbf",
+    "07-pending-1/image-metrics.json": "5ef19072aa38da5e76e20acc5a9fdaa015fbecfe018650b799ae1a13cc889b62",
+    "07-pending-2/image-metrics.json": "e51e0b4c82bd9c76af0ec5133c1cc7248b9d114f5d155334f937a49cacfd34c1",
+    "08-highlight-saved/image-metrics.json": "5e3c6be863e5cefa9561d172704ef3b602d87490169317fdef983cabcccf9dec",
+    "11-cold-pdf/image-metrics.json": "d45e8846b8b2149d01c68741a6434aca176ea429e22ee7f3d401bac52d643af5",
+    "12-settings-restored/image-metrics.json": "89a5719b909e700e0bbbfd196b5e3223a641a5fda203b7be1177f2cc2b9effd6",
+    "01-empty/state.json": "6bf9c0a75a8faf9542ea9b3b95302dc79631f97962c9daf30a493c11b9237db5",
+    "02-picker/state.json": "c2137e6297dc8465e7b1e85d6bc1ceff806996270dc885c56555daaee7daf4d4",
+    "04-imported/state.json": "3f9ddd419e3e8ce0a860cf416c89edbf86ecae00040e2b7d25dbb46d49214142",
+    "05-landscape-controls/state.json": "fcc463ad80239ebc697a5b5374462056d73fabc1c95b1cc625684dc527bb5172",
+    "05-last-group/state.json": "013a8ab02c26d08fde4d18089aab86ea75e3d4081d1c2ae1e21fce29e2cd4e02",
+    "05-pdf-open/state.json": "00f434ce0495f8d839fa0219af35dff45cc90995e0eda859e0f6a00d7e70f4e6",
+    "05-settings-before/state.json": "8d18ddb489e662f7abcccc05f7ea9e1b866b69283062335c54ef95a36ebaf65b",
+    "05-settings-configured/state.json": "25c41f692f5e6379b0267ca28afed1df698a841c29bc97be875b455245633b96",
+    "06-fourth-alpha-selected/state.json": "771ff991004963534d3ff6b7a7eed2ca8a05fee0fbc64e1250570e0c65eb26c5",
+    "07-after-edge/state.json": "baefb7bb3d65242ae4959ed04c7d1da7d736e9dcccff5a51815ca649121fc879",
+    "08-highlight-saved/state.json": "0cd88c0308e62399b26de13f3087a14747325228193b22be55516775955d73c3",
+    "08-menu-settled/state.json": "0cd88c0308e62399b26de13f3087a14747325228193b22be55516775955d73c3",
+    "09-before-cold-library/state.json": "b1441b23309bb6d878539f8b2d18e402080dd2caab58d1c8fed3888fedbd154a",
+    "10-cold-library/state.json": "daf036c3969e3a95065fad9548d6597f72d73a072a4105daa85537f289263543",
+    "11-cold-pdf/state.json": "f7c2818759fb680abc5d18b041bd426c248514a762674c6f44760d9a65560e87",
+    "12-final-library/state.json": "08f72c1b4b637502a256d8fbd49aaa4642e492b510fa773b3ede4785f0a19430",
+    "12-settings-restored/state.json": "66644cf1e1bc1f10a93dec835f92eb19d77c8773757730979b6c937ffa000d0e",
+    "05-settings-configured/preferences.plist": "6c1463639a5fdfe6deecb9ef0613ccb114fbdee917160b75f3c87a8785549370",
+    "07-after-edge/preferences.plist": "0292d34ab8c104230b2077bdc29aaf87ac00aae2aea842511abe20dc48158fcf",
+    "08-highlight-saved/preferences.plist": "0292d34ab8c104230b2077bdc29aaf87ac00aae2aea842511abe20dc48158fcf",
+    "08-menu-settled/preferences.plist": "0292d34ab8c104230b2077bdc29aaf87ac00aae2aea842511abe20dc48158fcf",
+    "09-before-cold-library/preferences.plist": "0292d34ab8c104230b2077bdc29aaf87ac00aae2aea842511abe20dc48158fcf",
+    "10-cold-library/preferences.plist": "0292d34ab8c104230b2077bdc29aaf87ac00aae2aea842511abe20dc48158fcf",
+    "11-cold-pdf/preferences.plist": "0292d34ab8c104230b2077bdc29aaf87ac00aae2aea842511abe20dc48158fcf",
+    "12-final-library/preferences.plist": "6a0c0be78da93ae2093816ec036509a46227dac41412a5a7386c639f743253d5",
+    "12-settings-restored/preferences.plist": "0292d34ab8c104230b2077bdc29aaf87ac00aae2aea842511abe20dc48158fcf",
+    "07-pending-1/original.png": "5298ead79b5b7853f3286c96765c8a54a0706ae816ed1151746807c9468d653e",
+    "07-pending-2/original.png": "93a0db414881b92200493753334ed843c9845047bed61deef2192c706b1efe2b",
+    "11-cold-pdf/original.png": "01bb537c26ea83e8cbd91f0a0096ba79910c469047d8afe329b00e3a2e160c60"
+  },
+  "layoutContractAudit": {
+    "result": "extra_page_visibility_explained_by_current_continuous_group_layout",
+    "implementation": {
+      "path": "lib/features/reader/presentation/pdf_reader_page.dart",
+      "function": "layoutPdfPages",
+      "facts": [
+        "doublePage将页面以step2分组",
+        "水平group offset仅增加group width+pageGap，未添加viewport宽度分隔",
+        "_fitPage按视口宽高较小比例适配组，横屏高度限制下页面242×362，750宽内容区容纳三个完整页面"
+      ]
+    },
+    "existingRegression": {
+      "path": "test/features/reader/presentation/pdf_reader_page_test.dart",
+      "test": "PDF paired pages retain mixed sizes and an odd final page in horizontal",
+      "assertion": "last.left - spread.right == 10，要求下一组紧邻普通间距，而非固定两页视口",
+      "executedThisRound": false
+    },
+    "decision": "保留既有连续分组语义，不新增固定两页裁切规则；这是实现与现有回归的审计，不代表所有双页样本和设备已验。",
+    "sourceHashes": {
+      "lib/features/reader/presentation/pdf_reader_page.dart": "b33850bdc73f0a184d64440559620eb818def2528d5dfc523669032e6eccafbd",
+      "test/features/reader/presentation/pdf_reader_page_test.dart": "1117d96641b7aaaa98e77c3c9a3fbdcc3443a49f77f38a4fc0134eef90589fe7"
+    },
+    "reusedFromEvidenceRoot": "/private/tmp/fbooks-pdf-double-horizontal-ios-physical-20261202"
+  },
+  "failuresRetained": [
+    {
+      "case": "初次末组导航两次空白点击未推动页面",
+      "classification": "量具输入位置假设",
+      "detail": "422,300/780,300均在可见底部导航层y298..370范围，页面仍1/2/3，Page4仅StaticText窄边，等待Other Page4失败并在长按前停止。未取得应用内命中轨迹，不能追认具体派发链；保留两次输入回执/原生失败树/原脚本和日志。唯一原生下一页按钮click后进入末组，用中间422,270隐藏工具栏，仅接续未发送的长按与一次边缘手势。",
+      "evidence": [
+        "05-navigation-initial-inputs.json",
+        "05-navigation-initial-failed.xml",
+        "select-fourth-alpha.log",
+        "05-next-group-button.json",
+        "select-fourth-alpha-resume.py"
+      ]
+    },
+    {
+      "case": "初次失败后依赖图查看文件缺失",
+      "classification": "量具依赖步骤守卫不足",
+      "detail": "初次长按尚未执行，图片文件不存在，工具拒绝查看；无图不作为选区证据。后续仅使用成功阶段产生的06-fourth-alpha-selected，保留前段失败，不重放导航输入。"
+    }
+  ]
+}

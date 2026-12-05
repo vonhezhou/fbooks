@@ -1,0 +1,384 @@
+{
+  "date": "2026-11-28",
+  "scope": "iPad模拟器Files双选→长按→打开方式的最小UIKit接收器对照，隔离Fbooks/Flutter桥接",
+  "result": "多文件预期未通过；原生scene-connect仅一个URL，缺失已在进入Fbooks之前发生",
+  "environment": {
+    "device": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "runtime": "iOS26.5 simulator",
+    "compiledSDK": {
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+    },
+    "deploymentTarget": "18.0",
+    "bundle": "com.github.vonhezhou.fbooks.multiOpenDiagnostics"
+  },
+  "method": "Swift直接构建UIKit场景应用，沿用当前Fbooks的文件类型/原位打开声明与不支持多场景设置；scene-connect与scene-open在任何文件过滤前记录整个URL集合，另读取自建样本摘要。WDA真实Files菜单交接，不调用场景回调或Flutter通道。",
+  "plan": "诊断无产品改动，不写镜像单测/重复全量；单文件成功控制组+双选冷启动失败组验证原生交接，30秒内只读收集后续回调；不涉及外部服务。",
+  "singleControl": {
+    "event": {
+      "count": 1,
+      "kind": "scene-open",
+      "pid": 539,
+      "time": 1795855985.022202,
+      "urls": [
+        {
+          "bytes": 23,
+          "file": true,
+          "name": "01-batch-alpha.txt",
+          "sha256": "319c123031edb2f8bc27c9d8c97b7abcb497500135c826a723f3d99b4d45d87a",
+          "url": "file:///Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/5D5CC01B-0B1D-4070-A723-CE62B22A03D6/Documents/01-batch-alpha.txt"
+        }
+      ]
+    },
+    "sample": {
+      "name": "01-batch-alpha.txt",
+      "bytes": 23,
+      "sha256": "319c123031edb2f8bc27c9d8c97b7abcb497500135c826a723f3d99b4d45d87a"
+    },
+    "passed": true
+  },
+  "multiFile": {
+    "coldPid": 1189,
+    "priorPid": 539,
+    "selectedFiles": 2,
+    "callbackEvents": [
+      {
+        "count": 0,
+        "kind": "application-launch",
+        "pid": 1189,
+        "time": 1795856213.701476,
+        "urls": []
+      },
+      {
+        "count": 1,
+        "kind": "scene-connect",
+        "pid": 1189,
+        "time": 1795856213.797204,
+        "urls": [
+          {
+            "bytes": 23,
+            "file": true,
+            "name": "01-batch-alpha.txt",
+            "sha256": "319c123031edb2f8bc27c9d8c97b7abcb497500135c826a723f3d99b4d45d87a",
+            "url": "file:///Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/5D5CC01B-0B1D-4070-A723-CE62B22A03D6/Documents/01-batch-alpha.txt"
+          }
+        ]
+      }
+    ],
+    "deliveredURLs": 1,
+    "observedSecondsSinceLaunch": 30.536558866500854,
+    "matchedSamples": [
+      {
+        "name": "01-batch-alpha.txt",
+        "bytes": 23,
+        "sha256": "319c123031edb2f8bc27c9d8c97b7abcb497500135c826a723f3d99b4d45d87a"
+      }
+    ],
+    "batchMenuHasOpenWith": false,
+    "selectedContextMenuShowsTwo": true,
+    "conclusion": "one raw UIKit URL before any Flutter/Fbooks code; native multi-file expectation not met"
+  },
+  "acceptedFindings": [
+    "单文件scene-open收到Alpha，23字节与SHA完全匹配；证明诊断接收器可注册并读取原位URL。",
+    "Files目录仅2份自建TXT，全选后两个Cell的Selected traits与已选择2项标题一致。",
+    "底部批次更多菜单无打开方式；双选状态长按Alpha的上下文菜单及打开方式子菜单均显示2标记。",
+    "接收器先结束进程，再从该菜单冷启动PID1189；application-launch后scene-connect只有Alpha一个URL，30.537秒只读跟进没有第二次文件回调。",
+    "没有Fbooks/Flutter代码参与该接收器；当前系统菜单路径的缺失不是由Fbooks桥接过滤数量引起。"
+  ],
+  "productBoundary": {
+    "noProductChanges": true,
+    "bridgeHashes": [
+      {
+        "file": "ios/Runner/SceneDelegate.swift",
+        "sha256": "e14b0dfae4ba0601a3f0717f0ae0d4a007b5bd1c9e1ecf42acfecf007d9ba330"
+      },
+      {
+        "file": "ios/Runner/AppDelegate.swift",
+        "sha256": "7945715abf45c7b025c2aaf2166ec24ad9145d06dafeb29fea93e5c14796bb00"
+      },
+      {
+        "file": "ios/Runner/Info.plist",
+        "sha256": "ffcde76109ffe94d6a1fd6487b05b53494dcfba5e1f81d6cbddcb271a4848067"
+      }
+    ],
+    "currentSourceBehavior": "SceneDelegate.map全部urlContexts，bridge.enqueue仅过滤非fileURL，无数量截断；不根据未收到URL推测或补入其他源文件。"
+  },
+  "failures": [
+    {
+      "file": "setup.log",
+      "classification": "量具启动就绪",
+      "cause": "发送端刚启动即读取Documents时样本未齐，断言失败；保留现场，从同进程已生成两文件接续，未重复安装/启动。"
+    },
+    {
+      "file": "08-transition-input-refused.json",
+      "classification": "原生前台动画",
+      "cause": "Files activate返回时全局前台仍SpringBoard，守卫拒绝且无后续输入；随后只读确认Files前台后接续，未重发activate。"
+    },
+    {
+      "file": "17-multi-contract.json",
+      "classification": "当前系统交接边界",
+      "cause": "两项已选且菜单标2，最小UIKit新进程仍只收到一个URL；多文件需求未达，不转绿。"
+    }
+  ],
+  "limits": [
+    "仅iOS26.5 iPad模拟器、纯TXT与此Files菜单路径；不推广所有iOS版本、真机、文件提供方或其他批次入口。",
+    "本专项不把多文件分享等同直接打开；既有系统分享批次能力独立有效。",
+    "历史Fbooks组和本组结果相符，但历史未记录原生回调入口，不追认所有历史失败根因；直接多文件打开清单仍不勾完。"
+  ],
+  "cleanup": {
+    "bothDiagnosticAppsUninstalled": true,
+    "originalFilesUnchanged": 34,
+    "originalContainerUnchanged": true,
+    "simulatorShutdown": true,
+    "runnerTerminationPids": [
+      289
+    ]
+  },
+  "knowledgeReview": "已按持续授权同步roadmap、backlog与lessons；独立UIKit对照用于区分系统交接和Flutter消费边界，无需新增技能。",
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-ios-multi-open-diagnostic-20261128",
+    "manifest": [
+      {
+        "file": "01-receiver-baseline.json",
+        "bytes": 3261,
+        "sha256": "5b8436d4bf2164b1943b7e5adf96e6a94ec0bc9c3d068e1b4294a66ae39fce35"
+      },
+      {
+        "file": "02-files.json",
+        "bytes": 25920,
+        "sha256": "fca4429f95e14ce828fbcd0d9f2a49e716b1717f5aa09b7811840d5e7b76d669"
+      },
+      {
+        "file": "03-browse.json",
+        "bytes": 31348,
+        "sha256": "b43f11b0920740b1ec29eecc9e0d32b422b6243155e4d68d8934b0c4b3f9f4e6"
+      },
+      {
+        "file": "04-samples.json",
+        "bytes": 35913,
+        "sha256": "fa3762dc7d36f58d8493b94c28db4ffd6a5dda71bc6b906c7a726d5945709a9f"
+      },
+      {
+        "file": "05-single-menu.json",
+        "bytes": 64838,
+        "sha256": "708f945f4802b95b192b2aabc72233f802e811e181c74722e9e45467e7fba85f"
+      },
+      {
+        "file": "06-open-with.json",
+        "bytes": 49511,
+        "sha256": "b94e1c2fcfff5fcea098a97ef1c10d889964a3850a14057f8ebbfa6d3a3ba132"
+      },
+      {
+        "file": "07-single-contract.json",
+        "bytes": 692,
+        "sha256": "3979073800f6866fb6b98d37e27db708af56a3ee3438e7c402383cf7c724085e"
+      },
+      {
+        "file": "07-single-received.json",
+        "bytes": 3791,
+        "sha256": "c7aa93952027f95a6de1a8a2a93d6e1a7c26cd1f3fa86a2ba02c9967fee1aad1"
+      },
+      {
+        "file": "08-files-multi-start.json",
+        "bytes": 37523,
+        "sha256": "b0a890bf710c98ab706485629fa8c87b9b3a57b6576176b1c30e412633026bce"
+      },
+      {
+        "file": "08-transition-input-refused.json",
+        "bytes": 128,
+        "sha256": "69044eae8770923e31caac702e4f5be951a5a8923d6a8a570d779f3686b138d5"
+      },
+      {
+        "file": "09-files-more.json",
+        "bytes": 74402,
+        "sha256": "b5bfba3d6fb55628fda4a5c0fe512ed002ce0492de7b3c2e888261451c109fe8"
+      },
+      {
+        "file": "10-selection-mode.json",
+        "bytes": 47914,
+        "sha256": "d46c965073ff4abf13a121ea8f177769310ab23b8eec79aa82a569267562d964"
+      },
+      {
+        "file": "11-two-selected.json",
+        "bytes": 49488,
+        "sha256": "349dda5035a0f8f574897530e45e4bb14c10413625bb55195a4c99db88c112e9"
+      },
+      {
+        "file": "12-batch-menu.json",
+        "bytes": 76328,
+        "sha256": "e3119bdd26aefa8e7ab01725d25d8e242916864ecf8fba45c8d81cd183cc3502"
+      },
+      {
+        "file": "13-batch-menu-dismissed.json",
+        "bytes": 49480,
+        "sha256": "30a1f7d953801d40b9623b2c78d8e3e7a04ab25b4ac14e7d60a0cd3f5d9b80c2"
+      },
+      {
+        "file": "14-selected-longpress-menu.json",
+        "bytes": 73482,
+        "sha256": "e87d79c23437f8b89096c9709ac1af2b0d8459a44aa769cfd8a19b4cb0e1a0af"
+      },
+      {
+        "file": "15-multi-open-with.json",
+        "bytes": 60913,
+        "sha256": "1c578ed31e76404a891bf4a1beb6f634cf0848e1025af85bb4114c3eae305239"
+      },
+      {
+        "file": "16-multi-native-received.json",
+        "bytes": 4493,
+        "sha256": "dd7231a2015fc5ffe0f80e0336921bf01d0ac9f5425935bec81c78f259292e14"
+      },
+      {
+        "file": "17-multi-contract.json",
+        "bytes": 1201,
+        "sha256": "3b52ac3319af288e92675855b0cbed74c4d5e4f6f2a079d218a88d4348b757f3"
+      },
+      {
+        "file": "17-multi-readonly-followup.json",
+        "bytes": 4493,
+        "sha256": "6a0b399cd6c65cef65d0b410008fbfd3552155cf7cf5f90cb21f60607b77060f"
+      },
+      {
+        "file": "Main.swift",
+        "bytes": 3814,
+        "sha256": "b0c6d6808af0c108e7238b6826827a9733601af890823bec02e84a8008013b81"
+      },
+      {
+        "file": "build.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "cleanup-contract.json",
+        "bytes": 185,
+        "sha256": "dce04a239451304cf8c78234f6357313bd685bfed542ee9bdbbeafce88a2f700"
+      },
+      {
+        "file": "cleanup.log",
+        "bytes": 82,
+        "sha256": "af727bc7b34bb86aa23827d3879e66e437eccb728da739cbfc5e4a2a8aadb28f"
+      },
+      {
+        "file": "cleanup.py",
+        "bytes": 2139,
+        "sha256": "6aaeb64ee3362a06d5e442a7189b1ecf801fb4a55212d3d9fa915af7794dcf9f"
+      },
+      {
+        "file": "continue-setup.log",
+        "bytes": 583,
+        "sha256": "7ac47bd0cd41d351dc39c6f60b4a2f49662ca688ca738a3953668eaeedf850c5"
+      },
+      {
+        "file": "continue_setup.py",
+        "bytes": 1634,
+        "sha256": "738a60caaf1fc27fe45628793256806e3dc5e697da2bba4d8c75dc9a2ed3bad4"
+      },
+      {
+        "file": "instance.json",
+        "bytes": 600,
+        "sha256": "eb01f4b7dfc03d431bb0d2e8404be86fe31783bff5191f4c483f102f72b8d75d"
+      },
+      {
+        "file": "ipad.xctestrun",
+        "bytes": 6702,
+        "sha256": "ba77e7ec91a65dd9c49580096908ddb940ab35ca87a825e5db50f8af0b5d3e7d"
+      },
+      {
+        "file": "multiOpenDiagnostics.app/BatchProbe",
+        "bytes": 136112,
+        "sha256": "5caee5ffe023e6122e57542fc8607695c3a9c293863bb7c76bb637fea366d0f0"
+      },
+      {
+        "file": "multiOpenDiagnostics.app/Info.plist",
+        "bytes": 3796,
+        "sha256": "92ec5dfd2948f3464952566ba69ac7654cc0ec7d368f0b396f7788fd7bc2d544"
+      },
+      {
+        "file": "multiOpenDiagnostics.app/_CodeSignature/CodeResources",
+        "bytes": 1798,
+        "sha256": "c7904f9968b5c4df4c95b224f8525751549e37cca2e54f7d52da7dbd0399be9c"
+      },
+      {
+        "file": "multiOpenDiagnostics.app.codesign.log",
+        "bytes": 110,
+        "sha256": "4029f95672c8e305ae53911f439d77fa605141e2d44bf6475ac95ffe46973974"
+      },
+      {
+        "file": "multiOpenSamples.app/BatchProbe",
+        "bytes": 136112,
+        "sha256": "10e1f50a8f203c963acd9ba720f554e81534e85390e70e2aa158979f7fa97412"
+      },
+      {
+        "file": "multiOpenSamples.app/Info.plist",
+        "bytes": 1074,
+        "sha256": "03ea943fd2e03db4840cb3ca998106172781ddb952c4519ae6f6fbc982f1f598"
+      },
+      {
+        "file": "multiOpenSamples.app/_CodeSignature/CodeResources",
+        "bytes": 1798,
+        "sha256": "d9edca21af1f9d9ae3aea509f8367f7665108d556acb5cc576327f92cae1a908"
+      },
+      {
+        "file": "multiOpenSamples.app.codesign.log",
+        "bytes": 106,
+        "sha256": "d48ed3f821dc036a26a871c1838b09eba1ef9e97be89b8712540127a7c1ccbeb"
+      },
+      {
+        "file": "native_driver.py",
+        "bytes": 3776,
+        "sha256": "5179aa687e3fe3f068a9b70312a505dfdce9f5c043ddbb7a9d3fdae568baf825"
+      },
+      {
+        "file": "original-before.json",
+        "bytes": 10063,
+        "sha256": "8cda0dd491f9f0e25c38dabfdd0629f652e7b436bf2a7d0a01f50ec244af842f"
+      },
+      {
+        "file": "receiver-data.tar",
+        "bytes": 3584,
+        "sha256": "abbede3f9cb689a2bf963b54c054d64615834225fb6a4e3a6af73cee92983d8a"
+      },
+      {
+        "file": "samples.json",
+        "bytes": 283,
+        "sha256": "3c06f6b637af938cdad8fcc82cf6065e26f137987d70120747eff42b7b210358"
+      },
+      {
+        "file": "sdk.json",
+        "bytes": 127,
+        "sha256": "1091f32ed5fe45d963e07083a18fad2f78f19f6080e4bc121983c5871f808bfb"
+      },
+      {
+        "file": "sender-data.tar",
+        "bytes": 7680,
+        "sha256": "56f49d8c102e0c05847d64736d7add7e6df969087a454fe8bf7142336c38152a"
+      },
+      {
+        "file": "session-delete.json",
+        "bytes": 42,
+        "sha256": "c813ee9b9b57bc2a8d8143cf737bea40b31840381e3c17ca5eeaf4c1f023aa9e"
+      },
+      {
+        "file": "setup.log",
+        "bytes": 172,
+        "sha256": "e4b10f8e3a5b8b18c56ad7f48cfb24b038975372bb22ece7e26c2c31e65725e1"
+      },
+      {
+        "file": "setup.py",
+        "bytes": 2255,
+        "sha256": "a8e963f4d482d6126c86703b87d1f3da9dc681c004be7a98d1ef7e010dc2e522"
+      },
+      {
+        "file": "wda-session-response.json",
+        "bytes": 211,
+        "sha256": "59d2e2490c1efd7509ee7f709ecaf015c3404546e2060f8937ebeab86b6ebf9a"
+      },
+      {
+        "file": "wda.log",
+        "bytes": 128387,
+        "sha256": "82178d7a5ac20f8d91410bc94e35a8c87a1def718a59b7924de54e9d268d5e51"
+      }
+    ],
+    "scope": "顶层原生树/回调/脚本/日志/数据归档及两诊断app；不递归WDA结果目录"
+  }
+}

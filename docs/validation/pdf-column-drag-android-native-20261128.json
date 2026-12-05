@@ -1,0 +1,578 @@
+{
+  "date": "2026-11-28",
+  "scope": "Android公开复杂PDF双向手柄跨栏、菜单原生语义修复与离线恢复",
+  "status": "最终受控业务/菜单节点通过，失败对照保留，C整项未完成",
+  "verificationPlan": {
+    "unit": "菜单桥接不新增仅镜像Semantics字段的测试；直接PDF页面14项回归，分析与全量5379项覆盖已有选区/边缘/区域点击/导航契约",
+    "native": "公开九页双栏PDF原生独立起止手柄跨栏；固定端、范围/revision/原文、可见菜单与平台节点对照，正式高亮和来源停止后的新进程恢复",
+    "notCovered": "本轮未拖到第二页、iPad该菜单修复、复杂PDF跨页手柄、双页横向边缘、TalkBack朗读/手势和真机；全选未用于替代拖选"
+  },
+  "device": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "physical": false,
+    "pixels": [
+      1080,
+      2400
+    ],
+    "density": 420,
+    "diskProof": {
+      "pid": 47867,
+      "command": "47867 /Users/von/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless -avd Codex_Font_Visual_API_36 -datadir /private/tmp/fbooks-pdf-android-native-20261128/isolated-device -data /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img -cache /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img -encryption-key /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img -port 5556 -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim -memory 3072",
+      "disks": [
+        {
+          "fd": "30",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img.qcow2"
+        },
+        {
+          "fd": "31",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img"
+        },
+        {
+          "fd": "32",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img.qcow2"
+        },
+        {
+          "fd": "33",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img"
+        },
+        {
+          "fd": "34",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img.qcow2"
+        },
+        {
+          "fd": "35",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img"
+        }
+      ]
+    },
+    "otherTask5554Untouched": true,
+    "excludedIPhoneNotUsed": true
+  },
+  "source": {
+    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+    "title": "Deep Residual Learning for Image Recognition",
+    "pdfPages": 9,
+    "testedPage": 1,
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+    "textEvidence": "/private/tmp/fbooks-pdf-complex-source-20261128/structured-text.json",
+    "textBoundary": "规范文本层保留控制软连字符、图表轴文字、脚注和隐藏页码；本轮精确引文不证明所有版面阅读顺序或去连字符语义完善"
+  },
+  "product": {
+    "inputCount": 417,
+    "oldManifest": "product-inputs.json",
+    "outerFailedManifest": "product-inputs-boundary.json",
+    "finalManifest": "product-inputs-inner-boundary.json",
+    "changedInputs": [
+      "lib/features/reader/presentation/pdf_reader_page.dart"
+    ],
+    "currentFinalFilesMatch": true,
+    "oldApkSha256": "d00e5512fc3057d02c42ff3be072cefd6d4163dad56fd6a770c041f8e7857a69",
+    "outerFailedApkSha256": "0945e1a3394069f77033e8821ef949b00a427fbbc74beed93be7847846ec3a0b",
+    "finalApkSha256": "030305a46c90afe978b17f5241be0d971993acafb448258ff9885bc8520b9842"
+  },
+  "initialUnpersistedForward": {
+    "action": {
+      "startHandleRectPixels": [
+        171,
+        517,
+        250,
+        596
+      ],
+      "handleSizeLogical": [
+        30,
+        30
+      ],
+      "density": 2.625,
+      "start": [
+        190,
+        540
+      ],
+      "end": [
+        694,
+        1134
+      ],
+      "durationMs": 650,
+      "criterion": "fixed start169; ending index in right-column body3636 vicinity, with exact canonical slice; no claim of exact target glyph or full word boundary",
+      "targetRegion": "right column lower body",
+      "allSelectUsed": false
+    },
+    "visual": "12-selected-full.webp显示双栏选区和菜单",
+    "persisted": false,
+    "reason": "原生树缺菜单节点，脚本误猜正文单击能打开菜单，实际清除选区；保留原组，不以其他记录追认原范围"
+  },
+  "reverse": {
+    "record": {
+      "id": "5026a764-7e38-420d-b06b-4b53d8436758",
+      "publication_id": "8c0d9e55-8ba1-40a7-b4f2-c1431b73d8cd",
+      "locator_type": "pdf-text-range",
+      "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":169,\"end\":3651,\"version\":1}]}",
+      "quote": "Deeper neural networks are more difficult to train. We\npresent a residual learning framework to ease the training\nof networks that are substantially deeper than those used\npreviously. We explicitly reformulate the layers as learn\u0002ing residual functions with reference to the layer inputs, in\u0002stead of learning unreferenced functions. We provide com\u0002prehensive empirical evidence showing that these residual\nnetworks are easier to optimize, and can gain accuracy from\nconsiderably increased depth. On the ImageNet dataset we\nevaluate residual nets with a depth of up to 152 layers—8×\ndeeper than VGG nets [40] but still having lower complex\u0002ity. An ensemble of these residual nets achieves 3.57% error\non the ImageNet test set. This result won the 1st place on the\nILSVRC 2015 classification task. We also present analysis\non CIFAR-10 with 100 and 1000 layers.\nThe depth of representations is of central importance\nfor many visual recognition tasks. Solely due to our ex\u0002tremely deep representations, we obtain a 28% relative im\u0002provement on the COCO object detection dataset. Deep\nresidual nets are foundations of our submissions to ILSVRC\n& COCO 2015 competitions1\n, where we also won the 1st\nplaces on the tasks of ImageNet detection, ImageNet local\u0002ization, COCO detection, and COCO segmentation.\n1. Introduction\nDeep convolutional neural networks [22, 21] have led\nto a series of breakthroughs for image classification [21,\n49, 39]. Deep networks naturally integrate low/mid/high\u0002level features [49] and classifiers in an end-to-end multi\u0002layer fashion, and the “levels” of features can be enriched\nby the number of stacked layers (depth). Recent evidence\n[40, 43] reveals that network depth is of crucial importance,\nand the leading results [40, 43, 12, 16] on the challenging\nImageNet dataset [35] all exploit “very deep” [40] models,\nwith a depth of sixteen [40] to thirty [16]. Many other non\u0002trivial visual recognition tasks [7, 11, 6, 32, 27] have also\n1http://image-net.org/challenges/LSVRC/2015/ and\nhttp://mscoco.org/dataset/#detections-challenge2015.\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntraining error (%)\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntest error (%)\n56-layer\n20-layer\n56-layer\n20-layer\nFigure 1. Training error (left) and test error (right) on CIFAR-10\nwith 20-layer and 56-layer “plain” networks. The deeper network\nhas higher training error, and thus test error. Similar phenomena\non ImageNet is presented in Fig. 4.\ngreatly benefited from very deep models.\nDriven by the significance of depth, a question arises: Is\nlearning better networks as easy as stacking more layers?\nAn obstacle to answering this question was the notorious\nproblem of vanishing/exploding gradients [14, 1, 8], which\nhamper convergence from the beginning. This problem,\nhowever, has been largely addressed by normalized initial\u0002ization [23, 8, 36, 12] and intermediate normalization layers\n[16], which enable networks with tens of layers to start con\u0002verging for stochastic gradient descent (SGD) with back\u0002propagation [22].\nWhen deeper networks are able to start converging, a\ndegradation problem has been exposed: with the network\ndepth increasing, accuracy gets saturated (which might be\nunsurprising) and then degrades rapidly. Unexpectedly,\nsuch degradation is not caused by overfitting, and adding\nmore layers to a suitably deep model leads to higher train\u0002ing error, as reported in [10, 41] and thoroughly verified by\nour experiments. Fig. 1 shows a typical example.\nThe degradation",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1795875544,
+      "updated_at": 1795875544
+    },
+    "rangeAndRevisionMatch": true,
+    "quoteMatches": true,
+    "quoteSha256": "1f87226e45a53470ff352cb815c0d3f54e301b5b7c21faa15950bfd10bd96e5a",
+    "fixedRightEnd": 3651,
+    "leftStart": 169,
+    "allSelectUsed": false
+  },
+  "forward": {
+    "record": {
+      "id": "7e12796a-fda9-45d4-9f3f-c8538f2e2270",
+      "publication_id": "8c0d9e55-8ba1-40a7-b4f2-c1431b73d8cd",
+      "locator_type": "pdf-text-range",
+      "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":176,\"end\":3651,\"version\":1}]}",
+      "quote": "neural networks are more difficult to train. We\npresent a residual learning framework to ease the training\nof networks that are substantially deeper than those used\npreviously. We explicitly reformulate the layers as learn\u0002ing residual functions with reference to the layer inputs, in\u0002stead of learning unreferenced functions. We provide com\u0002prehensive empirical evidence showing that these residual\nnetworks are easier to optimize, and can gain accuracy from\nconsiderably increased depth. On the ImageNet dataset we\nevaluate residual nets with a depth of up to 152 layers—8×\ndeeper than VGG nets [40] but still having lower complex\u0002ity. An ensemble of these residual nets achieves 3.57% error\non the ImageNet test set. This result won the 1st place on the\nILSVRC 2015 classification task. We also present analysis\non CIFAR-10 with 100 and 1000 layers.\nThe depth of representations is of central importance\nfor many visual recognition tasks. Solely due to our ex\u0002tremely deep representations, we obtain a 28% relative im\u0002provement on the COCO object detection dataset. Deep\nresidual nets are foundations of our submissions to ILSVRC\n& COCO 2015 competitions1\n, where we also won the 1st\nplaces on the tasks of ImageNet detection, ImageNet local\u0002ization, COCO detection, and COCO segmentation.\n1. Introduction\nDeep convolutional neural networks [22, 21] have led\nto a series of breakthroughs for image classification [21,\n49, 39]. Deep networks naturally integrate low/mid/high\u0002level features [49] and classifiers in an end-to-end multi\u0002layer fashion, and the “levels” of features can be enriched\nby the number of stacked layers (depth). Recent evidence\n[40, 43] reveals that network depth is of crucial importance,\nand the leading results [40, 43, 12, 16] on the challenging\nImageNet dataset [35] all exploit “very deep” [40] models,\nwith a depth of sixteen [40] to thirty [16]. Many other non\u0002trivial visual recognition tasks [7, 11, 6, 32, 27] have also\n1http://image-net.org/challenges/LSVRC/2015/ and\nhttp://mscoco.org/dataset/#detections-challenge2015.\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntraining error (%)\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntest error (%)\n56-layer\n20-layer\n56-layer\n20-layer\nFigure 1. Training error (left) and test error (right) on CIFAR-10\nwith 20-layer and 56-layer “plain” networks. The deeper network\nhas higher training error, and thus test error. Similar phenomena\non ImageNet is presented in Fig. 4.\ngreatly benefited from very deep models.\nDriven by the significance of depth, a question arises: Is\nlearning better networks as easy as stacking more layers?\nAn obstacle to answering this question was the notorious\nproblem of vanishing/exploding gradients [14, 1, 8], which\nhamper convergence from the beginning. This problem,\nhowever, has been largely addressed by normalized initial\u0002ization [23, 8, 36, 12] and intermediate normalization layers\n[16], which enable networks with tens of layers to start con\u0002verging for stochastic gradient descent (SGD) with back\u0002propagation [22].\nWhen deeper networks are able to start converging, a\ndegradation problem has been exposed: with the network\ndepth increasing, accuracy gets saturated (which might be\nunsurprising) and then degrades rapidly. Unexpectedly,\nsuch degradation is not caused by overfitting, and adding\nmore layers to a suitably deep model leads to higher train\u0002ing error, as reported in [10, 41] and thoroughly verified by\nour experiments. Fig. 1 shows a typical example.\nThe degradation",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1795876059,
+      "updated_at": 1795876059
+    },
+    "quoteSha256": "945cb414d1d6a2f452dff99a7238c6ee4d3526e121c20f8525eb8e89893c4dab",
+    "fixedLeftStart": 176,
+    "end": 3651,
+    "rangeRevisionAndQuoteMatch": true,
+    "originalReverseRecordUnchanged": true,
+    "allSelectUsed": false
+  },
+  "menuDiagnosis": {
+    "longPressOldNodesPresent": true,
+    "afterOldDragNodesAbsent": true,
+    "stableNativeReadsAlsoAbsent": true,
+    "flutterSemanticsAfterHoldingContainsFourLabels": true,
+    "allNativeNodesIncludingInvisibleAbsent": true,
+    "nodeRefreshStillAbsent": true,
+    "cacheCauseNotEstablished": true,
+    "semanticsHandleDisposed": {
+      "type": "@Instance",
+      "_vmType": "null",
+      "class": {
+        "type": "@Class",
+        "fixedId": true,
+        "id": "classes/172",
+        "name": "Null",
+        "location": {
+          "type": "SourceLocation",
+          "script": {
+            "type": "@Script",
+            "fixedId": true,
+            "id": "libraries/@0150898/scripts/dart%3Acore%2Fnull.dart/0",
+            "uri": "dart:core/null.dart",
+            "_kind": "kernel"
+          },
+          "tokenPos": 927,
+          "endTokenPos": 1173,
+          "line": 23,
+          "column": 1
+        },
+        "library": {
+          "type": "@Library",
+          "fixedId": true,
+          "id": "libraries/@0150898",
+          "name": "dart.core",
+          "uri": "dart:core"
+        }
+      },
+      "kind": "Null",
+      "fixedId": true,
+      "id": "objects/null",
+      "valueAsString": "null"
+    },
+    "temporaryForwardRemoved": 60268,
+    "observations": [
+      {
+        "snapshot": "19-forward-neural-selected.json",
+        "pid": 2338,
+        "nodeCount": 155,
+        "buttons": [
+          {
+            "label": "Copy",
+            "bounds": "[21,286][167,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Select all",
+            "bounds": "[167,286][365,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Highlight",
+            "bounds": "[365,286][561,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Add note",
+            "bounds": "[561,286][772,402]",
+            "clickable": "true",
+            "enabled": "true"
+          }
+        ]
+      },
+      {
+        "snapshot": "20-forward-selected.json",
+        "pid": 2338,
+        "nodeCount": 151,
+        "buttons": []
+      },
+      {
+        "snapshot": "33-boundary-neural-selected.json",
+        "pid": 5087,
+        "nodeCount": 4,
+        "buttons": []
+      },
+      {
+        "snapshot": "35-boundary-menu-stable.json",
+        "pid": 5087,
+        "nodeCount": 4,
+        "buttons": []
+      },
+      {
+        "snapshot": "39-inner-neural-selected.json",
+        "pid": 5655,
+        "nodeCount": 156,
+        "buttons": [
+          {
+            "label": "Copy",
+            "bounds": "[21,286][167,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Select all",
+            "bounds": "[167,286][365,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Highlight",
+            "bounds": "[365,286][561,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Add note",
+            "bounds": "[561,286][772,402]",
+            "clickable": "true",
+            "enabled": "true"
+          }
+        ]
+      },
+      {
+        "snapshot": "41-inner-menu-stable.json",
+        "pid": 5655,
+        "nodeCount": 156,
+        "buttons": [
+          {
+            "label": "Copy",
+            "bounds": "[21,286][167,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Select all",
+            "bounds": "[167,286][365,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Highlight",
+            "bounds": "[365,286][561,402]",
+            "clickable": "true",
+            "enabled": "true"
+          },
+          {
+            "label": "Add note",
+            "bounds": "[561,286][772,402]",
+            "clickable": "true",
+            "enabled": "true"
+          }
+        ]
+      }
+    ],
+    "rootBoundary": "Flutter语义已有按钮而平台树缺失；在菜单内部增加显式子节点边界后相同轨迹恢复。未进一步断言Flutter引擎内部根因",
+    "outerCandidate": "最外层包Semantics导致pdfrx的isPositionalWidget不再识别Align，进入额外定位分支，稳定原生树仅4根节点；失败包/源码保留，不采用",
+    "sdkSource": "pdfrx-2.4.8/lib/src/widgets/pdf_viewer.dart:2697,2951",
+    "retainedFinal": "顶层Align保持，Semantics(container:true,explicitChildNodes:true)仅包内部AdaptiveTextSelectionToolbar；复制/全选原回调保持"
+  },
+  "upgrades": {
+    "oldToOuter": {
+      "oldPid": 2338,
+      "newPid": 5087,
+      "oldApkSha256": "d00e5512fc3057d02c42ff3be072cefd6d4163dad56fd6a770c041f8e7857a69",
+      "newApkSha256": "0945e1a3394069f77033e8821ef949b00a427fbbc74beed93be7847846ec3a0b",
+      "allFiveBusinessTablesIdentical": true,
+      "preferencesIdentical": true,
+      "managedFileHashes": {
+        "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/34ae0967-3974-4ae5-9b87-e93a2535a058.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+        "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/942b0720-58a6-4d22-a24e-a2c0ee3628e4.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+      },
+      "diagnosticBreakpointRemoved": true,
+      "diagnosticPortForwardRemoved": 60268
+    },
+    "outerToInner": {
+      "oldPid": 5087,
+      "newPid": 5655,
+      "fiveTablesIdentical": true,
+      "preferencesIdentical": true,
+      "assets": {
+        "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/34ae0967-3974-4ae5-9b87-e93a2535a058.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+        "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/942b0720-58a6-4d22-a24e-a2c0ee3628e4.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+      }
+    }
+  },
+  "finalNative": {
+    "record": {
+      "id": "3439f314-edc5-40a7-b9e8-8e0390fdc8f7",
+      "publication_id": "8c0d9e55-8ba1-40a7-b4f2-c1431b73d8cd",
+      "locator_type": "pdf-text-range",
+      "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":176,\"end\":3651,\"version\":1}]}",
+      "quote": "neural networks are more difficult to train. We\npresent a residual learning framework to ease the training\nof networks that are substantially deeper than those used\npreviously. We explicitly reformulate the layers as learn\u0002ing residual functions with reference to the layer inputs, in\u0002stead of learning unreferenced functions. We provide com\u0002prehensive empirical evidence showing that these residual\nnetworks are easier to optimize, and can gain accuracy from\nconsiderably increased depth. On the ImageNet dataset we\nevaluate residual nets with a depth of up to 152 layers—8×\ndeeper than VGG nets [40] but still having lower complex\u0002ity. An ensemble of these residual nets achieves 3.57% error\non the ImageNet test set. This result won the 1st place on the\nILSVRC 2015 classification task. We also present analysis\non CIFAR-10 with 100 and 1000 layers.\nThe depth of representations is of central importance\nfor many visual recognition tasks. Solely due to our ex\u0002tremely deep representations, we obtain a 28% relative im\u0002provement on the COCO object detection dataset. Deep\nresidual nets are foundations of our submissions to ILSVRC\n& COCO 2015 competitions1\n, where we also won the 1st\nplaces on the tasks of ImageNet detection, ImageNet local\u0002ization, COCO detection, and COCO segmentation.\n1. Introduction\nDeep convolutional neural networks [22, 21] have led\nto a series of breakthroughs for image classification [21,\n49, 39]. Deep networks naturally integrate low/mid/high\u0002level features [49] and classifiers in an end-to-end multi\u0002layer fashion, and the “levels” of features can be enriched\nby the number of stacked layers (depth). Recent evidence\n[40, 43] reveals that network depth is of crucial importance,\nand the leading results [40, 43, 12, 16] on the challenging\nImageNet dataset [35] all exploit “very deep” [40] models,\nwith a depth of sixteen [40] to thirty [16]. Many other non\u0002trivial visual recognition tasks [7, 11, 6, 32, 27] have also\n1http://image-net.org/challenges/LSVRC/2015/ and\nhttp://mscoco.org/dataset/#detections-challenge2015.\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntraining error (%)\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntest error (%)\n56-layer\n20-layer\n56-layer\n20-layer\nFigure 1. Training error (left) and test error (right) on CIFAR-10\nwith 20-layer and 56-layer “plain” networks. The deeper network\nhas higher training error, and thus test error. Similar phenomena\non ImageNet is presented in Fig. 4.\ngreatly benefited from very deep models.\nDriven by the significance of depth, a question arises: Is\nlearning better networks as easy as stacking more layers?\nAn obstacle to answering this question was the notorious\nproblem of vanishing/exploding gradients [14, 1, 8], which\nhamper convergence from the beginning. This problem,\nhowever, has been largely addressed by normalized initial\u0002ization [23, 8, 36, 12] and intermediate normalization layers\n[16], which enable networks with tens of layers to start con\u0002verging for stochastic gradient descent (SGD) with back\u0002propagation [22].\nWhen deeper networks are able to start converging, a\ndegradation problem has been exposed: with the network\ndepth increasing, accuracy gets saturated (which might be\nunsurprising) and then degrades rapidly. Unexpectedly,\nsuch degradation is not caused by overfitting, and adding\nmore layers to a suitably deep model leads to higher train\u0002ing error, as reported in [10, 41] and thoroughly verified by\nour experiments. Fig. 1 shows a typical example.\nThe degradation",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1795876427,
+      "updated_at": 1795876427
+    },
+    "rangeRevisionAndQuoteMatch": true,
+    "oldTwoCompleteRowsUnchanged": true,
+    "pageOneSaved": true,
+    "nativeButtons": [
+      {
+        "label": "Copy",
+        "bounds": [
+          21,
+          286,
+          167,
+          402
+        ]
+      },
+      {
+        "label": "Select all",
+        "bounds": [
+          167,
+          286,
+          365,
+          402
+        ]
+      },
+      {
+        "label": "Highlight",
+        "bounds": [
+          365,
+          286,
+          561,
+          402
+        ]
+      },
+      {
+        "label": "Add note",
+        "bounds": [
+          561,
+          286,
+          772,
+          402
+        ]
+      }
+    ],
+    "frameworkErrors": []
+  },
+  "offlineRestore": {
+    "oldPid": 5655,
+    "newPid": 6259,
+    "completeAnnotationRowsIdentical": true,
+    "sourceRowsIdentical": true,
+    "pageOneProgressRestored": true,
+    "singlePageDefaultRetained": true,
+    "verticalPreferencesIdentical": true,
+    "sourceStoppedPid": 47949
+  },
+  "visual": {
+    "restored": {
+      "crop": [
+        95,
+        245,
+        980,
+        1380
+      ],
+      "mode": "RGB",
+      "same": true,
+      "originalPixels": [
+        1080,
+        2400
+      ],
+      "cropPixels": [
+        885,
+        1135
+      ],
+      "originalBytes": 1235227,
+      "optimizedBytes": 165440
+    },
+    "inspection": "45-restored.webp可见左栏Deeper起点至右栏The degradation末端，图表文字及脚注按规范范围高亮；RGB正文裁剪与重启前相同",
+    "images": [
+      {
+        "original": "11-selected-original.png",
+        "originalBytes": 1339697,
+        "optimized": "11-handles.webp",
+        "optimizedBytes": 26924,
+        "originalRetained": true
+      },
+      {
+        "original": "12-selected-original.png",
+        "originalBytes": 1305505,
+        "optimized": "12-cross-column.webp",
+        "optimizedBytes": 158456,
+        "originalRetained": true
+      },
+      {
+        "original": "15-reverse-word-original.png",
+        "originalBytes": 1285813,
+        "optimized": "15-reverse-handles.webp",
+        "optimizedBytes": 28278,
+        "originalRetained": true
+      },
+      {
+        "original": "16-reverse-original.png",
+        "originalBytes": 1305203,
+        "optimized": "16-reverse.webp",
+        "optimizedBytes": 186598,
+        "originalRetained": true
+      },
+      {
+        "original": "45-restored-original.png",
+        "originalBytes": 1235227,
+        "optimized": "45-restored.webp",
+        "optimizedBytes": 165440,
+        "originalRetained": true
+      }
+    ],
+    "originalPixels": [
+      1080,
+      2400
+    ]
+  },
+  "tests": {
+    "module": {
+      "command": "flutter test test/features/reader/presentation/pdf_reader_page_test.dart",
+      "passed": 14,
+      "exitCode": 0,
+      "log": "menu-boundary-module-tests.log"
+    },
+    "analysis": {
+      "command": "flutter analyze",
+      "result": "No issues found",
+      "exitCode": 0,
+      "log": "menu-boundary-analyze.log"
+    },
+    "full": {
+      "command": "flutter test",
+      "passed": 5379,
+      "exitCode": 0,
+      "log": "menu-boundary-full-tests.log"
+    },
+    "newMechanicalTestsAdded": false
+  },
+  "cleanup": {
+    "allBusinessTablesEqualBaseline": true,
+    "originalPreferencesUnchanged": true,
+    "managedFilesAbsent": [
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/34ae0967-3974-4ae5-9b87-e93a2535a058.pdf",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/942b0720-58a6-4d22-a24e-a2c0ee3628e4.png"
+    ],
+    "installedApkSha256": "030305a46c90afe978b17f5241be0d971993acafb448258ff9885bc8520b9842",
+    "quickCheck": "ok",
+    "archiveMembers": [
+      {
+        "path": "final-archive.sqlite",
+        "bytes": 155648,
+        "sha256": "35a9be1542aad2602160dd7352b8790908d00ba960733bd2a46b36be0842d8eb"
+      },
+      {
+        "path": "final-preferences.xml",
+        "bytes": 926,
+        "sha256": "2c7bb79532e3ffdbdfca9ee5569c8a35a44cc09fa1b879c040ed3c9fa508fec6"
+      },
+      {
+        "path": "50-removed.json",
+        "bytes": 13189,
+        "sha256": "066c80c1144c4b81b9d42d27711d47a667bee9dd2406d8eb7d4a5b8445474880"
+      },
+      {
+        "path": "45-restart-contract.json",
+        "bytes": 253,
+        "sha256": "5076422360db76b763cc66f32e7fe37b301e09a48968f883c4c0b1b697e9a8b3"
+      }
+    ],
+    "archiveScope": "consistent SQLite backup, exact preferences and business evidence; excludes Flutter assets",
+    "guestSynced": true,
+    "appForceStopped": true,
+    "emulatorKillRequested": true,
+    "device": "emulator-5556"
+  },
+  "emulatorExitCode": 0,
+  "sourceExitCode": 130,
+  "retainedFailures": [
+    {
+      "failure": "初始正向组菜单树缺失后正文单击清除了选区",
+      "classification": "验收编排错误",
+      "resolution": "截图证明菜单此前可见；原组不计保存通过，独立反向/新起点正向分别正式保存，先读稳定树/画面"
+    },
+    {
+      "failure": "旧包跨栏后平台菜单节点缺失",
+      "classification": "产品桥接缺陷",
+      "resolution": "视觉、Flutter持续语义、含不可见节点和逐节点refresh分别定位；最终内部边界同轨迹恢复4节点并实际点击Highlight保存"
+    },
+    {
+      "failure": "外层语义边界候选原生树仅4根节点",
+      "classification": "候选改动引入",
+      "resolution": "SDK按顶层Align/Positioned判断定位协议，恢复Align并仅包内部菜单后通过；旧候选不保留"
+    },
+    {
+      "failure": "升级后书卡已有11%进度，硬编码标题加PDF标签找不到",
+      "classification": "验收目标匹配错误",
+      "evidence": "upgrade-inner.log",
+      "resolution": "同次升级已成功，读唯一实际标题前缀后接续尚未执行开书；未重复安装"
+    },
+    {
+      "failure": "VM evaluate expression compilation error113",
+      "reason": "no attached compilation service",
+      "resolution": "public VM invoke called ensureSemantics, returned handle saved then disposed"
+    },
+    {
+      "failure": "NativeAllNodesClearCache NoSuchMethodException getUiAutomation",
+      "reason": "runtime bridge has no method",
+      "evidence": "23-clear-cache-nodes.log",
+      "resolution": "public node.refresh traversal24 confirms menu still absent; cache cause not established"
+    },
+    {
+      "failure": "dart format launcher cache permission denied",
+      "reason": "SDK cache outside writable roots",
+      "resolution": "same format succeeded with approved SDK access"
+    }
+  ],
+  "limitations": [
+    "仅公开PDF第一页双向跨栏与Android手机模拟器；跨页手柄/其他复杂文件/iPad最终修复仍待验",
+    "原生按钮节点与点击通过不等于TalkBack完整阅读顺序或实际朗读通过",
+    "首次未保存组和外层候选失败完整保留，不被最终业务成功覆盖"
+  ],
+  "documentationAssessment": "同步架构、路线图、清单和现有语义/菜单观察经验；顶层定位控件协议及内部语义边界具有复用价值，补强现有lesson，无需新技能",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-column-drag-android-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 288,
+    "sha256": "88424e8839b22b4304972d2c1dd1bcb9345ec25574713f5b160dc5a2590f18dd"
+  }
+}

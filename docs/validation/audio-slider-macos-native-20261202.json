@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-02",
+  "status": "macos_main_audio_slider_bidirectional_drag_cold_restore_and_control_panel_drag_verified",
+  "scope": "正式main独立Debug，macOS逻辑800×600，MEDIA-ALPHA单M4A暂停seek；不验证真实声音或完整无障碍。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-audio-slider-macos-native-20261202",
+  "verificationPlan": {
+    "unit": "无产品改动；音频19输入与已测冻结版本精确，复用既有音频控制器/播放器回归，不新增镜像测试，不重复全量。",
+    "native": "CUA正式添加本地文件/书卡打开/主进度条正反拖动/冷启动/浮层控制面板拖动与关闭重开/正式stop。",
+    "storage": "只读SQLite完整12表、AudioLocator、偏好、源/托管SHA；原应用11文件SHA。",
+    "notVerified": "真实声音/音频播放时钟、VoiceOver、更多窗口/格式；冷AX陈旧不算语义通过。"
+  },
+  "provenance": {
+    "frozenPackage": "../fbooks-autoscroll-macos-native-20261202/FbooksAutoScroll.app",
+    "formalMainDebug": true,
+    "providerOverrides": false,
+    "newIndependentIdentity": "com.github.vonhezhou.fbooks.audioSliderMacPhysical20261202",
+    "audioCurrentInputsExact": 19,
+    "appFilesExact": 79,
+    "qualification": "复用冻结包；并行阅读面板/设置容器8文件变化不纳入本轮，音频application/data/domain/features19文件逐SHA一致。临时副本仅身份/显示名并ad-hoc签名；仓库平台与产品代码未改。"
+  },
+  "fixture": {
+    "bytes": 84227,
+    "sha256": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5"
+  },
+  "uiObservations": {
+    "source": "本轮CUA工具输出与截图；以下为观察摘要，不冒充已落盘原生截图。",
+    "nativeImageSize": [
+      1600,
+      1200
+    ],
+    "uploadOptimization": "工具内置截图链路未做上传前优化，原始字节数未采集，不宣称压缩。",
+    "import": "系统Open面板GoTo精确测试路径，最终选中MEDIA-ALPHA.m4a→Open；只导入1次。",
+    "initial": "主播放器0:00:00 / 0:07:59，slider0%，暂停。",
+    "forward": {
+      "from": [
+        88,
+        456
+      ],
+      "to": [
+        700,
+        456
+      ],
+      "nativeSlider": "43%",
+      "display": "0:03:26 / 0:07:59"
+    },
+    "backward": {
+      "from": [
+        700,
+        456
+      ],
+      "to": [
+        370,
+        456
+      ],
+      "nativeSlider": "20%",
+      "display": "0:01:35 / 0:07:59"
+    },
+    "cold": "书库卡片20%/暂停1:35；正式点击书卡截图主播放器1:35，滑柄约20%。",
+    "controlPanel": {
+      "from": [
+        466,
+        692
+      ],
+      "to": [
+        800,
+        692
+      ],
+      "display": "0:03:59 / 0:07:59",
+      "closeReopenSameValue": true
+    },
+    "formalStop": "关闭控制面板→播放浮层方形停止按钮；浮层消失，preferences={}。"
+  },
+  "dragContract": {
+    "forwardMs": 206271,
+    "backwardMs": 95046,
+    "locatorExactPosition": true
+  },
+  "panelDrag": {
+    "positionMs": 239975,
+    "durationMs": 479950,
+    "progression": 0.5,
+    "trackAndLocatorConsistent": true
+  },
+  "coldRestore": {
+    "newPID": 13149,
+    "all12TablesExact": true,
+    "preferencesExact": true,
+    "managedFilesExact": true,
+    "locator": [
+      {
+        "publication_id": "e855c76c-3288-4a53-8b5d-007a9236517e",
+        "locator_type": "audio-clock",
+        "locator_value": "{\"track\":\"e855c76c-3288-4a53-8b5d-007a9236517e:primary-audio\",\"revision\":\"0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5\",\"positionMs\":95046}",
+        "progression": 0.1980331284508803,
+        "updated_at": 1796216786
+      }
+    ]
+  },
+  "processes": {
+    "oldPID": 12272,
+    "newPID": 13149,
+    "noReinstallOrSeed": true,
+    "oldTerminal": {
+      "pid": 12272,
+      "terminated": true
+    }
+  },
+  "retainedIssues": [
+    {
+      "classification": "归档断言过宽",
+      "detail": "正式stop更新音轨updated_at；初始音轨全字段相等断言失败，06-stop-track-diff保留唯一差异，业务字段/位置完整一致。"
+    },
+    {
+      "classification": "量具环境限制",
+      "detail": "默认沙盒ps调用PermissionError；随后已授权只读escalated ps确认唯一进程，没有因此重发导入或拖动。"
+    },
+    {
+      "classification": "原生AX陈旧，根因未定",
+      "detail": "热拖动43%→20%有AX与落盘；冷书卡打开/面板实际截图变更时AX仍旧书库，后短时仅聚合container。停止后完整书库树恢复。不将无diff视为无动作，不宣称完整无障碍通过。"
+    },
+    {
+      "classification": "书库进度显示待定位",
+      "detail": "冷恢复卡片20%正确；控制面板保存50%并正式停止后，书库卡片截图/AX仍20%，SQLite完整audio-clock与音轨为239975ms/50%。未验证再次进程恢复或刷新，不推断进度丢失，也不算卡片实时更新通过。"
+    }
+  ],
+  "cleanup": {
+    "terminatedPID": 13149,
+    "originalFilesCount": 11,
+    "originalFilesSHAExact": true,
+    "removedOwnedData": [
+      "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.audioSliderMacPhysical20261202/Data/Documents/fbooks.sqlite",
+      "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.audioSliderMacPhysical20261202/Data/Library/Application Support/com.github.vonhezhou.fbooks.audioSliderMacPhysical20261202",
+      "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.audioSliderMacPhysical20261202/Data/Library/Preferences/com.github.vonhezhou.fbooks.audioSliderMacPhysical20261202.plist"
+    ],
+    "containerShellRetained": true
+  },
+  "validation": {
+    "productCodeChanged": false,
+    "newTestsRun": false,
+    "audioInputsSHAExact": 19,
+    "appManifestExact": 79,
+    "sqliteQuickChecks": 6
+  },
+  "knowledgeReview": "现有原生结果/完整locator/终态/来源边界规则足够，无需新增技能。补清单/路线图/架构的桌面受控范围及卡片显示未解决项。",
+  "evidenceHashes": {
+    "01-drag-forward-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "01-drag-forward-storage.json": "bc886585e07b0cd8f470d20f7a7b45f8d939097a006f86c32bf8a729349a41c3",
+    "01-drag-forward.sqlite": "f78d0d70d25c90f1c5be9c32eb42496b7f0a9d352c49f00192d8daa780181e4b",
+    "02-drag-backward-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "02-drag-backward-storage.json": "a1d35bf6f0e1d9b1ae6e7b98180a8ed97eaa8087a2d9d56309755572ee3dad8b",
+    "02-drag-backward.sqlite": "fbc3098afed67a89b10c9a208515468caf0134b6ae17db42a3b39f480c19321d",
+    "02-drag-contract.json": "4cee36ba18406afdc0d163585d4c1f0e4a41f0ae9497049e041b18f3c2aeb7e8",
+    "03-old-terminal.json": "8c2eaca63edd41491f8ce2425cd2e0371ae65fad0c9bac8b6c38ab08bc448d6c",
+    "03-stopped-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "03-stopped-storage.json": "a1d35bf6f0e1d9b1ae6e7b98180a8ed97eaa8087a2d9d56309755572ee3dad8b",
+    "03-stopped.sqlite": "fbc3098afed67a89b10c9a208515468caf0134b6ae17db42a3b39f480c19321d",
+    "04-cold-before-open-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "04-cold-before-open-storage.json": "a1d35bf6f0e1d9b1ae6e7b98180a8ed97eaa8087a2d9d56309755572ee3dad8b",
+    "04-cold-before-open.sqlite": "fbc3098afed67a89b10c9a208515468caf0134b6ae17db42a3b39f480c19321d",
+    "04-cold-contract.json": "8c9e219ef1b009f085bbca2f3ce09a93f7b9d163f960a61aab17eb32c1b5758d",
+    "05-panel-drag-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "05-panel-drag-storage.json": "e511cc62b798ccd19cc9c223326ecccfcacd11d8f722b10d4da13391cda20c5e",
+    "05-panel-drag.sqlite": "1cafcf06b23c46b931572f16eb5324f90cc1c89ef723820253df181f30142e2a",
+    "06-stop-track-diff.json": "04bb487aa7bcefc8fb729b9addef14994e856a8e317db90c31b9a8988e181726",
+    "06-stopped-selection-preferences.plist": "44ad78f3d6315ff8edaa1a131e920ea436254270e391ff5bbc5c67ab79d001c6",
+    "06-stopped-selection-storage.json": "c86cdbd84c75b89878ed10073289afc73cb418647a03cca04ef0659093684c3b",
+    "06-stopped-selection.sqlite": "881dc1b511a0f83944ae8950311338c6aac5d431715e6643e4a7726aaf0d2775",
+    "07-cleanup.json": "97858f9faae848a1934f7cd03f9f7b0ef0e19d02494ea668069a2fcae32e225a",
+    "MEDIA-ALPHA.m4a": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5",
+    "app-manifest.json": "c072558a72f91f55795e355ab7a9b0681c8b9021faa9179ec6be60f4eb4984fd",
+    "archive.py": "10f7076bd6eb12e4cb8201bdf5ba6a3a4c48546dbb63f65d353f75a7b02970cc",
+    "audio-source-inputs.json": "c4308900d897f843d04192d3f055db67f0668f75ed985b9faae55316b3564c7b",
+    "bundle.json": "4960231a9c7622e2fc49f3222316f06d34977d79085d891bbfa1c6ffd5f395e7",
+    "codesign.log": "d30c339b757d1408d745c86f4252de99987f71f77aaff6e8440289443bb4faec",
+    "fixture.json": "ae30ff0e4f213687faccc727b5ccefc83863983c88fcf917e165b389492cbb99",
+    "original-files-before.json": "5a5a9260de512c865cdbb4940fe616b84a16c7112f4186be48f530c4201736e6",
+    "process.json": "47140c3de423e109df32a72b932980c8f7e5426e497e415df812f285c7d024c8",
+    "storage.py": "b74fe5639d564552fa31717e4fe08d9912222f4315eabd30ab2d584b5024a9f1",
+    "warm-process.json": "60a98ab654a57f83beb76d942c510ba8417e4c752f0d3ce8f01b35fc8d492cae"
+  },
+  "followUp": {
+    "date": "2026-12-03",
+    "report": "audio-library-progress-refresh-macos-native-20261203.json",
+    "libraryCardStaleProgressFixedAndNativeVerified": true,
+    "qualification": "原冻结包20%现场与原始报告保持，候选包已实际显示50%；完整无障碍仍未通过。"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-02",
+  "status": "scoped_right_pane_forward_reverse_and_cold_restore_passed",
+  "scope": "当前源码资格已核的正式main独立macOS Debug包，1280×800双书右偏移窗格前向2页/反向1页；另一书完整进度保持、冷库12表精确及真实入口重建双窗格通过。无产品代码修改，旧失败不撤销。",
+  "evidenceRoot": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261202",
+  "provenance": {
+    "parent": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201",
+    "package": {
+      "bundle": "com.github.vonhezhou.fbooks.comicPairReverseAcceptance20261201",
+      "app": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201/FbooksComicPairReverse.app",
+      "formalMainDebug": true,
+      "helper": "prior v8 main RunLoop activation candidate; owned input guards retained"
+    },
+    "frozenPackageSHAExact": true,
+    "product501InputsExactWith5400Baseline": true,
+    "generatedFormatting": [
+      {
+        "path": "lib/l10n/app_localizations.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "3405a44c2e435fb4d8eac1c2eb082d56dd94fc094885fb8316657f9b4fd055a3"
+      },
+      {
+        "path": "lib/l10n/app_localizations_en.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "9ce6547791dd15a308154a5abb84f38e59b52b8ea569acaed3dc76702dc78400"
+      },
+      {
+        "path": "lib/l10n/app_localizations_zh.dart",
+        "formatOnlyConfirmed": true,
+        "builtSHA256": "837a509e1e432566263b05c2b7c915d658e9ba14672967ff1deb6a20b75ac2db"
+      }
+    ]
+  },
+  "window": {
+    "global": [
+      100,
+      100,
+      1280,
+      800
+    ],
+    "leftPaneView": [
+      0,
+      80,
+      639,
+      720
+    ],
+    "rightPaneView": [
+      641,
+      80,
+      639,
+      720
+    ]
+  },
+  "verificationPlan": {
+    "unit": "501产品输入与此前静态/5400基线精确，无产品修改，不新增镜像用例或重复全量；包3份生成l10n纯格式差异见provenance",
+    "real": "正式系统文件打开导入ALPHA/BRAVO，书卡/工具栏/伴读原生鼠标，右窗格各一次前向和反向CGEvent；原5秒截止与SQLite完整定位核对；退出阅读、新OS进程、真实入口重建并核旧会话/资产",
+    "notVerified": [
+      "左窗格反向/联动反向/远程跨章，本轮未重复既有前向联动范围",
+      "OS截图/人手手感/帧耗时/完整应用内pointer-ID轨迹",
+      "旧v5与v8同环境因果对照，不能据此给旧失败定因",
+      "非零冷恢复，本组反向终点index0；完整SQL定位恢复与实际首屏一致，不冒充区分默认首屏的非零验证",
+      "完整原生无障碍/更多尺寸/RTL双页或纵向"
+    ]
+  },
+  "contracts": {
+    "warmPID": 10389,
+    "coldPID": 12046,
+    "rightForwardPage": 1,
+    "rightReversePage": 0,
+    "inactiveAlphaCompleteProgressExactDuringBothInputs": true,
+    "coldLibraryAll12TablesExact": true,
+    "coldPairActualRebuiltByNativeInputs": true,
+    "coldPairPageValues": [
+      0,
+      0
+    ],
+    "coldAndFinalExactTables": [
+      "stored_publications",
+      "stored_library_sources",
+      "stored_publication_assets",
+      "stored_reading_progresses",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks"
+    ],
+    "oldReadingSessionRowsExact": true,
+    "newSessionRowsImmediate": 1,
+    "newSessionRowsAtExit": 2,
+    "newSessionOwnershipAndCountersValid": true,
+    "retainedHarnessFailure": "即时快照强断言新增2会话失败，实际仅Alpha一行；统计每5秒/退出保存，随后退出读回另记，未重发书卡/伴读/拖动凑数",
+    "coldBoundary": "反向终点第1页/index0；完整SQL定位恢复精确和实际UI一致，不外推非零恢复或自动布局恢复",
+    "noBusinessCallbacksInvoked": true
+  },
+  "nativeInputs": {
+    "helper": "既有v8 main RunLoop激活候选，此组前台/窗口归属守卫实际通过；每次先核系统会话、前台PID及两端点未遮挡",
+    "rightForward": {
+      "exitCode": 0,
+      "stdout": "{\n  \"command\" : \"drag\",\n  \"coordinates\" : [\n    1290,\n    540,\n    850,\n    540,\n    800\n  ],\n  \"emitted\" : [\n    {\n      \"timestamp\" : 0,\n      \"type\" : 5,\n      \"x\" : 1290,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 1,\n      \"x\" : 1290,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1279,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1268,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1257,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1246,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1235,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1224,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1213,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1202,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1191,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1180,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1169,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1158,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1147,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1136,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1125,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1114,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1103,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1092,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1081,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1070,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1059,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1048,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1037,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1026,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1015,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1004,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 993,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 982,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 971,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 960,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 949,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 938,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 927,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 916,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 905,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 894,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 883,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 872,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 861,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 850,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 2,\n      \"x\" : 850,\n      \"y\" : 540\n    }\n  ],\n  \"pid\" : 10389,\n  \"source\" : \"CGEvent HID, local mouse suppressed only during owned input, keyboard unchanged; emitted OS event trace, no full app pointer trace\"\n}\n",
+      "stderr": ""
+    },
+    "rightReverse": {
+      "exitCode": 0,
+      "stdout": "{\n  \"command\" : \"drag\",\n  \"coordinates\" : [\n    850,\n    540,\n    1290,\n    540,\n    800\n  ],\n  \"emitted\" : [\n    {\n      \"timestamp\" : 0,\n      \"type\" : 5,\n      \"x\" : 850,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 1,\n      \"x\" : 850,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 861,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 872,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 883,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 894,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 905,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 916,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 927,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 938,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 949,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 960,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 971,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 982,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 993,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1004,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1015,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1026,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1037,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1048,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1059,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1070,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1081,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1092,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1103,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1114,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1125,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1136,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1147,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1158,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1169,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1180,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1191,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1202,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1213,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1224,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1235,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1246,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1257,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1268,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1279,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 6,\n      \"x\" : 1290,\n      \"y\" : 540\n    },\n    {\n      \"timestamp\" : 0,\n      \"type\" : 2,\n      \"x\" : 1290,\n      \"y\" : 540\n    }\n  ],\n  \"pid\" : 10389,\n  \"source\" : \"CGEvent HID, local mouse suppressed only during owned input, keyboard unchanged; emitted OS event trace, no full app pointer trace\"\n}\n",
+      "stderr": ""
+    },
+    "deadline": "控件发送后固定5秒只读核位置，未加超时或重发拖动",
+    "eventTimestampQualification": "CGEvent创建后/派发前记录的timestamp均0，不作为真实派发或应用事件时钟；只称请求轨迹，实际结果由SQLite与渲染独立核实",
+    "observation": "Flutter inspector只读渲染及VM getObject字段，不调用业务/导航/seek回调，不称OS截图或完整原始命中轨迹"
+  },
+  "cold": {
+    "oldPID": 10389,
+    "newPID": 12046,
+    "all12TablesExact": true,
+    "oldProcessTerminalBeforeLaunch": true,
+    "noSeedingOrReinstall": true
+  },
+  "assets": [
+    {
+      "title": "ALPHA",
+      "sourceBytes": 38561,
+      "sourceAndManagedSHA256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "pages": [
+        {
+          "name": "001.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "5e8ea6e998bd917d5e59312b175a55d52a98cab27339e66a89c9e184716ca7cf"
+        },
+        {
+          "name": "002.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "89d04ef6f6cf8402c697db65a582580e69b56e0708f4ea67b4a799024858361e"
+        },
+        {
+          "name": "003.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "1117452526c48275b426cb1d67d05a4b7a364952077c62840c844f99f85581dc"
+        },
+        {
+          "name": "004.png",
+          "size": [
+            1600,
+            900
+          ],
+          "sha256": "6cfef11bb1c8bd64f249b3e7c951c8c8fcdcc5023e3bfce6c9e6bdb74e18807c"
+        },
+        {
+          "name": "005.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "bca5b0292b63cb9015810d3d0e7fac579cd820bd77f00e7f24eee17a46576b5e"
+        }
+      ]
+    },
+    {
+      "title": "BRAVO",
+      "sourceBytes": 67601,
+      "sourceAndManagedSHA256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+      "pages": [
+        {
+          "name": "001.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "eb05dad5d7f7d9261dc2005731afce3dbf7d852f26a7befa277336465c764da8"
+        },
+        {
+          "name": "002.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "f3dfe3b8969abd68e50bd38c066b4521c6e736ec7c55ca8d25df10f34f996e31"
+        },
+        {
+          "name": "003.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "914742fee384334673845b1d73aed81a6eab4c6d1de3108f9a4371e17d6796c1"
+        },
+        {
+          "name": "004.png",
+          "size": [
+            1600,
+            900
+          ],
+          "sha256": "97266a47a69070fa1d5ae001f934560e7dcd7cb29fb0fec6005447e24b426844"
+        },
+        {
+          "name": "005.png",
+          "size": [
+            1200,
+            1600
+          ],
+          "sha256": "16c2c58ce9914911b025618be1a213517843dae3041818e675327f02f12632ad"
+        }
+      ]
+    }
+  ],
+  "retainedFailures": {
+    "earlyCompanion": "04/05鼠标回执后仍单书且工具栏隐藏，未出现伴读；原因未定。保存旧图/状态，再按实际_controlsVisible=false发一次中心点击并核true后打开选择器，不追认早组通过",
+    "vmEvaluate": "独立包无表达式编译服务，evaluate编译113拒绝；改现有getObject字段读回，无表达式执行",
+    "sessionCount": "17即时快照强断言新增2行失败，实际Alpha1行；退出后2行，旧行精确。实现每5秒/退出保存，未新增点击凑数、未延长页码截止，保留两时刻证据"
+  },
+  "visualAssessment": "已查看单书/工具栏/伴读/双窗格渲染；前向、反向和冷重建标签局部确认ALPHA1保持、BRAVO2→1→冷1；不外推OS画面或所有布局。",
+  "cleanup": {
+    "warmPIDTerminalBeforeCold": true,
+    "coldPIDTerminal": true,
+    "ownDocumentsSupportPreferencesRemoved": true,
+    "temporaryPackageRetainedAsEvidence": true,
+    "originalTrackedFiles": 11,
+    "originalTrackedSHAExact": true,
+    "product501InputsStillExactWith5400Baseline": true,
+    "sourceAndBothManagedSHAExact": true,
+    "sourceZipPageFingerprints": 10,
+    "XRNotUsed": true,
+    "noOriginalAppLaunched": true
+  },
+  "documentationAndSkillAssessment": "同步backlog、roadmap、architecture与两个旧桌面报告后续链接；既有lessons覆盖前台、未就绪、原生回执和会话异步落盘，无新增技能或重复规则。",
+  "remaining": "C组其余平台、远程来源、无障碍和性能范围继续保留；旧反向失败原因未完全定位，此组仅补当前条件下成功证据。",
+  "linkedReverseFollowUp20261202": {
+    "report": "comic-pair-linked-reverse-statistics-macos-native-20261202.json",
+    "result": "左侧联动反向两书3→2、active/passive计时边界与非零冷恢复通过；旧组失败不撤销，远程/更多布局和C范围保持"
+  }
+}

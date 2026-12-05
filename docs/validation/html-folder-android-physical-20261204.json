@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_HTML_SAF_physical_acceptance",
+  "device": {
+    "model": "23117RK66C",
+    "Android": 16,
+    "API": 36,
+    "bundle": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "formalMain": true,
+    "debug": true
+  },
+  "evidenceRoot": "/private/tmp/fbooks-html-android-physical-20261204",
+  "sameInstalledAPK_SHA256": "aa5da3da65e298a112d6fa7a68bbecf02a533a289a49c78dd948d0cb5a816aa9",
+  "nativeFix": "document-folder-android-physical-20261204.json",
+  "newInstallation": false,
+  "newProductChanges": false,
+  "fixtures": {
+    "tile.png": {
+      "bytes": 390,
+      "sha256": "6e55df10681a7071439f9fca49d3df45278828cc01a8ef48cbc282c84949b1ef"
+    },
+    "index.html": {
+      "bytes": 2196,
+      "sha256": "3acc1017e415e4484b6f041c1d8dcf40aac42a2615e762c58086f3f995f8b163"
+    },
+    "style.css": {
+      "bytes": 50,
+      "sha256": "0db284ba6d2ecfce167eec78cd50a4e5058783718fdadd120d65068d8e1a7bc7"
+    },
+    "second.html": {
+      "bytes": 192,
+      "sha256": "395555953256b6c4446125cc64ee57016d4d4ed4a42a1a81ac9026337c826087"
+    }
+  },
+  "passed": {
+    "formalImport": {
+      "format": "html",
+      "title": "HTML SAF Acceptance",
+      "libraryCountAfterImport": 2,
+      "managedIntegrity": {
+        "publicationID": "480cb87e-3550-4b2f-9bb3-bfe8ed9c0e2b",
+        "managedSHA256": "cf9d117caef1c8acd9128c20770c1755fe2ee4d6c2a2d1ef648689911e230ba3",
+        "zipCRC": "ok",
+        "filesExact": {
+          "index.html": "3acc1017e415e4484b6f041c1d8dcf40aac42a2615e762c58086f3f995f8b163",
+          "second.html": "395555953256b6c4446125cc64ee57016d4d4ed4a42a1a81ac9026337c826087",
+          "tile.png": "6e55df10681a7071439f9fca49d3df45278828cc01a8ef48cbc282c84949b1ef",
+          "style.css": "0db284ba6d2ecfce167eec78cd50a4e5058783718fdadd120d65068d8e1a7bc7"
+        },
+        "entries": [
+          "fbooks-document.json",
+          "content/index.html",
+          "content/tile.png",
+          "content/style.css",
+          "content/second.html"
+        ]
+      }
+    },
+    "bodyAndLocalImageVisible": {
+      "nativeTree": "16-html-reader-0.xml",
+      "optimizedScreenshot": "17-html-reader.jpg",
+      "imageMetadata": {
+        "17-html-reader.png": {
+          "bytes": 230302,
+          "dimensions": "/private/tmp/fbooks-html-android-physical-20261204/17-html-reader.png\n  pixelWidth: 1080\n  pixelHeight: 2400\n"
+        },
+        "17-html-reader.jpg": {
+          "bytes": 154116,
+          "dimensions": "/private/tmp/fbooks-html-android-physical-20261204/17-html-reader.jpg\n  pixelWidth: 630\n  pixelHeight: 1400\n"
+        }
+      },
+      "CSSCopiedExactlyButNotClaimedFullBrowserCSSRendering": true
+    },
+    "realSecondChapterLink": "18-follow-html-link-input.json",
+    "stableProgress": [
+      {
+        "publication_id": "97f1ebf0-27a9-4cb7-b8bc-61c13e0669ee",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"markdown:second.md\",\"version\":1,\"key\":\"markdown:second.md\",\"revision\":\"70-5630bfc7-83723379\",\"start\":0,\"end\":0}",
+        "progression": 1.0,
+        "updated_at": 1796380602
+      },
+      {
+        "publication_id": "480cb87e-3550-4b2f-9bb3-bfe8ed9c0e2b",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"html:second.html\",\"version\":1,\"key\":\"html:second.html\",\"revision\":\"76-3697c581-845826fb\",\"start\":0,\"end\":0}",
+        "progression": 1.0,
+        "updated_at": 1796380662
+      }
+    ],
+    "permissionBoundaryAfterFix": {
+      "selectedTree": "FbooksHtml20261204",
+      "entryFromDifferentOwnedFolder": "FbooksDocument20261204/README.md",
+      "sameSystemProvider": true,
+      "rejectedOutsideDirectory": true,
+      "all12TablesExact": true,
+      "existing2BooksAndFullProgressPreserved": true,
+      "labels": [
+        "书库",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "HTML SAF Acceptance\n100%",
+        "书籍操作",
+        "SAF Markdown Acceptance\n100%",
+        "书籍操作",
+        "无法添加出版物：PlatformException(document_folder, Choose an entry document within the selected directory, null, null)",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个"
+      ]
+    },
+    "repeatImport": {
+      "all12TablesExact": true,
+      "sameHTMLPublicationIDAndFullProgress": true,
+      "labels": [
+        "书库",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "HTML SAF Acceptance\n100%",
+        "书籍操作",
+        "SAF Markdown Acceptance\n100%",
+        "书籍操作",
+        "已添加 0 项，1 项已在书库中，0 项不受支持。",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个"
+      ],
+      "priorEntrySelectionChangedRememberedTreeDirectory": true,
+      "priorWrongOwnedTreeCancelledWithoutDatabaseChange": true,
+      "newAttemptExplicitHTMLDirectoryGuard": true
+    },
+    "sourceRemovalAndColdRestore": {
+      "oldPID": "3280",
+      "newPID": "5214",
+      "all12TablesExactBeforeReopen": true,
+      "fullHTMLAndMarkdownProgressExact": true,
+      "HTMLSecondChapterBodyVisible": true,
+      "managedSHA256Exact": true,
+      "sourceAbsent": true
+    },
+    "formalRepair": {
+      "sameHTMLPublicationID": true,
+      "fullBothBooksProgressExact": true,
+      "fourResourcesExact": true,
+      "zipCRC": "ok",
+      "managedSHA256": "c5c142cc987e94b4fbb84906fa15150365867e6d3f8c984b67344ee21bda2a82",
+      "changedTables": [
+        "stored_publications",
+        "stored_publication_assets"
+      ],
+      "actualLabels": [
+        "书库",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "HTML SAF Acceptance\n100%",
+        "书籍操作",
+        "SAF Markdown Acceptance\n100%",
+        "书籍操作",
+        "“HTML SAF Acceptance”已使用所选文件。",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个"
+      ]
+    },
+    "repairedSecondChapterBody": "63-repaired-html-reader-0.xml"
+  },
+  "retainedProbeFailures": {
+    "36HTMLIndexNotFoundIn5s": {
+      "category": "probe_state_assumption",
+      "cause": "权限边界测试导航后系统把上次入口浏览路径用于下一轮树初始目录，量具未在授权前核目录身份，授权另一自制目录后找不到index.html",
+      "action": "未选择错误入口；逐层取消并核12表不变，显式导航HTML并核目录标题及授权文案后另起有效重复导入",
+      "neverReadPrivateFiles": true
+    },
+    "48ImmediateEmptyLibraryTree": "关闭路由过渡帧，49稳定树已恢复；未将即时空树判为故障"
+  },
+  "verification": {
+    "inheritedNativeFixBuild": true,
+    "flutterAnalyze": "passed",
+    "directDirectoryTests": 16,
+    "fullTests": 5475,
+    "notRerunForUnchangedProduct": true,
+    "actualExternalBoundary": "真实SAF成功与同提供方目录外拒绝；12表保持"
+  },
+  "assets": {
+    "onlyUniqueOwnedSourceFilesRemoved": 4,
+    "sourceFixturesRestoredExactlyForRepair": true,
+    "missingManagedFilePreparation": "51-html-missing-managed-fixture.json，仅自有已归档文件，非产品删除验收",
+    "independentAppAndDriverRetainedForRemainingAndroidWork": true
+  },
+  "scopeLimits": [
+    "第三方文档提供方仍延期",
+    "不推广完整浏览器CSS/脚本兼容性",
+    "C整项仍有图片文件夹及分享生命周期待验"
+  ],
+  "documentationAssessment": "补记真实通过边界，并在tasks/lessons.md沉淀逐次核SAF目录身份与BACK父目录规则；无需新增或修改技能"
+}

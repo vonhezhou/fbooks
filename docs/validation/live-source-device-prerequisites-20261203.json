@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-03",
+  "status": "real_sources_and_native_prerequisites_remain_blocked",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-live-source-recheck-20261203",
+  "scope": "来源/设备前置只读接续核对，无产品修改，不重跑已通过本地矩阵。",
+  "verificationPlan": {
+    "real": "现有copy_manga同准确jiqimao单次详情GET；确认非凡看书仍启用后，同准确首章只读POST预览，原20秒截止不扩大。",
+    "preservation": "漫画3源核心配置保持；小说320源除quality外全部字段精确；设备只读连接/锁定状态。",
+    "notVerified": "漫画章节/图片/远程跨章双书、小说在线正文、VoiceOver人工手势、Android安装后功能及实际无线边界。",
+    "noTests": "无产品修改，不重复上一轮5424全量与分析。"
+  },
+  "comic": {
+    "request": {
+      "method": "GET",
+      "path": "comics/copy_manga/jiqimao",
+      "startedAt": 1796258845.588237,
+      "status": 500,
+      "bytes": 144,
+      "elapsed": 6.244632959365845
+    },
+    "response": {
+      "error": {
+        "code": "PLUGIN_SOURCE_ERROR",
+        "message": "漫画源执行失败，请稍后重试、更新或更换漫画源。",
+        "requestId": "req-cqz"
+      }
+    },
+    "preservation": {
+      "sourcesCount": 3,
+      "sourceMetadataExceptHealthQualityExact": true,
+      "writeRequests": 0
+    },
+    "unknown": "仅确认服务500/PLUGIN_SOURCE_ERROR req-cqz，不断言上游/规则/反爬或客户端根因。"
+  },
+  "novel": {
+    "sourceId": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+    "sourceName": "非凡看书",
+    "enabledVerified": true,
+    "request": {
+      "method": "POST",
+      "path": "novels/preview",
+      "body": {
+        "sourceId": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+        "bookUrl": "https://www.feifanks.com/section/80368/",
+        "chapterUrl": "https://www.feifanks.com/book/80368/1.html"
+      },
+      "semanticOperation": "只读查询/内容预览",
+      "errorType": "TimeoutError",
+      "error": "timed out",
+      "elapsed": 20.001531839370728
+    },
+    "preservation": {
+      "sourceCount": 320,
+      "allFieldsExceptQualityExact": true,
+      "qualityChangedSourceCount": 320,
+      "rawBytesEqual": false,
+      "initialRawEqualityAssertionFailed": true
+    },
+    "qualification": "客户端20秒未收到响应，不推导服务端处理终止；未重复预览、未新增下载。"
+  },
+  "devices": {
+    "iPhone12": {
+      "udid": "00008101-000110183612001E",
+      "wiredPairedConnected": true,
+      "currentLock": {
+        "deviceIdentifier": "81D41584-8C4B-5BF9-9DCE-461E7C8C1ED9",
+        "passcodeRequired": true,
+        "unlockedSinceBoot": true
+      },
+      "action": "异步请求重新解锁、保持亮屏并处理可能自动化/信任提示；未重启上次automation mode失败的WDA。"
+    },
+    "android": {
+      "serial": "c7a3d160",
+      "adbConnected": true,
+      "keyguardShowing": false,
+      "inputRestricted": false,
+      "USBInstallPermissionPending": true,
+      "installRetried": false
+    },
+    "XRNotUsed": true,
+    "newAppsOrDriversStarted": false
+  },
+  "retainedProbeFailures": [
+    {
+      "classification": "量具API错误，未联网",
+      "detail": "首小说helper访问Request.method错误，在记录阶段失败；改get_method后首次发送请求，不是网络重试。"
+    },
+    {
+      "classification": "量具PATH缺失",
+      "detail": "adb不在shell PATH，改既有SDK完整路径后成功；不当作设备掉线。"
+    },
+    {
+      "classification": "量具断言过宽",
+      "detail": "前后小说响应字节相等断言失败；逐字段确认仅quality变化，320源其他全部字段相同，不声称全服务状态不变。"
+    }
+  ],
+  "remainingConditions": {
+    "comic": "源能提供章节/图片；插件更新或新增源按原延期边界，不自动实施。",
+    "novelOnline": "准确首章在原契约时限内取得正文。",
+    "iPhone": "用户当前解锁/提示确认后重新准备真实手势窗口。",
+    "android": "明确USB安装许可及重试确认。",
+    "Audiobookshelf": "用户此前明确暂无真实实例，不重复询问。",
+    "other": "新格式/外设/长期省电/WindowsLinux/同步等既有延期不提前。"
+  },
+  "knowledgeReview": "既有外部错误/设备前置规则足够，无需新技能。同步清单/路线图/架构本轮状态，不将受控通过范围升级C整项完成。",
+  "evidenceHashes": {
+    "01-before-body.json": "ccdd4fc452825fb60bbd1b9cbc480ffb31bf5faea1910202059b20e1d2838ec8",
+    "01-before-request.json": "d26d61832c4cfcbe38a1141fd9bf7b91ef14a61cc5017497ab53acaa5c2e8586",
+    "02-comic-details-body.json": "9a44a02269c49bfc536fbca3c0c37db22929c9ecf348f326734b1840479921e9",
+    "02-comic-details-request.json": "f3df35f2613d21de6a03dba12db36a5fc18a890541c402ea031bf7d6c166d9d1",
+    "03-after-body.json": "375089b1977f77d90d6780b62748a82557b4ce94b1840f7c63dba7c3d8b6acc9",
+    "03-after-request.json": "f537a44b749f0a03d0b1d3a0f42b1233c78a3e6ddb4d750b38b200a794cc4fdc",
+    "04-preservation.json": "499954443be767a8bfd4e5d08bc280cb4ea660ea8e853d007291f844b180f150",
+    "05-novel-sources-before-body.json": "113a9e0aa6fbd34c40e78a41692de231acec173a2a20f32d2ab4d521359db6b6",
+    "05-novel-sources-before-request.json": "091977d2063367d890758df9b5896db3f4d0cd420b6760ca1c0fe05fe56fed50",
+    "06-novel-preview-request.json": "56b2fcfac9eae6ae88bc2d0288f018b110e1cb939733a3d6ed101a9ab64d94eb",
+    "07-novel-sources-after-body.json": "73883e9d8fdafc14610be6f6a0ad14d8413114cb86aed9e9cc66c46d3312b136",
+    "07-novel-sources-after-request.json": "47ca8a619f3cc1cf4a806289106b7a0d368578531f400c5cf77297bec9329ef2",
+    "08-novel-preservation.json": "84106582b7f6ae7d62b02032a6b7dc0cdb868adb9b5da78a1084f5537ade41cb",
+    "android-window-policy.txt": "76b4e53c453ce33fd2ea2d0dc3095f84e7162ade4c432b5102ee5dfe1516dcdc",
+    "archive.py": "18427b394442c12dd33b056813c9d7e92cd4adb6f4ab9b60f1e044495de5ba51",
+    "devices.json": "84fd18b4b02167c5f57b7610d0a86814c8bc10380b22912176eb5ca353afcffa",
+    "devices.log": "ecef94f6cdc9ae1a160f2879ef1489bafbb25616ad20ae4d8afe661f6e6f9c08",
+    "iphone-lock.json": "7725bbd0639622779a0ef91496b80b1f2a4589a3e6b10b28e9796be237d60b9b",
+    "iphone-lock.log": "6176f221bd489bd4fceeca123a4e3cf908b0c6641199f3da26107d9fd16a5a22",
+    "novel.py": "4464fd865258fc55f6a748f23f562ae632b0b18ec58f9ff75ad0182639255f3b"
+  }
+}

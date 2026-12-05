@@ -2,6 +2,7 @@ import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart'
 import 'package:fbooks/data/reader/pdf_annotation_ranges.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/features/reader/presentation/pdf_annotations_layer.dart';
+import 'package:fbooks/features/reader/presentation/pdf_selection_edge_scroll.dart';
 import 'package:fbooks/features/reader/presentation/reader_annotations_panel.dart';
 import 'package:uuid/uuid.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
@@ -58,6 +59,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     with WidgetsBindingObserver, ReaderPairNavigationState<PdfReaderPage> {
   ReaderSearchController? _search;
   final _viewer = PdfViewerController();
+  late final _selectionScroll = PdfSelectionEdgeScroll(_viewer);
   final _curl = PageCurlController();
   final _pdfFrame = GlobalKey();
   var _zoomed = false;
@@ -70,6 +72,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   var _page = 1;
   var _pageCount = 0;
   var _pageNavigationRequest = 0;
+  ({int request, int page})? _pendingPageFit;
   var _controlsVisible = false;
   Future<List<PdfOutlineNode>>? _outline;
   late ReadingProgressRepository _progressRepository;
@@ -92,11 +95,13 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   void didUpdateWidget(covariant PdfReaderPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.publicationId != widget.publicationId) {
+      _selectionScroll.end();
       _pendingSave?.cancel();
       unawaited(_flushProgress());
       _search?.dispose();
       _search = null;
       _pageNavigationRequest++;
+      _pendingPageFit = null;
       _latestProgress = null;
       _outline = null;
       _controlsVisible = false;
@@ -111,6 +116,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _selectionScroll.end();
     if (state == AppLifecycleState.hidden ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
@@ -121,6 +127,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
 
   @override
   void dispose() {
+    _selectionScroll.end();
     WidgetsBinding.instance.removeObserver(this);
     _search?.dispose();
     _pendingSave?.cancel();
@@ -391,6 +398,12 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
           backgroundColor: background,
           textSelectionParams: PdfTextSelectionParams(
             showContextMenuAutomatically: true,
+            onSelectionHandlePanStart: (anchor) => _selectionScroll.start(
+              anchor,
+              horizontal: preferences.usesHorizontalLayout,
+            ),
+            onSelectionHandlePanUpdate: (_, _) => _selectionScroll.update(),
+            onSelectionHandlePanEnd: (_) => _selectionScroll.end(),
             onTextSelectionChange: (selection) {
               final selected = selection.hasSelectedText;
               WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -401,21 +414,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
               WidgetsBinding.instance.ensureVisualUpdate();
             },
           ),
-          customizeContextMenuItems: (params, items) {
-            final delegate = params.textSelectionDelegate;
-            if (!delegate.isCopyAllowed || !delegate.hasSelectedText) return;
-            final l10n = AppLocalizations.of(context);
-            items.addAll([
-              ContextMenuButtonItem(
-                label: l10n.highlightSelection,
-                onPressed: () => _createPdfAnnotation(params, false),
-              ),
-              ContextMenuButtonItem(
-                label: l10n.addNote,
-                onPressed: () => _createPdfAnnotation(params, true),
-              ),
-            ]);
-          },
+          buildContextMenu: _buildPdfContextMenu,
           pageOverlaysBuilder: (context, rect, page) {
             if (annotations.isEmpty) return [];
             return [
@@ -470,7 +469,13 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
             if (oldSize == null) return;
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (mounted && _viewer.isReady && _pageCount > 0) {
-                _fitPage(_page, duration: Duration.zero);
+                final pending = _pendingPageFit;
+                // 键盘收起时仍沿用显式跳页目标，不能用动画途中的可见页覆盖它。
+                final page =
+                    pending != null && pending.request == _pageNavigationRequest
+                    ? pending.page
+                    : _page;
+                _fitPage(page, duration: Duration.zero);
               }
             });
           },
@@ -595,6 +600,19 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
         onPrevious: () => _turnPage(-1),
         onNext: () => _turnPage(1),
         child: Listener(
+          onPointerDown: (event) {
+            _selectionScroll.pointer(event);
+            // 菜单保存会清除选区，必须按按下时的真实状态阻止延迟区域翻页。
+            final selectionContext = _pdfFrame.currentContext;
+            if (selectionContext != null &&
+                _viewer.isReady &&
+                _viewer.textSelectionDelegate.hasSelectedText) {
+              ReaderTapRegion.consumePointerDown(selectionContext);
+            }
+          },
+          onPointerMove: _selectionScroll.pointer,
+          onPointerUp: _selectionScroll.pointer,
+          onPointerCancel: _selectionScroll.pointer,
           onPointerSignal: (event) {
             if (preferences.readingMode != ReadingMode.paperCurl ||
                 _zoomed ||
@@ -646,6 +664,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
           );
     if (_zoomed) setState(() => _zoomed = false);
     final request = ++_pageNavigationRequest;
+    _pendingPageFit = (request: request, page: page);
     final Future<void> navigation;
     if (preferences.fit == PdfPageFit.width) {
       final zoom = _viewer.viewSize.width / rect.width;
@@ -678,15 +697,70 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
               _viewer.layout.pageLayouts,
               currentPage: page,
             );
+            _pendingPageFit = null;
             _savePage(visiblePage);
           })
           .catchError((Object error, StackTrace stack) {
+            if (request == _pageNavigationRequest) _pendingPageFit = null;
             Logger('PdfReaderPage').warning(
               'Unable to complete PDF navigation: errorType=${error.runtimeType}.',
               null,
               stack,
             );
           }),
+    );
+  }
+
+  Widget? _buildPdfContextMenu(
+    BuildContext context,
+    PdfViewerContextMenuBuilderParams params,
+  ) {
+    if (!_viewer.isReady) return null;
+    final delegate = params.textSelectionDelegate;
+    final items = <ContextMenuButtonItem>[
+      if (params.isTextSelectionEnabled &&
+          delegate.isCopyAllowed &&
+          delegate.hasSelectedText)
+        ContextMenuButtonItem(
+          type: ContextMenuButtonType.copy,
+          onPressed: () => delegate.copyTextSelection(),
+        ),
+      if (params.isTextSelectionEnabled && !delegate.isSelectingAllText)
+        ContextMenuButtonItem(
+          type: ContextMenuButtonType.selectAll,
+          onPressed: () => delegate.selectAllText(),
+        ),
+    ];
+    if (delegate.isCopyAllowed && delegate.hasSelectedText) {
+      final l10n = AppLocalizations.of(context);
+      items.addAll([
+        ContextMenuButtonItem(
+          label: l10n.highlightSelection,
+          onPressed: () => _createPdfAnnotation(params, false),
+        ),
+        ContextMenuButtonItem(
+          label: l10n.addNote,
+          onPressed: () => _createPdfAnnotation(params, true),
+        ),
+      ]);
+    }
+    if (items.isEmpty) return null;
+    return Align(
+      alignment: Alignment.topLeft,
+      child: Semantics(
+        container: true,
+        explicitChildNodes: true,
+        child: AdaptiveTextSelectionToolbar.buttonItems(
+          anchors: pdfContextMenuAnchors(
+            viewport: _viewer.viewSize,
+            primary: params.anchorA,
+            secondary: params.anchorB,
+            start: _viewer.doc2local.rectToLocal(context, params.a?.rect),
+            end: _viewer.doc2local.rectToLocal(context, params.b?.rect),
+          ),
+          buttonItems: items,
+        ),
+      ),
     );
   }
 
@@ -941,6 +1015,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
         publicationId: widget.publicationId,
         forceBookOnly: ReaderPaneScope.maybeOf(context)?.paired == true,
         onChanged: (previous, next) {
+          _selectionScroll.end();
           if (previous.fit != next.fit ||
               previous.direction != next.direction ||
               previous.readingMode != next.readingMode ||
@@ -1303,6 +1378,35 @@ class _PdfReadingSettingsPanelState
 }
 
 // 按实际可见面积确定页码，兼容横向排版及同一文档内不同纸张尺寸。
+TextSelectionToolbarAnchors pdfContextMenuAnchors({
+  required Size viewport,
+  required Offset primary,
+  Offset? secondary,
+  Rect? start,
+  Rect? end,
+}) {
+  final bounds = Offset.zero & viewport;
+  Rect? visible(Rect? rect) =>
+      rect != null && rect.overlaps(bounds) ? rect.intersect(bounds) : null;
+  if (!bounds.contains(primary) ||
+      (secondary != null && !bounds.contains(secondary))) {
+    // 跨页时固定端可已离屏；使用可见字符，而非离屏手柄定位菜单。
+    final focus = !bounds.contains(primary)
+        ? visible(end) ?? visible(start)
+        : visible(start) ?? visible(end);
+    primary = focus?.topCenter ?? bounds.center;
+    secondary = focus?.bottomCenter ?? bounds.center;
+  }
+  Offset clamp(Offset point) => Offset(
+    point.dx.clamp(0, viewport.width),
+    point.dy.clamp(0, viewport.height),
+  );
+  return TextSelectionToolbarAnchors(
+    primaryAnchor: clamp(primary),
+    secondaryAnchor: secondary == null ? null : clamp(secondary),
+  );
+}
+
 int mostVisiblePdfPage(
   Rect viewport,
   List<Rect> pages, {

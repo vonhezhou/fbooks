@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-01",
+  "status": "passed_scoped_ipad_simulator_audio_slider_layout_drag_and_cold_restore",
+  "scope": "补验iOS音频进度条adaptive修复的iPad横竖屏主播放器、居中弹出面板、原生拖动、关闭和冷恢复；本轮未新增产品代码。",
+  "evidenceRoot": "/private/tmp/fbooks-audio-adaptive-ipad-20261201",
+  "device": {
+    "udid": "2529D302-E8C5-42BB-94AD-299C8EC39FBE",
+    "type": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-12GB",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+    "ownedNew": true
+  },
+  "package": {
+    "mode": "Debug",
+    "entry": "lib/main.dart",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "path": "/private/tmp/fbooks-audio-adaptive-ipad-20261201/FbooksAudioAdaptiveIPad.app",
+    "noObserverOrProviderOverride": true,
+    "product501InputsExactWithPrior5400Baseline": true,
+    "hostAppDelegateRestored": true
+  },
+  "verificationPlan": {
+    "unit": "产品输入与此前5400全量及静态基线精确，本轮仅补真实原生交互证据，不新增镜像测试或重复全量",
+    "realContract": "新建自有iPad，正式本地文件选择器导入同MP3；竖屏/横屏各一次原生连续滑柄触摸，SQLite/AudioLocator保存与新PID恢复；居中弹出面板关闭",
+    "notExecuted": [
+      "真实iPad硬件、VoiceOver原生增减/听辨、耳机/来电",
+      "本轮桌面人工复验、其他系统/编码",
+      "坏MP3拒绝流程本轮不重复，沿用iPhone12候选契约；不称本轮也覆盖",
+      "Documents原始源单独回拷字节验证，已保存本地源与托管文件SHA证据"
+    ]
+  },
+  "contracts": {
+    "product501InputsExactWithPrior5400Baseline": true,
+    "formalMainDebugNoObserver": true,
+    "contract": {
+      "firstSeekMs": 5159,
+      "secondSeekMs": 8595,
+      "oldPID": 78452,
+      "newPID": 78853,
+      "coldAll12TablesExact": true,
+      "nativeAdjustableAndCloseReopen": true
+    },
+    "nativeStages": [
+      {
+        "phase": "04-portrait-player",
+        "nativeNodes": 21,
+        "adjustable": 1,
+        "viewport": [
+          834.0,
+          1210.0
+        ]
+      },
+      {
+        "phase": "05-portrait-drag",
+        "nativeNodes": 21,
+        "adjustable": 1,
+        "viewport": [
+          834.0,
+          1210.0
+        ]
+      },
+      {
+        "phase": "06-landscape-player",
+        "nativeNodes": 21,
+        "adjustable": 1,
+        "viewport": [
+          1210.0,
+          834.0
+        ]
+      },
+      {
+        "phase": "07-landscape-drag",
+        "nativeNodes": 21,
+        "adjustable": 1,
+        "viewport": [
+          1210.0,
+          834.0
+        ]
+      },
+      {
+        "phase": "08-library",
+        "nativeNodes": 28,
+        "adjustable": 0,
+        "viewport": [
+          1210.0,
+          834.0
+        ]
+      },
+      {
+        "phase": "09-cold-library",
+        "nativeNodes": 28,
+        "adjustable": 0,
+        "viewport": [
+          1210.0,
+          834.0
+        ]
+      },
+      {
+        "phase": "09-cold-player",
+        "nativeNodes": 21,
+        "adjustable": 1,
+        "viewport": [
+          1210.0,
+          834.0
+        ]
+      },
+      {
+        "phase": "11-landscape-modal",
+        "nativeNodes": 17,
+        "adjustable": 1,
+        "viewport": [
+          1210.0,
+          834.0
+        ]
+      },
+      {
+        "phase": "13-portrait-stable",
+        "nativeNodes": 21,
+        "adjustable": 1,
+        "viewport": [
+          834.0,
+          1210.0
+        ]
+      }
+    ],
+    "sourceFixtureSHA256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765",
+    "managedSHA256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765",
+    "sourceFilesOnDeviceByteReadback": "未单独归档Documents源副本；本地源与导入后托管资产SHA精确，不声称源目录回拷证明",
+    "hostRestored": true,
+    "orientationRestoredWithStableContent": true,
+    "visualReviewed": [
+      "05-portrait-drag",
+      "07-landscape-drag",
+      "11-landscape-modal"
+    ],
+    "imagePolicy": "保留原PNG，最大1280×1600 WebP82，3幅优化图进入模型；原始/优化尺寸字节见各image-metrics"
+  },
+  "visualAssessment": "查看3幅优化OS图：834×1210竖屏、1210×834横屏和横屏640pt居中模态，滑块/时钟/按钮可见且无裁切；仅当前字号/单音轨样本。",
+  "retainedFailures": {
+    "normalImportReadyGuard": "初轮误将普通本地导入当作系统来件自动打开；5秒等待播放器按钮失败，未发依赖输入。代码_runImport仅显示汇总并留书库；真实卡片打开后继续，未重复导入。",
+    "orientationTransient": "恢复方向即时App根为竖屏、子树仍旧横屏；原即时快照保留，之后固定5秒内只读核slider右界<=834并新存稳定竖屏，不重发旋转。",
+    "classification": "量具就绪假设/方向瞬态，未发现新增产品失败；原失败保留，不延长截止"
+  },
+  "cleanup": {
+    "orientationRestored": "PORTRAIT",
+    "contentBoundsStable": true,
+    "driverSettingsRestored": true,
+    "appUninstalled": true,
+    "sessionDeleted": true,
+    "lastAppPID": 78853,
+    "ownDriverSIGINT": 76846,
+    "simulatorShutdownPending": false,
+    "noFrameworkOrDispatcherErrors": true,
+    "ownedSimulatorShutdownAndDeleted": true,
+    "wdaTerminalExitCode": 73,
+    "wdaExitReason": "本轮主动SIGINT结束XCTest，不计为XCTest套件通过",
+    "originalBootedIPhone17StillBooted": true,
+    "physicalDevicesNotUsed": true,
+    "XRNotUsed": true
+  },
+  "documentationAndSkillAssessment": "同步backlog/roadmap/architecture与iPhone修复报告补验链接；既有lessons覆盖导入入口区别、守卫及方向稳定验证，无需新增技能或重复经验规则。",
+  "remaining": "真实平板/桌面人工、完整VoiceOver及C组其他条目保持未完成，不把iPad模拟器补验作为C整组完成。"
+}

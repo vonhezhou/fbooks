@@ -1,0 +1,542 @@
+{
+  "date": "2026-12-02",
+  "scope": "iPhone12当前正式main独立Release：独立有声书主轨与文字书配对音轨的系统Files备份导出、卸载后空库恢复、冷启动及实际续播",
+  "status": "passed_scoped_audio_backup_restore_and_native_playback",
+  "notOverallBacklogComplete": true,
+  "verificationPlan": {
+    "unit": "沿用实际备份逻辑/偏好/文件交换及当前新备份界面，直接相关48项通过；不新增镜像规则测试。",
+    "realNative": "真实Files导入TXT/ALPHA、正式TXT有声书入口附加BETA，各真实播放/非默认速率/暂停；系统分享保存ZIP，卸载重装仅ZIP交接，正式预览/合并/新PID与两轨实际续播。",
+    "baseline": "无产品源码修改；当前flutter analyze无问题，相关48项通过及冻结依赖Release构建通过，不重复全量。",
+    "notVerified": "静音样本不验声音听辨、锁屏/耳机/来电/长期后台；Android安装许可、真实iPad、更多编码、分享扩展/AppGroup/发布签名均不计通过。"
+  },
+  "host": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "os": "27.2.1",
+    "bundle": "com.github.vonhezhou.fbooks.backupAudioPhysical20261202",
+    "sourcePID": 3449,
+    "emptyTargetPID": 3473,
+    "coldPID": 3477,
+    "XRNotUsed": true,
+    "systemVolumeNotChanged": true
+  },
+  "sourceFixtures": [
+    {
+      "path": "BACKUP-AUDIO-TEXT.txt",
+      "bytes": 288,
+      "sha256": "33cdb873529fd282a8b6ea2d5b1c3a6c4f227cb10f351de0c6f9bcc0fe49d45e"
+    },
+    {
+      "path": "MEDIA-ALPHA.m4a",
+      "bytes": 84227,
+      "sha256": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5"
+    },
+    {
+      "path": "MEDIA-BETA.m4a",
+      "bytes": 91589,
+      "sha256": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f"
+    }
+  ],
+  "accepted": [
+    "当前源码重新构建，独立身份仅临时Info增加自有Documents可见和显示名/包名/身份，不修改仓库平台工程；正式lib/main.dart和原生业务代码保持。",
+    "正式Files选择TXT及ALPHA新增两书；TXT阅读操作→有声书→导入BETA得到managedAudio附加轨，ALPHA稳定主轨直接关联managedFile。",
+    "ALPHA真实1.5×播放后暂停6570ms，BETA正式选择自动播放后1.25×暂停51863ms；源音轨、audio-clock与独立text-range按仓储真实字段核对，正式结束播放清选择键。",
+    "当前新备份界面原生与优化OS图读回打包开关，系统分享→保存到文件→本轮自有目录实际保存4184字节ZIP。三载荷与三fixture SHA/CRC精确，10导出表编码后与源精确，导出前后12表精确。",
+    "源进程结束并卸载/重装本轮独立包，只复制RESTORE-AUDIO.zip；新容器12表及Flutter偏好空，无Fixtures或Library M4A；不从失败复制推断空库。",
+    "正式预览2书/3文件/0缺失，合并新增2保留0；两完整音轨行（ID/asset_id/修订/时钟/速率）和两个完整locator保持。11表精确；三托管资产ID保持、路径迁移，额外两行仅为旧可读主路径来源提示。",
+    "三恢复载荷独立SHA精确且无.part；3473结束状态1→3477冷库12表精确。正式书卡读回ALPHA6570ms/1.5×暂停；实际继续播放→暂停12642ms，BETA整行保持。",
+    "TXT正式有声书列表读回BETA51秒；正式选择后实际续播→暂停54336ms/1.25×，ALPHA当前时钟/速率及TXT完整locator/比例保持。不是仅用暂停getter推断实际续播。",
+    "正式结束播放并只读核实际audio-playback.last-track键清除；最终三托管SHA/源fixture保持。新包/会话/自有驱动均清理，原5应用元数据保持，VoiceOver关闭且原18pt包保留。"
+  ],
+  "export": {
+    "sourcePID": 3449,
+    "savedArchiveName": "fbooks-backup-2026-12-02T10-48-59.628296Z.zip",
+    "bytes": 4184,
+    "sha256": "93092e415f937f69a926998c9308fbbfaed7ee0f72dcf879ffe980ca34c35842",
+    "payloads": 3,
+    "allFixturePayloadSHAAndCRCExact": true,
+    "export10TablesExactAfterEncoding": 10,
+    "source12TablesExact": true,
+    "twoPublications": true,
+    "twoAudioTracks": [
+      {
+        "id": "09c81e7a-de07-47f5-be8a-5a0e9f78fdbe:primary-audio",
+        "asset_id": "06d11db0-ba53-4c2e-82d0-cc791f4dfde7",
+        "publication_id": "09c81e7a-de07-47f5-be8a-5a0e9f78fdbe",
+        "title": "MEDIA-ALPHA",
+        "source_location": "file:///private/var/mobile/Containers/Data/Application/B33DF21C-2A04-4A35-A552-1FECDCB89151/tmp/MEDIA-ALPHA.m4a",
+        "revision": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5",
+        "sort_index": -1,
+        "duration_ms": 479950,
+        "position_ms": 6570,
+        "rate": 1.5,
+        "created_at": 1796206549,
+        "updated_at": 1796208298
+      },
+      {
+        "id": "077025e1-5e88-47de-b1fa-4e59fbb4f70c",
+        "asset_id": "077025e1-5e88-47de-b1fa-4e59fbb4f70c",
+        "publication_id": "ed040299-b13b-4be8-93b4-0c8297d5c893",
+        "title": "MEDIA-BETA",
+        "source_location": "file:///private/var/mobile/Containers/Data/Application/B33DF21C-2A04-4A35-A552-1FECDCB89151/tmp/MEDIA-BETA.m4a",
+        "revision": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f",
+        "sort_index": 0,
+        "duration_ms": 479954,
+        "position_ms": 51863,
+        "rate": 1.25,
+        "created_at": 1796206900,
+        "updated_at": 1796208394
+      }
+    ],
+    "readingProgresses": [
+      {
+        "publication_id": "09c81e7a-de07-47f5-be8a-5a0e9f78fdbe",
+        "locator_type": "audio-clock",
+        "locator_value": "{\"track\":\"09c81e7a-de07-47f5-be8a-5a0e9f78fdbe:primary-audio\",\"revision\":\"0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5\",\"positionMs\":6570}",
+        "progression": 0.013688925929784353,
+        "updated_at": 1796208298
+      },
+      {
+        "publication_id": "ed040299-b13b-4be8-93b4-0c8297d5c893",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"213-71699ae-5a72166\",\"start\":0,\"end\":0}",
+        "progression": 1.0,
+        "updated_at": 1796206838
+      }
+    ],
+    "rawPreferenceKeys": [],
+    "actualAudioSelectionKeyAbsent": true,
+    "method": "真实系统分享→Files保存到新包目录，非仅分享回调"
+  },
+  "emptyTarget": {
+    "sourcePID": 3449,
+    "targetPID": 3473,
+    "oldProcessState1": true,
+    "uninstallThenReinstall": true,
+    "onlyZipCopied": true,
+    "archiveSHAExact": true,
+    "all12TablesEmpty": true,
+    "noSourceFixturesInDocuments": true,
+    "noM4AInLibrary": true,
+    "flutterPreferencesEmpty": true
+  },
+  "restoredData": {
+    "same11Tables": [
+      "stored_audio_tracks",
+      "stored_backup_restores",
+      "stored_book_collections",
+      "stored_collection_publications",
+      "stored_library_sources",
+      "stored_publications",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks",
+      "stored_reading_progresses",
+      "stored_reading_sessions",
+      "stored_reading_statistics_states"
+    ],
+    "twoTrackRowsIncludingRatePositionRevisionAssetIDExact": true,
+    "textAndAudioFullLocatorsExact": true,
+    "managedAssetsRebasedWithIDsPreserved": [
+      {
+        "id": "acd797ec-72fe-47f2-aa0b-001aee059c24",
+        "kind": "managedFile",
+        "old": "file:///var/mobile/Containers/Data/Application/B33DF21C-2A04-4A35-A552-1FECDCB89151/Library/Application%20Support/fbooks/library/acd797ec-72fe-47f2-aa0b-001aee059c24.txt",
+        "new": "file:///var/mobile/Containers/Data/Application/1B0B6F20-5545-4834-B1E4-F86A830B375D/Library/Application%20Support/fbooks/backup-restores/63032ea4-46e2-470a-b423-edf46d5cb451/library/b3b4c806-4bc4-4bd6-9da3-348f1d018fe5/acd797ec-72fe-47f2-aa0b-001aee059c24.txt"
+      },
+      {
+        "id": "06d11db0-ba53-4c2e-82d0-cc791f4dfde7",
+        "kind": "managedFile",
+        "old": "file:///var/mobile/Containers/Data/Application/B33DF21C-2A04-4A35-A552-1FECDCB89151/Library/Application%20Support/fbooks/library/06d11db0-ba53-4c2e-82d0-cc791f4dfde7.m4a",
+        "new": "file:///var/mobile/Containers/Data/Application/1B0B6F20-5545-4834-B1E4-F86A830B375D/Library/Application%20Support/fbooks/backup-restores/63032ea4-46e2-470a-b423-edf46d5cb451/library/c9d1b259-6fbb-453c-9d00-49bdf0930f75/06d11db0-ba53-4c2e-82d0-cc791f4dfde7.m4a"
+      },
+      {
+        "id": "077025e1-5e88-47de-b1fa-4e59fbb4f70c",
+        "kind": "managedAudio",
+        "old": "file:///var/mobile/Containers/Data/Application/B33DF21C-2A04-4A35-A552-1FECDCB89151/Library/Application%20Support/fbooks/library/077025e1-5e88-47de-b1fa-4e59fbb4f70c.m4a",
+        "new": "file:///var/mobile/Containers/Data/Application/1B0B6F20-5545-4834-B1E4-F86A830B375D/Library/Application%20Support/fbooks/backup-restores/63032ea4-46e2-470a-b423-edf46d5cb451/library/34a61181-89c2-437f-8560-f586048b2efb/077025e1-5e88-47de-b1fa-4e59fbb4f70c.m4a"
+      }
+    ],
+    "restoredAssetCount": 7,
+    "sourceAssetCount": 5,
+    "threePayloadsExact": [
+      {
+        "fixture": "BACKUP-AUDIO-TEXT.txt",
+        "sha256": "33cdb873529fd282a8b6ea2d5b1c3a6c4f227cb10f351de0c6f9bcc0fe49d45e",
+        "bytes": 288,
+        "restoredPath": "37-restored-Library/Application Support/fbooks/backup-restores/63032ea4-46e2-470a-b423-edf46d5cb451/library/b3b4c806-4bc4-4bd6-9da3-348f1d018fe5/acd797ec-72fe-47f2-aa0b-001aee059c24.txt"
+      },
+      {
+        "fixture": "MEDIA-ALPHA.m4a",
+        "sha256": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5",
+        "bytes": 84227,
+        "restoredPath": "37-restored-Library/Application Support/fbooks/backup-restores/63032ea4-46e2-470a-b423-edf46d5cb451/library/c9d1b259-6fbb-453c-9d00-49bdf0930f75/06d11db0-ba53-4c2e-82d0-cc791f4dfde7.m4a"
+      },
+      {
+        "fixture": "MEDIA-BETA.m4a",
+        "sha256": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f",
+        "bytes": 91589,
+        "restoredPath": "37-restored-Library/Application Support/fbooks/backup-restores/63032ea4-46e2-470a-b423-edf46d5cb451/library/34a61181-89c2-437f-8560-f586048b2efb/077025e1-5e88-47de-b1fa-4e59fbb4f70c.m4a"
+      }
+    ],
+    "noPartFiles": true,
+    "audioSelectionNotRestoredOrAutoStarted": true,
+    "restorePolicy": "资产路径合法重定位；不将资产整表称为精确相同。",
+    "onlyExtraAssetsAreTwoOldReadablePathSourceHints": [
+      {
+        "id": "63a7ed42-705e-4595-ace1-5c4060e1d8b6",
+        "publication_id": "ed040299-b13b-4be8-93b4-0c8297d5c893",
+        "kind": "importedSource",
+        "location": "file:///var/mobile/Containers/Data/Application/B33DF21C-2A04-4A35-A552-1FECDCB89151/Library/Application%20Support/fbooks/library/acd797ec-72fe-47f2-aa0b-001aee059c24.txt",
+        "media_type": "text/plain",
+        "created_at": 1796206501
+      },
+      {
+        "id": "f496cb5a-dc2f-49e4-894c-69777d19b681",
+        "publication_id": "09c81e7a-de07-47f5-be8a-5a0e9f78fdbe",
+        "kind": "importedSource",
+        "location": "file:///var/mobile/Containers/Data/Application/B33DF21C-2A04-4A35-A552-1FECDCB89151/Library/Application%20Support/fbooks/library/06d11db0-ba53-4c2e-82d0-cc791f4dfde7.m4a",
+        "media_type": "audio/mp4",
+        "created_at": 1796206501
+      }
+    ]
+  },
+  "coldLibrary": {
+    "oldPID": 3473,
+    "newPID": 3477,
+    "oldState1": true,
+    "all12TablesExact": true
+  },
+  "alphaActualResume": {
+    "beforeMs": 6570,
+    "afterMs": 12642,
+    "rate": 1.5,
+    "actualNativePlayThenPause": true,
+    "otherTrackRowExact": true
+  },
+  "betaActualResume": {
+    "beforeMs": 51863,
+    "afterMs": 54336,
+    "rate": 1.25,
+    "actualNativeSelectionAutoPlayThenPause": true,
+    "alphaCheckpointAndRatePreserved": true,
+    "textFullLocatorAndProgressionPreserved": true
+  },
+  "formalStop": {
+    "singleFormalStop": true,
+    "audioSelectionKeyAbsentAfterReadOnlyObservation": true,
+    "observations": [
+      {
+        "file": "43-selection-probe-0.plist",
+        "selectionPresent": true
+      },
+      {
+        "file": "43-selection-probe-1.plist",
+        "selectionPresent": true
+      },
+      {
+        "file": "43-selection-probe-2.plist",
+        "selectionPresent": true
+      },
+      {
+        "file": "43-selection-probe-3.plist",
+        "selectionPresent": true
+      },
+      {
+        "file": "43-selection-probe-4.plist",
+        "selectionPresent": false
+      }
+    ]
+  },
+  "provenance": {
+    "frozenSourceFiles": 956,
+    "currentLibraryAndVendorFilesExact": 505,
+    "signedAppFilesExact": 160,
+    "sixUnsignedExecutablePayloadsExactAfterLinkeditVMSizeNormalization": [
+      {
+        "path": "Runner",
+        "canonicalUnsignedPayloadSHA256": "3e2d55c02c9a806af1e51cd11110ac80418354065f09b4ef89ecbdc126ad081f",
+        "signatureAllocationHeaderBeforeAfter": [
+          [
+            {
+              "sliceOffset": 0,
+              "fieldOffset": 4272,
+              "__LINKEDIT.vmsize": 2260992
+            }
+          ],
+          [
+            {
+              "sliceOffset": 0,
+              "fieldOffset": 4272,
+              "__LINKEDIT.vmsize": 2310144
+            }
+          ]
+        ]
+      },
+      {
+        "path": "Frameworks/App.framework/App",
+        "canonicalUnsignedPayloadSHA256": "7b78e0bf273377545a7673d469bc495e84ffcf6548567bbc405e9a8b9cd64a54",
+        "signatureAllocationHeaderBeforeAfter": [
+          [
+            {
+              "sliceOffset": 16384,
+              "fieldOffset": 17176,
+              "__LINKEDIT.vmsize": 180224
+            }
+          ],
+          [
+            {
+              "sliceOffset": 16384,
+              "fieldOffset": 17176,
+              "__LINKEDIT.vmsize": 196608
+            }
+          ]
+        ]
+      },
+      {
+        "path": "Frameworks/Flutter.framework/Flutter",
+        "canonicalUnsignedPayloadSHA256": "157550134da95d247a250cfe1018b849d3f07e43ffce8e140d4471161cddd4db",
+        "signatureAllocationHeaderBeforeAfter": [
+          [
+            {
+              "sliceOffset": 0,
+              "fieldOffset": 3720,
+              "__LINKEDIT.vmsize": 229376
+            }
+          ],
+          [
+            {
+              "sliceOffset": 0,
+              "fieldOffset": 3720,
+              "__LINKEDIT.vmsize": 245760
+            }
+          ]
+        ]
+      },
+      {
+        "path": "Frameworks/CSQLite.framework/CSQLite",
+        "canonicalUnsignedPayloadSHA256": "b2bfc376ab32e46dc7f55d7213986e09de8cfe26a49a1d25f7e98993a1d5d65c",
+        "signatureAllocationHeaderBeforeAfter": [
+          [
+            {
+              "sliceOffset": 0,
+              "fieldOffset": 1080,
+              "__LINKEDIT.vmsize": 114688
+            }
+          ],
+          [
+            {
+              "sliceOffset": 0,
+              "fieldOffset": 1080,
+              "__LINKEDIT.vmsize": 131072
+            }
+          ]
+        ]
+      },
+      {
+        "path": "Frameworks/PDFium.framework/PDFium",
+        "canonicalUnsignedPayloadSHA256": "f5d31b5cbb3fb71c874ba97fc2c2e6f9fcb893e8d15cde3b21390edf753753e4",
+        "signatureAllocationHeaderBeforeAfter": [
+          [
+            {
+              "sliceOffset": 0,
+              "fieldOffset": 1720,
+              "__LINKEDIT.vmsize": 1358448
+            }
+          ],
+          [
+            {
+              "sliceOffset": 0,
+              "fieldOffset": 1720,
+              "__LINKEDIT.vmsize": 1441792
+            }
+          ]
+        ]
+      },
+      {
+        "path": "Frameworks/objective_c.framework/objective_c",
+        "canonicalUnsignedPayloadSHA256": "5114c32d7d8c17e8c8529725a318e8c86277cee6d5fbd0fda53b7b37dc1e2186",
+        "signatureAllocationHeaderBeforeAfter": [
+          [
+            {
+              "sliceOffset": 16384,
+              "fieldOffset": 19064,
+              "__LINKEDIT.vmsize": 32768
+            }
+          ],
+          [
+            {
+              "sliceOffset": 16384,
+              "fieldOffset": 19064,
+              "__LINKEDIT.vmsize": 49152
+            }
+          ]
+        ]
+      }
+    ],
+    "temporaryInfoChangesOnly": {
+      "UIFileSharingEnabled": {
+        "built": null,
+        "signed": true
+      },
+      "CFBundleName": {
+        "built": "fbooks",
+        "signed": "FbooksBackupAudio"
+      },
+      "CFBundleDisplayName": {
+        "built": "fBooks",
+        "signed": "Fbooks音频备份验收"
+      },
+      "CFBundleIdentifier": {
+        "built": "com.github.vonhezhou.fbooks",
+        "signed": "com.github.vonhezhou.fbooks.backupAudioPhysical20261202"
+      }
+    },
+    "dependencyContract": {
+      "lockSHA256": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914",
+      "packages": 213,
+      "allExternalPackageRootsExact": true,
+      "libraryAndVendorSourceExactExceptThreeGeneratedFormattingFiles": true,
+      "offlineEnforceLockfilePassed": true,
+      "discardedCandidateProcessExitCode": 0,
+      "candidateExitDoesNotConferAcceptance": true
+    },
+    "generatedFormattingContract": [
+      {
+        "path": "lib/l10n/app_localizations.dart",
+        "onlyDartFormatterDifferences": true,
+        "formattedSHA256": "3df1505e81ee747809e38e6cae9a2103e09b44cd9d4e9986aac04b0378eb104a"
+      },
+      {
+        "path": "lib/l10n/app_localizations_en.dart",
+        "onlyDartFormatterDifferences": true,
+        "formattedSHA256": "d1ef7019f134ca4cf6c65a176c6329e0123ccdcd25c764a5dbdea9c12b14509c"
+      },
+      {
+        "path": "lib/l10n/app_localizations_zh.dart",
+        "onlyDartFormatterDifferences": true,
+        "formattedSHA256": "37c30592b91d478229e4e0d7446d172272b65024fb2f7de9b0e0a93b9c9f9133"
+      }
+    ],
+    "noRepositoryPlatformChangesByThisTask": true,
+    "normalizationBoundary": "codesign移除签名后仅__LINKEDIT.vmsize可能保留旧签名分配跨度；明确记录前后值，只将该8字节头字段清零作比较，其余所有字节精确。Runner实测原始仅2字节差异位于该字段。",
+    "noSharedAppGroupEntitlement": "独立通配签名不带AppGroup，启动真实share_queue错误保留；本轮不验收分享扩展或发布签名。"
+  },
+  "cleanup": {
+    "finalThreeManagedPayloadsExact": true,
+    "sourceFixturesExact": true,
+    "noPartFiles": true,
+    "orientationPreserved": true,
+    "driverSettingsRestored": true,
+    "voiceOverStillFalse": true,
+    "formalStopAndSelectionCleared": true,
+    "ownAppState1ThenUninstalled": true,
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "originalPrivateLibraryBytesCompared": false,
+    "voiceOverBaselineBundleRetained": true,
+    "XRNotUsed": true,
+    "AndroidInstallNotRetried": true,
+    "originalFiveRegularAppsMetadataExact": true,
+    "allSixFbooksEntriesMetadataExact": true
+  },
+  "driverTerminal": {
+    "USBExitCode": 0,
+    "WDAExitCode": 75,
+    "meaning": "本轮主动SIGINT结束，不算整套XCTest通过"
+  },
+  "retainedFailures": [
+    {
+      "classification": "构建资格拒收/环境依赖漂移",
+      "detail": "初次Flutter自动pub解析改变archive4.6.0→4.7.1及hosted地址，候选未安装。明确SIGINT中断该候选，包装器exit0仍不计通过。临时快照恢复原锁文件，用原PUB_HOSTED_URL离线enforce-lockfile、213包外部根一致后no-pub重新构建；未改共享依赖或扩大超时。"
+    },
+    {
+      "classification": "量具生成源码字节资格",
+      "detail": "pub生成三份本地化Dart发生格式化差异；临时双副本用同Dart formatter后逐字节一致，其他lib/vendor字节精确。保留首个过严断言失败，不称原始三文件字节相同。"
+    },
+    {
+      "classification": "独立签名验收环境限制",
+      "detail": "当前原生宿主需要AppGroup，通配独立签名未带共享组，真实share_queue启动错误保留并在画面可见，不归为备份失败或发布通过。未点该错误重试/读取原共享队列。新包初次UIFileSharingEnabled缺失，原生Files列表无自有目录；仅临时Info开启并重签/核三个源SHA后接续。"
+    },
+    {
+      "classification": "真实延迟系统提示/量具守卫",
+      "detail": "首次ALPHA打开在输入前被无线数据警告拦住；下一只读探针已无警告，首段许可选择未知，不追认已处理。重装后OS图实际捕获同名新包警告，明确仅限无线局域网后执行恢复。"
+    },
+    {
+      "classification": "量具入口/标签/几何假设",
+      "detail": "导入音轨实际标签为导入音频文件；TXT正文前缀包含书名；BETA未选列表标签含时长。失败后核实际树，仅接续未发送动作，不重复已成功导入/打开。速率语义范围覆盖整行，首元素点击未开菜单；依OS图真实下拉几何接续，非业务回调注入。第一次设置滚动起点落在分享队列横幅，保留未滚动结果；改用横幅上方真实内容。"
+    },
+    {
+      "classification": "量具Mach-O签名假设",
+      "detail": "重签Runner去签名后仍有__LINKEDIT.vmsize的2字节分配跨度差异；保留otool/原副本，显式记录并只规范该8字节头字段，其余字节精确。App.framework为fat arm64切片，首thin假设失败后按真实fat头解析；不称未规范原字节相同。"
+    },
+    {
+      "classification": "即时原生观察边界",
+      "detail": "若干路由/分享/保存/校验即时树仅根或仍忙，均保留；只读等真实目标后再输入，不据旧空树推断产品失败或完整无障碍通过。"
+    },
+    {
+      "classification": "量具应用计数字段错误",
+      "detail": "原元数据相等断言覆盖六条Fbooks记录（5普通应用+1 UI测试Runner），但随后字段按总数必须5计算得到false。原45-cleanup.json保留，47更正独立枚举并复核六条全部相等；不归为应用元数据被改。"
+    }
+  ],
+  "validation": {
+    "backupRelatedTests": 48,
+    "flutterAnalyze": "No issues found",
+    "formalMainReleaseBuild": "51.1s Xcode阶段成功，固定依赖，非性能门槛",
+    "sqliteQuickChecks": 21,
+    "evidenceHashesVerified": 475,
+    "temporaryPythonCompileCount": 45,
+    "noProductSourceChanges": true
+  },
+  "limits": [
+    "两份均为自制静音M4A；文件字节/后端状态/时钟是证据，不算人工听辨或完整编码矩阵。",
+    "原5应用仅bundle/version/url元数据比较，未比较原私有库字节。",
+    "当前新备份界面只补本次iPhone390×844流程/视觉，三尺寸Widget由相关测试覆盖；不扩为桌面/平板真机或全可访问性。",
+    "保留VoiceOver人工基线包，未重新启用VoiceOver；XR不用、Android安装许可未答，不重试。"
+  ],
+  "knowledgeReview": "已将当前新备份界面和两类音轨真实恢复证据同步既有backlog/roadmap/architecture。依赖冻结、目标唯一性、真实时钟/持久化和签名边界可沿用既有规则，无需新增技能；量具错误保留在本轮记录，不扩大产品改动。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-backup-audio-ios-physical-20261202",
+  "cleanupMetadataCountCorrection": {
+    "originalFbooksEntriesMetadataExact": true,
+    "entriesIncludingUITestRunner": 6,
+    "regularApps": 5,
+    "UITestRunnerEntries": [
+      "com.github.vonhezhou.acceptance.fbooks.share.uitests.xctrunner"
+    ],
+    "previousBooleanField": "originalFiveAppMetadataExact:false was computed as len(allFbooksEntries)==5, although the immediately prior equality assertion passed for all six entries. This was a harness counting-field error, not an app metadata change.",
+    "originalRawCleanupPreserved": "45-cleanup.json",
+    "verifiedEntries": {
+      "com.github.vonhezhou.acceptance.fbooks": {
+        "bundleIdentifier": "com.github.vonhezhou.acceptance.fbooks",
+        "version": "1.0.0",
+        "url": "file:///private/var/containers/Bundle/Application/2C93974E-D9A6-4037-BCAB-D824036161AF/Runner.app/"
+      },
+      "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201": {
+        "bundleIdentifier": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+        "version": "1.0.0",
+        "url": "file:///private/var/containers/Bundle/Application/71DE9781-25D2-469E-832F-4DC27EF6949F/FbooksPDFReverse.app/"
+      },
+      "com.github.vonhezhou.acceptance.fbooks.share": {
+        "bundleIdentifier": "com.github.vonhezhou.acceptance.fbooks.share",
+        "version": "1.0.0",
+        "url": "file:///private/var/containers/Bundle/Application/F41F7FD3-3EAD-4411-9450-C16FD79C763E/Runner.app/"
+      },
+      "com.github.vonhezhou.acceptance.fbooks.share.sender": {
+        "bundleIdentifier": "com.github.vonhezhou.acceptance.fbooks.share.sender",
+        "version": null,
+        "url": "file:///private/var/containers/Bundle/Application/A77336C8-0ECA-4B2F-9D07-83D667690A22/ShareSender.app/"
+      },
+      "com.github.vonhezhou.fbooks.flowConversionAcceptance": {
+        "bundleIdentifier": "com.github.vonhezhou.fbooks.flowConversionAcceptance",
+        "version": "1.0.0",
+        "url": "file:///private/var/containers/Bundle/Application/5D042732-7A2B-41DF-B525-3B44857952E1/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01.app/"
+      },
+      "com.github.vonhezhou.acceptance.fbooks.share.uitests.xctrunner": {
+        "bundleIdentifier": "com.github.vonhezhou.acceptance.fbooks.share.uitests.xctrunner",
+        "version": "1.0",
+        "url": "file:///private/var/containers/Bundle/Application/718D37D2-795E-4364-92E7-CFB6C0A97CC1/ShareAcceptanceUITests-Runner.app/"
+      }
+    }
+  }
+}

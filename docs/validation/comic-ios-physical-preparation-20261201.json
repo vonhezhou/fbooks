@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-01",
+  "status": "prepared_waiting_for_device_unlock",
+  "scope": "iPhone12漫画真机前置准备，尚未安装新包或执行功能验收",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "developerMode": "enabled",
+    "paired": true,
+    "locked": "Xcode明确提示Unlock River的iPhone to Continue"
+  },
+  "signedPackage": {
+    "path": "/private/tmp/fbooks-comic-ios-physical-20261201/FbooksComicPhysicalAcceptance.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "profileName": "iOS Team Provisioning Profile: *",
+    "profileApplicationIdentifier": "L7BGRFYW5L.*",
+    "profileSHA256": "b010651dec4a70a93fc06a78b4679d3a83e5850c4e8affbeced17ea2e28cda69",
+    "team": "L7BGRFYW5L",
+    "shareExtensionRemoved": true,
+    "independentKeychainGroup": true,
+    "codesignDeepStrictVerified": true
+  },
+  "isolation": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "shareExtension": "built but removed from deployment",
+    "appGroup": null,
+    "team": "L7BGRFYW5L",
+    "entry": "lib/main.dart",
+    "temporaryOnly": true,
+    "shareQueue": "temporary native private ApplicationSupport empty queue",
+    "signing": "existing wildcard development profile, no new account/AppID"
+  },
+  "sourceInputs": {
+    "count": 501,
+    "allCurrentHashesMatch": true,
+    "nativeProductFilesChanged": false,
+    "temporaryHostOnly": true,
+    "manifest": "/private/tmp/fbooks-comic-ios-physical-20261201/product-inputs.json"
+  },
+  "packageManifest": {
+    "path": "/private/tmp/fbooks-comic-ios-physical-20261201/app-manifest.json",
+    "files": 160,
+    "codesign": "--verify --deep --strict passed"
+  },
+  "verificationPlan": {
+    "current": "Release编译、现有通配描述文件/证书匹配、独立bundle/钥匙串组及完整签名检查",
+    "next": "解锁后新包安装，自制CBZ实际触摸、RTL双页、纵向与进度新进程恢复",
+    "notClaimed": "真机功能/性能/分享或原库字节对比尚未执行，不重跑已有全量测试"
+  },
+  "failuresRetained": [
+    {
+      "category": "临时SwiftPM生成物缺失",
+      "logs": [
+        "build.log"
+      ],
+      "resolution": "复用当前已生成SwiftPM装配，未升级依赖"
+    },
+    {
+      "category": "临时本地包路径及锁文件限制",
+      "logs": [
+        "pub-offline.log",
+        "pub-offline-with-paths.log"
+      ],
+      "resolution": "补third_party链接；enforce-lockfile提示203依赖变化后未放宽锁定，恢复原已解析配置并--no-pub构建"
+    },
+    {
+      "category": "22团队无账号/新AppID描述文件",
+      "logs": [
+        "build-with-generated-spm.log"
+      ],
+      "resolution": "已有L7通配开发描述文件包含目标设备与现有证书，无签名构建后签独立副本，未注册新资源"
+    },
+    {
+      "category": "WDA RemoteXPC环境不可用",
+      "logs": [
+        "driver-session.json",
+        "device-tunnel.log"
+      ],
+      "resolution": "sudo-n需密码，未索取密码；改走Xcode test-without-building"
+    },
+    {
+      "category": "设备锁定，等待用户动作",
+      "logs": [
+        "wda-xcode.log"
+      ],
+      "resolution": "原XCTest仍等待，已请求用户解锁并保持亮屏，未终止/重启"
+    },
+    {
+      "category": "归档脚本编码问题，已修正",
+      "resolution": "首个系统Python归档因缺UTF-8声明在写文件前失败；补声明并用bundled Python接续，链接写入后再核文件实际存在"
+    }
+  ],
+  "liveHandles": {
+    "xcodeTestExecSession": 99861,
+    "xcodePID": 5680,
+    "appiumExecSession": 57851,
+    "appiumPort": 18512,
+    "state": "XCTest待设备解锁；Appium服务运行，无成功自动化会话"
+  },
+  "evidenceRoot": "/private/tmp/fbooks-comic-ios-physical-20261201",
+  "existingApps": "只读清单位于前轮证据目录ios-apps-before.json；未启动/修改已有Fbooks应用",
+  "limitations": "临时宿主分享队列为本包私有空目录，部署副本移除分享扩展；仅漫画专项，不作为分享功能验收或发布产物",
+  "documentationAndSkillAssessment": "清单与路线图明确仅前置准备；无产品代码修改，无需新技能，不提交/推送",
+  "followUp": {
+    "date": "2026-12-01",
+    "status": "completed_controlled_functional_acceptance_and_cleanup",
+    "report": "comic-layout-ios-physical-20261201.json",
+    "detail": "原等待中的XCTest在实际解锁后接续；已安装独立包并完成漫画专项，包/会话/自有进程均清理。原status/liveHandles保留为前置阶段历史快照，不表示当前仍在等待。",
+    "cleanup": "/private/tmp/fbooks-comic-ios-physical-20261201/cleanup.json"
+  }
+}

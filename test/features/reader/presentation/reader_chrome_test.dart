@@ -244,6 +244,53 @@ void main() {
     );
   }
 
+  testWidgets(
+    'selection menu down stays consumed after the action clears selection',
+    (tester) async {
+      var selected = true;
+      var turns = 0;
+      var controls = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ReaderTapRegion(
+            onTap: () => controls++,
+            onPrevious: () => turns++,
+            child: StatefulBuilder(
+              builder: (context, setState) => Listener(
+                behavior: HitTestBehavior.translucent,
+                onPointerDown: (_) {
+                  if (selected) ReaderTapRegion.consumePointerDown(context);
+                },
+                child: selected
+                    ? Align(
+                        alignment: Alignment.centerLeft,
+                        child: SizedBox(
+                          width: 180,
+                          height: 80,
+                          child: TextButton(
+                            key: const Key('selection-save'),
+                            onPressed: () => setState(() => selected = false),
+                            child: const Text('Save highlight'),
+                          ),
+                        ),
+                      )
+                    : const SizedBox.expand(),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const Key('selection-save')));
+      await tester.pump(kDoubleTapTimeout);
+      expect(selected, isFalse);
+      expect(turns, 0);
+      expect(controls, 0);
+      await tester.tapAt(const Offset(100, 300));
+      await tester.pump(kDoubleTapTimeout);
+      expect(turns, 1);
+    },
+  );
+
   testWidgets('selection consumption cancels a pending single tap', (
     tester,
   ) async {

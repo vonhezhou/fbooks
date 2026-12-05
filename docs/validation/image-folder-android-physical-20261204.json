@@ -1,0 +1,379 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_android_image_folder_and_repair_acceptance",
+  "device": {
+    "model": "23117RK66C",
+    "Android": 16,
+    "API": 36,
+    "bundle": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "formalMain": true,
+    "debug": true,
+    "XRUsed": false
+  },
+  "evidenceRoot": "/private/tmp/fbooks-images-android-physical-20261204",
+  "repairFixEvidenceRoot": "/private/tmp/fbooks-image-repair-fix-20261204",
+  "provenance": {
+    "initialNativeFixAPK_SHA256": "aa5da3da65e298a112d6fa7a68bbecf02a533a289a49c78dd948d0cb5a816aa9",
+    "currentRepairAPK_SHA256": "82095c2e32750c4e5c23d7b86bcfc6bc8bc5f20f2aa5d173d58efe8ea8eb85a3",
+    "currentAPKBytes": 133244445,
+    "installedAPKFullSHA256Exact": true,
+    "currentProductInputs": 548,
+    "nativeInputs": 15,
+    "inPlaceUpdate": {
+      "exitCode": 0,
+      "stdout": "Performing Streamed Install\nSuccess\n",
+      "stderr": "",
+      "startedAt": 1796381816.928113,
+      "endedAt": 1796381821.609558,
+      "singleObservedAttempt": true,
+      "ordinaryConfirmations": 0,
+      "observerStoppedReason": null,
+      "securitySettingsChanged": false
+    },
+    "originalNativeFix": "document-folder-android-physical-20261204.json"
+  },
+  "fixtures": {
+    ".hidden.png": {
+      "bytes": 836,
+      "sha256": "8f3005764b3bac4b4fc8879abca8ed4bc64c6e0a8850591f31bc14a84108979e"
+    },
+    "README.txt": {
+      "bytes": 51,
+      "sha256": "47707157df49392932478b08d259d2e57b1500bb9671922652b1608443e3282f"
+    },
+    "1.png": {
+      "bytes": 840,
+      "sha256": "613f6ccf4e86cabb5edf6f0f5bcd0072e81547d0dfce249a99b39e197c9071e8"
+    },
+    "Chapter 1/10.png": {
+      "bytes": 840,
+      "sha256": "507d485168865271b3764ec7367268dd9cb9172ad9b682d0d025c432eee91656"
+    },
+    "Chapter 1/2.png": {
+      "bytes": 839,
+      "sha256": "d3c5cff5b71e65089f2b803426025c61859f2b7071dfeef8a6228b896d041cd6"
+    },
+    "__MACOSX/ignored.png": {
+      "bytes": 836,
+      "sha256": "d4fcaa5bc6c468cc39acc34995e4adc40822499103c0bb0db0dd1cbc233cbb5f"
+    }
+  },
+  "existingFeatureAcceptanceBeforeNewRepairUI": {
+    "formalSAFTreeImport": {
+      "publicationCountAfterImport": 3,
+      "onlyOneImagePublication": true,
+      "sourceFilesLeftUnchangedOnImport": true
+    },
+    "managedCBZ": {
+      "publicationID": "87d708bc-32c6-4faf-9d59-ee553b86b286",
+      "managedSHA256": "58d780ad13b937f1f8387e2e92b177df661fe8472b9b5cd1e533441e85840b0b",
+      "zipCRC": "ok",
+      "orderedPageFingerprints": [
+        [
+          "1.png",
+          840,
+          "613f6ccf4e86cabb5edf6f0f5bcd0072e81547d0dfce249a99b39e197c9071e8"
+        ],
+        [
+          "Chapter 1/2.png",
+          839,
+          "d3c5cff5b71e65089f2b803426025c61859f2b7071dfeef8a6228b896d041cd6"
+        ],
+        [
+          "Chapter 1/10.png",
+          840,
+          "507d485168865271b3764ec7367268dd9cb9172ad9b682d0d025c432eee91656"
+        ]
+      ],
+      "independentContentIdentity": "791441c40f94a5df6261f45191845a07f0e9ffca3898a8bc532eb19e23eed1b4",
+      "hiddenMACOSXAndTextExcluded": true
+    },
+    "secondPage": {
+      "realNativeNext": "21-image-next-page-input.json",
+      "savedComicFingerprint": {
+        "publication_id": "87d708bc-32c6-4faf-9d59-ee553b86b286",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"ae5e9d32823037fe0ae262a1e0b9a34a5e4ab77c366aa0306d601b8859bdb4af\",\"fingerprint\":\"zip-crc32-v1:3374799907:839\"}",
+        "progression": 0.6666666666666666,
+        "updated_at": 1796381116
+      },
+      "redPage2Visual": "24-image-second.jpg"
+    },
+    "repeat": {
+      "samePublicationID": true,
+      "fullComicFingerprintProgressExact": true,
+      "all12TablesExact": true,
+      "labels": [
+        "书库",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "FbooksImages20261204\n67%",
+        "书籍操作",
+        "HTML SAF Acceptance\n100%",
+        "书籍操作",
+        "SAF Markdown Acceptance\n100%",
+        "已添加 0 项，1 项已在书库中，0 项不受支持。",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个"
+      ]
+    },
+    "emptyFolderFailure": {
+      "emptyOwnedSubdirectoryRejected": true,
+      "all12TablesExact": true,
+      "original3BooksAndFullProgressPreserved": true,
+      "labels": [
+        "书库",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "FbooksImages20261204\n67%",
+        "书籍操作",
+        "HTML SAF Acceptance\n100%",
+        "书籍操作",
+        "SAF Markdown Acceptance\n100%",
+        "无法添加出版物：FormatException: The folder contains no supported images",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个"
+      ],
+      "initialPushOmittedEmptyDirectory": true,
+      "emptyDirectoryExplicitlyPreparedAndTreeRequeried": true
+    },
+    "treeCancel": {
+      "treeCancelConfirmed": true,
+      "all12TablesExact": true,
+      "threeBooksAndComicFingerprintProgressPreserved": true,
+      "navigationBackSteps": 4
+    },
+    "sourceDeletionAndColdRestore": {
+      "oldPID": "5214",
+      "newPID": "8318",
+      "all12TablesExactBeforeReopen": true,
+      "allThreeFullProgressRowsExact": true,
+      "managedSHA256Exact": true,
+      "allSourceFilesAbsent": true,
+      "bodyVisualPending": false,
+      "secondPage2of3Visible": "58-cold-image-reader.xml",
+      "redSecondPageVisuallyConfirmed": "59-cold-image-reader.jpg"
+    }
+  },
+  "repairGap": {
+    "actualRepairOnlyFilePicker": true,
+    "nativeTree": "65-original-repair-picker.xml",
+    "noImageFolderReselectionOption": true,
+    "cancelAll12TablesExact": true,
+    "noReplacementSelected": true,
+    "productFixPending": true
+  },
+  "fix": {
+    "file": "lib/features/library/presentation/publication_details_page.dart",
+    "behavior": "对具有importedSource/fbooks-image-folder身份的漫画，在正式修复入口提供图片文件夹与本地文件两种选择；取消不启动系统选择器。普通CBZ、Markdown和HTML沿用既有路径",
+    "noNewDependencyOrLocalization": true,
+    "actualPhoneLayout": "94-repair-choice.jpg",
+    "layoutMetadata": {
+      "94-repair-choice.png": {
+        "bytes": 374446,
+        "dimensions": "/private/tmp/fbooks-images-android-physical-20261204/94-repair-choice.png\n  pixelWidth: 1080\n  pixelHeight: 2400\n"
+      },
+      "94-repair-choice.jpg": {
+        "bytes": 69940,
+        "dimensions": "/private/tmp/fbooks-images-android-physical-20261204/94-repair-choice.jpg\n  pixelWidth: 630\n  pixelHeight: 1400\n"
+      }
+    },
+    "testFile": "test/features/library/presentation/image_folder_repair_picker_test.dart"
+  },
+  "repairNativeAcceptance": {
+    "inPlaceUpdateAndVisibleChoice": {
+      "installedAPK_SHA256Exact": true,
+      "all12TablesPreservedAcrossInPlaceUpdate": true,
+      "threeBooksPreserved": true,
+      "sourceChoiceNativeLabels": [
+        "修复本地文件",
+        "关闭",
+        "导入图片文件夹",
+        "本地文件",
+        "取消",
+        "关闭"
+      ],
+      "firstImmediateForegroundGuardRefusedBeforeInput": true
+    },
+    "sourceChoiceCancel": {
+      "all12TablesExact": true,
+      "noExternalPickerOpened": true
+    },
+    "fileRoutePreservedAndCancel": {
+      "oldFilePickerRoutePreserved": true,
+      "realOEMFilePickerOpened": true,
+      "noReplacementSelected": true,
+      "cancelAll12TablesExact": true,
+      "initialCancelBoundsMovedDuringPickerAnimation": true,
+      "firstCancelDidNotExitPicker": true,
+      "laterStableBoundsCancelReturnedToApp": true
+    },
+    "emptyFolderRepairFailureProtectsOldData": {
+      "actualLabels": [
+        "书库",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "FbooksImages20261204\n67%",
+        "书籍操作",
+        "HTML SAF Acceptance\n100%",
+        "书籍操作",
+        "SAF Markdown Acceptance\n100%",
+        "无法修复本地文件：FormatException: The folder contains no supported images",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个"
+      ],
+      "failedBeforeReplacementCommit": true,
+      "all12TablesExact": true,
+      "oldManagedCBZ_SHA256Exact": true,
+      "allThreeBooksAndFullProgressPreserved": true
+    },
+    "missingManagedCBZFixturePreparation": {
+      "fixturePreparationOnly": true,
+      "onlyOwnArchivedManagedPath": "files/fbooks/library/efe045d1-ab49-45bc-aba6-0a9063ca13b3.cbz",
+      "SHA256": "58d780ad13b937f1f8387e2e92b177df661fe8472b9b5cd1e533441e85840b0b",
+      "archive": "91-empty-repair-rejected.tar"
+    },
+    "formalDirectoryRepair": {
+      "samePublicationID": true,
+      "sameIndependentContentIdentity": true,
+      "allThreeFullProgressRowsExact": true,
+      "orderedThreePagesAndSHAExact": true,
+      "zipCRC": "ok",
+      "newManagedSHA256": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85",
+      "changedTables": [
+        "stored_publications",
+        "stored_publication_assets"
+      ],
+      "actualSuccessLabels": [
+        "书库",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "FbooksImages20261204\n67%",
+        "书籍操作",
+        "HTML SAF Acceptance\n100%",
+        "书籍操作",
+        "SAF Markdown Acceptance\n100%",
+        "“FbooksImages20261204”已使用所选文件。",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个"
+      ]
+    },
+    "repairedSourceDeletionAndColdRestore": {
+      "oldPID": "13507",
+      "newPID": "21282",
+      "PIDAndUIDProvenByOwnActivityManagerEvents": true,
+      "sourceAbsent": true,
+      "all12TablesExactBeforeReopen": true,
+      "allThreeFullProgressRowsExact": true,
+      "repairedManagedSHA256Exact": true,
+      "actualPage2of3Visible": true,
+      "redSecondPageVisuallyConfirmed": "110-repaired-cold-reader.jpg",
+      "initial15sVisibleControlsGuardFailed": true,
+      "allOriginal34TreesEmptyWhileControlsHidden": true,
+      "sameReaderNoRestartThenNativeTapRevealedCorrectPage2": true
+    }
+  },
+  "verification": {
+    "redRegression": "旧实现3个新分流/取消用例失败，普通CBZ用例通过；repair-picker-red.log保留",
+    "afterFixInitialDirect": 11,
+    "finalDirectTests": 13,
+    "finalFullTests": 5479,
+    "flutterAnalyze": "No issues found",
+    "nativeBuild": "成功，149.5秒；build.log完整保留",
+    "widgetSizes": {
+      "phone": [
+        390,
+        844
+      ],
+      "tablet": [
+        1024,
+        768
+      ],
+      "desktop": [
+        1440,
+        900
+      ]
+    },
+    "realDevice": "Android手机目录成功、空目录失败及取消；原生来源选择、文件分支取消、真实修复和新PID冷恢复",
+    "notPhysicallyVerified": [
+      "新来源选择在iOS真机上的交互",
+      "真实平板和桌面手工视觉验收"
+    ],
+    "mockBoundary": "Widget只替代OS文件/目录选择器，返回取消验证路由；实际目录打包/归属/身份和修复规则由既有业务回归与真机验证"
+  },
+  "retainedFailures": [
+    {
+      "category": "existing_product_gap",
+      "detail": "图片目录来源修复只能打开CBZ文件选择器；本次补两种来源选择"
+    },
+    {
+      "category": "new_test_setup_error_fixed",
+      "detail": "三尺寸辅助函数size参数遗漏，静态分析两错拦住；repair-analyze.log保留，补参数后无跳过通过"
+    },
+    {
+      "category": "probe_fixture_preparation_fixed",
+      "detail": "adb push未保留Empty空目录；5秒目标未找到且输入未发；只读核实后显式mkdir并重新查询树，再首次选择空目录"
+    },
+    {
+      "category": "probe_shell_quoting_fixed",
+      "detail": "源删除遇Chapter 1空格路径失败；先核实际剩余及SHA，仅对剩余夹具用shlex.quote移除；旧失败及50b记录保留"
+    },
+    {
+      "category": "probe_foreground_transition_fixed",
+      "detail": "更新后首次前台守卫拒绝，修复输入未发送；只读确认已就绪，再首次有效操作"
+    },
+    {
+      "category": "probe_picker_animation_fixed",
+      "detail": "OEM文件取消按钮随入场动画改变bounds，原点击未退出；后续目录入口守卫亦拒绝且无输入。核全回执后两帧稳定坐标完成取消，12表精确"
+    },
+    {
+      "category": "probe_visible_control_precondition_fixed",
+      "detail": "修复后首次冷开15秒控件守卫失败，34树仅根；comic_reader_page.dart:56默认_controlsVisible=false。未重开/重修复，同次阅读器正式轻点显示控制栏，页2/3与红图通过，ActivityManager证PID13507→21282"
+    }
+  ],
+  "finalAudit": {
+    "original420PackagesAndUIDsPresent": true,
+    "currentPackageCount": 421,
+    "productInputsExact": 548,
+    "nativeSnapshotInputsExact": 15,
+    "originalHostChangesOnly": [
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/DocumentFolderBridge.kt"
+    ],
+    "independentPackageAndDriverRetainedForRemainingAndroidWork": true,
+    "libraryPublications": 3,
+    "imageSourceFilesAbsent": true,
+    "noCommitOrPush": true
+  },
+  "remaining": [
+    "C本地目录与文件分享整项仍有真机分享目标、延迟读取和交接生命周期范围",
+    "新来源选择真实平板/桌面及iOS手工交互未覆盖",
+    "后续Android专项完成后统一清理自有包/驱动/空夹具目录；不反复卸载重装"
+  ],
+  "documentationAssessment": "同步清单、roadmap与实际验收边界；现有稳定原生树/逐项回执经验继续适用，补充SAF目录身份经验到lessons，无需新增或修改技能",
+  "commitSuggestion": "fix(import): 修复目录选择交接并支持图片目录重选修复"
+}

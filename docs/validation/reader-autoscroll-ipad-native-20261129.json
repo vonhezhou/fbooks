@@ -1,0 +1,589 @@
+{
+  "date": "2026-11-29",
+  "scope": "iPad portrait PDF actual settings touch start/restart/pause, Home background return and cold paused restore",
+  "device": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "port": 60935,
+    "bundle": "com.github.vonhezhou.fbooks.mansouCancelAcceptance",
+    "dataContainer": "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46",
+    "sessionId": "A37BEC20-6000-4F78-84C0-875CD6862ADA",
+    "pid": 67732
+  },
+  "product": {
+    "inputs": 417,
+    "allMatchWorkspace": true,
+    "finalAppFiles": 216,
+    "initialFailedAppFiles": 216,
+    "allAppFilesMatchFrozenManifests": true,
+    "productCodeChangesThisRound": false,
+    "baseline": "current417 inputs match prior analyze/full5381 passing source; no repeated tests"
+  },
+  "temporaryEntry": {
+    "path": "probe_autoscroll_ipad.dart",
+    "sha256": "05e41bc75a679797beaa150dde9745bbff75bda8d1d60f48f071ac5ab58bf158",
+    "originalToolSha256": "6097ae811b1c310666b4019fc16ba374940ac323838aa19ffec914b6552fbaa8",
+    "onlyChange": "exact identity guard matches dedicated installed bundle; original repository tool unchanged"
+  },
+  "packaging": {
+    "bundleIdentifiers": {
+      "Info.plist": {
+        "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+        "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance"
+      },
+      "PlugIns/ShareExtension.appex/Info.plist": {
+        "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance.ShareExtension",
+        "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance.ShareExtension"
+      }
+    },
+    "adHocSignatureVerified": true,
+    "originalAppNeverInstalled": true,
+    "files": 216
+  },
+  "source": {
+    "file": "resnet-cvpr2016.pdf",
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "pages": 9
+  },
+  "processExitCodes": {
+    "initialBuild": 0,
+    "identityFixedBuild": 0,
+    "initialSetup": 1,
+    "identityFixedSetup": 0,
+    "importDriver": 0,
+    "initialAutoscroll": 1,
+    "continuedAutoscroll": 1,
+    "finishPause": 0,
+    "visual": 0,
+    "restart": 0,
+    "coldCheckAndCleanup": 0,
+    "wda": 73,
+    "source": 130
+  },
+  "input": {
+    "pid": 67259,
+    "sameReaderAndProcess": true,
+    "nativeSpringBoardForeground": true,
+    "resumedPauseControlAbsent": true,
+    "explicitPauseControlAbsent": true,
+    "actualPauseLabel": "暂停自动滚动",
+    "pauseActionSeconds": 3.0242725,
+    "firstPhaseTimingUnavailable": true,
+    "initialAttemptContinuedAfterReadonlyFrontRevalidation": true,
+    "secondPhaseContinuedAfterWrongLabelFailure": true,
+    "frameworkErrors": [],
+    "finalProgress": [
+      {
+        "publication_id": "5567163c-31e1-442d-bf1b-605c3db11f20",
+        "locator_type": "pdf-page",
+        "locator_value": "4",
+        "progression": 0.4444444444444444,
+        "updated_at": 1795885257
+      }
+    ]
+  },
+  "background": {
+    "front": {
+      "processArguments": {
+        "env": {},
+        "args": []
+      },
+      "name": "",
+      "pid": 65562,
+      "bundleId": "com.apple.springboard"
+    },
+    "appState": {
+      "pid": 67259,
+      "publications": [
+        {
+          "id": "5567163c-31e1-442d-bf1b-605c3db11f20",
+          "title": "resnet-cvpr2016",
+          "format": "pdf",
+          "assets": [
+            "http://127.0.0.1:53531/resnet-cvpr2016.pdf",
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46/Library/Application%20Support/fbooks/library/16efdf3a-5895-429e-9776-7592d3230946.pdf",
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46/Library/Application%20Support/fbooks/library/c6f5f32d-5558-458f-bf7d-98be2d2c4d66.png",
+            "fbooks-shared://sha256/pdf/51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+          ]
+        }
+      ],
+      "readers": [
+        {
+          "id": "5567163c-31e1-442d-bf1b-605c3db11f20",
+          "format": "pdf"
+        }
+      ],
+      "dropTargets": [],
+      "visibleTexts": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "搜索书籍",
+        "",
+        "",
+        "",
+        "全部",
+        "漫画",
+        "电子书",
+        "有声书",
+        "resnet-cvpr2016",
+        "PDF",
+        "",
+        "书库",
+        "",
+        "",
+        "",
+        "󰓶",
+        "",
+        "",
+        "",
+        "",
+        "1 / 9",
+        "",
+        "",
+        "",
+        "上一页",
+        "/ 9",
+        "下一页",
+        "",
+        ""
+      ],
+      "systemEvents": [],
+      "frameworkErrors": []
+    }
+  },
+  "resumeRevalidation": {
+    "currentFront": {
+      "processArguments": {
+        "env": {},
+        "args": []
+      },
+      "name": "",
+      "pid": 67259,
+      "bundleId": "com.github.vonhezhou.fbooks.mansouCancelAcceptance"
+    },
+    "currentState": {
+      "pid": 67259,
+      "publications": [
+        {
+          "id": "5567163c-31e1-442d-bf1b-605c3db11f20",
+          "title": "resnet-cvpr2016",
+          "format": "pdf",
+          "assets": [
+            "http://127.0.0.1:53531/resnet-cvpr2016.pdf",
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46/Library/Application%20Support/fbooks/library/16efdf3a-5895-429e-9776-7592d3230946.pdf",
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46/Library/Application%20Support/fbooks/library/c6f5f32d-5558-458f-bf7d-98be2d2c4d66.png",
+            "fbooks-shared://sha256/pdf/51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+          ]
+        }
+      ],
+      "readers": [
+        {
+          "id": "5567163c-31e1-442d-bf1b-605c3db11f20",
+          "format": "pdf"
+        }
+      ],
+      "dropTargets": [],
+      "visibleTexts": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "搜索书籍",
+        "",
+        "",
+        "",
+        "全部",
+        "漫画",
+        "电子书",
+        "有声书",
+        "resnet-cvpr2016",
+        "PDF",
+        "",
+        "书库",
+        "",
+        "",
+        "",
+        "󰓶",
+        "",
+        "",
+        "",
+        "",
+        "1 / 9",
+        "",
+        "",
+        "",
+        "上一页",
+        "/ 9",
+        "下一页",
+        ""
+      ],
+      "systemEvents": [],
+      "frameworkErrors": []
+    },
+    "background": {
+      "front": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 65562,
+        "bundleId": "com.apple.springboard"
+      },
+      "appState": {
+        "pid": 67259,
+        "publications": [
+          {
+            "id": "5567163c-31e1-442d-bf1b-605c3db11f20",
+            "title": "resnet-cvpr2016",
+            "format": "pdf",
+            "assets": [
+              "http://127.0.0.1:53531/resnet-cvpr2016.pdf",
+              "file:///Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46/Library/Application%20Support/fbooks/library/16efdf3a-5895-429e-9776-7592d3230946.pdf",
+              "file:///Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46/Library/Application%20Support/fbooks/library/c6f5f32d-5558-458f-bf7d-98be2d2c4d66.png",
+              "fbooks-shared://sha256/pdf/51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+            ]
+          }
+        ],
+        "readers": [
+          {
+            "id": "5567163c-31e1-442d-bf1b-605c3db11f20",
+            "format": "pdf"
+          }
+        ],
+        "dropTargets": [],
+        "visibleTexts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "搜索书籍",
+          "",
+          "",
+          "",
+          "全部",
+          "漫画",
+          "电子书",
+          "有声书",
+          "resnet-cvpr2016",
+          "PDF",
+          "",
+          "书库",
+          "",
+          "",
+          "",
+          "󰓶",
+          "",
+          "",
+          "",
+          "",
+          "1 / 9",
+          "",
+          "",
+          "",
+          "上一页",
+          "/ 9",
+          "下一页",
+          "",
+          ""
+        ],
+        "systemEvents": [],
+        "frameworkErrors": []
+      }
+    },
+    "expectedPid": 67259
+  },
+  "correctLabelRecheck": {
+    "correctPauseLabel": "暂停自动滚动",
+    "resumedControlAbsent": true,
+    "originalWrongLabel": "暂停滚动",
+    "source": "lib/l10n/app_zh.arb:750"
+  },
+  "visual": {
+    "images": [
+      {
+        "file": "07-before-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1318706,
+        "optimized": "07-before-optimized.webp",
+        "optimizedBytes": 127148,
+        "templateDice": 1.0,
+        "dx": 0,
+        "textY": 728
+      },
+      {
+        "file": "09-running-first-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1301364,
+        "optimized": "09-running-first-optimized.webp",
+        "optimizedBytes": 126038,
+        "templateDice": 1.0,
+        "dx": 0,
+        "textY": 669
+      },
+      {
+        "file": "09-running-second-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1301665,
+        "optimized": "09-running-second-optimized.webp",
+        "optimizedBytes": 126024,
+        "templateDice": 1.0,
+        "dx": 0,
+        "textY": 573
+      },
+      {
+        "file": "11-resumed-first-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1300642,
+        "optimized": "11-resumed-first-optimized.webp",
+        "optimizedBytes": 126002,
+        "templateDice": 0.9999369999369999,
+        "dx": 0,
+        "textY": 560
+      },
+      {
+        "file": "11-resumed-second-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1300642,
+        "optimized": "11-resumed-second-optimized.webp",
+        "optimizedBytes": 126002,
+        "templateDice": 0.9999369999369999,
+        "dx": 0,
+        "textY": 560
+      },
+      {
+        "file": "12-restarted-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1322877,
+        "optimized": "12-restarted-optimized.webp",
+        "optimizedBytes": 127776,
+        "templateDice": 0.9999369999369999,
+        "dx": 0,
+        "textY": 464
+      }
+    ],
+    "reference": {
+      "line": {
+        "type": "XCUIElementTypeStaticText",
+        "value": "Deeper neural networks are more difficult to train. We",
+        "name": "Deeper neural networks are more difficult to train. We",
+        "label": "Deeper neural networks are more difficult to train. We",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "91",
+        "y": "364",
+        "width": "293",
+        "height": "13",
+        "index": "6",
+        "traits": "StaticText"
+      },
+      "matchCrop": [
+        182,
+        728,
+        768,
+        818
+      ]
+    },
+    "pausedBodyCrop": [
+      20,
+      200,
+      1620,
+      2100
+    ],
+    "pausedBodyRgbIdentical": true,
+    "pausedBodyDifferenceBounds": null,
+    "firstRunningDelta": -59,
+    "secondRunningDelta": -96,
+    "explicitRestartDelta": -96,
+    "scope": "binary glyph-mask localization, not pixel equality for moving frames"
+  },
+  "coldRestore": {
+    "oldPid": 67259,
+    "newPid": 67732,
+    "fullAnnotationRowsIdentical": true,
+    "sourceAndAssetRowsIdentical": true,
+    "completeLocatorRestored": true,
+    "locator": {
+      "publication_id": "5567163c-31e1-442d-bf1b-605c3db11f20",
+      "locator_type": "pdf-page",
+      "locator_value": "4",
+      "progression": 0.4444444444444444,
+      "updated_at": 1795885257
+    },
+    "flutterPreferencesIdentical": true,
+    "flutterPreferences": {},
+    "managedFilesSha256": {
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46/Library/Application Support/fbooks/library/16efdf3a-5895-429e-9776-7592d3230946.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/6A63DBCF-C11F-4F43-85F1-5036522F9C46/Library/Application Support/fbooks/library/c6f5f32d-5558-458f-bf7d-98be2d2c4d66.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+    },
+    "sourceStoppedPid": 66242
+  },
+  "coldPaused": {
+    "pid": 67732,
+    "pauseControlAbsent": true,
+    "correctPauseLabel": "暂停自动滚动",
+    "observationWaitSeconds": 1.2,
+    "frameworkErrors": [],
+    "bodyCrop": [
+      20,
+      200,
+      1620,
+      2100
+    ],
+    "bodyRgbIdentical": true,
+    "differenceBounds": null,
+    "images": [
+      {
+        "file": "24-cold-first-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1214696,
+        "optimized": "24-cold-first-optimized.webp",
+        "optimizedBytes": 119782
+      },
+      {
+        "file": "24-cold-second-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1214696,
+        "optimized": "24-cold-second-optimized.webp",
+        "optimizedBytes": 119782
+      },
+      {
+        "file": "13-final-paused-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1172191,
+        "optimized": "13-final-paused-optimized.webp",
+        "optimizedBytes": 117714
+      }
+    ]
+  },
+  "cleanup": {
+    "testBundleUninstalled": true,
+    "allTestDataRemoved": true,
+    "originalContainerUnchanged": true,
+    "originalFilesUnchanged": 34,
+    "archiveMembers": 11,
+    "archiveFiles": [
+      {
+        "path": "Documents/fbooks.sqlite",
+        "bytes": 110592,
+        "sha256": "5b23cb7b3755a3cebe7cf39d1fa4db3c53e7254915868a0e828688b8ff423c80"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/16efdf3a-5895-429e-9776-7592d3230946.pdf",
+        "bytes": 603123,
+        "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/c6f5f32d-5558-458f-bf7d-98be2d2c4d66.png",
+        "bytes": 88311,
+        "sha256": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+      },
+      {
+        "path": "Library/Application Support/system-open-native-20261127-01/state.json",
+        "bytes": 1174,
+        "sha256": "d903b829d4147f106e527ee63a1ae87e78e453f3eff8de57aa965d8d52dda665"
+      }
+    ],
+    "archiveBytes": 829440,
+    "quickCheck": "ok",
+    "archiveDatabaseRowsIdentical": true,
+    "archiveAnnotationCount": 0,
+    "simulatorShutdown": true,
+    "runnerTerminationPid": 66243,
+    "runnerExitCode": 73,
+    "sourceExitCode": 130
+  },
+  "nativeInterpretation": "Native Start scrolling button closes settings and moves body; native Home places SpringBoard in foreground. Same-process return has no correctly named pause control and stable RGB. Explicit second touch start moves body; pending pause click resumed with actual localized label after wrong-label driver failure. Cold process restores final page4 locator without starting scrolling.",
+  "retainedFailures": [
+    {
+      "error": "FileNotFoundError: previous crosspage evidence directory has no package.py",
+      "stage": "copy preparation before source audit or device input",
+      "resolution": "copy packaging script from known ruler evidence; existing current build continues, no second build launched"
+    },
+    {
+      "failure": "20s observer readiness deadline reached; installed app still running but observer file absent",
+      "oldPid": 66345,
+      "classification": "temporary entry identity mismatch",
+      "originalGuard": "systemOpenAcceptance",
+      "installedIdentity": "mansouCancelAcceptance",
+      "resolution": "guard dedicated temporary entry to exact installed identity; original tool and product source unchanged"
+    },
+    {
+      "failure": "First resumed snapshot PID assertion failed immediately after simctl launch",
+      "classification": "observation timing/identity mismatch; initial compared PID pair not persisted",
+      "evidence": [
+        "autoscroll.log",
+        "11-resume-observation.json"
+      ],
+      "resolution": "Read-only later front/observer67259 matched same reader; continued without another launch/Home/start. Does not retrospectively assign a specific first front PID."
+    },
+    {
+      "failure": "Pause target guessed as 暂停滚动; actual localization is 暂停自动滚动",
+      "classification": "driver target label error",
+      "evidence": [
+        "autoscroll-continued.log",
+        "14-pause-target-observation.json",
+        "11-correct-label-recheck.json",
+        "finish-pause.log"
+      ],
+      "resolution": "Retained running period through final page4, clicked actual48x48 native pause button once; existing resumed snapshot rechecked with correct absent label, no start repeated."
+    },
+    {
+      "failure": "WDA SIGINT finalization exit73",
+      "classification": "existing driver environment shutdown issue",
+      "evidence": [
+        "wda.log"
+      ],
+      "resolution": "Waited for terminal runner before shutting down specified simulator; not a whole XCTest pass."
+    }
+  ],
+  "limitations": [
+    "Continued acceptance after recorded harness failures, not an uninterrupted first-pass green run",
+    "First phase precise input timing was not persisted before failure; rely on source actions, independent frames and actual SpringBoard/app identity, not inferred precise durations",
+    "Same-text moving localization Dice0.999937..1.0 on original1640x2360 images; paused checks use independent RGB crop and1.2s requested gap plus capture overhead",
+    "Only current PDF/default30logical px/s/portrait simulator/touch controls; no physical iPad, other formats/speeds/panels/multi-pane or long-term performance gate",
+    "Wrong-label delay allowed continued scrolling to page4; original phase images retained, no claim of precisely bounded second scrolling interval",
+    "Cold restored page4 locator and stopped state, not arbitrary sub-page viewport equality"
+  ],
+  "documentationAssessment": "同步架构、路线图、清单及独立入口身份/实际本地化文案与前台PID观察经验；现有技能足够，无需新增技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-reader-autoscroll-ipad-native-20261129",
+    "manifest": "manifest.json",
+    "files": 107,
+    "sha256": "8bf90d8c1aa7062251ed7421747f744760e2f4d7b84f649ab20abce0205a3ee3"
+  }
+}

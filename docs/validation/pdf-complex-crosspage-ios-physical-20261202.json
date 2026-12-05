@@ -1,0 +1,639 @@
+{
+  "date": "2026-12-02",
+  "status": "physical_iphone_complex_pdf_forward_crosspage_range_and_cold_restore_verified_with_retained_harness_failures",
+  "scope": "iPhone12/390×844正式main独立Release，公开九页双栏ResNet PDF第一页面内Deeper真实长按，独立结束手柄底边停留一次，单条四页批注与实际新PID恢复。无观察器/Provider override。",
+  "evidenceRoot": "/private/tmp/fbooks-pdf-complex-ios-physical-20261202",
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "XRNotUsed": true
+  },
+  "package": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "formalMainReleaseNoObserver": true,
+    "frozenPackageReusedFrom": "/private/tmp/fbooks-pdf-start-handle-ios-physical-20261202/FbooksPDFReverse.app",
+    "productInputsExact": 501,
+    "packageFilesExact": 160,
+    "currentAutomatedBaseline": 5414,
+    "productChangesThisRound": false,
+    "privateEmptyShareQueue": true,
+    "shareExtensionNotDeployed": true,
+    "qualification": "独立宿主/entitlements，仅阅读验收，不作为系统分享或发布验收"
+  },
+  "verificationPlan": {
+    "unit": "501产品输入与已通过5414项基线相同，无产品代码变动，不新增镜像单测或重复全量",
+    "physical": "Files正式导入/书卡打开→几何稳定后Deeper长按→独立结束手柄一次底边停留→唯一高亮保存→返回书库/旧进程state1终止/新PID书卡打开",
+    "source": "原始PDF固定SHA、Poppler页1–4目视、pdfplumber独立Deeper词框；独立宿主进程使用同版pdfrx算法提取规范文本并核逐页revision/UTF-16切片，不冒称算法独立",
+    "notCovered": [
+      "反向起始手柄",
+      "双页横向/RTL、更多复杂PDF",
+      "完整VoiceOver、真实原始应用指针时钟、性能",
+      "原5个应用私有库逐字节比较"
+    ]
+  },
+  "fixture": {
+    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "bytes": 603123,
+    "independentPdfplumber": {
+      "pages": 9,
+      "firstPageSize": [
+        612,
+        792
+      ],
+      "anchorWord": {
+        "text": "Deeper",
+        "x0": 62.06720000000003,
+        "x1": 91.38713180000003,
+        "top": 245.8778582,
+        "doctop": 245.8778582,
+        "bottom": 255.84045819999994,
+        "upright": true,
+        "height": 9.962599999999952,
+        "width": 29.319931800000006,
+        "direction": "ltr"
+      }
+    },
+    "structuredText": "structured-text.json",
+    "qualification": "宿主独立Dart/PDFium进程使用与应用相同的pdfrx排版算法；不是独立算法。前两页revision与既有记录一致；原始pypdfium文本不可直接作为规范范围。",
+    "images": [
+      {
+        "original": "source-page-1.png",
+        "originalSize": [
+          1237,
+          1600
+        ],
+        "originalBytes": 563305,
+        "preview": "source-page-1.webp",
+        "previewBytes": 232592
+      },
+      {
+        "original": "source-page-2.png",
+        "originalSize": [
+          1237,
+          1600
+        ],
+        "originalBytes": 635540,
+        "preview": "source-page-2.webp",
+        "previewBytes": 285184
+      },
+      {
+        "original": "source-page-3.png",
+        "originalSize": [
+          1237,
+          1600
+        ],
+        "originalBytes": 636779,
+        "preview": "source-page-3.webp",
+        "previewBytes": 277272
+      },
+      {
+        "original": "source-page-4.png",
+        "originalSize": [
+          1237,
+          1600
+        ],
+        "originalBytes": 527619,
+        "preview": "source-page-4.webp",
+        "previewBytes": 210782
+      }
+    ],
+    "visualInspection": {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "layout": "双栏、曲线图、残差框图、公式与网络结构图在Poppler优化图中可辨识；不宣称九页逐图视觉全部通过",
+      "renderEnvironment": "首次Poppler缺默认fontconfig/缓存目录仍exit0并产图，原始stderr仅工具回执；页3/4显式临时FONTCONFIG_FILE与缓存目录后exit0、日志为空；未修改产品或样本。"
+    },
+    "canonicalPages": [
+      {
+        "page": 1,
+        "utf16Length": 4240,
+        "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25"
+      },
+      {
+        "page": 2,
+        "utf16Length": 5441,
+        "revision": "6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e"
+      },
+      {
+        "page": 3,
+        "utf16Length": 5389,
+        "revision": "1c973c78824d11926478944b738059eeb069fd3c1db455a36482b0e1bac69d48"
+      },
+      {
+        "page": 4,
+        "utf16Length": 4558,
+        "revision": "47c70d7e5c8b1678204ce7464d8ba5fe29fa543caaf8150b69ff4fdbfe5dd8e4"
+      },
+      {
+        "page": 5,
+        "utf16Length": 3873,
+        "revision": "6dc3ce95355e4014fcc2f398e68b7efcf6161de1c3c0155ded5db931a72723ca"
+      },
+      {
+        "page": 6,
+        "utf16Length": 4551,
+        "revision": "03f00e4f24c66e2c936a5e5cf84ca99fcba1a083dbfd4a5acc1e7b2e44d000d3"
+      },
+      {
+        "page": 7,
+        "utf16Length": 5076,
+        "revision": "d82e988aa03bcfb1e3b345107dae7128cc9726ffab8616cd9a2cdf85bcfdcbee"
+      },
+      {
+        "page": 8,
+        "utf16Length": 4357,
+        "revision": "7c53ae51c2296cd35c4cc8e96669e5bef1d30b2d5907398c97e8809cd4d411b6"
+      },
+      {
+        "page": 9,
+        "utf16Length": 6259,
+        "revision": "19685ea4f3ea5e6261ca8f96d51fe05f7c555fed813cd6aaeda1aa657b9e7c29"
+      }
+    ],
+    "structuredTextSha256": "49d972a039dd9e64ab3e323c12228097c8dc4ce34e17d656c592b0b964592c39"
+  },
+  "inputQualification": {
+    "longpress": {
+      "pageGeometry": {
+        "x": "4",
+        "y": "51",
+        "width": "382",
+        "height": "493"
+      },
+      "stableGeometryObservations": [
+        {
+          "x": "4",
+          "y": "51",
+          "width": "382",
+          "height": "493"
+        },
+        {
+          "x": "4",
+          "y": "51",
+          "width": "382",
+          "height": "493"
+        },
+        {
+          "x": "4",
+          "y": "51",
+          "width": "382",
+          "height": "493"
+        }
+      ],
+      "sourceIndex": 169,
+      "sourceRects": [
+        [
+          61.99747085571289,
+          545.0262451171875,
+          69.04103088378906,
+          536.1694946289062
+        ],
+        [
+          69.56904602050781,
+          545.0262451171875,
+          73.36479187011719,
+          536.1694946289062
+        ],
+        [
+          73.99243927001953,
+          545.0262451171875,
+          77.78819274902344,
+          536.1694946289062
+        ],
+        [
+          77.36976623535156,
+          545.0262451171875,
+          82.77944946289062,
+          536.1694946289062
+        ],
+        [
+          83.39713287353516,
+          545.0262451171875,
+          87.19288635253906,
+          536.1694946289062
+        ],
+        [
+          87.96000671386719,
+          545.0262451171875,
+          91.61627960205078,
+          536.1694946289062
+        ]
+      ],
+      "point": [
+        52,
+        208
+      ],
+      "request": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "pdf-complex-deeper",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 52,
+                "y": 208,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 750
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      },
+      "result": null
+    },
+    "endHandle": {
+      "request": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "pdf-complex-end-edge-hold",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 70,
+                "y": 220,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 150
+              },
+              {
+                "type": "pointerMove",
+                "duration": 800,
+                "x": 200,
+                "y": 807,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerMove",
+                "duration": 4000,
+                "x": 200,
+                "y": 807,
+                "origin": "viewport"
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      },
+      "result": null,
+      "times": {
+        "actionStart": 102921.979297458,
+        "actionEnd": 102927.744599041
+      }
+    },
+    "handleGeometry": "局部原始OS图裁剪中核结束手柄三角形内点70,220；起始手柄不操作",
+    "selectAllUsed": false,
+    "fixedStartHandleUntouched": true,
+    "timing": "750ms长按、150ms握持、800ms移至底边与4000ms同坐标move为原生请求参数，不冒充应用内真实时钟"
+  },
+  "pendingFrames": {
+    "times": {
+      "actionStart": 102921.979297458,
+      "actionEnd": 102927.744599041
+    },
+    "frames": [
+      {
+        "stage": "07-pending-1",
+        "requestStart": 102923.33986,
+        "requestEnd": 102923.606116291,
+        "returnedBeforeAction": true
+      },
+      {
+        "stage": "07-pending-2",
+        "requestStart": 102925.479790791,
+        "requestEnd": 102925.756622875,
+        "returnedBeforeAction": true
+      }
+    ],
+    "qualification": "仅HTTP请求/回执时刻；同坐标4000ms为原生请求参数，不是应用内指针时钟"
+  },
+  "visualDuringAction": {
+    "first": "07-pending-1/preview.webp：第1/2页",
+    "second": "07-pending-2/preview.webp：第2/3页",
+    "afterRelease": "07-after-edge：第3/4页",
+    "qualification": "两张截图均在动作请求返回前取得，正文可见位移，不作为帧率或性能结论"
+  },
+  "rangeContract": {
+    "ranges": [
+      {
+        "page": 1,
+        "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+        "start": 169,
+        "end": 4240,
+        "version": 1
+      },
+      {
+        "page": 2,
+        "revision": "6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e",
+        "start": 0,
+        "end": 5441,
+        "version": 1
+      },
+      {
+        "page": 3,
+        "revision": "1c973c78824d11926478944b738059eeb069fd3c1db455a36482b0e1bac69d48",
+        "start": 0,
+        "end": 5389,
+        "version": 1
+      },
+      {
+        "page": 4,
+        "revision": "47c70d7e5c8b1678204ce7464d8ba5fe29fa543caaf8150b69ff4fdbfe5dd8e4",
+        "start": 0,
+        "end": 4556,
+        "version": 1
+      }
+    ],
+    "fixedStart": 169,
+    "quoteUtf16": 19460,
+    "quoteAndPageRevisionExactWithHostCanonicalSource": true,
+    "sourceQualification": "宿主独立进程提取，使用应用同版pdfrx规范算法；PDF原件SHA/独立pdfplumber词框另核",
+    "allIntermediatePagesComplete": true,
+    "singleAnnotation": true,
+    "pendingScreenshotsBothBeforeActionReturned": true,
+    "menuNoUnexpectedPageTurnAfterOneSecond": true,
+    "progressBeforeAfterMenu": [
+      {
+        "publication_id": "5a48a3c6-b8ca-448b-ac47-cd51ae38454b",
+        "locator_type": "pdf-page",
+        "locator_value": "4",
+        "progression": 0.4444444444444444,
+        "updated_at": 1796188602
+      },
+      {
+        "publication_id": "5a48a3c6-b8ca-448b-ac47-cd51ae38454b",
+        "locator_type": "pdf-page",
+        "locator_value": "4",
+        "progression": 0.4444444444444444,
+        "updated_at": 1796188602
+      }
+    ]
+  },
+  "coldRestore": {
+    "oldPID": 2913,
+    "newPID": 2916,
+    "oldProcessConfirmedTerminalBeforeLaunch": true,
+    "coldLibraryAll12TablesExact": true,
+    "annotationCompleteRowExact": true,
+    "locatorAndProgressionExact": true,
+    "locatorBaseline": "09-before-cold-library：收尾右侧tap已合法导航到第5页，非高亮保存时第4页",
+    "progressUpdatedAt": [
+      1796188706,
+      1796188814
+    ],
+    "coreTablesExact": [
+      "stored_publications",
+      "stored_library_sources",
+      "stored_publication_assets",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks"
+    ],
+    "oldSessionRowsExact": true,
+    "currentGeometryObservations": [
+      {
+        "requestStart": 103192.635599875,
+        "requestEnd": 103194.266462125,
+        "rect": {
+          "x": "4",
+          "y": "182",
+          "width": "382",
+          "height": "493"
+        }
+      },
+      {
+        "requestStart": 103194.267969291,
+        "requestEnd": 103195.751694583,
+        "rect": {
+          "x": "4",
+          "y": "182",
+          "width": "382",
+          "height": "493"
+        }
+      },
+      {
+        "requestStart": 103195.753611791,
+        "requestEnd": 103197.482606083,
+        "rect": {
+          "x": "4",
+          "y": "182",
+          "width": "382",
+          "height": "493"
+        }
+      }
+    ],
+    "currentThreeGeometriesExact": true,
+    "originalFiveSecondGeometryGuardPassed": false,
+    "qualification": "保留原5秒观察失败；只读核当前同一新PID状态，不重启/重开/增大旧截止。原失败未落盘逐次几何，不追认其原因。",
+    "bodySRGBComparison": {
+      "baseline": "09-after-navigation-tap 第5页",
+      "physicalCrop": [
+        36,
+        162,
+        1164,
+        2430
+      ],
+      "exact": true,
+      "diffBounds": null,
+      "statusBarExcluded": true
+    }
+  },
+  "coldVisual": {
+    "yellowHighlightVisibleOnPage4Tail": true,
+    "actualPageAndProgressionRestored": [
+      5,
+      0.5555555555555556
+    ],
+    "bodyRGBExactAgainstActualPage5Baseline": true,
+    "qualification": "菜单保存后页4/4⁄9未改变；收尾误选右侧热区合法翻到5，再以该实际5/5⁄9关闭重开。不能声称从保存时页4自动恢复。"
+  },
+  "systemAlert": {
+    "text": "允许“Fbooks Comic Physical”使用无线数据？\n关闭无线数据时，部分功能可能无法使用。",
+    "inputSent": true,
+    "buttons": [
+      "无线局域网与蜂窝网络",
+      "仅限无线局域网",
+      "不允许"
+    ],
+    "selected": "仅限无线局域网",
+    "result": null
+  },
+  "cleanup": {
+    "orientationExact": true,
+    "driverSettingsExact": true,
+    "sourceAndManagedSHA256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "sourceBytes": 603123,
+    "product-inputs.json": {
+      "count": 501,
+      "allSHAExact": true
+    },
+    "app-manifest.json": {
+      "count": 160,
+      "allSHAExact": true
+    },
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "ownPackageUninstalled": true,
+    "originalFbooksMetadataExact": true,
+    "originalFbooksCount": 5,
+    "originalPrivateLibraryBytesCompared": false,
+    "USBForwardExitCode": 0,
+    "WDAExitCode": 75,
+    "WDAMeaning": "完成后的主动SIGINT，不是整套XCTest通过"
+  },
+  "failuresRetained": [
+    {
+      "case": "收尾右侧空白tap触发下一页而非工具栏",
+      "classification": "量具坐标/热区假设",
+      "detail": "380,550已发送，页4→5，随后等待关闭失败；保留cold-restore.log/wait-source-failed.xml/09-after-navigation-tap，不撤销或重发选区。按ReaderTapRegion实际契约以中心195,550显示工具栏，仅接续未执行的回库；冷恢复按实际页5核对。",
+      "productChanges": false
+    },
+    {
+      "case": "冷重开原5秒页面几何守卫失败",
+      "classification": "量具观察失败，原始根因未能证明",
+      "detail": "旧进程已终止且新PID2916已通过正式书卡打开；保留原deadline及cold-restore-resume.log，原逐次几何未落盘，不能追认是否真实不稳定。之后仅只读同PID，三次几何均x4/y182/w382/h493，冷库和完整批注/页5通过；不重启/重开/加大原截止转绿。"
+    },
+    {
+      "case": "宿主提取/渲染环境",
+      "classification": "环境/量具依赖",
+      "detail": "FVM包装器尝试写受限engine缓存而失败，改用已存在的Dart SDK二进制后独立提取完成。首次Poppler缺默认fontconfig/可写缓存仍exit0并产图，stderr仅工具回执；页3/4显式临时FONTCONFIG_FILE后exit0且日志为空。一次归档辅助脚本误用系统Python缺PIL、写入前终止，改用bundled runtime仅完成元数据归档。均未改变产品或样本字节。"
+    }
+  ],
+  "assessment": "补齐真机复杂双栏四页单条精确高亮、固定起点、菜单无误翻页与新进程恢复。既有PDF技能/热区与观察证据边界足够，无需新增技能。同步现有三份文档，反向复杂PDF/双页横向/RTL/完整无障碍及C整组仍未完成。",
+  "sqliteArchives": [
+    {
+      "path": "01-empty/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "04-imported/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "05-pdf-open/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "07-after-edge/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "08-highlight-saved/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "08-menu-settled/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "09-after-navigation-tap/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "09-before-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "10-cold-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "11-cold-pdf/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "12-final-library/Documents/fbooks.sqlite",
+      "quickCheck": "ok"
+    }
+  ],
+  "evidenceHashes": {
+    "product-inputs.json": "7f07ac2cd31c05c402ad31b12184f8690f83a95c94ca2da941e512437c8a3b2f",
+    "app-manifest.json": "de8141aa99eb83562c4ea99355e9ddd1bc54699eff21bdc2fec62b23c6b571b1",
+    "signed-package.json": "b5ba083d368d73abdb17772918faeb9877b3ad699e45062ef17fe4e6438ea65c",
+    "host-isolation-inputs.json": "1c2168ddca3a1ca52a67f535822c798c2b60a29c581b06fa2947da049e98f811",
+    "fixture-provenance.json": "9e79c9bc74304945aa91ba86ca10d8f84a79e79f549258ed5d2ec3c47f5d1cd1",
+    "extract.dart": "1ae730dd64f2e0669492c8186b6e275d841c1c1f0ce7aa1afb8fc32196be9225",
+    "extract.log": "03afe686c6762a5b8d40fda8e664d397504db6340159537be67e19fa232fef8a",
+    "extract-direct.log": "e4110bfce3544169ae9da352ebd13651b3a5ece2c654a8f08df536460f3572d5",
+    "structured-text.json": "49d972a039dd9e64ab3e323c12228097c8dc4ce34e17d656c592b0b964592c39",
+    "render-pages34.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "06-deeper-input.json": "35fa493f6d42fa2cc601d4e3f84047aec6098e85fd869252dc4061736262fac3",
+    "06-deeper-selected/handles-crop.webp": "764a635558ecbe9f300d0fccb9ee8c39728ec966a854d20798e612c068fa267c",
+    "07-edge-input.json": "da3826ff02012733ff85f98c8db3b81b33efd232a01e26c6bf38f1ff6829e494",
+    "07-pending-timing.json": "5cca32926ab88d7b338dc715b5ed5df8e967017c729d01b626cb391a3514a4f1",
+    "08-save-highlight.json": "995774e29f9cd7c8e348d6c1744972fa3c7dafc62a0dae262a1678ac04067651",
+    "08-range-contract.json": "977dd84c506edd0793fce3bc9d229ccf37547ceab655b50aecc8cdd29571280d",
+    "cold-restore.log": "229f49e643c0f015909173db388a6dbdb279b63bd28b567138d2695bddcf8d82",
+    "cold-restore-resume.log": "639802155f142427780b42cd70868e114613b0af22877b06f8489b16e29b2a4f",
+    "wait-source-failed.xml": "e5c2ed3509641ed70b98bebefc90dbb75a21b3757bc8c24131beb950058fd952",
+    "11-current-geometry.json": "e4a07022dab1d573f52da0b7855c4afdc44b6b57a45a4cc689103ddc4ffdf2ee",
+    "11-cold-contract.json": "9a7b5bef61a9af31ff35239893f076e6ea2630090cc7444c87b88c4f7df9bdb7",
+    "check-cold-current.py": "ec2efe8cd7a329ab9c2c92626f9fa89ef0c8ab41232f6e11bc3627ae3d47f0c2",
+    "13-cleanup.json": "42209ee30666fbb71f192f6cb19c6dd946cfdedd1ad75163ff115d5fe1e8dfeb",
+    "13-cleanup-before-drivers.json": "42209ee30666fbb71f192f6cb19c6dd946cfdedd1ad75163ff115d5fe1e8dfeb",
+    "driver-terminal.json": "687d42092f56443ee9832ba09bb465409d3ab4fb59a6c890a306845e8691c371",
+    "apps-before.json": "41f090da341f9ceacccefa5aab2d3de11186df5f1cb286b343d30ee1af236140",
+    "apps-after.json": "c9a0fd9199f1cf779f36006938e5b42097363bce6652e4e5d9de51d66fea9730",
+    "02-picker/image-metrics.json": "c3a23b1aad24be5022c1ea15804497ae27683d83f74b8d2aae2f5ceeecef07d0",
+    "05-pdf-open/image-metrics.json": "6fdacd9d571979bbfb25f997e0fbb6ce81d9f616dd4f068e4ca5708caabc2671",
+    "06-deeper-selected/image-metrics.json": "1203eb4c189a5e60c19a0458909a2326d9ceaf4c2bd2bdeb14faa0bd6fb9b38a",
+    "07-after-edge/image-metrics.json": "e9b1cfdccbd3703441632795b77b3c6abfcf87a09c167d12672ba69b62b99ae9",
+    "07-pending-1/image-metrics.json": "adf9fb7b8ba3a1b6877026eb1e6c4075bab81d4849c1dcf67d149c2e553261c7",
+    "07-pending-2/image-metrics.json": "cccfd63fe6cbf5017dc12c3e7a764490bd31d8007a0c825a59359060a0107bb5",
+    "08-highlight-saved/image-metrics.json": "0fec169dc93728fea9529f96b92d57665fc7ea037bebccc6cbe424279cdcd680",
+    "09-after-navigation-tap/image-metrics.json": "5466bf139a3e14ced4663b32f4a98a2de2a92874994d549d98e7fe5e28d3d9f7",
+    "11-cold-pdf/image-metrics.json": "4b17ed1b0c3be853198da4ab72dc2b9bf86edab1714d92c2bdf1db2199088efb",
+    "01-empty/state.json": "a9834c1cada6cbbdb8c8af568e3567bb74d749622c2a4acd67ab0b8cc5a1f8ef",
+    "02-picker/state.json": "fdaf9be851fecbf66721c544f3e8a1c3a1830bfd9eb7d38e6848a921780a9b64",
+    "04-imported/state.json": "7c02a95d0d80cdc2fcfa8075ea5154095b8056ba6302f35cb89dddc69aca5100",
+    "05-pdf-open/state.json": "9c599f779c55763f7f4e022949b0575c3972ff25d4fe8278bec7ad5490bf40a1",
+    "06-deeper-selected/state.json": "7a4693a57d7b9f5493732e0b2ff42d97f1cc717db1f5b8fd95c0b8aafc85c71b",
+    "07-after-edge/state.json": "29c66f1f7d46647e6cf2f9a70796dfc982c44918d1b382c1424763a15af5584f",
+    "08-highlight-saved/state.json": "d65d4460495d15a1a5fa66bf8b214c0719edbfdf7ee66e41048aeea0376d4b5e",
+    "08-menu-settled/state.json": "b265daa2fb715eb9ba540951b036606a9c7d5db744129043ee1e847af7797ab1",
+    "09-after-navigation-tap/state.json": "2b490ff2b4ad58e09403289d531765ac4f1d93ada6a4f62c6819408cca6f8fdd",
+    "09-before-cold-library/state.json": "56a09b0053a787f5c58420c49c6db7ad9fef15e17d8c95700880bef023a796b1",
+    "10-cold-library/state.json": "fc985e2caedc84e05e4fc48a616deddb9c2947a171c5c379fee45f72c9ef2f7e",
+    "11-cold-pdf/state.json": "3a574a1db41c16c7e55b453088ca94433e201a4b2d44083df3aae9931bf630b4",
+    "12-final-library/state.json": "6d010479f4c13a44f21078da14b1fd342455ff7bab61a7e73546e477da708511",
+    "07-pending-1/original.png": "cc45e4810e722305a17b8a708d58cf3b69fc0d227bf6d45b26100a194a14d683",
+    "07-pending-2/original.png": "299ad98210bd57b49b5b38b68b676e10d65cc785a5ba0d7829c4e87fff172443",
+    "09-after-navigation-tap/original.png": "c7911bd47f5e0a6a001606adb9a4cf2055b2c07b684a93ffed25ac0a4c63ad31",
+    "11-cold-pdf/original.png": "16b8ebff07ad9b555007860e1b59b5892ef4b204d9120593faef95a0734577fc"
+  }
+}

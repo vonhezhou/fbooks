@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:fbooks/data/persistence/drift_library_source_repository.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/persistence/publication_metadata_codec.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -82,17 +83,7 @@ class DriftPublicationRepository implements PublicationRepository {
       )..where((row) => row.id.equals(publication.id))).getSingleOrNull();
       final now = DateTime.now();
       final sourceMetadata = publication.withoutMetadataOverrides();
-      await _database
-          .into(_database.storedLibrarySources)
-          .insertOnConflictUpdate(
-            StoredLibrarySourcesCompanion.insert(
-              id: publication.source.id,
-              kind: publication.source.kind.name,
-              name: publication.source.name,
-              endpoint: Value(publication.source.endpoint?.toString()),
-              createdAt: now,
-            ),
-          );
+      await DriftLibrarySourceRepository(_database).save(publication.source);
 
       await _database
           .into(_database.storedPublications)

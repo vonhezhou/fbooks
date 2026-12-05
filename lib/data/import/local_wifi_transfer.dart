@@ -193,20 +193,29 @@ class LocalWifiTransfer implements WifiTransfer {
     int status,
     String body, {
     bool html = false,
+    bool discardBody = true,
   }) async {
-    request.response.statusCode = status;
-    request.response.persistentConnection = false;
-    request.response.headers.contentType = html
-        ? ContentType.html
-        : ContentType.json;
-    request.response.headers.set('Cache-Control', 'no-store');
-    request.response.headers.set('X-Content-Type-Options', 'nosniff');
-    request.response.headers.set(
-      'Content-Security-Policy',
-      "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",
-    );
-    request.response.write(body);
-    await request.response.close();
+    // 先订阅再响应，避免 Dart HTTP 自动等完整请求体排空后才发送拒绝信息。
+    final discarded = discardBody
+        ? request.listen(null, onError: (Object _) {})
+        : null;
+    try {
+      request.response.statusCode = status;
+      request.response.persistentConnection = false;
+      request.response.headers.contentType = html
+          ? ContentType.html
+          : ContentType.json;
+      request.response.headers.set('Cache-Control', 'no-store');
+      request.response.headers.set('X-Content-Type-Options', 'nosniff');
+      request.response.headers.set(
+        'Content-Security-Policy',
+        "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+      );
+      request.response.write(body);
+      await request.response.close();
+    } finally {
+      await discarded?.cancel();
+    }
   }
 
   Future<void> _handle(HttpRequest request) async {
@@ -352,7 +361,7 @@ class LocalWifiTransfer implements WifiTransfer {
     // 先完成落盘与清理再回复，浏览器收到响应后可立即上传下一本。
     _upload = null;
     try {
-      await _reply(request, status, response);
+      await _reply(request, status, response, discardBody: false);
     } catch (_) {
       /* 断开连接后已提交的待导入批次继续保留。 */
     }

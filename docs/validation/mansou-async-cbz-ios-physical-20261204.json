@@ -1,0 +1,540 @@
+{
+  "date": "2026-12-04",
+  "status": "current_release_iphone_async_CBZ_native_import_and_service_offline_cold_read_passed",
+  "scope": "iPhone12当前源码正式main独立Release，真实LAN访问NUC同一镜像独立新容器/新卷：正式下载页单次导入触发真实202→任务200→成品200；两页归档/阅读及服务移除后冷恢复通过。受控完成任务夹具，不代表社区抓取、真实无线断网或整个C完成。",
+  "evidenceRoot": "/private/tmp/fbooks-cbz-ios-physical-20261204",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "XRUsed": false
+  },
+  "build": {
+    "command": "flutter build ios --release --no-codesign --no-pub",
+    "exitCode": 0,
+    "entry": "lib/main.dart",
+    "currentProductInputsExact": 548,
+    "originalIOSHostInputsExact": 61,
+    "generatedLocalizationFilesChanged": false,
+    "signedPackageFilesExact": 160,
+    "bundle": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204",
+    "ownKeychainNoAppGroup": true,
+    "temporaryShareExtensionRemoved": true,
+    "boundary": "独立签名不具原AppGroup，持续出现share_queue诊断，未操作重试，不计分享/发布验收。",
+    "flutterTtsSwiftPMWarning": "构建提示flutter_tts尚不支持Swift Package Manager，为未来兼容提示；本轮构建成功，未改依赖或宿主。"
+  },
+  "verificationPlan": {
+    "mock": "沿用异步CBZ修复的6新增回归/23直接模块、分析及5475全量基线。本轮无产品改动；只增加原生接线验收，不重复全量/上游业务矩阵。",
+    "real": "同一镜像的新完成任务和合法两页DownloadPlan由官方存储API播种；手机正式配置/下载页一次准备POST202、一次状态GET200、一次CBZGET200，托管SHA/CRC/独立页摘要；翻至第2页后移除服务，冷启动及正式书卡重开。",
+    "notVerified": [
+      "真实社区漫画下载/远程跨章节联动",
+      "共享gen:LOCK旧任务缺计划修复",
+      "手机物理断网/AP隔离/网络切换（仅删除自有服务）",
+      "完整VoiceOver手势/读序（稳定工具栏原始快照已有具名按钮，后续原生元素操作另有专项）",
+      "像素精确恢复/颜色准确度/性能",
+      "真实平板/Android真机",
+      "原应用私有库字节比较",
+      "正式删除测试书（以卸载独立包清理）",
+      "分享扩展/发布签名"
+    ]
+  },
+  "service": {
+    "sameCurrentImmutableImage": "sha256:470dd6f837cb3421d1000a0658719c7b9fdd84e733f112d3023a99c23f8d843f",
+    "specificPrivateLANBind": true,
+    "authMode": "none",
+    "onlyNewOwnedVolumeMounted": true,
+    "networkMode": "host",
+    "existingContainerUnmodified": true,
+    "fixturePages": 2,
+    "originalCommunityDataReadOrWritten": false
+  },
+  "fixtures": [
+    {
+      "page": 1,
+      "source": "OPS/chart-19.png",
+      "bytes": 60559,
+      "sha256": "b9f1d2407bb455c015155af2d161201f113d381714fd7745ec32497cda6e02ea"
+    },
+    {
+      "page": 2,
+      "source": "OPS/chart-20.png",
+      "bytes": 60560,
+      "sha256": "0a85c6605e1cbf5475f19a57bf0536ebcc64b76e6bd55add723aa1de8b25af86"
+    }
+  ],
+  "nativeImport": {
+    "singleNativeImportSent": true,
+    "UIShowsViewImportedBook": true,
+    "publicationCount": 1,
+    "publicationId": "8411a692-76ee-51ae-b464-a8e37f7ed236",
+    "title": "Fbooks Async CBZ Physical",
+    "archiveBytes": 121407,
+    "archiveSHA256": "66cd0d8646d2ec0a8d2ac652c9cb59f93cb6fc60da9e41ea092438faa6d261a8",
+    "ZIPCRC": "ok",
+    "twoDistinctPageHashesMatchOrderedFixtures": true,
+    "pages": [
+      {
+        "path": "00001/000001.png",
+        "bytes": 60559,
+        "sha256": "b9f1d2407bb455c015155af2d161201f113d381714fd7745ec32497cda6e02ea"
+      },
+      {
+        "path": "00001/000002.png",
+        "bytes": 60560,
+        "sha256": "0a85c6605e1cbf5475f19a57bf0536ebcc64b76e6bd55add723aa1de8b25af86"
+      }
+    ],
+    "managedArchiveRelativePath": "26-imported/support/fbooks/library/608aafa1-c5a7-4813-a4f1-eaaf96e13b5b.cbz",
+    "managedAssetsUnderApplicationSupport": true,
+    "initialDocumentsOnlyCopyDidNotContainManagedFiles": true,
+    "noRepeatImport": true
+  },
+  "HTTPProtocol": {
+    "peerMatchesPriorPhoneInterface": true,
+    "events": [
+      {
+        "requestId": "req-3",
+        "method": "GET",
+        "path": "/api/v1/downloads",
+        "status": 200,
+        "requestTime": 1796369620456,
+        "responseTime": 1796369620459
+      },
+      {
+        "requestId": "req-4",
+        "method": "GET",
+        "path": "/api/v1/novels/downloads",
+        "status": 200,
+        "requestTime": 1796369620459,
+        "responseTime": 1796369620460
+      },
+      {
+        "requestId": "req-5",
+        "method": "POST",
+        "path": "/api/v1/downloads/2c0dee8151f9/cbz",
+        "status": 202,
+        "requestTime": 1796369659641,
+        "responseTime": 1796369659645
+      },
+      {
+        "requestId": "req-6",
+        "method": "GET",
+        "path": "/api/v1/downloads/2c0dee8151f9",
+        "status": 200,
+        "requestTime": 1796369660157,
+        "responseTime": 1796369660159
+      },
+      {
+        "requestId": "req-7",
+        "method": "GET",
+        "path": "/api/v1/downloads/2c0dee8151f9/cbz",
+        "status": 200,
+        "requestTime": 1796369660167,
+        "responseTime": 1796369660185
+      }
+    ],
+    "singlePreparePOST202": true,
+    "statusGETCount": 1,
+    "statusGETsAll200": true,
+    "singleCBZGET200AfterPrepare": true,
+    "otherNativeHTTPWrites": 0,
+    "directLANNoHTTPRelay": true
+  },
+  "serverArtifact": {
+    "readyArtifactGET200": true,
+    "bytes": 121407,
+    "sha256": "66cd0d8646d2ec0a8d2ac652c9cb59f93cb6fc60da9e41ea092438faa6d261a8",
+    "managedDeviceFileSHAExact": true
+  },
+  "pageTurn": {
+    "OSRightArrowTappedOnce": true,
+    "savedZeroBasedPage": 1,
+    "progressRow": {
+      "publication_id": "8411a692-76ee-51ae-b464-a8e37f7ed236",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"6177d696437e12b34907ed599b9ac300aae1fe8243ec654d459a6ae40c4b3d57\",\"fingerprint\":\"zip-crc32-v1:3237893375:60560\"}",
+      "progression": 1.0,
+      "updated_at": 1796370022
+    },
+    "evidenceAlreadyCaptured": "38-page-save-2/tables.json",
+    "wrongTableAndLocatorColumnNamesInProbesPreserved": true,
+    "pageInputNotRepeated": true,
+    "instantSnapshotWithoutControlsDoesNotProvePersistentLoss": true
+  },
+  "cold": {
+    "oldPID": 8255,
+    "newPID": 8259,
+    "all12TablesExactBeforeReopen": true,
+    "serviceRemovedBeforeCold": true,
+    "realNativeCardClick": true,
+    "fullProgressRowExactAfterReopen": true,
+    "nonSessionBusinessTablesExact": true,
+    "zeroBasedPage": 1,
+    "nativeSemanticReaderCoverageNotClaimed": true,
+    "observations": [
+      {
+        "pid": 8259,
+        "ready": true,
+        "at": 1796370259.5116758
+      }
+    ],
+    "coldPreview": "/private/tmp/fbooks-cbz-ios-physical-20261204/54-cold-second-page.jpg"
+  },
+  "coldArchive": {
+    "managedArchiveSHAExact": true,
+    "ZIPCRC": "ok",
+    "secondPageFingerprintMatchesArchiveCRCAndSize": true,
+    "fullLocatorExact": true,
+    "coldScreenshotInspectedReaderImagePresent": true,
+    "pixelExactOrColorAccuracyNotClaimed": true,
+    "hiddenColdReaderControlsDoNotAssessAccessibility": true
+  },
+  "cleanup": {
+    "service": {
+      "ownContainerAndVolumeRemoved": true,
+      "serviceExitCode": 0,
+      "originalEightContainerIdsImagesNamesStatesExact": true,
+      "sharedStartTimeExact": true,
+      "phoneCBZPOST": 1,
+      "phoneStatusGET": 1,
+      "phoneCBZGET": 1,
+      "serviceStoppedBeforeColdDeviceRead": true
+    },
+    "device": {
+      "originalFbooksAppMetadataExact": true,
+      "originalFbooksAppCount": 6,
+      "voiceOver18ptPackageRetained": true,
+      "originalPrivateLibraryBytesCompared": false,
+      "ownPackagesUninstalled": true,
+      "ownedProcessesAbsent": true,
+      "driverExit": 75,
+      "driverInterruptedAfterValidation": true,
+      "USBTerminationRequested": 63732,
+      "productInputsExact": 548,
+      "originalIOSHostInputsExact": 61,
+      "signedPackageFilesExact": 160,
+      "productCodeChanged": false,
+      "formalBookDeletionTested": false,
+      "XRUsed": false
+    },
+    "USBExit": 0,
+    "USBListener18180Absent": true,
+    "controlChannelOnlyNoHTTPRelay": true,
+    "privateEndpointConfigDeletedAfterAudit": true
+  },
+  "images": [
+    {
+      "start": 1796369821.6447139,
+      "sourceReturnedAt": 1796369821.925344,
+      "screenshotReturnedAt": 1796369822.383496,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 8255,
+        "bundleId": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1192734,
+      "previewSize": [
+        647,
+        1400
+      ],
+      "previewBytes": 148988,
+      "previewFormat": "JPG",
+      "previewPath": "/private/tmp/fbooks-cbz-ios-physical-20261204/32-first-page.jpg",
+      "imageCandidates": {
+        "32-first-page.png": 1192734,
+        "32-first-page.jpg": 148988,
+        "32-first-page-small.png": 701238
+      },
+      "previewCompressionTool": "sips",
+      "visibleButtons": [
+        "重试"
+      ]
+    },
+    {
+      "start": 1796369935.934216,
+      "sourceReturnedAt": 1796369936.4928799,
+      "screenshotReturnedAt": 1796369936.783038,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 8255,
+        "bundleId": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1204115,
+      "previewSize": [
+        647,
+        1400
+      ],
+      "previewBytes": 153598,
+      "previewFormat": "JPG",
+      "previewPath": "/private/tmp/fbooks-cbz-ios-physical-20261204/35-after-toolbar-tap.jpg",
+      "imageCandidates": {
+        "35-after-toolbar-tap.png": 1204115,
+        "35-after-toolbar-tap.jpg": 153598,
+        "35-after-toolbar-tap-small.png": 724364
+      },
+      "previewCompressionTool": "sips",
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页",
+        "重试"
+      ]
+    },
+    {
+      "start": 1796370087.953393,
+      "sourceReturnedAt": 1796370088.546716,
+      "screenshotReturnedAt": 1796370088.82527,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 8255,
+        "bundleId": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1206080,
+      "previewSize": [
+        647,
+        1400
+      ],
+      "previewBytes": 155403,
+      "previewFormat": "JPG",
+      "previewPath": "/private/tmp/fbooks-cbz-ios-physical-20261204/40-second-page.jpg",
+      "imageCandidates": {
+        "40-second-page.png": 1206080,
+        "40-second-page.jpg": 155403,
+        "40-second-page-small.png": 730408
+      },
+      "previewCompressionTool": "sips",
+      "visibleButtons": [
+        "关闭",
+        "阅读操作",
+        null,
+        "阅读设置",
+        "上一页",
+        "下一页",
+        "重试"
+      ]
+    },
+    {
+      "start": 1796370261.3714418,
+      "sourceReturnedAt": 1796370261.489168,
+      "screenshotReturnedAt": 1796370261.72302,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 8259,
+        "bundleId": "com.github.vonhezhou.fbooks.cbzAsyncPhysical20261204"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1207439,
+      "previewSize": [
+        647,
+        1400
+      ],
+      "previewBytes": 154648,
+      "previewFormat": "JPG",
+      "previewPath": "/private/tmp/fbooks-cbz-ios-physical-20261204/54-cold-second-page.jpg",
+      "imageCandidates": {
+        "54-cold-second-page.png": 1207439,
+        "54-cold-second-page.jpg": 154648,
+        "54-cold-second-page-small.png": 730369
+      },
+      "previewCompressionTool": "sips",
+      "visibleButtons": [
+        "重试"
+      ]
+    }
+  ],
+  "retainedFailures": [
+    {
+      "classification": "measurement_setup",
+      "case": "首轮将两图Base64放进SSH命令参数，子命令退出1；stderr未单独保存，异常还展开大参数",
+      "handling": "具体首轮退出原因不定论。只读挂载唯一新卷确认完全空后，改标准输入传送并完成首次实际播种，未重跑整段建卷；后续异常只报有界退出码。"
+    },
+    {
+      "classification": "measurement_archive_path",
+      "case": "SQLite/原生导入成功后，量具只复制Documents，找不到托管CBZ",
+      "handling": "原资产明确位于Library/Application Support；只补取同一次导入的该目录，ZIP CRC/两图有序SHA和服务端完整SHA精确，不重新导入。"
+    },
+    {
+      "classification": "measurement_snapshot_readiness",
+      "case": "31/34即时树没有阅读按钮，但本报告原始35/40稳定树早已包含关闭/阅读操作/阅读设置/上一页/下一页，且share_queue提示仍在。",
+      "handling": "此前将即时缺节点写为持续原生语义缺失，判断错误，已更正。保留全部原快照与输入；当时按OS图坐标操作不证明原生控件不可用。冷53/54控件隐藏不用于判定丢树，完整VoiceOver仍未验。"
+    },
+    {
+      "classification": "measurement_schema",
+      "case": "只读进度量具猜错表名stored_reading_progress和列名locator_json，KeyError",
+      "handling": "使用同次已经归档的stored_reading_progresses/locator_value确认page1；原始空副本与后续page1副本保持，未重放翻页或延长观察窗口。"
+    },
+    {
+      "classification": "isolation_boundary",
+      "case": "无AppGroup独立宿主显示share_queue错误叠层，遮挡部分底部提示",
+      "handling": "不点击其重试或修改原AppGroup；图像可见与locator/归档范围独立通过，不计完整无遮挡布局或分享验收。"
+    },
+    {
+      "classification": "cleanup",
+      "case": "行为验证后主动中断XCTest，exit75",
+      "handling": "驱动终态与受控行为通过分开计数；USB正常退出0，不称整套XCTest通过。"
+    }
+  ],
+  "documentationAndSkillAssessment": "同步清单/路线图及原异步CBZ报告后续索引；复用现有原生/归档工具，无需新技能。已有托管路径与格式专属locator规则适用；补充大夹具改用stdin及异常不展开载荷的具体规则。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/inputs-before-build.json",
+      "bytes": 69067,
+      "sha256": "69f18096ad74682b0023168283fff561a48d0222d618cf3b4f295b8036c504ab"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/ios-host-inputs-before.json",
+      "bytes": 7705,
+      "sha256": "b7014cced99e9db0e90d5e2712546accce374761bf509efd66aebc238e4a7e76"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/signed-manifest.json",
+      "bytes": 23688,
+      "sha256": "a96992e6489101fc523713baa5dd8239360f4b73d4f114b3545c20302a884593"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/fixture-pages.json",
+      "bytes": 320,
+      "sha256": "ec84ecebffcce4fe33cf85b2b89926068c7031a11c6137a87f4ab44846609bc3"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/seed-first-failure-readonly-audit.json",
+      "bytes": 59,
+      "sha256": "26a0df192fc85f7e2069893b51210e83c3db119b5797c08281101d67e9e2590e"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/seed-stdin-result.json",
+      "bytes": 187,
+      "sha256": "ef8e798bd89e2c005465aee68c5cbb1f1c65edeb199553b8d9e4fe1e9f057bec"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/seed-result.json",
+      "bytes": 378,
+      "sha256": "fae70706438cc692870ba952077c268a48144a9be66f19de85963b53d6a1fce4"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/service-prepare-result.json",
+      "bytes": 333,
+      "sha256": "0a5e9f99358b95bf242a4de17c2231596261d6b3eafb1ea2e11b9be066e6235e"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/service-readiness.json",
+      "bytes": 251,
+      "sha256": "39419f0d287773e107235bb34e7904c1ba2b8d861679f14c5724fafb6addb4c3"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/15-config-input-result.json",
+      "bytes": 261,
+      "sha256": "4bbaf3a7a49ee3e7eda54f511de072eaf8ff710d8d0bd9bd6e332d38366d68e3"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/24-single-native-import-input.json",
+      "bytes": 64,
+      "sha256": "775c6ebc6acf89042ca3b334318d0bb2105de38ad8920310bf0f66e733e462fe"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/27-native-import-result.json",
+      "bytes": 946,
+      "sha256": "30a2ea0ec1731667b016bd5d6aa1b12a11b7c5e606fcfad48421365fc5c67497"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/37-next-page-input.json",
+      "bytes": 203,
+      "sha256": "77300f22780258fc8fe1c30eba0596d9093dec8f462420321fa169d50f2fac3b"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/39-page-turn-result.json",
+      "bytes": 636,
+      "sha256": "76b3dc8cab813bc262d0ca4d5e7e1643280ee1cf7878b1359e7af49e59557159"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/41-server-archive-contract.json",
+      "bytes": 169,
+      "sha256": "1283ce2b0e3eeaa2a3bdbddd9e44742886869b4a1533635a867980a74f6dfc42"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/43-native-HTTP-protocol-audit.json",
+      "bytes": 1261,
+      "sha256": "a5fccb42d9e55614a751d07bbe687877ba0b8901f13e190106b6cb60cb9dd577"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/45-service-cleanup-result.json",
+      "bytes": 267,
+      "sha256": "42de850d6e16b6c8298471a173e2813a64b4286b9a3fe41adda53b8df06af3e0"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/49-cold-launch-input.json",
+      "bytes": 80,
+      "sha256": "fb20a51d2ad36d9926b0239a0563101ecfa8c77d45f3472efaed9a057cbef24b"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/56-cold-result.json",
+      "bytes": 499,
+      "sha256": "62d593e9330151f7f2e6e089723709dcf7f889b0364f0985f02147b443cb4285"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/57-cold-file-contract.json",
+      "bytes": 296,
+      "sha256": "6bd2f640b16effbbd2d805f96d63bac3c28fbb485d9f864718476d1cc72154d2"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/58-device-termination.json",
+      "bytes": 293,
+      "sha256": "d5fcdbfe3e237b88109447f88531b762199656ee53efa6010fbe66b76aaefe3c"
+    },
+    {
+      "path": "/private/tmp/fbooks-cbz-ios-physical-20261204/62-device-cleanup-result.json",
+      "bytes": 515,
+      "sha256": "d4469f78ca3404a29fc3df9e41dbbbc614827fb4115b43c521521e19047ba4b6"
+    }
+  ],
+  "toolbarSemanticsCorrection20261204": {
+    "report": "comic-toolbar-native-readiness-ios-physical-20261204.json",
+    "originalPersistentMissingClaimWasIncorrect": true,
+    "originalStableEvidence": [
+      "35-after-toolbar-tap-nodes.json",
+      "40-second-page-nodes.json"
+    ],
+    "stableButtonsWithShareQueueErrorPresent": [
+      "关闭",
+      "阅读操作",
+      "阅读设置",
+      "上一页",
+      "下一页"
+    ],
+    "followup": "同冻结Release本机CBZ也在26原始稳定树包含按钮，后续同PID原生下一页/关闭实际通过；系统便捷访问误触另保留，不归因SnackBar。",
+    "rawEvidenceFilesNotRewritten": true
+  }
+}

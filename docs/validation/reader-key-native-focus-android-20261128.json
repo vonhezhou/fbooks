@@ -1,0 +1,2020 @@
+{
+  "date": "2026-11-28",
+  "scope": "Android 首次导航原生焦点修复与自定义阅读键验收",
+  "status": "本轮已复现缺陷修复；历史首次失败无法回溯定因；整项真机验收未完成",
+  "device": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "androidApi": 36,
+    "isolation": "实际FD见actual-open-disks.txt，显式独立data/cache/encryption-key；未操作5554或任何iPhone",
+    "bootId": "a95b8b39-e319-4df0-a6de-e8cf6f0b4c6a"
+  },
+  "fixture": {
+    "file": "fixture.fb2",
+    "bytes": 1689,
+    "sha256": "2d22234a44114977f67efcf997a485559b61ff28a8fb414e049f63ff0e94052b",
+    "provenance": "从历史完整验收备份提取同字节托管原件，通过正式本机HTTP导入；未修改原11本实例"
+  },
+  "rootCause": {
+    "confirmed": "PID6703冷进程原生焦点为空；首个PageDown使touchMode true→false，焦点null→FlutterView；Activity仅收到action=1，Dart未收到按下，正文仍Front matter。",
+    "source": "https://github.com/aosp-mirror/platform_frameworks_base/blob/android-16.0.0_r1/core/java/android/view/ViewRootImpl.java",
+    "sourceMethods": [
+      "isNavigationKey",
+      "checkForLeavingTouchModeAndConsume",
+      "leaveTouchMode"
+    ],
+    "evidence": [
+      "44-focus-cold-body.json",
+      "45-focus-first-page-down.json",
+      "45-cold-key-log.txt",
+      "aosp-touch-mode-excerpt.java"
+    ],
+    "counterexample": "第28组触摸模式1→0但已有原生焦点时PageUp能导航；模式1本身不是充分条件。",
+    "historicalLimit": "历史20261127的07-page-down.json没有原生按下/焦点日志，不将本轮定位追认为其根因。"
+  },
+  "productChange": {
+    "file": "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt",
+    "behavior": "super.onCreate完成后仅一次请求FlutterView原生焦点；不改Dart焦点、按键映射、编辑与路由门控。"
+  },
+  "groups": [
+    {
+      "kind": "原产品+只读Dart/原生键诊断",
+      "apk": "key-diagnostic.apk",
+      "pids": [
+        3327,
+        5070
+      ],
+      "results": [
+        "历史设置关闭/音量下/PageDown序列本组2→3成功",
+        "默认音量下保持页2",
+        "下一页重绑N后旧PageDown保持3，N到4",
+        "上一页尝试同N提示冲突且next映射保持",
+        "新PID配置恢复，独立29/30组旧键保持3、N到4",
+        "正式reset后映射空，PageDown生效且N失效"
+      ],
+      "retainedFailure": "PID5070首次PageUp仍页4，断言预期页3失败；后续动作即时停止，保留24/24b与原生日志。"
+    },
+    {
+      "kind": "原产品+原生焦点只读诊断",
+      "apk": "native-focus-diagnostic.apk",
+      "pids": [
+        6305,
+        6703
+      ],
+      "results": [
+        "独立冷进程首PageDown未导航，捕获焦点恢复消费链路；不计通过"
+      ]
+    },
+    {
+      "kind": "初始原生焦点修复+只读诊断",
+      "apk": "focus-fix-diagnostic.apk",
+      "pids": [
+        6990,
+        7352
+      ],
+      "results": [
+        "两个独立冷进程首PageDown到First section、首PageUp回Front matter",
+        "启动nativeFocus已有FlutterView，首键DOWN进入Activity与Dart",
+        "搜索框ASCII原生输入/IME，编辑态PageDown查询与章节保持"
+      ]
+    },
+    {
+      "kind": "最终正式产品源码无KEYROUTE诊断",
+      "apk": "final-product.apk",
+      "pid": 8021,
+      "sha256": "64631ff0ec14e254eac351f2ae47a9213450f6c58e6304e01bd9a7c8985cce34",
+      "results": [
+        "冷启动首PageDown实际进入First section",
+        "正式辅助设置关闭后音量下保持页2，单次PageDown到页3",
+        "frameworkErrors为空，原生树无可见启动错误",
+        "唯一测试书正式删除，阅读/书签/批注空；默认键映射空且音量翻页关闭"
+      ],
+      "sourceBoundary": "临时宿主仅保留隔离identity/ready入口及与正式宿主相同的焦点修复；包映射恢复到工作区正式源码，最终不含KEYROUTE；415项lib/vendor/pubspec/native输入摘要单列。"
+    }
+  ],
+  "pageAssertions": {
+    "11-close-default": [
+      "2"
+    ],
+    "12-disabled-volume": [
+      "2"
+    ],
+    "13-first-after-volume-page-down": [
+      "3"
+    ],
+    "16-old-page-down-disabled": [
+      "3"
+    ],
+    "17-custom-n-next": [
+      "4"
+    ],
+    "24-restored-previous": [
+      "4"
+    ],
+    "28-controlled-touch-page-up": [
+      "3"
+    ],
+    "29-restored-old-key-disabled": [
+      "3"
+    ],
+    "30-restored-custom-n-next": [
+      "4"
+    ],
+    "34-default-previous": [
+      "3"
+    ],
+    "35-default-page-down": [
+      "4"
+    ],
+    "36-old-n-disabled": [
+      "4"
+    ],
+    "61-final-close-settings": [
+      "2"
+    ],
+    "62-final-disabled-volume": [
+      "2"
+    ],
+    "63-final-after-volume-page-down": [
+      "3"
+    ]
+  },
+  "retainedFailures": [
+    {
+      "classification": "验收副本资源打包问题",
+      "files": [
+        "build.log",
+        "build-assets-complete.log"
+      ],
+      "cause": "临时包最初遗漏assets/launcher_icon，随后遗漏pubspec声明的curl shader；依照完整资源声明补齐后构建通过；未安装失败产物。"
+    },
+    {
+      "classification": "已复现的原生初始焦点缺陷",
+      "files": [
+        "24-restored-previous.json",
+        "key-log-restored-first-failure.txt",
+        "45-focus-first-page-down.json",
+        "45-cold-key-log.txt"
+      ],
+      "cause": "首按下在Activity之前被系统用于恢复焦点消费；旧断言和现场保留，独立修复组不覆盖失败。"
+    },
+    {
+      "classification": "量具面板动画时序",
+      "files": [
+        "31-reset-visible.json",
+        "32-reset-visible-stable.json"
+      ],
+      "cause": "31组打开面板后立即滑动未滚动到重置；读回实际树后在稳定面板定位，未据未滚动推断产品失效。"
+    }
+  ],
+  "validation": {
+    "plan": "原生焦点问题由Android冷进程真实输入验证，不写镜像Flutter单测；无外部接口修改，不启真实服务契约；按项目要求执行基线。",
+    "analyze": "flutter analyze通过，No issues found",
+    "fullTest": "flutter test 5355项通过，1分48秒",
+    "nativeBuild": "诊断组与最终正式源码隔离APK构建通过",
+    "visual": "未新增截图；正文、页码、原生焦点与SQLite结构化证据足以判断本范围，不宣称像素或字形视觉验收"
+  },
+  "cleanup": {
+    "snapshot": "65-final-empty.json",
+    "archive": "final-empty-state.tar",
+    "appForceStopped": true,
+    "httpServer": "本机18769已停止",
+    "temporaryPackageMappingRestored": true,
+    "nativeDiagnosticRemovedFromFinalHost": true,
+    "database": "所有用户表完整行与01-empty逐表相同，见database-cleanup-comparison.json",
+    "dataOnlyArchive": "final-data-only.tar",
+    "preserved": "完整原归档包含调试Flutter资产与既有转换缓存；数据副本仅剔除flutter_assets，不删除原缓存。"
+  },
+  "limits": [
+    "模拟器ADB事件不代替物理翻页器、厂商真机、长按重复、蓝牙断连或屏幕锁定",
+    "未验证iPhone XR，用户明确暂不使用",
+    "历史首个PageDown缺少原始日志，仍无法回溯确认根因",
+    "自定义键绑定/冲突/恢复在诊断版验证；最终版另验默认冷启动与设置音量链路，没有冒充全场景重跑"
+  ],
+  "knowledgeReview": "已同步架构的原生焦点契约、roadmap、backlog与lessons；无需新增或修改技能。",
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-key-route-android-20261128",
+    "manifest": [
+      {
+        "file": "01-empty-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "01-empty.json",
+        "bytes": 11754,
+        "sha256": "86cd882c9962f39e69eb3c92b4e2b5bdc27f07dfbb4c69e17f6bac872ecb9250"
+      },
+      {
+        "file": "01-empty.sqlite",
+        "bytes": 110592,
+        "sha256": "762067f74b532afd06ca5c47186384df9243275419d7087b313e7549622021d6"
+      },
+      {
+        "file": "01-empty.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "01-empty.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "02-add-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "02-add.json",
+        "bytes": 10147,
+        "sha256": "082b062927e045a06f0ba677a14ea8959a3b3e02a6b4ae7763c9d51517737be1"
+      },
+      {
+        "file": "02-add.sqlite",
+        "bytes": 110592,
+        "sha256": "762067f74b532afd06ca5c47186384df9243275419d7087b313e7549622021d6"
+      },
+      {
+        "file": "02-add.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "02-add.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "03-url-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "03-url.json",
+        "bytes": 8736,
+        "sha256": "ba39f0af7705829958b3b6eaec7ad0610020ad1ec7976b6725d753e5948e7033"
+      },
+      {
+        "file": "03-url.sqlite",
+        "bytes": 110592,
+        "sha256": "762067f74b532afd06ca5c47186384df9243275419d7087b313e7549622021d6"
+      },
+      {
+        "file": "03-url.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "03-url.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "04-url-input-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "04-url-input.json",
+        "bytes": 8757,
+        "sha256": "c127786676a7b5bd6f896415fa1ff94d09f57799dd7b55833dc64e3394b8dff1"
+      },
+      {
+        "file": "04-url-input.sqlite",
+        "bytes": 110592,
+        "sha256": "762067f74b532afd06ca5c47186384df9243275419d7087b313e7549622021d6"
+      },
+      {
+        "file": "04-url-input.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "04-url-input.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "05-import-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "05-import.json",
+        "bytes": 13990,
+        "sha256": "d9c19d3152c340896996053cb1ba0646e5068a0a6126889e018728c3f6fb445a"
+      },
+      {
+        "file": "05-import.sqlite",
+        "bytes": 110592,
+        "sha256": "8b460fcc278a7f5c2e7b7f495e50bb381ba87aeb79ff85c9ae78813341ca2316"
+      },
+      {
+        "file": "05-import.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "05-import.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "06-open-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "06-open.json",
+        "bytes": 6119,
+        "sha256": "f8b398bd2db1fae10213e4b9fa80b85c17343f8549848f26728a7dc7e7e4282f"
+      },
+      {
+        "file": "06-open.sqlite",
+        "bytes": 110592,
+        "sha256": "abfaf499192e9b3a39b1e2507e9d10126c07db1148a731fa7ae269f43acd0cee"
+      },
+      {
+        "file": "06-open.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "06-open.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "07-initial-page-down-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "07-initial-page-down.json",
+        "bytes": 8572,
+        "sha256": "30de99e60f5d7c18fccb2300b1235107ec46e3247c4375d533e7e5678e93f8e6"
+      },
+      {
+        "file": "07-initial-page-down.sqlite",
+        "bytes": 110592,
+        "sha256": "43708ea76dd4b377c3ee428862b7177a0b9cf1d563f23fedfe0e2fe90ad31e43"
+      },
+      {
+        "file": "07-initial-page-down.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "07-initial-page-down.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "08-toolbar-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "08-toolbar.json",
+        "bytes": 12386,
+        "sha256": "2e7de0b637838ee6856ebcc1cb6c7f10b55500ab3af0f18f9a7eb0bb9654ee87"
+      },
+      {
+        "file": "08-toolbar.sqlite",
+        "bytes": 110592,
+        "sha256": "44a594f4ba781ff256fd43ddc75a3d0e86f75238e5b676509c7f7484a5f5f7c7"
+      },
+      {
+        "file": "08-toolbar.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "08-toolbar.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "09-actions-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "09-actions.json",
+        "bytes": 10645,
+        "sha256": "e2f7bd6b9db587ff100ec3d0886fd3127a794d447446d80bca7ebbbf70cc8a38"
+      },
+      {
+        "file": "09-actions.sqlite",
+        "bytes": 110592,
+        "sha256": "1345538d1f100c4d8ea9e78876c8040efdd73a8776cdff2cd2a47531e9487232"
+      },
+      {
+        "file": "09-actions.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "09-actions.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "10-assistance-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "10-assistance.json",
+        "bytes": 19237,
+        "sha256": "c6976a81546c3c7d50a75d9beceb76c0b321df466995bfe75cfe16b10f754961"
+      },
+      {
+        "file": "10-assistance.sqlite",
+        "bytes": 110592,
+        "sha256": "0fcdc68001aa40dbe7308a28337493d7c65fa64b5e19e07242d203ea76167e4e"
+      },
+      {
+        "file": "10-assistance.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "10-assistance.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "11-close-default-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "11-close-default.json",
+        "bytes": 12387,
+        "sha256": "96005efa155bb53afd1ba91e42b345da0c76f9ab8b5c0bb0d2eacb672bef0304"
+      },
+      {
+        "file": "11-close-default.sqlite",
+        "bytes": 110592,
+        "sha256": "ed660a110c8b9373b66a0f492e09dde6a12ea9b9ee0b400a052d6c907b7e563c"
+      },
+      {
+        "file": "11-close-default.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "11-close-default.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "12-disabled-volume-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "12-disabled-volume.json",
+        "bytes": 12387,
+        "sha256": "f22120e4ff265c60c15d9455fde9ccc74c842c2f6771a926f35e4afc3181349b"
+      },
+      {
+        "file": "12-disabled-volume.sqlite",
+        "bytes": 110592,
+        "sha256": "8f97b72e45f097da6ef24cdba21a7f9ba662324ce3e138ab2d1f4cf62cf42d68"
+      },
+      {
+        "file": "12-disabled-volume.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "12-disabled-volume.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "13-first-after-volume-page-down-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "13-first-after-volume-page-down.json",
+        "bytes": 14639,
+        "sha256": "b6de841b788283924ccdbfdf86ccf6371c3ab1cf9fcb32e044a7688ebb5e7218"
+      },
+      {
+        "file": "13-first-after-volume-page-down.sqlite",
+        "bytes": 110592,
+        "sha256": "9bd763bb558ecae60f73cc7291049583fa3075d76a68702c7cf43d50dde0d33b"
+      },
+      {
+        "file": "13-first-after-volume-page-down.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "13-first-after-volume-page-down.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "14-capture-next-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "14-capture-next.json",
+        "bytes": 10808,
+        "sha256": "972378b83175311c77b68b7004f4826da41a3f3c44544c139e8c320221ff2ee8"
+      },
+      {
+        "file": "14-capture-next.sqlite",
+        "bytes": 110592,
+        "sha256": "cf6651934de3fa164a27a88db4513af75fe2f3061094104e2c40aa1cbc7300ff"
+      },
+      {
+        "file": "14-capture-next.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "14-capture-next.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "15-bound-n-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "15-bound-n.json",
+        "bytes": 19669,
+        "sha256": "e85a568a8d81853a69a5bdfcbb5f9cc9253d74047d7361c8109f4f7833f8e930"
+      },
+      {
+        "file": "15-bound-n.sqlite",
+        "bytes": 110592,
+        "sha256": "24009de97acf410396d16202a789df66a56c1dc6ae752bef458f0ed65381ab17"
+      },
+      {
+        "file": "15-bound-n.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "15-bound-n.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "16-old-page-down-disabled-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "16-old-page-down-disabled.json",
+        "bytes": 15037,
+        "sha256": "0ae1fa673c711ed0b39ccd8c5727abf66af050f66b51ef6020577c0cc3c3aedc"
+      },
+      {
+        "file": "16-old-page-down-disabled.sqlite",
+        "bytes": 110592,
+        "sha256": "786b0b35ca07a503471520add85688bc955093b5788d51b5744ff284b919261a"
+      },
+      {
+        "file": "16-old-page-down-disabled.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "16-old-page-down-disabled.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "17-custom-n-next-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "17-custom-n-next.json",
+        "bytes": 11790,
+        "sha256": "ec6782acb85c0652a254c9dd097259091c2a267a2a7c87c80ad81f17af3a7883"
+      },
+      {
+        "file": "17-custom-n-next.sqlite",
+        "bytes": 110592,
+        "sha256": "ed4d8e9ba473b9a07d3534871352f450b85796aaa703050c04f1b039906f43d7"
+      },
+      {
+        "file": "17-custom-n-next.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "17-custom-n-next.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "18-conflict-n-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "18-conflict-n.json",
+        "bytes": 19403,
+        "sha256": "9f87636010271993af6ac57eeb96d3e27a0c00745b058c8db6648286f898633c"
+      },
+      {
+        "file": "18-conflict-n.sqlite",
+        "bytes": 110592,
+        "sha256": "dcafd18e5712e59973985a4f46a16310861547ca24a7b4a6eec7a8e39f37ffbe"
+      },
+      {
+        "file": "18-conflict-n.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "18-conflict-n.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "19-conflict-message-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "19-conflict-message.json",
+        "bytes": 17645,
+        "sha256": "5891e95e2cc405dd63d88a8dd2a853a02c43efc286901198d4d5129c35c620ea"
+      },
+      {
+        "file": "19-conflict-message.sqlite",
+        "bytes": 110592,
+        "sha256": "137c55cbee667ebfa22e9a3c485027db5ba9af97e5f45b5f7ac8ea7ed07fac28"
+      },
+      {
+        "file": "19-conflict-message.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "19-conflict-message.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "20-before-restart-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "20-before-restart.json",
+        "bytes": 17645,
+        "sha256": "013bbcf1642eeb87c9c66bf6f88c78356dc3fa5f90b67321e57da6ca50c719f4"
+      },
+      {
+        "file": "20-before-restart.sqlite",
+        "bytes": 110592,
+        "sha256": "eb0afa02ddfc06740380113be28eb876fce5ac72f7e0e78e5795fff809d86235"
+      },
+      {
+        "file": "20-before-restart.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "20-before-restart.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "21-library-before-restart-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "21-library-before-restart.json",
+        "bytes": 14299,
+        "sha256": "cbbf3e48783046f5e48a1ce4b91e36cd4ca6ace1cd725b70f2da744e6efcc819"
+      },
+      {
+        "file": "21-library-before-restart.sqlite",
+        "bytes": 110592,
+        "sha256": "208832434d5e5d6a9eedff5c2891e9cf4814edda8be04975475268fee3788320"
+      },
+      {
+        "file": "21-library-before-restart.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "21-library-before-restart.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "22-new-process-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "22-new-process.json",
+        "bytes": 14300,
+        "sha256": "d0e72dfe299ae5fe9152ef4fbe4b85878a295e65719cc28a70af6f93347da6ee"
+      },
+      {
+        "file": "22-new-process.sqlite",
+        "bytes": 110592,
+        "sha256": "208832434d5e5d6a9eedff5c2891e9cf4814edda8be04975475268fee3788320"
+      },
+      {
+        "file": "22-new-process.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "22-new-process.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "23-restored-body-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "23-restored-body.json",
+        "bytes": 7847,
+        "sha256": "f5bbc895804218148d78b29f2e6ec68e1d044a3d32afc36892f8ee793cb39467"
+      },
+      {
+        "file": "23-restored-body.sqlite",
+        "bytes": 110592,
+        "sha256": "98a889d6627ad56ff0b2c21fe03870865c2e203c3ab6077e7e3196c6203ff08e"
+      },
+      {
+        "file": "23-restored-body.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "23-restored-body.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "24-restored-previous-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "24-restored-previous.json",
+        "bytes": 11662,
+        "sha256": "a2ffaf08ca2aafae962c7b2f5aef1aaf184a75a1f99bc4a492b39fe787cd1ac4"
+      },
+      {
+        "file": "24-restored-previous.sqlite",
+        "bytes": 110592,
+        "sha256": "018866d8b6bed7e38a8eb6bd7365ff41d3a3ce6837c36fae92da676f6f05109b"
+      },
+      {
+        "file": "24-restored-previous.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "24-restored-previous.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "24b-failure-still-current-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "24b-failure-still-current.json",
+        "bytes": 11662,
+        "sha256": "13d6469d51ac4a953fd843f4fc2ae0734eacaf5108274ec2be4d6b6705f79a3b"
+      },
+      {
+        "file": "24b-failure-still-current.sqlite",
+        "bytes": 110592,
+        "sha256": "101bd1f681c0eba48331f656aca2f179be6574fcb4405694de031b90f0c27d17"
+      },
+      {
+        "file": "24b-failure-still-current.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "24b-failure-still-current.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "28-controlled-touch-page-up-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "28-controlled-touch-page-up.json",
+        "bytes": 14669,
+        "sha256": "e11a20ddbfcccba14e94788d8ecc0d3753d999b09b724e9ad594f5d4356fd504"
+      },
+      {
+        "file": "28-controlled-touch-page-up.sqlite",
+        "bytes": 110592,
+        "sha256": "1d9f36a81416d128d9e1b7da487cabdba5ac3f2893b1e3c51698a0c034c8e328"
+      },
+      {
+        "file": "28-controlled-touch-page-up.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "28-controlled-touch-page-up.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "28-key-log.txt",
+        "bytes": 6013,
+        "sha256": "6c7bb586a74e35dc76d510dfb69366fbefd85c21e21d443383636f3c50f5061d"
+      },
+      {
+        "file": "28-touch-after.txt",
+        "bytes": 78365,
+        "sha256": "1cdae3bba54cc858bc8851db484b7a476c2bc58a16559314cc1dbaa3adeba0ed"
+      },
+      {
+        "file": "28-touch-before.txt",
+        "bytes": 78352,
+        "sha256": "56ac272da5ceacb7be7edb13ef6a12b4a467220eff66d5eb32fe9efe4620913d"
+      },
+      {
+        "file": "29-restored-old-key-disabled-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "29-restored-old-key-disabled.json",
+        "bytes": 14668,
+        "sha256": "ddc80adfb61563145033651d609d592281c8915120a68056074cbbcef05cbc5c"
+      },
+      {
+        "file": "29-restored-old-key-disabled.sqlite",
+        "bytes": 110592,
+        "sha256": "fd436c0f2707acdbe7874f3084ad23d7685e291918369bd56646b16676e26c93"
+      },
+      {
+        "file": "29-restored-old-key-disabled.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "29-restored-old-key-disabled.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "30-restored-custom-n-next-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "30-restored-custom-n-next.json",
+        "bytes": 11790,
+        "sha256": "2f0528ea9299a9804ed2e30afc5b1a1a907cdb87a6a2e9d7a47ea91ce6978712"
+      },
+      {
+        "file": "30-restored-custom-n-next.sqlite",
+        "bytes": 110592,
+        "sha256": "475f8be6844bff7d0b571aade002a6cd30cd8b6c3f21b25813349c2e365f44ac"
+      },
+      {
+        "file": "30-restored-custom-n-next.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "30-restored-custom-n-next.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "31-reset-visible-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "31-reset-visible.json",
+        "bytes": 19327,
+        "sha256": "cd79911b19cea2423da12c0a7a3a4c56b9e18d00e7710a7c2a2d41d0ab1fa9ee"
+      },
+      {
+        "file": "31-reset-visible.sqlite",
+        "bytes": 110592,
+        "sha256": "33a5557b2b068990d2e749b60df5c8955f8883b1ed6ba1309866cfccb68638c2"
+      },
+      {
+        "file": "31-reset-visible.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "31-reset-visible.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "32-reset-visible-stable-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "32-reset-visible-stable.json",
+        "bytes": 18759,
+        "sha256": "85e80217f833df53fa137ca35595cdafa2881de9452feafe71c8542ef6bf25d2"
+      },
+      {
+        "file": "32-reset-visible-stable.sqlite",
+        "bytes": 110592,
+        "sha256": "11140dff01839eca0b94d2fda7aa1522847db4d7227dfbc1aeb1b49d0bad960e"
+      },
+      {
+        "file": "32-reset-visible-stable.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "32-reset-visible-stable.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "33-reset-defaults-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "33-reset-defaults.json",
+        "bytes": 18667,
+        "sha256": "ec255139f0aefe21a069f9fc04eb87b818434409db159f42b40cb1d5bb42739d"
+      },
+      {
+        "file": "33-reset-defaults.sqlite",
+        "bytes": 110592,
+        "sha256": "b97c2a7a6183ea05a7a40bf2f92302a0485fc0eb4c7451008e95214e614abb69"
+      },
+      {
+        "file": "33-reset-defaults.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "33-reset-defaults.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "34-default-previous-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "34-default-previous.json",
+        "bytes": 14533,
+        "sha256": "11da2610277f62dda0d2b8812a24ed8252b4c63de52d4aac96fdabbf1101f19a"
+      },
+      {
+        "file": "34-default-previous.sqlite",
+        "bytes": 110592,
+        "sha256": "12bef69661356b63a52ffa134d1c862a230750dac7ddf0249294a094603aa930"
+      },
+      {
+        "file": "34-default-previous.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "34-default-previous.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "35-default-page-down-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "35-default-page-down.json",
+        "bytes": 11656,
+        "sha256": "9a06ea7279180a653343b57d6a8a670f2c41248cb65f9d0d1f2df8723cfca090"
+      },
+      {
+        "file": "35-default-page-down.sqlite",
+        "bytes": 110592,
+        "sha256": "c7f75e2f59821cf1dea92a49a4acc89db77078b8623cae2d4c3a1f86f92106bb"
+      },
+      {
+        "file": "35-default-page-down.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "35-default-page-down.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "36-old-n-disabled-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "36-old-n-disabled.json",
+        "bytes": 11655,
+        "sha256": "6e08cd6cc695416c24da143b5da24f36113f820f66b56f3009260a94cd620c45"
+      },
+      {
+        "file": "36-old-n-disabled.sqlite",
+        "bytes": 110592,
+        "sha256": "2c0e99a7e5f91dbca3b33732ad149c6f3238bdceff0500c567904362efdc3b11"
+      },
+      {
+        "file": "36-old-n-disabled.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "36-old-n-disabled.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "37-cleanup-menu-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "37-cleanup-menu.json",
+        "bytes": 10259,
+        "sha256": "6d6a6b1eff26ee50b52621ace54b754a075e85951f72f026841f67d7752c3d76"
+      },
+      {
+        "file": "37-cleanup-menu.sqlite",
+        "bytes": 110592,
+        "sha256": "939d1538d7cd90059a84408dde85e570686a4eed0326d943f7e3d1e66c34cc86"
+      },
+      {
+        "file": "37-cleanup-menu.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "37-cleanup-menu.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "38-remove-confirm-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "38-remove-confirm.json",
+        "bytes": 10649,
+        "sha256": "181e49597dd1fec6ffee0fe274e98e220188a1cfd16bccdd4fa852f8ca3bb1d1"
+      },
+      {
+        "file": "38-remove-confirm.sqlite",
+        "bytes": 110592,
+        "sha256": "939d1538d7cd90059a84408dde85e570686a4eed0326d943f7e3d1e66c34cc86"
+      },
+      {
+        "file": "38-remove-confirm.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "38-remove-confirm.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "39-final-empty-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "39-final-empty.json",
+        "bytes": 12545,
+        "sha256": "c26a896315cc983e647515716ea15f6fe34c0fe6228c24946fc9a988653c218b"
+      },
+      {
+        "file": "39-final-empty.sqlite",
+        "bytes": 110592,
+        "sha256": "95d8c33d9316434ac199a388920a1b9588b83224986b2e72d2848e81cd0bc1e9"
+      },
+      {
+        "file": "39-final-empty.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "39-final-empty.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "40-focus-package-empty-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "40-focus-package-empty.json",
+        "bytes": 12018,
+        "sha256": "f4df450dc40201c2890dd39359e667541ea1d9a56b6b9f4a6e5dd7a9e78f27fa"
+      },
+      {
+        "file": "40-focus-package-empty.sqlite",
+        "bytes": 110592,
+        "sha256": "95d8c33d9316434ac199a388920a1b9588b83224986b2e72d2848e81cd0bc1e9"
+      },
+      {
+        "file": "40-focus-package-empty.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "40-focus-package-empty.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "41-focus-import-url-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "41-focus-import-url.json",
+        "bytes": 9021,
+        "sha256": "ed3f04dfd8b7a718b01be73e2fba50bb0457cbd8c1691606c538f9b3d4df0a1c"
+      },
+      {
+        "file": "41-focus-import-url.sqlite",
+        "bytes": 110592,
+        "sha256": "95d8c33d9316434ac199a388920a1b9588b83224986b2e72d2848e81cd0bc1e9"
+      },
+      {
+        "file": "41-focus-import-url.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "41-focus-import-url.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "42-focus-imported-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "42-focus-imported.json",
+        "bytes": 14253,
+        "sha256": "80209347f9cedaaaf9c0460b8f8d355de065f66452fc0e60ae360feb3983bfbc"
+      },
+      {
+        "file": "42-focus-imported.sqlite",
+        "bytes": 110592,
+        "sha256": "8b2a9622aefa7b7f17338679d2815091d4952f2429f6fb2e5548ce234e397068"
+      },
+      {
+        "file": "42-focus-imported.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "42-focus-imported.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "43-focus-new-process-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "43-focus-new-process.json",
+        "bytes": 13745,
+        "sha256": "0c419e47e4a7b9450e737b29c3ade27ebf92410d1fcd63875cbeedf5dd98cdb9"
+      },
+      {
+        "file": "43-focus-new-process.sqlite",
+        "bytes": 110592,
+        "sha256": "8b2a9622aefa7b7f17338679d2815091d4952f2429f6fb2e5548ce234e397068"
+      },
+      {
+        "file": "43-focus-new-process.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "43-focus-new-process.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "44-focus-cold-body-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "44-focus-cold-body.json",
+        "bytes": 6384,
+        "sha256": "a04ae660acbeafb363b5c7eb37a5d19ba02361efa6766bf53aee591b3ef33490"
+      },
+      {
+        "file": "44-focus-cold-body.sqlite",
+        "bytes": 110592,
+        "sha256": "3ebb67572d3eccaffc3c93004a34da4abeddb09a89dea9be93f474c773f7b8ea"
+      },
+      {
+        "file": "44-focus-cold-body.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "44-focus-cold-body.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "45-after-cold-key.txt",
+        "bytes": 77999,
+        "sha256": "da0bd1a9df86c901cb5813856d2843b1bb8f0f64a081b2af969f0dbaab8bd047"
+      },
+      {
+        "file": "45-before-cold-key.txt",
+        "bytes": 78314,
+        "sha256": "961f9e85daa992ed3dcf45ad05ee5231ba9a1988155c05b99c34921ec8a6dacb"
+      },
+      {
+        "file": "45-cold-key-log.txt",
+        "bytes": 10753,
+        "sha256": "868b2774797beaf95e73a3d26648415930868cbeee79c9ec902df94a3a1523fb"
+      },
+      {
+        "file": "45-focus-first-page-down-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "45-focus-first-page-down.json",
+        "bytes": 6384,
+        "sha256": "75cc4ba5dcccb0c4ab8cc1e55ad5172778d0b37bfb8dd6034143bad34d612546"
+      },
+      {
+        "file": "45-focus-first-page-down.sqlite",
+        "bytes": 110592,
+        "sha256": "3ebb67572d3eccaffc3c93004a34da4abeddb09a89dea9be93f474c773f7b8ea"
+      },
+      {
+        "file": "45-focus-first-page-down.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "45-focus-first-page-down.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "46-focus-fix-library-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "46-focus-fix-library.json",
+        "bytes": 14185,
+        "sha256": "da39d42c12c7b4454f1dc1894dd2218f3d3ba4a4ab1fb4a871c4c1573e1262ef"
+      },
+      {
+        "file": "46-focus-fix-library.sqlite",
+        "bytes": 110592,
+        "sha256": "6c0d9e84872385e30be6274685e893386d3b3c89595d24cc5437003cfe610465"
+      },
+      {
+        "file": "46-focus-fix-library.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "46-focus-fix-library.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "47-fixed-cold-body-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "47-fixed-cold-body.json",
+        "bytes": 6382,
+        "sha256": "47370abf44e82fdc2004a3415c92c8b3a17ceca54cd8323379089c615ed82503"
+      },
+      {
+        "file": "47-fixed-cold-body.sqlite",
+        "bytes": 110592,
+        "sha256": "9f1845806dec16ba6744f7cbd739caf6e545b4f9536ffb8a71879ddebd68a2b5"
+      },
+      {
+        "file": "47-fixed-cold-body.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "47-fixed-cold-body.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "48-fixed-after-key.txt",
+        "bytes": 77871,
+        "sha256": "0b636570a2a234a19f9a8f699515aa0f45c533a32cb3519e1534dd47262cc634"
+      },
+      {
+        "file": "48-fixed-before-key.txt",
+        "bytes": 78350,
+        "sha256": "edef43d745e1f978e2e614fb0f094dd2c8057292293afc9330a9673cb23fe44d"
+      },
+      {
+        "file": "48-fixed-first-page-down-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "48-fixed-first-page-down.json",
+        "bytes": 8835,
+        "sha256": "5713f2766cffe425e7e453fa9b516b5ca93eaa6ba991985263713be82da2fbae"
+      },
+      {
+        "file": "48-fixed-first-page-down.sqlite",
+        "bytes": 110592,
+        "sha256": "81a5ce9fcdeebd41e294588790b365046bba0b54f72005fa8b2d7a905390a4c5"
+      },
+      {
+        "file": "48-fixed-first-page-down.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "48-fixed-first-page-down.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "48-fixed-key-log.txt",
+        "bytes": 12432,
+        "sha256": "e787929e9574a2dd38937efb102a5dbb216d24d35f9eca7a03c62ff61e2b675e"
+      },
+      {
+        "file": "49-fixed-library-before-restart-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "49-fixed-library-before-restart.json",
+        "bytes": 14180,
+        "sha256": "16ac98e1105f16dd1472a8def51455fcd50c6efe546ec2df20ce784af2ba1680"
+      },
+      {
+        "file": "49-fixed-library-before-restart.sqlite",
+        "bytes": 110592,
+        "sha256": "1702f7dc7ccb3c29ec737ec9d9aa1b90db54dd11212e06edb935643fd80177d2"
+      },
+      {
+        "file": "49-fixed-library-before-restart.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "49-fixed-library-before-restart.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "50-fixed-second-cold-body-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "50-fixed-second-cold-body.json",
+        "bytes": 8795,
+        "sha256": "17c13cf158b77db9b85843dc8de9d78395f86e4cff02d2671f989db401f37403"
+      },
+      {
+        "file": "50-fixed-second-cold-body.sqlite",
+        "bytes": 110592,
+        "sha256": "17fe2efe3386a1bba7db251531479364ee6e491274761eaaa6aa4a4a2ea51044"
+      },
+      {
+        "file": "50-fixed-second-cold-body.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "50-fixed-second-cold-body.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "51-fixed-first-page-up-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "51-fixed-first-page-up.json",
+        "bytes": 6800,
+        "sha256": "44b3a37bed565e65b18c89d8589d65e47e08935b4226e1d247d607595ba4d297"
+      },
+      {
+        "file": "51-fixed-first-page-up.sqlite",
+        "bytes": 110592,
+        "sha256": "0f9bbb0b0d93601103ec9334e2997930f71470942cdec3ada73bacfcb719ca80"
+      },
+      {
+        "file": "51-fixed-first-page-up.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "51-fixed-first-page-up.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "51-fixed-key-log.txt",
+        "bytes": 13996,
+        "sha256": "561581918c07a92063dca2e36a7b50c5e78d357bcf610c6bd5a37dabe1e3c63d"
+      },
+      {
+        "file": "52-fixed-search-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "52-fixed-search.json",
+        "bytes": 11047,
+        "sha256": "905f5612e7a2f2f42032e869077fc2bb367d609bf273ec1437d4ee0c457cb8ad"
+      },
+      {
+        "file": "52-fixed-search.sqlite",
+        "bytes": 110592,
+        "sha256": "4f5c2bf30b4655c1ae9c17e4adcbb257193a8db76f1f40413d7df64c7747fff3"
+      },
+      {
+        "file": "52-fixed-search.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "52-fixed-search.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "53-fixed-search-input-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "53-fixed-search-input.json",
+        "bytes": 11053,
+        "sha256": "012cdf3a3da2a64c71b105c00e94f81f80fe5b8bb4992fee72217802890ae0ec"
+      },
+      {
+        "file": "53-fixed-search-input.sqlite",
+        "bytes": 110592,
+        "sha256": "0590b1852f40aa0a1bac3b02f8b05786d03abc9181e860f45367485c4ba0c9d5"
+      },
+      {
+        "file": "53-fixed-search-input.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "53-fixed-search-input.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "53-ime.txt",
+        "bytes": 568227,
+        "sha256": "57e1f73eea3910ad71750d71032cb821751f8ef51dbd944959d3d0e3c8cb52b2"
+      },
+      {
+        "file": "54-fixed-editing-page-down-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "54-fixed-editing-page-down.json",
+        "bytes": 11054,
+        "sha256": "fd199795be25316449cb986431b7fb47c4e08ec9375a9a2280f14fa919af0f0c"
+      },
+      {
+        "file": "54-fixed-editing-page-down.sqlite",
+        "bytes": 110592,
+        "sha256": "0590b1852f40aa0a1bac3b02f8b05786d03abc9181e860f45367485c4ba0c9d5"
+      },
+      {
+        "file": "54-fixed-editing-page-down.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "54-fixed-editing-page-down.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "55-fixed-editing-close-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "55-fixed-editing-close.json",
+        "bytes": 10622,
+        "sha256": "896a328d270ce1121c7f9d230752d56070159edd38e1f176495d0af22441c770"
+      },
+      {
+        "file": "55-fixed-editing-close.sqlite",
+        "bytes": 110592,
+        "sha256": "5b8069059ef79a7839b6ec2cc2e3b705cbfb064f324b2be178d0f0732c40a6cc"
+      },
+      {
+        "file": "55-fixed-editing-close.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "55-fixed-editing-close.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "56-final-product-input-library-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "56-final-product-input-library.json",
+        "bytes": 14185,
+        "sha256": "3fae15f70d670a97f99bb9451fb72944499b07683583efb90057588dd3a0d4c2"
+      },
+      {
+        "file": "56-final-product-input-library.sqlite",
+        "bytes": 110592,
+        "sha256": "c6dda517ff8235f28c124c1b21d007fbd94fe28f73a68e993ce89e351ce4305a"
+      },
+      {
+        "file": "56-final-product-input-library.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "56-final-product-input-library.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "57-final-package-library-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "57-final-package-library.json",
+        "bytes": 14184,
+        "sha256": "a955d4cc70d0c09ead1d2019358314824771124d4e8df4ae157feb661f144243"
+      },
+      {
+        "file": "57-final-package-library.sqlite",
+        "bytes": 110592,
+        "sha256": "c6dda517ff8235f28c124c1b21d007fbd94fe28f73a68e993ce89e351ce4305a"
+      },
+      {
+        "file": "57-final-package-library.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "57-final-package-library.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "58-final-cold-body-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "58-final-cold-body.json",
+        "bytes": 6382,
+        "sha256": "be1b990dd1e5a53f3991e8ad31c27a9b10e7348a11e879341d0f269c5cdd989e"
+      },
+      {
+        "file": "58-final-cold-body.sqlite",
+        "bytes": 110592,
+        "sha256": "00e20660298d6592bfe26d87eddf506af93632dcbfd9fc78693109b55cef04ec"
+      },
+      {
+        "file": "58-final-cold-body.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "58-final-cold-body.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "59-final-first-page-down-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "59-final-first-page-down.json",
+        "bytes": 8835,
+        "sha256": "be310596fd8e1f799ea407a91365f25f806483a5d46163dc203a836eb51cf940"
+      },
+      {
+        "file": "59-final-first-page-down.sqlite",
+        "bytes": 110592,
+        "sha256": "ed2e6a1199967b632d2ff317dfd90a47ae52db694c1b84d8e096e56e15fbd702"
+      },
+      {
+        "file": "59-final-first-page-down.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "59-final-first-page-down.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "60-final-assistance-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "60-final-assistance.json",
+        "bytes": 19501,
+        "sha256": "718d900236dc21c582185c58bb8c2a85bc74b58d47c04f7a8784c5b2ffa13bbc"
+      },
+      {
+        "file": "60-final-assistance.sqlite",
+        "bytes": 110592,
+        "sha256": "6c7777f244c80ee558a042b4a4e3caf040959d8c290b1f9e0adc6d053b953293"
+      },
+      {
+        "file": "60-final-assistance.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "60-final-assistance.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "61-final-close-settings-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "61-final-close-settings.json",
+        "bytes": 12650,
+        "sha256": "5a88978d33968aa5022d46ba2c88e10ef572f8120d3f4d9ec29034242b7de1fe"
+      },
+      {
+        "file": "61-final-close-settings.sqlite",
+        "bytes": 110592,
+        "sha256": "4e97aaa43cf69ea8025b4bf37ead91efebf92ac9aa812ddf1bad2b556977032a"
+      },
+      {
+        "file": "61-final-close-settings.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "61-final-close-settings.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "62-final-disabled-volume-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "62-final-disabled-volume.json",
+        "bytes": 12650,
+        "sha256": "0e160a0264d873246505e89dce76399319971e613043aac3b9d408e9cee6885d"
+      },
+      {
+        "file": "62-final-disabled-volume.sqlite",
+        "bytes": 110592,
+        "sha256": "4e97aaa43cf69ea8025b4bf37ead91efebf92ac9aa812ddf1bad2b556977032a"
+      },
+      {
+        "file": "62-final-disabled-volume.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "62-final-disabled-volume.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "63-final-after-volume-page-down-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "63-final-after-volume-page-down.json",
+        "bytes": 14901,
+        "sha256": "5e80593b8f27e08206c296d5f2087dc8336af75d7f3a21344850fbca19fce1d8"
+      },
+      {
+        "file": "63-final-after-volume-page-down.sqlite",
+        "bytes": 110592,
+        "sha256": "9bb24730b77d48036cbc59b7cfe6d036ae91a2f9982bbc4d1a7f542a190f3b8d"
+      },
+      {
+        "file": "63-final-after-volume-page-down.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "63-final-after-volume-page-down.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "64-final-remove-confirm-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "64-final-remove-confirm.json",
+        "bytes": 10667,
+        "sha256": "a32bd11256d7b15e2ddc86ddd2623579dfd24bedbec8da60facb57dda85ab1f1"
+      },
+      {
+        "file": "64-final-remove-confirm.sqlite",
+        "bytes": 110592,
+        "sha256": "49d4bec5cd3a9016f547c9bf65864c0fe0233f5f7bd0ec95f2c05583850d29c7"
+      },
+      {
+        "file": "64-final-remove-confirm.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "64-final-remove-confirm.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "65-final-empty-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "65-final-empty.json",
+        "bytes": 12545,
+        "sha256": "10665e19f6b2d192f3a500da0d987805d2bf820fe3233bc7fa9ecf0a1e708f5f"
+      },
+      {
+        "file": "65-final-empty.sqlite",
+        "bytes": 110592,
+        "sha256": "c048c20ff1a6dad4fca008e82f6cd198e0b3457c1e0e136c37f64ab07cc16a8d"
+      },
+      {
+        "file": "65-final-empty.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "65-final-empty.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "MainActivity-before.kt",
+        "bytes": 6168,
+        "sha256": "1dbff1be551d43644bdbeab05652c4fbc4f6b3f667d2dce1ce6b6e98cbc541aa"
+      },
+      {
+        "file": "MainActivity-final-acceptance.kt",
+        "bytes": 6394,
+        "sha256": "17d037e7e762f79caf0b04da3173d09fc9c4ff34a2e8dc0c92c7b33ecc3d22bc"
+      },
+      {
+        "file": "MainActivity-focus-fix-diagnostic.kt",
+        "bytes": 7080,
+        "sha256": "ac1d7bc93873019bba0f8594dd19068de70aaad4bc91415c56636570454194ec"
+      },
+      {
+        "file": "MainActivity-focus-observation.kt",
+        "bytes": 6984,
+        "sha256": "3033eda128a8e462895e8e174206f1faaa50fc6bf9739cdcef176b36685a4427"
+      },
+      {
+        "file": "actual-open-disks.txt",
+        "bytes": 53302,
+        "sha256": "2597d1764e11faa0b0a28cb6035642365a2a8b44910ab21590a466e51efdad8d"
+      },
+      {
+        "file": "aosp-touch-mode-excerpt.java",
+        "bytes": 2619,
+        "sha256": "2b593ce6cec663117c6645da8e17c3d2e14ff32369ec4424aa68b766e11899f9"
+      },
+      {
+        "file": "before-install-state.json",
+        "bytes": 389,
+        "sha256": "d4165da583cac5561202f2704f67d1fcb4f0ad7480f7e342d0ca7074b8b52e20"
+      },
+      {
+        "file": "build-all-resources.log",
+        "bytes": 1515,
+        "sha256": "55fd7179148e367dffa22840578b7623f0bdf0f797d07b333d360de326a09dcc"
+      },
+      {
+        "file": "build-assets-complete.log",
+        "bytes": 2254,
+        "sha256": "8e6a52d491d991efdde6990edf4e04c8c73043017e3a997088567f1dd9b6f70a"
+      },
+      {
+        "file": "build-final-product.log",
+        "bytes": 1515,
+        "sha256": "66241388c0fd374280732fd13253430ad2ff39c2bcb523bafb99d62a4a2e5396"
+      },
+      {
+        "file": "build-focus-fix.log",
+        "bytes": 1515,
+        "sha256": "34556bdb1b28bcff7fbe02aa85294e0cfb44a79a380ebc2d3335ae9714a75834"
+      },
+      {
+        "file": "build-native-focus.log",
+        "bytes": 1515,
+        "sha256": "e5673567b2af49ddf6914928ecb09c67fb97fe5c225ab46a6e09815fc77ed485"
+      },
+      {
+        "file": "build.log",
+        "bytes": 2373,
+        "sha256": "b0bead5f12c02cdbb6946f1fe00d49ba5c5f2cbae09cb2443111c0fbde29ab82"
+      },
+      {
+        "file": "database-cleanup-comparison.json",
+        "bytes": 1254,
+        "sha256": "d57e6c61297663d0d557edb948e0d2f95baeb74aa15e11ba994297f7efa2460e"
+      },
+      {
+        "file": "drive.py",
+        "bytes": 5417,
+        "sha256": "575102363e33f6f31f1970ad2e36866bb10ac84deea9f91a9e892c233298144b"
+      },
+      {
+        "file": "final-apk-sha256.txt",
+        "bytes": 65,
+        "sha256": "582b2e810c5a8e12163ae6f522482918d6f6a3a058c83c8d1a1dae3fcfc29733"
+      },
+      {
+        "file": "final-boot-id.txt",
+        "bytes": 37,
+        "sha256": "cde65b6916bea469d0c5661a60c85ee2bab7d0342b6141f0155dc6a73bd57d3f"
+      },
+      {
+        "file": "final-data-only.tar",
+        "bytes": 163840,
+        "sha256": "938cfbf6c8354fd3f8806ebf4110594d7b6fb32ab7ba773e0cfb61042d65cb94"
+      },
+      {
+        "file": "final-empty-state.tar",
+        "bytes": 160690688,
+        "sha256": "d5dbd83bdd6a85490b9e646b5ffa019cacbffb16b5957503c462f57ff26b99e4"
+      },
+      {
+        "file": "final-logcat.txt",
+        "bytes": 9449361,
+        "sha256": "407a212e74ce38cb8424ad6e2176b2e0626a43af83db826ba50deb6318287ac1"
+      },
+      {
+        "file": "final-product-inputs.json",
+        "bytes": 64749,
+        "sha256": "4c2745fa754ac0ed6ce68d18b3b3abfc6d5cb6d8e5ecf24c9804bc4c8227c07a"
+      },
+      {
+        "file": "final-product.apk",
+        "bytes": 184354992,
+        "sha256": "64631ff0ec14e254eac351f2ae47a9213450f6c58e6304e01bd9a7c8985cce34"
+      },
+      {
+        "file": "fixture.fb2",
+        "bytes": 1689,
+        "sha256": "2d22234a44114977f67efcf997a485559b61ff28a8fb414e049f63ff0e94052b"
+      },
+      {
+        "file": "focus-fix-diagnostic.apk",
+        "bytes": 184375479,
+        "sha256": "8431578c15623862fa71ac96b466a74ecda80eb3b8e87fff51eddf48ee871425"
+      },
+      {
+        "file": "focus-log-pre-restart.txt",
+        "bytes": 10028,
+        "sha256": "8aa6890ef4766b2e1dcb5be8e8d9b948a1aa38ce5b42a7b8348bd30bd4dac046"
+      },
+      {
+        "file": "input-after-first-failure.txt",
+        "bytes": 78346,
+        "sha256": "5584960667d82e63fb91d0d6dd29bd507ba12cf004439db5269fc2a56e2827b8"
+      },
+      {
+        "file": "input.py",
+        "bytes": 3426,
+        "sha256": "2d80ee40654ebde3b3e2cc8f0bd1b7c196d67423c1f21a407625422ac2de7e72"
+      },
+      {
+        "file": "key-diagnostic.apk",
+        "bytes": 184375479,
+        "sha256": "eb35f2a07f39568c8664b2646c34942a1ee00f82d2696d0268ad2e46dc8c4d90"
+      },
+      {
+        "file": "key-log-end-first-group.txt",
+        "bytes": 9466,
+        "sha256": "6391330aa876c2d36bc8f54edadeb198c542162709ede7dee23ac5f3b57c3627"
+      },
+      {
+        "file": "key-log-initial.txt",
+        "bytes": 2163,
+        "sha256": "38211f7e24d8dcf32af29b08283a1b2136e851e9919a60d23228b39fceedaf74"
+      },
+      {
+        "file": "key-log-process-one.txt",
+        "bytes": 4811,
+        "sha256": "10a997302a0b10ca4e4cd8232be295f3c6b66b2a5ded20b4918624a356123b55"
+      },
+      {
+        "file": "key-log-restored-first-failure.txt",
+        "bytes": 5184,
+        "sha256": "6314a8a07aa63b12d8df66df33efb68af2a5117ddb057567470d3ae7f58ea793"
+      },
+      {
+        "file": "key-log-target.txt",
+        "bytes": 3391,
+        "sha256": "b4847c495d036fa31586c6fe5a9d60bfd11ab71a9e6c1d01ca172518c23acd77"
+      },
+      {
+        "file": "native-focus-diagnostic.apk",
+        "bytes": 184375479,
+        "sha256": "507d8e8d6ff251c02c312ef186c19b69d31c0e74a624ea30365f6b5fc895986d"
+      },
+      {
+        "file": "package_config-before.json",
+        "bytes": 48377,
+        "sha256": "0a189a10cff2c4c343b5ed526f82b4bba0ed7f8bf7ffe0e118fb6058d9b7742c"
+      },
+      {
+        "file": "probe.dart",
+        "bytes": 6817,
+        "sha256": "79b3e5927ebe68669944fafe875d9a82853a5a09029c532fb5d6ff1d99ce2327"
+      },
+      {
+        "file": "product-analyze.log",
+        "bytes": 96,
+        "sha256": "71728625d4c682de79bee6151e8e6e4e984b197e16910b857ba60a76a2c6bb5e"
+      },
+      {
+        "file": "product-full-test.log",
+        "bytes": 1340001,
+        "sha256": "8f314cbc4cd7ec0339f89ea8f4d411d22061cd0ea4c97ab4704e9804723d43a7"
+      }
+    ]
+  }
+}

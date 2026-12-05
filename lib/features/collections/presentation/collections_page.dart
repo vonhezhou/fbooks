@@ -1,4 +1,5 @@
 import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
+import 'package:fbooks/application/opds/opds_url_credentials.dart';
 
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -866,7 +867,21 @@ class _CollectionCover extends ConsumerWidget {
       ),
     );
     Widget cover = fallback;
-    if (explicitCover != null) {
+    if (explicitCover != null &&
+        const ['http', 'https'].contains(explicitCover.scheme) &&
+        explicitCover.toString().contains(OpdsUrlCredentials.marker)) {
+      cover = ref
+          .watch(opdsCollectionCoverBytesProvider(explicitCover))
+          .when(
+            data: (bytes) => Image.memory(
+              bytes,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => fallback,
+            ),
+            loading: () => fallback,
+            error: (_, _) => fallback,
+          );
+    } else if (explicitCover != null) {
       final ImageProvider<Object>? image = switch (explicitCover.scheme) {
         'file' => FileImage(File.fromUri(explicitCover)),
         'http' || 'https' => NetworkImage(explicitCover.toString()),

@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-04",
+  "status": "single_observed_resize_case_not_reproduced_original_cause_unresolved",
+  "scope": "独立Android模拟器宽屏到平板首次计时点击的一次有界诊断",
+  "environment": {
+    "serial": "emulator-5560",
+    "physicalAndroidQueriedOrUsed": false,
+    "APKRebuiltOrInstalled": false,
+    "hotReloadOrRestart": false,
+    "frozenProductInputs": 548,
+    "frozenNativeInputs": 18,
+    "allInputsMatch": true
+  },
+  "verificationPlan": {
+    "unitOrWidget": "无产品修改，不新增测试；沿用此前23直接/5488全量基线，不声称本轮重跑。",
+    "realContract": "冻结Debug包正式picker导入自有TXT，1920x1200缩到1280x1200/240dpi，首次匹配后单击，五秒只读等标题；global pointer route读取真实GestureBinding._hitTests，不额外命中测试。",
+    "excluded": "不遍历重复点击、不启用读屏，不外推真机、听辨或旧失败根因。"
+  },
+  "findings": {
+    "targetBounds": [
+      1118,
+      76,
+      1190,
+      148
+    ],
+    "sameBoundsAsOriginalFailure": true,
+    "actualDownAndUpCaptured": true,
+    "originalDownDispatchHitPathCaptured": true,
+    "pointerPhysical": [
+      1154,
+      112
+    ],
+    "pointerLogical": [
+      769.3,
+      74.7
+    ],
+    "statisticsTitleWithinOriginal5SecondWindow": true,
+    "immediateVMReadHadNoDialogYet": true,
+    "laterVMReadHasReadingStatisticsDialog": true,
+    "readerLoadFailed": false,
+    "writerFailed": false,
+    "normalShowDoesNotAwaitStatisticsLoad": true,
+    "handlerEntryDirectlyInstrumented": false,
+    "oldFailureRootCause": "未定：旧现场无OS图、原始指针/handler/route轨迹，当前一次带观察器负例不能重分类旧失败或证明修复。",
+    "diagnosticOverhead": "附加Debug编译服务、临时事件与命中字符串采集，不能代表无观察器时序/性能。"
+  },
+  "retainedFailures": [
+    {
+      "classification": "诊断环境条件",
+      "detail": "evaluate先报No compilation service available，附加原进程后可用，无重载。"
+    },
+    {
+      "classification": "量具实现",
+      "detail": "导入脚本漏引入stable_app_click，推送后点击前NameError；只接续未发送动作。"
+    },
+    {
+      "classification": "量具连接配置",
+      "detail": "首次attach误用host端口；核SDK后结束旧进程改device端口，不重启产品。"
+    },
+    {
+      "classification": "量具即时/可见性守卫",
+      "detail": "关闭阅读器后即时卡片守卫失败；稳定卡片菜单在屏外，仅滚动一次后限定自有标题/卡片范围，未重放关闭。"
+    },
+    {
+      "classification": "量具清理断言过宽",
+      "detail": "all-files哈希断言失败：正式启动/导入/删除新增日志，profileInstalled运行标记末字段变化；原12表、四资源和prefs分别精确。"
+    },
+    {
+      "classification": "量具编码",
+      "detail": "首报告写入脚本缺UTF-8声明，在解析阶段失败、无写入；补编码声明后接续。"
+    }
+  ],
+  "cleanup": {
+    "all12BusinessTablesExact": true,
+    "all4ManagedAssetsExact": true,
+    "preferencesExact": true,
+    "managedAssetsAndPreferencesCount": 5,
+    "originalSizeAndDensityRestored": true,
+    "ownFixtureRemovedViaFormalUI": true,
+    "ownExternalFileRemoved": true,
+    "observerExplicitlyRemovedInFinally": true,
+    "bounded90SecondFallback": true,
+    "debugAttachEndedWithoutReloadOrAppTermination": true,
+    "appStillLibrarySamePID": 23929,
+    "runtimeFileDifferencesRetained": "50-runtime-file-differences.json",
+    "earlierOverbroadAllFilesAssertionStillFailed": true
+  },
+  "productChanges": false,
+  "backlogCompletionChanged": false,
+  "originalFailure": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/43a-immediate-tablet-panel-failure.json",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/inputs-audit.json",
+      "sha256": "3aca2e3a40f42c1e5e030bf08ad32f6bdefab70348a57ffa28b9a4ae69428de5"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/20-display-original.json",
+      "sha256": "df0f8f4c7ca7930066f3e81605e8ef88fba1219edb37e4efe530dd71519ffcad"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/24-tablet-first-0.xml",
+      "sha256": "d59e58030636d7a1cdd956c0204fd88aeb52e7c27afbcab1de21d5a6a04906bd"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/25-tablet-first-tap-input.json",
+      "sha256": "221edef997e6ad8712fcb1d4e1bccab9bcbcab6844ff33b00ad1b0f9f37dc204"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/26-immediate-state.json",
+      "sha256": "2750c67d4c665bca16c9be185a0681865107f949e1feb82d4ee8b008436b3db8"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/27-panel-0.xml",
+      "sha256": "cfa46a4aff503f94244235d0df28215dcef256689db65941f4c634293e63656e"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/28-final-state.json",
+      "sha256": "3ab1941ffc9fa7fc6dde1ea4ef7db00be14a88a16f5e8b49c9cbe9172051538f"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/29-pointer-events.json",
+      "sha256": "d7d656f381fb46a887623eaef554acf3832c2718bd05f3795fc1fc57c2ea027d"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/30-resize-contract.json",
+      "sha256": "f5735f63843067108e972ef3dd70331b68c4d4a18f0b1b8a8a7676d111da194b"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/31-observer-removed.json",
+      "sha256": "59b5f17df94f0fd890b249aba4cd2de5c975a8694d5f09212404236ccaf25463"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/49-cleanup-contract.json",
+      "sha256": "2678b118570a0d2e656b7da190d9e51caf19e8a4fb933e7b1ae1d3ca73130ab7"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/50-runtime-file-differences.json",
+      "sha256": "5a382ed4c9b1bf78d5825db42cf4e6d71a7fadb304889b4b8ca9a37cf7d086ab"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/53-final-contract.json",
+      "sha256": "c00c105810e7320241f7b5116db7eedfcef7566f2261b57a380aa32419fc9ef1"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/observe.py",
+      "sha256": "999dfb62c4156d158e3259aee8ea8e2bc9626d63987eac19d367d6502b06b6dd"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-resize-diagnostic-20261204/resize_case.py",
+      "sha256": "3263fcb97b470ff99872a6e54d77a6ec396ada5f48b20e0f0c36b159620e077e"
+    }
+  ],
+  "documentationAssessment": "更新已授权验收/backlog/roadmap/lessons；architecture原分享额外授权仍待答，不改；现有技能足够，无需新技能。"
+}

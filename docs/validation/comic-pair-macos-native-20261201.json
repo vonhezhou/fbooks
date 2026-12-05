@@ -1,0 +1,509 @@
+{
+  "date": "2026-12-01",
+  "status": "controlled_forward_linked_and_cold_passed_reverse_incomplete",
+  "scope": "macOS1280×800正式main独立Debug包，两份5页自制CBZ，左右窗格前向原生拖动、独立进度、联动及新进程恢复；反向未整体通过",
+  "result": "已补桌面双书偏移窗格的受控前向/联动/冷恢复证据；原反向未提交、后续前台守卫拒绝及原生语义缺口保留，C整项未完成",
+  "verificationPlan": {
+    "businessRules": "无产品代码变更，不新增镜像控件用例或重复既有全量；11/30全量5387仅为历史结果",
+    "realContract": "系统打开正式导入两份CBZ→真实伴读选择器→系统CGEvent左右窗格拖动→SQLite完整定位/独立ZIP指纹→终止独立进程后真实卡片/伴读入口重开→渲染RGB裁剪",
+    "archive": "包/输入摘要边界、证据JSON/manifest/链接及Git差异核对",
+    "notClaimed": [
+      "反向拖动整体通过",
+      "完整应用内pointer-ID轨迹",
+      "OS截图",
+      "物理人手手感",
+      "帧性能",
+      "手机系统边缘",
+      "RTL/双页/纵向/更多尺寸",
+      "真实远程漫画跨章联动",
+      "无障碍通过",
+      "自动恢复双书工作区或联动开关"
+    ]
+  },
+  "provenance": {
+    "root": "/private/tmp/fbooks-comic-pair-macos-native-20261201",
+    "followUpEvidence": "/private/tmp/fbooks-comic-pair-macos-native-20261201/followup-01",
+    "bundle": "com.github.vonhezhou.fbooks.comicPairAcceptance20261201",
+    "frozenApp": "/private/tmp/fbooks-comic-pair-macos-native-20261201/FbooksComicPairAcceptance.app",
+    "entry": "lib/main.dart",
+    "mode": "Debug",
+    "window": [
+      100,
+      100,
+      1280,
+      800
+    ],
+    "leftPaneView": [
+      0,
+      80,
+      639,
+      720
+    ],
+    "rightPaneView": [
+      641,
+      80,
+      639,
+      720
+    ],
+    "pids": [
+      17647,
+      24454
+    ],
+    "quietWindowPID": 27549,
+    "inputAndPackageAudit": {
+      "inputs": 501,
+      "packageFiles": 79,
+      "packageSHA256Exact": true,
+      "sourceDifferenceOnlyPreviouslyProvedGeneratedFormatting": [
+        "lib/l10n/app_localizations.dart",
+        "lib/l10n/app_localizations_en.dart",
+        "lib/l10n/app_localizations_zh.dart"
+      ],
+      "noNewProductChanges": true
+    },
+    "generatedFormattingBoundary": "本轮复用前置冻结包；3份l10n构建自动格式化已在前轮逐字节证明纯格式并恢复，记录实际构建输入，未冒称501输入均与当前工作区字节相同",
+    "preparationReport": "comic-pair-macos-native-preflight-20261201.json"
+  },
+  "observation": {
+    "screenCapturePermission": false,
+    "desktopLockedAtPreflight": false,
+    "render": "从独立进程的Flutter inspector只读取得实际渲染PNG，非OS截图，未调用业务/导航回调；获取时限制尺寸，再本地WebP82压缩后查看",
+    "nativeTree": "书库及伴读原生语义可读；部分正文/工具栏节点缺失，stdout反复出现accessibility_bridge.cc Nodes left pending107，根因未定，不称无障碍通过",
+    "images": [
+      {
+        "stage": "01-render-ready",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          800,
+          600
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 61066,
+        "previewSize": [
+          800,
+          600
+        ],
+        "previewBytes": 9258,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "03-alpha-reader",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 18515,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 5146,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "04-center-click",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 18515,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 5146,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "10-targeted-click-result",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 18515,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 5146,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "15-filtered-click-result",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 53200,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 9180,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "18-companion-dialog",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 67610,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 9498,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "20-pair-start",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 89226,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 13302,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "24-right-page2",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 90683,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 13446,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "30-reverse-result",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 92336,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 13890,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "34-linked-page3",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 93699,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 13960,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "40-cold-companion-dialog",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 69231,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 9838,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "42-pair-cold",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 69231,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 9838,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "45-pair-cold-confirmed",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 93555,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 14012,
+        "quality": 82,
+        "iccConverted": false
+      },
+      {
+        "stage": "quiet-window/08-current-render",
+        "source": "Flutter inspector render only, not OS screenshot",
+        "originalSize": [
+          1280,
+          800
+        ],
+        "originalFormat": "PNG",
+        "originalBytes": 67644,
+        "previewSize": [
+          1280,
+          800
+        ],
+        "previewBytes": 9488,
+        "quality": 82,
+        "iccConverted": false
+      }
+    ]
+  },
+  "nativeInputs": {
+    "type": "CGEvent HID系统鼠标，仅自有bundle窗口，输入前核锁屏/前台和起止窗口归属；部分菜单采用系统AXPress，不是Provider/业务回调注入",
+    "driver": "ax-v4/v5；单次source短暂抑制本地鼠标干扰，允许键盘及系统事件，UP后保留source0.3秒，无持久系统设置修改",
+    "traceLimit": "发出事件坐标留证，但CGEvent创建时timestamp字段为0，不能称有效OS时间轨迹；13-last-event-times仅当前VelocityTracker部分采样，不是完整应用pointer-ID轨迹",
+    "initialCompanion": "ALPHA卡片→正文中心显示控件→正式伴读按钮→唯一BRAVO行；新进程重开时鼠标选择仍留对话框，接续唯一BRAVO原生AXButton AXPress成功，未重导入"
+  },
+  "accepted": {
+    "rightForward": {
+      "from": [
+        1290,
+        540
+      ],
+      "to": [
+        850,
+        540
+      ],
+      "durationMs": 800,
+      "stage": "22-right-drag-input.json",
+      "result": "BRAVO index1/progression0.4；ALPHA无新进度"
+    },
+    "leftForward": {
+      "from": [
+        650,
+        540
+      ],
+      "to": [
+        200,
+        540
+      ],
+      "durationMs": 800,
+      "stage": "27-left-page2-contract.json",
+      "result": "ALPHA index1/progression0.4，BRAVO完整进度行保持",
+      "originalDeadlineSeconds": 5
+    },
+    "independence": {
+      "firstRightDrag": "ALPHA无保存进度，BRAVO第2页",
+      "leftDrag": "ALPHA第2页，BRAVO完整进度行逐字段保持",
+      "bravoRowExactAcrossLeftDrag": true,
+      "pairedForward": "开启联动后BRAVO拖至第3页，ALPHA同样第3页，完整行见33-linked-next-contract.json"
+    },
+    "linkedForward": {
+      "enable": "32-enable-linked-input.json",
+      "drag": "33-linked-next-input.json",
+      "result": "BRAVO活动窗格实际拖至index2/progression0.6，ALPHA跟随保存index2/progression0.6",
+      "originalDeadlineSeconds": 5
+    },
+    "coldRestore": {
+      "pids": [
+        17647,
+        24454
+      ],
+      "bookRowsExact": true,
+      "fullProgressRowsExact": true,
+      "preferencesExact": true,
+      "bodyCrop": [
+        0,
+        160,
+        1280,
+        700
+      ],
+      "bodyRGBExact": true,
+      "differenceBox": null
+    },
+    "coldRestoreLimit": "终止/新进程后从实际书库卡片及伴读选择器重开两书；不称双书工作区和联动开关自动持久化",
+    "zipFingerprints": [
+      {
+        "stage": "23-right-page2-native",
+        "title": "BRAVO",
+        "pageIndex": 1,
+        "fingerprintExact": true
+      },
+      {
+        "stage": "35-before-cold",
+        "title": "BRAVO",
+        "pageIndex": 2,
+        "fingerprintExact": true
+      },
+      {
+        "stage": "35-before-cold",
+        "title": "ALPHA",
+        "pageIndex": 2,
+        "fingerprintExact": true
+      },
+      {
+        "stage": "46-pair-cold-confirmed-native",
+        "title": "BRAVO",
+        "pageIndex": 2,
+        "fingerprintExact": true
+      },
+      {
+        "stage": "46-pair-cold-confirmed-native",
+        "title": "ALPHA",
+        "pageIndex": 2,
+        "fingerprintExact": true
+      }
+    ],
+    "managedSources": [
+      {
+        "title": "ALPHA",
+        "bytes": 38561,
+        "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+        "sourceExact": true
+      },
+      {
+        "title": "BRAVO",
+        "bytes": 67601,
+        "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+        "sourceExact": true
+      }
+    ],
+    "databases": "所有本轮已归档SQLite快照quick_check=ok"
+  },
+  "failuresRetained": [
+    {
+      "category": "环境/量具观察限制",
+      "detail": "OS窗口/区域截图失败及原生正文空树，前置报告保留；本轮查明screenCapture=false，以独立Flutter渲染只读补观察，不索取截图权限"
+    },
+    {
+      "category": "量具输入，具体干扰来源未定",
+      "detail": "最初中心点击画面不变，VelocityTracker显示640,400起点后出现多次额外位移；独立源postToPid亦未显示控件，后加入source本地鼠标过滤的HID点击成功。旧组保留，不据此归因用户操作或产品"
+    },
+    {
+      "category": "量具只读诊断",
+      "detail": "evaluate报No compilation service；改getObject沿Inspector弱引用读取字段，初稿value字段错误修正为_ref.target。未附加编译器/改产品状态"
+    },
+    {
+      "category": "输入前守卫拒绝",
+      "detail": "25左侧拖动起点遮挡，未发输入；只读窗口归属发现ChatGPT正常窗口上层，增加自有AXRaise后仅接续未执行左拖"
+    },
+    {
+      "category": "反向未提交，原因未定",
+      "detail": "28右窗格index1→0的800ms反向拖动发出后原5秒未提交，两书仍index1；翻页器结束态无挂起，右_origin109,360/_point274,360。没有完整焦点/pointer轨迹，不能确认原组具体原因，未增大截止或重试覆盖失败"
+    },
+    {
+      "category": "冷重开选择输入未生效",
+      "detail": "41-cold-select-bravo仅落盘断言成立，但实际42仍为伴读对话框；未按文件名计重开通过，44唯一原生AXPress后45/46才确认双窗格恢复"
+    },
+    {
+      "category": "诊断捕获生命周期取消，未追认原因",
+      "detail": "49/51 _reset断点栈为didChangeAppLifecycleState→setState→_reset，诊断输入同时被非前台守卫拒绝；不是对28原组的完整复现，不作原反向失败根因结论。断点随后移除、Resume确认，诊断不计验收通过"
+    },
+    {
+      "category": "用户空闲组仍未执行拖动",
+      "detail": "用户提供约2分钟不切换应用/移动鼠标的空闲段，旧进程/数据已清理后以新独立空库准备；首次AXPress因未启原生语义匹配0，启用只读树后选择成功；56前向拖动仍被非前台守卫拒绝，后续反向未发。最终两书第1页、零进度行，未将此组计通过，窗口结束后不再发输入"
+    },
+    {
+      "category": "量具激活契约待实测",
+      "detail": "SDK NSRunningApplication.h明确时变属性依赖主run loop且激活请求不保证成功；原Thread.sleep等待不足以证明就绪。v8候选改主RunLoop并移除macOS14后无效的activateIgnoringOtherApps，仅编译，未在新空闲段实测，不宣称已解决前台守卫或原反向失败"
+    }
+  ],
+  "cleanup": {
+    "mainFollowUp": {
+      "ownedPIDs": [
+        17647,
+        24454
+      ],
+      "bothProcessesTerminal": true,
+      "breakpointsRemovedAndResumeConfirmed": "52-post-diagnostic-isolate.json",
+      "ownDocumentsSupportAndPreferencesRemoved": true,
+      "packageRetainedAsFrozenTemporaryEvidence": true,
+      "originalTrackedFiles": 11,
+      "originalTrackedFilesSHA256Exact": true,
+      "scopeLimit": "仅预检列出的原应用11文件，不推广所有容器文件/其他bundle/系统偏好一致",
+      "noProductChanges": true
+    },
+    "quietWindow": {
+      "pid": 27549,
+      "terminal": true,
+      "ownDataRemoved": true,
+      "originalTrackedFilesSHA256Exact": true,
+      "originalTrackedFileCount": 11,
+      "quietWindowEndedNoFurtherDesktopInput": true,
+      "forwardAndReverseGesturesNotSent": true
+    },
+    "originalDataBoundary": "原应用预检11文件SHA保持，仅在明确列出的文件范围逐字节证明；不推广所有容器/其他应用数据一致"
+  },
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-comic-pair-macos-native-20261201/followup-01/evidence-manifest.json",
+    "sha256": "e8f0d78e2caff07947dc459f72a6f11382b6ddfa0af128ab3981e70ba34a6ff1",
+    "files": 190,
+    "retention": "临时原图/冻结包不承诺永久保存；仓库保留验收摘要及manifest摘要"
+  },
+  "next": "反向拖动及原生语义仍未完成；先验证修正量具的真实激活结果与窗口归属，再安排原失败分支独立补验；不重复已通过前向/联动/冷恢复。Android仍锁屏，XR排除，真实服务和延期边界保持。",
+  "documentationAndSkillAssessment": "已同步清单、路线图、前置接续状态及SDK激活约束；无需新增技能，本轮无产品修改",
+  "currentReversePreflight": {
+    "report": "comic-pair-reverse-macos-locked-20261201.json",
+    "result": "当前源码独立包已构建，但桌面锁屏守卫最前置拒绝，未实测v8激活或反向；原缺口保留"
+  },
+  "reverseFollowUp20261202": {
+    "report": "comic-pair-reverse-macos-native-20261202.json",
+    "result": "解锁后当前独立包原生右窗格一次前向/反向及冷库12表/实际重建通过，旧失败保留；不证明v8因果修复或非零冷定位"
+  },
+  "linkedReverseFollowUp20261202": {
+    "report": "comic-pair-linked-reverse-statistics-macos-native-20261202.json",
+    "result": "左侧联动反向两书3→2、active/passive计时边界与非零冷恢复通过；旧组失败不撤销，远程/更多布局和C范围保持"
+  }
+}

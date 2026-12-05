@@ -12,6 +12,7 @@ class AudioController {
     required this.inspector,
     required this.publications,
     required this.media,
+    this.onProgressSaved,
   }) {
     _events = engine.changes.listen(_engineChanged);
   }
@@ -21,6 +22,7 @@ class AudioController {
   final AudioFileInspector inspector;
   final PublicationRepository publications;
   final AudioMedia media;
+  final void Function(String publicationId)? onProgressSaved;
   final _changes = StreamController<AudioPlayback>.broadcast(sync: true);
   AudioPlayback _state = const AudioPlayback();
   AudioPlayback get state => _state;
@@ -47,6 +49,7 @@ class AudioController {
     Duration? position,
     Duration? duration,
     double? rate,
+    bool? canSeek,
     Object? error,
   }) {
     if (_closed) return;
@@ -58,6 +61,7 @@ class AudioController {
       duration: duration ?? _state.duration,
       rate: rate ?? _state.rate,
       status: status,
+      canSeek: canSeek ?? _state.canSeek,
       error: error,
     );
     _changes.add(_state);
@@ -70,6 +74,7 @@ class AudioController {
       final track = id == null ? null : await tracks.find(id);
       if (_closed || track == null) return;
       final book = await publications.findById(track.publicationId);
+      final canSeek = await _canSeek(track);
       if (_closed) return;
       _emit(
         AudioPlaybackStatus.paused,
@@ -79,6 +84,7 @@ class AudioController {
         position: track.position,
         duration: track.duration,
         rate: track.rate,
+        canSeek: canSeek,
       );
       _watch(track);
     } catch (error) {
@@ -110,17 +116,27 @@ class AudioController {
     final value = _state;
     final track = value.track;
     if (track == null) return _writes;
-    _writes = _writes
-        .catchError((Object _) {})
-        .then(
-          (_) => tracks.saveProgress(
-            track.id,
-            revision: track.revision,
-            position: value.position,
-            duration: value.duration,
-            rate: value.rate,
-          ),
-        );
+    _writes = _writes.catchError((Object _) {}).then((_) async {
+      var position = value.position;
+      var duration = value.duration;
+      if (!value.canSeek) {
+        final stored = await tracks.find(track.id);
+        if (stored != null && stored.revision == track.revision) {
+          // 从头播放的实时钟不能覆盖旧续播点；听过旧位置后才推进记录。
+          if (stored.position > position) position = stored.position;
+          if (stored.duration > duration) duration = stored.duration;
+        }
+      }
+      await tracks.saveProgress(
+        track.id,
+        revision: track.revision,
+        position: position,
+        duration: duration,
+        rate: value.rate,
+      );
+      // 播放浮层可在书库内保存进度，成功写入后再刷新对应书籍的缓存。
+      onProgressSaved?.call(track.publicationId);
+    });
     return _writes;
   }
 
@@ -136,6 +152,7 @@ class AudioController {
         throw StateError('Audio publication has no playable tracks');
       }
       final track = await tracks.resumeTrack(publicationId) ?? queue.first;
+      final canSeek = await _canSeek(track);
       if (!_valid(token)) return;
       _emit(
         AudioPlaybackStatus.paused,
@@ -145,6 +162,7 @@ class AudioController {
         position: track.position,
         duration: track.duration,
         rate: track.rate,
+        canSeek: canSeek,
       );
       await selection.save(track.id);
       _watch(track);
@@ -160,6 +178,7 @@ class AudioController {
         if (track == null) throw StateError('Audio track missing');
         final book = await publications.findById(track.publicationId);
         final queue = await tracks.list(track.publicationId);
+        final canSeek = await _canSeek(track);
         if (!_valid(token)) return;
         if (book == null) throw StateError('Audio publication missing');
         _emit(
@@ -170,13 +189,20 @@ class AudioController {
           position: fromStart ? Duration.zero : track.position,
           duration: track.duration,
           rate: track.rate,
+          canSeek: canSeek,
         );
+        if (fromStart) _loadedTrackId = null;
         _watch(track);
         await selection.save(id);
         if (_valid(token)) await _play(token);
       });
 
   Future<void> play() => _command(_play);
+
+  Future<bool> _canSeek(AudioTrack track) async =>
+      track.location == null ||
+      await inspector.supportsSeeking(track.location!);
+
   Future<void> _play(int token) async {
     final id = _state.track?.id;
     if (id == null) return;
@@ -195,17 +221,39 @@ class AudioController {
         'Audio content changed. Import the replacement as a new track.',
       );
     }
+    if (_state.track?.revision != current.revision) {
+      _loadedTrackId = null;
+      _emit(
+        AudioPlaybackStatus.loading,
+        track: current,
+        position: current.position,
+        duration: current.duration,
+      );
+      _watch(current);
+    }
+    final canSeek = await _canSeek(current);
+    if (!_valid(token)) return;
+    _emit(AudioPlaybackStatus.loading, canSeek: canSeek);
     final currentPosition = _state.track?.revision == current.revision
         ? _state.position
         : current.position;
     final currentDuration = _state.track?.revision == current.revision
         ? _state.duration
         : current.duration;
-    final start = currentPosition >= currentDuration
+    final reuse =
+        !canSeek &&
+        _loadedTrackId == current.id &&
+        !engine.state.completed &&
+        engine.state.position < engine.state.duration;
+    final start = reuse
+        ? engine.state.position
+        : !canSeek || currentPosition >= currentDuration
         ? Duration.zero
         : currentPosition;
-    _loadedTrackId = null;
-    final duration = await engine.load(current.location!, start);
+    if (!reuse) _loadedTrackId = null;
+    final duration = reuse
+        ? engine.state.duration
+        : await engine.load(current.location!, start);
     if (!_valid(token)) return;
     _loadedTrackId = current.id;
     await engine.setRate(_state.rate);
@@ -282,6 +330,12 @@ class AudioController {
     final resume = _state.status == AudioPlaybackStatus.playing;
     return _command((token) async {
       if (_state.track == null) return;
+      if (!_state.canSeek) {
+        // 系统媒体仍可能发送旧的跳转命令，不能伪造位置或写回请求值。
+        _ready = _loadedTrackId == _state.track?.id;
+        if (resume && _ready) await engine.play();
+        return;
+      }
       final target = Duration(
         milliseconds: position.inMilliseconds.clamp(
           0,
@@ -405,7 +459,11 @@ class AudioController {
         .watch(track.publicationId)
         .listen(
           (items) {
-            if (_closed || _state.track?.id != track.id) return;
+            if (_closed ||
+                _state.track?.id != track.id ||
+                _state.track?.revision != track.revision) {
+              return;
+            }
             if (!items.any(
               (item) => item.id == track.id && item.revision == track.revision,
             )) {

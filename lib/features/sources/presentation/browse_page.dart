@@ -1,3 +1,4 @@
+import 'package:fbooks/application/opds/opds_url_credentials.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -165,7 +166,13 @@ class _BrowseSources extends ConsumerWidget {
                                 : Icons.headphones,
                           ),
                           title: Text(source.name),
-                          subtitle: Text(source.endpoint.toString()),
+                          subtitle: Text(
+                            source.kind == LibrarySourceKind.opds
+                                ? OpdsUrlCredentials.displayEndpoint(
+                                    source.endpoint,
+                                  )
+                                : source.endpoint.toString(),
+                          ),
                           trailing: const Icon(Icons.chevron_right),
                           onTap: () => onOpen(source),
                         ),

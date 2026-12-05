@@ -1,3 +1,9 @@
+import 'package:drift/native.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+
 import '../support/media_overlay_fakes.dart';
 
 import 'package:fbooks/app/providers.dart';
@@ -11,6 +17,73 @@ import '../application/speech/speech_controller_test.dart' as speech;
 import '../support/audio_fakes.dart';
 
 void main() {
+  test(
+    'audio seeks refresh cached library progress outside the reader route',
+    () async {
+      final database = LocalDatabase.forTesting(NativeDatabase.memory());
+      final container = ProviderContainer(
+        overrides: [
+          localDatabaseProvider.overrideWithValue(database),
+          sharedPlaybackMediaProvider.overrideWith(
+            (ref) => SystemSpeechMedia(nativeMedia: false),
+          ),
+          audioEngineProvider.overrideWith((ref) => TestAudioEngine()),
+          audioFileInspectorProvider.overrideWith(
+            (ref) => TestAudioInspector(),
+          ),
+          audioSelectionRepositoryProvider.overrideWith(
+            (ref) => TestAudioSelection(),
+          ),
+        ],
+      );
+      final audio = container.read(audioControllerProvider);
+      final media = container.read(sharedPlaybackMediaProvider);
+      final progress = readingProgressProvider('book');
+      try {
+        await container
+            .read(publicationRepositoryProvider)
+            .save(
+              const Publication(
+                id: 'book',
+                source: LibrarySource(
+                  id: 'local',
+                  kind: LibrarySourceKind.local,
+                  name: 'Local',
+                ),
+                title: 'Audio book',
+                format: PublicationFormat.audio,
+              ),
+            );
+        final tracks = container.read(audioTrackRepositoryProvider);
+        await tracks.add([testAudioTrack('first')]);
+        await tracks.saveProgress(
+          'first',
+          revision: testAudioTrack('first').revision,
+          position: const Duration(seconds: 6),
+          duration: const Duration(seconds: 30),
+          rate: 1,
+        );
+        await audio.preparePublication('book');
+        expect((await container.read(progress.future))!.progression, .2);
+        await audio.seek(const Duration(seconds: 15));
+        final saved = (await container.read(progress.future))!;
+        expect(saved.progression, .5);
+        expect(
+          (saved.locator as AudioLocator).position,
+          const Duration(seconds: 15),
+        );
+        await audio.seek(const Duration(seconds: 3));
+        expect((await container.read(progress.future))!.progression, .1);
+        await audio.stop();
+        expect((await container.read(progress.future))!.progression, .1);
+      } finally {
+        await audio.close();
+        await media.close();
+        container.dispose();
+        await database.close();
+      }
+    },
+  );
   test(
     'provider wiring transfers media ownership without dependency cycles',
     () async {

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:fbooks/data/persistence/source_preparation_gate.dart';
 import 'package:fbooks/data/storage/ios_managed_asset_relocation.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
@@ -181,13 +182,45 @@ class StoredReadingStatisticsStates extends Table {
   ],
 )
 class LocalDatabase extends _$LocalDatabase {
-  LocalDatabase()
-    : _relocationRoot = Platform.isIOS ? _iosManagedRoot : null,
-      super(driftDatabase(name: 'fbooks'));
+  factory LocalDatabase({
+    Future<void> Function(DatabaseConnectionUser)? prepareSources,
+  }) => LocalDatabase._(
+    driftDatabase(name: 'fbooks'),
+    SourcePreparationGate(),
+    Platform.isIOS ? _iosManagedRoot : null,
+    prepareSources,
+  );
 
-  LocalDatabase.forTesting(super.executor, {this._relocationRoot});
+  factory LocalDatabase.forTesting(
+    QueryExecutor executor, {
+    Future<Directory> Function()? relocationRoot,
+    Future<void> Function(DatabaseConnectionUser)? prepareSources,
+  }) => LocalDatabase._(
+    executor,
+    SourcePreparationGate(),
+    relocationRoot,
+    prepareSources,
+  );
+
+  LocalDatabase._(
+    QueryExecutor executor,
+    this._sourcePreparation,
+    this._relocationRoot,
+    Future<void> Function(DatabaseConnectionUser)? prepareSources,
+  ) : super(executor.interceptWith(_sourcePreparation)) {
+    if (prepareSources != null) {
+      _sourcePreparation.prepare = () => prepareSources(this);
+    }
+  }
 
   final Future<Directory> Function()? _relocationRoot;
+  final SourcePreparationGate _sourcePreparation;
+
+  Future<T> restoreWithPreparedSources<T>(Future<T> Function() restore) async {
+    if (_sourcePreparation.prepare == null) return restore();
+    await customSelect('SELECT 1').get();
+    return _sourcePreparation.duringRestore(restore);
+  }
 
   static Future<Directory> _iosManagedRoot() async => Directory(
     path.join((await getApplicationSupportDirectory()).path, 'fbooks'),

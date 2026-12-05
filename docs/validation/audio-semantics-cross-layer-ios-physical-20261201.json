@@ -1,0 +1,344 @@
+{
+  "date": "2026-12-01",
+  "status": "reproduced_native_semantic_loss_with_flutter_graph_retained_and_uikit_empty_leaf",
+  "scope": "iPhone12正式main按需只读观察Release，同字节有效/损坏MP3与真实Files/播放/暂停/关闭/拒绝/重开流程重现：Flutter30节点保留，原生只剩应用根，UIKit3对象末端零尺寸。故障边界收敛，未定位具体发布/桥接根因，未修改产品；C不勾完。",
+  "evidenceRoot": "/private/tmp/fbooks-mp3-semantics-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "pid": 1861,
+    "XRNotUsed": true
+  },
+  "package": {
+    "path": "/private/tmp/fbooks-mp3-semantics-ios-physical-20261201/FbooksMP3SemanticsObserver.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "mode": "Release",
+    "files": 160,
+    "entry": "observer.dart包装未改的package:fbooks/main.dart",
+    "product501InputsExact": true,
+    "observerDartSHA256": "6c7efcc608ee23e663bad0f43ad328e295bc96cf784fc604bb983c8a5fce8c9e",
+    "uikitObserverSHA256": "ca0dee3716fceaa91e026371dcf956e6a1bc23ba12a0883b910b2ec7b6a9c47b",
+    "providerOverrideOrSDKChange": false,
+    "temporaryHost": "仅增加独立身份与可选公开UIKit只读通道，构建finally恢复原AppDelegate；FileSharingEnabled沿用独立宿主，不称完整仓库Info相同",
+    "staticAnalysis": "No issues found",
+    "deepStrictSignature": true,
+    "noVMServiceOrSemanticsEnableOverride": true
+  },
+  "verificationPlan": {
+    "unit": "本轮无产品修改，不新增镜像测试，501输入与既有分析/5399项基线精确，不重复全量",
+    "real": "同进程真实Files和AVFoundation，实际播放时钟推进后暂停3955ms；9次按需Flutter快照与各阶段原生树/实际失败OS图，原生失败先保存后可选读取UIKit容器",
+    "notExecuted": [
+      "具体语义增量包是否完整正确发布/engine接收",
+      "原生桥接对象内部私有状态",
+      "原失败不带观察包的同进程因果对照",
+      "失败后坐标关闭/播放或真实VoiceOver",
+      "其他设备/版本/耳机/听辨",
+      "原应用私有库逐字节比较"
+    ]
+  },
+  "observer": {
+    "requests": "独立Documents/probe-request.json，固定state命令和受限nonce，250ms仅轮询小请求；收到新nonce才遍历既有树，atomic rename结果",
+    "flutter": "只读renderViews.semanticsOwner当前节点/子ID/值/标志/几何，2000节点预算，根Element最多10000元素；读取现有AudioMiniPlayer不可变value/AudioPlayerPanel/Slider，不read Provider",
+    "native": "仅failure-uikit请求调用UIKit公共getter；此前与此后均保存原生XML，未开启语义/派发动作/重置容器",
+    "all9Snapshots": "budget未溢出，事件零丢弃，请求解析错误0，两语义开关始终true，当前树子ID均可解析",
+    "impact": "增加启动与阶段观测开销；虽同症状重现，仍不把观察器证明为完全无影响或所有环境都确定触发"
+  },
+  "contracts": {
+    "failureReproduced": true,
+    "pid": 1861,
+    "firstCapturedNativeLoss": "07-reopened-player",
+    "failureStep": "close-reopened input guard; close not sent",
+    "flutterObservations": [
+      {
+        "phase": "00-empty",
+        "flutterNodes": 22,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 567
+      },
+      {
+        "phase": "03-player",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1204
+      },
+      {
+        "phase": "04-paused",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1130
+      },
+      {
+        "phase": "05-closed",
+        "flutterNodes": 29,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 738
+      },
+      {
+        "phase": "06-rejected",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1029
+      },
+      {
+        "phase": "07-reopened",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1118
+      },
+      {
+        "phase": "failure-flutter",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1422
+      },
+      {
+        "phase": "failure-uikit",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1414
+      },
+      {
+        "phase": "12-failure-final",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1119
+      }
+    ],
+    "nativeObservations": [
+      {
+        "phase": "03-initial-player",
+        "labelledNodes": 21
+      },
+      {
+        "phase": "04-paused-after-advance",
+        "labelledNodes": 21
+      },
+      {
+        "phase": "05-closed-stable",
+        "labelledNodes": 20
+      },
+      {
+        "phase": "06-damaged-rejected",
+        "labelledNodes": 21
+      },
+      {
+        "phase": "07-reopened-player",
+        "labelledNodes": 1
+      },
+      {
+        "phase": "failure-native-before-probe",
+        "labelledNodes": 1
+      },
+      {
+        "phase": "failure-native-after-uikit",
+        "labelledNodes": 1
+      },
+      {
+        "phase": "12-failure-final-native",
+        "labelledNodes": 1
+      }
+    ],
+    "uikitObjectCount": 3,
+    "uikitTerminalZeroSize": true,
+    "uikitReadDidNotRestoreNativeControls": true,
+    "audioPausedPositionMs": 3955,
+    "durationMs": 24032,
+    "data": {
+      "all12TablesExactAcrossFailure": true,
+      "comparedStages": [
+        "05-closed-stable",
+        "06-damaged-rejected",
+        "07-reopened-player",
+        "failure-native-before-probe",
+        "failure-native-after-uikit",
+        "12-failure-final-native"
+      ],
+      "positionMs": 3955,
+      "locator": {
+        "publication_id": "496be734-ccd1-4447-aa9c-05f19a5a5160",
+        "locator_type": "audio-clock",
+        "locator_value": "{\"track\":\"496be734-ccd1-4447-aa9c-05f19a5a5160:primary-audio\",\"revision\":\"7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765\",\"positionMs\":3955}",
+        "progression": 0.16457223701731025,
+        "updated_at": 1796130421
+      }
+    },
+    "originalSourceFilesExact": true,
+    "managedSHA256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765",
+    "noFrameworkErrorsInArchivedLog": true,
+    "boundary": "Existing Flutter graph retained and child IDs complete; missing UIKit before XCTest, but publishing deltas/engine bridge cause still unknown"
+  },
+  "sequence": {
+    "initial": "空库Flutter22节点/原生书库完整",
+    "firstPlayer": "Flutter30/原生有标签21，连续Material Slider value0/max24032/divisions=null",
+    "paused": "实际play/pause后Flutter30/原生21，音频3955ms、24032ms、paused/error=null",
+    "closed": "正常关闭Flutter29/原生20，无页面Slider，迷你状态保持",
+    "badRejected": "损坏20字节MP3实际错误提示，Flutter30/原生21、原12表保持，迷你paused无error",
+    "goodReopened": "导入音频文件曾被就绪守卫匹配；紧接的07原生快照降为1个App根。Flutter30节点仍完整，Slider3955/max24032，AudioMiniPlayer paused/error=null",
+    "failedClose": "关闭5秒守卫始终无节点，关闭点击未发送；后续Flutter/原生/UIKit均保存，当前数据未变"
+  },
+  "failureLocalization": {
+    "flutterFrameworkSemanticsEnabled": true,
+    "flutterPlatformSemanticsEnabled": true,
+    "semanticsEnabledEvents": [
+      {
+        "observedMicros": 1796130317910782,
+        "kind": "semanticsEnabled",
+        "framework": true,
+        "platform": true
+      }
+    ],
+    "currentFlutterTreeComplete": true,
+    "widgetAndAudioStateAlive": true,
+    "nativeMissingBeforeUIKitRead": true,
+    "uikitResult": {
+      "boundary": "Public UIKit read-only getters; no semantics enable, actions or container reset",
+      "flutterViews": [
+        {
+          "viewHidden": false,
+          "viewFrame": [
+            0.0,
+            0.0,
+            390.0,
+            844.0
+          ],
+          "viewAlpha": 1.0,
+          "subviewClasses": [
+            "UIScrollView"
+          ],
+          "root": "0x0000000102e6dde0"
+        }
+      ],
+      "nodes": [
+        {
+          "value": "",
+          "children": [
+            "0x000000015aec77f0"
+          ],
+          "class": "FlutterView",
+          "label": "",
+          "isElement": false,
+          "arrayCount": 1,
+          "hidden": false,
+          "declaredCount": 1,
+          "frame": [
+            0.0,
+            0.0,
+            390.0,
+            844.0
+          ],
+          "id": "0x0000000102e6dde0"
+        },
+        {
+          "value": "",
+          "label": "",
+          "arrayCount": 0,
+          "id": "0x000000015aec77f0",
+          "class": "SemanticsObjectContainer",
+          "frame": [
+            0.0,
+            0.0,
+            390.0,
+            844.0
+          ],
+          "children": [
+            "0x000000015ad30700"
+          ],
+          "isElement": false,
+          "hidden": false,
+          "declaredCount": 1
+        },
+        {
+          "declaredCount": -1,
+          "id": "0x000000015ad30700",
+          "label": "",
+          "children": [],
+          "value": "",
+          "class": "FlutterSemanticsObject",
+          "isElement": false,
+          "hidden": false,
+          "arrayCount": 0,
+          "frame": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+      "epochSeconds": 1796130542.3688989,
+      "budget": {
+        "nodes": 500,
+        "depth": 24,
+        "children": 200
+      },
+      "pid": 1861
+    },
+    "uikitReadDidNotRestoreNativeTree": true,
+    "boundary": "当前Flutter语义图生成后至UIKit暴露路径内存在丢失，包含框架增量发布/engine/iOS桥接；没有证明具体函数或组件根因，不称Flutter所有发布都正确或仅WDA工具问题",
+    "syntheticCases": "此前无Slider/连续Material/自适应最小路由18阶段未复现，不能据此把连续Material或某个业务回调单独定为原因"
+  },
+  "failureReport": {
+    "case": "close-reopened原生关闭控件5秒等待失败",
+    "classification": "既有正式包症状重现；本轮只读诊断新增，具体框架/平台层次未完全定位，无产品改动引入",
+    "attempted": "逐阶段Flutter/原生快照、两个语义开关、当前树所有子引用、播放Widget状态、公开UIKit容器、OS画面、日志和12表/源/托管SHA",
+    "unresolved": "原生可访问控件缺失仍未修复，具体发布/桥接故障待查",
+    "dataImpact": "同进程6份12表精确，完整AudioLocator3955ms保持；没有用语义问题推导书库损坏"
+  },
+  "assets": {
+    "fixtures": [
+      {
+        "path": "01-physical-audio.mp3",
+        "bytes": 95963,
+        "sha256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765"
+      },
+      {
+        "path": "02-damaged-audio.mp3",
+        "bytes": 20,
+        "sha256": "dd84353cd8f6774aa22a313e6c6a442922793f86fedbf0a2e90638d475de5b7c"
+      }
+    ],
+    "allSourcesExact": true,
+    "managedSHA256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765"
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 58037,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 58023,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "本轮主动SIGINT结束XCTest"
+  },
+  "documentationAndSkillAssessment": "同步backlog/roadmap/architecture和旧MP3/最小对照后续链接；现有lessons覆盖树/层次与未修复边界，无需重复规则或新增技能",
+  "imagePolicy": "原PNG保留；模型前按ICC如有转sRGB、最大1280×1600 WebP82；本轮只查看原生失败现场1幅优化OS图",
+  "adaptiveFixFollowUp": {
+    "report": "audio-mp3-adaptive-ios-physical-20261201.json",
+    "baseline": "PID1946同流程增量复现，孤立70随后引用但未重发",
+    "candidate": "仅iOS音频进度条adaptive，同真实流程通过；原生拖动9441ms和新PID1997冷恢复，原失败保留",
+    "qualification": "未改SDK，不将未直接观测的engine内部执行写成动态证据；其他验收缺口不关闭"
+  }
+}

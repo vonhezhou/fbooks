@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-03",
+  "status": "real_manual_voiceover_increase_and_decrease_verified_in_separate_stages",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-voiceover-manual-ios-physical-20261203",
+  "scope": "沿用保留的18pt独立Release包，iPhone12真实系统VoiceOver可调字号；用户实际单指手势，不发送自动上/下调值输入。",
+  "verificationPlan": {
+    "real": "系统VoiceOver焦点/utterance、用户手势确认、独立devicectl磁盘偏好、最终完整ReadingLocator与TXT摘要。",
+    "unit": "无产品代码变化，复用既有设置语义/偏好回归，不新增镜像测试或重复5424全量。",
+    "notVerified": "连续不中断18→19→18闭环、19pt新进程恢复、完整VoiceOver逐段/逐字/所有控件、原W3C上扫为何变焦点的根因。"
+  },
+  "package": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "retainedWithoutReinstall": true,
+    "reference": "reader-voiceover-ios-physical-20261202.json",
+    "qualification": "沿用冻结包，不称当前并行新版面板已验；本轮只核版本/URL元数据，未重新读取已安装AppBundle全部字节。"
+  },
+  "device": {
+    "udid": "00008101-000110183612001E",
+    "model": "iPhone12",
+    "currentUnlockedPreflight": true,
+    "XRNotUsed": true
+  },
+  "increase": {
+    "userConfirmation": "已向上轻扫一次",
+    "initialSpeech": "18 pt 29% 可调 用一个手指上下轻扫来调整值。",
+    "observed": {
+      "at": 1796259644.937622,
+      "fontSize": 19.0,
+      "speech": {
+        "utterance": "36%"
+      },
+      "bookPreferences": {
+        "version": 1,
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "automatic",
+        "fontSize": 19.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light"
+      }
+    },
+    "otherBookPreferencesExact": true,
+    "qualification": "真实增加18到19且落盘；初180秒窗口在等待下扫时到期，已自动关闭VoiceOver。未收到该窗口内下扫完成确认，不推断用户是否手扫。"
+  },
+  "decrease": {
+    "userStartConfirmation": "现在开始",
+    "userCompletionConfirmation": "已向下轻扫两次",
+    "initialSpeech": "20 pt 43% 可调 用一个手指上下轻扫来调整值。",
+    "observedFontSize": 18,
+    "observedAt": 1796260306.411425,
+    "speech": {
+      "utterance": "29%"
+    },
+    "finalFullBookPreferences": {
+      "version": 1,
+      "mode": "paged",
+      "doublePage": false,
+      "direction": "automatic",
+      "fontSize": 18.0,
+      "fontId": "",
+      "fallbackFontId": "",
+      "lineHeight": 1.7,
+      "horizontalPadding": 24.0,
+      "topPadding": 16.0,
+      "bottomPadding": 8.0,
+      "paragraphSpacing": 0.0,
+      "firstLineIndent": 0,
+      "letterSpacing": 0.0,
+      "alignment": "inherit",
+      "appearance": "light"
+    },
+    "restoredVoiceOverEnabled": false,
+    "noElapsedTimeExpiryInThisStage": true,
+    "qualification": "独立阶段实际20到18；中间20pt出现时点/原因未定，不连写成18→19→18，不把普通恢复输入计为VoiceOver通过。"
+  },
+  "intermediateFailures": [
+    {
+      "classification": "人工窗口设计不当",
+      "detail": "原180秒窗口包含准备后的等待和第二步操作，用户反馈不可能持续盯看且VoiceOver已结束；原结果保留。改为用户明确现在开始、单一动作阶段、就绪通知，不复用旧剩余倒计时。已更新tasks/lessons.md。"
+    },
+    {
+      "classification": "普通恢复输入未生效",
+      "detail": "VoiceOver关闭后tap[129,393]及滑柄152→129普通拖动，原生树与磁盘仍19；保留25/26，未计为减小通过。"
+    },
+    {
+      "classification": "准备基线变为20，未定因",
+      "detail": "后续19pt假设的独立阶段读取到20，守卫失败并finally关闭；系统speech可能为旧焦点但未证实原因。只读原生20pt/43%后重新聚焦，成功阶段接受真实20→18；不归因于用户或产品。"
+    },
+    {
+      "classification": "量具进程守卫",
+      "detail": "首次ps args匹配自身shell；改实际comm==xcodebuild后无占用。清理时node相对路径不满足全路径守卫，改PID+真实cwd+18150监听PID联合核实后仅停止自有进程。"
+    }
+  ],
+  "dataPreservation": {
+    "fullFinalBookPreferencesEqual18ptBaseline": true,
+    "globalTextPreferenceKeysAbsent": true,
+    "exactLocatorAndProgression": [
+      {
+        "publication_id": "a9280162-9d59-4334-903d-82bfee8a8a47",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"213-71699ae-5a72166\",\"start\":0,\"end\":0}",
+        "progression": 1.0,
+        "updated_at": 1796260306
+      }
+    ],
+    "tablesUnchanged": 11,
+    "onlyProgressUpdatedAtChanged": true,
+    "sourceTXT_SHAExact": "33cdb873529fd282a8b6ea2d5b1c3a6c4f227cb10f351de0c6f9bcc0fe49d45e"
+  },
+  "cleanup": {
+    "VoiceOverRestoredFalse": true,
+    "finalFullBookPreferencesExact18pt": true,
+    "globalTextKeysAbsent": true,
+    "locatorAndProgressionExact": true,
+    "sourceTXT_SHAExact": true,
+    "manualDriverSettingsRestored": true,
+    "testAppState1Terminal": true,
+    "nativeSessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "testPackageRetained": true,
+    "allFbooksAppMetadataExact": true,
+    "FbooksAppRecords": 6,
+    "originalPrivateLibraryBytesCompared": false,
+    "orientationNotModified": true,
+    "XRNotUsed": true,
+    "AndroidInstallNotRetried": true
+  },
+  "driverTerminal": {
+    "XCTestExitCode": 75,
+    "meaning": "本轮主动SIGINT后终态75，不称XCTest全套通过；原automation mode超时65不撤销。",
+    "USBExitCode": 0,
+    "finalManualStageExitCode": 0
+  },
+  "validation": {
+    "sqliteQuickChecks": 2,
+    "noProductChanges": true,
+    "originalPrivateLibraryBytesCompared": false,
+    "allFbooksAppMetadataExactRecords": 6
+  },
+  "imageBoundary": {
+    "originalPNG": {
+      "size": [
+        1170,
+        2532
+      ],
+      "bytes": 485064
+    },
+    "localCropWebP": {
+      "size": [
+        1074,
+        270
+      ],
+      "bytes": 3450,
+      "quality": 85
+    },
+    "qualification": "仅为关闭VoiceOver后的普通还原几何核对；在进入模型前已本地裁剪压缩，保留原图，不当作真实下扫结果图。"
+  },
+  "knowledgeReview": "用户已纠正的人工验收节奏已立即写入tasks/lessons.md；现有原生/定位保护规则足够，无需新技能。同步清单、路线图和架构，完整无障碍与冷恢复缺口保持。",
+  "evidenceHashes": {
+    "00-apps-before.json": "9f646e2a83ce04ca68009d23d4927dcdc942b6a29a102c7fcdebde75d75d4138",
+    "00-apps-before.log": "21100556d7eca0e4c667ff94c54ab6f1061654e1d86a1561d6aa2fd8a9f42b4c",
+    "00-existing-driver-check-corrected.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "00-existing-driver-check.json": "9cfe530bbb4ddeb33f9f3d3f09274dcbec1e87947422dde44906e0333eb5c05a",
+    "09-before-preferences.json": "49c1a51e6436055bad373c70ce3632bb3ce402254d51a26df4ba93095cb2d77e",
+    "17-manual-driver-settings-before.json": "dc22c7fd9bca612d1b001dea58936e44dfc7d8d16b1a66dc1fde684adf5db8e6",
+    "18-manual-alert.json": "ca19777b29e0fb3b9753ad006dbba5881172891fcff26e0ef1b98b33d2d237b9",
+    "18-manual-alert.log": "b485fd0cbeff4e52b33291f729ceb1387383fcc2ddff7c5062b023987ecd811e",
+    "18-manual-baseline/Documents/Fixtures/FONT-COVERAGE.txt": "33cdb873529fd282a8b6ea2d5b1c3a6c4f227cb10f351de0c6f9bcc0fe49d45e",
+    "18-manual-baseline/Documents/fbooks.sqlite": "47482383d1facd1289e43f396616f64adc3b7050df2698f91091ca78833b5639",
+    "18-manual-baseline/documents-copy.log": "d9b986e6af41f96bdf9906302628e392dbc07bdda2ac383a706b6f45e68a5ed3",
+    "18-manual-baseline/preferences-copy.log": "641016329b56a40decc311d52618b6196cacc62831012dc546d51c9545e13f78",
+    "18-manual-baseline/preferences.plist": "7899996f264cc66d94dc65ad8fba213b2f4b7c44d976c29f6f5c76f00fb818f9",
+    "18-manual-baseline/state.json": "7ddee08289b3e3ff0d45d432c4c3d44815161bf0cda27d8b4a70e16c3cbbef74",
+    "18-manual-baseline/tree.xml": "2e04fd3a094389653c050966bc891f0a171f0c702e2d804fb72d49d43c4aa61e",
+    "18-manual-open-book.json": "44e663b256cf9f040e3cdb91134bf1bee5a6592cdce4faf0536d1da0cf853d26",
+    "18-manual-open-settings.json": "df02a366e2d63e0b6f0133f6c4bfba7bcf9c05010362397384d0365ab81514b4",
+    "18-manual-settings-scroll-input.json": "f387bc0e19903efcfc48ad0931e04afa909a0229ee38455b7a99ec1c9068a280",
+    "18-manual-show-controls.json": "728ea91c10c147a408aedbeaa62b1afb94555a0c638a7394be8490399e233754",
+    "19-manual-enable.json": "7528e1a26b9ed07292861b11d0c712e12fce4ac21f1d5f88cfa332fb6978e1e9",
+    "19-manual-focus-00.json": "3f89c38099b67144693c78966ad5d711a16eed928edfd0247442fa8afff51de9",
+    "19-manual-focus-01.json": "21eb914c2f12fec4448b1e233fb55fb663617c373e3961da04ef45aa896c0e36",
+    "19-manual-focus-02.json": "3eb35011a1d4c57d7d1571cfda08ce570d1d4b89abda3599a8cb3bfcbd9f6205",
+    "19-manual-focus-03.json": "a449adefb8b317bcaa94606fdbcd803c48ecae900e56afcae0716cac862dd27b",
+    "19-manual-focus-04.json": "6b405e69ad913e96158ad61b8e29257859b99103902459663d77cf1bc26f765b",
+    "19-manual-focus-05.json": "8aa5437aa6967eb985f00343d4c929b595ab629e9fdc9ef823086a897bb93c5d",
+    "19-manual-focus-06.json": "d4ebabf00901e752bf7686e7f2938158f55abf158e702287c23bb30e22ae15bd",
+    "19-manual-focus-07.json": "c5611835c444329dcb13d74b96e6f87b8481ed4d4f6ad134d8156bb862e8221b",
+    "19-manual-voiceover-before.json": "9359dc9ebf665dffa956cddd734ecd404f7fb3d181438cebae97f9b4f4bdb39f",
+    "20-manual-current-preferences.plist": "79cccd6c91bc11118180419041b414d2b7290d0e6da6e55d4f256947401c07a6",
+    "20-manual-progress.json": "d4d30478a12c96624053c9e0b77e7f0c12de337ce644ee1992b32c8f486c0e3f",
+    "21-manual-up-preferences.plist": "79cccd6c91bc11118180419041b414d2b7290d0e6da6e55d4f256947401c07a6",
+    "21-manual-up-speech.json": "1dd08ab6834e2fd35a8d3727e33c2ca4ac8841688ec00e26795b9fbf53b88731",
+    "23-manual-restore-disabled.json": "f7e904a43a3db5211c81c5a67da19d61e5f322250b96f692ec58293065a8c0b6",
+    "23-manual-session-contract.json": "d4d30478a12c96624053c9e0b77e7f0c12de337ce644ee1992b32c8f486c0e3f",
+    "24-after-window-tree.xml": "0edb2baf46205e278343d285f8ef25fb05b1cc36b4fdfce5acb681da83aa2191",
+    "24-font-crop.webp": "7841f382a1ffefaf5a214653ef069a5417b51386af9f0f7cb560e23187eada3b",
+    "24-settings-original.png": "8d01a9f109471ee1ba1f529a17808553cfd708bd7eae2c3413810a63ab99af82",
+    "25-later-tree.xml": "59f9805dba399b6eb792fedc57226ac157cf212ffa0c8b4ea5351ea7bfdb9b2f",
+    "25-restore-18-input.json": "3af0acea5cbf02522325a7e8b17995394716126b67f60ea65679c4e9dd61dedc",
+    "25-restored-tree.xml": "0edb2baf46205e278343d285f8ef25fb05b1cc36b4fdfce5acb681da83aa2191",
+    "26-after-drag-tree.xml": "59f9805dba399b6eb792fedc57226ac157cf212ffa0c8b4ea5351ea7bfdb9b2f",
+    "26-preferences-copy.log": "39b76467243e87d91469ab919e58546551ff1d3c7365adc936da0cc8c543b27d",
+    "26-restore-drag.json": "acad405f973b6ad324ea0cec2b62827bc5689bba12f0671ec14de53050041c76",
+    "26-restored-preferences.plist": "79cccd6c91bc11118180419041b414d2b7290d0e6da6e55d4f256947401c07a6",
+    "30-down-current.json": "9394047978ab573f537f50694eb5af59d2ec20d45691118e8928a441528133cd",
+    "30-down-enable.json": "5517c29fa6b21d6158c99c4ee23ed7d03b8713c7d864564de79997d5cdee936a",
+    "30-down-focus-00.json": "7e6d310e2ac68bdf111ad07cf1b0b87178eb773d53a0816147835d201faf3cd5",
+    "30-down-focus-01.json": "85a1fa1b3b0f11c60a32e3ea7735ce33eadfb00d963bf757830d72ffcbd8bd0e",
+    "30-down-progress.json": "1cf0aeea138f1ffd56621c5f467d7f93d3ec6594c211258b5de5275cc15cd42f",
+    "31-down-current-preferences.plist": "0818278cfd446b847d33cefd20a6adeeb71c262983cec21654e876a4c588dee4",
+    "33-down-contract.json": "8fbd6f2a247958b3f4459924840ebff28dfb82a43c061936532c87281ea6c93d",
+    "33-down-restore-off.json": "389dfe770a8935f280af2180b4cf5bd0dae09f97b638ce74d2376ad611e3ebc8",
+    "34-current-before-reprepare.xml": "79e1eae02f449b236367ce033ca0d744f28d6f0f5e2532763815de53c9fea18a",
+    "40-down-current.json": "d7277df1bb83a66166c0625e1c2a3b1df0117f7f102d8f00cb3136c6563a68dc",
+    "40-down-enable.json": "61fbedd602dfca65bfb418a0adf625c65aab2b1bbb21227763491d15995c7a1d",
+    "40-down-focus-00.json": "c3cdb8c69d0fa74f662acdbb506677408672675b5b3d94e86f9618513e2d9754",
+    "40-down-focus-01.json": "2a5a28e9d3838b0e6fc35935d3b03bcd3aa7a56e05233b2706523162eeeca1c4",
+    "40-down-focus-02.json": "953e7d5ded6043037c17cdd72d5b4b1177adc9c674f110a8715ee66ba7e3ea61",
+    "40-down-focus-03.json": "2cc14ca7587e38de4974dbec189d257c505b32b39cb68089754ec4d8dcfc62f0",
+    "40-down-focus-04.json": "ac81ecc1388c60fa24e411284f6045f776158f2e5a3b85cdc7918e3e459e1d79",
+    "40-down-focus-05.json": "c1549fd77c67e23dea9cdc359d4f334e2c08eb83b89e2b137869ffc4965b5c37",
+    "40-down-focus-06.json": "eed8e5a785bf316508e9b859aa00cb143a658eea9665980e468e7fab518b699f",
+    "40-down-progress.json": "96b26246cd67589d1745074ab089b703e734df2bcf66760ed98e0e4effbe09c6",
+    "41-down-current-preferences.plist": "7899996f264cc66d94dc65ad8fba213b2f4b7c44d976c29f6f5c76f00fb818f9",
+    "42-down-result-preferences.plist": "7899996f264cc66d94dc65ad8fba213b2f4b7c44d976c29f6f5c76f00fb818f9",
+    "42-down-result-speech.json": "b973ab48fd52ddd90e7f7f074a25a2f11cfe7bb0b9b66087d2c1621eae78c3b9",
+    "43-down-contract.json": "3013ecb8d6c0c83f25ed00cbab4e9bfea04112b9496c684778e0a88dbe19780f",
+    "43-down-restore-off.json": "f93fce36a42005405918687c7ee270c5286f59825145ba1cfbab994b8302e86f",
+    "44-database-contract.json": "8a3e2243110e6e83f73cf72239c25ce4b00c5238545cbea45fad1357b1eb1ac8",
+    "44-documents-copy.json": "52a19e6dd96890f5867f053824a783a4ce2f8eff239e13f92822796401502df7",
+    "44-final-Documents/Fixtures/FONT-COVERAGE.txt": "33cdb873529fd282a8b6ea2d5b1c3a6c4f227cb10f351de0c6f9bcc0fe49d45e",
+    "44-final-Documents/fbooks.sqlite": "502e0957a7eb14aad12e4517d89f84daff753b7b0a33cd1b40752a5416ea48cf",
+    "44-final-preferences.plist": "7899996f264cc66d94dc65ad8fba213b2f4b7c44d976c29f6f5c76f00fb818f9",
+    "44-preferences-copy.json": "b5183d62f3102d3ffd981bba60af3bbe98c22446fdcd9d42468cf02de119a865",
+    "45-apps-after.json": "58293438fbc699a6f57e792288af980ead7fbe8f665a582220882053d3e1438a",
+    "45-apps-after.log": "21100556d7eca0e4c667ff94c54ab6f1061654e1d86a1561d6aa2fd8a9f42b4c",
+    "45-cleanup-before-drivers.json": "cb96ccc261cbd07ad57182a505c6ce86e4ba7eaad06fe39cb94911da30ec3d65",
+    "46-driver-stop-signals.json": "1335fe420d83de240415d5f12929b1454ed47d14bd3753f382fd414698f7d64e",
+    "46-usb-guard.json": "8cd67acbfbffa34548b4b8146488c2c5572978acc7b601d58894bcc6483c2d85",
+    "__pycache__/flow.cpython-312.pyc": "ac6eedd848e533c1c6e559efd77c592c729b87a53d3942dc286376576a8791ec",
+    "__pycache__/native.cpython-312.pyc": "58035c1795299eca0ae07f0e89666b503ef386009d4b4a2de74f2d56cc11a4d7",
+    "__pycache__/voiceover.cpython-312.pyc": "04bb0b5d75b891514cb46cbca0829d78b63f1e2d069bd904a8354fbe8ac2a1a4",
+    "archive.py": "d12ee57c0c5cf0987bc327ae7269503010fd967c25fa43566a63575f347da446",
+    "cleanup.py": "c07c67b2756cb2da12a072e6439ebf1384fcd20622c378633162de346fcf5288",
+    "click-visible.py": "03588ae5bb4b1ffcd0843980053cef631d279178ac65e3068d054396bec3e81d",
+    "down-only.log": "4806ad921da8a131caf160d526d30304d0336c57ef26d757e3ea66eab50dd001",
+    "down-only.py": "5dbf71715167f02f4aaf0cbaecd3d233032f79936eb55e9c96b0a8c5bbe27540",
+    "down20-only.log": "0f6387d591fd865acd41759ab2bf2ce055fc286a7f169ffe7d5488c359734647",
+    "down20-only.py": "faeb2edb29ffe8ff7e7b6f484118a5126cd558c537c763576867477f8e036385",
+    "flow.py": "f87d14f4f1c6cc3a5141b1634b430bc4ed71f79ed7fc44d096687929200eaf58",
+    "last-http-error.json": "abff936827432b08794463a04defa93a9db3701cfe74d8113ce374d4cd77b54a",
+    "manual-session.log": "7d7b199ee3474e3c0a1386790afcedd39b53a845327fffa3aef505db1c1d9072",
+    "manual-session.py": "3558051e4ac83f5bf8580f2aa53adffd9014b9395904ab7995a3f0e5e9c6d41a",
+    "native-session-response.json": "8e8933b61b2534aaa020bca1956b46b7cf2c2c46953ffba4a031ea555a76c030",
+    "native-session.json": "0632d918ac737371e9dd894a8ab3b544ee73b1f23fbbd61a12822d0561748cf9",
+    "native.py": "6cf62638ddd343b4b1c7cf9a06e7fedbc363a9d2e74c68cf96ebf2367efc4c64",
+    "resolve-alert.py": "6927a869e768c9232516351779fb67ed610ea19e5a7b16089a002da6103ff4b6",
+    "start-session.log": "fb22b14a153d398bf77a2a1079770b2dc5d5ede9281cab3eba0e67ac72694277",
+    "start-session.py": "08c5b9a7db8559e75b883deb416dae464748ab605fe203bb86faef6f5dd60283",
+    "start-wda.py": "2f5a86b2f4ef86f4902a1930f1745567914650f5f56a03604d4790bce271c96d",
+    "usb-forward.cjs": "fb2c988345fb728d31bb2ec0315b23cb817c131ebe67873f117933a495f5038e",
+    "usb-process.json": "b3809c93c9b1c95fe891d62961159a90565bef63148e5d5b91188a23020f32a2",
+    "voiceover.py": "5a691b317a433c9f53f462a5549f51dd170c86ebbf5cf0683a3203e4fc6f13df",
+    "wda-command.json": "e17efc973d56b7bf54b4d7201e2d2393292a5960ef9cef0384ee5e974501fe0a",
+    "wda-exit.json": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91",
+    "wda-process.json": "f88fe0ef2b9b5db376b4778d0a44cb2846078213844d0e9957c23a1f2294bf50",
+    "wda-xcode.log": "9dc6394b2311a613e454e466433de3a2385a95bef15eb1f6a2d92d15ab987632"
+  }
+}

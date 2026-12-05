@@ -251,6 +251,8 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
   bool _hasRestoredPosition = false;
   var _currentPage = 0;
   Timer? _pendingVerticalPageSync;
+  int? _verticalAnchorPage;
+  bool _verticalAnchorScheduled = false;
   Future<void> _progressWrites = Future.value();
   bool _changingChapter = false;
   bool _positionRecoveryFailed = false;
@@ -312,15 +314,22 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     _landingImage = null;
     _zoomedPages.clear();
     _readyPages.clear();
+    final page = _currentPage;
+    _pendingVerticalPageSync?.cancel();
+    _verticalAnchorPage =
+        widget.preferences.readingMode == ReadingMode.verticalScroll
+        ? page
+        : null;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _resetZoom();
       if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
         unawaited(
           _goToVerticalPage(
-            _currentPage,
+            page,
             animate: false,
             persist: !_positionRecoveryFailed,
+            retainAnchor: true,
           ),
         );
       } else if (!_positionRecoveryFailed) {
@@ -340,6 +349,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     }
     final position = _verticalScrollController.position;
     if (position.extentAfter <= .5) return ReaderScrollResult.end;
+    _verticalAnchorPage = null;
     _verticalScrollController.jumpTo(
       (position.pixels + distance).clamp(0, position.maxScrollExtent),
     );
@@ -681,7 +691,14 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
           : _firstPageForViewer(_viewerIndexForPage(pageIndex));
       setState(() => _currentPage = target);
       if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
-        unawaited(_goToVerticalPage(target, animate: false, persist: false));
+        unawaited(
+          _goToVerticalPage(
+            target,
+            animate: false,
+            persist: false,
+            retainAnchor: true,
+          ),
+        );
       }
     });
   }
@@ -988,6 +1005,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
 
   void _onPageReady(int page) {
     if (!mounted) return;
+    _scheduleVerticalAnchor();
     final first = _firstPageForViewer(_viewerIndexForPage(_currentPage));
     final visible = comicVisiblePages(
       first,
@@ -1081,6 +1099,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     if (notification is UserScrollNotification &&
         notification.direction != ScrollDirection.idle) {
       _positionRecoveryFailed = false;
+      _verticalAnchorPage = null;
     }
     if (_positionRecoveryFailed) return false;
     if (notification is! ScrollUpdateNotification &&
@@ -1098,6 +1117,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
   void _syncCurrentVerticalPage() {
     if (!mounted ||
         _positionRecoveryFailed ||
+        _verticalAnchorPage != null ||
         widget.preferences.readingMode != ReadingMode.verticalScroll) {
       return;
     }
@@ -1110,6 +1130,10 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
         continue;
       }
       final pageTop = renderObject.localToGlobal(Offset.zero).dy;
+      if (pageTop <= targetY && targetY < pageTop + renderObject.size.height) {
+        nearestPage = entry.key;
+        break;
+      }
       final distance = (pageTop - targetY).abs();
       if (distance < nearestDistance) {
         nearestDistance = distance;
@@ -1122,17 +1146,41 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     _reportPairedComicPosition();
   }
 
+  void _scheduleVerticalAnchor() {
+    if (_verticalAnchorPage == null || _verticalAnchorScheduled) return;
+    _verticalAnchorScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _verticalAnchorScheduled = false;
+      final target = _verticalAnchorPage;
+      if (!mounted ||
+          target == null ||
+          widget.preferences.readingMode != ReadingMode.verticalScroll) {
+        return;
+      }
+      // 前序图片晚到会撑开列表，沿用目标页重新对齐，不能把占位首帧写成新进度。
+      unawaited(
+        _goToVerticalPage(
+          target,
+          animate: false,
+          persist: false,
+          retainAnchor: true,
+        ),
+      );
+    });
+  }
+
   Future<void> _goToVerticalPage(
     int pageIndex, {
     bool animate = true,
     bool persist = true,
+    bool retainAnchor = false,
   }) async {
-    if (!_verticalScrollController.hasClients) {
-      return;
-    }
     final targetPage = pageIndex
         .clamp(0, widget.session.document.pages.length - 1)
         .toInt();
+    _verticalAnchorPage = retainAnchor ? targetPage : null;
+    _pendingVerticalPageSync?.cancel();
+    if (!_verticalScrollController.hasClients) return;
     if (persist) _savePosition(targetPage);
     final targetContext = _verticalPageKeys[targetPage]?.currentContext;
     if (targetContext != null) {
@@ -1161,6 +1209,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted ||
+          (retainAnchor && _verticalAnchorPage != targetPage) ||
           widget.preferences.readingMode != ReadingMode.verticalScroll) {
         return;
       }
@@ -1520,6 +1569,9 @@ class _ComicImageState extends State<_ComicImage> {
     int? frame,
     bool synchronous,
   ) {
+    if (widget.fitWidth && frame == null && !synchronous) {
+      return _reservePageHeight(child);
+    }
     if (!_readySent && (frame != null || synchronous)) {
       _readySent = true;
       final generation = _imageGeneration;
@@ -1529,6 +1581,21 @@ class _ComicImageState extends State<_ComicImage> {
     }
     return child;
   }
+
+  Widget _loading() {
+    if (widget.fitWidth) {
+      return _reservePageHeight(
+        const Center(child: CircularProgressIndicator()),
+      );
+    }
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  // 文件读取及首帧解码前均保留页高，避免懒列表塌缩后反复重建图片。
+  Widget _reservePageHeight(Widget child) => LayoutBuilder(
+    builder: (context, constraints) =>
+        SizedBox(height: constraints.maxWidth, child: child),
+  );
 
   Widget _imageError(BuildContext context, Object error, StackTrace? stack) =>
       _frame(
@@ -1580,7 +1647,7 @@ class _ComicImageState extends State<_ComicImage> {
         }
         if (!snapshot.hasData ||
             snapshot.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
+          return _loading();
         }
         return LayoutBuilder(
           builder: (context, constraints) => InteractiveViewer(

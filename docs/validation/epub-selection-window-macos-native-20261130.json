@@ -1,0 +1,193 @@
+{
+  "date": "2026-11-30",
+  "scope": "macOS long single-chapter OS mouse selection beyond initial mounted storage-window band",
+  "result": "passed LTR paged single-pointer system input and SQLite/cold recovery scope",
+  "verificationPlan": {
+    "businessRules": "existing window selection mock/Widget coverage retained; product unchanged",
+    "nativeContract": "one predetermined75s Alt mouse edge-hold, initial mounted band comparison, right-click highlighter, independent ZIP/range/quote and new OS process recovery",
+    "notRepeated": "no product changes; analysis and5385 baseline retained; no full tests, performance gate or other modes repeated"
+  },
+  "provenance": {
+    "productInputs": 417,
+    "allCurrentHashesMatch": true,
+    "appFiles": 88,
+    "allFrozenAppHashesMatch": true,
+    "bundle": "com.github.vonhezhou.fbooks.desktopSlidersAcceptance",
+    "ownedPids": [
+      34863,
+      35095
+    ],
+    "app": "/private/tmp/fbooks-desktop-slider-frame-20261129/FbooksDesktopSlidersAcceptance.app",
+    "baseline": "analysis and5385 full tests, unchanged product snapshot"
+  },
+  "fixture": {
+    "path": "Desktop stored windows.epub",
+    "bytes": 5196,
+    "sha256": "f09a7a1e76fa1f97c1327024dab29c462b49c4f5a06b4cba793473f9c3726763",
+    "chapters": 1,
+    "paragraphs": 1200,
+    "canonicalCharacters": 188400,
+    "storageWindowCount": 6,
+    "windowEnds": [
+      32656,
+      65312,
+      97968,
+      130624,
+      163280,
+      188400
+    ],
+    "converter": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-3/parts-4",
+    "initialMountedCanonicalEnd": 65312,
+    "initialMountedParagraphs": [
+      1,
+      416
+    ],
+    "initialBandMeaning": "mounted Flutter widget text, not a per-disk-read/cache-miss trace"
+  },
+  "input": {
+    "mechanism": "OS CGEvent Alt key down/up and one primary mouse down/up;25ms drag moves then1500 edge moves at50ms in3segments",
+    "gesture": "(30,89) to right edge(785,300),650ms initial hold,75s predefined edge hold; actual sequence completed, no deadline growth/retry",
+    "duringHoldFrames": [
+      "03-window-start.png",
+      "04-window-segment-1.png",
+      "04-window-segment-2.png",
+      "04-window-segment-3.png"
+    ],
+    "systemScript": "selection_window.swift",
+    "guards": "owned bundle/foreground PID, unlocked desktop, current800x600 native window; release owned mouse/modifier before abort if foreground changes",
+    "traceLimit": "OS script and rendered band progress, no app-internal pointer-ID/kind trace or physical human-hand claim"
+  },
+  "annotation": {
+    "annotationId": "79c4be94-2a40-462d-b6c6-b89ef8fc6edd",
+    "type": "text-range",
+    "range": [
+      0,
+      137049
+    ],
+    "revision": "188400-128fe332-456f926",
+    "initialMountedParagraphRange": [
+      1,
+      416
+    ],
+    "initialMountedCanonicalEnd": 65312,
+    "selectionPassedInitialMountedEnd": true,
+    "storageWindowEnds": [
+      32656,
+      65312,
+      97968,
+      130624,
+      163280,
+      188400
+    ],
+    "rawQuotePrefixExact": true,
+    "canonicalQuoteExact": true,
+    "quoteUtf16": 158871,
+    "quoteSha256": "5075cfd14a7f5ecc4b6bf49c94e1a3317766199f74b236f598db7b7b0b477b4b",
+    "fullCanonicalSha256": "20077adb7502c3004ab8a8eb17b6f6fd07bc0fc1ebc515cff96f6f575daf05d0",
+    "sourceCanonicalDigest": "20077adb7502c3004ab8a8eb17b6f6fd07bc0fc1ebc515cff96f6f575daf05d0",
+    "independentZipParagraphsExact": true,
+    "wholeChapterRevisionExact": true
+  },
+  "mountedBandObservations": [
+    {
+      "stage": "02-ready",
+      "pid": 34863,
+      "mountedParagraphMin": 1,
+      "mountedParagraphMax": 416,
+      "mountedParagraphCount": 416,
+      "frameworkErrors": []
+    },
+    {
+      "stage": "05-held-observation",
+      "pid": 34863,
+      "mountedParagraphMin": 1,
+      "mountedParagraphMax": 624,
+      "mountedParagraphCount": 624,
+      "frameworkErrors": []
+    },
+    {
+      "stage": "06-released",
+      "pid": 34863,
+      "mountedParagraphMin": 1,
+      "mountedParagraphMax": 1040,
+      "mountedParagraphCount": 1040,
+      "frameworkErrors": []
+    },
+    {
+      "stage": "09-before-cold",
+      "pid": 34863,
+      "mountedParagraphMin": 625,
+      "mountedParagraphMax": 1200,
+      "mountedParagraphCount": 576,
+      "frameworkErrors": []
+    },
+    {
+      "stage": "11-cold-stable",
+      "pid": 35095,
+      "mountedParagraphMin": 625,
+      "mountedParagraphMax": 1200,
+      "mountedParagraphCount": 576,
+      "frameworkErrors": []
+    }
+  ],
+  "coldRestoration": {
+    "pids": [
+      34863,
+      35095
+    ],
+    "annotationFullRowExact": true,
+    "bookFullRowExact": true,
+    "progressDifference": {},
+    "rgbBodyEqual": true,
+    "crop": [
+      48,
+      128,
+      1552,
+      1080
+    ],
+    "differenceBox": null
+  },
+  "accepted": [
+    "initial tree paragraphs1..416, later held state includes417..624 and canonical position72448 beyond65312",
+    "one saved text-range[0,137049), whole chapter revision stable, crossing into fifth storage window",
+    "158871 UTF16 quote exact prefix of independent ZIP paragraph text; normalized quote equals canonical range; full canonical digest matches conversion manifest",
+    "new PID preserves complete annotation/book rows, full locator JSON/progression and highlighted-body RGB crop",
+    "source/managed EPUB SHA exact, original10 books/progress/collections/membership/preferences preserved"
+  ],
+  "retainedFailures": [],
+  "cleanup": {
+    "stored_publications": true,
+    "stored_reading_progresses": true,
+    "stored_book_collections": true,
+    "stored_collection_publications": true,
+    "quickCheck": "ok",
+    "oldPreferencesExact": true,
+    "originalBooks": 10,
+    "ownedPidsStopped": [
+      34863,
+      35095
+    ],
+    "isolatedSupportRemoved": true,
+    "isolatedDatabaseRemoved": true,
+    "removedDbFiles": [
+      "fbooks.sqlite"
+    ],
+    "noPreferenceWrites": true,
+    "testFixtureRetainedAsEvidence": true,
+    "containerShellRetained": true
+  },
+  "limitations": [
+    "one synthetic LTR single-page800x600 macOS case with75s system mouse input; not RTL/scroll/spread/all formats or physical hand feel",
+    "initial widget text proves mounted-band bound, not absence from every prefetched cache or per-window disk-read counts",
+    "no app-internal pointer-ID trace, whole device/OS screenshot or VoiceOver acceptance",
+    "input duration is predetermined scenario length, not performance/stress/long-term memory gate"
+  ],
+  "documentationAssessment": "同步清单/路线图/架构与增量转换文档的桌面窗口输入证据；既有输入/恢复/证据边界规则足够，无需新增或修改技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-epub-window-macos-native-20261130",
+    "manifest": "manifest.json",
+    "files": 82,
+    "sha256": "7b945086dd11eaf2203aa9a9ccd37e152bde28649dad07237e557a645a9cfdb7",
+    "imageMetrics": "image-metrics.json"
+  }
+}

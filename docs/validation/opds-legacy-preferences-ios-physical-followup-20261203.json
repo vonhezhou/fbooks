@@ -1,0 +1,361 @@
+{
+  "date": "2026-12-03",
+  "status": "controlled_physical_search_scope_keychain_migration_and_cold_recovery_passed",
+  "originReport": "opds-legacy-credentials-ios-physical-20261203.json",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-ios-preferences-isolation-20261203",
+  "scope": "iPhone12独立身份正式main Release，合成旧SQL、原生Basic两键与搜索范围。补齐上一轮搜索偏好迁移缺口；不是实际ZIP恢复、真实网络、正文或视觉验收。",
+  "verificationPlan": {
+    "mockUnit": "产品逻辑未变，沿用既有迁移/回滚/并发/恢复单测，不新增镜像用例或重跑全量。",
+    "nativeControls": "同身份原生冷读、原生可执行文件替换、正式main空库无迁移对照；复制操作前后对比；有效夹具上正式迁移和冷进程、原生CFPreferences/UserDefaults/Security读回。",
+    "notVerified": "真实网络、ZIP、完整UI/VoiceOver/正文阅读与性能；合成旧本地URI不算托管路径修复。"
+  },
+  "artifact": {
+    "formalMain": true,
+    "release": true,
+    "independentBundle": "com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203",
+    "productInputFilesUnchanged": 548,
+    "commonLibVendorFilesMatching5469Baseline": 509,
+    "localSignedProductFilesMatched": 160,
+    "initialThreeArtifactSignedFilesMatched": 168,
+    "additionalTwoNativeArtifactSignedFiles": 8,
+    "productRebuiltThisRound": false,
+    "installedAppBundleBytesIndependentlyCompared": false,
+    "isolation": "新应用身份/Keychain组；原生写入与观察包临时覆盖同一测试身份，随后恢复同一冻结正式候选。不称无覆盖安装的连续进程闭环。"
+  },
+  "rootCauseEvidence": {
+    "confirmedBoundary": "上一轮夹具命令 device copy to --source <fixture/Documents> --destination Documents --remove-existing-content true 在该设备/工具组合中移除了Library/Preferences中的测试plist。",
+    "controlledObservation": {
+      "beforeFileExists": true,
+      "afterFileExists": false,
+      "productLaunchedBetweenSnapshots": false,
+      "nativePreferenceWriteBetweenSnapshots": false
+    },
+    "noMigrationControl": {
+      "nativeSeedColdAndExecutableSwapPreservedScope": true,
+      "formalEmpty12Tables": true,
+      "fileAndNativeScopePreservedBeforeDuringAfterFormalMain": true,
+      "formalInitialLogLevel": "debug",
+      "nativeReadAfterFormalScopeAndLogLevelRetained": true
+    },
+    "qualification": "归因到已复现的夹具复制步骤；不声称已证明devicectl内部实现缺陷，或所有版本/设备/目标路径都具有相同清空行为。上一轮“正式启动后缺文件”的观察不能定位丢失时点，其启动前最后一次Documents复制后未重验偏好。",
+    "correctedFixture": "先放入SQL，再原生写入Basic与偏好；恢复正式包、归档种子回执后，同时读回旧SQL和旧范围，且其后不再执行清空目录复制，才首次启动迁移。"
+  },
+  "accepted": {
+    "firstMigration": {
+      "PID": 7475,
+      "SQLAndSearchScopeMigrated": true,
+      "newSourceUUID": true,
+      "other8TablesExact": true,
+      "onlyExpectedReferenceFieldsChanged": true,
+      "initialCreatedAtAndNamePreserved": true,
+      "nativeStandardAndExplicitCFScopeExact": true,
+      "nativeBasicAndThreeURLSecretsExact": true,
+      "nativePreviousIDHistoryExact": true,
+      "nativeJournalCleared": true,
+      "oldThreeAccountsAbsent": true
+    },
+    "coldRecovery": {
+      "firstPID": 7475,
+      "coldPID": 7482,
+      "all12TablesExact": true,
+      "allPreferenceValuesExact": true,
+      "preferencesBytesExact": true,
+      "nativeScopeBasicURLHistoryExact": true,
+      "textBytes": 1220,
+      "textSHA256": "d94904031ef0bf1e5853e99f1bb9c3d9f055fb2388e14781a1c278965670b00d"
+    },
+    "plainTextSecretScans": [
+      {
+        "stage": "first_native_observed",
+        "files": 15,
+        "allRawSyntheticURLSecretsAbsent": true,
+        "preferencesIncluded": true
+      },
+      {
+        "stage": "cold_native_observed",
+        "files": 15,
+        "allRawSyntheticURLSecretsAbsent": true,
+        "preferencesIncluded": true
+      }
+    ],
+    "repeatSource": "此前原生专项已独立证明重复旧来源复用UUID并保留当前改名/地址/created_at，仍引用原证据；本轮主要补首迁移的有效偏好夹具和完整冷恢复，不追认先前被清空偏好的组。"
+  },
+  "retainedFailures": [
+    {
+      "case": "先前各组偏好缺失",
+      "classification": "已复现的夹具复制步骤导致",
+      "result": "保留原报告/原断言和原归档，通过新的前后快照解释丢失边界；原组不追认为通过。"
+    },
+    {
+      "case": "额外debug诊断标记未完整写入文件",
+      "classification": "夹具/观察边界",
+      "result": "原生回执含debug但此组实际plist只有搜索范围，启动前额外标记断言失败，产品尚未启动。保留35b记录；独立核对必需SQL/搜索范围持久化前置后只接续未发送启动，不把debug称为该组持久化偏好。未据此放宽搜索范围或最终偏好断言。"
+    },
+    {
+      "case": "首次运行中整个容器复制失败",
+      "classification": "设备文件传输失败，细因未定",
+      "result": "CoreDevice7000/remote I/O11001，peer closed after0/11028bytes。核对7475仍活着，仅观察同PID既有迁移结果并接续，未重启或重放迁移。首次readiness观察未完整完成，不称原30秒观察通过，不作性能验收。"
+    }
+  ],
+  "cleanup": {
+    "nativeKeychainCleanup": {
+      "pid": 7487,
+      "targetStatus": -25300,
+      "oldStatuses": [
+        -25300,
+        -25300,
+        -25300
+      ],
+      "keychainDeletes": [
+        -25300,
+        -25300,
+        -25300,
+        -25300,
+        -25300,
+        0
+      ]
+    },
+    "ownProcessesAbsentBeforeUninstall": true,
+    "testPackageAbsent": true,
+    "originalFbooksAppMetadataExact": true,
+    "originalFbooksAppCount": 6,
+    "originalVoiceOverPackageRetained": true,
+    "productInputsUnchanged": 548,
+    "originalLocalSignedFilesUnchanged": 168,
+    "additionalNativeSignedFiles": 8,
+    "originalUserLibraryBytesRead": false,
+    "installedAppBundleBytesIndependentlyCompared": false,
+    "XRUsed": false,
+    "AndroidInstallRetried": false
+  },
+  "validation": {
+    "productCodeChanged": false,
+    "testsRerun": false,
+    "compatibleFullTestBaseline": 5469,
+    "newScreenshotsTaken": false,
+    "WDAStarted": false,
+    "originalUserLibraryBytesRead": false,
+    "XRUsed": false,
+    "AndroidInstallRetried": false,
+    "commitOrPushPerformed": false
+  },
+  "remaining": "本次受控iPhone迁移/搜索范围/Keychain/冷恢复通过；C整项、实际ZIP恢复、真实服务和其他真机事项保持各自边界。",
+  "documentationAndSkillAssessment": "修正历史报告的当前待办状态并保留历史失败，更新架构证据/路线图/清单。复制夹具不得假定只清目标子目录的规则具有复用价值，记入lessons；无需新增或修改技能。",
+  "evidence": [
+    {
+      "path": "product-inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "signed-manifest.json",
+      "bytes": 26264,
+      "sha256": "b40d042eb401af29c5164f5f4cad87c7f631dae9aad8bef76e91303b136abb50"
+    },
+    {
+      "path": "additional-native-signed-manifest.json",
+      "bytes": 848,
+      "sha256": "7e9bcdd4e6e036c9b17efe056df157ee82242d1fe4acb1188ff9cb7e931e52d2"
+    },
+    {
+      "path": "native-baseline.json",
+      "bytes": 3762,
+      "sha256": "90c7a5c2c78ac32924a6ac639b8318384ffcbc5019905cefb5f7368262d1acca"
+    },
+    {
+      "path": "formal-no-migration-baseline.json",
+      "bytes": 3416,
+      "sha256": "2b13a4f1de5a0b20cffc53c6415643ab4c10887c741326413bd66b4614121c94"
+    },
+    {
+      "path": "copy-boundary.json",
+      "bytes": 651,
+      "sha256": "0ead426cf3f649f46e4a4353e9d2c8d574bd7cf953f99de854c76b72aafee7c3"
+    },
+    {
+      "path": "22-copy-documents-clear-true.json",
+      "bytes": 2052,
+      "sha256": "40e5c4ec64373e76f5d14105d539040003553240ffb584a74e638c68cfbaaecf"
+    },
+    {
+      "path": "31-full-native-seed-result.json",
+      "bytes": 877,
+      "sha256": "e0626ba24244dd1879cfa689da7e883832f1ea558c6ee5de144feab4689aca00"
+    },
+    {
+      "path": "35b-optional-marker-failure.json",
+      "bytes": 434,
+      "sha256": "6d8e3b253c397e1ba668b66df031d65392ebc23249a6478e07d9ee16914ceef4"
+    },
+    {
+      "path": "36-first-valid-migration.json",
+      "bytes": 1349,
+      "sha256": "16cde9cd366b938cf8854633bc63b6ec54504a90e5de7974c47719fd7339e914"
+    },
+    {
+      "path": "37-first-migration-observation-1-copy.log",
+      "bytes": 464,
+      "sha256": "9bd302646f1eb63c93e5f167196b761130e88dc10eb2646b801f96dc2f18714d"
+    },
+    {
+      "path": "37b-current-processes.json",
+      "bytes": 67690,
+      "sha256": "2b4e5dc185407c069ffad99ac57812e7b960df179a21e08fa6ed28b38949a783"
+    },
+    {
+      "path": "full-first-result.json",
+      "bytes": 4558,
+      "sha256": "562b06e5db6b17dced221c59ce619078a1805c5af23f06952ec8d50a37819a4b"
+    },
+    {
+      "path": "full-cold-result.json",
+      "bytes": 4609,
+      "sha256": "8155a1a86805b7ac845211efb91838c5c3f6eb70153f217749c51e750f976d6d"
+    },
+    {
+      "path": "41-first-native-observer-result.json",
+      "bytes": 973,
+      "sha256": "bde20dd3473574b07b4f1d7abe15566f437836db60c4bc258ccda673efa1186c"
+    },
+    {
+      "path": "50-cold-native-observer-result.json",
+      "bytes": 973,
+      "sha256": "aeb7060acd700d1e5c40a0108f5941342ceb8bd8b36c0a64e558584924987ec4"
+    },
+    {
+      "path": "cleanup-result.json",
+      "bytes": 714,
+      "sha256": "ad62c4adf089ee87884b3967e9d150c1c1c15868e12245fef7089b80b36fb168"
+    },
+    {
+      "path": "60-keychain-cleanup-result.json",
+      "bytes": 924,
+      "sha256": "07c8e1a07ee41adc775a655a10d82c8afbe763f35959fc1e4c9cc34a921c9daa"
+    },
+    {
+      "path": "63-after-apps.json",
+      "bytes": 6106,
+      "sha256": "d4c1985ae9d5887a715b29d157259697cbc18a7a1ee7ad19d3475e7e1afb3ccb"
+    },
+    {
+      "path": "Control-no-migration-baseline.swift",
+      "bytes": 3338,
+      "sha256": "d918d74dd053930e76d6d73053cbf80dc84acc4cffab4843d3531facb437f06c"
+    },
+    {
+      "path": "Control.swift",
+      "bytes": 6364,
+      "sha256": "84f8c0c0b4f091db6d36095576a57c059b4923cdf5dd6ce4709b6b5ffe69fe30"
+    },
+    {
+      "path": "run.py",
+      "bytes": 5255,
+      "sha256": "00723f3861c3a4bf0e12550881eb5f62bd668daecf3ebeb2a28a7167648cf11a"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 2760,
+      "sha256": "ffb68a17296bb6cbec06dd849430bdb4ce2216d9960c750bdc2f449443bad851"
+    },
+    {
+      "path": "check-copy-boundary.py",
+      "bytes": 1430,
+      "sha256": "81fddafe8e22e0777df92c69d61b30a381e055376611f8d34502cbe81f125f82"
+    },
+    {
+      "path": "full-migration.py",
+      "bytes": 5683,
+      "sha256": "7d5dec0d88bc308dfc70cbae23e81b41b27c8e8b4a8660e843664a167cbad22b"
+    },
+    {
+      "path": "resume-full-migration.py",
+      "bytes": 1117,
+      "sha256": "3e216e746efeac8c3cfe7b4e06be9121257abba0d3ffed5c20e85f1ce4baf9d1"
+    },
+    {
+      "path": "resume-live-migration.py",
+      "bytes": 1050,
+      "sha256": "4273a76d7fef9d56a119c285d20f993ad694cf201df50162cc40f71bb12cba8e"
+    },
+    {
+      "path": "cleanup.py",
+      "bytes": 2311,
+      "sha256": "f5124c7c5e4033016078276e4cb401260b5865af349a61a89a4c21cb39e63b94"
+    },
+    {
+      "path": "20-before-documents-copy/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 236,
+      "sha256": "6741f808dbe562943c2b166d49dfd17b4f2a1de06ea26329f29b241651c5b88b"
+    },
+    {
+      "path": "32-native-seeded/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 147,
+      "sha256": "2c6d76114eaa7069bdc5987c27774ed69d66593a71e5a695478984152daefb5f"
+    },
+    {
+      "path": "35-both-fixtures-before-formal/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 147,
+      "sha256": "2c6d76114eaa7069bdc5987c27774ed69d66593a71e5a695478984152daefb5f"
+    },
+    {
+      "path": "35b-verified-scope-before-formal/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 147,
+      "sha256": "2c6d76114eaa7069bdc5987c27774ed69d66593a71e5a695478984152daefb5f"
+    },
+    {
+      "path": "39-first-migrated-stopped/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 138,
+      "sha256": "4a545a2cc0e32ecc0f39bb014e2cea5c1c986fcd8dc304803615cbaf1d95144d"
+    },
+    {
+      "path": "42-first-observed/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 138,
+      "sha256": "4a545a2cc0e32ecc0f39bb014e2cea5c1c986fcd8dc304803615cbaf1d95144d"
+    },
+    {
+      "path": "44-before-cold-main/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 138,
+      "sha256": "4a545a2cc0e32ecc0f39bb014e2cea5c1c986fcd8dc304803615cbaf1d95144d"
+    },
+    {
+      "path": "46-cold-main-running/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 138,
+      "sha256": "4a545a2cc0e32ecc0f39bb014e2cea5c1c986fcd8dc304803615cbaf1d95144d"
+    },
+    {
+      "path": "48-cold-main-stopped/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 138,
+      "sha256": "4a545a2cc0e32ecc0f39bb014e2cea5c1c986fcd8dc304803615cbaf1d95144d"
+    },
+    {
+      "path": "51-cold-observed/Library/Preferences/com.github.vonhezhou.fbooks.preferencesIsolationPhysical20261203.plist",
+      "bytes": 138,
+      "sha256": "4a545a2cc0e32ecc0f39bb014e2cea5c1c986fcd8dc304803615cbaf1d95144d"
+    },
+    {
+      "path": "35b-verified-scope-before-formal/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "121ff2824184fee1779afc7afd002caf27e1126d30e5a84259329575115f6328"
+    },
+    {
+      "path": "39-first-migrated-stopped/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "30ca4a7227684ee9759fe26dd191718a97ba67cc66b4a92873219a8d6e49e03b"
+    },
+    {
+      "path": "46-cold-main-running/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "30ca4a7227684ee9759fe26dd191718a97ba67cc66b4a92873219a8d6e49e03b"
+    },
+    {
+      "path": "48-cold-main-stopped/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "30ca4a7227684ee9759fe26dd191718a97ba67cc66b4a92873219a8d6e49e03b"
+    },
+    {
+      "path": "51-cold-observed/Documents/fbooks.sqlite",
+      "bytes": 110592,
+      "sha256": "30ca4a7227684ee9759fe26dd191718a97ba67cc66b4a92873219a8d6e49e03b"
+    }
+  ]
+}

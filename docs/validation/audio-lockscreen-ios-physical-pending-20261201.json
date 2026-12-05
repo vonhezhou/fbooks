@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-01",
+  "status": "native_locked_media_buttons_not_passed_manual_result_and_unlock_pending",
+  "scope": "独立正式main Release在iPhone12导入一书两静音M4A、实际播放后锁屏；树曾暴露测试卡片，但截图全黑，按钮查询未取得目标，自动媒体点击未发送；人工问题待答。",
+  "evidenceRoot": "/private/tmp/fbooks-audio-lockscreen-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "appPID": 2020,
+    "globalSystemPID": 37,
+    "XRNotUsed": true
+  },
+  "package": {
+    "mode": "Release",
+    "entry": "lib/main.dart",
+    "app": "/private/tmp/fbooks-audio-lockscreen-ios-physical-20261201/FbooksAudioLockscreen.app",
+    "noObserverOrProviderOverride": true,
+    "signed": {
+      "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+      "profileSHA256": "b010651dec4a70a93fc06a78b4679d3a83e5850c4e8affbeced17ea2e28cda69",
+      "independentEntitlements": true,
+      "files": 160,
+      "verifyDeepStrict": true,
+      "formalMainReleaseNoObserver": true
+    },
+    "product501InputsExactWithStaticAnd5400Baseline": true
+  },
+  "verificationPlan": {
+    "unit": "无产品修改，已有业务/媒体持久化回归及静态/5400基线输入精确，不重复全量",
+    "real": "正式Files/附加音轨选择器、真实播放时钟后锁屏；尝试锁屏原生可见暂停/继续/切轨；守卫失败即停",
+    "notExecuted": [
+      "任何自动锁屏媒体按钮点击",
+      "人工暂停结果未取得，不能推导人工成功",
+      "返回应用/冷恢复/结束播放/卸载收尾未完成",
+      "真实声音/耳机/来电/其他平台"
+    ]
+  },
+  "fixtures": [
+    {
+      "name": "MEDIA-ALPHA.m4a",
+      "bytes": 84227,
+      "sha256": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5",
+      "durationSeconds": 480,
+      "silence": true,
+      "sampleRate": 22050
+    },
+    {
+      "name": "MEDIA-BETA.m4a",
+      "bytes": 91589,
+      "sha256": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f",
+      "durationSeconds": 480,
+      "silence": true,
+      "sampleRate": 24000
+    }
+  ],
+  "actualState": {
+    "foregroundPlayback": "ALPHA原生播放/暂停按钮及2秒时钟成立，07-playing已归档",
+    "lock": {
+      "lockResult": null,
+      "wake": "single short clock-area tap",
+      "wakeResult": null,
+      "lockedAfterWake": true,
+      "global": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 37,
+        "bundleId": "com.apple.springboard"
+      }
+    },
+    "powerWake": {
+      "request": {
+        "page": 12,
+        "usage": 48,
+        "duration": 0.2
+      },
+      "result": null,
+      "locked": true,
+      "global": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 37,
+        "bundleId": "com.apple.springboard"
+      }
+    },
+    "briefNativeMedia": "09树visible=true的ALPHA/暂停/上一首/下一首成立；数据Alpha102503ms，后续准备期标题不再可见",
+    "screenPixels": "原生1170×2532 PNG RGB全部0，09也为全黑；未向模型提交任何锁屏图，OCR测试标题为空",
+    "nativeQuery": {
+      "locked": true,
+      "global": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 37,
+        "bundleId": "com.apple.springboard"
+      },
+      "queries": [
+        {
+          "predicate": "label == \"暂停\"",
+          "elements": [],
+          "at": 1796134076.243415
+        },
+        {
+          "predicate": "type == \"XCUIElementTypeButton\" AND label == \"暂停\"",
+          "elements": [],
+          "at": 1796134076.412266
+        },
+        {
+          "predicate": "type == \"XCUIElementTypeButton\" AND label == \"暂停\" AND visible == 1",
+          "elements": [],
+          "at": 1796134076.5700932
+        },
+        {
+          "predicate": "name == \"UIA.MediaControls.NowPlaying.CenterButton\"",
+          "elements": [],
+          "at": 1796134076.7397919
+        }
+      ],
+      "mediaNodes": []
+    },
+    "passcodeRequired": true,
+    "lastPendingTracks": [
+      {
+        "id": "8ff672f0-79cc-46d0-ade4-08f92b98804f:primary-audio",
+        "asset_id": "befbcdcd-979f-4b45-bb7c-91796f625916",
+        "publication_id": "8ff672f0-79cc-46d0-ade4-08f92b98804f",
+        "title": "MEDIA-ALPHA",
+        "source_location": "file:///private/var/mobile/Containers/Data/Application/C229F374-1198-48E0-AB1A-8F36B4C7EF0E/Documents/Fixtures/MEDIA-ALPHA.m4a",
+        "revision": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5",
+        "sort_index": -1,
+        "duration_ms": 479950,
+        "position_ms": 479950,
+        "rate": 1.0,
+        "created_at": 1796133608,
+        "updated_at": 1796134278
+      },
+      {
+        "id": "838c961e-3d2a-4331-b1c9-520cbbd06ef1",
+        "asset_id": "838c961e-3d2a-4331-b1c9-520cbbd06ef1",
+        "publication_id": "8ff672f0-79cc-46d0-ade4-08f92b98804f",
+        "title": "MEDIA-BETA",
+        "source_location": "file:///private/var/mobile/Containers/Data/Application/C229F374-1198-48E0-AB1A-8F36B4C7EF0E/tmp/MEDIA-BETA.m4a",
+        "revision": "b6ab70ffddbc07ea8d8075ddc71a5904b2ebb69481caa967bc107c45f998da8f",
+        "sort_index": 0,
+        "duration_ms": 479954,
+        "position_ms": 358503,
+        "rate": 1.0,
+        "created_at": 1796133731,
+        "updated_at": 1796134637
+      }
+    ],
+    "automaticMediaClicks": 0,
+    "manualRequest": "已询问在锁屏卡片如有暂停后解锁并反馈是否可见；当前未收到答复"
+  },
+  "retainedFailures": {
+    "picker": "附加选择器停我的iPhone根，Beta前缀5秒守卫失败，进入唯一独立容器后接续，未重复导入",
+    "wireless": "播放前系统无线数据警告被守卫阻止；仅该独立包选Wi-Fi后发送首次播放，不追认原守卫通过",
+    "wake": "短点按未得到可用卡片；短电源键后树短暂出现。旧5秒标题截止不扩大，首次媒体点击前标题守卫失败，后组在元素唯一守卫失败，无点击回执",
+    "visual": "初裁剪误沿系统局部坐标，且原图全黑，不计视觉卡片；文件仅本地留存。黑屏和查询缺失的具体平台原因未定位，不归因播放器"
+  },
+  "driverCleanup": {
+    "driverSettingsRestored": {
+      "waitForIdleTimeout": 10,
+      "animationCoolOffTimeout": 2,
+      "defaultActiveApplication": "auto"
+    },
+    "nativeSessionDeleted": true,
+    "signals": [
+      {
+        "pid": 80763,
+        "signal": "SIGINT"
+      },
+      {
+        "pid": 80775,
+        "signal": "SIGTERM"
+      }
+    ],
+    "terminalCodesPending": false,
+    "independentAppRetainedForPendingManualCheck": true,
+    "independentAppNotTerminated": true,
+    "manualAnswerPending": true,
+    "lockedAtDriverStop": true,
+    "originalAppsNotOperated": true,
+    "XRNotUsed": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitMeaning": "本轮主动SIGINT，不计完整XCTest套件通过"
+  },
+  "remainingCleanup": "独立包/应用保留供待答人工核验；驱动/session/USB已关闭。待解锁后核读回并正式停止/卸载，仅操作自有包。原应用私有库字节未比较。",
+  "documentationAndSkillAssessment": "同步媒体清单/路线图和文档的未通过边界；不修改产品或引入技能，已有守卫/证据资格经验足够。",
+  "cleanupFollowUp20261202": {
+    "report": "audio-lockscreen-ios-cleanup-20261202.json",
+    "independentPackageUninstalled": true,
+    "manualResult": "仍未知，锁屏UI未通过",
+    "qualification": "旧包保留/清理待办为历史状态，现已完成受控卸载；不以位置读回推导人工暂停或正式stop"
+  }
+}

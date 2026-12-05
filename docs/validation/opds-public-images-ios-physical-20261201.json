@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-01",
+  "status": "jpeg_svg_cover_and_bmp_physical_rendering_and_cold_resume_passed",
+  "scope": "同一公开EPUB原件，经正式系统选择器本地导入独立iPhone12 Release修复包；只补图像显示与新PID恢复，不重复OPDS配置/下载，不将本地导入算作第二次网络验收",
+  "evidenceRoot": "/private/tmp/fbooks-opds-images-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "os": "27.2.1",
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "package": {
+    "path": "/private/tmp/fbooks-opds-images-ios-physical-20261201/FbooksOpdsImagesPhysicalAcceptance.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "sameExistingProfile": true,
+    "independentKeychain": true,
+    "sharingNotValidated": true,
+    "inputCount": 501,
+    "appFiles": 160
+  },
+  "source": {
+    "origin": "https://www.ebooksgratuits.com/newsendbook.php?id=134&format=epub",
+    "baseline": "/private/tmp/fbooks-opds-live-preflight-20261201/alice-original.epub",
+    "bytes": 1601464,
+    "sha256": "840f966feef0288410374b61d93b99f238a2d618ac918a13b0b5b3c52f9d0e21",
+    "deviceDocumentsSourceCopyBackExact": true,
+    "managedFileSHARecheck": "本次未另复制托管文件；首轮OPDS下载的托管SHA已独立通过，不混为本轮事实"
+  },
+  "verificationPlan": {
+    "localRegression": "3项分别覆盖内存转换、文件流转换和旧阅读入口；真实JPEG/BMP夹具，不mock纯解析；SVG失败先红，JPEG修复后BMP仍红，再一起转绿",
+    "realContract": "复用首轮已完成公开来源成功/错误契约，不再访问来源",
+    "physical": "原生Files选择与打开、实际翻页、优化OS截图、SQLite完整locator与新进程正文/插图像素",
+    "baseline": "flutter analyze无问题；flutter test全量5390项通过，29项直接模块先行通过",
+    "notVerified": [
+      "OS物理断网或无线拒绝",
+      "认证OPDS/平板实机/Android本轮",
+      "分享/发布签名",
+      "原应用私有库逐字节比较",
+      "偏好plist完整恢复"
+    ]
+  },
+  "fixes": [
+    {
+      "file": "lib/data/reader/local_svg_image.dart",
+      "change": "使用image.ImageFormat枚举匹配jpg，替代format.name字符串jpeg，保留现有SVG本地资源/远程拒绝边界"
+    },
+    {
+      "file": "third_party/epub_pro/lib/src/entities/epub_content_type.dart",
+      "change": "将image/x-ms-bmp归类为已有imageBMP"
+    },
+    {
+      "file": "lib/data/reader/flow_html_content.dart",
+      "change": "旧阅读入口内联data URI接纳同一BMP MIME别名"
+    }
+  ],
+  "physical": {
+    "emptyLibraryStage": "01-empty-library",
+    "pickerStages": [
+      "03-file-picker-stable",
+      "04-own-folder",
+      "05-imported"
+    ],
+    "cover": {
+      "stage": "07-cover-stable",
+      "observed": "绿色原始封面完整显示Alice标题与Lewis Carroll，无缺图占位"
+    },
+    "bmp": {
+      "stage": "14-bmp-next-page",
+      "observed": "白兔BMP完整显示及下方正文；完整图片高度导致在下一页排版，不把上一页页尾留白判为缺图"
+    },
+    "recovery": {
+      "oldPID": 1200,
+      "newPID": 1204,
+      "locatorExact": true,
+      "locator": {
+        "index": 2,
+        "offset": 0,
+        "paragraph": null,
+        "character": null,
+        "chapter": "epub:index_split_001.html#",
+        "version": 1,
+        "key": "epub:index_split_001.html#",
+        "revision": "9052-eb2d1f9-59423867",
+        "start": 1073,
+        "end": 1073
+      },
+      "bodyAndIllustrationRGBExact": true,
+      "crop": [
+        32,
+        190,
+        1135,
+        2320
+      ],
+      "rowsExact": {
+        "stored_publications": true,
+        "stored_publication_assets": true
+      },
+      "physicalOffline": "未验证，未切换系统网络"
+    },
+    "finalInputAudit": {
+      "inputs": 501,
+      "appFiles": 160,
+      "allExact": true
+    },
+    "preferences": "复制未取得即标未验证，不据CoreDevice7000断言文件不存在"
+  },
+  "imageOptimization": "所有查看前先本地处理：原生1170×2532 PNG保留；有ICC则转sRGB，长边1600，739×1600 WebP82；每阶段image-metrics.json记录实际字节",
+  "retainedHarnessLimits": [
+    "02-file-picker和06-reader-cover为进入/解码中快照，稳定原生树与图像分别在03/07确认；未重复入口",
+    "08/09/10快照名是操作序号而非章节断言，实际节点和落盘位置保留；依据稳定实际画面继续翻页",
+    "cleanup模板lastPID占位0已据18-cold-stable纠正为1204，终止目标始终精确独立bundle"
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 36142,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 36139,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeClassification": "主动SIGINT：TEST EXECUTE INTERRUPTED，诊断保留，不称整套XCTest通过"
+  },
+  "skillsAndDocumentationAssessment": "已使用dart-add-unit-test和dart-run-static-analysis；现有技能足够，不新增技能。更新实际依赖补丁来源/摘要、公开OPDS验收记录与清单；C整项仍未完成。",
+  "finalAudit": {
+    "reportsJSON": true,
+    "relevantLinks": true,
+    "threeEvidenceManifests": true,
+    "gitDiffCheck": true,
+    "vendoredManifest": "全部逐文件摘要一致；一条HEAD已有旧摘要错误已注明前后摘要，仅校正记录，不改该文件代码",
+    "worktree": "保留既有修改，不提交/推送",
+    "commitMessage": "fix(reader): 修复公开 EPUB 封面与 BMP 插图兼容"
+  }
+}

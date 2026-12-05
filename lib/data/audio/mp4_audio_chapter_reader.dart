@@ -21,6 +21,39 @@ class Mp4AudioChapterReader implements AudioChapterReader {
   }
 }
 
+/// Media3 的碎片 MP4 定位依赖 sidx；尾部 mfra 不会生成可定位映射。
+/// 只跳读顶层盒头，不读取音频载荷，也不根据文件扩展名直接判定不可定位。
+Future<bool> mp4AudioSupportsAndroidSeeking(Uri uri) async {
+  if (uri.scheme != 'file') return true;
+  final name = uri.toFilePath();
+  return Isolate.run(() {
+    final file = File(name).openSync();
+    try {
+      final length = file.lengthSync();
+      var mp4 = false;
+      var fragmented = false;
+      var indexed = false;
+      // 长书可有超过一万段；每盒至少8字节，只读盒头的内存占用恒定。
+      try {
+        for (final box in _fileBoxes(file, length, maxBoxes: length ~/ 8)) {
+          // ftyp 前允许填充或厂商盒，不能只检查文件第一个盒。
+          mp4 |= box.type == 'ftyp';
+          indexed |= box.type == 'sidx';
+          fragmented |= box.type == 'moof';
+          if (mp4 && indexed) return true;
+        }
+      } on FormatException {
+        if (mp4) rethrow;
+        // MP3 等格式不是 MP4 盒流，仍由原生解码器验证，保留原定位能力。
+        return true;
+      }
+      return !mp4 || !fragmented;
+    } finally {
+      file.closeSync();
+    }
+  });
+}
+
 const _maxMetadata = 32 * 1024 * 1024;
 const _maxChapters = 10000;
 
@@ -114,12 +147,13 @@ List<AudioChapter> _read(String name) {
 
 Iterable<({String type, int offset, int size, int headerSize})> _fileBoxes(
   RandomAccessFile file,
-  int length,
-) sync* {
+  int length, {
+  int maxBoxes = _maxChapters,
+}) sync* {
   var offset = 0;
   var count = 0;
   while (offset < length) {
-    if (++count > _maxChapters) _invalid();
+    if (++count > maxBoxes) _invalid();
     final header = _readAt(file, offset, 8, length);
     var size = _u32(header, 0);
     var headerSize = 8;

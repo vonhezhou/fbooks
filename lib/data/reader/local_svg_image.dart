@@ -140,12 +140,12 @@ class LocalSvgImage {
             final decoder = bytes == null
                 ? null
                 : image.findDecoderForData(bytes);
-            final mime = switch (decoder?.format.name) {
-              'png' => 'image/png',
-              'jpeg' => 'image/jpeg',
-              'gif' => 'image/gif',
-              'webp' => 'image/webp',
-              'bmp' => 'image/bmp',
+            final mime = switch (decoder?.format) {
+              image.ImageFormat.png => 'image/png',
+              image.ImageFormat.jpg => 'image/jpeg',
+              image.ImageFormat.gif => 'image/gif',
+              image.ImageFormat.webp => 'image/webp',
+              image.ImageFormat.bmp => 'image/bmp',
               _ => null,
             };
             if (mime == null) {

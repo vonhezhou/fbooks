@@ -38,6 +38,9 @@ class _Files implements ManagedAssetStore {
 
 class _Inspector implements AudioFileInspector {
   @override
+  Future<bool> supportsSeeking(Uri file) async => true;
+
+  @override
   Future<Duration> inspect(Uri file) async {
     if ((await File.fromUri(file).readAsBytes()).first == 0) {
       throw StateError('Invalid audio');

@@ -1,0 +1,1215 @@
+{
+  "date": "2026-11-28",
+  "device": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "physical": false,
+    "size": "1080x2400",
+    "density": 420,
+    "otherTask5554Untouched": true
+  },
+  "productInputs": {
+    "count": 416,
+    "file": "product-inputs.json",
+    "currentFilesMatch": true
+  },
+  "apkSha256": "efe1174abe38262e623bdcd8d9dc4e3ee36d8c66c0bf7e77e48640e9e34c166c",
+  "validation": {
+    "directTests": 3,
+    "fullTests": 5367,
+    "analyze": "No issues found"
+  },
+  "failuresRetained": [
+    {
+      "file": "setup.log",
+      "classification": "验收入口缺陷",
+      "detail": "音频服务在18:19:01先建进程，Dart18:19:17就绪超时，Activity18:19:26才建立；原生空树与旧PID观察器不合格"
+    },
+    {
+      "file": "ready-native.log",
+      "classification": "系统环境限制",
+      "detail": "Android拒绝shell后台startservice，app=null且无新进程；未重复服务启动，不声称真实延迟预热正向已通过"
+    },
+    {
+      "file": "ready-continue.log",
+      "classification": "量具",
+      "detail": "am start后立即pidof未就绪；只读接续原启动，未重复启动"
+    },
+    {
+      "file": "build-ready.log",
+      "classification": "构建环境",
+      "detail": "默认多架构缺armeabi_v7a/x86_64引擎；按本轮arm64设备构建成功"
+    },
+    {
+      "file": "test/tool/system_open_native_ready_test.dart",
+      "classification": "本轮测试编译错误已修复",
+      "detail": "首次缺AppLifecycleState定义模块导入，静态5错误；补flutter/widgets.dart后3项及全量5367通过"
+    },
+    {
+      "file": "11-toolbar.json",
+      "classification": "量具",
+      "detail": "右侧正文点击实际翻页至末尾，保留位置变化；中央空白点击才唤工具栏，未保存批注"
+    },
+    {
+      "file": "17-selection-original.png",
+      "classification": "图片量具环境",
+      "detail": "系统Python无PIL，原图已保存；复用已有本地Pillow生成优化副本，未重拍"
+    },
+    {
+      "file": "restart.log",
+      "classification": "量具",
+      "detail": "冷启动卡片由PDF变为100%，旧标签未命中；按实际树接续开书，未重启"
+    },
+    {
+      "file": "final-tar-missing-path-failure.bin",
+      "classification": "归档量具",
+      "detail": "来宾已checkpoint，WAL/SHM不存在；远程tar诊断混入exec-out二进制且返回0，原始归档不合格"
+    }
+  ],
+  "cleanup": {
+    "allTablesEqualBaseline": true,
+    "removedManagedFiles": [
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/a749b2d7-42a0-40b8-8713-9309b5e3b310.pdf",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/efbe391f-9f33-4271-a651-c91d3731617d.png"
+    ],
+    "quickCheck": "ok",
+    "originalPreferenceEntriesUnchanged": true,
+    "additionalPdfDefaultEntries": {},
+    "installedApkSha256": "efe1174abe38262e623bdcd8d9dc4e3ee36d8c66c0bf7e77e48640e9e34c166c",
+    "archiveBytes": 178176,
+    "archiveRecoveredAfterFailure": true,
+    "archivedDatabaseAllTablesEqualBaseline": true
+  },
+  "shutdown": {
+    "emulatorSessionExitCode": 0,
+    "sourceSessionExitCode": 130
+  },
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-start-handle-android-native-20261128",
+    "files": [
+      {
+        "file": "01-current-native.xml",
+        "bytes": 1588,
+        "sha256": "59d2b216cf36329792c5672ce6d79d625531d24cbcb45989a79dcb8ea969fdc5"
+      },
+      {
+        "file": "01-launch-logcat.txt",
+        "bytes": 9028,
+        "sha256": "61e1d9d0cc5f7e4ba632bb2e6f2d8946c023b55af99c3450efcb868614aca07e"
+      },
+      {
+        "file": "02-original-ready-failure.json",
+        "bytes": 697,
+        "sha256": "e3bb5cef121e6b47d67e085b233cc5e32b9c2ec3a7edd4a28b0911575decb258"
+      },
+      {
+        "file": "04-baseline-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "04-baseline.json",
+        "bytes": 13190,
+        "sha256": "9dc69c9e4cd7224c0840bbe0eb74ef36a5f1da0b13d636131e202719375f1c5a"
+      },
+      {
+        "file": "04-baseline.sqlite",
+        "bytes": 110592,
+        "sha256": "db2c456de029e28ae5c5b76ce6e6388cde400b360652e9d2b9647dc41f49518f"
+      },
+      {
+        "file": "04-baseline.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "04-baseline.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "04-ready-contract.json",
+        "bytes": 242,
+        "sha256": "e6b25a9b7755a3723eda688b713dd5c34dcfd3f1d1c371561cac0e15d67ce986"
+      },
+      {
+        "file": "05-all-logcat.txt",
+        "bytes": 4469045,
+        "sha256": "aca0b264554980ec266fc32a5c0da106513e0378e8156da6fe341449349e2805"
+      },
+      {
+        "file": "05-logcat.txt",
+        "bytes": 57611,
+        "sha256": "9ff118533db0f7ecbbe8ffeaa4c6dbef413293150106058152ab1e96732f1b60"
+      },
+      {
+        "file": "05-service-diagnostics.txt",
+        "bytes": 1987,
+        "sha256": "543b2f8e898b8334c50f6d9dd0c82fa44f30ac68c3112f59b1f41b57a3c11ce2"
+      },
+      {
+        "file": "06-add-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "06-add.json",
+        "bytes": 11583,
+        "sha256": "7e37e908f3ffa445b9f9ed6378b8a9be862f4e2223e94a7ed40d231870b94675"
+      },
+      {
+        "file": "06-add.sqlite",
+        "bytes": 110592,
+        "sha256": "db2c456de029e28ae5c5b76ce6e6388cde400b360652e9d2b9647dc41f49518f"
+      },
+      {
+        "file": "06-add.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "06-add.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "07-url-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "07-url.json",
+        "bytes": 10174,
+        "sha256": "7c7f1b5fa6a50f3213f6122b4b5898d8118fc9ba2605d78007b6c2d4b396dd7e"
+      },
+      {
+        "file": "07-url.sqlite",
+        "bytes": 110592,
+        "sha256": "db2c456de029e28ae5c5b76ce6e6388cde400b360652e9d2b9647dc41f49518f"
+      },
+      {
+        "file": "07-url.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "07-url.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "08-url-readback-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "08-url-readback.json",
+        "bytes": 10200,
+        "sha256": "f35a13004f83297bb3fe722b2718f3952ef3c9176308e82470f02c31d3dbb4b7"
+      },
+      {
+        "file": "08-url-readback.sqlite",
+        "bytes": 110592,
+        "sha256": "db2c456de029e28ae5c5b76ce6e6388cde400b360652e9d2b9647dc41f49518f"
+      },
+      {
+        "file": "08-url-readback.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "08-url-readback.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "09-import-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "09-import.json",
+        "bytes": 17426,
+        "sha256": "ec50ffd68f3765ec950f85ce4b8a98f1817748b98db9977a035c9587e862e38f"
+      },
+      {
+        "file": "09-import.sqlite",
+        "bytes": 110592,
+        "sha256": "47ec9ce08c1dc836106a40836173750fe3d214331b1d259f8c54e91d22db5061"
+      },
+      {
+        "file": "09-import.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "09-import.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "10-reader-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "10-reader.json",
+        "bytes": 15879,
+        "sha256": "3dd20abe6b42030dcc7a8a06b68a0bfd0e2a00aeaa617ab68903e0ffb4ab47ec"
+      },
+      {
+        "file": "10-reader.sqlite",
+        "bytes": 110592,
+        "sha256": "bd2a774232794bf1280a9fc36b5db9202dfbc9b5c540f5b4fd32753e259981ca"
+      },
+      {
+        "file": "10-reader.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "10-reader.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "11-toolbar-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "11-toolbar.json",
+        "bytes": 15016,
+        "sha256": "070b4a752602c0b258862098814dfb96143a02f2ed18dc53d8b5f710df936917"
+      },
+      {
+        "file": "11-toolbar.sqlite",
+        "bytes": 110592,
+        "sha256": "b7d05473444e5985a8e400f70d3f57799c8ee628de67880db55d582f3654825b"
+      },
+      {
+        "file": "11-toolbar.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "11-toolbar.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "12-toolbar-center-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "12-toolbar-center.json",
+        "bytes": 19250,
+        "sha256": "1b0305309074be2ef5a6abd072ee7fce8f410b981b543606b5da946e4e2eb45e"
+      },
+      {
+        "file": "12-toolbar-center.sqlite",
+        "bytes": 110592,
+        "sha256": "35e51cd37499fd93d5aedce08a2ec3c181975288fd04c98e49116e3d15475b3e"
+      },
+      {
+        "file": "12-toolbar-center.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "12-toolbar-center.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "13-settings-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "13-settings.json",
+        "bytes": 20826,
+        "sha256": "a42754ace44c711cbad5c5fa8592d4bc017c3a2f1df72505d276e818381567d5"
+      },
+      {
+        "file": "13-settings.sqlite",
+        "bytes": 110592,
+        "sha256": "9648bba08fbb16f8d3ef5d996d6f62e4319ef29ff60d70c2d908e29945ce46e4"
+      },
+      {
+        "file": "13-settings.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "13-settings.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "14-double-selected-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "14-double-selected.json",
+        "bytes": 20823,
+        "sha256": "c0bf0dce4151c9ba7a4bdf5b0748a10ab9f70289f91e747aa14bbe14bed8e191"
+      },
+      {
+        "file": "14-double-selected.sqlite",
+        "bytes": 110592,
+        "sha256": "ee308e7cfe2eade90e5eac5c52c7d4efea115d46daf6eb8ae8880a5a16c2d139"
+      },
+      {
+        "file": "14-double-selected.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "14-double-selected.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "15-double-reader-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "15-double-reader.json",
+        "bytes": 20987,
+        "sha256": "e0148cd54308cebc6d5ce0a6e8f701876ba7a2f300138f0fb985dfd8df493f08"
+      },
+      {
+        "file": "15-double-reader.sqlite",
+        "bytes": 110592,
+        "sha256": "022fc296fb331716b66afbe8c3851e39ac22c71ed324f8067a6148461c7d6ee4"
+      },
+      {
+        "file": "15-double-reader.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "15-double-reader.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "16-toolbar-hidden-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "16-toolbar-hidden.json",
+        "bytes": 16750,
+        "sha256": "5b338ae7e0e6bf3de69e6edfebff98ae2c29c400d5ea74d0813387ae62c0b5dc"
+      },
+      {
+        "file": "16-toolbar-hidden.sqlite",
+        "bytes": 110592,
+        "sha256": "3dab9d9d89ce216d9921e3c404d0c68ef71ba7698f00096707f1010a270eed6e"
+      },
+      {
+        "file": "16-toolbar-hidden.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "16-toolbar-hidden.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "17-second-page-alpha-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "17-second-page-alpha.json",
+        "bytes": 19326,
+        "sha256": "3d916e89bb5787a7902e9a4a2052b8772db29b45f9c471b42e52f6b94be9df10"
+      },
+      {
+        "file": "17-second-page-alpha.sqlite",
+        "bytes": 110592,
+        "sha256": "a2c2612836affc476bf485b2bf401692596052039c6a2fcf30bfe664ae1b6be5"
+      },
+      {
+        "file": "17-second-page-alpha.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "17-second-page-alpha.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "17-selection-crop.webp",
+        "bytes": 5668,
+        "sha256": "8df89763327a6b69ab1c213694c8163407d2cac0e370b985915ac0bb0befc838"
+      },
+      {
+        "file": "17-selection-original.png",
+        "bytes": 95579,
+        "sha256": "91015d0af566b97b8d09dc282d89366c2c347bdf01519c8c7d2bb58fb5258768"
+      },
+      {
+        "file": "18-cross-selection-crop.webp",
+        "bytes": 14886,
+        "sha256": "420bed0039f1f94a39de5d66038ed7ebf94e438047418e7bcc25bc09b3036e35"
+      },
+      {
+        "file": "18-cross-selection-original.png",
+        "bytes": 96679,
+        "sha256": "97df668bca718458af372da20a075409afeb229f99db668159958f1aa082b234"
+      },
+      {
+        "file": "18-reverse-cross-selection-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "18-reverse-cross-selection.json",
+        "bytes": 19323,
+        "sha256": "69a6c69333db937b46adc92a9044c0c5e574bb00f12d286eedfcfd9ef48e4578"
+      },
+      {
+        "file": "18-reverse-cross-selection.sqlite",
+        "bytes": 110592,
+        "sha256": "02846a019bf378f8d91e29bbd896101e25a055ccc6a13ed8bb5bea9b6894b63f"
+      },
+      {
+        "file": "18-reverse-cross-selection.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "18-reverse-cross-selection.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "18-start-handle-action.json",
+        "bytes": 273,
+        "sha256": "1398d79afcb39b398c09dd8f441696c757887ce56e79ad1d08dd10fa98a3da6a"
+      },
+      {
+        "file": "19-highlight-saved-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "19-highlight-saved.json",
+        "bytes": 22604,
+        "sha256": "fe0ab3b2b0c106299500484e4f78701944eaf83e3e47253277d79a89c96358ec"
+      },
+      {
+        "file": "19-highlight-saved.sqlite",
+        "bytes": 110592,
+        "sha256": "b75f635c799d96414e5504305cd9ed796df9434c11480ef880fa9b252b469490"
+      },
+      {
+        "file": "19-highlight-saved.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "19-highlight-saved.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "19-selection-contract.json",
+        "bytes": 1375,
+        "sha256": "4007f9e5b34ba68dbcf3e1565b092aee0992821c93e91e359e79ffbf86818bae"
+      },
+      {
+        "file": "20-before-crop.webp",
+        "bytes": 17992,
+        "sha256": "acd693ded9d7f241322d4b648689a87371ee93b23693c0b8dadeb75025c7648f"
+      },
+      {
+        "file": "20-before-original.png",
+        "bytes": 91659,
+        "sha256": "b4bd1bf4f0ad4aa265dd01c21a7ed830e9f553da007d65dd9153d3ace190eb06"
+      },
+      {
+        "file": "20-before-restart-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "20-before-restart.json",
+        "bytes": 22604,
+        "sha256": "0a00b8389a0601b740a4bad886fa585157b4800d97e055de123294fd2af696ce"
+      },
+      {
+        "file": "20-before-restart.sqlite",
+        "bytes": 110592,
+        "sha256": "95f80ed87c22f2cd021ca980cc4ac34c72470b348c4ea427ccc279999af2d3b2"
+      },
+      {
+        "file": "20-before-restart.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "20-before-restart.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "21-cold-library-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "21-cold-library.json",
+        "bytes": 19300,
+        "sha256": "e72de217fd18f1fb64ba23f1de697babc623d8ceaff13aa722fdfed56037b47d"
+      },
+      {
+        "file": "21-cold-library.sqlite",
+        "bytes": 110592,
+        "sha256": "95f80ed87c22f2cd021ca980cc4ac34c72470b348c4ea427ccc279999af2d3b2"
+      },
+      {
+        "file": "21-cold-library.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "21-cold-library.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "22-cold-reopened-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "22-cold-reopened.json",
+        "bytes": 18370,
+        "sha256": "2327182ec08851eb3f3b7088d4550f4ef6e6db5f68c312e89fe3da71c5e363e8"
+      },
+      {
+        "file": "22-cold-reopened.sqlite",
+        "bytes": 110592,
+        "sha256": "ca79e41441808611357c9cbe18098c83263bb601b85d5ca905604690b8688fe8"
+      },
+      {
+        "file": "22-cold-reopened.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "22-cold-reopened.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "22-restart-contract.json",
+        "bytes": 171,
+        "sha256": "4a3f6906b1a52113bbf66b449310d42e5daedbc12d027f9e86be164465cfaa2d"
+      },
+      {
+        "file": "22-restored-crop.webp",
+        "bytes": 17992,
+        "sha256": "acd693ded9d7f241322d4b648689a87371ee93b23693c0b8dadeb75025c7648f"
+      },
+      {
+        "file": "22-restored-original.png",
+        "bytes": 79213,
+        "sha256": "c9c9c718136f342ffb762f329fec996ee81739ac368391ae89f997126187461a"
+      },
+      {
+        "file": "22-visual-contract.json",
+        "bytes": 138,
+        "sha256": "7689b43cf2ea6552c5a394f0679a3aecc9357b001400c9e6383ae68229f5a65f"
+      },
+      {
+        "file": "23-toolbar-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "23-toolbar.json",
+        "bytes": 22939,
+        "sha256": "b14902a394e10b3e64564cb755a4b87af1027f3f89e8c725f0d51343b01c4010"
+      },
+      {
+        "file": "23-toolbar.sqlite",
+        "bytes": 110592,
+        "sha256": "e4181876446304004762f4df396150ef55fda50c485ae5c8e02ba53aa15bfbcb"
+      },
+      {
+        "file": "23-toolbar.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "23-toolbar.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "24-cold-settings-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "24-cold-settings.json",
+        "bytes": 22776,
+        "sha256": "246b9fb3def5511cbbcb6ddd84c0cd876df48223d1f40addf95dc58d6c063b22"
+      },
+      {
+        "file": "24-cold-settings.sqlite",
+        "bytes": 110592,
+        "sha256": "9239f1fecaa6c70556a6dbbe0a5c11b0d01dc33a13dffa01c37351a5aeb34341"
+      },
+      {
+        "file": "24-cold-settings.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "24-cold-settings.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "25-reset-single-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "25-reset-single.json",
+        "bytes": 22778,
+        "sha256": "4ca86dd489b90333179feb750cc0f1ae31687e36a7cd9ad4252cef2ba957bf78"
+      },
+      {
+        "file": "25-reset-single.sqlite",
+        "bytes": 110592,
+        "sha256": "c996e997f0a687501bf800521fccaa096376dbb05f1fa79b28fc86f3357e7dd5"
+      },
+      {
+        "file": "25-reset-single.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "25-reset-single.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "26-settings-closed-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "26-settings-closed.json",
+        "bytes": 21202,
+        "sha256": "1604e6b764125508fef7a4887664f9b1bcb4ceebd1c960b35f70bc8aed1d82f4"
+      },
+      {
+        "file": "26-settings-closed.sqlite",
+        "bytes": 110592,
+        "sha256": "62fd5e47afbc7dfee1a295bd9bd957a9c6d30f923277a53347a510337fb695e2"
+      },
+      {
+        "file": "26-settings-closed.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "26-settings-closed.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "27-library-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "27-library.json",
+        "bytes": 19635,
+        "sha256": "a384fec1f5f4e1d5048f3695946dbdc806ceb70327b98e66137c532cf05319e6"
+      },
+      {
+        "file": "27-library.sqlite",
+        "bytes": 110592,
+        "sha256": "50c147265cf4583256bb03ef960916cf0ff9d87632d0de271fbc51c0bb8c517f"
+      },
+      {
+        "file": "27-library.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "27-library.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "28-book-menu-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "28-book-menu.json",
+        "bytes": 15733,
+        "sha256": "d89253cceb2d8d7e230b93aa21a51f0f2e94a36910ad22e5e88e08ad427fd750"
+      },
+      {
+        "file": "28-book-menu.sqlite",
+        "bytes": 110592,
+        "sha256": "50c147265cf4583256bb03ef960916cf0ff9d87632d0de271fbc51c0bb8c517f"
+      },
+      {
+        "file": "28-book-menu.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "28-book-menu.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "29-remove-confirm-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "29-remove-confirm.json",
+        "bytes": 16115,
+        "sha256": "1d00c57474eddce5f93486bf47307788e479698d0cc63b710644ee20c4a5fb56"
+      },
+      {
+        "file": "29-remove-confirm.sqlite",
+        "bytes": 110592,
+        "sha256": "50c147265cf4583256bb03ef960916cf0ff9d87632d0de271fbc51c0bb8c517f"
+      },
+      {
+        "file": "29-remove-confirm.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "29-remove-confirm.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "30-removed-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "30-removed.json",
+        "bytes": 13707,
+        "sha256": "6649153c4d64ad431660a76e5b75053d8e3743167723665d5b48e6a86c4e9445"
+      },
+      {
+        "file": "30-removed.sqlite",
+        "bytes": 110592,
+        "sha256": "868de825b22dd29f891d9f9cb9b981a346cdcee630b6164c168f41831c03995d"
+      },
+      {
+        "file": "30-removed.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "30-removed.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "31-final-empty-sqlite-capture.json",
+        "bytes": 260,
+        "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+      },
+      {
+        "file": "31-final-empty.json",
+        "bytes": 13189,
+        "sha256": "2dfef1217db85fce08a522feac3b6d0325f182c7237de048c305b59b60896433"
+      },
+      {
+        "file": "31-final-empty.sqlite",
+        "bytes": 110592,
+        "sha256": "868de825b22dd29f891d9f9cb9b981a346cdcee630b6164c168f41831c03995d"
+      },
+      {
+        "file": "31-final-empty.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "file": "31-final-empty.sqlite-wal",
+        "bytes": 62,
+        "sha256": "45bcd771de3436e37b40aed89cb936167a8d879c27b4f7de45955e74de623eb1"
+      },
+      {
+        "file": "analyze.log",
+        "bytes": 96,
+        "sha256": "252932b6b30e5980ba316f3bb5de1554d6feaaa1166a1c5b754f89d76eeede0e"
+      },
+      {
+        "file": "archive-recovery-contract.json",
+        "bytes": 3845,
+        "sha256": "2345244c2f31ba54c91e30f284d800e326cd62c32854bff006114a2a5452a6cd"
+      },
+      {
+        "file": "archive.py",
+        "bytes": 4851,
+        "sha256": "031ca8df817c16bc00d9e033cf2b61524c17871ae0b050decae41b33c3e66a49"
+      },
+      {
+        "file": "build-ready-arm64.log",
+        "bytes": 10484,
+        "sha256": "33bf59d17d308995ad6a9913cb380154aa354fa790ba7ac17083ec4fe600fee4"
+      },
+      {
+        "file": "build-ready.log",
+        "bytes": 12860,
+        "sha256": "f3d98ada2b84f8b377947c08edc916a922b1548a9be8c0ae9f1a5dd5604dc888"
+      },
+      {
+        "file": "cleanup-contract.json",
+        "bytes": 642,
+        "sha256": "7292dad60ae7022cba9f12fde441a053884f685f0a1e6821e93f1132a9633599"
+      },
+      {
+        "file": "cleanup.log",
+        "bytes": 2392,
+        "sha256": "573556f932b14d3656a55fcaee6a04904497f88cc31f3b5455ade00ab81563cd"
+      },
+      {
+        "file": "cleanup.py",
+        "bytes": 2363,
+        "sha256": "1990b8fe085348896772f9f53ea649ea04545d0523616bea4ce0c57d12122c27"
+      },
+      {
+        "file": "drive.py",
+        "bytes": 5614,
+        "sha256": "0763b7f951815b61400f54b122ed0d47b8bdc432e0781b2aae9db4fd53800fde"
+      },
+      {
+        "file": "emulator-open-files.txt",
+        "bytes": 7919,
+        "sha256": "8d9da0b011293bb3ebd748cf96ce770e03474b42ee03514d5274e9a9ea2a91a1"
+      },
+      {
+        "file": "final-archived.sqlite",
+        "bytes": 110592,
+        "sha256": "868de825b22dd29f891d9f9cb9b981a346cdcee630b6164c168f41831c03995d"
+      },
+      {
+        "file": "final-probe-system-open-native.dart",
+        "bytes": 6974,
+        "sha256": "6097ae811b1c310666b4019fc16ba374940ac323838aa19ffec914b6552fbaa8"
+      },
+      {
+        "file": "final-product.apk",
+        "bytes": 184373280,
+        "sha256": "efe1174abe38262e623bdcd8d9dc4e3ee36d8c66c0bf7e77e48640e9e34c166c"
+      },
+      {
+        "file": "final-ready-test.dart",
+        "bytes": 2166,
+        "sha256": "8342797dbfd292f2a33c687eccdf42926f185d9edba494131da418745d1c4989"
+      },
+      {
+        "file": "final-tar-missing-path-failure.bin",
+        "bytes": 178316,
+        "sha256": "a32697f4381e5a48d0fc95be6ab0f0f446353ec755b42d652dd2603120eda19c"
+      },
+      {
+        "file": "final-test-data.tar",
+        "bytes": 178176,
+        "sha256": "4e564d042c243c54ebe9bd06615dd23afaa608e3a02927880040a3a6c462bc6f"
+      },
+      {
+        "file": "full-tests.log",
+        "bytes": 1328372,
+        "sha256": "fedefd51f3954338edbd6464e69265f835fa7f2fad1bfc465e6121bdef235e9e"
+      },
+      {
+        "file": "image-metadata.json",
+        "bytes": 1079,
+        "sha256": "cd95c2a129e7dcf10cbb8c0f9ef0b32865a402e8e1ea4f86a58586634b2c5f70"
+      },
+      {
+        "file": "import.log",
+        "bytes": 6289,
+        "sha256": "ae55b045390f4bf240ea81b6919497f24bb3227b5a4b618c6357ae384062a24f"
+      },
+      {
+        "file": "import.py",
+        "bytes": 622,
+        "sha256": "db9d2b3bc4b1ed0058856caedb2662d3ef24ce773a92a4dd87441f952a1a3941"
+      },
+      {
+        "file": "input.py",
+        "bytes": 3426,
+        "sha256": "2d80ee40654ebde3b3e2cc8f0bd1b7c196d67423c1f21a407625422ac2de7e72"
+      },
+      {
+        "file": "product-inputs.json",
+        "bytes": 64896,
+        "sha256": "4b486bd28337002bc9148c4d41d39497098ec93787e4fd396d5d7a9b2defc389"
+      },
+      {
+        "file": "range-fixture.pdf",
+        "bytes": 2581,
+        "sha256": "c5e66c30b5611281d5b63f8ee43090ce9baf2122caf333b6a9bad52dd52b3c98"
+      },
+      {
+        "file": "ready-continue.log",
+        "bytes": 975,
+        "sha256": "f4d58fe6a115e77d2fcc91af69488c3180ddb5165262d19298ca23b4917ae99b"
+      },
+      {
+        "file": "ready-continue.py",
+        "bytes": 1456,
+        "sha256": "40978257cb8f6510385f379217946a98421226cc99b60e447fafcb572f9bbe2e"
+      },
+      {
+        "file": "ready-native.log",
+        "bytes": 1091,
+        "sha256": "a46b7f18878996434558f5d871fa870aaffd11576653e479d968eccb4e93550a"
+      },
+      {
+        "file": "ready-native.py",
+        "bytes": 2532,
+        "sha256": "d177ab0ec02d239b5628ff21ef621527128bdbe187ddfc293790677c1124f36c"
+      },
+      {
+        "file": "ready-readonly.log",
+        "bytes": 1864,
+        "sha256": "ebe5f886b0bce5f8ff7c73bc96a9985b18ebd97c7dc9ace3af6fe649caafb80d"
+      },
+      {
+        "file": "ready-readonly.py",
+        "bytes": 1366,
+        "sha256": "4723b7352345ba71e86002c243e3d1711d2bfab2bae58bf3473d41b9afc0e26b"
+      },
+      {
+        "file": "ready-tests.log",
+        "bytes": 338,
+        "sha256": "6875b59389fdcb5bab6b776468c38972420dc6bc66f567de9717972c94841251"
+      },
+      {
+        "file": "recover-archive.py",
+        "bytes": 2348,
+        "sha256": "fb8b3ad037b4c1bc67caeaff52097d0076cb400a088f1cca8689649693e50784"
+      },
+      {
+        "file": "restart-continue.log",
+        "bytes": 2220,
+        "sha256": "25eeb74aef27f1bc938defab265f0c00602efdc1b190a9b7ab5d19397076ed6c"
+      },
+      {
+        "file": "restart-continue.py",
+        "bytes": 1219,
+        "sha256": "0ad27574209591c39e52842d1d70cd2b6311c017ca2b51f221e3aeaad47f9067"
+      },
+      {
+        "file": "restart.log",
+        "bytes": 5573,
+        "sha256": "d20140b87a8bfee56a268e37a30006b2f2d4b30aa30af48a492be6643722182a"
+      },
+      {
+        "file": "restart.py",
+        "bytes": 2008,
+        "sha256": "3c140f98a13f67f6fd964339d6c4e45e65f09d7da6403f19368ea5b1119caf50"
+      },
+      {
+        "file": "server.json",
+        "bytes": 79,
+        "sha256": "0d5172e568af000a2ca62e5015d4464bdc4478f44cb8122c4e2703038660c557"
+      },
+      {
+        "file": "server.log",
+        "bytes": 661,
+        "sha256": "74526ed527758f3e1a2676cae209bfe49d7589d67ecb53d3c1fd950c4d8b1d03"
+      },
+      {
+        "file": "server.py",
+        "bytes": 827,
+        "sha256": "8436e9b4c70d305da3b8b8996061d8aa1043b2bb91a4a0f4690f895efef24611"
+      },
+      {
+        "file": "setup.log",
+        "bytes": 217,
+        "sha256": "53d2eff59627a13441869957242ab1e9bca97502723ccca2017bbfa4d6b90526"
+      },
+      {
+        "file": "setup.py",
+        "bytes": 1829,
+        "sha256": "f3b31a8729b5bf782ad407d7d0626daab3c0537fffbb739a0df029ccb378b026"
+      }
+    ]
+  },
+  "scope": "Android手机模拟器PDF双页起始手柄反向跨页",
+  "status": "受控范围通过",
+  "selection": {
+    "record": {
+      "id": "ae1b9db7-74bb-4e42-877f-f1fb393ef7e0",
+      "publication_id": "3087a50c-a34f-4f23-b011-46b728995c83",
+      "locator_type": "pdf-text-range",
+      "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":17,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":22,\"version\":1}]}",
+      "quote": "Alpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1795861761,
+      "updated_at": 1795861761
+    },
+    "range": {
+      "page": 1,
+      "ranges": [
+        {
+          "page": 1,
+          "revision": "a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592",
+          "start": 17,
+          "end": 158,
+          "version": 1
+        },
+        {
+          "page": 2,
+          "revision": "9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894",
+          "start": 0,
+          "end": 22,
+          "version": 1
+        }
+      ]
+    },
+    "quoteCharacters": 164,
+    "method": "native start handle dragged backwards from page2 Alpha to page1 Alpha; end remains page2 offset22",
+    "sameRangeAndQuoteAsEndHandle": true
+  },
+  "restart": {
+    "oldPid": 3939,
+    "newPid": 5185,
+    "completeAnnotationRowsIdentical": true,
+    "sourceRowsIdentical": true,
+    "doublePageRestored": true,
+    "sourceStoppedPid": 15790
+  },
+  "visual": {
+    "comparison": "RGB channels",
+    "crop": [
+      30,
+      880,
+      1060,
+      1520
+    ],
+    "pixelsEqual": true,
+    "differenceBounds": null
+  },
+  "archiveRecovery": {
+    "failure": "来宾已checkpoint，WAL/SHM不存在；远程tar诊断混入exec-out二进制且返回0，原始归档不合格",
+    "recovery": "仅移除已核对的两条缺路径诊断及末尾had errors，不重复设备操作；恢复后逐成员读取、数据库全部表与quick_check验证",
+    "rawBytes": 178316,
+    "recoveredBytes": 178176,
+    "members": 27,
+    "files": [
+      {
+        "path": "app_flutter/fbooks.sqlite",
+        "bytes": 110592,
+        "sha256": "868de825b22dd29f891d9f9cb9b981a346cdcee630b6164c168f41831c03995d"
+      },
+      {
+        "path": "shared_prefs/FlutterSharedPreferences.xml",
+        "bytes": 926,
+        "sha256": "2c7bb79532e3ffdbdfca9ee5569c8a35a44cc09fa1b879c040ed3c9fa508fec6"
+      },
+      {
+        "path": "shared_prefs/FlutterSecureStorage.xml",
+        "bytes": 1144,
+        "sha256": "9563ec167f5fd4747159807f3bdde39c5337cb4a3d685a3efa37338d60d91028"
+      },
+      {
+        "path": "shared_prefs/FlutterSecureStorageConfiguration:FlutterSecureStorage.xml",
+        "bytes": 240,
+        "sha256": "38b2d14a7345ba516a5538da698343c99d33603a484cd8682378b6d8f7258241"
+      },
+      {
+        "path": "shared_prefs/FlutterSecureKeyStorage.xml",
+        "bytes": 536,
+        "sha256": "20ab292be1b9abc795eafa4d4c8c90e1cf5418ebc9ebf53adb321c650b8cf7e9"
+      },
+      {
+        "path": "shared_prefs/audio_service_preferences.xml",
+        "bytes": 881,
+        "sha256": "1da89a7189188058bf096916843d3d397548f003078714068d508f9f3c2187f6"
+      },
+      {
+        "path": "files/system-open-native-20261127-01/state.json",
+        "bytes": 389,
+        "sha256": "91ca132d57e0a7bdb5184095667c9646068923f241cf5e3d814de8ddd962868e"
+      },
+      {
+        "path": "files/profileInstalled",
+        "bytes": 24,
+        "sha256": "ed3799abf177139c467b1785c5dbbfd151248579a8f82d3d96e63aa12388cfcb"
+      },
+      {
+        "path": "files/fbooks/flow-conversions/.maintenance-lock",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "files/fbooks/flow-conversions/54ede5e3c9ab2474bc896cba5e41cf7e28621ebc6f38629525f2cd5482a0dee3/e61badbaca829cf8a9d490bb3b37dad3dd3067300ffb7a96db1da67cc3ed71cb-WKSWGI/chapters/0.json",
+        "bytes": 10312,
+        "sha256": "6706c4622bea3a7822517cf03bdc87d47099ba10eeee05cebc28f3d552517072"
+      },
+      {
+        "path": "files/fbooks/flow-conversions/54ede5e3c9ab2474bc896cba5e41cf7e28621ebc6f38629525f2cd5482a0dee3/e61badbaca829cf8a9d490bb3b37dad3dd3067300ffb7a96db1da67cc3ed71cb-WKSWGI/chapters/1.json",
+        "bytes": 8984,
+        "sha256": "f35884fd1ef8995d32275c9a592925155eb92231f4f78528b60e3719b91e9c29"
+      },
+      {
+        "path": "files/fbooks/flow-conversions/54ede5e3c9ab2474bc896cba5e41cf7e28621ebc6f38629525f2cd5482a0dee3/e61badbaca829cf8a9d490bb3b37dad3dd3067300ffb7a96db1da67cc3ed71cb-WKSWGI/index.json",
+        "bytes": 857,
+        "sha256": "0498f7c6b2f41fb653a605b05ffd23d5f8e98d45c10efc80e76f90d7fd69d036"
+      },
+      {
+        "path": "files/fbooks/flow-conversions/54ede5e3c9ab2474bc896cba5e41cf7e28621ebc6f38629525f2cd5482a0dee3/e61badbaca829cf8a9d490bb3b37dad3dd3067300ffb7a96db1da67cc3ed71cb-WKSWGI/manifest.json",
+        "bytes": 1080,
+        "sha256": "2a50a3a6af1177db2dfa8210da08cb5957b66f71631a27a6c6bfd6ad25fa3af3"
+      },
+      {
+        "path": "files/fbooks/flow-conversions/54ede5e3c9ab2474bc896cba5e41cf7e28621ebc6f38629525f2cd5482a0dee3/head",
+        "bytes": 71,
+        "sha256": "fea51ba4dbebc09af2078df4f315f640958a0590b9451807f0cafd00c4c93c3a"
+      },
+      {
+        "path": "files/libCachedImageData.db",
+        "bytes": 16384,
+        "sha256": "1cfd1af65895c7ec7c66fda685544496b5a400cd4c882296f20505ccb6723ed5"
+      },
+      {
+        "path": "files/libCachedImageData.db-journal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "allTablesEqualBaseline": true,
+    "quickCheck": "ok"
+  },
+  "limitations": [
+    "仅固定两页PDF双页模式起始手柄从第二页Alpha回第一页Alpha",
+    "滚动边缘、更多手柄组合、复杂PDF和真机未验",
+    "VoiceOver/TalkBack未验"
+  ],
+  "documentationAssessment": "同步清单、roadmap、量具时序说明及lessons；现有技能足够，不新增技能。"
+}

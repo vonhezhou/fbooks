@@ -1,0 +1,510 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_current_nuc_immutable_image_required_auth_contracts_with_transport_limit",
+  "scope": "NUC当前部署的同一不可变Mansou镜像，独立临时容器/数据卷，required模式；正式Fbooks小说/漫画管理适配器真实认证契约。经SSH原始TCP转发，不证明Docker发布端口或LAN可达，也未切换现有共享实例认证。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-image-auth-20261204",
+  "deployment": {
+    "imageTag": "mansou:novel-3c3bfc2",
+    "imageId": "sha256:470dd6f837cb3421d1000a0658719c7b9fdd84e733f112d3023a99c23f8d843f",
+    "originalContainerId": "22682a19bed9e79a99a888cbc8112f4b21ccaf06febc8cab1ca6441b84e9c3e3",
+    "temporaryContainerId": "bd2401a0e4f8f8741904245658387b8ff079bb2e131f9c843efd714897adbf69",
+    "sameImageIdVerifiedBeforeStartAndCleanup": true,
+    "old20261127ImageIdIsHistorical": true,
+    "officialInteractiveAdminCLI": true,
+    "adminInitializationNetwork": "none",
+    "newLabeledVolumeOnly": true,
+    "noExistingDataMounted": true,
+    "runtimeAuthMode": "required",
+    "existingAuthModeRemained": "none",
+    "originalEightContainerIdImageNameStateExact": true,
+    "originalSharedContainerStartTimeExact": true
+  },
+  "verificationPlan": {
+    "mock": "产品逻辑未改，沿用既有业务/失败/取消单测及5469基线；548产品输入全部匹配，不新增镜像用例或重跑全量。",
+    "real": "同镜像各接口成功与401冒烟；仅唯一自有小说/最小漫画夹具的启停/收藏及还原，正式生产适配器共34请求；测试Token真实撤销。",
+    "notVerified": "共享实例改required、Docker桥接发布端口/LAN访问、移动端原生UI、真实社区漫画抓取、长期运行；B4/B5延期不改变。"
+  },
+  "contracts": {
+    "novel": {
+      "productionAdapterUsed": true,
+      "kind": "novel",
+      "authModeRequired": true,
+      "noTokenListRejected401": true,
+      "validTokenListAndEnabledFavoriteWritesPassed": true,
+      "invalidTokenWriteRejected401": true,
+      "rejectedWritePreservedFlags": true,
+      "otherSourceCoreMetadataExact": true,
+      "revokedTokenListRejected401": true,
+      "fixtureAdminRevocationHTTP": 200,
+      "finalOwnedEnabled": false,
+      "finalOwnedFavorite": false,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 401,
+          "authorizationPresent": false,
+          "tokenMatchesExpected": false
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 401,
+          "authorizationPresent": false,
+          "tokenMatchesExpected": false
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/novels/sources/local:727510971852c9ff",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/novels/sources/local:727510971852c9ff/favorite",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/novels/sources/local:727510971852c9ff",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/novels/sources/local:727510971852c9ff/favorite",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/novels/sources/local:727510971852c9ff",
+          "status": 401,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": false
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 401,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 401,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        }
+      ]
+    },
+    "comic": {
+      "productionAdapterUsed": true,
+      "kind": "comic",
+      "authModeRequired": true,
+      "noTokenListRejected401": true,
+      "validTokenListAndEnabledFavoriteWritesPassed": true,
+      "invalidTokenWriteRejected401": true,
+      "rejectedWritePreservedFlags": true,
+      "otherSourceCoreMetadataExact": true,
+      "revokedTokenListRejected401": true,
+      "fixtureAdminRevocationHTTP": 200,
+      "finalOwnedEnabled": false,
+      "finalOwnedFavorite": false,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 401,
+          "authorizationPresent": false,
+          "tokenMatchesExpected": false
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 401,
+          "authorizationPresent": false,
+          "tokenMatchesExpected": false
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/sources/fbooks_auth_3b70bdf84491490caac4ad4341d66b01/enabled",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/sources/fbooks_auth_3b70bdf84491490caac4ad4341d66b01/favorite",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/sources/fbooks_auth_3b70bdf84491490caac4ad4341d66b01/enabled",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/sources/fbooks_auth_3b70bdf84491490caac4ad4341d66b01/favorite",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "PUT",
+          "path": "api/v1/sources/fbooks_auth_3b70bdf84491490caac4ad4341d66b01/enabled",
+          "status": 401,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": false
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 200,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/sources/metadata",
+          "status": 401,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        },
+        {
+          "method": "GET",
+          "path": "api/v1/novels/sources",
+          "status": 401,
+          "authorizationPresent": true,
+          "tokenMatchesExpected": true
+        }
+      ]
+    },
+    "productionAdapterTotalRequests": 34,
+    "HTTPStubUsed": false,
+    "onlyFixtureWritesAllowedBeforeNetwork": true,
+    "pluginFixture": "最小本地ComicSource，仅管理元数据；不实现上游漫画抓取，不外推社区源成功。"
+  },
+  "transport": {
+    "initialDockerPublishedHostBind": "127.0.0.1",
+    "initialPublishedPortAndHostBridgeFailedBeforeHTTP": true,
+    "sameRunningContainerInternalHealth200": true,
+    "rootCauseUnconfirmed": true,
+    "normalSSHForwardWasAliveDuringFailure": true,
+    "effectiveTransport": "本机127.0.0.1原始TCP -> SSH -> docker exec node net socket -> 同一容器127.0.0.1服务",
+    "HTTPPayloadParsedModifiedOrResponseInjected": false,
+    "HTTPPayloadLogged": false,
+    "containerRestartedToTurnGreen": false,
+    "originalTimeoutsRetained": true,
+    "qualification": "传输改为直接进入容器后接续首次登录；原桥接失败保持，不声称Docker网络或LAN验收通过。"
+  },
+  "cleanup": {
+    "ownedContainerRemoved": true,
+    "ownedVolumeRemoved": true,
+    "serviceExitCode": 0,
+    "existingContainerIdImageStartAndNoneModeExact": true,
+    "allOriginalContainerIdImageNameStateExact": true,
+    "sourceContractsPassed": 2,
+    "totalProductionAdapterRequests": 34,
+    "rawTCPRelayStillNeedsStop": false,
+    "normalSSHForwardStillNeedsStop": false,
+    "allTestTokensRevoked": true,
+    "browserSessionLoggedOut": true,
+    "uniqueFixturesDeletedAndBuiltinCoreRestored": true
+  },
+  "terminalAudit": {
+    "rawRelaySupervisorExit": 0,
+    "normalSSHForwardSupervisorExit": 0,
+    "normalSSHChildExit": 0,
+    "ownedLoopbackPortsNoListeners": true,
+    "relayConnectionExitHistogram": {
+      "255": 26
+    },
+    "all26RelayConnectionsReturnedResponseBytes": true,
+    "connectionExitInterpretation": "客户端关闭后量具终止对应SSH子进程；26项均255，分别保留，不当作完整SSH测试通过。HTTP每项状态由正式适配器单独证明。"
+  },
+  "retainedFailures": [
+    {
+      "case": "首次SSH node -e参数在远端shell解析失败",
+      "classification": "量具转义错误，未执行容器动作",
+      "resolution": "改为Python subprocess参数数组和shlex.join后首次读取元数据。"
+    },
+    {
+      "case": "官方登录脚本首次health RemoteDisconnected，尚未发送登录",
+      "classification": "环境传输失败，根因未确认",
+      "resolution": "原容器保持运行；发布端口/桥接地址均复现连接关闭，容器内健康200；更换为原始字节转发接续，不重启、不延长截止。"
+    },
+    {
+      "case": "原始字节转发26个连接结束SSH返回255",
+      "classification": "量具连接收尾状态，非HTTP业务通过证据",
+      "resolution": "保留每连接字节数/退出码；34个接口状态独立全部通过，服务/转发监督进程各自退出0，不混作SSH整套通过。"
+    }
+  ],
+  "remaining": [
+    "可用社区漫画源仍500，不能用合成插件替代上游抓取验收。",
+    "同镜像required服务契约已补；共享实例仍none，未授权切换其认证策略。",
+    "Docker发布端口及LAN可达未通过；手机/平板/其他C矩阵保持原边界。"
+  ],
+  "knowledgeReview": "复用既有同实例/独立数据/逐项回执规则，无需新建或修改技能。镜像身份与传输边界同步资料，不把同镜像接口成功扩大成现有共享部署已迁移。",
+  "evidence": [
+    {
+      "path": "prepare-result.json",
+      "bytes": 365,
+      "sha256": "6ee8fba7217927f1f0d6a5f7d93d45fe8701b27f7518219e9333d798d794e969"
+    },
+    {
+      "path": "start-result.json",
+      "bytes": 282,
+      "sha256": "52129d27cd5e56ecabccaad1b9b7bf94432201c3a9b1db42540d488c21e02dac"
+    },
+    {
+      "path": "admin-cli-safe.log",
+      "bytes": 177,
+      "sha256": "4982eee25c0890b516ba9786fd897555b1e02dc2246e4f9fbebdbee26bd8a9e1"
+    },
+    {
+      "path": "original-containers.json",
+      "bytes": 12561,
+      "sha256": "d09a4ba0fe7e2335c7f53a10b3aee6d5081f55b21ff3cbe530f3f546f4c8debe"
+    },
+    {
+      "path": "after-containers.json",
+      "bytes": 12561,
+      "sha256": "a0d5b8e219c95d129681d44c943eae9e69a518d2c51eb528e4b96ff1db1d8a2d"
+    },
+    {
+      "path": "bootstrap-result-safe.json",
+      "bytes": 731,
+      "sha256": "6086f2b9d85ad5dc90d981f0f1eaec4db0e5deeeac2d91f2048715f1b1929fb2"
+    },
+    {
+      "path": "comic-bootstrap-result-safe.json",
+      "bytes": 954,
+      "sha256": "2756f87c4178b927ebf1f07e6cd5ac42d5f5a216aa3cd459c56fd10940ca6796"
+    },
+    {
+      "path": "baseline-novel-state.json",
+      "bytes": 694,
+      "sha256": "8d45bd423400c3419072e9214cdd19db5b346e3f08c54e35766ce075c1d06477"
+    },
+    {
+      "path": "baseline-comic-state.json",
+      "bytes": 896,
+      "sha256": "b2bd1fdebc59a05b85c10e22efee26569be559f2de6d76193488ff8506154256"
+    },
+    {
+      "path": "dart-contract-result.json",
+      "bytes": 3437,
+      "sha256": "c14d6a79f132076182387759ea3a9d02c6e05a4e086481225e7d23ab6c89ea35"
+    },
+    {
+      "path": "dart-comic-contract-result.json",
+      "bytes": 3536,
+      "sha256": "2a610b3e561a885ed017349496fa26c53844f768538e257252465cba752bdd01"
+    },
+    {
+      "path": "service-cleanup.json",
+      "bytes": 1097,
+      "sha256": "c34161974d21115481924983a07e31e34389cda40f861bacc1cede58b1418768"
+    },
+    {
+      "path": "remote-cleanup-result.json",
+      "bytes": 348,
+      "sha256": "1c855431b9f49c49aab0a28772234a904641282007d600e25901b3e8b7ea58e0"
+    },
+    {
+      "path": "terminal-audit.json",
+      "bytes": 449,
+      "sha256": "f24939389d6de06e8011bd2ea2c0aa589e706f3b14f118b51efdba6ff4fab6ed"
+    },
+    {
+      "path": "relay-counts.json",
+      "bytes": 3162,
+      "sha256": "0e5d1ab25e78154f13fbd8199eb5514031b822d103ec16214c2e0501a8f8b2a8"
+    },
+    {
+      "path": "remote-host-health.json",
+      "bytes": 94,
+      "sha256": "82875d3d5056732311255c42c8d1a700d80a407bef9e919cae93f3a794414825"
+    },
+    {
+      "path": "direct-local-health.json",
+      "bytes": 93,
+      "sha256": "e3bd6e05cf52eaad7d2a324a3eb15f018ccfb3c87cd7e4bcc01cb81e463d05bd"
+    },
+    {
+      "path": "remote-internal-health-private.json",
+      "bytes": 200,
+      "sha256": "1b62181cc1b39e462f31a99689f5ea86d6c5465c23b545b41dad6df586492cb8"
+    },
+    {
+      "path": "startup-safe.log",
+      "bytes": 1363,
+      "sha256": "7cad5e9077f48411352944c958cb2428987f912bd94655f59e6d8675c9b4ca1c"
+    },
+    {
+      "path": "product-inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "bin/contract.dart",
+      "bytes": 8261,
+      "sha256": "64fa753bd7ab1576fc550ab4b02d925e75a2ca471468c514076869d30f9a23a0"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 2763,
+      "sha256": "4e91dedb34e6ef81d59d66b0f93b71bd4bd83b857d83bd10980c9d322054686a"
+    },
+    {
+      "path": "start.py",
+      "bytes": 1852,
+      "sha256": "d8f80bf5bec2df35a0a64d3f01563d3ff725af9e4d5052844595a598ec8f5a34"
+    },
+    {
+      "path": "tunnel.py",
+      "bytes": 645,
+      "sha256": "a91b8dadbcafa164836f8cae4007852718d9e53a370a3a6ef6427a0b003a047c"
+    },
+    {
+      "path": "relay.py",
+      "bytes": 2244,
+      "sha256": "fb503a6419a4d54971377c5a5a2e9e331e3d0a8a59185e9ea49ffe2da340be67"
+    },
+    {
+      "path": "bootstrap-auth.py",
+      "bytes": 2676,
+      "sha256": "45ce1b2be7b6b8c89796fbcf471bc5cbc78f8dea051dc442508f839eac6accc0"
+    },
+    {
+      "path": "bootstrap-comic.py",
+      "bytes": 3049,
+      "sha256": "552df970dab75b56fd74ed14eb43a994c3961e5e134f38dfb263ebd92f4b2b5e"
+    },
+    {
+      "path": "cleanup.py",
+      "bytes": 3717,
+      "sha256": "2b4c5b5c9ff7da522d6be7f1f9a30b69d059582d74fc88091b9ec2ec9530ff75"
+    }
+  ],
+  "iphonePhysicalFollowup20261204": {
+    "report": "mansou-required-auth-ios-physical-20261204.json",
+    "result": "同镜像独立required实例的真实LAN/原生配置与唯一漫画源写入、新PID认证、真实401与正式换Token恢复已补；原共享none/社区上游边界保持。"
+  }
+}

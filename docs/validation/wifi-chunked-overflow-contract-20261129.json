@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-29",
+  "scope": "Wi-Fi default maximum actual chunked overflow and recovery",
+  "verificationPlan": {
+    "businessBranches": "existing small-limit unit tests, no new mock cases",
+    "realContract": "one actual default maximum+1 chunked failure then successful upload recovery",
+    "notRepeated": "maximum success/SHA already archived; full baseline5385 and analysis already passed, product unchanged",
+    "devices": []
+  },
+  "result": "passed",
+  "contract": {
+    "transport": "real HTTP chunked, absent Content-Length",
+    "maximumFileBytes": 2147483648,
+    "submittedBodyBytes": 2147483649,
+    "observedReceivedBytes": 2147483649,
+    "chunkBytes": 1048576,
+    "fullChunks": 2048,
+    "trailingBytes": 1,
+    "status": 413,
+    "body": {
+      "error": "size"
+    },
+    "noPendingAfterReject": true,
+    "noPartialAfterReject": true,
+    "receiverRemainedRunning": true,
+    "errorClearedOnRecovery": true,
+    "recoveryStatus": 202,
+    "recoveryBytesVerified": true,
+    "queueFinished": true,
+    "temporaryDirectoryDeleted": true,
+    "clientClosed": true,
+    "receiverStopped": true,
+    "elapsedMs": 2148,
+    "elapsedInterpretation": "descriptive single loopback observation, no performance gate"
+  },
+  "sourceInputs": {
+    "count": 417,
+    "file": "product-inputs.json",
+    "matchesCurrentWorkspace": true,
+    "productChanges": []
+  },
+  "validation": {
+    "realContract": {
+      "passed": 1,
+      "exitCode": 0,
+      "log": "contract.log"
+    },
+    "baseline": "existing analysis and5385 full tests retained; not repeated for evidence-only work"
+  },
+  "retainedFailures": [
+    {
+      "failure": "first archive script invocation rejected non-ASCII source without encoding declaration",
+      "classification": "temporary evidence tooling, after contract already passed",
+      "resolution": "added UTF-8 declaration and used bundled Python; only reran archive, no business contract repeated"
+    }
+  ],
+  "limitations": [
+    "host loopback only; no mobile UI, real wireless performance, first local network permission, AP isolation or network switching",
+    "generated transport bytes, not publication import or reading",
+    "single descriptive elapsed time, no performance gate"
+  ],
+  "cleanup": {
+    "devicesUsed": [],
+    "userLibraryUntouched": true,
+    "temporaryDirectoryDeleted": true,
+    "receiverStopped": true,
+    "clientClosed": true
+  },
+  "documentationAssessment": "同步清单、路线图及架构中的真实超限边界；既有小额度业务回归加最大实际错误契约已充分，无需新增技能或重复全量。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-wifi-chunked-overflow-20261129",
+    "manifest": "manifest.json",
+    "files": 6,
+    "sha256": "f07514f726ba302b9cb1467893c3aef4f4d34b559718b527bac3b7a5cc0ece6f"
+  }
+}

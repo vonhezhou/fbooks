@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-01",
+  "status": "wifi_inbound_tcp_privacy_applicability_corrected_lan_first_use_unverified",
+  "scope": "纠正当前Wi-Fi手机入站TCP接收路径的首次本地网络授权/拒绝前提；新身份独立Release首次启动成功且无授权操作，但Mac跨子网直连5秒超时，无HTTP响应/上传/阅读结论。Wi-Fi整项继续未完成",
+  "evidenceRoot": "/private/tmp/fbooks-wifi-fresh-ios-physical-20261201",
+  "officialContract": {
+    "url": "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy",
+    "markdown": "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy.md",
+    "retrieved": "2026-12-01",
+    "section": "Local network operations",
+    "shortQuote": "Listening for and accepting incoming TCP connections: no",
+    "interpretation": "Apple明确区分主动TCP连接与监听/接受传入TCP；后者不需要Local Network privilege。仅NSLocalNetworkUsageDescription声明不会主动申请。Bonjour发布/发现属于另一个需要权限的操作。",
+    "currentProduct": "LocalWifiTransfer.addresses只列IPv4接口，start对选定IP做HttpServer.bind，处理传入GET/POST并响应；该路径无HttpClient/Socket.connect/本地DNS/Bonjour/UDP发现操作。",
+    "codeReferences": [
+      "lib/data/import/local_wifi_transfer.dart:132",
+      "lib/data/import/local_wifi_transfer.dart:151",
+      "lib/data/import/local_wifi_transfer.dart:230"
+    ],
+    "notGeneralized": "不外推到主动连接局域网OPDS/Mansou、Bonjour或其他系统。中国区域无线数据授权与Local Network隐私授权分别记录。保留NSLocalNetworkUsageDescription供其他主动访问来源使用。"
+  },
+  "verificationPlan": {
+    "rules": "本轮无产品改动；复用接收/鉴权/队列及HTTP真实契约回归与5395产品基线，不重复全量或2GiB测试。",
+    "realContract": "全新包身份正式main Release，原生开启接收；计划Mac直连GET200、错误口令401和一次TXT202，成功后托管SHA/正式阅读。实际仅执行第一个GET并超时，依赖后续全部未执行；未跳过或延长截止。",
+    "notVerified": [
+      "首次真实LAN页面200/错误口令401/上传202/导入阅读（当前段）",
+      "AP隔离/路由或防火墙的具体阻断点",
+      "网络切换/低空间/无线性能",
+      "Local Network拒绝态实测（当前入站路径无对应授权门槛；不制造额外主动访问来触发）",
+      "中国区域无线数据首次提示/拒绝",
+      "原应用私有库逐字节比较/分享/发布"
+    ]
+  },
+  "provenance": {
+    "sourcePackage": "/private/tmp/fbooks-comic-shader-edge-fixed-ios-physical-20261201/FbooksComicShaderEdgeFixed.app",
+    "package": "/private/tmp/fbooks-wifi-fresh-ios-physical-20261201/FbooksWifiFreshPhysical.app",
+    "bundle": "com.github.vonhezhou.fbooks.wifiFresh20261201a",
+    "displayName": "Fbooks WiFi Physical",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "identityChangesOnly": "复用当前产品固定Release二进制，只改副本Info身份/显示名和独立签名entitlements；既有通配描述文件/证书。新bundle初始设备应用列表不含，独立容器/钥匙串，不访问原App Group。",
+    "bonjourDeclared": false,
+    "sharesAndGroups": "部署无分享扩展，临时宿主私有空分享队列；不计分享接收/发布。",
+    "audits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ]
+  },
+  "device": {
+    "model": "iPhone12",
+    "os": "27.2.1",
+    "udid": "00008101-000110183612001E",
+    "pid": 1416,
+    "logicalSize": [
+      390,
+      844
+    ],
+    "XRNotUsed": true
+  },
+  "observations": {
+    "firstStart": "原生添加→Wi-Fi传书→开启接收，面板显示en0准确地址/临时端口/会话口令及运行状态。没有发送任何系统授权按钮操作。",
+    "alertProbes": [
+      "03-before-start-alert.json",
+      "04-after-start-alert.json",
+      "05-after-timeout-alert.json"
+    ],
+    "allThreeNoAlert": true,
+    "OSVisual": "05-after-timeout优化原生截图显示接收面板，未见覆盖的系统授权警告。只说明这些观测时刻；不是TCC数据库状态读取。",
+    "noGrantClaim": "新ID启动无弹窗与官方入站TCP契约相容，但首次外部连接未成功，不能声称完成首次收书或拒绝态收书通过。"
+  },
+  "failure": {
+    "case": "首次Mac→iPhone直接LAN GET /",
+    "classification": "环境/网络连通性前置失败（具体阻断位置未定，未归为本次产品回归）",
+    "executed": "一次直连，无代理/无USB HTTP转发；5秒socket connect timeout，无HTTP状态。",
+    "evidence": {
+      "request": "Mac directLAN GET /",
+      "socketTimeoutSeconds": 5,
+      "result": "connect timeout; no HTTP status; wrong-code/upload not executed",
+      "cause": "待核网络路由/系统弹窗，不直接归为本地网络隐私拒绝",
+      "host": {
+        "route": {
+          "exit": 0,
+          "fields": [
+            "destination: <private-ip-3>",
+            "gateway: <private-ip-4>",
+            "interface: en0"
+          ]
+        },
+        "en0": {
+          "exit": 0,
+          "fields": [
+            "inet <private-ip-2> netmask 0xffffff00 broadcast <private-ip-5>",
+            "status: active"
+          ]
+        }
+      }
+    },
+    "confirmed": "Mac en0为<private-ip-2>/24，iPhone界面en0为<private-ip-3>；Mac路由经<private-ip-4>的en0，不在同一IPv4子网。",
+    "notConfirmed": "跨子网本身不证明一定不可达；路由过滤/防火墙/AP隔离具体原因未核。不能将超时当Local Network权限拒绝。",
+    "investigation": "保留原异常，查询route与en0字段，检查原生alert接口和优化OS截图；未改手机/Mac网络、未扫端口/重试/扩大超时，也未用USB回环冒充无线通过。",
+    "remainingImpact": "本段没有执行后续错误口令、上传、入库或阅读，需可连通的LAN条件后补；旧历史真实收书证据不覆盖本段。"
+  },
+  "finalState": {
+    "all12TablesRemainEmptyAndExact": true,
+    "noUploadsOrBooks": true,
+    "stoppedButtonAndURLAbsenceConfirmed": true,
+    "HTTPGetResult": "connect timeout at5s; no HTTP response",
+    "wrongCodeAndUploadExecuted": false,
+    "networkSettingsChanged": false,
+    "systemAlertActionsSent": 0,
+    "audits": [
+      {
+        "manifest": "product-inputs.json",
+        "count": 501,
+        "allSHAExact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "count": 160,
+        "allSHAExact": true
+      }
+    ]
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 65607,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 65605,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "usbForwardExitCode": 0,
+    "xcodeExitCode": 75,
+    "xcodeMeaning": "停止接收并收尾后主动SIGINT，不称整套XCTest通过"
+  },
+  "skillsAndDocumentationAssessment": "现有隔离/原生守卫/网络契约流程足够，无需新技能。基于Apple权威契约和产品网络方向修正清单/路线图/架构，保留历史未测说明与新失败；不把不适用权限门槛改写为实测通过。",
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-wifi-fresh-ios-physical-20261201/evidence-manifest.json",
+    "count": 70,
+    "sha256": "6b1629a5824781ab032a6d3ac90ace0633ea4eb9a338c85fc7cd30227683829a"
+  }
+}

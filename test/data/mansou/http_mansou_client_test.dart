@@ -120,6 +120,186 @@ void main() {
     expect(methods, ['POST', 'GET']);
   });
 
+  test('waits for asynchronous CBZ readiness before downloading', () async {
+    final requests = <String>[];
+    var polls = 0;
+    final client = HttpMansouClient(
+      MockClient((request) async {
+        requests.add('${request.method} ${request.url.path}');
+        expect(request.headers['Authorization'], 'Bearer secret');
+        if (request.method == 'POST') {
+          return http.Response(_comicTask('pending'), 202);
+        }
+        if (!request.url.path.endsWith('/cbz')) {
+          polls++;
+          return http.Response(
+            _comicTask(polls == 1 ? 'preparing' : 'ready'),
+            200,
+          );
+        }
+        if (polls != 2) throw StateError('CBZ requested before it is ready');
+        return http.Response.bytes([1, 2, 3], 200);
+      }),
+    );
+    final export = await client.export(
+      source,
+      comic,
+      PublicationFormat.comicArchive,
+      token: 'secret',
+    );
+    expect(await export.bytes.expand((chunk) => chunk).toList(), [1, 2, 3]);
+    expect(requests, [
+      'POST /prefix/api/v1/downloads/task-1/cbz',
+      'GET /prefix/api/v1/downloads/task-1',
+      'GET /prefix/api/v1/downloads/task-1',
+      'GET /prefix/api/v1/downloads/task-1/cbz',
+    ]);
+  });
+
+  test(
+    'stops asynchronous preparation on failure or mismatched task',
+    () async {
+      for (final body in [
+        _comicTask('failed'),
+        _comicTask('ready', id: 'another-task'),
+        _comicTask('unknown'),
+      ]) {
+        final requests = <String>[];
+        final client = HttpMansouClient(
+          MockClient((request) async {
+            requests.add(request.method);
+            return http.Response(body, 202);
+          }),
+        );
+        await expectLater(
+          client.export(source, comic, PublicationFormat.comicArchive),
+          throwsFormatException,
+        );
+        expect(requests, ['POST']);
+      }
+    },
+  );
+
+  test(
+    'does not retry authentication failure while polling preparation',
+    () async {
+      final requests = <String>[];
+      final client = HttpMansouClient(
+        MockClient((request) async {
+          requests.add('${request.method} ${request.url.path}');
+          return request.method == 'POST'
+              ? http.Response(_comicTask('pending'), 202)
+              : http.Response('private response', 401);
+        }),
+      );
+      await expectLater(
+        client.export(source, comic, PublicationFormat.comicArchive),
+        throwsA(
+          isA<MansouRequestException>().having(
+            (error) => error.statusCode,
+            'status',
+            401,
+          ),
+        ),
+      );
+      expect(requests, [
+        'POST /prefix/api/v1/downloads/task-1/cbz',
+        'GET /prefix/api/v1/downloads/task-1',
+      ]);
+    },
+  );
+
+  testWidgets('cancels between preparation polls without another request', (
+    tester,
+  ) async {
+    final cancellation = MansouImportCancellation();
+    var requests = 0;
+    final client = HttpMansouClient(
+      MockClient((_) async {
+        requests++;
+        return http.Response(_comicTask('pending'), 202);
+      }),
+    );
+    final expectation = expectLater(
+      client.export(
+        source,
+        comic,
+        PublicationFormat.comicArchive,
+        cancellation: cancellation,
+      ),
+      throwsA(isA<MansouImportCancelled>()),
+    );
+    await tester.pump();
+    expect(requests, 1);
+    cancellation.isCancelled = true;
+    await tester.pump();
+    await expectation;
+    await tester.pump(const Duration(seconds: 1));
+    expect(requests, 1);
+  });
+
+  test('cancellation aborts an in-flight preparation status request', () async {
+    final polling = Completer<void>();
+    final requests = <String>[];
+    final network = MockClient.streaming((request, body) async {
+      requests.add(request.method);
+      if (request.method == 'POST') {
+        return http.StreamedResponse(
+          Stream.value(utf8.encode(_comicTask('pending'))),
+          202,
+        );
+      }
+      polling.complete();
+      await (request as http.Abortable).abortTrigger;
+      throw http.RequestAbortedException(request.url);
+    });
+    final cancellation = MansouImportCancellation();
+    final expectation = expectLater(
+      HttpMansouClient(network).export(
+        source,
+        comic,
+        PublicationFormat.comicArchive,
+        cancellation: cancellation,
+      ),
+      throwsA(isA<MansouImportCancelled>()),
+    );
+    await polling.future;
+    cancellation.isCancelled = true;
+    await expectation;
+    expect(requests, ['POST', 'GET']);
+  });
+
+  testWidgets(
+    'preparation has a total five-minute deadline and stops polling',
+    (tester) async {
+      var requests = 0;
+      final methods = <String>[];
+      final client = HttpMansouClient(
+        MockClient((request) async {
+          methods.add('${request.method} ${request.url.path}');
+          requests++;
+          return http.Response(
+            _comicTask('pending'),
+            request.method == 'POST' ? 202 : 200,
+          );
+        }),
+      );
+      final expectation = expectLater(
+        client.export(source, comic, PublicationFormat.comicArchive),
+        throwsA(isA<TimeoutException>()),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(minutes: 5));
+      await expectation;
+      final stoppedAt = requests;
+      await tester.pump(const Duration(minutes: 1));
+      expect(requests, stoppedAt);
+      expect(methods.where((item) => item.endsWith('/cbz')), [
+        'POST /prefix/api/v1/downloads/task-1/cbz',
+      ]);
+    },
+  );
+
   test('novel exports use GET for EPUB and TXT without authentication in none mode', () async {
     final paths = <String>[];
     final client = HttpMansouClient(
@@ -224,3 +404,11 @@ class _AbortClient extends http.BaseClient {
     throw http.RequestAbortedException(request.url);
   }
 }
+
+String _comicTask(String status, {String id = 'task-1'}) => jsonEncode({
+  'id': id,
+  'status': 'completed',
+  'artifacts': [
+    {'format': 'cbz', 'status': status},
+  ],
+});

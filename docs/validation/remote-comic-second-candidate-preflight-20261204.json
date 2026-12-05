@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "status": "second_known_general_audience_candidate_details_unavailable",
+  "scope": "在先前已搜索资格确认的第二普通漫画ID上验证一次详情契约，不重复第一候选、不枚举来源。",
+  "verificationPlan": {
+    "mockOrUnit": "无产品代码修改，业务分支沿用已有自动测试，不重新全量。",
+    "real": "前后只读元数据及一次准确第二候选详情，15秒预算；失败停止，未加载图片或启动阅读器。",
+    "excluded": "不改配置/插件/任务，不读共享容器内部，不查询成人内容源，不把两个候选失败称所有来源不可用。"
+  },
+  "result": {
+    "candidateID": "dlamdcp2",
+    "candidateTitle": "哆啦A夢大長篇",
+    "detailsRequest": {
+      "method": "GET",
+      "relativePath": "comics/copy_manga/dlamdcp2",
+      "timeoutSeconds": 15,
+      "endpointRedacted": true,
+      "status": 500,
+      "elapsedMs": 10466,
+      "bodyBytes": 144,
+      "bodySHA256": "f016517f043926e8417ed2c1ef2ac27f59761533d012b7d42ebea29705256968",
+      "HTTPResponseReceived": true,
+      "errorCode": "PLUGIN_SOURCE_ERROR",
+      "requestId": "req-ge6"
+    },
+    "chapterStructure": "NoneType",
+    "chapterGroupCount": 0,
+    "sourceCoreExact": true,
+    "sourceCoreSHA256": "7cf56811b084161f4063b853546043554f1b69537e02059f2703937cf20ebb98",
+    "noWrites": true,
+    "noImagesOrReaderStarted": true,
+    "noSharedContainerInternalReads": true,
+    "noAdultSourceQueried": true,
+    "noOtherCandidateAfterFailure": true
+  },
+  "sourceConfigurationPreserved": true,
+  "physicalAndroidQueried": false,
+  "productChanges": false,
+  "oldFirstCandidateFailureRetained": true,
+  "currentRemainingConditions": [
+    "Android真机被用户带走，不查询或请求解锁；仅明确恢复后继续真机指定范围。",
+    "此前iPhone12只读inventory为tunnel unavailable，不猜当前可用，不使用XR。",
+    "普通漫画两个准确ID详情500，远程跨章阅读缺可用样本。",
+    "真实网络切换/AP隔离及声音听辨未由模拟器替代。",
+    "iOS直接多文件边界与architecture原分享段落仍待此前确认，不擅自改边界。",
+    "即时计时面板旧失败根因未定，单次新有轨迹组未复现，不重复输入盲试。"
+  ],
+  "CItemsRemainUnchecked": 9,
+  "documentationAssessment": "补已授权验收/backlog/roadmap；当前诊断经验已更新既有lessons，无需新技能；未修改architecture。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-comic-second-candidate-20261204/01-before.json",
+      "sha256": "f06bca9f57c50c1647a2aa5750271da27a06f8090ec410bd9f7cd87a9894f26e"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-second-candidate-20261204/02-second-details.json",
+      "sha256": "3639324bd080455c961115658abb8ee6b125e2483390401a6123823d61d04097"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-second-candidate-20261204/03-after.json",
+      "sha256": "46f862985b355231ae54e3bb5c287d47916a054ae53c9c9b6696437ce4c1fb0f"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-second-candidate-20261204/04-result.json",
+      "sha256": "37f5cf6a6a313fd5ac48f81ef7a24c193bb2ccc128be6cf9e3d244afaab70391"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-second-candidate-20261204/check.py",
+      "sha256": "d29b6512d0d4f8f88be0a7cac1def10b5da75604c1320ed1defd7929c6155729"
+    }
+  ]
+}

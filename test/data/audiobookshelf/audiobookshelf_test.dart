@@ -55,6 +55,9 @@ class _Files implements ManagedAssetStore {
 
 class _Inspector implements AudioFileInspector {
   @override
+  Future<bool> supportsSeeking(Uri file) async => true;
+
+  @override
   Future<Duration> inspect(Uri file) async => const Duration(seconds: 60);
   @override
   Future<String> revision(Uri file) async =>

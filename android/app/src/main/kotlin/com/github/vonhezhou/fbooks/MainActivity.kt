@@ -6,12 +6,15 @@ import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import com.ryanheise.audioservice.AudioServiceActivity
+import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : AudioServiceActivity() {
     private var documentFolders: DocumentFolderBridge? = null
     private var documentFolderChannel: MethodChannel? = null
+    private var publicationFiles: PublicationFileShareBridge? = null
+    private var publicationFileChannel: MethodChannel? = null
     private var volumeChannel: MethodChannel? = null
     private var volumeKeysEnabled = false
     private var volumeSession = 0
@@ -58,6 +61,10 @@ class MainActivity : AudioServiceActivity() {
         documentFolderChannel = null
         documentFolders?.close()
         documentFolders = null
+        publicationFileChannel?.setMethodCallHandler(null)
+        publicationFileChannel = null
+        publicationFiles?.close()
+        publicationFiles = null
         flutterEngine.removeEngineLifecycleListener(readerEngineListener)
         volumeChannel?.setMethodCallHandler(null)
         volumeChannel = null
@@ -66,6 +73,8 @@ class MainActivity : AudioServiceActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 启动时建立原生焦点，避免 Android 用首个翻页键恢复焦点而吞掉按下事件。
+        findViewById<FlutterView>(FLUTTER_VIEW_ID)?.requestFocus()
         if (savedInstanceState == null) receive(intent)
     }
 
@@ -75,6 +84,10 @@ class MainActivity : AudioServiceActivity() {
         documentFolders = DocumentFolderBridge(this)
         documentFolderChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fbooks/document_folder").apply {
             setMethodCallHandler(documentFolders)
+        }
+        publicationFiles = PublicationFileShareBridge(this)
+        publicationFileChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fbooks/file_actions").apply {
+            setMethodCallHandler(publicationFiles)
         }
         volumeChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fbooks/reader_hardware_keys").apply {
             setMethodCallHandler { call, result ->
@@ -96,6 +109,7 @@ class MainActivity : AudioServiceActivity() {
 
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (publicationFiles?.onActivityResult(requestCode) == true) return
         if (documentFolders?.onActivityResult(requestCode, resultCode, data) == true) return
         super.onActivityResult(requestCode, resultCode, data)
     }

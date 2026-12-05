@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -34,7 +35,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openingFiles => 'Opening files…';
 
   @override
-  String get dropPublications => 'Drop book files or a document folder to import';
+  String get dropPublications =>
+      'Drop book files or a document folder to import';
 
   @override
   String get importDocumentFolder => 'Import document folder';
@@ -159,7 +161,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
-  String get languageDescription => 'Follow your device language or choose an app language.';
+  String get languageDescription =>
+      'Follow your device language or choose an app language.';
 
   @override
   String get languageSystem => 'System default';
@@ -177,7 +180,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colorMode => 'Color mode';
 
   @override
-  String get colorModeDescription => 'Follow the system or choose a permanent reading environment.';
+  String get colorModeDescription =>
+      'Follow the system or choose a permanent reading environment.';
 
   @override
   String get about => 'About';
@@ -192,7 +196,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comicReadingMode => 'Comic reading mode';
 
   @override
-  String get comicReadingModeDescription => 'Choose direction and page spread from the comic reader toolbar.';
+  String get comicReadingModeDescription =>
+      'Choose direction and page spread from the comic reader toolbar.';
 
   @override
   String get appDescription => 'A local-first reader for comics and ebooks.';
@@ -233,7 +238,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectionDescription => 'Description';
 
   @override
-  String get collectionDescriptionHint => 'Optional details about this collection';
+  String get collectionDescriptionHint =>
+      'Optional details about this collection';
 
   @override
   String get createCollection => 'Create collection';
@@ -245,13 +251,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyCollectionsTitle => 'Create your first collection';
 
   @override
-  String get emptyCollectionsDescription => 'Group books you want to keep together.';
+  String get emptyCollectionsDescription =>
+      'Group books you want to keep together.';
 
   @override
   String get emptyCollectionTitle => 'This collection is empty';
 
   @override
-  String get emptyCollectionDescription => 'Add books from your library to start reading.';
+  String get emptyCollectionDescription =>
+      'Add books from your library to start reading.';
 
   @override
   String get startReading => 'Start reading';
@@ -269,7 +277,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryEmptyTitle => 'Your library is empty';
 
   @override
-  String get libraryEmptyDescription => 'Import CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A or M4B files to start reading or listening.';
+  String get libraryEmptyDescription =>
+      'Import CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A or M4B files to start reading or listening.';
 
   @override
   String get importBooks => 'Import books';
@@ -326,7 +335,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMatchingBooks => 'No matching books';
 
   @override
-  String get noMatchingBooksDescription => 'Try changing the search or filters.';
+  String get noMatchingBooksDescription =>
+      'Try changing the search or filters.';
 
   @override
   String get libraryActions => 'Library actions';
@@ -385,7 +395,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password';
 
   @override
-  String get validCatalogCredentialsRequired => 'Enter a valid URL and both credentials.';
+  String get validCatalogCredentialsRequired =>
+      'Enter a valid URL and both credentials.';
 
   @override
   String get removeCatalogTitle => 'Remove catalog?';
@@ -396,7 +407,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get catalogHasPublications => 'Remove this catalog’s downloaded publications first.';
+  String get catalogHasPublications =>
+      'Remove this catalog’s downloaded publications first.';
 
   @override
   String get cancelDownload => 'Cancel download';
@@ -447,13 +459,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doublePageSpread => 'Double-page spread';
 
   @override
-  String get doublePageSpreadDescription => 'Show two pages at a time in horizontal modes.';
+  String get doublePageSpreadDescription =>
+      'Show two pages at a time in horizontal modes.';
 
   @override
   String get readerEmptyTitle => 'Nothing to read';
 
   @override
-  String get readerEmptyDescription => 'This publication has no readable content.';
+  String get readerEmptyDescription =>
+      'This publication has no readable content.';
 
   @override
   String get unableToOpenComic => 'Unable to open this comic';
@@ -504,25 +518,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pluginTitle => 'Built-in integrations';
 
   @override
-  String get pluginDescription => 'Fbooks keeps its reading sources local-first and built in.';
+  String get pluginDescription =>
+      'Fbooks keeps its reading sources local-first and built in.';
 
   @override
   String get opdsPluginTitle => 'OPDS catalogs';
 
   @override
-  String get opdsPluginDescription => 'Browse compatible catalogs and download readable publications.';
+  String get opdsPluginDescription =>
+      'Browse compatible catalogs and download readable publications.';
 
   @override
   String get localFilesPluginTitle => 'Local files';
 
   @override
-  String get localFilesPluginDescription => 'Import and read files stored on this device.';
+  String get localFilesPluginDescription =>
+      'Import and read files stored on this device.';
 
   @override
   String get notFoundTitle => 'This page is not in your library.';
 
   @override
-  String get notFoundDescription => 'Return to your library and choose a book to continue.';
+  String get notFoundDescription =>
+      'Return to your library and choose a book to continue.';
 
   @override
   String notFoundRouteDescription(String routeName) {
@@ -536,10 +554,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notAvailable => 'Not available';
 
   @override
-  String get pluginsDescription => 'Manage local imports and your configured OPDS catalogs.';
+  String get pluginsDescription =>
+      'Manage local imports and your configured OPDS catalogs.';
 
   @override
-  String get localFilesDescription => 'Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A and M4B files, or choose a Markdown/HTML folder and its entry document.';
+  String get localFilesDescription =>
+      'Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A and M4B files, or choose a Markdown/HTML folder and its entry document.';
 
   @override
   String localLibraryBookCount(num count) {
@@ -557,19 +577,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get opdsCatalogues => 'OPDS catalogues';
 
   @override
-  String get opdsCataloguesDescription => 'Browse OPDS 1 and OPDS 2 catalogues and add readable titles to the library.';
+  String get opdsCataloguesDescription =>
+      'Browse OPDS 1 and OPDS 2 catalogues and add readable titles to the library.';
 
   @override
-  String get configureCatalogues => 'Configure catalogues from the Library toolbar';
+  String get configureCatalogues =>
+      'Configure catalogues from the Library toolbar';
 
   @override
   String get thirdPartyExtensions => 'Third-party extensions';
 
   @override
-  String get thirdPartyExtensionsDescription => 'No external extensions are installed. fBooks does not load unreviewed reader code.';
+  String get thirdPartyExtensionsDescription =>
+      'No external extensions are installed. fBooks does not load unreviewed reader code.';
 
   @override
-  String get thirdPartyExtensionsDetail => 'A plug-in API is deliberately outside the current local-first milestone';
+  String get thirdPartyExtensionsDetail =>
+      'A plug-in API is deliberately outside the current local-first milestone';
 
   @override
   String get localPdfRequired => 'A local PDF file is required.';
@@ -609,10 +633,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connect => 'Connect';
 
   @override
-  String get validHttpCatalogUrlRequired => 'Enter a valid HTTP(S) catalog URL.';
+  String get validHttpCatalogUrlRequired =>
+      'Enter a valid HTTP(S) catalog URL.';
 
   @override
-  String get usernameAndPasswordRequired => 'Enter both a username and password.';
+  String get usernameAndPasswordRequired =>
+      'Enter both a username and password.';
 
   @override
   String get noOpdsCatalogs => 'No OPDS catalogs connected yet.';
@@ -627,7 +653,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryWelcome => 'Your library will appear here.';
 
   @override
-  String get libraryWelcomeDescription => 'Start by importing a local publication or connecting an OPDS source.';
+  String get libraryWelcomeDescription =>
+      'Start by importing a local publication or connecting an OPDS source.';
 
   @override
   String get searchLibrary => 'Search library';
@@ -645,7 +672,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMatchingPublications => 'No matching publications';
 
   @override
-  String get noMatchingPublicationsDescription => 'Try another title, author, source, or format.';
+  String get noMatchingPublicationsDescription =>
+      'Try another title, author, source, or format.';
 
   @override
   String get publicationDetails => 'Publication details';
@@ -718,7 +746,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logLevel => 'Log level';
 
   @override
-  String get logLevelDescription => 'Choose how much local diagnostic detail to retain.';
+  String get logLevelDescription =>
+      'Choose how much local diagnostic detail to retain.';
 
   @override
   String get logDebug => 'Debug';
@@ -736,10 +765,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logDirectory => 'Log directory';
 
   @override
-  String get logDirectoryDescription => 'Tap to copy the path for local diagnostics.';
+  String get logDirectoryDescription =>
+      'Tap to copy the path for local diagnostics.';
 
   @override
-  String get logUnavailable => 'Local diagnostics are unavailable for this session.';
+  String get logUnavailable =>
+      'Local diagnostics are unavailable for this session.';
 
   @override
   String get logDirectoryCopied => 'Log directory copied.';
@@ -796,13 +827,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get makeCollection => 'Make a collection';
 
   @override
-  String get makeCollectionDescription => 'Group books you want to revisit, share, or read next.';
+  String get makeCollectionDescription =>
+      'Group books you want to revisit, share, or read next.';
 
   @override
   String get noCollectionBooks => 'No books here yet';
 
   @override
-  String get noCollectionBooksDescription => 'Add publications from your library to begin.';
+  String get noCollectionBooksDescription =>
+      'Add publications from your library to begin.';
 
   @override
   String get deleteCollectionTitle => 'Delete collection?';
@@ -1079,7 +1112,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comicVerticalScroll => 'Vertical scroll';
 
   @override
-  String get comicDoublePageHorizontalOnly => 'Available in horizontal reading modes.';
+  String get comicDoublePageHorizontalOnly =>
+      'Available in horizontal reading modes.';
 
   @override
   String get comicArchiveFileNameEncoding => 'Archive file name encoding';
@@ -1106,10 +1140,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogSaveFailed => 'Unable to update the catalog. Please retry.';
 
   @override
-  String get catalogCredentialsLoadFailed => 'Unable to load credentials. Retry before editing.';
+  String get catalogCredentialsLoadFailed =>
+      'Unable to load credentials. Retry before editing.';
 
   @override
-  String get catalogAlreadyExists => 'This catalog is already configured. Edit the existing entry.';
+  String get catalogAlreadyExists =>
+      'This catalog is already configured. Edit the existing entry.';
 
   @override
   String get catalogConnectionSucceeded => 'Connection succeeded';
@@ -1123,7 +1159,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mansouDescription => 'Connect a Mansou server and import completed comic and novel downloads.';
+  String get mansouDescription =>
+      'Connect a Mansou server and import completed comic and novel downloads.';
 
   @override
   String get mansouAddServer => 'Add Mansou server';
@@ -1141,31 +1178,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mansouApiToken => 'API Token (optional)';
 
   @override
-  String get mansouTokenHelp => 'Create an API Token in Mansou account settings. Leave blank for servers using AUTH_MODE=none.';
+  String get mansouTokenHelp =>
+      'Create an API Token in Mansou account settings. Leave blank for servers using AUTH_MODE=none.';
 
   @override
   String get mansouNoServers => 'No Mansou servers configured.';
 
   @override
-  String get mansouDuplicateServer => 'This Mansou server is already configured.';
+  String get mansouDuplicateServer =>
+      'This Mansou server is already configured.';
 
   @override
-  String get mansouInvalidServerUrl => 'Enter an HTTP(S) server URL without credentials, a query, or a fragment.';
+  String get mansouInvalidServerUrl =>
+      'Enter an HTTP(S) server URL without credentials, a query, or a fragment.';
 
   @override
-  String get mansouServerHasBooks => 'Remove this server’s imported books from the library before removing the server.';
+  String get mansouServerHasBooks =>
+      'Remove this server’s imported books from the library before removing the server.';
 
   @override
-  String get mansouAuthenticationFailed => 'Authentication failed. Check the API Token and its expiry.';
+  String get mansouAuthenticationFailed =>
+      'Authentication failed. Check the API Token and its expiry.';
 
   @override
-  String get mansouRequestFailed => 'Mansou request failed. Check the connection and server version, then retry.';
+  String get mansouRequestFailed =>
+      'Mansou request failed. Check the connection and server version, then retry.';
 
   @override
   String get mansouCompletedDownloads => 'Completed downloads';
 
   @override
-  String get mansouNoDownloads => 'No completed downloads. Finish a comic or novel download in Mansou, then refresh.';
+  String get mansouNoDownloads =>
+      'No completed downloads. Finish a comic or novel download in Mansou, then refresh.';
 
   @override
   String get mansouViewBook => 'View imported book';
@@ -1176,7 +1220,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mansouServersLoadFailed => 'Unable to load configured Mansou servers. Tap to retry.';
+  String get mansouServersLoadFailed =>
+      'Unable to load configured Mansou servers. Tap to retry.';
 
   @override
   String get readerHorizontalScroll => 'Horizontal scroll';
@@ -1209,10 +1254,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearSearchHistory => 'Clear search history';
 
   @override
-  String get searchHistoryLoadFailed => 'Search history could not be loaded. Please retry.';
+  String get searchHistoryLoadFailed =>
+      'Search history could not be loaded. Please retry.';
 
   @override
-  String get searchHistorySaveFailed => 'Search history could not be updated. Please retry.';
+  String get searchHistorySaveFailed =>
+      'Search history could not be updated. Please retry.';
 
   @override
   String get searchScope => 'Search scope';
@@ -1236,13 +1283,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceBrowseOnly => 'Browse only';
 
   @override
-  String get sourceSearchFailed => 'This source could not be loaded. Retry to continue.';
+  String get sourceSearchFailed =>
+      'This source could not be loaded. Retry to continue.';
 
   @override
   String get sourceNoResults => 'No matching publications';
 
   @override
-  String get sourceAddHelp => 'Add an OPDS catalog, a Mansou server, or an Audiobookshelf server';
+  String get sourceAddHelp =>
+      'Add an OPDS catalog, a Mansou server, or an Audiobookshelf server';
 
   @override
   String get sourceLocal => 'Local files';
@@ -1290,13 +1339,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceBooks => 'Books';
 
   @override
-  String get sourceRemoveFailed => 'Could not remove this source. Library items may still reference it.';
+  String get sourceRemoveFailed =>
+      'Could not remove this source. Library items may still reference it.';
 
   @override
   String get sourceConnectionTest => 'Test connection';
 
   @override
-  String get sourceCancelSearch => 'Search stopped. Received results remain available.';
+  String get sourceCancelSearch =>
+      'Search stopped. Received results remain available.';
 
   @override
   String get sourcePending => 'Searching…';
@@ -1338,19 +1389,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverTaskCancel => 'Cancel server download';
 
   @override
-  String get readingPositionSaveFailed => 'Could not save your reading position. Please retry.';
+  String get readingPositionSaveFailed =>
+      'Could not save your reading position. Please retry.';
 
   @override
-  String get mansouSaveFailed => 'Could not save the Mansou server. Please retry.';
+  String get mansouSaveFailed =>
+      'Could not save the Mansou server. Please retry.';
 
   @override
-  String get credentialStorageUnavailable => 'System credential storage could not be accessed. Please retry.';
+  String get credentialStorageUnavailable =>
+      'System credential storage could not be accessed. Please retry.';
 
   @override
-  String get readingPositionUnavailable => 'The saved reading position could not be restored. This chapter is shown from the beginning. Continuing will save a new position.';
+  String get readingPositionUnavailable =>
+      'The saved reading position could not be restored. This chapter is shown from the beginning. Continuing will save a new position.';
 
   @override
-  String get comicReadingPositionUnavailable => 'The saved page could not be uniquely located. The beginning is shown. Continuing will save a new position.';
+  String get comicReadingPositionUnavailable =>
+      'The saved page could not be uniquely located. The beginning is shown. Continuing will save a new position.';
 
   @override
   String get searchInBook => 'Search in book';
@@ -1399,7 +1455,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookmarkWriteFailed => 'Could not update bookmarks. Please retry.';
 
   @override
-  String get bookmarkPositionUnavailable => 'Wait until the current reading position is available.';
+  String get bookmarkPositionUnavailable =>
+      'Wait until the current reading position is available.';
 
   @override
   String get footnote => 'Footnote';
@@ -1414,7 +1471,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openFootnoteTarget => 'Open link';
 
   @override
-  String get readingLinkUnavailable => 'This link could not be resolved. Your reading position has been kept.';
+  String get readingLinkUnavailable =>
+      'This link could not be resolved. Your reading position has been kept.';
 
   @override
   String get annotations => 'Annotations';
@@ -1432,10 +1490,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAnnotations => 'No annotations yet';
 
   @override
-  String get annotationsLoadFailed => 'Could not load annotations. Tap to retry.';
+  String get annotationsLoadFailed =>
+      'Could not load annotations. Tap to retry.';
 
   @override
-  String get annotationWriteFailed => 'Could not save the annotation. Please retry.';
+  String get annotationWriteFailed =>
+      'Could not save the annotation. Please retry.';
 
   @override
   String get pairedNavigationEnable => 'Link reading positions';
@@ -1444,7 +1504,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairedNavigationDisable => 'Unlink reading positions';
 
   @override
-  String get pairedNavigationFailed => 'Unable to follow the other book. Try linking again.';
+  String get pairedNavigationFailed =>
+      'Unable to follow the other book. Try linking again.';
 
   @override
   String get pdfSelectText => 'Select text';
@@ -1453,7 +1514,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdfFinishSelection => 'Finish selecting text';
 
   @override
-  String get selectionPositionUnavailable => 'This selection cannot be mapped to a stable text range.';
+  String get selectionPositionUnavailable =>
+      'This selection cannot be mapped to a stable text range.';
 
   @override
   String get highlightYellow => 'Yellow';
@@ -1477,7 +1539,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get annotationsExported => 'Annotations exported';
 
   @override
-  String get annotationExportFailed => 'Could not export annotations. Please retry.';
+  String get annotationExportFailed =>
+      'Could not export annotations. Please retry.';
 
   @override
   String get allAnnotationColors => 'All colors';
@@ -1507,7 +1570,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerFontImport => 'Import TTF / OTF';
 
   @override
-  String get readerFontImportFailed => 'Font import failed. Choose a valid TTF or OTF file up to 40 MiB and retry.';
+  String get readerFontImportFailed =>
+      'Font import failed. Choose a valid TTF or OTF file up to 40 MiB and retry.';
 
   @override
   String get readerFontsRetry => 'Could not load fonts. Tap to retry.';
@@ -1516,19 +1580,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerFontUnavailable => 'Unavailable';
 
   @override
-  String get readerFontFallbackNotice => 'The selected font is unavailable. System fallback is being used.';
+  String get readerFontFallbackNotice =>
+      'The selected font is unavailable. System fallback is being used.';
 
   @override
-  String get readerPreferencesRetry => 'Could not load reading preferences. Tap to retry.';
+  String get readerPreferencesRetry =>
+      'Could not load reading preferences. Tap to retry.';
 
   @override
   String get readerBookOnly => 'Settings for this book only';
 
   @override
-  String get readerBookOverrideHint => 'This book uses independent settings. Turn off to restore current global defaults.';
+  String get readerBookOverrideHint =>
+      'This book uses independent settings. Turn off to restore current global defaults.';
 
   @override
-  String get readerGlobalHint => 'Changes update the global defaults for books using inherited settings.';
+  String get readerGlobalHint =>
+      'Changes update the global defaults for books using inherited settings.';
 
   @override
   String get readerParagraphSpacing => 'Paragraph spacing';
@@ -1576,13 +1644,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupRestoreTitle => 'Restore from backup';
 
   @override
-  String get backupContents => 'Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.';
+  String get backupContents =>
+      'Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.';
 
   @override
   String get backupIncludeBooks => 'Include available local book files';
 
   @override
-  String get backupMergePolicy => 'Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.';
+  String get backupMergePolicy =>
+      'Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.';
 
   @override
   String get backupExport => 'Export to a folder or system share sheet';
@@ -1609,13 +1679,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupShared => 'Backup handed to the system share sheet.';
 
   @override
-  String get backupSettingsPending => 'The library is preserved. Some settings still need recovery.';
+  String get backupSettingsPending =>
+      'The library is preserved. Some settings still need recovery.';
 
   @override
   String get backupRecoveryDone => 'Pending recovery completed.';
 
   @override
-  String get backupRelinkHint => 'Books without packaged files retain source hints. Relink them using Repair in the library.';
+  String get backupRelinkHint =>
+      'Books without packaged files retain source hints. Relink them using Repair in the library.';
 
   @override
   String backupFailed(String error) {
@@ -1628,7 +1700,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String backupPreview(int books, int bookmarks, int notes, int files, int missing) {
+  String backupPreview(
+    int books,
+    int bookmarks,
+    int notes,
+    int files,
+    int missing,
+  ) {
     return '$books books · $bookmarks bookmarks · $notes annotations\n$files packaged files · $missing unpackaged or unavailable files';
   }
 
@@ -1639,7 +1717,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerAutoScroll => 'Auto scroll';
 
   @override
-  String get readerAutoScrollHint => 'Available in continuous scroll mode. Manual input, panels and backgrounding pause scrolling. Start again to resume. Comics pause at the end of the current chapter.';
+  String get readerAutoScrollHint =>
+      'Available in continuous scroll mode. Manual input, panels and backgrounding pause scrolling. Start again to resume. Comics pause at the end of the current chapter.';
 
   @override
   String get readerRuler => 'Reading ruler';
@@ -1654,10 +1733,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerPauseScroll => 'Pause scrolling';
 
   @override
-  String get readerAutoScrollFailed => 'Scrolling failed. Start again to retry.';
+  String get readerAutoScrollFailed =>
+      'Scrolling failed. Start again to retry.';
 
   @override
-  String get readerAssistanceSaveFailed => 'Could not save assistance settings. Try again.';
+  String get readerAssistanceSaveFailed =>
+      'Could not save assistance settings. Try again.';
 
   @override
   String get readerGuidePosition => 'Guide position';
@@ -1672,19 +1753,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerVolumeKeys => 'Volume keys to turn pages';
 
   @override
-  String get readerVolumeKeysHint => 'Volume up goes back, volume down goes forward. One page per press.';
+  String get readerVolumeKeysHint =>
+      'Volume up goes back, volume down goes forward. One page per press.';
 
   @override
-  String get readerVolumeKeysFailed => 'Unable to configure volume keys. Turn this setting off and on to retry.';
+  String get readerVolumeKeysFailed =>
+      'Unable to configure volume keys. Turn this setting off and on to retry.';
 
   @override
-  String get readerInputHint => 'Select an action and press a key or chord. Text fields and panels retain their own keys. Some device keys are handled by the operating system.';
+  String get readerInputHint =>
+      'Select an action and press a key or chord. Text fields and panels retain their own keys. Some device keys are handled by the operating system.';
 
   @override
   String get readerPressShortcut => 'Press a key or chord. Escape cancels.';
 
   @override
-  String get readerShortcutConflict => 'This key is assigned to another reading action. Choose another key.';
+  String get readerShortcutConflict =>
+      'This key is assigned to another reading action. Choose another key.';
 
   @override
   String get readerShortcutDisabled => 'Disabled';
@@ -1723,10 +1808,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingStatsSavePending => 'Statistics pending';
 
   @override
-  String get readingStatsOperationFailed => 'Statistics operation failed. Try again.';
+  String get readingStatsOperationFailed =>
+      'Statistics operation failed. Try again.';
 
   @override
-  String get readingStatsPolicy => 'Reading input resumes timing. Idle timeout, backgrounding and panels pause it. Resume manual pauses explicitly. Page visits count after 3 seconds, including rereading. Text pages depend on layout.';
+  String get readingStatsPolicy =>
+      'Reading input resumes timing. Idle timeout, backgrounding and panels pause it. Resume manual pauses explicitly. Page visits count after 3 seconds, including rereading. Text pages depend on layout.';
 
   @override
   String get readingIdleTimeout => 'Idle timeout';
@@ -1747,7 +1834,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get readingEstimateUnavailable => 'Remaining-time estimate needs at least 3 qualified page visits.';
+  String get readingEstimateUnavailable =>
+      'Remaining-time estimate needs at least 3 qualified page visits.';
 
   @override
   String get readingStatsEmpty => 'No reading records yet.';
@@ -1756,7 +1844,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingStatsClear => 'Clear all statistics';
 
   @override
-  String get readingStatsClearConfirm => 'Clear reading statistics and history for all books. Active sessions restart from zero.';
+  String get readingStatsClearConfirm =>
+      'Clear reading statistics and history for all books. Active sessions restart from zero.';
 
   @override
   String get readingStatsUnavailable => 'Statistics unavailable';
@@ -1774,7 +1863,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noCompanionBooks => 'No other readable books';
 
   @override
-  String get sharedImportRetained => 'Shared files remain in the import queue. Retry now or reopen the app.';
+  String get sharedImportRetained =>
+      'Shared files remain in the import queue. Retry now or reopen the app.';
 
   @override
   String get urlImportTitle => 'Import from URL';
@@ -1789,7 +1879,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get urlImportDownloading => 'Downloading…';
 
   @override
-  String get urlImportWebDocument => 'Markdown documents require their resources. Import the document folder.';
+  String get urlImportWebDocument =>
+      'Markdown documents require their resources. Import the document folder.';
 
   @override
   String get readerFormulaUnavailable => 'Formula unavailable';
@@ -1807,13 +1898,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerDirectionRtl => 'Right to left';
 
   @override
-  String get readerFixedLayoutNotice => 'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.';
+  String get readerFixedLayoutNotice =>
+      'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.';
 
   @override
-  String get readerVerticalLayoutNotice => 'This chapter declares vertical writing. It is currently displayed horizontally, with a different column order.';
+  String get readerVerticalLayoutNotice =>
+      'This chapter declares vertical writing. It is currently displayed horizontally, with a different column order.';
 
   @override
-  String get readerFixedAndVerticalLayoutNotice => 'This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change.';
+  String get readerFixedAndVerticalLayoutNotice =>
+      'This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change.';
 
   @override
   String get audioPlaying => 'Playing';
@@ -1849,16 +1943,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioImport => 'Import audio files';
 
   @override
-  String get audioPairingHint => 'Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.';
+  String get audioPairingHint =>
+      'Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.';
 
   @override
   String get audioEmpty => 'No audio tracks paired with this book.';
 
   @override
-  String get audioFailed => 'Audio unavailable. Retry playback or import the original file again.';
+  String get audioFailed =>
+      'Audio unavailable. Retry playback or import the original file again.';
 
   @override
   String get audioRestart => 'Play from the beginning';
+
+  @override
+  String get audioStartOnly => 'Play from beginning only';
+
+  @override
+  String get audioStartOnlyHint =>
+      'This file cannot seek or resume after reopening. Playback starts from the beginning; your saved progress will not move backwards.';
 
   @override
   String get speechTitle => 'Read aloud';
@@ -1891,7 +1994,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speechAddQueue => 'Add book to queue';
 
   @override
-  String get speechErrorHint => 'Check installed offline voices and book files, then retry.';
+  String get speechErrorHint =>
+      'Check installed offline voices and book files, then retry.';
 
   @override
   String get speechPrevious => 'Previous passage';
@@ -1918,7 +2022,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wifiTransferTitle => 'Wi-Fi transfer';
 
   @override
-  String get wifiTransferHelp => 'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each.';
+  String get wifiTransferHelp =>
+      'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each.';
 
   @override
   String get wifiCopyAddress => 'Copy address';
@@ -1927,19 +2032,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wifiConnectionCode => 'Connection code';
 
   @override
-  String get wifiTransferRunning => 'Receiving is enabled. On mobile, keep Fbooks in the foreground. Close this window to continue importing.';
+  String get wifiTransferRunning =>
+      'Receiving is enabled. On mobile, keep Fbooks in the foreground. Close this window to continue importing.';
 
   @override
-  String get wifiNoAddress => 'No local IPv4 address found. Connect to Wi-Fi and retry.';
+  String get wifiNoAddress =>
+      'No local IPv4 address found. Connect to Wi-Fi and retry.';
 
   @override
   String get wifiNetworkAddress => 'Network address';
 
   @override
-  String get wifiQueueHelp => 'Uploaded files are retained until import succeeds. Close this window to import or retry failed files.';
+  String get wifiQueueHelp =>
+      'Uploaded files are retained until import succeeds. Close this window to import or retry failed files.';
 
   @override
-  String get wifiTransferError => 'Transfer failed. Check the local network and available storage, then retry.';
+  String get wifiTransferError =>
+      'Transfer failed. Check the local network and available storage, then retry.';
 
   @override
   String get wifiStopTransfer => 'Stop receiving';
@@ -1977,19 +2086,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audiobookshelfApiToken => 'API Token';
 
   @override
-  String get audiobookshelfTokenHelp => 'Enter an Audiobookshelf API token. Download permission follows the server account.';
+  String get audiobookshelfTokenHelp =>
+      'Enter an Audiobookshelf API token. Download permission follows the server account.';
 
   @override
   String get audiobookshelfLibraries => 'Audiobook libraries';
 
   @override
-  String get audiobookshelfSaveFailed => 'Could not save the Audiobookshelf server. Retry to continue.';
+  String get audiobookshelfSaveFailed =>
+      'Could not save the Audiobookshelf server. Retry to continue.';
 
   @override
   String get audiobookshelfTokenRequired => 'Enter an API token.';
 
   @override
-  String get audiobookshelfDuplicateServer => 'This Audiobookshelf server is already configured.';
+  String get audiobookshelfDuplicateServer =>
+      'This Audiobookshelf server is already configured.';
 
   @override
   String get metadataEdit => 'Edit book metadata';
@@ -2043,10 +2155,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get metadataInvalidDate => 'Enter a valid date as YYYY-MM-DD.';
 
   @override
-  String get metadataSaveFailed => 'Unable to save. Your edits are retained; please retry.';
+  String get metadataSaveFailed =>
+      'Unable to save. Your edits are retained; please retry.';
 
   @override
-  String get metadataConflict => 'This book was edited elsewhere. Reopen the editor to load the latest changes.';
+  String get metadataConflict =>
+      'This book was edited elsewhere. Reopen the editor to load the latest changes.';
 
   @override
   String get metadataMissing => 'This book is no longer in the library.';
@@ -2055,7 +2169,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortRating => 'Rating';
 
   @override
-  String get metadataOverrideHint => 'Your edits are kept when source metadata is refreshed. Use the reset icon to follow the source again.';
+  String get metadataOverrideHint =>
+      'Your edits are kept when source metadata is refreshed. Use the reset icon to follow the source again.';
 
   @override
   String get publicationShareFile => 'Share book file';
@@ -2079,7 +2194,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publicationFileBusy => 'Preparing file…';
 
   @override
-  String get publicationFileFailed => 'Unable to complete the file action. Check that the local file is available, then retry.';
+  String get publicationFileFailed =>
+      'Unable to complete the file action. Check that the local file is available, then retry.';
 
   @override
   String get publicationCopySaved => 'Copy exported.';
@@ -2103,19 +2219,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importImageFolder => 'Import image folder';
 
   @override
-  String get imageFolderDescription => 'Copy supported images into a comic book. The source folder is kept unchanged.';
+  String get imageFolderDescription =>
+      'Copy supported images into a comic book. The source folder is kept unchanged.';
 
   @override
-  String get collectionMembershipLoadFailed => 'Collection membership could not be loaded. Retry before changing it.';
+  String get collectionMembershipLoadFailed =>
+      'Collection membership could not be loaded. Retry before changing it.';
 
   @override
-  String get collectionMembershipSaveFailed => 'Unable to update this collection. No changes were saved. Retry.';
+  String get collectionMembershipSaveFailed =>
+      'Unable to update this collection. No changes were saved. Retry.';
 
   @override
-  String get browseSourceChanged => 'The source configuration changed. Open the source again to continue.';
+  String get browseSourceChanged =>
+      'The source configuration changed. Open the source again to continue.';
 
   @override
-  String get browseNoSources => 'Add an OPDS or Audiobookshelf source to browse its library.';
+  String get browseNoSources =>
+      'Add an OPDS or Audiobookshelf source to browse its library.';
 
   @override
   String get importLocalFiles => 'Local files';
@@ -2190,7 +2311,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mansouQualityIsolated => 'Quality cooldown';
 
   @override
-  String get mansouSearchSelectionUnavailable => 'Some selected server sources are no longer available. Review your search scope.';
+  String get mansouSearchSelectionUnavailable =>
+      'Some selected server sources are no longer available. Review your search scope.';
 
   @override
   String get mansouNoSources => 'No matching sources';

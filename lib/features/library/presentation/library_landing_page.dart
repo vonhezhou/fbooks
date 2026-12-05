@@ -265,33 +265,35 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
               : compactPage;
         }
         return Scaffold(
-          body: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              sidebar,
-              Expanded(
-                child: Column(
-                  children: [
-                    if (collectionAppBar != null)
-                      SizedBox(
-                        height: collectionAppBar.preferredSize.height,
-                        child: collectionAppBar,
-                      )
-                    else if (_section != _AppSection.library)
-                      DesktopWindowCaption(
-                        showControls: !sidebarOwnsWindowControls,
+          body: SafeArea(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                sidebar,
+                Expanded(
+                  child: Column(
+                    children: [
+                      if (collectionAppBar != null)
+                        SizedBox(
+                          height: collectionAppBar.preferredSize.height,
+                          child: collectionAppBar,
+                        )
+                      else if (_section != _AppSection.library)
+                        DesktopWindowCaption(
+                          showControls: !sidebarOwnsWindowControls,
+                        ),
+                      Expanded(
+                        child: Material(
+                          key: const Key('primary-content-surface'),
+                          color: colorScheme.surface,
+                          child: body,
+                        ),
                       ),
-                    Expanded(
-                      child: Material(
-                        key: const Key('primary-content-surface'),
-                        color: colorScheme.surface,
-                        child: body,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },

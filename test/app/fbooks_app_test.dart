@@ -392,6 +392,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            pendingBackupRestoresProvider.overrideWith(
+              (ref) => Stream.value(0),
+            ),
             mediaOverlayPlaybackProvider.overrideWith(
               (ref) => Stream.value(const MediaOverlayPlayback()),
             ),
@@ -809,6 +812,61 @@ void main() {
     expect(find.byTooltip('Add books'), findsOneWidget);
   });
 
+  testWidgets('wide mobile import action avoids system touch regions', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await _setWindowSize(tester, const Size(1280, 800));
+    tester.view.padding = const FakeViewPadding(
+      top: 42,
+      bottom: 24,
+      left: 12,
+      right: 8,
+    );
+    tester.view.viewPadding = tester.view.padding;
+    addTearDown(tester.view.resetPadding);
+    addTearDown(tester.view.resetViewPadding);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          memoryWifiTransferOverride,
+          pendingBackupRestoresProvider.overrideWith((ref) => Stream.value(0)),
+          speechPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const SpeechPlayback()),
+          ),
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
+          publicationRepositoryProvider.overrideWithValue(
+            _EmptyPublicationRepository(),
+          ),
+          bookCollectionRepositoryProvider.overrideWithValue(
+            _EmptyBookCollectionRepository(),
+          ),
+          appSettingsRepositoryProvider.overrideWithValue(
+            _FixedAppSettingsRepository(
+              const AppSettings(locale: Locale('en')),
+            ),
+          ),
+        ],
+        child: const FbooksApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final action = find.byTooltip('Add books');
+    final bounds = tester.getRect(action);
+    expect(bounds.top, greaterThanOrEqualTo(42));
+    expect(bounds.right, lessThanOrEqualTo(1280 - 8));
+    await tester.tap(action);
+    await tester.pumpAndSettle();
+    expect(find.text('Local files'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('keeps library actions beside window controls across widths', (
     tester,
   ) async {
@@ -1029,6 +1087,7 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          pendingBackupRestoresProvider.overrideWith((ref) => Stream.value(0)),
           mediaOverlayPlaybackProvider.overrideWith(
             (ref) => Stream.value(const MediaOverlayPlayback()),
           ),
@@ -1082,6 +1141,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            pendingBackupRestoresProvider.overrideWith(
+              (ref) => Stream.value(0),
+            ),
             mediaOverlayPlaybackProvider.overrideWith(
               (ref) => Stream.value(const MediaOverlayPlayback()),
             ),
@@ -1163,6 +1225,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            pendingBackupRestoresProvider.overrideWith(
+              (ref) => Stream.value(0),
+            ),
             mediaOverlayPlaybackProvider.overrideWith(
               (ref) => Stream.value(const MediaOverlayPlayback()),
             ),
@@ -1219,6 +1284,7 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          pendingBackupRestoresProvider.overrideWith((ref) => Stream.value(0)),
           mediaOverlayPlaybackProvider.overrideWith(
             (ref) => Stream.value(const MediaOverlayPlayback()),
           ),

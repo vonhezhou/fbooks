@@ -548,6 +548,7 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
                               right: 0,
                               top: center - 12,
                               child: Semantics(
+                                container: true,
                                 label: AppLocalizations.of(context).readerRuler,
                                 slider: true,
                                 value: '${(value.position * 100).round()}%',

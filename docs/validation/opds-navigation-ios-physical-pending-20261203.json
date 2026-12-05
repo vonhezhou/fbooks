@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-03",
+  "status": "physical_navigation_search_not_executed_UI_automation_initialization_failed",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-navigation-physical-20261203",
+  "scope": "用户解锁后接续iPhone12真实OPDS目录型搜索与冷认证；独立身份，不使用XR。",
+  "verificationPlan": {
+    "unit": "产品逻辑无修改，复用导航搜索/失败保留等已有测试与公共509项匹配的5469基线，不重跑全量。",
+    "realNative": "目标为一次配置、目录型搜索/打开、冷启动认证；不重复下载已有验收EPUB，不遍历网络故障分支。",
+    "errorContract": "已有真实无效密钥401契约见opds-url-credentials-security-20261203.json，本轮不重复。"
+  },
+  "preflight": {
+    "http": 200,
+    "bytes": 3147,
+    "elapsedSeconds": 0.030416458999999993,
+    "atomFeed": true
+  },
+  "artifact": {
+    "formalMain": true,
+    "release": true,
+    "bundle": "com.github.vonhezhou.fbooks.opdsSearchPhysical20261203",
+    "productInputsMatched": 548,
+    "commonLibVendorMatching5469Baseline": 509,
+    "localSignedFilesMatched": 160,
+    "installedBundleBytesIndependentlyCompared": false,
+    "privateDriver": "复用已编译输入脱敏WDA；展开原TestRoot，新结果目录。计划输入期间不截图。",
+    "privateDriverBundle": "com.github.vonhezhou.acceptance.fbooks.opds.uitests.xctrunner",
+    "ownProductAndDriverAbsentBeforeInstall": true
+  },
+  "failure": {
+    "testName": "WebDriverAgentRunner-Runner (7496) encountered an error",
+    "failureText": "The test runner failed to initialize for UI testing. (Underlying Error: Timed out while enabling automation mode.)",
+    "xcodebuildExitCode": 65,
+    "xcodeReportedElapsedSeconds": 62.928,
+    "xcresultTotalTests": 1,
+    "xcresultFailedTests": 1,
+    "classification": "系统/原生测试驱动初始化边界失败，具体原因未定；应用搜索路径未执行，不归因于本次产品改动或已确认的UI自动化开关关闭。",
+    "readinessObserver": "原30秒就绪观察最终RemoteDisconnected，未创建session；未扩大截止或重新启动测试。",
+    "currentReadOnlyDeviceState": {
+      "passcodeRequired": false,
+      "developerModeStatus": "enabled",
+      "ddiServicesAvailable": true,
+      "osVersionNumber": "27.2.1"
+    },
+    "settingsQuestionPending": "已请求用户确认设置→开发者→启用UI自动化，或告知没有该选项；不重复要求解锁或持续盯屏。"
+  },
+  "notExecuted": {
+    "sessionCreated": false,
+    "productLaunchRequested": false,
+    "nativeUIInteractions": false,
+    "privateURLTyped": false,
+    "searchQuerySubmitted": false,
+    "directoryOpened": false,
+    "coldAuthenticationVerified": false,
+    "businessDatabaseCreated": false
+  },
+  "retainedToolObservationFailures": [
+    {
+      "tool": "xcresulttool summary",
+      "classification": "解码缓存写入权限",
+      "detail": "首次因TestReport缓存目录权限失败；授权读取同一已终止结果成功，未重跑测试。"
+    },
+    {
+      "tool": "报告生成heredoc",
+      "classification": "量具编码错误",
+      "detail": "首次stdin源码Non-UTF-8错误，未创建报告；改为明确UTF-8的本地脚本生成，不改变测试结果。"
+    },
+    {
+      "tool": "终态ps只读核对",
+      "classification": "沙盒限制",
+      "detail": "普通沙盒拒绝执行ps；授权环境核对同一已退出USB进程不存在，不重启或重发停止。"
+    }
+  ],
+  "cleanup": {
+    "driverTerminalExitCode": 65,
+    "ownRunnerAndProductProcessesAbsent": true,
+    "testPackageAndOwnedRunnerUninstalled": true,
+    "originalFbooksAppMetadataExact": true,
+    "originalFbooksAppCount": 6,
+    "voiceOver18ptPackageRetained": true,
+    "businessDatabaseCreated": false,
+    "sandboxFilesScanned": [
+      {
+        "path": "Library/SplashBoard/Snapshots/com.github.vonhezhou.fbooks.opdsSearchPhysical20261203 - {DEFAULT GROUP}/3A6A97E7-5B50-4FF9-9789-0BA677034D3B@3x.ktx",
+        "bytes": 3293208,
+        "sha256": "ff9f7e1fcfe95dd358883500fa031e6852ed0eb928a822cbff72b0587cabf58a"
+      },
+      {
+        "path": "Library/SplashBoard/Snapshots/com.github.vonhezhou.fbooks.opdsSearchPhysical20261203 - {DEFAULT GROUP}/BFB0E395-6391-49CF-BC8F-B9D6EB55FB70@3x.ktx",
+        "bytes": 3293208,
+        "sha256": "ff9f7e1fcfe95dd358883500fa031e6852ed0eb928a822cbff72b0587cabf58a"
+      },
+      {
+        "path": "Library/SplashBoard/Snapshots/com.github.vonhezhou.fbooks.opdsSearchPhysical20261203 - {DEFAULT GROUP}/9746226F-FC3D-4E01-B593-AA8C800EE777@3x.ktx",
+        "bytes": 3293208,
+        "sha256": "68ce6f855448d280ce1c47fcb0739df12bc393b2e1a5bf6f36cd39aae2f2bfd1"
+      },
+      {
+        "path": "Library/SplashBoard/Snapshots/com.github.vonhezhou.fbooks.opdsSearchPhysical20261203 - {DEFAULT GROUP}/EFC62990-0235-47B8-9FF6-44ED45FD1301@3x.ktx",
+        "bytes": 3293208,
+        "sha256": "68ce6f855448d280ce1c47fcb0739df12bc393b2e1a5bf6f36cd39aae2f2bfd1"
+      }
+    ],
+    "USBTerminationRequested": 91753,
+    "productInputsMatched": 548,
+    "localSignedFilesMatched": 160,
+    "originalUserLibraryBytesRead": false,
+    "XRUsed": false,
+    "AndroidInstallRetried": false,
+    "USBExitCode": 0,
+    "VoiceOverOrDriverSettingsChanged": false,
+    "originalPrivateLibraryBytesCompared": false
+  },
+  "privacy": "真实URL仅在本机进程内存读取，只有HTTP预检发往既定服务，未向设备输入。WDA stdout过滤私有地址/密钥，未截图。Xcode自行生成的本地诊断包保留仓库外，未将其内容复制入报告。",
+  "validation": {
+    "productCodeChanged": false,
+    "testsRerun": false,
+    "newScreenshotsTaken": false,
+    "UIValidation": "not_executed",
+    "commitOrPushPerformed": false
+  },
+  "remaining": "iPhone目录型搜索与冷认证未验收；既有模拟器结果不替代手机真机。待UI自动化前置明确后接续，不能用解锁或HTTP200视作UI通过。",
+  "documentationAndSkillAssessment": "补充失败分类、未执行范围和清理证据，更新清单/路线图；既有驱动超时与不重放规则足够，不新增技能。",
+  "evidence": [
+    {
+      "path": "00-private-preflight-safe.json",
+      "bytes": 96,
+      "sha256": "2f6a0c325e17f27a4ed06e024ee072a30ce1aa0dab06dbd9a8a144d5a086ee82"
+    },
+    {
+      "path": "01-apps-before.json",
+      "bytes": 6106,
+      "sha256": "0a740c88348d33e0e74b098a184bfdc6832b8a8eea0c0cc5dbd6af3b9235cdec"
+    },
+    {
+      "path": "01-lock.json",
+      "bytes": 627,
+      "sha256": "96faf3156bfafd51b9676d9396554e72036ae102d4d25cf0cc394961e417fe72"
+    },
+    {
+      "path": "02-product-install.json",
+      "bytes": 1105,
+      "sha256": "09c4d93715e0d578bf9f3f590a5c87d1adb301735e8f803b7386250a45907970"
+    },
+    {
+      "path": "signed-manifest.json",
+      "bytes": 23688,
+      "sha256": "d078914f1650b8057b732bb1ad8ef23c0fbe7f6e5f384a652d15bdaa6fba93c4"
+    },
+    {
+      "path": "inputs.json",
+      "bytes": 69067,
+      "sha256": "72c970cf65d6ada110a095f401082a745ac2ff3339cd3413502d4b9c76ab2aaf"
+    },
+    {
+      "path": "wda-command.json",
+      "bytes": 285,
+      "sha256": "e6e013060581f7fd9d1f4798233485c99e2c59eac04c7cdb5b4a998dcac6d978"
+    },
+    {
+      "path": "private-driver.xctestrun",
+      "bytes": 4425,
+      "sha256": "b99efec339f07be20647145b232ce5a2beb80709b40aedd51b52b8b089a81a41"
+    },
+    {
+      "path": "wda-safe.log",
+      "bytes": 3457,
+      "sha256": "3406b95f3bc4e0fc550b44035603e5320f6a405ad6dfbe23e7c22f10d9dcb9ad"
+    },
+    {
+      "path": "wda-exit.json",
+      "bytes": 16,
+      "sha256": "1737ec804488fc748b83570260f647b72b611b1594727d101ab184900beeddd7"
+    },
+    {
+      "path": "04-post-failure-lock.json",
+      "bytes": 640,
+      "sha256": "e8a0520bdba6efadbbaf5834b194ac152233287a13619d86ed878df0d72c145c"
+    },
+    {
+      "path": "04-post-failure-processes.json",
+      "bytes": 67840,
+      "sha256": "5c84f46e4edcdd9825ed328cf3624c3dce9f48d81bf22d2fb09dd63f95b3ea0c"
+    },
+    {
+      "path": "05-test-summary.json",
+      "bytes": 1393,
+      "sha256": "87489c81fc1c0ba2c1808a2495f7310242ff0464f3a8df087baf3197135295fb"
+    },
+    {
+      "path": "05-device-details.json",
+      "bytes": 15385,
+      "sha256": "dc40cb5ded8fe3bfaa4d765e70e7f0a80b9929ee8f958b93d74e579b46f1d1ec"
+    },
+    {
+      "path": "07-pre-cleanup-processes.json",
+      "bytes": 67839,
+      "sha256": "dd86c2bec2b44323a342b3ea8ea9ceda97a9c507071c179fceeea819881e6693"
+    },
+    {
+      "path": "09-after-apps.json",
+      "bytes": 6105,
+      "sha256": "700733de32570167a2ebf4c67d2cd02b97313f0712960c4c314e0aaf6db3352a"
+    },
+    {
+      "path": "10-USB-terminal-observed.json",
+      "bytes": 85,
+      "sha256": "970f3c530a25fff846473b4348a1c9c73437d7e491e5846bcfe0937e06d4365a"
+    },
+    {
+      "path": "cleanup-result.json",
+      "bytes": 1639,
+      "sha256": "5ab827ef4ba9a08be0fa1443c5e879a1fbbd55e60c39180c9e01ddcaefc61dc1"
+    },
+    {
+      "path": "native.py",
+      "bytes": 3552,
+      "sha256": "628cb652b6aaf9a9f3a170955eafbdb39059fe1bd539678984819df72d0be4e6"
+    },
+    {
+      "path": "start-wda.py",
+      "bytes": 653,
+      "sha256": "2909991f1197d95812d9f72d77e4a4278d67ecce9f7cfc000cd25f4a7a235e28"
+    },
+    {
+      "path": "start-session.py",
+      "bytes": 830,
+      "sha256": "5d4e3389e11664f8a163b9256d8d85e33c9adb6efbb07fa7134f36ce3e1f48dc"
+    },
+    {
+      "path": "cleanup.py",
+      "bytes": 2605,
+      "sha256": "2d742dcfde1eafb8583ce8d31e70876353704f23f8c167856d24084c132e8933"
+    },
+    {
+      "path": "write-report.py",
+      "bytes": 5673,
+      "sha256": "fb7418c652452a7c44bcc5d9de8cb84d37903ab5ae1c699b5473d36b906908d1"
+    }
+  ]
+}

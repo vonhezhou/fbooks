@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-02",
+  "status": "android_physical_unlocked_but_owned_audio_acceptance_install_rejected_awaiting_usb_install_permission",
+  "evidenceRoot": "/private/tmp/fbooks-audio-start-only-android-physical-20261202",
+  "scope": "恢复目标后真实Android23117RK66C/Android16已亮屏解锁，尝试已有独立后端契约包。系统安装拒绝；后端与正式UI、播放、SQLite旧进度及冷恢复均未执行。",
+  "device": {
+    "serial": "c7a3d160",
+    "physical": true,
+    "props": {
+      "ro.product.model": "23117RK66C",
+      "ro.product.cpu.abilist": "arm64-v8a",
+      "ro.build.version.release": "16",
+      "ro.build.version.sdk": "36"
+    },
+    "displaySize": "Physical size: 1440x3200\nOverride size: 1080x2400\n",
+    "displayDensity": "Physical density: 560\nOverride density: 420\n",
+    "userRotation": "1\n",
+    "autoRotation": "1\n"
+  },
+  "verificationPlan": {
+    "unit": "无产品变化，沿用规则回归，不新增镜像单测或重复全量",
+    "realContractPlanned": "Media3/SQLite有效与截断文件恢复、实际从零播放/禁seek/旧7秒保护；再换正式main包实际UI及冷恢复",
+    "executed": "APK SHA/ABI/实际内嵌样本及设备前置核对；单次安装由OS拒绝",
+    "notExecuted": "应用启动、播放/暂停/seek、正式Files导入、真实声音、系统媒体及冷恢复"
+  },
+  "package": {
+    "apks": [
+      {
+        "path": "/private/tmp/fbooks-audio-start-only-20261202/audio-start-only-contract.apk",
+        "sha256": "015c1bb3ceab135f8471847931cfcf4d423971a718a1a0bc625c609ec307c9ba",
+        "bytes": 133194842
+      },
+      {
+        "path": "/private/tmp/fbooks-audio-start-only-20261202/formal-main.apk",
+        "sha256": "dc796b205b9c4bce0b8f907b7d3ae311a85e765f76ec8abd946749a8547decc1",
+        "bytes": 183636705
+      }
+    ],
+    "frozenBaseline": 5412,
+    "sourceManifest": "/private/tmp/fbooks-audio-start-only-20261202/product-inputs-final.json",
+    "sourceInputCount": 501,
+    "differencesFromCurrentAtEntry": [
+      {
+        "path": "lib/data/audio/mp4_audio_chapter_reader.dart",
+        "builtSHA": "2f7373f69cbac74fdea0dd8375ab9cbfa194b858dd6cac79d0a1c14198bc4b16",
+        "currentSHA": "754f6e965ac9c0a4871e0d3e292900f3ce2604feb5993bc4be4fda1f68547fd1"
+      },
+      {
+        "path": "lib/features/settings/presentation/backup_settings.dart",
+        "builtSHA": "70fc188d79101233ac1f70b37aa61265f095901dc66ecb04081f4c12f6ef644a",
+        "currentSHA": "564b5dd284c45cfa12eb68190a936247512009938504013b6e2173a4ae094c4b"
+      },
+      {
+        "path": "lib/l10n/app_localizations.dart",
+        "builtSHA": "0bf0f0cf1e443d9ac7b6f4b07c5e833d95d3898224f95eb4b9ed24cbf1816a6a",
+        "currentSHA": "f61cb0e378a3aa214c7e35c225681bce3ecbafb36e0148de6e73d07dc7ca5a1d"
+      },
+      {
+        "path": "lib/l10n/app_localizations_en.dart",
+        "builtSHA": "c13d3fc7ea5e2ae89ecf4d55fa9b03bd868fc1718dc67e509636deebd71bb3e9",
+        "currentSHA": "35dd1b6e8984378af86d54d9b5535b21a3c7458d3de2f5fdc3fab8174ee5b55f"
+      },
+      {
+        "path": "lib/l10n/app_localizations_zh.dart",
+        "builtSHA": "88943c1c3914248c2bed85dccfa6e3a3d9a17e78b98aa621ebf003b68556a0ba",
+        "currentSHA": "3038e6a29d5bfa3d7ccbdf3f987d9f82f8f963a676992ee456f2ecd1a16e5874"
+      }
+    ],
+    "currentProductChangedByThisTurn": false,
+    "scope": "固定ftyp首盒无sidx碎片样本及旧7秒进度；后续前置填充盒修复/新备份UI不由本轮包验收"
+  },
+  "compatibility": [
+    {
+      "path": "/private/tmp/fbooks-audio-start-only-20261202/audio-start-only-contract.apk",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "embeddedFragmentedFixture": true,
+      "fixtureBytes": 54693,
+      "fixtureSHA256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+      "fixtureStartsWithFtyp": true
+    },
+    {
+      "path": "/private/tmp/fbooks-audio-start-only-20261202/formal-main.apk",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "embeddedFragmentedFixture": true,
+      "fixtureBytes": 54693,
+      "fixtureSHA256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+      "fixtureStartsWithFtyp": true
+    }
+  ],
+  "failure": {
+    "classification": "设备系统安装许可/环境",
+    "exact": {
+      "exit": 1,
+      "stdout": "Performing Streamed Install\n",
+      "stderr": "adb: failed to install /private/tmp/fbooks-audio-start-only-20261202/audio-start-only-contract.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]\n\n"
+    },
+    "humanCancellationConfirmed": false,
+    "qualification": "Install canceled by user是Android原始错误，不能据此推断用户亲自取消或Fbooks产品缺陷。未绕过或自动重试。"
+  },
+  "finalState": {
+    "ownedPackageAbsentByReadOnlyPmPath": true,
+    "originalFbooksPackageListUnchanged": true,
+    "originalPrivateLibraryBytesCompared": false,
+    "backendLaunchNotSent": true,
+    "testDatabaseNotCreatedByApp": true,
+    "noNewAppOrDriverProcess": true,
+    "USBForwardNotCreated": true,
+    "displayDensityRotationNotModified": true,
+    "XRNotUsed": true
+  },
+  "requiredInput": "已请求用户恢复手机USB安装许可并确认允许重试；未把解锁或目标恢复当作绕过系统拒绝的授权。",
+  "assessment": "新增安装环境失败留证，功能验收未开始，不算通过。APK与物理ABI、固定样本已核对，已有量具足够，无需新技能；保留源码差异与延期边界，未提交或推送。",
+  "evidenceHashes": {
+    "apk-compatibility.json": "2193f998b629703a9190c0304b366d0088a13ab4a0e61e865074775a54388d25",
+    "backend-install.json": "700fa2a9ac05b8c2dda182fa80a278b3d66a1bcf6024c0e3ae463088d47e001c",
+    "device.json": "15626dbb8320dbc4d5141bc92f9785fb3e421967b1c7cdfce1dcdd0e47e19e5d",
+    "native.py": "aea2796b68631737c6afe9d7952b3bf34d72ebf6914e9542126a6bb8ca0438d2",
+    "original-fbooks-packages-before.json": "d065f94b162892e1d336623e6cc5294872a0ff89bb88e755084b196b4e06af11",
+    "package-provenance.json": "cc439d1baf3e076c417775aacce1f89f2ed41f58d22f2fd7d23c310160c20402",
+    "run-backend.py": "cca662c11aedf5db96f1200cfa665c468850efb85fdb08ab66e053c7841f9897",
+    "start_only_contract.dart": "224cba5b238f438b89fd6a0813ce83308ebc97e5c750023a9b2bad0b6238462d",
+    "tap-label.py": "5bbf6f2ae98429d51275188b1067c6433f0f0487ecba07acedb183b4f3d02faa"
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-04",
+  "status": "fixed_async_cbz_preparation_and_real_contract_passed",
+  "problem": "Mansou新服务首次POST CBZ返回202并异步准备；旧客户端立即GET成品，可能收到409而导入失败。单测先红证明提前GET，同镜像真实202契约补验。",
+  "scope": "只改HttpMansouClient及6个有业务意义的回归；未修改服务器或原下载任务。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-cbz-async-20261204",
+  "implementation": {
+    "synchronous200Compatibility": true,
+    "asynchronous202": "只发一次准备POST；校验任务id/completed和唯一cbz artifact，pending/preparing每500ms只读轮询该任务，ready后才GET成品。",
+    "totalPreparationDeadlineSeconds": 300,
+    "deadlineScope": "原五分钟准备上限覆盖整个POST/元数据读取/轮询；截止会取消等待与在途请求，不延长超时。",
+    "cancellation": "本地准备等待/在途状态请求可取消，不重发准备或发送远端下载取消。",
+    "errors": "准备failed/非法或异任务元数据立即拒绝；401/404等HTTP错误原样作为安全状态错误，不重试，不回显服务器私密正文。",
+    "redirectsAndProxyPrefixPreserved": true
+  },
+  "verificationPlan": {
+    "mock": "202→pending→preparing→ready、失败/异任务/非法状态、轮询401、两种取消边界、五分钟截止；保留旧200同步导出、小说GET和导入失败恢复。",
+    "real": "同部署不可变镜像，新卷构造两页完成任务和官方存储计划；禁网/无发布端口，通过原始TCP转发运行正式HTTP客户端，一次202到成品200+不存在任务404。",
+    "notVerified": "未做新版原生UI/真机/真实上游抓取/无线网络矩阵；不把构造下载夹具算真实社区漫画。"
+  },
+  "tests": {
+    "newRegressions": 6,
+    "directHTTPAndImporterTestsPassed": 23,
+    "flutterAnalyze": "No issues found",
+    "flutterTestPassed": 5475,
+    "redFailure": "Bad state: CBZ requested before it is ready",
+    "productInputs": 548,
+    "changedProductInputsFromPrevious548": [
+      "lib/data/mansou/http_mansou_client.dart"
+    ]
+  },
+  "real": {
+    "immutableImage": "sha256:470dd6f837cb3421d1000a0658719c7b9fdd84e733f112d3023a99c23f8d843f",
+    "sameCurrentDeploymentImage": true,
+    "network": "none",
+    "serverPublishedPorts": 0,
+    "HTTPStubUsed": false,
+    "onlyNewVolumeMounted": true,
+    "fixture": "从既有EPUB测试夹具取同一PNG写为两页，仅验证归档字节与路径，不计图像顺序/视觉验收。",
+    "contract": {
+      "productionHttpMansouClient": true,
+      "realAsync202ThenStatusThenCBZ200": true,
+      "missingTask404": true,
+      "exportBytes": 121406,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/v1/downloads/552d383bbd11/cbz",
+          "status": 202
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/downloads/552d383bbd11",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/downloads/552d383bbd11/cbz",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/downloads/missing-552d383bbd11/cbz",
+          "status": 404
+        }
+      ]
+    },
+    "archive": {
+      "ZIPCRC": "ok",
+      "entries": [
+        "00001/000001.png",
+        "00001/000002.png"
+      ],
+      "bothSourceImageHashesExact": true,
+      "fixtureSHA256": "b9f1d2407bb455c015155af2d161201f113d381714fd7745ec32497cda6e02ea",
+      "archiveSHA256": "02b2ce8a5203e80cfa21768f3dd813cf90e1fb7d7cd952a52ecf66bfd32cbdb1",
+      "archiveBytes": 121406
+    }
+  },
+  "existingUserTask": {
+    "id": "5575a32d-3a0e-4fd5-9afc-cfb59e4f61d8",
+    "title": "gen:LOCK",
+    "details500": "PLUGIN_SOURCE_ERROR req-f71",
+    "artifactGET409": "DOWNLOAD_NOT_COMPLETED req-f72",
+    "originalImagesStillPresent": 23,
+    "sqliteReadOnlyPlanRows": 0,
+    "qualification": "当前真实服务打包需要DownloadPlan；老任务缺计划，不能把本次客户端202修复称为原任务已可导入。未POST原任务准备、未重跑下载或补写计划。",
+    "taskFullJSONPreservedInReadonlyProbe": true,
+    "sourceCorePreserved": true
+  },
+  "cleanup": {
+    "onlyOwnedContainerAndVolumeRemoved": true,
+    "serviceExitCode": 0,
+    "allOriginalEightContainerIdsImagesNamesStatesExact": true,
+    "sharedContainerStartTimeExact": true
+  },
+  "terminalAudit": {
+    "serviceExit": 0,
+    "rawRelaySupervisorExit": 0,
+    "localLoopbackPortNoListener": true,
+    "sharedContainerUnmodified": true,
+    "originalTaskExportPOSTSent": false,
+    "productInputDeltaFromPrior548": [
+      "lib/data/mansou/http_mansou_client.dart"
+    ]
+  },
+  "retainedFailures": [
+    {
+      "case": "沙箱Flutter SDK engine.stamp/realm写入拒绝",
+      "classification": "环境权限，测试未执行",
+      "resolution": "原日志保留，获准SDK缓存访问后首次运行回归。"
+    },
+    {
+      "case": "异步准备回归在旧实现提前GET时失败",
+      "classification": "已确认的既有产品协议缺陷",
+      "resolution": "实现202就绪轮询后同用例通过，未跳过或延长超时。"
+    },
+    {
+      "case": "新五分钟测试在Mock回调内expect与fake-clock pump守卫冲突",
+      "classification": "本次新增量具断言位置错误",
+      "resolution": "改为回调记录请求，pump结束后断言；原五分钟截止/不提前GET/不再轮询均保持。"
+    },
+    {
+      "case": "既有gen:LOCK详情500、CBZ409且缺计划",
+      "classification": "已有外部来源/服务数据前置，源失败具体根因未知",
+      "resolution": "只读确认，不变更原任务，不扫描猜补章节，不用修复客户端掩盖缺计划。"
+    }
+  ],
+  "knowledgeReview": "需同步架构中的异步导出事实及清单；复用既有HTTP/取消工具即可，无需新建或修改技能。归档就绪是服务端状态，不能把准备请求的2xx当成文件已可读。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/prepare-result.json",
+      "bytes": 427,
+      "sha256": "11fc9c5eb0cd4ea3659af62b42717ad52e6a6f2c3e8fc2c125ff674849bf0419"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/seed-result.json",
+      "bytes": 188,
+      "sha256": "db9f7b43b4362af40fce91c4cafd96b4bd5a4e26d2012b1aa28fa0e1ea54dd26"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/contract-result.json",
+      "bytes": 593,
+      "sha256": "a1bd6abce56ca0d7a36abca74cb221fa38d4cf889a9857645db241234fa8796f"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/archive-audit.json",
+      "bytes": 325,
+      "sha256": "de6a32b83d0d616e39a641d871da7c55121b49b9b9c336cd41b25ac44a6bc8c1"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/remote-cleanup-result.json",
+      "bytes": 175,
+      "sha256": "c7f45a4138ff1757c8670b16313f9e5745896d8acf6e352c21580ba4d731703c"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/terminal-audit.json",
+      "bytes": 256,
+      "sha256": "c31c43064032430e119f85780b1dacfa4759ea2a26c78b8ad494f88e73bf548d"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/cli-usage-test.json",
+      "bytes": 67,
+      "sha256": "bbd29718b3506bf686b20dd111781a11a49641a1e2fb7efeb54d0bedc81ad7cd"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/legacy-plan-readonly-observation.json",
+      "bytes": 150,
+      "sha256": "a53a474f8f12c4eb1d3ce5bd5789a4e0736838c3060f86d6cba50681d85d0d5e"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/product-inputs.json",
+      "bytes": 69067,
+      "sha256": "69f18096ad74682b0023168283fff561a48d0222d618cf3b4f295b8036c504ab"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/relay-counts.json",
+      "bytes": 127,
+      "sha256": "c2c76dc7c325124239c54294fb21a472b0d0d8f094c949ca40c1d94b5d0c9497"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/original-containers.json",
+      "bytes": 12561,
+      "sha256": "a808b850d82a325893ce1c4a75e6a98bcbc71ca5c43069b99b8460d29e5e9186"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/after-containers.json",
+      "bytes": 12561,
+      "sha256": "ae9631990eb2dbf8ba11a92f914c24924380ea6be9b2dc3e6a2482f62461a9c1"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/bin/contract.dart",
+      "bytes": 4713,
+      "sha256": "bd92ccd23c964c0b0069528105eb8323e054c22b2530ddabe122666ae22016a9"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/prepare.py",
+      "bytes": 3863,
+      "sha256": "28db636fcef99d59de8b8f6e85eea083ba751d5591f6e5372137cf69819f828e"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/relay.py",
+      "bytes": 2209,
+      "sha256": "f130a0faaa12d54637b9105dde9841e2c5badb7d38f6586a1f64a3e1000a06aa"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-cbz-async-20261204/cleanup.py",
+      "bytes": 1878,
+      "sha256": "64801bd567a389bfc886871d8ac6274cda3c9a3060423e1bfd2bce1fb5ee9766"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/requests.json",
+      "bytes": 878,
+      "sha256": "896be4909a8509045c7e54da8114791bcc1c5104c19cfc194ed8bf23ecb96d30"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/result.json",
+      "bytes": 1372,
+      "sha256": "fb2f12bb526023b6748faf4b5564a07b53c10c9e77c4e09723b9c25d83ffeb98"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/04-existing-cbz.json",
+      "bytes": 116,
+      "sha256": "99ebe0b45a96676d8d0b9ae107896985996a5da94fa9ce5d8a7e2713b239e6e3"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-red.log",
+      "bytes": 326,
+      "sha256": "32b02137ec013376022f9d6c6f064c16287559cddedb2c396b3696c13a291ceb"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-red-permitted.log",
+      "bytes": 616,
+      "sha256": "0c6852d6b2d25f1c9fa5106ebae31cbfbe9a205e5ae30e8ba25d2afb901038a5"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-green.log",
+      "bytes": 190,
+      "sha256": "dc40b6e2c1fc05127253512a7a4af92042bd574eabfb997b7b862b1add6876a5"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-module.log",
+      "bytes": 15231,
+      "sha256": "f50cd97815552d91d4991408a2e4893d4d8bc35dbe0c09bc86bc7c7842546616"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-module-fixed.log",
+      "bytes": 3637,
+      "sha256": "089c78976962a70510fbd1f732310012f44937542cdc4cc2d20ef22cb4699896"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-module-final.log",
+      "bytes": 3886,
+      "sha256": "71ee4716dabbcbd539d8d46e5d9c6430af1f055de886f83b378252e64e6eb881"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-analyze.log",
+      "bytes": 96,
+      "sha256": "6432bc59528987d4665673259a083932bafe9a41e2f00aeec78292ba16cd4539"
+    },
+    {
+      "path": "/private/tmp/fbooks-remote-comic-existing-20261204/async-export-full-test.log",
+      "bytes": 1281143,
+      "sha256": "96e6d0a6cbb9a53df447399e5b3dd527967fe6517a2bb0c9717dd3011e288a7a"
+    },
+    {
+      "path": "/Users/von/Codes/private/fbooks/lib/data/mansou/http_mansou_client.dart",
+      "bytes": 7422,
+      "sha256": "32b5d114507bb1d1d67a7e358ea357d8c7ebed18c0e0715a197ca0471088c7ef"
+    },
+    {
+      "path": "/Users/von/Codes/private/fbooks/test/data/mansou/http_mansou_client_test.dart",
+      "bytes": 12821,
+      "sha256": "be80a89532fb256271fb2873e6f9dcedfbbc420a02f7cbe3f7b65b15cdb7b2d6"
+    }
+  ],
+  "iosPhysicalFollowup20261204": {
+    "report": "mansou-async-cbz-ios-physical-20261204.json",
+    "result": "当前正式Release手机真实LAN单次导入202/200/200、两页归档和服务移除后page1冷恢复已补；稳定原生工具栏原始证据已核，早期持续缺失判断更正，完整VoiceOver/社区来源与共享旧任务边界保持。"
+  }
+}

@@ -50,6 +50,18 @@ class PlatformPublicationFileActions implements PublicationFilePlatform {
     required double height,
   }) async {
     if (!canShareFiles) throw UnsupportedError('File sharing is unavailable');
+    if (_os == 'android') {
+      // 插件的共享副本会在下次分享前清理；原生 URI 直接指向有独立租期的导出快照。
+      final outcome = await _channel.invokeMethod<String>('share', {
+        'path': file.location.toFilePath(),
+        'mimeType': file.mimeType,
+      });
+      return switch (outcome) {
+        'selected' => PublicationShareOutcome.selected,
+        'cancelled' => PublicationShareOutcome.cancelled,
+        _ => PublicationShareOutcome.unknown,
+      };
+    }
     final result = await _share.share(
       ShareParams(
         files: [XFile(file.location.toFilePath(), mimeType: file.mimeType)],

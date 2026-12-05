@@ -1,0 +1,429 @@
+{
+  "date": "2026-11-29",
+  "scope": "Android PDF native auto-scroll start, Home background pause, same-process return, explicit restart/stop and cold paused restore",
+  "device": "emulator-5556",
+  "isolation": {
+    "pid": 64598,
+    "command": "64598 /Users/von/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless -avd Codex_Font_Visual_API_36 -datadir /private/tmp/fbooks-pdf-android-native-20261128/isolated-device -data /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img -cache /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img -encryption-key /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img -port 5556 -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim -memory 3072",
+    "disks": [
+      {
+        "fd": "30",
+        "access": "u",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img.qcow2"
+      },
+      {
+        "fd": "31",
+        "access": "r",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img"
+      },
+      {
+        "fd": "32",
+        "access": "u",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img.qcow2"
+      },
+      {
+        "fd": "33",
+        "access": "r",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img"
+      },
+      {
+        "fd": "34",
+        "access": "u",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img.qcow2"
+      },
+      {
+        "fd": "35",
+        "access": "r",
+        "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img"
+      }
+    ]
+  },
+  "product": {
+    "apk": "frozen-product.apk",
+    "sha256": "39d8e65eb13ea67ab63c5a2c602fe53400436533c74144fde89bcf55d3008930",
+    "inputs": 417,
+    "allMatchWorkspace": true,
+    "hostInputs": "host-inputs.json",
+    "productCodeChangesThisRound": false,
+    "baseline": "current417 source matches previous analyze/full5381 passing source; no repeated analysis/full test"
+  },
+  "source": {
+    "file": "resnet-cvpr2016.pdf",
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "pages": 9
+  },
+  "input": {
+    "pid": 3162,
+    "backgroundForeground": "com.google.android.apps.nexuslauncher",
+    "sameReaderAndProcess": true,
+    "resumedPauseControlAbsent": true,
+    "explicitlyStoppedControlAbsent": true,
+    "preferencesIdentical": true,
+    "events": [
+      {
+        "action": "capture",
+        "name": "11-before",
+        "start": 2.262898125,
+        "end": 2.469181666
+      },
+      {
+        "action": "start-A",
+        "keycode": 29,
+        "start": 2.469186083,
+        "end": 2.519960375
+      },
+      {
+        "action": "capture",
+        "name": "12-running-first",
+        "start": 3.123195416,
+        "end": 3.582412375
+      },
+      {
+        "action": "capture",
+        "name": "12-running-second",
+        "start": 4.793852916,
+        "end": 5.285328083
+      },
+      {
+        "action": "Home",
+        "keycode": 3,
+        "start": 5.2853405,
+        "end": 5.361152083
+      },
+      {
+        "action": "capture",
+        "name": "14-resumed-first",
+        "start": 11.060600875,
+        "end": 11.276421958
+      },
+      {
+        "action": "capture",
+        "name": "14-resumed-second",
+        "start": 12.478684083,
+        "end": 12.689102916
+      },
+      {
+        "action": "explicit-restart-A",
+        "keycode": 29,
+        "start": 12.689109833,
+        "end": 12.738489583
+      },
+      {
+        "action": "capture",
+        "name": "15-restarted",
+        "start": 13.947267958,
+        "end": 14.365052625
+      },
+      {
+        "action": "explicit-stop-A",
+        "keycode": 29,
+        "start": 14.365063833,
+        "end": 14.433233708
+      },
+      {
+        "action": "capture",
+        "name": "16-final-paused",
+        "start": 16.709761083,
+        "end": 16.946745625
+      }
+    ],
+    "frameworkErrors": [],
+    "finalProgress": [
+      {
+        "publication_id": "1afcbb53-b167-4ab2-b51f-33f19baacbcd",
+        "locator_type": "pdf-page",
+        "locator_value": "2",
+        "progression": 0.2222222222222222,
+        "updated_at": 1795884320
+      }
+    ]
+  },
+  "visual": {
+    "images": [
+      {
+        "file": "11-before-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1339276,
+        "optimized": "11-before-optimized.webp",
+        "optimizedBytes": 115892,
+        "templateDice": 1.0,
+        "dx": 0,
+        "textY": 501
+      },
+      {
+        "file": "12-running-first-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1376573,
+        "optimized": "12-running-first-optimized.webp",
+        "optimizedBytes": 119664,
+        "templateDice": 0.8878295843884999,
+        "dx": 0,
+        "textY": 454
+      },
+      {
+        "file": "12-running-second-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1471250,
+        "optimized": "12-running-second-optimized.webp",
+        "optimizedBytes": 127546,
+        "templateDice": 0.7902771602193568,
+        "dx": 0,
+        "textY": 323
+      },
+      {
+        "file": "14-resumed-first-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1502614,
+        "optimized": "14-resumed-first-optimized.webp",
+        "optimizedBytes": 129666,
+        "templateDice": 0.9457177322074789,
+        "dx": 0,
+        "textY": 278
+      },
+      {
+        "file": "14-resumed-second-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1502614,
+        "optimized": "14-resumed-second-optimized.webp",
+        "optimizedBytes": 129666,
+        "templateDice": 0.9457177322074789,
+        "dx": 0,
+        "textY": 278
+      },
+      {
+        "file": "15-restarted-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1573106,
+        "optimized": "15-restarted-optimized.webp",
+        "optimizedBytes": 137162,
+        "templateDice": 0.8265792610250298,
+        "dx": 0,
+        "textY": 183
+      },
+      {
+        "file": "16-final-paused-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1584166,
+        "optimized": "16-final-paused-optimized.webp",
+        "optimizedBytes": 138622,
+        "templateDice": 0.9746701046564538,
+        "dx": 0,
+        "textY": 148
+      }
+    ],
+    "reference": {
+      "line": {
+        "index": "5",
+        "text": "",
+        "resource-id": "",
+        "class": "android.view.View",
+        "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+        "content-desc": "Deeper neural networks are more difficult to train. We",
+        "checkable": "false",
+        "checked": "false",
+        "clickable": "false",
+        "enabled": "true",
+        "focusable": "true",
+        "focused": "false",
+        "scrollable": "false",
+        "long-clickable": "false",
+        "password": "false",
+        "selected": "false",
+        "bounds": "[120,501][506,517]",
+        "drawing-order": "0",
+        "hint": ""
+      },
+      "matchCrop": [
+        120,
+        501,
+        506,
+        561
+      ]
+    },
+    "pausedBodyCrop": [
+      14,
+      80,
+      1066,
+      2100
+    ],
+    "pausedBodyRgbIdentical": true,
+    "pausedBodyDifferenceBounds": null,
+    "firstRunningDelta": -47,
+    "secondRunningDelta": -131,
+    "explicitRestartDelta": -95,
+    "scope": "binary glyph-mask localization, not pixel equality for moving frames"
+  },
+  "coldRestore": {
+    "oldPid": 3162,
+    "newPid": 4208,
+    "completeAnnotationRowsIdentical": true,
+    "sourceRowsIdentical": true,
+    "pageTwoProgressRestored": true,
+    "singlePageDefaultRetained": true,
+    "verticalPreferencesIdentical": true,
+    "sourceStoppedPid": 64666,
+    "completeReadingLocatorIdentical": true,
+    "managedFilesSha256": {
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/46608984-eb37-4210-a30b-0366a3c696dd.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/33f5afbe-451b-417d-9c46-20574d965240.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+    },
+    "assetRowsIdentical": true
+  },
+  "coldPaused": {
+    "pid": 4208,
+    "pauseControlAbsent": true,
+    "frameworkErrors": [],
+    "bodyCrop": [
+      14,
+      80,
+      1066,
+      2100
+    ],
+    "bodyRgbIdentical": true,
+    "differenceBounds": null,
+    "observationWaitSeconds": 1.2,
+    "images": [
+      {
+        "file": "20-cold-first-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1414789,
+        "optimized": "20-cold-first-optimized.webp",
+        "optimizedBytes": 124314
+      },
+      {
+        "file": "20-cold-second-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 1414789,
+        "optimized": "20-cold-second-optimized.webp",
+        "optimizedBytes": 124314
+      }
+    ]
+  },
+  "cleanup": {
+    "allBusinessTablesEqualBaseline": true,
+    "originalPreferencesUnchanged": true,
+    "managedFilesAbsent": [
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/46608984-eb37-4210-a30b-0366a3c696dd.pdf",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/33f5afbe-451b-417d-9c46-20574d965240.png"
+    ],
+    "installedApkSha256": "39d8e65eb13ea67ab63c5a2c602fe53400436533c74144fde89bcf55d3008930",
+    "quickCheck": "ok",
+    "archiveMembers": [
+      {
+        "path": "final-archive.sqlite",
+        "bytes": 155648,
+        "sha256": "2c987a57d8246b8664d47cd13de14b2135f4ac850c5468ae9787dd1fbb4ff93e"
+      },
+      {
+        "path": "final-preferences.xml",
+        "bytes": 926,
+        "sha256": "2c7bb79532e3ffdbdfca9ee5569c8a35a44cc09fa1b879c040ed3c9fa508fec6"
+      },
+      {
+        "path": "22-removed.json",
+        "bytes": 13712,
+        "sha256": "399ae0982ccb0d6ca0d6042fc51f79880480b7fde0404adf0c933911b86a528f"
+      },
+      {
+        "path": "19-restart-contract.json",
+        "bytes": 754,
+        "sha256": "0b1473c03ca33446832670dcb12d9b2ee25d0adf654eacf5a698a1a31ff5cf66"
+      }
+    ],
+    "archiveScope": "consistent SQLite backup, exact preferences and business evidence; excludes Flutter assets",
+    "guestSynced": true,
+    "appForceStopped": true,
+    "emulatorKillRequested": true,
+    "device": "emulator-5556"
+  },
+  "nativeInterpretation": "Actual OS A key events start/stop; real Home places NexusLauncher in foreground, subsequent explicit activity start returns to same reader/PID. In-flight screenshots show pause icon and moving glyphs; resumed/cold trees lack pause control and independent body RGB is stable. No Flutter scroll callbacks or runtime flags injected.",
+  "build": {
+    "initialExitCode": 1,
+    "finalExitCode": 0,
+    "logs": [
+      "build.log",
+      "build-fixed.log"
+    ],
+    "metadataRestored": [
+      {
+        "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/arm64_v8a_debug/1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7/arm64_v8a_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom",
+        "path": "/private/tmp/fbooks-rtl-flutter-maven/io/flutter/arm64_v8a_debug/1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7/arm64_v8a_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom",
+        "bytes": 508,
+        "sha256": "724369cda4ceff18c59519586f5c81be33b0eb56f7c8d40cf954907da063de36",
+        "existingJarSha256": "da6ef39e5a45fa839f0eb45d8a30ea43c6034bc18913bc709cb0d40992f3f335"
+      },
+      {
+        "url": "https://storage.googleapis.com/download.flutter.io/io/flutter/flutter_embedding_debug/1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7/flutter_embedding_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom",
+        "path": "/private/tmp/fbooks-rtl-flutter-maven/io/flutter/flutter_embedding_debug/1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7/flutter_embedding_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom",
+        "bytes": 2542,
+        "sha256": "c23c23f58e2342076114b02d538da0f4ded875c8f18a85b99782d7686cd2e5dc",
+        "existingJarSha256": "fc692b9475ec4120e5eb7d01b33eb0732bb5877e9a65021bb8c150564706e2fe"
+      }
+    ]
+  },
+  "processExitCodes": {
+    "emulator": 0,
+    "source": 130,
+    "prepare": 0,
+    "importDriver": 0,
+    "autoscrollDriver": 0,
+    "visual": 0,
+    "restart": 0,
+    "coldCheck": 0,
+    "cleanupUi": 0,
+    "cleanup": 0
+  },
+  "retainedFailures": [
+    {
+      "failure": "Initial mergeDebugAssets could not find debug Flutter Maven POMs for same89c39e engine; jars already present",
+      "classification": "temporary build repository metadata missing",
+      "evidence": [
+        "build.log",
+        "maven-metadata-restored.json"
+      ],
+      "resolution": "Downloaded matching official GCS POM metadata, kept existing jar hashes, rebuilt current source. Kotlin warning retained, not attributed as failure cause."
+    }
+  ],
+  "limitations": [
+    "Only portrait Android phone simulator, this PDF and default30logical px/s; no physical key hardware, touch start control, other formats, panels, custom speed or multi-pane acceptance",
+    "Glyph localization uses binary mask Dice0.790..1.0 with ±3px horizontal search; moving frames are not claimed RGB identical",
+    "Paused RGB checks cover two short captures separated by1.2s plus capture overhead; no long-term stability/performance guarantee",
+    "Cold page2 locator restored, not an arbitrary sub-page viewport restoration claim",
+    "No new product code or tests; latest5381 baseline belongs to current417 source, actual native verification is separately recorded"
+  ],
+  "documentationAssessment": "同步架构、路线图和清单；原生位移、真实后台、显式重启与冷恢复证据已补。临时Maven元数据修复留证，现有经验足够，无需新增技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-reader-autoscroll-android-native-20261129",
+    "manifest": "evidence-manifest.json",
+    "files": 157,
+    "sha256": "1b3d319404a4eeaa5fe7a206df8da76dc0f8bf0747e5663d96c88cc580926f6b"
+  }
+}

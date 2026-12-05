@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-03",
+  "status": "audio_progress_library_cache_refresh_fixed_and_native_verified",
+  "problem": "从书库播放浮层的音频控制面板保存到50%后，数据库正确而书库卡片仍20%；无需退出阅读路由即可触发。",
+  "rootCause": "readingProgressProvider是按书籍缓存的FutureProvider；音频控制器saveProgress成功后未使其失效，阅读路由返回时的刷新无法覆盖书库浮层操作。",
+  "change": {
+    "audioController": "新增可选onProgressSaved通知，仅tracks.saveProgress完成后发送；失败不发送，保留写入串行和恢复机制。",
+    "provider": "app装配中对对应publicationId刷新readingProgressProvider；ref.mounted保护容器释放期间的回调。",
+    "scope": "2实现文件+2回归文件；保留既有工作区改动，无平台宿主/schema/依赖/行为默认值变化。"
+  },
+  "verificationPlan": {
+    "unit": "平台engine/inspector/selection用边界替身；真实控制器规则验证成功通知在落盘后、失败无通知及恢复。",
+    "integration": "内存SQLite及正式Drift仓库/Provider装配，先缓存20%，seek后50%，反向10%及stop保持；不mock被测缓存或规则。",
+    "native": "冻结原界面仅叠加两实现输入的独立Debug，实际CUA主滑块至20%→书库→浮层控制面板至50%→关闭/stop后卡片50%，只读DB确认完整locator。",
+    "baseline": "flutter analyze及flutter test全量；保留首轮并发缺文件/快照缺资产失败，最终当前工作区5424项通过。",
+    "notVerified": "手机/平板新交互、真实声音、完整无障碍或并行新版设置容器；非布局变更，不重复三尺寸全套。"
+  },
+  "regression": {
+    "initialFixtureFailure": "首个测试过早订阅缓存null，修正测试准备顺序后再复现真实缺陷；原log保留。",
+    "red": "provider-red-corrected-fixture.log：Expected0.5 Actual0.2",
+    "green": "provider-controller-green.log：15项通过",
+    "staticAnalysis": "fix-analyze.log：No issues found",
+    "fullInitial": "fix-full-tests.log：5424通过、1加载失败；排队测试page_layout_preview_test.dart读取时不存在，运行中消失，操作者未定，不归本次逻辑修复引入。",
+    "snapshotAttempt": "fix-frozen-full-tests.log：漏拷pubspec声明launcher_icon/fbooks_icon.png，asset bundle构建失败，测试未开始。",
+    "finalFull": "fix-frozen-full-tests-with-assets.log实际cwd为当前工作区，文件名沿用frozen，5424通过/exit0；不称在冻结目录执行。",
+    "inputVerification": {
+      "count": 1333,
+      "differences": [],
+      "fullTestsWorkingDirectory": "/Users/von/Codes/private/fbooks",
+      "fullTestsExitCode": 0,
+      "fullTestsPassed": 5424,
+      "snapshotMissingAssetExitCode": 1,
+      "originalFullMissingTestExitCode": 1
+    }
+  },
+  "native": {
+    "candidateBundle": {
+      "bundle": "com.github.vonhezhou.fbooks.audioSliderFixMacPhysical20261202",
+      "app": "/private/tmp/fbooks-audio-slider-macos-native-20261202/FbooksAudioSliderFix.app"
+    },
+    "build": {
+      "exitCode": 0
+    },
+    "overlayExact": [
+      {
+        "path": "lib/app/providers.dart",
+        "sha256": "4b31fd496d69d6c913ae97dfd0119f3cd7551dc81490d43c8076aa93d35d7d45"
+      },
+      {
+        "path": "lib/application/audio/audio_controller.dart",
+        "sha256": "8a11342eeb48d0783df69dca408781d476a86e594f5867ba444c00332ee3c734"
+      }
+    ],
+    "candidateAppFilesExact": 79,
+    "UIEvidence": "本聊天CUA工具输出/截图；以下为观察摘要，未伪装成本地原图。",
+    "initial": "MEDIA-ALPHA单M4A本地面板导入，主播放器0%；拖动[88,456]→[370,456]为1:35/20%，返回书库卡片20%。",
+    "reproductionPathAfterFix": "书库播放浮层controls[1128,964]打开控制面板，滑柄[466,692]→[800,692]；关闭[1384,235]后书库截图卡片50%，暂停浮层3:59；点击stop[1048,964]后AX明确MEDIA-ALPHA 50%，浮层消失。",
+    "diskPositionMs": 239975,
+    "durationMs": 479950,
+    "fullLocator": {
+      "publication_id": "4aa61c7b-7991-4869-8e95-d5eb616dcd83",
+      "locator_type": "audio-clock",
+      "locator_value": "{\"track\":\"4aa61c7b-7991-4869-8e95-d5eb616dcd83:primary-audio\",\"revision\":\"0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5\",\"positionMs\":239975}",
+      "progression": 0.5,
+      "updated_at": 1796258608
+    },
+    "stopSelectionCleared": true,
+    "logicalWindow": [
+      800,
+      600
+    ],
+    "nativeImage": [
+      1600,
+      1200
+    ],
+    "imageOptimization": "工具内置截图链路未控制上传前压缩；字节数未采集，不宣称已优化。",
+    "qualification": "旧界面+本轮两处逻辑修复，直接匹配原缺陷路径；并行面板布局不在候选包内。"
+  },
+  "retainedEnvironmentFailures": {
+    "CUA": "kernel inactivity reset后一次getApp返回unknown/expired node_repl continuation；进程只读确认未启动；js_reset后正常。工具调用长时间等待，不把尝试计作验收。",
+    "flutter": "初默认沙盒SDK engine stamp写入被拒，授权后正常；未改SDK权限。",
+    "fullTest": "上述消失测试和漏拷资产两次失败保留；最终日志cwd按实际记录，无skip/扩大timeout。"
+  },
+  "cleanup": {
+    "pid": 59787,
+    "terminated": true,
+    "originalFilesSHAExact": 11,
+    "removedOwnedData": [
+      "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.audioSliderFixMacPhysical20261202/Data/Documents/fbooks.sqlite",
+      "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.audioSliderFixMacPhysical20261202/Data/Library/Application Support/com.github.vonhezhou.fbooks.audioSliderFixMacPhysical20261202",
+      "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.audioSliderFixMacPhysical20261202/Data/Library/Preferences/com.github.vonhezhou.fbooks.audioSliderFixMacPhysical20261202.plist"
+    ],
+    "containerShellRetained": true
+  },
+  "knowledgeReview": "既有缓存失效/持久化成功后通知/原生观察规则足够，无需新技能；已同步清单/架构/路线图及原报告的后续解决状态。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-audio-slider-macos-native-20261202",
+  "evidenceHashes": {
+    "01-drag-forward-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "01-drag-forward-storage.json": "bc886585e07b0cd8f470d20f7a7b45f8d939097a006f86c32bf8a729349a41c3",
+    "01-drag-forward.sqlite": "f78d0d70d25c90f1c5be9c32eb42496b7f0a9d352c49f00192d8daa780181e4b",
+    "02-drag-backward-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "02-drag-backward-storage.json": "a1d35bf6f0e1d9b1ae6e7b98180a8ed97eaa8087a2d9d56309755572ee3dad8b",
+    "02-drag-backward.sqlite": "fbc3098afed67a89b10c9a208515468caf0134b6ae17db42a3b39f480c19321d",
+    "02-drag-contract.json": "4cee36ba18406afdc0d163585d4c1f0e4a41f0ae9497049e041b18f3c2aeb7e8",
+    "03-old-terminal.json": "8c2eaca63edd41491f8ce2425cd2e0371ae65fad0c9bac8b6c38ab08bc448d6c",
+    "03-stopped-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "03-stopped-storage.json": "a1d35bf6f0e1d9b1ae6e7b98180a8ed97eaa8087a2d9d56309755572ee3dad8b",
+    "03-stopped.sqlite": "fbc3098afed67a89b10c9a208515468caf0134b6ae17db42a3b39f480c19321d",
+    "04-cold-before-open-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "04-cold-before-open-storage.json": "a1d35bf6f0e1d9b1ae6e7b98180a8ed97eaa8087a2d9d56309755572ee3dad8b",
+    "04-cold-before-open.sqlite": "fbc3098afed67a89b10c9a208515468caf0134b6ae17db42a3b39f480c19321d",
+    "04-cold-contract.json": "8c9e219ef1b009f085bbca2f3ce09a93f7b9d163f960a61aab17eb32c1b5758d",
+    "05-panel-drag-preferences.plist": "29ada1269b6399c5ee28af82bbafac408ff0a837e71d729fefb76a5df145897b",
+    "05-panel-drag-storage.json": "e511cc62b798ccd19cc9c223326ecccfcacd11d8f722b10d4da13391cda20c5e",
+    "05-panel-drag.sqlite": "1cafcf06b23c46b931572f16eb5324f90cc1c89ef723820253df181f30142e2a",
+    "06-stop-track-diff.json": "04bb487aa7bcefc8fb729b9addef14994e856a8e317db90c31b9a8988e181726",
+    "06-stopped-selection-preferences.plist": "44ad78f3d6315ff8edaa1a131e920ea436254270e391ff5bbc5c67ab79d001c6",
+    "06-stopped-selection-storage.json": "c86cdbd84c75b89878ed10073289afc73cb418647a03cca04ef0659093684c3b",
+    "06-stopped-selection.sqlite": "881dc1b511a0f83944ae8950311338c6aac5d431715e6643e4a7726aaf0d2775",
+    "07-cleanup.json": "97858f9faae848a1934f7cd03f9f7b0ef0e19d02494ea668069a2fcae32e225a",
+    "08-fix-stopped-preferences.plist": "44ad78f3d6315ff8edaa1a131e920ea436254270e391ff5bbc5c67ab79d001c6",
+    "08-fix-stopped-storage.json": "805000e7b0cd71b194eef355397ff49de65d388f7bd3ba4708b744c72684a6a8",
+    "08-fix-stopped.sqlite": "96b13070bdbed16400291a31932e9357fe83615c699b67a17938394fd73dbe1a",
+    "09-verification-current-inputs.json": "93839aee9c177e3d69747e8b334b6bf1a7acab3bb2a6b1640f641feac47a70b9",
+    "10-candidate-cleanup.json": "f7559869b20ba787770e4512350593720a3767e84cf064830b3f0665ccb10d02",
+    "MEDIA-ALPHA.m4a": "0630e56e91a9821147469dc95fc2ae87a7f8eeb73237369f324d8ff930e134c5",
+    "app-manifest.json": "c072558a72f91f55795e355ab7a9b0681c8b9021faa9179ec6be60f4eb4984fd",
+    "archive-fix.py": "74411d1c287fee01acafa588146e004ecf46ecf58aaca4a2f4fd4cfad4eb2c1c",
+    "archive.py": "10f7076bd6eb12e4cb8201bdf5ba6a3a4c48546dbb63f65d353f75a7b02970cc",
+    "audio-source-inputs.json": "c4308900d897f843d04192d3f055db67f0668f75ed985b9faae55316b3564c7b",
+    "build-candidate.py": "f5eb1afed27255d10ec64d2eb8cdf51a7955b55a7466f3710a5d5f4a81c96343",
+    "bundle.json": "4960231a9c7622e2fc49f3222316f06d34977d79085d891bbfa1c6ffd5f395e7",
+    "candidate-app-manifest.json": "8464fd6b0b52f2173dd728d70fddf4307a9b264259b0457d9f43154e99e4a17e",
+    "candidate-build-result.json": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe",
+    "candidate-build.log": "b7ae9cb60c302b2e13879f6dc62e8413a38e17d27c8764b6bdaea51fdb36b37f",
+    "candidate-bundle.json": "f3a756c9519d82ee54e722a64e7cc2c194d53e467151c1cf8a448cb642bae6d8",
+    "candidate-codesign.log": "d927cc0cc8c1884c17f1ff641b8a8eeb2c6041f583fb3e08c32b8568e818573d",
+    "candidate-overlay.json": "4767b6a4930b87ed092aa9328ee3120f5e6a116b2e995b4f6ecb40fe5ab9adbc",
+    "candidate-process-observation.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "candidate-storage.py": "12aeff60d3afe15c2834364c41935ece9f58e4fc21f0259600f5a17a274b64cc",
+    "codesign.log": "d30c339b757d1408d745c86f4252de99987f71f77aaff6e8440289443bb4faec",
+    "fix-analyze.log": "50c7a5f48d0a1361c912f5e281e85b7f50cca1503ac3708d62b1f5031362689c",
+    "fix-frozen-full-tests-with-assets.log": "72ce10727e09899b0a708ece434819e9d89ff45958ba44143588c972d93365e4",
+    "fix-frozen-full-tests.log": "88e8ab1d02dba5d94ae546b92571ecd5f106325e35e906936757f7437c1cde2a",
+    "fix-full-tests.log": "9f24b2f0f2cf8d6d73891feb09f53f1514e88612a524bbba022c93f984fe3b09",
+    "fixture.json": "ae30ff0e4f213687faccc727b5ccefc83863983c88fcf917e165b389492cbb99",
+    "original-files-before.json": "5a5a9260de512c865cdbb4940fe616b84a16c7112f4186be48f530c4201736e6",
+    "process.json": "47140c3de423e109df32a72b932980c8f7e5426e497e415df812f285c7d024c8",
+    "provider-controller-green.log": "b046fb9b1866c9c7073d144bdee8fb4703c62f3cabfa5b7ea87709a0af1df04f",
+    "provider-red-authorized.log": "3d8d9de433f64990c382bde461333ba9c02828e18409fdcaa0d574bd4a8bca5c",
+    "provider-red-corrected-fixture.log": "1e56904667b9132f16741cd1eb6532677092ffb8bb86a8506ea9209f8cb1be8f",
+    "provider-red.log": "8ec7f42ca1fcfb715ad63c82fd592ed9a36893541b76fb8b8b556fc095b22e09",
+    "storage.py": "b74fe5639d564552fa31717e4fe08d9912222f4315eabd30ab2d584b5024a9f1",
+    "verification-inputs-with-assets.json": "60bc302bbf06fb0f7a248b8c936c0d6a2a753a3e35322ac8d24599cce3ea75d2",
+    "verification-inputs.json": "76146414fb20eff851a0ca476fb8917f9df832152d19e473f7d7fb963e477cae",
+    "warm-process.json": "60a98ab654a57f83beb76d942c510ba8417e4c752f0d3ce8f01b35fc8d492cae"
+  }
+}

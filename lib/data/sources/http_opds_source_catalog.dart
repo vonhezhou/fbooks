@@ -43,40 +43,54 @@ class HttpOpdsSourceCatalog extends SourceCatalogAdapter {
     }
     var template = search.href;
     if (search.description) {
-      final endpoint = Uri.parse(template);
-      final request =
-          http.AbortableRequest(
-              'GET',
-              endpoint,
-              abortTrigger: cancellation.whenCancelled,
+      try {
+        final endpoint = Uri.parse(template);
+        final request =
+            http.AbortableRequest(
+                'GET',
+                credentials?.url?.reveal(endpoint) ?? endpoint,
+                abortTrigger: cancellation.whenCancelled,
+              )
+              ..followRedirects = false
+              ..headers.addAll({
+                if (credentials?.hasBasic == true &&
+                    endpoint.origin == source.endpoint!.origin)
+                  'Authorization': credentials!.authorizationHeader,
+              });
+        final response = await http.Response.fromStream(
+          await _http.send(request),
+        ).timeout(const Duration(seconds: 30));
+        cancellation.check();
+        if (response.statusCode != 200) {
+          throw const FormatException('OpenSearch description failed');
+        }
+        final document = XmlDocument.parse(response.body);
+        final url = document.descendants
+            .whereType<XmlElement>()
+            .where((node) => node.name.local == 'Url')
+            .where(
+              (node) =>
+                  (node.getAttribute('type') ?? '').contains('atom+xml') ||
+                  (node.getAttribute('type') ?? '').contains('opds+json'),
             )
-            ..followRedirects = false
-            ..headers.addAll({
-              if (credentials != null &&
-                  endpoint.origin == source.endpoint!.origin)
-                'Authorization': credentials.authorizationHeader,
-            });
-      final response = await http.Response.fromStream(await _http.send(request))
-          .timeout(const Duration(seconds: 30));
-      cancellation.check();
-      if (response.statusCode != 200) {
-        throw const FormatException('OpenSearch description failed');
+            .firstOrNull;
+        final value = url?.getAttribute('template');
+        if (value == null) {
+          throw const FormatException('No supported OpenSearch template');
+        }
+        final resolved = Uri.parse(search.href).resolve(value);
+        template = (credentials?.url?.conceal(resolved) ?? resolved).toString();
+      } catch (error, stack) {
+        if (credentials?.url != null) {
+          Error.throwWithStackTrace(
+            const FormatException(
+              'Authenticated OpenSearch description failed',
+            ),
+            stack,
+          );
+        }
+        rethrow;
       }
-      final document = XmlDocument.parse(response.body);
-      final url = document.descendants
-          .whereType<XmlElement>()
-          .where((node) => node.name.local == 'Url')
-          .where(
-            (node) =>
-                (node.getAttribute('type') ?? '').contains('atom+xml') ||
-                (node.getAttribute('type') ?? '').contains('opds+json'),
-          )
-          .firstOrNull;
-      final value = url?.getAttribute('template');
-      if (value == null) {
-        throw const FormatException('No supported OpenSearch template');
-      }
-      template = Uri.parse(search.href).resolve(value).toString();
     }
     final endpoint = request.next == null
         ? expandSearchTemplate(template, request.keyword)
@@ -94,6 +108,7 @@ class HttpOpdsSourceCatalog extends SourceCatalogAdapter {
       source: source,
       label: source.name,
       books: catalogBooks(source, result),
+      navigation: result.navigation,
       next: result.next?.toString(),
     );
   }

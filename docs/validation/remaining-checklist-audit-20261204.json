@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-04",
+  "status": "original_scope_preserved_nine_C_items_remain",
+  "objective": "按清单推进已授权未延期任务，保留现有工作区，不提交或推送。",
+  "previousGoalTurn": "progress:计时按钮语义归属真实缺陷已修复并完成5488全量/原生复验。",
+  "currentGoalTurn": "progress:逐条审计当前清单；只读新环境准确漫画详情仍500，改变后续行动为等待可用样本而非启动阅读器。",
+  "notACompletionAuditPass": true,
+  "AAndBInterpretation": "A1-A6首期/受控范围按清单保持完成；A7及B4/B5/D组延期不提前。B1独立同镜像required和iPhone真实LAN已补，社区漫画仍不可用，旧Docker回环路径失败不被LAN成功覆盖。",
+  "allNineCItems": [
+    {
+      "title": "Mansou 日常管理移动原生验收",
+      "remaining": "Android真机输入法及更完整真机矩阵仍为明确未验条件；阶段一受控管理/required接口和iPhone小说/漫画写入已有证据。",
+      "dependency": "用户明确恢复设备可用；不重查已带走Android。",
+      "evidence": [
+        {
+          "path": "docs/validation/mansou-mobile-native-20261127.json",
+          "sha256": "f2539de674db3d5c4ab229b6f4745b736685043b289557f16e331be981c4fa77"
+        },
+        {
+          "path": "docs/validation/mansou-management-ios-physical-20261201.json",
+          "sha256": "d1d16cf4441e464cfd9afa0534e0c349521e7373f45f95823bd12fe4701a8c1c"
+        },
+        {
+          "path": "docs/validation/mansou-required-auth-ios-physical-20261204.json",
+          "sha256": "4e85d2f50e7f644ac159b32db52aa5520d69a66cefd00f67658ce1ab869e6939"
+        }
+      ],
+      "status": "incomplete"
+    },
+    {
+      "title": "真实 OPDS／Mansou 与手机、平板验收",
+      "remaining": "社区远程漫画有效详情/章节、真实平板和未覆盖真实网络/声音范围。当前准确漫画ID详情500。",
+      "dependency": "真实可用样本或上游/服务外部状态变化；不试改现有源。",
+      "evidence": [
+        {
+          "path": "docs/validation/mansou-online-ios-physical-20261204.json",
+          "sha256": "8de568114f3e5ef462216b668cc800e5683fac1ab6dfde266c439d32a8a9bd5d"
+        },
+        {
+          "path": "docs/validation/mansou-async-cbz-ios-physical-20261204.json",
+          "sha256": "6a1b32703d76a9e9c1f8d0d4b6dc897849b3df12702ad3078342f930837222d3"
+        },
+        {
+          "path": "docs/validation/audiobookshelf-official-android-native-20261203.json",
+          "sha256": "0f0592dec29d2fc470cd12b10870a128607cdf8cc7a88648498730d8f0e16987"
+        }
+      ],
+      "status": "incomplete"
+    },
+    {
+      "title": "漫画布局与仿真翻页真机专项",
+      "remaining": "Android真机实际帧耗时及真机/真实平板的未覆盖系统边缘、偏移窗格和完整性能范围。",
+      "dependency": "可用且已授权的对应物理设备；模拟器mesh补验不能替代这些指标。",
+      "evidence": [
+        {
+          "path": "docs/validation/comic-layout-android-physical-20261201.json",
+          "sha256": "a28dbc8b599e935e1d9e9529b328f786640b980f21cd0cfd549c914f43d3d9f2"
+        },
+        {
+          "path": "docs/validation/comic-frame-p95-ios-physical-20261201.json",
+          "sha256": "07e1b9831905e8487e83daf60e7bc36df00fd48351698d65dec89cb8ec3af127"
+        },
+        {
+          "path": "docs/validation/comic-pair-android-emulator-20261204.json",
+          "sha256": "6a5999b7d22843f2049ef245d33f4d84a0986552bbf969c2ca0af9611bb27a49"
+        }
+      ],
+      "status": "incomplete"
+    },
+    {
+      "title": "剩余文字阅读与输入验收",
+      "remaining": "指定真机输入/无障碍人工手势、原声听辨和外部翻页器范围；已授权后移的物理耳机/来电不作为本期新阻塞。 另有模拟器即时缩放后的首次面板点击失败可独立定位，不因真机不可用跳过。",
+      "dependency": "对应物理设备/人工操作时段；当前可逆代码修复已由5488基线验证。",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-voiceover-manual-ios-physical-20261203.json",
+          "sha256": "2f2bf4b56e18cac4499709b9bf474ac9f5ffd70117849a26982f56c03f4951b5"
+        },
+        {
+          "path": "docs/validation/reader-timer-semantics-android-emulator-20261204.json",
+          "sha256": "281c549e5e038b2fa1f7fbd6f5b379eae84c955ff9fd65601f911c3200ca0437"
+        },
+        {
+          "path": "docs/validation/reader-autoscroll-touch-android-emulator-20261204.json",
+          "sha256": "b5a391fddca111db0729c7e2e70b193364bb9d7020728d78ac63e789f6113447"
+        }
+      ],
+      "status": "incomplete"
+    },
+    {
+      "title": "真机备份、导出与统计／双书专项",
+      "remaining": "Android真机备份/导出/统计、真实平板及真实远程漫画跨章联动。单库恢复与连续分享、双书本地mesh模拟器范围已补。",
+      "dependency": "真机恢复可用和有效远程漫画样本；当前社区漫画前置仍500。",
+      "evidence": [
+        {
+          "path": "docs/validation/backup-system-android-emulator-20261204.json",
+          "sha256": "5785dc7a7fbffac5d4211fa7683faee2c3e03c9c8f2fd6ed3771bf4b6c2d4100"
+        },
+        {
+          "path": "docs/validation/backup-consecutive-share-android-emulator-20261204.json",
+          "sha256": "d06a9d82f74ac0043cb366d006e46bbbc4264b71bc53d791c3e8a3a237676ca6"
+        },
+        {
+          "path": "docs/validation/comic-pair-android-emulator-20261204.json",
+          "sha256": "6a5999b7d22843f2049ef245d33f4d84a0986552bbf969c2ca0af9611bb27a49"
+        }
+      ],
+      "status": "incomplete"
+    },
+    {
+      "title": "系统打开剩余类型与多文件",
+      "remaining": "iOS Files直接多文件交付要求在两个原生对照中未满足；不能以系统分享代替该要求。",
+      "dependency": "用户决定是否接受具体平台/提供方限制；已准备不改变代码、不自动关闭整项的边界文案。",
+      "evidence": [
+        {
+          "path": "docs/validation/system-open-ios-multi-physical-boundary-20261201.json",
+          "sha256": "b48c6721049d9e9c027bcf00b58064e8e1f52c4ddc81a2893e2c2aa832772d7e"
+        },
+        {
+          "path": "docs/validation/system-open-ios-multi-native-boundary-20261128.json",
+          "sha256": "90b30b60cc554fa9574018593c30ccaad34de3f6bfe7ef30f706e3acf992c7a5"
+        },
+        {
+          "path": "docs/validation/system-open-formats-ios-physical-20261201.json",
+          "sha256": "96e0aec6fe89f778c2ec0de689966b844a1af5e32c9d230a8fc7a28498a9d9ef"
+        }
+      ],
+      "decisionPending": true,
+      "status": "incomplete"
+    },
+    {
+      "title": "本地目录与文件分享真机专项",
+      "remaining": "Android真机接收目标/延迟读取交接；目录授权/来源删除/修复真机已补，原生连续分享模拟器也已补，不重复。",
+      "dependency": "用户明确恢复被带走的Android真机可用；不继续请求解锁或安装。",
+      "evidence": [
+        {
+          "path": "docs/validation/document-folder-android-physical-20261204.json",
+          "sha256": "bea65d5095460d0a8b5bd79e29337bc912cbbf68f3d4eec2ac74c2f8d6612aa1"
+        },
+        {
+          "path": "docs/validation/html-folder-android-physical-20261204.json",
+          "sha256": "7a1a18820b59e94159f0d8ae67a0d974973ddf9f8d9278cdd8b4bbcadab4f1d5"
+        },
+        {
+          "path": "docs/validation/image-folder-android-physical-20261204.json",
+          "sha256": "4b15b69cfa07372cc036be0d3ed58106dbfcd1810fa53a7cf0658f4b92ffb6b4"
+        },
+        {
+          "path": "docs/validation/publication-file-share-android-emulator-20261204.json",
+          "sha256": "4a03aed3a7595931e7397e22955fc7521816a353008d05905857e9d4fbfd53c7"
+        }
+      ],
+      "status": "incomplete"
+    },
+    {
+      "title": "M4A／M4B 章节边界",
+      "remaining": "真实声音及原清单保留的真机/更广章节边界取样；当前声明支持的复杂编辑和无索引降级策略已实现，Android从头播放保护真机已补。",
+      "dependency": "物理设备/可听辨时段或明确新样本；不自动扩大非正常速度、隐式基址及其他编码支持。",
+      "evidence": [
+        {
+          "path": "docs/validation/audio-chapter-ios-physical-20261201.json",
+          "sha256": "b46aa4da2e66a602f19fe672c30fb93945829f1765320a4d8e8c064e8d66b67d"
+        },
+        {
+          "path": "docs/validation/audio-start-only-android-physical-20261204.json",
+          "sha256": "528bd0f1d19b99e9b09cb3f31e776fa076d0dc3b87e007b6005019356b6c77cd"
+        },
+        {
+          "path": "docs/validation/audio-lockscreen-ios-physical-20261203.json",
+          "sha256": "902324c4450cb29eb14aa9bded2a383fdf494e4e3de7e7fb7f12094dc24b590d"
+        }
+      ],
+      "status": "incomplete"
+    },
+    {
+      "title": "Wi-Fi 网络异常与剩余环境验收",
+      "remaining": "真实无线网络切换/AP隔离/跨子网等环境；HTTP流式超限和断流逻辑已有独立契约，不重复真实2GiB分支。",
+      "dependency": "可复现真实网络条件与可用设备；不凭旧连接超时声称当前AP仍隔离。",
+      "evidence": [
+        {
+          "path": "docs/validation/wifi-direct-lan-ios-physical-20261204.json",
+          "sha256": "560b9d4082d5b6aaa20937e5411d68ffe97c3a0a49f78cfe33f0c9c1f2660fca"
+        },
+        {
+          "path": "docs/validation/wifi-chunked-overflow-contract-20261129.json",
+          "sha256": "7166e0190df23d8c39557e7384ce4a7acc916e589c17d2f573c3d852be162be2"
+        },
+        {
+          "path": "docs/validation/wifi-streaming-concurrency-contract-20261129.json",
+          "sha256": "0291ae4b5a1ac1b704fe62b7dcc2c13a6605cbeaacba4647504f00a303321cfa"
+        }
+      ],
+      "status": "incomplete"
+    }
+  ],
+  "currentRemoteComicPreflight": {
+    "status": "candidate_details_still_unavailable",
+    "candidateID": "jiqimao",
+    "detailsRequest": {
+      "method": "GET",
+      "relativePath": "comics/copy_manga/jiqimao",
+      "timeoutSeconds": 15,
+      "endpointRedacted": true,
+      "status": 500,
+      "elapsedMs": 8947,
+      "bodyBytes": 144,
+      "bodySHA256": "e566fdc2be2eaa6bb400f1ba7ff89777204add7d56955b8813a562e9098516f9",
+      "HTTPResponseReceived": true,
+      "errorCode": "PLUGIN_SOURCE_ERROR",
+      "requestId": "req-gcd"
+    },
+    "chapterStructure": "NoneType",
+    "chapterGroupCount": 0,
+    "sourceCount": 3,
+    "sourceCoreFieldsExactBeforeAfter": true,
+    "sourceCoreSHA256": "7cf56811b084161f4063b853546043554f1b69537e02059f2703937cf20ebb98",
+    "ignoredDynamicMetadataFields": [
+      "health",
+      "lastCheckAt",
+      "lastUsed",
+      "lastUsedAt",
+      "quality",
+      "updatedAt"
+    ],
+    "noWrites": true,
+    "noSourcePluginOrDownloadTaskModified": true,
+    "readerNotStarted": true,
+    "secondCandidateNotQueriedAfterFailure": true,
+    "noSharedContainerInternalFilesRead": true,
+    "rawCredentialsOrPrivateEndpointNotSaved": true
+  },
+  "currentDeviceRule": "Android真机已被用户带走，之后不查询/安装/清理或请求解锁；仅独立emulator-5560。XR仍禁止使用。",
+  "pendingDecisions": {
+    "iosDirectMultiBoundary": "私有临时目录已有具体patch和证据，已异步询问，未答前不应用。",
+    "architectureShareParagraph": "此前额外授权仍待答复，未修改。"
+  },
+  "externalStateAudit": "不能用更细的模拟器绿项替代明确真机/真实无线/听辨或直接多文件要求；不重启已结束验收或扩展延期事项。",
+  "validationPlan": {
+    "tests": "本轮不改产品代码，不重复已通过5488全量/分析。",
+    "real": "只读当前服务前后元数据和一个准确作品详情，15秒预算，失败后停止，不读图/不开阅读器/不发写请求。",
+    "documents": "核JSON、证据摘要、清单链接和Git diff。"
+  },
+  "documentationAssessment": "仅更新已授权验收报告、清单和roadmap的当前事实，现有经验/技能已足够，无需新增技能；未授权的额外架构段落仍待原问题答复。",
+  "commitOrPush": false,
+  "retainedDocumentGuardFailure": {
+    "classification": "审计脚本Markdown匹配量具错误",
+    "detail": "首次按无链接文本匹配B1片段，但真实行包含Markdown链接，守卫在清单写入前失败；报告JSON已先独立写入，后按真实唯一片段接续文档写入，没有重复服务请求。"
+  },
+  "authorizedIPhone12Inventory": {
+    "exactPreviouslyAuthorizedUDIDMatched": true,
+    "identifierSHA256": "280efcd08165e87d64080a8dbf2284786097c62447aaba9755c17b0ba9ca7431",
+    "connection": {
+      "isMobileDeviceOnly": false,
+      "pairingState": "paired",
+      "tunnelState": "unavailable"
+    },
+    "listOnlyNoDeviceActions": true,
+    "AndroidNotQueried": true,
+    "XRNotUsed": true,
+    "interpretation": "此前授权的iPhone12仅有已配对记录，当前tunnelState=unavailable；不据此启动App或驱动，也不把XR或其他设备替代为目标。"
+  },
+  "currentSourceQualification": {
+    "installedCapabilities": {
+      "method": "GET",
+      "relativePath": "sources/installed",
+      "query": null,
+      "endpointRedacted": true,
+      "timeoutSeconds": 15,
+      "status": 200,
+      "bodySHA256": "1b445ccdb2b92bd6c006e666fa603da3d6518956c29213a5786d4cfc35aeb515",
+      "publicCapabilities": [
+        {
+          "key": "copy_manga",
+          "name": "拷贝漫画",
+          "enabled": true,
+          "hasSearch": true,
+          "hasComic": true
+        },
+        {
+          "key": "jm",
+          "name": "禁漫天堂",
+          "enabled": true,
+          "hasSearch": true,
+          "hasComic": true
+        },
+        {
+          "key": "builtin:zlibrary",
+          "name": "Z-Library",
+          "enabled": true,
+          "hasSearch": true,
+          "hasComic": true
+        }
+      ],
+      "elapsedMs": 9
+    },
+    "sameCatalogIDQualification": {
+      "method": "GET",
+      "relativePath": "search/copy_manga",
+      "query": {
+        "keyword": "哆啦A梦",
+        "page": "1"
+      },
+      "endpointRedacted": true,
+      "timeoutSeconds": 15,
+      "status": 200,
+      "bodySHA256": "b0f742946685020e8587bf96d943660df0fd88f55b1179ac75124aab032741d7",
+      "resultCount": 30,
+      "maxPage": 57,
+      "currentCandidateMatches": [
+        {
+          "id": "jiqimao",
+          "title": "哆啦A夢"
+        },
+        {
+          "id": "dlamdcp2",
+          "title": "哆啦A夢大長篇"
+        }
+      ],
+      "elapsedMs": 3009
+    },
+    "scope": "仅拷贝漫画已知普通漫画的准确ID在当前搜索仍存在，详情接口500；其余已安装源未验证该场景，不能据此称所有源不可用。"
+  },
+  "goalStatusRemainsActive": true,
+  "probeEvidence": [
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/01-current-metadata-before.json",
+      "sha256": "0243d3d50fde878b68fdad50819018eaaf4a7fd2c39d06accde21e5a4470105f"
+    },
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/02-current-candidate-details.json",
+      "sha256": "aff935c3007a7782c21a310d096970e2259d709f94e16d4e2f1f178f17025c07"
+    },
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/03-current-metadata-after.json",
+      "sha256": "0b495e35b0dc8a0945fed80a573bf1214db64342835a0303aacc9311230684da"
+    },
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/05-current-comic-preflight-result.json",
+      "sha256": "40cc39782f017bec4dad934b6b1fead7a09f72fc4edbf87ce0dfccc15a3301b2"
+    },
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/06-eligible-comic-source-summary.json",
+      "sha256": "83de23bfdbe3dee689e4976bf6fe680c43ab1abb6e86b8be93a991346fff23da"
+    },
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/07-current-installed-capabilities.json",
+      "sha256": "ae6e3a112d7342e8b36bae4d6973d14d8d8f5ffe598c1bf839947496c18a6606"
+    },
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/08-current-search-qualification.json",
+      "sha256": "bdf493a6e0661f16369b7b4821cfcedca49ee7013de083baa4189abf6b2ef700"
+    },
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/iphone12-availability-summary.json",
+      "sha256": "3f0c33c4351e1c4b577b16047ee9b2a2ef3b225648957426f5e7d090b90c8347"
+    },
+    {
+      "path": "/private/tmp/fbooks-remaining-checklist-audit-20261204/ios-direct-multi-boundary-proposal.json",
+      "sha256": "f22a7d1d26f5312c7bba986cec7496afc9885d33864c183caede82a54183c6e6"
+    }
+  ],
+  "meaningfulIndependentWorkRemains": [
+    {
+      "checklistItem": "剩余文字阅读与输入验收",
+      "target": "reader-timer-semantics-android-emulator-20261204.json保留的首次缩放后计时面板点击失败",
+      "nextAction": "仅在专属模拟器做受控输入时序/原生坐标与Flutter命中对照；不盲重复原点击，不扩大业务范围，不先假定产品或量具根因。",
+      "originalEvidence": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/43a-immediate-tablet-panel-failure.json"
+    }
+  ],
+  "blockedAuditEligible": false
+}

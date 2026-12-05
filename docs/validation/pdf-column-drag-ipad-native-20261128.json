@@ -1,0 +1,362 @@
+{
+  "date": "2026-11-28",
+  "scope": "iPad公开复杂PDF双向手柄跨栏、菜单原生节点与离线恢复",
+  "status": "两组受控业务通过；驱动收尾失败另列，C整项未完成",
+  "verificationPlan": {
+    "unit": "无新增产品修改；417输入匹配Android菜单修复已通过14直接/分析/全量5379项版本，不重复测试",
+    "native": "同公开原件、独立起始/结束手柄、固定端/精确范围/引文、四个菜单节点完整可触达并点击高亮；来源停止后的新进程完整行/文件/位置恢复",
+    "notCovered": "复杂PDF跨页手柄、双页横向边缘、VoiceOver完整流程、真机及其他复杂文件；不使用全选代替拖动"
+  },
+  "device": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "physical": false,
+    "points": [
+      820,
+      1180
+    ],
+    "pixels": [
+      1640,
+      2360
+    ],
+    "excludedIPhoneNotUsed": true,
+    "otherBootedSimulatorUntouched": true
+  },
+  "product": {
+    "inputCount": 417,
+    "inputManifest": "product-inputs.json",
+    "currentInputsMatch": true,
+    "appFiles": 216,
+    "appFileManifest": "final-app-manifest.json",
+    "appManifestSha256": "8b2146b4518410de772cf352ca2463d48baee25c1e6ba512bc957b29fd59dd9b",
+    "allAppFilesMatch": true,
+    "packaging": {
+      "bundleIdentifiers": {
+        "Info.plist": {
+          "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+          "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance"
+        },
+        "PlugIns/ShareExtension.appex/Info.plist": {
+          "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance.ShareExtension",
+          "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance.ShareExtension"
+        }
+      },
+      "adHocSignatureVerified": true,
+      "originalAppNeverInstalled": true,
+      "files": 216
+    },
+    "noNewProductChanges": true,
+    "existingTestEvidence": "pdf-column-drag-android-native-20261128.json",
+    "menuBoundary": "顶层Align保持，显式子节点语义边界仅包内部AdaptiveTextSelectionToolbar；本轮未运行旧iPad包，不据此声称旧包必有同一缺陷"
+  },
+  "source": {
+    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+    "title": "Deep Residual Learning for Image Recognition",
+    "pages": 9,
+    "testedPage": 1,
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+    "structuredSource": "/private/tmp/fbooks-pdf-complex-source-20261128/structured-text.json",
+    "textLayerBoundary": "规范引文保留软连字符控制值、图表轴文字、脚注与隐藏页码；本轮不声明语义去连字符或全部版面阅读顺序完善"
+  },
+  "gesturePlan": {
+    "pageBoundsPoints": [
+      10,
+      42,
+      800,
+      1035
+    ],
+    "forward": {
+      "initialWord": "Deeper",
+      "initialRange": [
+        169,
+        175
+      ],
+      "moving": "b",
+      "fixedStart": 169,
+      "startHandleRect": [
+        130,
+        376,
+        160,
+        406
+      ],
+      "pointerStart": [
+        140,
+        386
+      ],
+      "pointerEnd": [
+        520,
+        837
+      ],
+      "expectedRange": [
+        169,
+        3651
+      ]
+    },
+    "reverse": {
+      "initialWord": "degradation",
+      "initialRange": [
+        3640,
+        3651
+      ],
+      "moving": "a",
+      "fixedEnd": 3651,
+      "startHandleRect": [
+        423,
+        791,
+        453,
+        821
+      ],
+      "pointerStart": [
+        443,
+        810
+      ],
+      "pointerEnd": [
+        86,
+        359
+      ],
+      "expectedRange": [
+        169,
+        3651
+      ]
+    },
+    "allSelectUsed": false
+  },
+  "groups": [
+    {
+      "name": "09-forward",
+      "record": {
+        "id": "444c2fe8-03f9-46c8-a3a6-44011252b6e1",
+        "publication_id": "ed98c84a-365f-4d63-bb88-64b499a64f64",
+        "locator_type": "pdf-text-range",
+        "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":169,\"end\":3651,\"version\":1}]}",
+        "quote": "Deeper neural networks are more difficult to train. We\npresent a residual learning framework to ease the training\nof networks that are substantially deeper than those used\npreviously. We explicitly reformulate the layers as learn\u0002ing residual functions with reference to the layer inputs, in\u0002stead of learning unreferenced functions. We provide com\u0002prehensive empirical evidence showing that these residual\nnetworks are easier to optimize, and can gain accuracy from\nconsiderably increased depth. On the ImageNet dataset we\nevaluate residual nets with a depth of up to 152 layers—8×\ndeeper than VGG nets [40] but still having lower complex\u0002ity. An ensemble of these residual nets achieves 3.57% error\non the ImageNet test set. This result won the 1st place on the\nILSVRC 2015 classification task. We also present analysis\non CIFAR-10 with 100 and 1000 layers.\nThe depth of representations is of central importance\nfor many visual recognition tasks. Solely due to our ex\u0002tremely deep representations, we obtain a 28% relative im\u0002provement on the COCO object detection dataset. Deep\nresidual nets are foundations of our submissions to ILSVRC\n& COCO 2015 competitions1\n, where we also won the 1st\nplaces on the tasks of ImageNet detection, ImageNet local\u0002ization, COCO detection, and COCO segmentation.\n1. Introduction\nDeep convolutional neural networks [22, 21] have led\nto a series of breakthroughs for image classification [21,\n49, 39]. Deep networks naturally integrate low/mid/high\u0002level features [49] and classifiers in an end-to-end multi\u0002layer fashion, and the “levels” of features can be enriched\nby the number of stacked layers (depth). Recent evidence\n[40, 43] reveals that network depth is of crucial importance,\nand the leading results [40, 43, 12, 16] on the challenging\nImageNet dataset [35] all exploit “very deep” [40] models,\nwith a depth of sixteen [40] to thirty [16]. Many other non\u0002trivial visual recognition tasks [7, 11, 6, 32, 27] have also\n1http://image-net.org/challenges/LSVRC/2015/ and\nhttp://mscoco.org/dataset/#detections-challenge2015.\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntraining error (%)\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntest error (%)\n56-layer\n20-layer\n56-layer\n20-layer\nFigure 1. Training error (left) and test error (right) on CIFAR-10\nwith 20-layer and 56-layer “plain” networks. The deeper network\nhas higher training error, and thus test error. Similar phenomena\non ImageNet is presented in Fig. 4.\ngreatly benefited from very deep models.\nDriven by the significance of depth, a question arises: Is\nlearning better networks as easy as stacking more layers?\nAn obstacle to answering this question was the notorious\nproblem of vanishing/exploding gradients [14, 1, 8], which\nhamper convergence from the beginning. This problem,\nhowever, has been largely addressed by normalized initial\u0002ization [23, 8, 36, 12] and intermediate normalization layers\n[16], which enable networks with tens of layers to start con\u0002verging for stochastic gradient descent (SGD) with back\u0002propagation [22].\nWhen deeper networks are able to start converging, a\ndegradation problem has been exposed: with the network\ndepth increasing, accuracy gets saturated (which might be\nunsurprising) and then degrades rapidly. Unexpectedly,\nsuch degradation is not caused by overfitting, and adding\nmore layers to a suitably deep model leads to higher train\u0002ing error, as reported in [10, 41] and thoroughly verified by\nour experiments. Fig. 1 shows a typical example.\nThe degradation",
+        "color": "yellow",
+        "note": "",
+        "created_at": 1795877003,
+        "updated_at": 1795877003
+      },
+      "expectedRange": [
+        169,
+        3651
+      ],
+      "ranges": [
+        {
+          "page": 1,
+          "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+          "start": 169,
+          "end": 3651,
+          "version": 1
+        }
+      ],
+      "buttons": [
+        {
+          "label": "复制",
+          "x": 8.0,
+          "y": 269.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "全选",
+          "x": 70.0,
+          "y": 269.0,
+          "width": 64.0,
+          "height": 58.0
+        },
+        {
+          "label": "高亮",
+          "x": 133.0,
+          "y": 269.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "添加笔记",
+          "x": 196.0,
+          "y": 269.0,
+          "width": 94.0,
+          "height": 58.0
+        }
+      ],
+      "previousFullRowsUnchanged": true,
+      "quoteLengthUtf16": 3482,
+      "quoteSha256": "1f87226e45a53470ff352cb815c0d3f54e301b5b7c21faa15950bfd10bd96e5a",
+      "allSelectUsed": false
+    },
+    {
+      "name": "12-reverse",
+      "record": {
+        "id": "3fd3c070-a4fb-4acf-bae7-0577d64792c0",
+        "publication_id": "ed98c84a-365f-4d63-bb88-64b499a64f64",
+        "locator_type": "pdf-text-range",
+        "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":169,\"end\":3651,\"version\":1}]}",
+        "quote": "Deeper neural networks are more difficult to train. We\npresent a residual learning framework to ease the training\nof networks that are substantially deeper than those used\npreviously. We explicitly reformulate the layers as learn\u0002ing residual functions with reference to the layer inputs, in\u0002stead of learning unreferenced functions. We provide com\u0002prehensive empirical evidence showing that these residual\nnetworks are easier to optimize, and can gain accuracy from\nconsiderably increased depth. On the ImageNet dataset we\nevaluate residual nets with a depth of up to 152 layers—8×\ndeeper than VGG nets [40] but still having lower complex\u0002ity. An ensemble of these residual nets achieves 3.57% error\non the ImageNet test set. This result won the 1st place on the\nILSVRC 2015 classification task. We also present analysis\non CIFAR-10 with 100 and 1000 layers.\nThe depth of representations is of central importance\nfor many visual recognition tasks. Solely due to our ex\u0002tremely deep representations, we obtain a 28% relative im\u0002provement on the COCO object detection dataset. Deep\nresidual nets are foundations of our submissions to ILSVRC\n& COCO 2015 competitions1\n, where we also won the 1st\nplaces on the tasks of ImageNet detection, ImageNet local\u0002ization, COCO detection, and COCO segmentation.\n1. Introduction\nDeep convolutional neural networks [22, 21] have led\nto a series of breakthroughs for image classification [21,\n49, 39]. Deep networks naturally integrate low/mid/high\u0002level features [49] and classifiers in an end-to-end multi\u0002layer fashion, and the “levels” of features can be enriched\nby the number of stacked layers (depth). Recent evidence\n[40, 43] reveals that network depth is of crucial importance,\nand the leading results [40, 43, 12, 16] on the challenging\nImageNet dataset [35] all exploit “very deep” [40] models,\nwith a depth of sixteen [40] to thirty [16]. Many other non\u0002trivial visual recognition tasks [7, 11, 6, 32, 27] have also\n1http://image-net.org/challenges/LSVRC/2015/ and\nhttp://mscoco.org/dataset/#detections-challenge2015.\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntraining error (%)\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntest error (%)\n56-layer\n20-layer\n56-layer\n20-layer\nFigure 1. Training error (left) and test error (right) on CIFAR-10\nwith 20-layer and 56-layer “plain” networks. The deeper network\nhas higher training error, and thus test error. Similar phenomena\non ImageNet is presented in Fig. 4.\ngreatly benefited from very deep models.\nDriven by the significance of depth, a question arises: Is\nlearning better networks as easy as stacking more layers?\nAn obstacle to answering this question was the notorious\nproblem of vanishing/exploding gradients [14, 1, 8], which\nhamper convergence from the beginning. This problem,\nhowever, has been largely addressed by normalized initial\u0002ization [23, 8, 36, 12] and intermediate normalization layers\n[16], which enable networks with tens of layers to start con\u0002verging for stochastic gradient descent (SGD) with back\u0002propagation [22].\nWhen deeper networks are able to start converging, a\ndegradation problem has been exposed: with the network\ndepth increasing, accuracy gets saturated (which might be\nunsurprising) and then degrades rapidly. Unexpectedly,\nsuch degradation is not caused by overfitting, and adding\nmore layers to a suitably deep model leads to higher train\u0002ing error, as reported in [10, 41] and thoroughly verified by\nour experiments. Fig. 1 shows a typical example.\nThe degradation",
+        "color": "yellow",
+        "note": "",
+        "created_at": 1795877091,
+        "updated_at": 1795877091
+      },
+      "expectedRange": [
+        169,
+        3651
+      ],
+      "ranges": [
+        {
+          "page": 1,
+          "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+          "start": 169,
+          "end": 3651,
+          "version": 1
+        }
+      ],
+      "buttons": [
+        {
+          "label": "复制",
+          "x": 8.0,
+          "y": 269.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "全选",
+          "x": 70.0,
+          "y": 269.0,
+          "width": 64.0,
+          "height": 58.0
+        },
+        {
+          "label": "高亮",
+          "x": 133.0,
+          "y": 269.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "添加笔记",
+          "x": 196.0,
+          "y": 269.0,
+          "width": 94.0,
+          "height": 58.0
+        }
+      ],
+      "previousFullRowsUnchanged": true,
+      "quoteLengthUtf16": 3482,
+      "quoteSha256": "1f87226e45a53470ff352cb815c0d3f54e301b5b7c21faa15950bfd10bd96e5a",
+      "allSelectUsed": false
+    }
+  ],
+  "menuAcceptance": {
+    "groups": 2,
+    "nativeButtons": 8,
+    "allBoundsInsideViewport": true,
+    "minimumWidthHeightPoints": 30,
+    "actionsActuallyClicked": [
+      "高亮"
+    ],
+    "copyAndSelectAllCallbacksNotReplaced": true,
+    "voiceOverFlowValidated": false
+  },
+  "offlineRestore": {
+    "oldPid": 51701,
+    "newPid": 52061,
+    "records": 2,
+    "fullAnnotationRowsIdentical": true,
+    "sourceAndAssetRowsIdentical": true,
+    "pageOneProgressRestored": true,
+    "flutterPreferencesIdentical": true,
+    "flutterPreferences": {},
+    "managedFilesSha256": {
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/9F4B71DF-76D8-4445-989C-647A2170CCF4/Library/Application Support/fbooks/library/78a3fd54-9b1d-4506-b069-682a9851a174.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/9F4B71DF-76D8-4445-989C-647A2170CCF4/Library/Application Support/fbooks/library/2cebbb46-dcce-47e1-af08-f537ee7c75bb.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+    },
+    "sourceStoppedPid": 51322
+  },
+  "visual": {
+    "restored": {
+      "crop": [
+        150,
+        650,
+        1490,
+        1780
+      ],
+      "mode": "RGB",
+      "same": true,
+      "originalPixels": [
+        1640,
+        2360
+      ],
+      "cropPixels": [
+        1340,
+        1130
+      ],
+      "originalBytes": 1279743,
+      "optimizedBytes": 224664
+    },
+    "inspection": "07-handles.webp仅Deeper选中；10-handles.webp仅右栏degradation新选区；15-restored.webp左栏起点至右栏degradation末端高亮可见，RGB裁剪与重启前相同",
+    "originalsRetained": true,
+    "optimizedBeforeViewing": true,
+    "allNinePagesVisuallyReviewed": false
+  },
+  "cleanup": {
+    "testBundleUninstalled": true,
+    "allTestDataRemoved": true,
+    "originalContainerUnchanged": true,
+    "originalFilesUnchanged": 34,
+    "archiveMembers": 11,
+    "archiveFiles": [
+      {
+        "path": "Documents/fbooks.sqlite",
+        "bytes": 118784,
+        "sha256": "81e209f7c77fe81ae94f55883c1351d9f76ae262a994bfd3839a2187e7b85bf9"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/2cebbb46-dcce-47e1-af08-f537ee7c75bb.png",
+        "bytes": 88311,
+        "sha256": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/78a3fd54-9b1d-4506-b069-682a9851a174.pdf",
+        "bytes": 603123,
+        "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+      },
+      {
+        "path": "Library/Application Support/system-open-native-20261127-01/state.json",
+        "bytes": 1174,
+        "sha256": "38064514123edda66c1c4858552e898078e3fcebdaa67a0e4337f5d65d732d5f"
+      }
+    ],
+    "archiveBytes": 839680,
+    "quickCheck": "ok",
+    "archiveDatabaseRowsIdentical": true,
+    "archiveAnnotationCount": 2,
+    "simulatorShutdown": true,
+    "runnerTerminationPid": 51339,
+    "wdaExitCode": 73,
+    "shutdownAfterDriverExited": true
+  },
+  "sourceExitCode": 130,
+  "wdaExitCode": 73,
+  "retainedFailures": [
+    {
+      "failure": "SIGINT后1_Test日志等待30秒仍未完成，驱动退出73",
+      "classification": "驱动收尾环境问题",
+      "evidence": "wda.log",
+      "resolution": "业务与归档证据独立完成；模拟器保持运行直到驱动终态，再关闭，不称整套XCTest通过"
+    }
+  ],
+  "limitations": [
+    "仅此公开PDF第一页双向跨栏/iPad纵屏模拟器，不推广所有复杂PDF",
+    "正反两次独立保存为不同ID的同一规范跨度，后一次未改前一次完整行",
+    "本轮仅补正向验收，不将它追认为历史iPad包的失败或修复前后因果对照",
+    "复杂PDF手柄跨页、双页横向边缘、真机、VoiceOver/TalkBack完整流程仍待验"
+  ],
+  "documentationAssessment": "同步架构、路线图及清单；既有独立手柄、菜单/语义边界、归档和驱动收尾经验足够，无需新增技能或重复lesson",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-column-drag-ipad-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 87,
+    "sha256": "d5f84f43db76be77cae06357b38ad9c21e6adf017949778ae9f5e01b1cf39159"
+  }
+}

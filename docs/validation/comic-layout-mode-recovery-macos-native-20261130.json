@@ -1,0 +1,396 @@
+{
+  "date": "2026-11-30",
+  "scope": "macOS独立包漫画系统鼠标翻页、横向contain、纵向适宽及模式切换/冷恢复",
+  "result": "发现并修复切换纵向模式后被异步图片布局覆盖进度；自动化及受控桌面复验通过，C真机整项未完成",
+  "verificationPlan": {
+    "businessRules": "新增Widget回归以延迟前三页外部读取，核对目标页、所有保存值、视口中心及用户滚动后继续保存；其余漫画模块覆盖失败恢复与手势",
+    "nativeContract": "独立自制5页CBZ；旧包LTR单页/RTL双页鼠标翻页及旧失败，修复包第4页冷启动后实际切纵向、滚轮至第5页及新进程恢复；无需外部服务器",
+    "baseline": "漫画49项、flutter analyze、flutter test全部5386项、两文件格式检查、macOS独立Debug构建",
+    "notVerified": "物理手机/平板、实际帧耗时、系统边缘返回、双书偏移手势、VoiceOver及其他尺寸/全部模式组合；不重复已通过全量"
+  },
+  "provenance": {
+    "evidenceRoot": "/private/tmp/fbooks-comic-macos-native-20261130",
+    "bundle": "com.github.vonhezhou.fbooks.desktopSlidersAcceptance",
+    "oldApp": "/private/tmp/fbooks-desktop-slider-frame-20261129/FbooksDesktopSlidersAcceptance.app",
+    "fixedApp": "/private/tmp/fbooks-comic-macos-native-20261130/FbooksComicFixedAcceptance.app",
+    "oldProductInputs": 417,
+    "fixedProductInputs": 417,
+    "currentFixedHashesExact": true,
+    "fixedAppFiles": 88,
+    "productDifference": [
+      {
+        "path": "lib/features/reader/presentation/comic_reader_page.dart",
+        "old": "1682459a1702a64860fab993b0530fe2040b5cb2f67bea14f1f2ad064edc8827",
+        "fixed": "c0e990c31237d5a34aac3291c3b2246d486acd1b21aa06fcb90151826d8c3fbf"
+      }
+    ],
+    "oldBaselineTests": 5385,
+    "fixedBaselineTests": 5386,
+    "newPermanentRegressionTests": 1,
+    "oldOnlyEvidence": "02–24旧冻结版本，pixel-contract.json/cold-contract.json；不追认为修复版通过",
+    "fixedEvidence": "25–45修复包；fixed-pixel-contract.json及两份fixed-*-cold-contract.json",
+    "ownedPids": [
+      35432,
+      35719,
+      38154,
+      38464,
+      38613
+    ],
+    "signature": "保留sandbox/allow-jit/user-selected-rw/network权限，独立副本ad-hoc签名及codesign --verify --deep通过"
+  },
+  "fixture": {
+    "bytes": 65650,
+    "sha256": "b256322719efa7243ff06cfc1a0ddc0c7ed3c1eb02148c8001a90e26765ca8c2",
+    "managedArchiveBytesExact": true,
+    "pageCount": 5,
+    "geometry": "1/2/3/5为1200×1600，4为1600×900；四边24px标记与各页不同底色；fixture-manifest.json含逐图摘要"
+  },
+  "defect": {
+    "old": "19-cold-stable-observed.json中index3/004.png，22/24切vertical后index0/PAGE1；mode-switch-old-failure.sqlite保留",
+    "cause": "文件读取和解码前零高度使列表塌缩，晚到图片改变几何；按最近页顶判页可能覆盖真正包含视口中心的页",
+    "fix": "模式切换/恢复保留目标锚点，图片就绪重对齐；读取和首帧解码前保留非零页高，保留RawImage子树；实际用户滚动、导航或自动滚动释放；优先按视口中心所在页同步进度",
+    "fixedNative": "PID38464新进程保持第4页且前三页需新解码，实际切vertical后39/41保持index3/004.png；实际滚轮42/43进入index4，PID38613恢复index4"
+  },
+  "contracts": {
+    "oldHorizontalPixels": "pixel-contract.json",
+    "fixedPixels": {
+      "fixedRTLSpread": [
+        {
+          "stage": "36-fixed-cold-page-four",
+          "page": 5,
+          "cell": [
+            0,
+            0,
+            796,
+            1200
+          ],
+          "observedBounds": [
+            0,
+            70,
+            796,
+            1130
+          ],
+          "expectedContainBounds": [
+            0.0,
+            69.33333333333337,
+            796.0,
+            1130.6666666666665
+          ],
+          "edgeMarkers": {
+            "top": {
+              "box": [
+                0,
+                70,
+                796,
+                85
+              ],
+              "pixels": 11940
+            },
+            "bottom": {
+              "box": [
+                0,
+                1115,
+                796,
+                1130
+              ],
+              "pixels": 11940
+            },
+            "left": {
+              "box": [
+                0,
+                86,
+                15,
+                1114
+              ],
+              "pixels": 15420
+            },
+            "right": {
+              "box": [
+                781,
+                86,
+                796,
+                1114
+              ],
+              "pixels": 14340
+            }
+          },
+          "backgroundPixels": 742721
+        },
+        {
+          "stage": "36-fixed-cold-page-four",
+          "page": 4,
+          "cell": [
+            804,
+            0,
+            1600,
+            1200
+          ],
+          "observedBounds": [
+            804,
+            376,
+            1600,
+            823
+          ],
+          "expectedContainBounds": [
+            804.0,
+            376.125,
+            1600.0,
+            823.875
+          ],
+          "edgeMarkers": {
+            "top": {
+              "box": [
+                804,
+                376,
+                1600,
+                388
+              ],
+              "pixels": 9552
+            },
+            "bottom": {
+              "box": [
+                804,
+                812,
+                1600,
+                823
+              ],
+              "pixels": 8756
+            },
+            "left": {
+              "box": [
+                804,
+                389,
+                815,
+                811
+              ],
+              "pixels": 4642
+            },
+            "right": {
+              "box": [
+                1589,
+                389,
+                1600,
+                811
+              ],
+              "pixels": 4642
+            }
+          },
+          "backgroundPixels": 309285
+        }
+      ],
+      "fixedVerticalLandscape": {
+        "page": 4,
+        "bounds": [
+          0,
+          15,
+          1600,
+          914
+        ],
+        "markers": {
+          "top": {
+            "box": [
+              0,
+              15,
+              1600,
+              38
+            ],
+            "pixels": 36800
+          },
+          "bottom": {
+            "box": [
+              0,
+              891,
+              1600,
+              914
+            ],
+            "pixels": 36800
+          },
+          "left": {
+            "box": [
+              0,
+              39,
+              24,
+              890
+            ],
+            "pixels": 20424
+          },
+          "right": {
+            "box": [
+              1576,
+              39,
+              1600,
+              890
+            ],
+            "pixels": 20424
+          }
+        },
+        "fullWidth": 1600,
+        "expectedHeight": 900,
+        "allFourEdgesVisible": true
+      },
+      "fixedVerticalPortraitBottom": {
+        "page": 5,
+        "markers": {
+          "left": {
+            "box": [
+              0,
+              0,
+              31,
+              1135
+            ],
+            "pixels": 35185
+          },
+          "right": {
+            "box": [
+              1569,
+              0,
+              1600,
+              1135
+            ],
+            "pixels": 33517
+          },
+          "bottom": {
+            "box": [
+              0,
+              1137,
+              1600,
+              1168
+            ],
+            "pixels": 49104
+          }
+        },
+        "fullWidth": 1600,
+        "visibleBottomEdge": true,
+        "topIntentionallyScrolledOutsideViewport": true
+      }
+    },
+    "fixedHorizontalCold": {
+      "pids": [
+        38154,
+        38464
+      ],
+      "preferencesExact": true,
+      "fullLocatorExact": true,
+      "progressionExact": true,
+      "rgbEqual": true,
+      "crop": [
+        0,
+        128,
+        1600,
+        900
+      ],
+      "differenceBox": null
+    },
+    "fixedVerticalCold": {
+      "pids": [
+        38464,
+        38613
+      ],
+      "preferencesExact": true,
+      "bookRowExact": true,
+      "fullLocatorExact": true,
+      "progressionExact": true,
+      "pageIndex": 4,
+      "withinPageScrollOffsetNotStored": true
+    },
+    "verticalLimit": "locator保存页号而非页内滚动偏移，未宣称纵向页内RGB精确恢复"
+  },
+  "inputAndImages": {
+    "input": "真实OS CGEvent，先核独立bundle/PID、前台与800×600逻辑窗口；不等同物理人手",
+    "traceLimit": "无应用内pointer-ID轨迹；不能判断缺失UP具体位于OS或engine哪层",
+    "images": "仅应用自身Flutter渲染图，原件1600×1200，本地WebP副本先压缩后查看，详见image-metrics.json；非OS截图，无录屏权限申请"
+  },
+  "verification": {
+    "analyze": "No issues found, exit0",
+    "comicModule": "49 passed, comic-module-tests-verified.log",
+    "fullTests": "5386 passed, full-tests.log",
+    "format": "2 files, 0 changed, exit0",
+    "diffCheck": "git diff --check exit0",
+    "build": "build-fixed.log成功；flutter_tts现有Swift Package Manager未来兼容提示保留"
+  },
+  "failuresRetained": [
+    {
+      "evidence": "mode-switch-regression-red.log",
+      "classification": "已有产品缺陷",
+      "detail": "旧源码新增回归失败，未保留第4页；native失败独立保留"
+    },
+    {
+      "evidence": "mode-switch-regression-green.log",
+      "classification": "本次候选实现问题，已解决",
+      "detail": "仅锚定但零高度导致超时；同时保留读取/解码期页高"
+    },
+    {
+      "evidence": "comic-module-tests.log",
+      "classification": "本次候选实现问题，已解决",
+      "detail": "两侧边用例超时，继续定位图片就绪与布局"
+    },
+    {
+      "evidence": "comic-module-tests-fixed.log",
+      "classification": "本次候选实现问题，已解决",
+      "detail": "新增解码spinner导致9项等待超时，移除新增持续动画并保留RawImage子树"
+    },
+    {
+      "evidence": "comic-module-tests-fixed-2.log",
+      "classification": "已有判页逻辑问题由新几何暴露，已解决",
+      "detail": "两侧边用例Expected1 Actual2；改为优先包含视口中心的页"
+    },
+    {
+      "evidence": "comic-module-tests-final.log",
+      "classification": "新增测试输入问题，已解决",
+      "detail": "固定800px未跨过1200px图片；按实际页末边计算手势，保留5/5断言"
+    },
+    {
+      "evidence": "31-fixed-page.json / curl-readonly-inspection.json / 34-release-outstanding.log",
+      "classification": "原生量具输入释放缺口，已接续解决",
+      "detail": "原5秒等待失败且index0未提交；只读VM核_dragging=true/_release=null/ticker不活动，仅补发缺失leftMouseUp提交index1，未重拖或改截止；helper退出前保留事件source生命期。无pointer轨迹，不归因具体输入层"
+    },
+    {
+      "evidence": "inspect_curl.py及原始运行轨迹",
+      "classification": "诊断工具参数问题，已解决",
+      "detail": "VM初稿用classId而API需objectId；不存在32文件的保护脚本中断未kill应用；修正后只接续未执行步骤"
+    },
+    {
+      "evidence": "观察阶段原始plist/渲染快照",
+      "classification": "短快照未就绪观察",
+      "detail": "popup动画与偏好部分键初次缺席不计通过，仅稳定快照计通过"
+    }
+  ],
+  "cleanup": {
+    "ownedPidsStopped": [
+      35432,
+      35719,
+      38154,
+      38464,
+      38613
+    ],
+    "originalLibraryBefore": {
+      "stored_publications": true,
+      "stored_reading_progresses": true,
+      "stored_book_collections": true,
+      "stored_collection_publications": true,
+      "quickCheck": "ok",
+      "preferencesUnchanged": true
+    },
+    "originalLibraryAfter": {
+      "stored_publications": true,
+      "stored_reading_progresses": true,
+      "stored_book_collections": true,
+      "stored_collection_publications": true,
+      "quickCheck": "ok",
+      "preferencesUnchanged": true
+    },
+    "removedExclusiveSupport": true,
+    "removedExclusiveDatabase": true,
+    "removedComicPreferenceKeys": [
+      "flutter.comic-reading-mode",
+      "flutter.comic-reading-style",
+      "flutter.comic-double-page",
+      "flutter.comic-background",
+      "flutter.comic-page-gap"
+    ],
+    "otherAppPreferencesUnchanged": true,
+    "sourceAndAppEvidenceRetained": true
+  },
+  "remaining": "当前无本轮已确认而未修复的产品缺陷；物理设备等范围仍待验，不操作用户拒绝的iPhone XR，不提交或推送",
+  "documentationAndSkillAssessment": "同步清单、路线图、架构与经验；现有Widget及静态分析技能足够，无需新增或修改技能"
+}

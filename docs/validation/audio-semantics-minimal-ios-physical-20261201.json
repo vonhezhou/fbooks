@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-01",
+  "status": "three_minimal_route_conditions_did_not_reproduce_formal_mp3_semantic_loss",
+  "scope": "iPhone12纯Flutter最小界面：无Slider/连续Material Slider/自适应Slider，均执行原生打开播放器→关闭→合成busy错误→重开→关闭；三独立PID、18阶段Flutter/原生语义都保留。不是正式MP3失败恢复通过证据，原问题与C继续未完成。",
+  "evidenceRoot": "/private/tmp/fbooks-audio-semantics-minimal-ios-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "XRNotUsed": true
+  },
+  "package": {
+    "path": "/private/tmp/fbooks-audio-semantics-minimal-ios-20261201/FbooksAudioSemanticsMinimal.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "mode": "Release",
+    "files": 160,
+    "entry": "minimal.dart，未import Fbooks业务Dart",
+    "entrySHA256": "9195e71f117f5b87170f4c0fcd4e09e8a066fc6c80b16e64f5150bfda2b608f8",
+    "theme": "Material3 dark，设备平台默认iOS",
+    "host": "沿用独立临时Flutter/iOS宿主与正常插件注册，仅增加只读bundle身份；未创建/加载/播放音频，不称移除了全部原生插件",
+    "mainNotUsed": true,
+    "SDKOrProductChanged": false,
+    "analysis": "No issues found",
+    "independentSignatureDeepStrict": true,
+    "hostAppDelegateRestored": true,
+    "signatureMetadataBoundary": "复用签名脚本历史Profile打印和formalMain字段；安装前已校正pureFlutterMinimalRelease/formalMainUsed=false并保留原侧车记录，以实际build ios --release及入口内容确定身份"
+  },
+  "verificationPlan": {
+    "unit": "无产品修改，不增加静态文案或框架行为镜像单测；纯UI原生对照用于定位，不作为永久产品回归",
+    "real": "同一最小Release包、三新PID1830/1835/1836；真实WDA按钮输入，Flutter两语义开关/节点与原生可见标记、实际UI回调事件顺序交叉核对",
+    "notExecuted": [
+      "正式MP3真实导入/失败恢复",
+      "音频时钟流更新/AVFoundation错误/播放服务生命周期",
+      "外部Files应用切换/系统来件",
+      "精确复刻SpeechPlaybackHost/Provider/正式主题状态",
+      "原失败UIKit容器/Flutter树历史回溯",
+      "其他设备/系统/VoiceOver/性能"
+    ],
+    "baseline": "501产品输入与既有分析/5399基线精确，无产品改动不重复全量"
+  },
+  "minimalConditions": {
+    "NONE": "无Slider，保留48高占位",
+    "MATERIAL": "连续Slider，value3857/min0/max24032/divisions空；未实际拖动/播放更新值",
+    "ADAPTIVE": "同参数Slider.adaptive构造组",
+    "sharedFlow": "相同MaterialPageRoute、DialogRoute busy500ms/removeRoute/await completed、SnackBar错误、相同mini行与后续重新打开；原生按钮触发合成UI状态，不模拟真实音频成功或失败"
+  },
+  "observer": {
+    "storage": "只读遍历现有renderViews.semanticsOwner.rootSemanticsNode，250ms落盘、500节点预算，所有观察低于预算",
+    "forcedSemanticsOrActions": false,
+    "semanticsFlags": "framework/platform均true",
+    "nodeRoleBoundary": "错误提示在此系统为XCUIElementTypeOther，不能限定StaticText"
+  },
+  "contracts": {
+    "passedAllThreeMinimalCases": true,
+    "cases": [
+      {
+        "case": "NONE",
+        "pid": 1830,
+        "passed": true,
+        "steps": [
+          "first player visible",
+          "first close root visible",
+          "busy removed and error visible",
+          "second player visible",
+          "second close root visible"
+        ],
+        "recordedActions": [
+          "case-open",
+          "good-busy-start",
+          "good-busy-ended",
+          "close-player",
+          "player-route-completed",
+          "bad-busy-start",
+          "bad-busy-ended",
+          "good-busy-start",
+          "good-busy-ended",
+          "close-player",
+          "player-route-completed"
+        ],
+        "observations": [
+          {
+            "stage": "NONE-00-root",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "NONE-01-player",
+            "flutterNodes": 19,
+            "nativeLabelledNodes": 15,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "PLAYER STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "NONE-02-closed",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "NONE-03-error",
+            "flutterNodes": 15,
+            "nativeLabelledNodes": 12,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "INVALID FILE ERROR",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "NONE-04-reopened",
+            "flutterNodes": 19,
+            "nativeLabelledNodes": 15,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "PLAYER STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "NONE-05-root-final",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          }
+        ]
+      },
+      {
+        "case": "MATERIAL",
+        "pid": 1835,
+        "passed": true,
+        "steps": [
+          "first player visible",
+          "first close root visible",
+          "busy removed and error visible",
+          "second player visible",
+          "second close root visible"
+        ],
+        "recordedActions": [
+          "case-open",
+          "good-busy-start",
+          "good-busy-ended",
+          "close-player",
+          "player-route-completed",
+          "bad-busy-start",
+          "bad-busy-ended",
+          "good-busy-start",
+          "good-busy-ended",
+          "close-player",
+          "player-route-completed"
+        ],
+        "observations": [
+          {
+            "stage": "MATERIAL-00-root",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "MATERIAL-01-player",
+            "flutterNodes": 22,
+            "nativeLabelledNodes": 16,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "PLAYER STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "MATERIAL-02-closed",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "MATERIAL-03-error",
+            "flutterNodes": 15,
+            "nativeLabelledNodes": 12,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "INVALID FILE ERROR",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "MATERIAL-04-reopened",
+            "flutterNodes": 22,
+            "nativeLabelledNodes": 16,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "PLAYER STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "MATERIAL-05-root-final",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          }
+        ]
+      },
+      {
+        "case": "ADAPTIVE",
+        "pid": 1836,
+        "passed": true,
+        "steps": [
+          "first player visible",
+          "first close root visible",
+          "busy removed and error visible",
+          "second player visible",
+          "second close root visible"
+        ],
+        "recordedActions": [
+          "case-open",
+          "good-busy-start",
+          "good-busy-ended",
+          "close-player",
+          "player-route-completed",
+          "bad-busy-start",
+          "bad-busy-ended",
+          "good-busy-start",
+          "good-busy-ended",
+          "close-player",
+          "player-route-completed"
+        ],
+        "observations": [
+          {
+            "stage": "ADAPTIVE-00-root",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "ADAPTIVE-01-player",
+            "flutterNodes": 20,
+            "nativeLabelledNodes": 16,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "PLAYER STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "ADAPTIVE-02-closed",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "ADAPTIVE-03-error",
+            "flutterNodes": 15,
+            "nativeLabelledNodes": 12,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "INVALID FILE ERROR",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "ADAPTIVE-04-reopened",
+            "flutterNodes": 20,
+            "nativeLabelledNodes": 16,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "PLAYER STABLE MARKER",
+            "markerRetainedInBoth": true
+          },
+          {
+            "stage": "ADAPTIVE-05-root-final",
+            "flutterNodes": 14,
+            "nativeLabelledNodes": 11,
+            "bothSemanticsEnabled": true,
+            "expectedMarker": "ROOT STABLE MARKER",
+            "markerRetainedInBoth": true
+          }
+        ]
+      }
+    ],
+    "scope": "仅最小Flutter界面和计时500ms的合成busy/error流；没有真实音频、外部Files交接或正式Provider生命周期",
+    "conclusion": "连续Material组也未复现，不能把正式MP3缺口直接归为此控件并替换；原问题未修复",
+    "originalRoleGuardFailure": "initial-role-guard保留；错误提示实际Other角色，去掉StaticText限定后新进程完整通过，未延长超时"
+  },
+  "retainedFailure": {
+    "case": "首轮NONE/1824错误文案守卫",
+    "classification": "本轮量具角色假设错误",
+    "result": "初次打开/关闭原生完整；INVALID FILE ERROR被限定StaticText导致5秒未匹配，保存initial-role-guard。后续消息不限定角色，在新PID1830实际记录Other并走完全流程；未延长超时，旧段不追认全部通过。"
+  },
+  "conclusion": {
+    "continuousMaterialIsNotSufficientInThisMinimalFlow": true,
+    "formalMP3RootCauseIdentified": false,
+    "formalIssueFixed": false,
+    "noProductSliderReplacement": "连续Material对照没有复现，不能照搬此前离散排版滑块修复或盲加控件重建",
+    "nextEvidenceNeeded": "正式MP3同一失败流程各阶段Flutter语义开关/树与原生树对照，保留音频状态更新与真实失败回调；若观察包未复现继续保留观测影响限制"
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 54458,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 54441,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "本轮主动SIGINT结束XCTest"
+  },
+  "documentationAndSkillAssessment": "补backlog/roadmap/architecture与原MP3报告的后续对照链接；现有lessons已覆盖节点角色/未复现不得当修复，无需重复新增规则或新技能",
+  "imagePolicy": "仅首轮守卫失败生成本地原PNG和优化WebP留证；三组判断使用结构化树，本轮没有向模型上传截图",
+  "crossLayerFollowUp": {
+    "record": "audio-semantics-cross-layer-ios-physical-20261201.json",
+    "result": "正式main观察包1861同流程重现；Flutter30节点/语义开关true/播放状态保持，原生根1/UIKit3末端零尺寸。边界收窄至发布/原生桥接，具体根因与修复未完成。"
+  },
+  "adaptiveFixFollowUp": {
+    "report": "audio-mp3-adaptive-ios-physical-20261201.json",
+    "baseline": "PID1946同流程增量复现，孤立70随后引用但未重发",
+    "candidate": "仅iOS音频进度条adaptive，同真实流程通过；原生拖动9441ms和新PID1997冷恢复，原失败保留",
+    "qualification": "未改SDK，不将未直接观测的engine内部执行写成动态证据；其他验收缺口不关闭"
+  }
+}

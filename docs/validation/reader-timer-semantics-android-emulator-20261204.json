@@ -1,0 +1,606 @@
+{
+  "date": "2026-12-04",
+  "status": "timer_semantics_ownership_fixed_and_scoped_android_contracts_passed",
+  "scope": "共享阅读计时按钮：紧凑图标和完整文字按钮自身承载状态描述；Android专属模拟器TXT真实计时/暂停/恢复及三尺寸原生节点复验",
+  "environment": {
+    "serial": "emulator-5560",
+    "api": 36,
+    "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "physicalDeviceUsed": false,
+    "formalMain": true,
+    "providerOverrideOrAlternateEntrypoint": false,
+    "rootProductInputs": 548,
+    "rootNativeInputs": 18,
+    "frozenInputsStillMatchCurrentRoot": true,
+    "APK_SHA256": "618dff84377c793f63cedb3d0de6e50b18226c7d8d473f06e8e0e71f5fb536cd"
+  },
+  "rootCause": {
+    "oldXMLMissingTooltipFieldWasNotSufficientEvidenceAlone": true,
+    "actualSystemProof": "完整AccessibilityNodeInfo显示Timing tooltip位于全工具栏父View，实际可点击计时Button的contentDescription与tooltipText均为空；因此是描述归属缺陷。",
+    "compactFix": "使用IconButton自身tooltip，令系统按钮节点承载状态及持续时间。",
+    "fullFix": "TextButton内文本提供semanticsLabel，视觉时长不变；外层hover Tooltip排除语义，避免状态泄漏给父工具栏。",
+    "productionFile": "lib/features/reader/presentation/reader_statistics.dart",
+    "regressionFile": "test/features/reader/presentation/reader_statistics_test.dart",
+    "timingRulesOrSchemaOrDependenciesChanged": false
+  },
+  "verificationPlan": {
+    "widget": "既有内存统计仓储与可控外部时钟，两个新用例先红：紧凑按钮tooltip为空、完整按钮只有时长；修复后直接操作真实统计面板检查Timing→Paused属于同一实际按钮。复用计时/暂停/恢复/失败保存的模块回归。",
+    "realContract": "正式系统文件选择导入自有TXT；同一独立包覆盖安装前后12表精确。只读原生AccessibilityNodeInfo核实际Button及parent字段，真实面板暂停/显式恢复，手机紧凑/宽屏完整/稳定新平板会话验证；显示和辅助设置还原。",
+    "excluded": "不为每个计时分支重复真实环境；未启用TalkBack/VoiceOver，未验证听辨、语音导航或真实平板/原生桌面/iOS。首次缩放后的平板面板组失败继续保留，不计通过。"
+  },
+  "validation": {
+    "twoNewBusinessRegressionsInitiallyFailed": true,
+    "directTestsPassed": 23,
+    "finalAnalysis": "No issues found",
+    "finalFullTestsPassed": 5488,
+    "nativeAPKBuildSeconds": 119.9,
+    "compactButtonOwnsNativeTimingAndPausedDescription": true,
+    "fullButtonOwnsNativePausedAndTimingAfterExplicitResumeAndReadingActivity": true,
+    "timerStatusNotMergedIntoToolbarParent": true,
+    "stableFreshTabletNodeAndActualStatsPanelContractPassed": true,
+    "all12TablesExactAcrossPackageUpdate": true,
+    "finalAll12TablesOriginalManagedAssetsAndPreferencesExact": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具实现错误",
+      "detail": "首探针假定UiAutomator桥有getUiAutomation getter，NoSuchMethodException；改为只读既有UiAutomation类型字段，原失败输出保留。"
+    },
+    {
+      "classification": "量具就绪/筛选错误",
+      "detail": "首次立即读取根为空；采用已有NativeDump同样2秒根就绪预算，v3同状态两次/54ms读到根。最初筛选只找Button tooltip失败，实际状态在父View，这份原始树证明真实归属缺陷；没有重发正文触摸来获取旧缺陷。"
+    },
+    {
+      "classification": "本次新增测试清理问题",
+      "detail": "修复后两项描述断言通过，但addTearDown释放SemanticsHandle晚于框架末检查；直接组及首全量仅这两项收尾失败。改为测试体try/finally释放，保留所有业务断言，最终23直接/5488全量通过。"
+    },
+    {
+      "classification": "量具对现有计时策略的错误期望",
+      "detail": "宽屏面板显式Resume后无正文输入，原5秒Timing期望失败，实际按钮正确描述Waiting for activity。保留原组失败，只补实际阅读活动/显示控制栏后观察Timing，没有重发Resume或修改计时规则。"
+    },
+    {
+      "classification": "附加原生缩放/输入观察失败，根因未定",
+      "detail": "第一次平板节点描述已正确，但未先确认统计面板标题就发送通用Close，匹配了底层阅读器Close并回库，原5秒后置失败。未重放缩放或原点击；稳定尺寸新阅读会话先核实际OS图标/原生矩形，再单击并确认统计标题后关闭通过。独立新组不追认旧失败根因或即时缩放面板行为。"
+    },
+    {
+      "classification": "量具清理即时观察",
+      "detail": "滚动后即时树为空，身份守卫在删除输入前停止；同次稳定树读到自有TXT和按钮，仅接续首次菜单/删除，没有重滚或重复删除。"
+    }
+  ],
+  "cleanup": {
+    "originalThreeBooksAndAll12BusinessTablesExact": true,
+    "all4OriginalManagedAssetsExact": true,
+    "sharedPreferencesExact": true,
+    "ownTXTOnlyRemovedThroughFormalUI": true,
+    "externalOriginalSurvivedProductDeleteThenOwnFixtureRemoved": true,
+    "threeOwnProbeJarsRemovedAfterSHAIdentityCheck": true,
+    "originalSharedNativeDumpJarKept": true,
+    "accessibilitySettingsUnchanged": true,
+    "original1080x2400Density420DisplayRestored": true,
+    "TalkBackOrVoiceOverNotEnabled": true,
+    "noReaderOrTimerActive": true,
+    "sourceNeverClearedOrUninstalled": true,
+    "dedicatedAVDAndOwnPackagesKeptForNextChecks": true
+  },
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/fixture.json",
+      "sha256": "33f01cc6fdc212813d909fedf69c3a259fa8a499f5aa98f832b1ecd03fbe9de5",
+      "result": {
+        "name": "TimerAccessibility20261204.txt",
+        "bytes": 174,
+        "sha256": "2cbc1e41ae1dd8e1b37bc79470f90713df209abd1928e83438b3cea16080788b",
+        "ownedSyntheticTXT": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/probe-v3-build.json",
+      "sha256": "18664fa45423a8b14da0a9a2288954d232b9ffc2029d04c3c56691b6582ed83f",
+      "result": {
+        "sourceSHA256": "b396042062f7dc77082389a23ec52d3e165de2e5e7579e0c1c83cc8ac3c0411c",
+        "jarSHA256": "fc424cbbd1aa94ad153f283bb00c2798533b5d08400e442d936cf47529f479a9",
+        "initialRootNullFailurePreserved": true,
+        "rootReadinessUsesSame2sBudgetAsExistingNativeDump": true,
+        "noAppInputsOrSettingsInProbe": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/18-original-owner-defect.json",
+      "sha256": "691b7234bd61d589e8bee0396b7154c45dd849fcef7be4db126a1abe4012251f",
+      "result": {
+        "toolbarParent": {
+          "id": 9,
+          "parent": 8,
+          "class": "android.view.View",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "TimerAccessibility20261204",
+          "tooltipText": "Timing 01:46",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            0,
+            128,
+            1080,
+            275
+          ]
+        },
+        "actualTimerButton": {
+          "id": 12,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "",
+          "tooltipText": "",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            796,
+            139,
+            922,
+            265
+          ]
+        },
+        "statusOwnedByToolbarInsteadOfButton": true,
+        "rootNullAndOverSpecificButtonFilterFailuresRetained": true,
+        "noInputReplayed": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/artifact.json",
+      "sha256": "44176b0af73f5248842bd64e95005117e6d1ef6b6788816a4b5c52fa3dd43114",
+      "result": {
+        "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/project/build/app/outputs/flutter-apk/app-debug.apk",
+        "bytes": 133254833,
+        "sha256": "618dff84377c793f63cedb3d0de6e50b18226c7d8d473f06e8e0e71f5fb536cd",
+        "ZIP_CRC": "ok",
+        "formalMain": true,
+        "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+        "mode": "Debug",
+        "ABI": "arm64-v8a"
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/dependency-contract.json",
+      "sha256": "dc9f381cd1297ad4a23902de8bc897be45cacf7e9dbf6d505c127131176c8e69",
+      "result": {
+        "lockBytesExact": true,
+        "hostedPackageRootsExact": true,
+        "packageCount": 213
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/32-compact-contract.json",
+      "sha256": "7206f0596ee5018d3983dbb510d72c5dfd1efa2b4a125f38df345b6e99dbf795",
+      "result": {
+        "nativeCountingButton": {
+          "id": 12,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "Timing 00:00",
+          "tooltipText": "Timing 00:00",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            796,
+            139,
+            922,
+            265
+          ]
+        },
+        "nativePausedButton": {
+          "id": 12,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "Paused 00:00",
+          "tooltipText": "Paused 00:00",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            796,
+            139,
+            922,
+            265
+          ]
+        },
+        "sameActualButtonRect": true,
+        "nativeButtonOwnsStateTooltipAndDescription": true,
+        "parentToolbarNoTimerTooltip": true,
+        "all12TablesExactAcrossPackageUpdate": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/38a-resume-without-reading-observation.json",
+      "sha256": "cc3ab1862e00296834d31dba675c91b148488061978fcdd8194b0dbcceab9fa9",
+      "result": {
+        "first5sTimingExpectationFailed": true,
+        "actualButtonState": {
+          "id": 19,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "Waiting for activity 00:00",
+          "tooltipText": "",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            1722,
+            76,
+            1830,
+            148
+          ]
+        },
+        "explicitResumeWasSentOnlyOnce": true,
+        "reason": "Existing timer policy returns to waiting after a panel; reading input resumes counting. No reading input had been sent after resume.",
+        "noProductTimingChange": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/39-full-contract.json",
+      "sha256": "a052dc26604faaa7f88c120582a3dfeeed6694a9faf2ec340d005fdf0df209e0",
+      "result": {
+        "nativePausedButton": {
+          "id": 19,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "Paused 00:00",
+          "tooltipText": "",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            1722,
+            76,
+            1830,
+            148
+          ]
+        },
+        "nativeCountingButton": {
+          "id": 19,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "Timing 00:01",
+          "tooltipText": "",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            1722,
+            76,
+            1830,
+            148
+          ]
+        },
+        "statusInActualTextButtonDescription": true,
+        "parentToolbarNoTimerTooltip": true,
+        "explicitResumeThenReadingActivityWorks": true,
+        "logicalSize": [
+          1280,
+          800
+        ],
+        "firstTimingWithoutActivityExpectationNotCountedPassed": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/43a-immediate-tablet-panel-failure.json",
+      "sha256": "ed8329a9394a453a9b5b71219fe6d79f70f09f808d1b978436623b16c0cd7644",
+      "result": {
+        "tabletTimerDescriptionAlreadyVerified": "40-tablet-compact-contract.json",
+        "initialPanelOpeningNotConfirmed": true,
+        "genericCloseMatchedReaderClose": true,
+        "readerReturnedToLibrary": true,
+        "original5sAfterPanelFailureRetained": true,
+        "causeNotAssignedToProduct": true,
+        "nextIndependentCase": "Open a fresh reader in stable tablet size; inspect native rect against OS image; wait statistics dialog title before close. Do not repeat the resize or original click."
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/43m-stable-tablet-contract.json",
+      "sha256": "93469371f81f1d216af5047ecb079bc31399745d5bfc30c99bc7cea7d6faaf99",
+      "result": {
+        "freshReaderAfterResizeSettled": true,
+        "nativeButtonBefore": {
+          "id": 19,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "Timing 00:00",
+          "tooltipText": "Timing 00:00",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            1118,
+            76,
+            1190,
+            148
+          ]
+        },
+        "nativeButtonAfter": {
+          "id": 19,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "Waiting for activity 00:55",
+          "tooltipText": "Waiting for activity 00:55",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            1118,
+            76,
+            1190,
+            148
+          ]
+        },
+        "nativeRectMatchesActuallyViewedOSIcon": true,
+        "realStatisticsPanelTitleObservedBeforeClose": true,
+        "readerRemainsOpenAfterConfirmedDialogClose": true,
+        "initialImmediateResizeGroupStillFailed": "43a-immediate-tablet-panel-failure.json"
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/43h-preview.json",
+      "sha256": "a2791cb73f272e0933edf6c3bc3875f421695622b454050f7a8d86d6fb2bc6ac",
+      "result": {
+        "rawSize": [
+          1280,
+          1200
+        ],
+        "rawBytes": 72140,
+        "cropRect": [
+          0,
+          40,
+          1280,
+          180
+        ],
+        "previewSize": [
+          1280,
+          140
+        ],
+        "previewBytes": 5724,
+        "rawRetained": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/45-three-size-contract.json",
+      "sha256": "f7e99b96840a39002f09ad0f5d7af7ba9e35de52427ece1aaccaf6957ec2359d",
+      "result": {
+        "phoneCompact": {
+          "id": 12,
+          "parent": 9,
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+          "text": "",
+          "contentDescription": "Waiting for activity 00:55",
+          "tooltipText": "Waiting for activity 00:55",
+          "hintText": "",
+          "stateDescription": "",
+          "paneTitle": "",
+          "clickable": true,
+          "enabled": true,
+          "visible": true,
+          "screenReaderFocusable": false,
+          "bounds": [
+            796,
+            139,
+            922,
+            265
+          ]
+        },
+        "tabletCompact": "43m-stable-tablet-contract.json",
+        "wideFullButton": "39-full-contract.json",
+        "allActualButtonDescriptionsPresent": true,
+        "displaySizeAndDensityRestoredExact": true,
+        "initialImmediateTabletPanelCaseNotCountedPassed": true,
+        "TalkBackNotEnabled": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/48b-immediate-scroll-observation.json",
+      "sha256": "b69173b406a94908e2f01adad21cdc4dfebab325e0a70cb9db077821126649d2",
+      "result": {
+        "originalAfterScrollTreeEmpty": true,
+        "noDeleteOrMenuInputSentBeforeGuard": true,
+        "sameScrollStableTreeContainsOwnCardAndAction": true,
+        "noRepeatedScroll": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/53-final-stage.json",
+      "sha256": "b7c6ff03c07aa35b0f77e790c492845300394f74b108735ad54af0f0d3dd0324",
+      "result": {
+        "stage": "53-final-library-0",
+        "all12TablesExactToOriginalBaseline": true,
+        "remainingBooks": 3
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/54-cleanup-contract.json",
+      "sha256": "840821079d36d1163fd450cb5bb59f0e7fe74068fef92fba65dfc0ea0823e06b",
+      "result": {
+        "all12BusinessTablesExactToOriginal3BookBaseline": true,
+        "originalManagedAssetsExact": [
+          {
+            "assetID": "b0bf3df3-2f02-497d-b49f-2a842c054233",
+            "path": "files/fbooks/library/b0bf3df3-2f02-497d-b49f-2a842c054233.md",
+            "sha256": "6ffd5ac684f5c8dbc0731ff1781990c9512242776dd5d47b8de5331ab016bda9"
+          },
+          {
+            "assetID": "cb7d8d85-d527-4e23-b9c9-f9b48351ab27",
+            "path": "files/fbooks/library/cb7d8d85-d527-4e23-b9c9-f9b48351ab27.html",
+            "sha256": "c5c142cc987e94b4fbb84906fa15150365867e6d3f8c984b67344ee21bda2a82"
+          },
+          {
+            "assetID": "a69a93c7-f1fc-409e-8ea9-cf6533b93a7d",
+            "path": "files/fbooks/library/a69a93c7-f1fc-409e-8ea9-cf6533b93a7d.cbz",
+            "sha256": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85"
+          },
+          {
+            "assetID": "7686cf91-698a-47ab-bc03-f2e0fd3e5445",
+            "path": "files/fbooks/library/7686cf91-698a-47ab-bc03-f2e0fd3e5445.png",
+            "sha256": "613f6ccf4e86cabb5edf6f0f5bcd0072e81547d0dfce249a99b39e197c9071e8"
+          }
+        ],
+        "allSharedPreferencesExact": true,
+        "accessibilitySettingsBefore": {
+          "enabled": "0\n",
+          "services": "null\n"
+        },
+        "accessibilitySettingsAfter": {
+          "enabled": "0\n",
+          "services": "null\n"
+        },
+        "TalkBackOrVoiceOverNotEnabled": true,
+        "displayConfigurationRestoredExact": true,
+        "ownTXTDeletedThroughFormalUI": true,
+        "externalOriginalSurvivedProductDeleteThenOwnFixtureRemoved": true,
+        "onlyOwnVerifiedProbeJarsRemoved": [
+          {
+            "path": "/data/local/tmp/fbooks-timer-accessibility-20261204.jar",
+            "sha256": "9c96ac3b0f9a7ed79cfdeccc2503a798957eb72a61cd33b9c127d684f0b5d0c8"
+          },
+          {
+            "path": "/data/local/tmp/fbooks-timer-accessibility-v2-20261204.jar",
+            "sha256": "d65a5664dde0e6149474a294e6a77af7305009d25c6985c0af32909dba59c8b5"
+          },
+          {
+            "path": "/data/local/tmp/fbooks-timer-accessibility-v3-20261204.jar",
+            "sha256": "fc424cbbd1aa94ad153f283bb00c2798533b5d08400e442d936cf47529f479a9"
+          }
+        ],
+        "originalReusableNativeDumpJarKept": true,
+        "sourceNotClearedOrUninstalled": true,
+        "sourceReaderAndTimerClosed": true,
+        "dedicatedAVDAndOwnPackagesKeptForNextChecks": true
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/TimerAccessibilityDump.java",
+      "sha256": "b396042062f7dc77082389a23ec52d3e165de2e5e7579e0c1c83cc8ac3c0411c"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/17-timer-existing-state-rich.json",
+      "sha256": "94b3edeaed4b0be84d1e90af8f14a00e6158f55ad86dc6ccd5b11ccc8f2ffe08"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/29-compact-pause-input.json",
+      "sha256": "975c8afb0387d93e7698d5dfff1bd02b7be6506bfcc49c3e4a2ac28305a0b22e"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/36-wide-resume-input.json",
+      "sha256": "5f6d432fad5a125379100bafe6ac1787c0816521af0afaa4b9182fb397d46fe2"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/38b-reading-activity-input.json",
+      "sha256": "1524e5093723fcaa6e22141140d99ad564741f2fe6acf23bccf0b88db6c6ba68"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/43i-fresh-tablet-open-timer-input.json",
+      "sha256": "0134d55d885721cae03581a00858bae3795da5c0105e7b287774c9f62c1ea0f9"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/52-confirm-own-txt-removal-input.json",
+      "sha256": "87410df8152f76dbcbe6c65071f52c68fa00f48736d65a5a3f9b1e653cbbf9eb"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/red-test.log",
+      "sha256": "749423d826a99f0e7b012c728721ca35fbd8780c338ebf377d959937bd55c095"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/direct-test.log",
+      "sha256": "31e17e26581a71da7a5840c94cc621c7037aaa93515b3633c376a821d59e5883"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/direct-test-final.log",
+      "sha256": "b68f183d6dcbd223875bcea185fa2f948780658ce405799430ffb9b248e902d1"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/analyze.log",
+      "sha256": "0fb741c362b387baebf4d5f0357b452e0d74d86fc3a873c59536a9003173be18"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/analyze-final.log",
+      "sha256": "87d1fb447b3c0af0821bcdae77692b6c4fa0c70592e1d07d9592e67c589caf8c"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/full-test.log",
+      "sha256": "89b21c45f44894ac53c6e81bfec612bdc40a19d3be8f869211349e0e7b00f026"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/full-test-final.log",
+      "sha256": "4e3273a13aea0a4ec4fc7ba616088867151865e68e84c09980eb6832c43d0c31"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/build.log",
+      "sha256": "af8527ca0ab5dc0c874a8a8d18d3bbd9452f55d75345dfd4116843fc9b540bd1"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/01-library-probe-output.txt",
+      "sha256": "e619438fe72f9f9033871e71a14be8de91eae1fb0c2f47d67240998f82f42cd9"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/16-timer-counting-probe-output.txt",
+      "sha256": "c46d2158eede898477323b5932f765581ac309351475b702dec1ac2fc5b55db3"
+    }
+  ],
+  "documentationAssessment": "已更新授权报告/清单/roadmap，既有语义经验补充tooltip字段与实际动作节点归属、通用Close前确认弹窗标题；既有语义句柄规则沿用，无需新增技能。architecture分享段落的此前额外授权仍待答复，本轮未修改architecture。",
+  "commitOrPush": false
+}

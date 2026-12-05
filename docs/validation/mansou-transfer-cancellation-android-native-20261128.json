@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-28",
+  "scope": "独立Android Mansou导出传输两时机取消、503恢复及验收宿主明确就绪握手",
+  "result": "四场景传输与清理通过；最终ready握手的正常来宾重启通过，原失败和中间方案保留",
+  "verificationPlan": {
+    "unit": "Mansou取消通知与AbortableRequest已接线，沿用现有相关单测；正式503个产品输入仍逐字节匹配73项直接/全量5355通过版本，不重复已有业务分支测试。",
+    "realContract": "本机HTTP桩提供唯一已完成小说任务及同一真实EPUB参考字节；严格执行等待响应头取消、40字节正文取消、503、成功四个请求，不操作真实NUC任务。",
+    "native": "正式设置添加无凭据Mansou源、下载任务列表、导入/取消/失败/恢复/移除；核对TCP关闭、.part、数据库与准确字节。",
+    "probeFix": "验收入口与临时Android宿主补明确native-ready握手；格式、最终flutter analyze和固定截止下的实际设备重启验证，另核对boot_id、APK摘要、实际组件、观察文件mtime及可见错误。",
+    "notVerified": "Mansou服务器新任务创建/取消、漫画CBZ准备、真实服务器故障、认证部署、iOS/平板/真机传输取消未计通过；未执行新的视觉样式检查。"
+  },
+  "host": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "actualDataRoot": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device",
+    "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "transferPid": 3615,
+    "finalReadyColdPid": 3257,
+    "sourceName": "MansouCancel20261128",
+    "taskId": "cancel-fixture-20261128",
+    "credentials": "API Token留空；桩拒绝带Authorization的请求。"
+  },
+  "accepted": [
+    "当前隔离空库实际0本，正式Settings/Manage source/Add source/Mansou，URL与唯一名称原生输入读回；只提供本机完成任务，不访问真实管理写接口。",
+    "等待导出响应头时原生Cancel，服务器记录对端断开，UI恢复导入按钮且0本；正文发送40字节并真实写入.part后再次Cancel，对端关闭、.part删除且0本。固定5秒截止未调整，桩未自行到期释放。",
+    "本机503显示Mansou request failed提示，无出版物写入；明确切换成功后同一入口只导入一次10251字节EPUB，托管字节与参考完全一致，UI显示View imported book。四次传输模式严格headers/body/failure/success。",
+    "成功导入前后整条Mansou来源行完全相同，Android原生同时补验创建时间修复。正式核对实际导入书名后移除并删除文件，再核对唯一来源名称正式移除，回到空库。",
+    "清理后数据库全部原表与本轮基线一致，0书/0远程源/1原有空本地源；托管EPUB删除，无.part残留，quick_check为ok。",
+    "最终明确ready握手包经来宾系统正常重启，boot_id变化、前后APK SHA及实际启动组件保持。新进程当前观察器及mtime属于本轮boot，原生空库可见、没有MissingPlugin或Unable to add publications错误，frameworkErrors为空。",
+    "最终冷启动后原数据库各表仍相同；已归档数据库/偏好/观察文件，排除运行缓存，明确sync后仅关闭自有5556，HTTP桩已结束，未操作5554或XR。"
+  ],
+  "cancellation": {
+    "headers": {
+      "connectionClosed": true,
+      "secondsFromNativeCancelCall": 2.093416929244995,
+      "books": 0
+    },
+    "body": {
+      "connectionClosed": true,
+      "secondsFromNativeCancelCall": 2.0399510860443115,
+      "partRemoved": true,
+      "books": 0
+    },
+    "interpretation": "单次描述性观测，从原生Cancel查找调用前计到服务器关闭，不作为普遍取消性能或全平台结论。"
+  },
+  "file": {
+    "bytes": 10251,
+    "sha256": "7303ce757750bd7829bddde99ea55c00653f077e498fff1c1d6e99f748cea11b"
+  },
+  "versionBoundary": {
+    "transportFourCases": "使用进程身份读取的中间验收包，正式产品为5355项通过的同一503文件版本。",
+    "finalReadyHost": "仅最终宿主握手与设备冷启动另验，未把四场景写成用最终握手包重跑；正式lib/vendor/依赖输入摘要保持。",
+    "transferApkSha256": "1b5482b4d66ededd06b1b6af935c9acc35b11d9f3629a6224b0c87ff6e06c2d6",
+    "finalBuild": {
+      "apkSha256": "96a388cf2d9e4f4643fec0afd58d8dc47fc6978cb2f321902031f45d52ea78ac",
+      "bytes": 184354992,
+      "probeSha256": "75ed9060b0dfeca7f9b40f48729fb20e3eeafb8236b1b27ddf9f120f916600b9",
+      "nativeReadySourceSha256": "1dbff1be551d43644bdbeab05652c4fbc4f6b3f667d2dce1ce6b6e98cbc541aa"
+    },
+    "formalPlatformFilesChanged": false
+  },
+  "nativeHostContract": {
+    "file": "/private/tmp/fbooks-system-open-android-host-20261127/android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt",
+    "integration": "configureFlutterEngine中全部Activity通道（包括ShareInbox.attach）注册完毕后发送ready，携带实际packageName。",
+    "exactAddedLines": [
+      "MethodChannel(flutterEngine.dartExecutor.binaryMessenger, \"fbooks.acceptance/identity\")",
+      "    .invokeMethod(\"ready\", packageName)"
+    ],
+    "dart": "仅Android等待该通知，固定10秒截止并严格核对隔离包名；其他平台沿用原生bundle查询。旧Android宿主需要同步加入该通知。",
+    "scope": "这是验收入口初始化修复，不据此宣称正式lib/main.dart的设备启动路径已被修复或验收。"
+  },
+  "failures": [
+    {
+      "classification": "已有验收入口时序缺陷",
+      "case": "冷启动PID1708在Activity注册身份通道前查询bundleIdentifier，MissingPluginException，观察文件仍是旧PID",
+      "resolution": "先保留日志并停止依赖输入；中间进程包名方案让界面启动，但其后设备重启仍显示system_file_open未注册，原通过范围已收窄。最终用全部通道注册后的明确ready通知解决初始化顺序。"
+    },
+    {
+      "classification": "中间验收方案不完整，已替换",
+      "case": "PID1657观察器/空库正常但原生SnackBar明确Unable to add publications: MissingPluginException…connect",
+      "resolution": "保留完整原生树，将旧28契约明确标成系统文件通道未就绪；最终同时检查可见错误、观察器、boot_id和APK身份，未用frameworkErrors空值替代UI验收。"
+    },
+    {
+      "classification": "本次验收代码编译错误，已修复",
+      "case": "误对当前Flutter返回void的setMethodCallHandler使用await，分析4项并导致构建失败",
+      "resolution": "按已安装SDK实现核对签名并移除await，原日志保留，最终分析与构建通过。"
+    },
+    {
+      "classification": "模拟器安装文件缺失，具体触发因果未单独证明",
+      "case": "安装后直接关闭宿主的后组，PackageManager pkg=null且base.apk不存在，实际Activity不能解析",
+      "resolution": "保留扫描日志和路径检查；恢复同一APK，核对设备内SHA和组件后sync，通过Android自身正常重启另验，前后包摘要保持。不是应用已启动后的产品崩溃，不覆盖原失败。"
+    },
+    {
+      "classification": "量具调用/启动就绪",
+      "case": "helper.click不支持class_name参数；首次启动回执后立即pidof无PID",
+      "resolution": "均未发送后续依赖输入；复用已有按Button筛选的输入助手，PID只读有界等待同次启动，不重复启动或追加输入。"
+    }
+  ],
+  "cleanup": {
+    "allOriginalTablesEqual": true,
+    "books": 0,
+    "remoteSources": 0,
+    "localSources": 1,
+    "managedFileRemoved": true,
+    "noPartFiles": true,
+    "quickCheck": "ok"
+  },
+  "finalColdBoot": {
+    "previousBootId": "b8d07b40-6604-4b79-a8ce-3eb85fa3f8a7",
+    "newBootId": "6069919d-d7de-4aba-b6da-68d2477a31dc",
+    "newPid": 3257,
+    "apkSha256BeforeAndAfter": "96a388cf2d9e4f4643fec0afd58d8dc47fc6978cb2f321902031f45d52ea78ac",
+    "componentUnchanged": true,
+    "currentObserverReady": true,
+    "emptyLibraryVisible": true,
+    "visibleBridgeErrors": [],
+    "frameworkErrors": [],
+    "deviceBootEpochSeconds": 1795845350,
+    "observerFileModifiedEpochSeconds": 1795845597,
+    "observerWrittenDuringCurrentBoot": true
+  },
+  "archive": {
+    "archive": "/private/tmp/fbooks-mansou-cancel-android-native-20261128/final-empty-state.tar",
+    "bytes": 120320,
+    "sha256": "fd887f56b5e9d1a31644a672f00d3be2d155866bed58d76395c865587e380f67",
+    "paths": [
+      "app_flutter/fbooks.sqlite",
+      "shared_prefs",
+      "files/system-open-native-20261127-01",
+      "files/fbooks/library"
+    ],
+    "originalTablesEqualAfterReadyColdBoot": true,
+    "excludedRuntimeCaches": true
+  },
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-cancel-android-native-20261128",
+  "manifest": [
+    {
+      "file": "server.py",
+      "bytes": 3212,
+      "sha256": "3451647af010c8330e0a7e40d255792c15d4178929db3cda3ca122b04f3fea35"
+    },
+    {
+      "file": "server-events.jsonl",
+      "bytes": 813,
+      "sha256": "938346b08d11e538923143ae969d4eefd69ad210108934acb34a1e3ea58a9004"
+    },
+    {
+      "file": "02-fixed-startup-contract.json",
+      "bytes": 283,
+      "sha256": "7c06adc3073bf25a45b62a677fbc89757f7a52f7f8481fc0c197a348be7ec16c"
+    },
+    {
+      "file": "14-headers-contract.json",
+      "bytes": 96,
+      "sha256": "59be3d4dd48ffc2f044f8e0e6660859447ddb2122776c742c013856e709d1203"
+    },
+    {
+      "file": "15-part-before.json",
+      "bytes": 98,
+      "sha256": "ccd2a567ee2a81665e76330e81f90c594918706df2f41f731d1fb4819fb37794"
+    },
+    {
+      "file": "16-body-contract.json",
+      "bytes": 120,
+      "sha256": "b4d5f502d887692455d57581c439f048c9271b4d3ed5d9a45fa9b6975a3c9bbc"
+    },
+    {
+      "file": "17-http503.json",
+      "bytes": 10057,
+      "sha256": "b74de442143d31edcf859e2017710a777327d55af69d7ca8c303f62878eb459e"
+    },
+    {
+      "file": "18-recovery-contract.json",
+      "bytes": 751,
+      "sha256": "ca41efd8a378bb7f0250f8bb83e802b3dc48b4059c43cae760ac00934852a2ef"
+    },
+    {
+      "file": "27-cleanup-contract.json",
+      "bytes": 168,
+      "sha256": "2529098a769749133de76aba1a33c5ecddf475ed64cad74d481d47eefb656a2f"
+    },
+    {
+      "file": "28-cold-boot-contract.json",
+      "bytes": 431,
+      "sha256": "e65d89b64894a931e647e48fcccfefb45ef34134765775fbbf6678549c010fdf"
+    },
+    {
+      "file": "29-cold-boot-empty-library.json",
+      "bytes": 12873,
+      "sha256": "b81e34074d21193564a5dec645a0807e7984075573cc5baa1bd9e0056aca8269"
+    },
+    {
+      "file": "startup-missing-identity.log",
+      "bytes": 9095,
+      "sha256": "3bb3f891da31328c83d30af4f3c981aee3266de148decf7f276ac015d58528e8"
+    },
+    {
+      "file": "30-native-ready-patch.json",
+      "bytes": 386,
+      "sha256": "455dec2ab4033ba198110b25fc90c0487674e3c9892fccdb55e11b704882fbe9"
+    },
+    {
+      "file": "MainActivity-before-ready.kt",
+      "bytes": 6024,
+      "sha256": "5bb99b066b96b38ca829826549462fb99d7e550bbe910787413860689e8a915f"
+    },
+    {
+      "file": "MainActivity-with-ready.kt",
+      "bytes": 6168,
+      "sha256": "1dbff1be551d43644bdbeab05652c4fbc4f6b3f667d2dce1ce6b6e98cbc541aa"
+    },
+    {
+      "file": "analyze-ready.log",
+      "bytes": 1179,
+      "sha256": "c183102583f414f665bdfdb6fd186ffc5634290baead45a606b4356337e9c719"
+    },
+    {
+      "file": "ready-build.log",
+      "bytes": 2460,
+      "sha256": "426988c4cbc6a536d624efed9abf1eff27934113507846a240e42932419a1453"
+    },
+    {
+      "file": "analyze-ready-final.log",
+      "bytes": 96,
+      "sha256": "0fb741c362b387baebf4d5f0357b452e0d74d86fc3a873c59536a9003173be18"
+    },
+    {
+      "file": "31-ready-build.json",
+      "bytes": 289,
+      "sha256": "1ab6957c47a0f443f554e13aa456239acec135bf16c328bb8506b788a9c1a507"
+    },
+    {
+      "file": "33-missing-package-manager.txt",
+      "bytes": 2916,
+      "sha256": "69514a558a446a1dd6bfabb1d6e892ae2d3732610a3c3d46be64d3cdeb63ec80"
+    },
+    {
+      "file": "33-cold-package-manager.log",
+      "bytes": 1129701,
+      "sha256": "47d7271675f2e6645ecfaf38ff63fc90563eb78845d66cce5f8928248f1b167a"
+    },
+    {
+      "file": "33-apk-path-check.json",
+      "bytes": 335,
+      "sha256": "7665c2201fed235d0719403e7523f3469c1a1126d3359a03e1bcc37552fc6da6"
+    },
+    {
+      "file": "34-durable-apk-before-reboot.json",
+      "bytes": 411,
+      "sha256": "7b8ecb70ee443a3f8b30f44ef1302cb82ec5bc1daad0e78f3f00d32c76dd1a52"
+    },
+    {
+      "file": "35-native-ready-cold-contract.json",
+      "bytes": 513,
+      "sha256": "f2d2ef8986da462fc4832ac1e33ef01d447cd25ed85aad54b2f5cc77e4f59381"
+    },
+    {
+      "file": "36-final-archive.json",
+      "bytes": 421,
+      "sha256": "d5773e8d635728b1e005acc38a901f98e95367233a4339232e95fd7fece3ef8b"
+    }
+  ],
+  "knowledgeReview": "无需新增技能。现有Dart单测/静态和原生驱动足够；lessons补身份与通道就绪的区别、可见错误守卫、安装后实际APK持久性及跨boot身份核对；清单/roadmap明确传输取消与服务器任务取消的范围。"
+}

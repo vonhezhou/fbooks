@@ -1,0 +1,384 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_emulator_touch_contract_with_retained_harness_failures",
+  "scope": "Android PDF：面板实际触摸启动、Home后台自动暂停、面板触摸重启、普通正文触摸暂停与完整定位/暂停状态冷恢复",
+  "environment": {
+    "serial": "emulator-5560",
+    "api": 36,
+    "dedicatedAVD": "FbooksShareAcceptance20261204",
+    "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "physicalDeviceUsed": false,
+    "formalMain": true,
+    "providerOverridesOrTestEntrypoint": false,
+    "APK_SHA256": "3b35259cc5cdd26c308118549a149ddeba59d15048c19dc1f170e62a0a4177ab",
+    "rootProductInputs": 548,
+    "rootNativeInputs": 18,
+    "frozenInputsStillExact": true
+  },
+  "verificationPlan": {
+    "unit": "本轮无产品变化，沿用当前分析无问题及5485项全量；不为重复原有业务路径再写测试。",
+    "realContract": "单一已校验公开九页PDF，经系统本机存储选择与正式书卡；面板30px/s触摸启动/重启、Home返回、正文触摸暂停；原始截图位移与暂停RGB核对；正式回库后新进程全12表、完整pdf-page定位/比例与待启动面板核对。",
+    "excluded": "物理设备、物理翻页器、声音、其他格式/速度/双窗、长期性能、完整无障碍，以及关闭前与冷重开后精确视口像素均未声称通过。"
+  },
+  "results": {
+    "firstTouchMovementPhysicalPixels": 118,
+    "restartTouchMovementPhysicalPixels": 115,
+    "homeReturnedSamePID": "12011",
+    "backgroundResumeBodyRGBExact": true,
+    "bodyTouchPauseRGBExact": true,
+    "coldPID": "14040",
+    "coldLocatorType": "pdf-page",
+    "coldLocatorValue": "2",
+    "coldProgression": "2/9",
+    "coldLibraryAll12TablesExact": true,
+    "coldPausedBodyRGBExactOverShortWindow": true,
+    "sharedPreferencesExactThroughout": true,
+    "managedPDFSHAExactAt4Stages": true,
+    "cleanupAll12BusinessTablesAnd4OriginalManagedAssetsExact": true
+  },
+  "failuresAndLimitations": [
+    {
+      "classification": "量具冷启动时序失败",
+      "detail": "SIGKILL后pidof已无进程，但ActivityManager旧任务尚在销毁，同毫秒START result2后旧Activity被移除，没有新进程。原5秒就绪失败保留。核当前进程及ActivityRecord均不存在后才接续首次有效新进程，未扩原截止、重装或重放滚动。冷恢复结果不是首轮启动截止通过。"
+    },
+    {
+      "classification": "量具环境",
+      "detail": "系统python缺少Pillow，未影响产品操作；改用已有bundled Python3.12/Pillow进行本地原图比对与上传前预览优化，未装依赖。"
+    },
+    {
+      "classification": "量具可见目标守卫",
+      "detail": "清理时PDF卡片底部Book actions在视口外，守卫失败未发菜单输入；实际滚动后首次精确选择自有PDF。"
+    },
+    {
+      "classification": "量具断言范围过宽",
+      "detail": "私有files全字节比较包含日志与Android profileInstalled，原断言失败保留；同次快照核12表和原4托管资产精确，仅这两个非业务文件变化，无重复删除。"
+    },
+    {
+      "classification": "观察边界",
+      "detail": "即时界面快照多次尚在动画阶段，后续既有稳定树包含入口；不把即时缺项称语义缺失或完整无障碍通过。每次暂停截图仅约1.2秒间隔，不作为长期静止或性能验收。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/fixture.json",
+      "sha256": "052ff6a3ed956568cbcea0e7892831f41f32e271b5031aba2014e9bfd4badfd4",
+      "result": {
+        "file": "resnet-cvpr2016.pdf",
+        "bytes": 603123,
+        "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+        "pages": 9,
+        "reusedValidatedPublicFixture": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/34-touch-background-contract.json",
+      "sha256": "63826d745e23f138f0ed7213da8c24c9de66ce0827b846938dbc6de8561e23d0",
+      "result": {
+        "pid": "12011",
+        "touchStart": true,
+        "speed": "30 px/s",
+        "runningPauseControlPresent": true,
+        "movement": {
+          "bodyUpShiftPixels": 118,
+          "bestMeanError": 1.7555043071288068,
+          "zeroShiftMeanError": 31.193044254658385
+        },
+        "homeForeground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+        "samePIDAfterResume": true,
+        "resumedPauseControlAbsent": true,
+        "resumedBodyRGBExact": true,
+        "frameTimes": {
+          "runningA": {
+            "startMonotonic": 129703.943697833,
+            "endMonotonic": 129704.227513041,
+            "dimensions": [
+              1080,
+              2400
+            ],
+            "bytes": 1154085
+          },
+          "runningB": {
+            "startMonotonic": 129705.429419625,
+            "endMonotonic": 129705.714547333,
+            "dimensions": [
+              1080,
+              2400
+            ],
+            "bytes": 1224158
+          },
+          "resumedA": {
+            "startMonotonic": 129706.848896208,
+            "endMonotonic": 129707.021060833,
+            "dimensions": [
+              1080,
+              2400
+            ],
+            "bytes": 1264372
+          },
+          "resumedB": {
+            "startMonotonic": 129708.224389125,
+            "endMonotonic": 129708.427004916,
+            "dimensions": [
+              1080,
+              2400
+            ],
+            "bytes": 1264372
+          }
+        },
+        "physicalDeviceUsed": false
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/45-restart-touch-stop-contract.json",
+      "sha256": "1424fad3cb9562486aaae150778e3212e4d844239f1f369ed9b0f1f7d99bd754",
+      "result": {
+        "pid": "12011",
+        "explicitPanelTouchRestart": true,
+        "movement": {
+          "bodyUpShiftPixels": 115,
+          "bestMeanError": 6.296717137540179,
+          "zeroShiftMeanError": 34.72844099378882
+        },
+        "normalBodyTouchPauses": true,
+        "pauseControlAbsent": true,
+        "stoppedFrameTimes": [
+          {
+            "startMonotonic": 129767.360529,
+            "endMonotonic": 129767.603408333,
+            "dimensions": [
+              1080,
+              2400
+            ],
+            "bytes": 1587751
+          },
+          {
+            "startMonotonic": 129768.804873,
+            "endMonotonic": 129769.013086041,
+            "dimensions": [
+              1080,
+              2400
+            ],
+            "bytes": 1582073
+          }
+        ]
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/50c-cold-launch-race.json",
+      "sha256": "17b72db705bf9cdb0a9e49fc86bdd7d5f080a8df9ed387c9a88ff444c6e52393",
+      "result": {
+        "first5sColdReadinessFailed": true,
+        "noNewSourceProcessCreated": true,
+        "oldPID": "12011",
+        "oldExitReason": "SIGNALED/status9 (own test input)",
+        "systemLog": "50b-cold-system-logcat.txt",
+        "rootObservation": "START result code2 at same millisecond as old process death, then old ActivityRecord removed/no app thread. New launch was consumed by task still being destroyed.",
+        "currentProcessAbsent": true,
+        "currentActivityRecordAbsent": true,
+        "noProductCrashObserved": true,
+        "nextStep": "Only now start first effective new source process; no reinstall/import/replay of scrolling or Home."
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/57-cold-contract.json",
+      "sha256": "090b1843e3e419b5f3c1bac9fd53e9cb785bee9d20fa6f0f1138804b5fb9d879",
+      "result": {
+        "oldPID": "12011",
+        "newPID": "14040",
+        "UID": "10213",
+        "actualOldProcessDeathConfirmed": true,
+        "all12TablesExactAtColdLibrary": true,
+        "locatorBefore": {
+          "publication_id": "8b0b80d5-d2dd-4e82-ad37-c3581075fa4d",
+          "locator_type": "pdf-page",
+          "locator_value": "2",
+          "progression": 0.2222222222222222,
+          "updated_at": 1796391771
+        },
+        "locatorAfter": {
+          "publication_id": "8b0b80d5-d2dd-4e82-ad37-c3581075fa4d",
+          "locator_type": "pdf-page",
+          "locator_value": "2",
+          "progression": 0.2222222222222222,
+          "updated_at": 1796391951
+        },
+        "fullLocatorAndProgressionExact": true,
+        "coldPage2SemanticsVisible": true,
+        "pauseControlAbsent": true,
+        "coldBodyRGBExactAcrossShortWait": true,
+        "pixelExactComparedToBeforeCloseNotClaimed": true,
+        "sourceSampleSHA": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+        "frameTimes": [
+          {
+            "startMonotonic": 129946.167088375,
+            "endMonotonic": 129946.378197625,
+            "dimensions": [
+              1080,
+              2400
+            ],
+            "bytes": 1371655
+          },
+          {
+            "startMonotonic": 129947.587195291,
+            "endMonotonic": 129947.779514666,
+            "dimensions": [
+              1080,
+              2400
+            ],
+            "bytes": 1371655
+          }
+        ]
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/61-cold-settings-contract.json",
+      "sha256": "bbb2fde8719406c192e8bbed14c483b2bbc65191d9260afd91a052ead9d27106",
+      "result": {
+        "speed": "30 px/s",
+        "startControlPresent": true,
+        "runningControlAbsent": true,
+        "noAssistancePreferenceChange": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/64-file-preference-contract.json",
+      "sha256": "33b4c621c516e11380d8b926582ed3528501c31b940d3f3dc9a3eb97a8d6d3c4",
+      "result": {
+        "managedPDFAtAllStages": [
+          {
+            "stage": "14-pdf-imported",
+            "managedFile": "files/fbooks/library/a7986331-5c68-434c-a166-9e0c989341ea.pdf",
+            "bytes": 603123,
+            "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+          },
+          {
+            "stage": "48c-library-settled",
+            "managedFile": "files/fbooks/library/a7986331-5c68-434c-a166-9e0c989341ea.pdf",
+            "bytes": 603123,
+            "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+          },
+          {
+            "stage": "51-cold-library",
+            "managedFile": "files/fbooks/library/a7986331-5c68-434c-a166-9e0c989341ea.pdf",
+            "bytes": 603123,
+            "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+          },
+          {
+            "stage": "56-cold-reader",
+            "managedFile": "files/fbooks/library/a7986331-5c68-434c-a166-9e0c989341ea.pdf",
+            "bytes": 603123,
+            "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+          }
+        ],
+        "allSharedPreferencesExactFromOriginalBaselineThroughColdReader": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/73-cleanup-contract.json",
+      "sha256": "bc8544471f8c52d1db0c75bf1ce5fa93a2de0fa79dcb425853f5c3ad474cf003",
+      "result": {
+        "remainingBooks": 3,
+        "all12TablesExactToOriginalBaseline": true,
+        "allOriginalManagedAssetsExact": [
+          {
+            "assetID": "b0bf3df3-2f02-497d-b49f-2a842c054233",
+            "path": "files/fbooks/library/b0bf3df3-2f02-497d-b49f-2a842c054233.md",
+            "sha256": "6ffd5ac684f5c8dbc0731ff1781990c9512242776dd5d47b8de5331ab016bda9"
+          },
+          {
+            "assetID": "cb7d8d85-d527-4e23-b9c9-f9b48351ab27",
+            "path": "files/fbooks/library/cb7d8d85-d527-4e23-b9c9-f9b48351ab27.html",
+            "sha256": "c5c142cc987e94b4fbb84906fa15150365867e6d3f8c984b67344ee21bda2a82"
+          },
+          {
+            "assetID": "a69a93c7-f1fc-409e-8ea9-cf6533b93a7d",
+            "path": "files/fbooks/library/a69a93c7-f1fc-409e-8ea9-cf6533b93a7d.cbz",
+            "sha256": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85"
+          },
+          {
+            "assetID": "7686cf91-698a-47ab-bc03-f2e0fd3e5445",
+            "path": "files/fbooks/library/7686cf91-698a-47ab-bc03-f2e0fd3e5445.png",
+            "sha256": "613f6ccf4e86cabb5edf6f0f5bcd0072e81547d0dfce249a99b39e197c9071e8"
+          }
+        ],
+        "privateFileNamesExact": true,
+        "privateFilesChangedNormally": [
+          "files/profileInstalled",
+          "files/fbooks/logs/fbooks.log"
+        ],
+        "overbroadPrivateFileEqualityFailureRetained": "Original assertion included logs and Android profileInstalled marker; business assets unchanged, same snapshot rechecked without replaying deletion.",
+        "ownPDFManagedFileRemoved": true,
+        "externalOriginalRetainedAfterProductDeleteAndSHAExact": true,
+        "onlyThenOwnExternalFixtureAndEmptyDirectoryRemoved": true,
+        "sourceAppNotUninstalledOrCleared": true,
+        "dedicatedAVDAndOwnPackagesKept": true,
+        "noActiveAutoScroll": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/35-preview-metadata.json",
+      "sha256": "2e64254dd901267385815ffa13b54ba410e426498f171d70f3bc38fc4e694e05",
+      "result": {
+        "original": {
+          "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/32-resumed-b.png",
+          "dimensions": [
+            1080,
+            2400
+          ],
+          "bytes": 1264372
+        },
+        "preview": {
+          "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/32-resumed-preview.webp",
+          "dimensions": [
+            720,
+            1600
+          ],
+          "bytes": 165416
+        },
+        "originalRetained": true
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/50b-cold-system-logcat.txt",
+      "sha256": "7b94a460732890a1e00505e1d5e15c9156dc17d01184313b1e415c3e8f6e17ad"
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/50c-settled-activity-manager.txt",
+      "sha256": "4b1d809d5ef4b09db6a229992f07ed879ecaeb468fe404c8db9432ccd2a04947"
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/26-touch-start-input.json",
+      "sha256": "8b6a25c86b2907f72746ea6e4ff1b7f3ab39975d41c1bac877802638cc0e52f0"
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/38-touch-restart-input.json",
+      "sha256": "f93aedf9f2e620df5a0d354730eee6c8c14fbd822bfddf71199a62c095c1005c"
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/41-body-pause-input.json",
+      "sha256": "b8aebe074a89bc5a03c7ef3b5da5601035eeb0894a737d13e9dff987d0f4211a"
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/49-cold-kill-input.json",
+      "sha256": "a777492c3cee8c2eeb83b75ece5e786177af9d223f1a104080a03d9e48d0493f"
+    },
+    {
+      "path": "/private/tmp/fbooks-autoscroll-touch-android-emulator-20261204/70-confirm-remove-input.json",
+      "sha256": "063ea394caf29d0ceeefc280eaf020b5b7991c395af21cf549e9fbcf4e4257dc"
+    }
+  ],
+  "productChanges": false,
+  "cleanup": {
+    "ownPDFPublicationAndManagedAssetsRemovedThroughFormalUI": true,
+    "externalOriginalSurvivedProductDeleteThenOwnFixtureRemoved": true,
+    "original3BooksAnd12TablesRestored": true,
+    "allOriginalManagedAssetBytesExact": true,
+    "originalSourcePackageNeverClearedOrUninstalled": true,
+    "dedicatedAVDAndOwnPackagesKeptForNextChecks": true,
+    "activeAutoScroll": false
+  },
+  "documentationAssessment": "同步已授权验收报告、清单与roadmap，已有lessons补充pidof终态与ActivityManager任务终态不同的量具边界；现有技能已足够，无需新增技能。architecture分享更新待此前额外授权，本轮未改。",
+  "commitOrPush": false
+}

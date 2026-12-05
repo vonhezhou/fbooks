@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-02",
+  "status": "android_start_only_fragmented_audio_policy_implemented_and_scoped_contract_passed",
+  "scope": "用户确认的Android缺sidx碎片M4B：保留导入、明确从头播放、禁止伪跳转、同修订历史进度不倒退。规则/交互回归、真实Media3+Drift契约及正式main独立Debug界面与冷恢复；无真机/实际声音/发布APK验收。",
+  "userDecision": "2026-12-02：保留导入，明确提示只能从头播放并保护已有进度（推荐）",
+  "evidenceRoot": "/private/tmp/fbooks-audio-start-only-20261202",
+  "changes": {
+    "classification": "AudioFileInspector新增supportsSeeking。仅Android读取ftyp MP4的顶层盒头，moof且全文件没有sidx时不可定位；mfra不作为有效索引，sidx在片段后也识别。复用原盒长度/64位/越界检查，不读音频载荷、不按扩展名直接判定；长书不套用一万章数量上限。其他平台保持原能力。",
+    "controller": "选择/恢复时公布canSeek；首次或新进程加载不可定位文件从零开始，同次加载中暂停/速率变更复用真实时钟，到末尾后重新从零加载；UI位置始终是真实当前时钟。跳转入口（包括旧系统命令）不伪写目标。",
+    "storage": "同修订保存位置取真实当前值与已存值较大者，并保留已有较长duration避免仓储clamp截短旧位置。实际听过旧位置后推进。主轨同内容显式从头播放不清空旧checkpoint；替换内容仍可显式建立新修订。无schema变更。",
+    "revisionSafety": "新增异步能力判断暴露旧修订监听绑定时序回归；核新修订后重绑watch并过滤旧绑定事件，旧修订写回仍被拒绝。",
+    "presentation": "中英文完整限制提示/迷你栏标识，禁用拖动/语义增减/章节跳转，系统MediaAction.seek仅对可定位轨道公布。",
+    "productInputs": {
+      "baseline": "5400通过版本 / PDF真机验收前501输入",
+      "count": 501,
+      "changed": [
+        "lib/application/audio/audio_controller.dart",
+        "lib/application/audio/audio_publication_tracks.dart",
+        "lib/data/audio/just_audio_engine.dart",
+        "lib/data/audio/mp4_audio_chapter_reader.dart",
+        "lib/data/speech/system_speech_media.dart",
+        "lib/domain/audio/audio_playback.dart",
+        "lib/features/audio/presentation/audio_player.dart",
+        "lib/l10n/app_localizations.dart",
+        "lib/l10n/app_localizations_en.dart",
+        "lib/l10n/app_localizations_zh.dart"
+      ]
+    },
+    "localization": "两个ARB键与官方生成方法保留；其余生成差异经原始501输入SHA证明HEAD正是轮前原件，剔除新方法后仅空白/尾逗号差异，还原无关格式。"
+  },
+  "sourceBasis": {
+    "url": "https://github.com/androidx/media/blob/1.4.1/libraries/extractor/src/main/java/androidx/media3/extractor/mp4/FragmentedMp4Extractor.java",
+    "ref": "1.4.1",
+    "local": "Media3_FragmentedMp4Extractor_1_4_1.java",
+    "lines": [
+      522,
+      524,
+      603,
+      607
+    ],
+    "finding": "首moof/mdat无seekMap时输出Unseekable；顶层sidx可更新ChunkIndex，包括晚到sidx；mfra不在有效原子分支。",
+    "limit": "针对当前锁定Media3后端的标准ftyp MP4碎片，不将其当任意音频后端的通用可定位探针。"
+  },
+  "verificationPlan": {
+    "controlled": "文件头解析边界/长片段/索引次序用真实临时文件；控制器以存储/引擎外部边界替身覆盖从零加载、暂停续播、拒绝跳转、单调保存、完成后重播、冷控制器恢复与切到普通轨道；主轨用真实Drift验证导入和restart位置；Widget实际拖动和390/800/1280尺寸检查。",
+    "real": "新AVD/独立包，真实JustAudioFileInspector+JustAudioEngine+AudioController+DriftSQLite验证有效碎片播放与7秒进度保护；截断文件PlayerException/恢复加载作为错误契约，不重复真实业务分支矩阵。",
+    "formal": "保留契约建立的隔离库，换装正式main Debug；原生展开/禁用拖动/禁用目录、三尺寸OS图、播放自然完成、独立完成后重播/暂停、系统媒体动作、新PID与正式停止。数据由契约建立，不称系统文件导入真机验收。",
+    "notVerified": [
+      "Android真机/声音听辨/耳机/来电/厂商后台",
+      "Release或性能、完整TalkBack及其他音频编码",
+      "非ftyp容器、不同Media3版本与EPUB配音内嵌碎片",
+      "首次原生暂停组的uiautomator失败根因（stderr未被该临时helper归档）"
+    ]
+  },
+  "automated": {
+    "moduleStage": "123项通过（完成态边界补充前），module-tests.log",
+    "controllerFinal": "12项通过，controller-final-tests.log",
+    "primaryFinal": "5项通过，import-primary-final-tests.log；全量后仅将不可定位测试标志提前到导入前，强化保留导入的直接验证，产品代码未变",
+    "full": "5412项通过，full-final-tests.log；相较5400基线新增12项",
+    "analyze": "最终No issues found，analyze-final.log",
+    "format": "14个相关实现/测试文件格式检查0改动；本地化保留既有格式，git diff --check通过",
+    "skipsOrTimeoutRelaxation": false
+  },
+  "realBackend": {
+    "pid": 4132,
+    "platform": "android",
+    "passed": true,
+    "firstActualPositionMs": 743,
+    "resumedActualPositionMs": 1119,
+    "savedCheckpointMs": 7000,
+    "durationMs": 12014,
+    "fixtureSHA256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+    "badFileError": "PlayerException",
+    "ordinarySeekable": true,
+    "fragmentedSeekable": false,
+    "realSQLiteProgressPreserved": true,
+    "seekRejected": true,
+    "negativeDecodeAndRecovery": true
+  },
+  "formalDisabledControls": {
+    "nativeChapterDisabled": true,
+    "realInputs": [
+      {
+        "type": "swipe",
+        "points": [
+          610,
+          1305,
+          900,
+          1305
+        ],
+        "durationMs": 700
+      },
+      {
+        "type": "tap",
+        "point": [
+          540,
+          1578
+        ]
+      }
+    ],
+    "all12TablesExact": true,
+    "savedCheckpointMs": 7000,
+    "chapterSheetDidNotOpen": true,
+    "warningRetained": true
+  },
+  "formalDisplaySizes": {
+    "stages": [
+      {
+        "stage": "04-width800",
+        "physicalSize": [
+          800,
+          1000
+        ],
+        "densityDpi": 160,
+        "warningPresent": true,
+        "checkpointMs": 7000
+      },
+      {
+        "stage": "05-width1280",
+        "physicalSize": [
+          1280,
+          900
+        ],
+        "densityDpi": 160,
+        "warningPresent": true,
+        "checkpointMs": 7000
+      }
+    ],
+    "displaySettingsRestoredExact": true,
+    "platform": "isolated Android emulator; not actual tablet/desktop OS"
+  },
+  "nativeCompletedReplay": {
+    "before": "自然播完，已保存12014ms",
+    "input": "fresh unique Play rectangle; one play tap then same fixed toggle rectangle pause tap, no UI idle query while playing",
+    "bounds": [
+      381,
+      1368,
+      528,
+      1515
+    ],
+    "twoInputWallSeconds": 0.6854490419937065,
+    "displayedPausedClock": "0:00:00 / 0:00:12",
+    "savedCheckpointMs": 12014,
+    "replayedFromStartAndPreservedCompletedCheckpoint": true
+  },
+  "systemMedia": {
+    "source": "完成后同会话 PAUSED/position12014 且标题精确，不使用初始NONE快照",
+    "actionsMask": 3669759,
+    "androidActionSeekTo256Absent": true,
+    "nativePauseFirstAttemptNotSent": true
+  },
+  "coldRestore": {
+    "oldPID": "4605",
+    "newPID": "6030",
+    "oldProcessTerminalBeforeLaunch": true,
+    "all12TablesExactAtColdLibraryAndAfterRealPanelOpen": true,
+    "checkpointMs": 12014,
+    "startOnlyWarningRestored": true,
+    "actualUIClockRestored": "0:00:12 / 0:00:12"
+  },
+  "cleanup": {
+    "formalStopSelectionKeyCleared": true,
+    "sourceFixtureSHAExact": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+    "savedCheckpointMs": 12014,
+    "other10TablesExact": [
+      "stored_backup_restores",
+      "stored_book_collections",
+      "stored_collection_publications",
+      "stored_library_sources",
+      "stored_publication_assets",
+      "stored_publications",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks",
+      "stored_reading_sessions",
+      "stored_reading_statistics_states"
+    ],
+    "completeAudioLocatorExactAfterStop": true,
+    "displaySettingsRestored": true,
+    "packageUninstalled": true,
+    "temporaryHostRestored": true,
+    "productLocalizationsExactAfterBuilds": true,
+    "ownedEmulatorShutdownRequested": true,
+    "emulatorExitCode": 0,
+    "ownEmulatorAbsentAndOriginalDevicesStillConnected": true,
+    "ownedTemporaryAVDDataRemoved": true
+  },
+  "failuresRetained": [
+    {
+      "case": "首轮直接三失败",
+      "classification": "测试量具两项+本次异步改动触发的修订绑定回归",
+      "detail": "相对File.uri无file scheme、locator对象无值相等比较分别修正输入/编码值比较；旧修订监听与新能力await交错按本次回归处理，重绑并过滤旧事件后原业务断言通过。首轮完整stdout仅会话输出，未冒充本地完整原始日志。"
+    },
+    {
+      "case": "新增Widget收尾等待不完成",
+      "classification": "本次新增测试资源清理问题",
+      "detail": "独立阶段标记已到closing，交互断言完成；按相邻已有模式排空真实微任务/Widget时钟。原两个自有运行经明确SIGINT中断，终端另有Cannot close sink while adding stream，不计通过，不增加超时。修正组正常2秒完成123项。",
+      "evidence": "widget-harness-interrupt.json"
+    },
+    {
+      "case": "首次全量5411通过/1失败",
+      "classification": "本次完成态重播边界",
+      "detail": "暂停可能清除后端completed标记，不能仅靠该标记复用；补实际位置小于时长条件，直接12项与最终全量5412通过，原full-tests.log保留。"
+    },
+    {
+      "case": "首个通用APK构建缺引擎依赖",
+      "classification": "环境/依赖镜像",
+      "detail": "ARMv7/x86_64同版本引擎缺失；未安装该产物，明确改专用模拟器android-arm64目标，未换依赖版本或伪造POM；原android-build.log保留。"
+    },
+    {
+      "case": "正式播放后暂停前原生树采集非零",
+      "classification": "本轮量具采样失败，具体原因未定",
+      "detail": "Play已发，uiautomator dump失败使Pause未发送，临时helper未归档stderr；不能断定空闲等待根因。随后自然播完并合法推进12014ms，不计原暂停通过、不重发原命令。独立完成后重播组以新鲜固定toggle矩形实际播放/暂停，原失败保持。"
+    },
+    {
+      "case": "媒体快照初始化NONE",
+      "classification": "采样时序/证据资格",
+      "detail": "首个快照无音轨metadata，不用于动作验证；后续同包PAUSED/position12014/标题Fragmented匹配后才核ACTION_SEEK_TO位为0，两个原始文件都保留。"
+    },
+    {
+      "case": "本地化还原守卫首次拒绝",
+      "classification": "量具比对范围",
+      "detail": "剔除新方法后还有3/1/1处格式尾逗号；只读确认空白与尾逗号差异，再保留官方新字段并恢复已核轮前字节，无未证实覆盖。"
+    }
+  ],
+  "assessment": "策略已实现并有最小真实成功/错误契约，正式界面与冷恢复覆盖明确；旧音频时长失败和C整组边界不撤销。相关架构/路线图/清单同步；现有单元、Widget与静态技能足够，无需新增或修改技能。",
+  "evidenceHashes": {
+    "product-inputs-final.json": "5acee047c35b258d2b347413be82827d8dc03becad43fce9817886f9348463e5",
+    "product-input-changes.json": "ee96184d11d4d57837050a74420b7262d0a6786316926d41004000483196a5fd",
+    "Media3_FragmentedMp4Extractor_1_4_1.java": "085a67b2f1d392e8e8a1a4260bef4eb2d3957ad49958d9118dd036f26cd3437c",
+    "l10n-format-restoration.json": "9ccb578781175e849a827798ae0435233e263eff8ca43d3a62747c6bd5efcdb2",
+    "widget-harness-interrupt.json": "aa7b2fefa9a726024042aa11933340e77ee5ad6f43396fdc101475944ca883d6",
+    "module-tests.log": "b0b126870a7313b1c38a9f71db59341ddb4cb3938918434038d03ba2900dfeab",
+    "controller-final-tests.log": "6d55832417ddfb8a80b79439853d904221a061c56a68f030039d6a5360c3dc4d",
+    "import-primary-final-tests.log": "fef8bb9baafcf56a1dca7909a3fedef557158f10ad42aaa19bdda0c5a7ed1748",
+    "full-tests.log": "927fecffab49ab9994ba450ea235a7f90d48e574543ae25ed2a0ea0636c6334a",
+    "full-final-tests.log": "be45e2bb4a43911eae8679774e633d28ef7a586ffc99b3188387f4657298a82c",
+    "analyze-final.log": "29f5d5f6ac61bec15fd6fa8f5d6c8bad92f8805f40e70aca1e911b8aa40bc49f",
+    "backend-contract.json": "1cd3e7c5eec9b18fdcd2ab508147b025db4e0058b5828f4918ccf8af0301fbd4",
+    "start_only_contract.dart": "224cba5b238f438b89fd6a0813ce83308ebc97e5c750023a9b2bad0b6238462d",
+    "apk.json": "8942ccfed5d3636843b0170c0d1c7e30812321c49c75938802e517f1b06d776c",
+    "formal-apk.json": "23947aa3a046f5852228e31d11f884c50878f7e012e5a04b2776f8a488b177ea",
+    "03-disabled-input-contract.json": "bf858bf7ef785ee18370c33c2d9095ba25addfe9e94db669b3627b7cf1d72e8a",
+    "05-display-contract.json": "b9fa7d9f7b9966579e521fa8421c46bf469cd152c6171f1a939759745d21c9c1",
+    "06-playing-media-session.txt": "adf1d2c4acaaa3c309816bd6dce177a558b11b5422a878d67957e762d951a7af",
+    "06-completed-media-session.txt": "77b9484658c29f1783044563a725304bca744dcd356fe51f9fcd67feca3a0f26",
+    "06-final-system-actions-contract.json": "a1e361fa723afaa4aaba73f86d371fb02e0c83336043e5b144175dc5112299d0",
+    "07-replay-contract.json": "02041a43c8d8bd91112d01039b5cfbdbe70190805b318d909e81939621c45bce",
+    "10-cold-contract.json": "33af14c951bd5925528d2219fa20f90d6156360a57d5ab5b3debb08471e4b150",
+    "cleanup.json": "6a415cf9f7f87e7570f1943eb3b2df83bb5fe13f3807e6ab67211e7b18a7b60b",
+    "emulator-exit.json": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe",
+    "devices-after.log": "196fcd28b8d9f23ddb42c0e88ca4f130d38db040290b4d78d6e208ecbe5b7001",
+    "owned-avd-config-final.ini": "1a2d9036641e593b152970f8e68cbfff4e0458a7b9db28afa4a73518abd49bca"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "date": "2026-11-28",
+  "scope": "Android PDF近左边缘短位移取消的独立复现与系统边界定位",
+  "status": "复现根因已确认，安全起拖对照通过，无产品修改",
+  "verificationPlan": {
+    "unit": "无产品改动，沿用同417输入已通过5378项版本，不重复单元/全量",
+    "native": "冻结APK同顺序正向保存后短起始手柄；VM只读字段、平台取消调用栈、SystemUI日志与避开78px区域的对照",
+    "notRepeated": "本轮不重复冷进程矩阵，前期横向报告已覆盖；本轮覆盖取消时序、保存、完整行保持及清理基线"
+  },
+  "device": {
+    "serial": "emulator-5556",
+    "physical": false,
+    "dimensions": [
+      1080,
+      2400
+    ],
+    "density": 420,
+    "disks": {
+      "pid": 39376,
+      "command": "39376 /Users/von/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless -avd Codex_Font_Visual_API_36 -datadir /private/tmp/fbooks-pdf-android-native-20261128/isolated-device -data /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img -cache /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img -encryption-key /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img -port 5556 -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim -memory 3072",
+      "disks": [
+        {
+          "fd": "30",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img.qcow2"
+        },
+        {
+          "fd": "31",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img"
+        },
+        {
+          "fd": "32",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img.qcow2"
+        },
+        {
+          "fd": "33",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img"
+        },
+        {
+          "fd": "34",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img.qcow2"
+        },
+        {
+          "fd": "35",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img"
+        }
+      ]
+    },
+    "otherTask5554Untouched": true,
+    "excludedIPhoneNotUsed": true
+  },
+  "product": {
+    "apk": "frozen-product.apk",
+    "sha256": "44f493f74060eb2ee26bc057b00e4d6087a138bb16a462bf9f554c1ff88faf01",
+    "inputCount": 417,
+    "inputsUnchanged": true,
+    "embeddedSdkSource": "embedded-pdf-viewer.dart",
+    "embeddedSdkSha256": "9f3dcdd8e63ced130ec558623f4a4813ac56a19b90ee5d4aa37494b2609d438e"
+  },
+  "diagnosis": {
+    "platformNavigationMode": 2,
+    "leftBackGestureWidthPixels": 78,
+    "initialTouchPhysical": [
+      65,
+      790
+    ],
+    "initialTouchViewerLocal": [
+      24.761904761904763,
+      276.95238095238096
+    ],
+    "actualHandleRectLogical": {
+      "left": 7.927423812130428,
+      "top": 259.0013524368745,
+      "right": 37.92742381213043,
+      "bottom": 289.0013524368745
+    },
+    "initialTouchInsideActualHandle": true,
+    "nativeDriverInjectedCancel": false,
+    "platformCancelSynthesized": false,
+    "stackFunctions": [
+      "_onSelectionHandlePanEnd",
+      "<anonymous closure>",
+      "<anonymous closure>",
+      "invokeCallback",
+      "_checkEnd",
+      "didStopTrackingLastPointer",
+      "stopTrackingPointer",
+      "_giveUpPointer",
+      "handleEvent",
+      "_dispatch",
+      "<anonymous closure>",
+      "forEach",
+      "_dispatchEventToRoutes",
+      "route",
+      "handleEvent",
+      "dispatchEvent",
+      "dispatchEvent",
+      "_handlePointerEventImmediately",
+      "handlePointerEvent",
+      "_flushPointerEventQueue",
+      "_handlePointerDataPacket",
+      "_invoke1",
+      "_dispatchPointerDataPacket",
+      "_dispatchPointerDataPacket"
+    ],
+    "shortGroupSamples": 28,
+    "shortGroupLastEdgeTickMs": 129,
+    "shortGroupActualNativeHoldMs": 4008,
+    "systemBack": {
+      "timestamp": "1795870145031",
+      "prediction": "Prediction [1795870145031,65,790,-1,0.000000,1]",
+      "gesture": "Gesture [1795870145031 [20:49:05.031],alw=TRUE, t3fs=FALSE, left=TRUE, defLeft=FALSE, backAlw=TRUE, disbld=FALSE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(1080, 2400), wl=78, il=0, wr=78, ir=0, excl=SkRegion()]"
+    },
+    "safeControl": {
+      "initialTouchPhysical": [
+        90,
+        800
+      ],
+      "actualNativeHoldMs": 4012,
+      "samples": 21,
+      "systemBack": {
+        "timestamp": "1795870325144",
+        "prediction": "Prediction [1795870325144,90,800,-1,0.000000,0]",
+        "gesture": "Gesture [1795870325144 [20:52:05.144],alw=FALSE, t3fs=FALSE, left=FALSE, defLeft=FALSE, backAlw=TRUE, disbld=FALSE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(1080, 2400), wl=78, il=0, wr=78, ir=0, excl=SkRegion()]"
+      },
+      "activeEdgeSamples": 16,
+      "record": {
+        "record": {
+          "id": "e9f76afa-cd55-4f12-838d-7c2cfab8c350",
+          "publication_id": "901133ab-fd6a-4083-8009-1b05641e1309",
+          "locator_type": "pdf-text-range",
+          "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":44,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":48,\"version\":1}]}",
+          "quote": "Echo foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha bravo charlie delta.\nEcho",
+          "color": "yellow",
+          "note": "",
+          "created_at": 1795870369,
+          "updated_at": 1795870369
+        },
+        "previousFullRecordsUnchanged": true,
+        "quoteMatchesExactSourceRanges": true,
+        "fixedEnd": 48,
+        "pageOneProgressRetained": true
+      }
+    },
+    "conclusion": "独立同轨迹复现由Android系统返回手势抢占；平台PointerCancel后SDK结束拖动，应用停止边缘时钟并保护范围。不是手柄命中失败或普通组件重建。历史原组没有路由日志，不追认其原始事件链。"
+  },
+  "visual": {
+    "canceledHold": {
+      "crop": [
+        0,
+        500,
+        1080,
+        1885
+      ],
+      "rgbDifference": null,
+      "holdViewportDidNotMove": true
+    },
+    "safeHoldFooter": [
+      "39-footer-start.webp: page 2",
+      "39-footer-end.webp: page 1"
+    ],
+    "originalsRetainedAndOptimizedBeforeViewing": true
+  },
+  "diagnosticCleanup": {
+    "debuggerRunning": true,
+    "breakpoints": [],
+    "forwardRemoved": 60855,
+    "sourceStopRequestedPid": 39399
+  },
+  "cleanup": {
+    "allBusinessTablesEqualBaseline": true,
+    "originalPreferencesUnchanged": true,
+    "managedFilesAbsent": [
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/5679b4fc-08da-44ef-86b1-466f4303d90d.pdf",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/556fb1d7-3b74-4dc5-8220-e6a3b74355d9.png"
+    ],
+    "installedApkSha256": "44f493f74060eb2ee26bc057b00e4d6087a138bb16a462bf9f554c1ff88faf01",
+    "quickCheck": "ok",
+    "archiveMembers": [
+      {
+        "path": "final-archive.sqlite",
+        "bytes": 110592,
+        "sha256": "628d0a767dbb53f4b0eeca8c94b8e1024adc067b1b71508c0d76ed5adf3cccc1"
+      },
+      {
+        "path": "final-preferences.xml",
+        "bytes": 926,
+        "sha256": "2c7bb79532e3ffdbdfca9ee5569c8a35a44cc09fa1b879c040ed3c9fa508fec6"
+      },
+      {
+        "path": "51-removed.json",
+        "bytes": 13708,
+        "sha256": "75c47cda4bbf01f74f3b8993d1740138aca16eb790be8a8a33b56c6e55892467"
+      },
+      {
+        "path": "42-safe-contract.json",
+        "bytes": 905,
+        "sha256": "e8dfa439b11827b35a6dc29be252b91eed3e53fb992012fd0055c47fb1e3460e"
+      }
+    ],
+    "archiveScope": "consistent SQLite backup, exact preferences and business evidence; excludes Flutter assets",
+    "guestSynced": true,
+    "appForceStopped": true,
+    "emulatorKillRequested": true,
+    "device": "emulator-5556"
+  },
+  "emulatorExitCode": 0,
+  "sourceExitCode": 130,
+  "retainedFailures": [
+    {
+      "failure": "VM evaluate无表达式编译服务",
+      "classification": "诊断环境能力",
+      "resolution": "改用getObject只读字段，未重装或改包"
+    },
+    {
+      "failure": "取消后首次正文点击清除选区，Reset zoom尚不存在",
+      "classification": "驱动页面前提",
+      "resolution": "保留34-toolbar.json，读回已无选区后单次唤工具栏，仅接续未执行步骤"
+    }
+  ],
+  "limitations": [
+    "历史原失败组无原始路由日志，本轮仅独立复现定位",
+    "系统返回手势仍可取消从其保留区域开始的拖动，应用按取消契约停止；未禁用或覆盖系统返回",
+    "未覆盖iPad、双页横向、复杂PDF、真机和无障碍"
+  ],
+  "documentationAssessment": "补足系统手势边界与字段/调用栈定位经验，更新清单与旧报告跟进；不新增技能",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-short-handle-android-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 264,
+    "sha256": "c314a13107f56f247e2201bf79959e8513241280ad486743acfd73ae81e59daf"
+  }
+}

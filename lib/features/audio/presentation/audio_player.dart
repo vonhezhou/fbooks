@@ -49,7 +49,7 @@ class AudioMiniPlayer extends ConsumerWidget {
     return PlaybackControls(
       title: value.bookTitle,
       subtitle:
-          '${audioStatus(l10n, value.status)} · ${audioTime(value.position)}',
+          '${value.canSeek ? audioStatus(l10n, value.status) : l10n.audioStartOnly} · ${audioTime(value.position)}',
       running: value.running,
       playLabel: l10n.audioPlay,
       pauseLabel: l10n.audioPause,
@@ -148,6 +148,47 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
     }
   }
 
+  Future<void> _seekTo(double value) async {
+    await ref
+        .read(audioControllerProvider)
+        .seek(Duration(milliseconds: value.round()));
+    if (mounted) setState(() => _seek = null);
+  }
+
+  Widget _positionSlider(AudioPlayback state) {
+    final max = state.duration.inMilliseconds > 0
+        ? state.duration.inMilliseconds.toDouble()
+        : 1.0;
+    final value = (_seek ?? state.position.inMilliseconds.toDouble())
+        .clamp(0, max)
+        .toDouble();
+    final enabled =
+        state.canSeek && state.status != AudioPlaybackStatus.loading;
+    // iOS 避开 Material 值浮层的语义嫁接，防止重开播放器后原生控件消失。
+    final nativeSlider = Theme.of(context).platform == TargetPlatform.iOS;
+    final createSlider = nativeSlider ? Slider.adaptive : Slider.new;
+    final slider = createSlider(
+      key: const Key('audio-position'),
+      value: value,
+      max: max,
+      onChanged: enabled ? (value) => setState(() => _seek = value) : null,
+      onChangeEnd: enabled ? _seekTo : null,
+    );
+    if (!nativeSlider) return slider;
+    // Cupertino 的语义增减只触发 onChanged，须直接提交；步长沿用 iOS 的 10%。
+    return MergeSemantics(
+      child: Semantics(
+        onIncrease: enabled
+            ? () => unawaited(_seekTo((value + max * .1).clamp(0, max)))
+            : null,
+        onDecrease: enabled
+            ? () => unawaited(_seekTo((value - max * .1).clamp(0, max)))
+            : null,
+        child: slider,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -221,26 +262,15 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
                   if (selected) ...[
                     const SizedBox(height: 16),
                     Text(state.track!.title),
+                    if (!state.canSeek)
+                      Text(
+                        l10n.audioStartOnlyHint,
+                        key: const Key('audio-start-only-hint'),
+                      ),
                     Text(
                       '${audioTime(state.position)} / ${audioTime(state.duration)}',
                     ),
-                    Slider(
-                      key: const Key('audio-position'),
-                      value: (_seek ?? state.position.inMilliseconds.toDouble())
-                          .clamp(0, state.duration.inMilliseconds.toDouble()),
-                      max: state.duration.inMilliseconds > 0
-                          ? state.duration.inMilliseconds.toDouble()
-                          : 1,
-                      onChanged: state.status == AudioPlaybackStatus.loading
-                          ? null
-                          : (value) => setState(() => _seek = value),
-                      onChangeEnd: (value) async {
-                        await controller.seek(
-                          Duration(milliseconds: value.round()),
-                        );
-                        if (mounted) setState(() => _seek = null);
-                      },
-                    ),
+                    _positionSlider(state),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -391,7 +421,8 @@ class AudioChapterNavigation extends ConsumerWidget {
             );
             return OutlinedButton.icon(
               key: const Key('audio-chapters'),
-              onPressed: value.status == AudioPlaybackStatus.loading
+              onPressed:
+                  !value.canSeek || value.status == AudioPlaybackStatus.loading
                   ? null
                   : () async {
                       final chapter = await showModalBottomSheet<AudioChapter>(

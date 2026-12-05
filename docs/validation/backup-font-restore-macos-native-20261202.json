@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-02",
+  "status": "formal_macos_font_book_preferences_backup_restore_into_empty_library_and_cold_reader_verified",
+  "evidenceRoot": "/private/tmp/fbooks-backup-font-restore-macos-native-20261202",
+  "previousReport": "backup-font-macos-native-20261202.json",
+  "scope": "上一轮实际导出168720字节含Georgia/单书偏好ZIP，同字节复制后经正式main独立macOS Debug真实系统Open校验/合并恢复到空库；61535冷进程书卡实际打开与正文RGB精确。旧入口失败保留，未定因。",
+  "package": {
+    "provenance": {
+      "app": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201/FbooksComicPairReverse.app",
+      "bundle": "com.github.vonhezhou.fbooks.comicPairReverseAcceptance20261201",
+      "formalMainDebug": true,
+      "builtBaseline": 5400,
+      "currentBaseline": 5414,
+      "productDifferences": [
+        "lib/application/audio/audio_controller.dart",
+        "lib/application/audio/audio_publication_tracks.dart",
+        "lib/data/audio/just_audio_engine.dart",
+        "lib/data/audio/mp4_audio_chapter_reader.dart",
+        "lib/data/speech/system_speech_media.dart",
+        "lib/domain/audio/audio_playback.dart",
+        "lib/features/audio/presentation/audio_player.dart",
+        "lib/l10n/app_localizations.dart",
+        "lib/l10n/app_localizations_en.dart",
+        "lib/l10n/app_localizations_zh.dart"
+      ],
+      "frozenManifestExact": true,
+      "providerOverrides": false,
+      "parent": "/private/tmp/fbooks-backup-font-macos-native-20261202",
+      "scope": "原组导出ZIP在新空库正式恢复；旧组所有失败保持。"
+    },
+    "frozenPackageManifestFiles": 79,
+    "frozenManifestExactAtFinalAudit": true,
+    "builtAutomatedBaseline": 5400,
+    "productInputManifestFiles": 501,
+    "differencesFromCurrentWorktreeAtFinalAudit": [
+      "lib/application/audio/audio_controller.dart",
+      "lib/application/audio/audio_publication_tracks.dart",
+      "lib/data/audio/just_audio_engine.dart",
+      "lib/data/audio/mp4_audio_chapter_reader.dart",
+      "lib/data/speech/system_speech_media.dart",
+      "lib/domain/audio/audio_playback.dart",
+      "lib/features/audio/presentation/audio_player.dart",
+      "lib/features/settings/presentation/backup_settings.dart",
+      "lib/l10n/app_localizations.dart",
+      "lib/l10n/app_localizations_en.dart",
+      "lib/l10n/app_localizations_zh.dart"
+    ],
+    "protectedBackupFontPreferenceDomainInputsExact": 52,
+    "qualification": "冻结包的主入口与备份功能。本轮不改产品；并行新backup_settings布局/本地化、后续音频改动不由本轮旧包验收，不宣称当前工作区全部检查通过。"
+  },
+  "verificationPlan": {
+    "unit": "本轮无产品变化，复用既有字体/备份/偏好规则及故障恢复回归，不新增镜像测试或重复全量。冻结5400基线资格与当前工作区资格分开。",
+    "realContract": "真实系统Open选中同SHA ZIP，正式预览1本/2打包文件/0缺失，正式合并恢复新增1/保留0；新进程从正式书卡实际读取恢复字体与正文。",
+    "independent": "恢复前空库、源/恢复11表精确及资产重定位专属规则、完整单书偏好/locator、两托管SHA/单字体、冷库12表/偏好/文件摘要、固定正文RGB裁剪与SQLite quick_check。",
+    "notCovered": [
+      "旧组原生点击未生效根因、完整无障碍与OS截图",
+      "并行新版备份界面、当前完整发布产物、音频备份与其他字体/格式",
+      "移动真机与外部云盘、更多平台"
+    ]
+  },
+  "inputDiagnosis": {
+    "initialFlutterLifecycle": "hidden",
+    "afterSameOperationAppKitActivation": "AppKit active=true/hidden=false/front60717；Flutter resumed",
+    "qualification": "不同采样时刻的状态不作旧失败因果；本组新输入成功不追认旧组。只读getObject/getClassList/Inspector布局，不调用业务回调或表达式。",
+    "layout": "现成getLayoutExplorerNode获取备份条目984×64约束/尺寸，不需要编译服务。",
+    "nativeInputGuardFailure": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "own window did not become unobscured; no input sent\n"
+    }
+  },
+  "restoreInput": {
+    "archiveSHA256": "d5403fbaa024747c744eb471440f6d75bae1f845d9f71c7237160881df3f9deb",
+    "archiveBytes": 168720,
+    "targetBeforeSelection": {
+      "all12TablesEmpty": true,
+      "managedFontsAbsent": true,
+      "textPreferencesAbsent": true
+    },
+    "preview": "1本书，0书签/批注，2打包文件，0缺失",
+    "result": "新增1本书，保留本机0本书",
+    "pluginReturnOverridden": false,
+    "providerOverrides": false
+  },
+  "restoration": {
+    "sourceAndRestored11TablesExact": [
+      "stored_audio_tracks",
+      "stored_backup_restores",
+      "stored_book_collections",
+      "stored_collection_publications",
+      "stored_library_sources",
+      "stored_publications",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks",
+      "stored_reading_progresses",
+      "stored_reading_sessions",
+      "stored_reading_statistics_states"
+    ],
+    "assetManagedIDExact": true,
+    "assetManagedPathRemapped": true,
+    "oldManagedPathAbsent": true,
+    "oneOldManagedPathRetainedAsImportedSource": true,
+    "allBookPreferencesExact": true,
+    "globalFontKeysAbsent": true,
+    "restoredFontSHA": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+    "restoredTXT_SHA": "33cdb873529fd282a8b6ea2d5b1c3a6c4f227cb10f351de0c6f9bcc0fe49d45e",
+    "singleManagedFont": true,
+    "firstCold12TablesPreferencesFilesExact": true,
+    "readingFullLocatorAndProgressionExact": true,
+    "readingLocator": {
+      "publication_id": "a9c96625-2482-4dc8-86b9-8eee9a3695f3",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"213-71699ae-5a72166\",\"start\":0,\"end\":0}",
+      "progression": 1.0,
+      "updated_at": 1796196286
+    },
+    "qualification": "实际阅读正常新增会话/更新计时及updated_at，不声称开书后全表不变；font目标系统字形/更多字体未扩展"
+  },
+  "cold": {
+    "pid": 61535,
+    "oldPID": 60717,
+    "oldProcessTerminalBeforeLaunch": true,
+    "executable": "/private/tmp/fbooks-comic-pair-reverse-macos-native-20261201/FbooksComicPairReverse.app/Contents/MacOS/fbooks",
+    "bundle": "com.github.vonhezhou.fbooks.comicPairReverseAcceptance20261201",
+    "noDataSeedingOrReinstall": true
+  },
+  "visual": {
+    "crop": [
+      20,
+      70,
+      1200,
+      370
+    ],
+    "RGBExact": true,
+    "source": "/private/tmp/fbooks-backup-font-macos-native-20261202/11-reader-stable/render.png",
+    "target": "22-cold-reader-stable/render.png",
+    "initialTransitionDifferenceRetained": "21-body-visual-contract.json",
+    "sameColdPID": 61535,
+    "noAdditionalInput": true
+  },
+  "initialVisual": {
+    "crop": [
+      20,
+      70,
+      1200,
+      370
+    ],
+    "source": "/private/tmp/fbooks-backup-font-macos-native-20261202/11-reader-stable/render.png",
+    "target": "20-cold-open-book/render.png",
+    "RGBExact": false,
+    "differenceBBox": [
+      4,
+      11,
+      452,
+      278
+    ],
+    "qualification": "Flutter渲染，不是OS截图；原图RGB固定正文裁剪，未修改原图"
+  },
+  "retainedFailures": [
+    {
+      "case": "04正式设置点击前窗口归属守卫拒绝",
+      "classification": "原生环境/量具守卫",
+      "detail": "own window did not become unobscured，未发送点击；随后滚轮虽已发但05只读布局确认仍非设置，未假定进入。06当前激活窗口点位核对后07单独接续设置输入成功。未归因用户干扰。"
+    },
+    {
+      "case": "窗口点位量具Swift首次编译失败",
+      "classification": "量具语言类型",
+      "detail": "String(CGFloat)无匹配，改String(describing:)后06只读成功，没有未编译的输入。初始stderr仅工具回执。"
+    },
+    {
+      "case": "冷开书即时正文RGB不一致",
+      "classification": "路由过渡/即时截图量具",
+      "detail": "20截图左侧仍有约7像素横移及底下书库，21原裁剪差异保持；同61535不重开/不输入，22稳定后23同裁剪RGB精确。"
+    },
+    {
+      "case": "此前旧组恢复入口未打开",
+      "classification": "未定因",
+      "detail": "前一报告保持原事实，新组成功不能撤销旧组失败或证明其根因。"
+    }
+  ],
+  "sqliteArchives": [
+    {
+      "path": "13-before-restore-selection.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "18-restored.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "19-cold-library.sqlite",
+      "quickCheck": "ok"
+    },
+    {
+      "path": "24-cold-reader-storage.sqlite",
+      "quickCheck": "ok"
+    }
+  ],
+  "cleanup": {
+    "sourcePIDTerminalBeforeTargetLaunch": true,
+    "targetPID": 61535,
+    "targetPIDTerminal": true,
+    "ownedDocumentsSupportPreferencesRemoved": true,
+    "sourceZIPAndRestoredSnapshotsArchived": true,
+    "originalTrackedFiles": 11,
+    "originalTrackedSHAExact": true,
+    "originalAppNotLaunched": true,
+    "sourceZIPRetained": true,
+    "formalRestoreSubmitted": true,
+    "restoredColdReaderVerified": true,
+    "noPhysicalDevicesOperated": true,
+    "XRNotUsed": true
+  },
+  "documentationAndSkillAssessment": "补齐三份现有文档的独立后续恢复证据与冻结版本边界，旧失败不覆盖。前台/依赖守卫与只读观察已有规则适用，无需新增技能。未提交或推送。",
+  "evidenceHashes": {
+    "01-resize.json": "6d4f756c2684c9f8d71af8bcc66ff12a501fca9314863d3a4e7d013e0e8a8b54",
+    "02-initial-binding.json": "73576eeab03a7afe4294a9092ac3cea2bf38cdd3f7309c70d068592274966645",
+    "03-after-activation-binding.json": "dd071e9efc33e05676c97fc02aa4e927ec87c6b8364a8f230a434880ad2b7409",
+    "04-settings-input.json": "cfd5263f134cc0dcfccfc084fd547f8e0b2b398356089d85988f7ee84d9f3a63",
+    "05-current-layout.json": "5aeade97e5d1d35e696f5c5639478382adac15aab08092b18915fcbd96d040a1",
+    "06-window-points.log": "4ac53833fbfdf3d8446d6849b03e0bf10c1cfd13f6ab0ea4af62facb9de3eb55",
+    "07-settings/image-metrics.json": "07eff0734f2331e780dd4e33bf7a4df7c2531006cb5e1d60b1ad9fbb939f8e19",
+    "07-settings/widget-tree.json": "d06419ca6b4a5f95b2bb6ab10e708fbd8773ebc2c88920ab360662c0153422f0",
+    "07-settings-input.json": "21ebffcec926945efbfeaeb81a97ffb40fbec92d0e388b2f1674805d0bb3d2a3",
+    "08-after-settings-binding.json": "8c3d0841a8974779f5c070cd1275be2c19a8169c270ced2c6a00014975694acc",
+    "09-backup-layout.json": "4018f5dd3448f35ba9cd01ecb00716898afbfd826443d0143ac04e465615b62a",
+    "10-open-backup/image-metrics.json": "ac95c90fa45e3f3ebecd6e8d2967c00fbdfb58e8009c4d1a205f4f047295f6c9",
+    "10-open-backup/widget-tree.json": "5110597ccce56525d208d46ec5c5fd72444cfe4e9a5699ddfb576b1e491f17f9",
+    "10-open-backup-input.json": "7ee7c3ed77e0f78a7a4624f83eab1c9b78d037bc09c60b05d736d76d04915998",
+    "11-pick-backup/image-metrics.json": "a47bc1a3e8e22f04bcfd9ce37ab2595a2e70f6e558d5f8159d92199891edd9d3",
+    "11-pick-backup/widget-tree.json": "5110597ccce56525d208d46ec5c5fd72444cfe4e9a5699ddfb576b1e491f17f9",
+    "11-pick-backup-input.json": "371aa01cc1b5ed2186c2e4603da0a290bd0ee6a6c98215ecfd77464c4a20c5fe",
+    "12-backup-path-open.json": "aad4d05bdf318dc016154922813aa752476ca140eb3b20f244c913d5cea4e67f",
+    "12-backup-path-path.json": "8c935084ef4bcaeefa7f02c084ffb415647035211991ef93510776a3bfa6feca",
+    "13-before-restore-selection-preferences.plist": "22bc991f434ed912aee8976d161be1c51deaf9f3dc9a13b4a7da478d988f6023",
+    "13-before-restore-selection-storage.json": "7545c5c9239ba8015f8af159bae2e6b9ebf3baf80448c0180228fcaeac3e61fb",
+    "14-backup-path-check-inspect.json": "a2734fad6b9d1208d5e1a3b4a3cbfd169cdc68b6d89c6713421890c036ea6925",
+    "15-select-backup-confirm.json": "cca07fdd463b7d2fde0046d58204f2a967a105cc0d0f3f2e525855f32f4b87ce",
+    "16-restore-preview/image-metrics.json": "fa17e4aad5f6fbc7a735afaf78fba847190f30b785f583bc23a31374b2b99622",
+    "16-restore-preview/widget-tree.json": "3693cc095d2dc0d64d94a402c5543137c9c87abfdf31bcb16ce5b9e93f89d4af",
+    "17-apply-restore/image-metrics.json": "96d93e047d204424ef043a658dde3d1f8f17c8d7a34348e89ad35bb25b8615f9",
+    "17-apply-restore/widget-tree.json": "a5369b36729e3f42cc722e8dd4d32b8abfd2de923233f8ed4f6114235316ca0f",
+    "17-apply-restore-input.json": "e288694104cb9009fdde5afa78a8596ac0410c7c7435b10e008f6c6bfc9300b2",
+    "18-restored-preferences.plist": "e56f925945bf57f876c26f0fa3a9b73b068557dcf1eb483ad9afdebb41ddc602",
+    "18-restored-storage.json": "ac185565b1076475810f20af950c1dc2d3d31b3434d3eb5fc991a3412473efa8",
+    "19-cold-library-preferences.plist": "e56f925945bf57f876c26f0fa3a9b73b068557dcf1eb483ad9afdebb41ddc602",
+    "19-cold-library-storage.json": "ac185565b1076475810f20af950c1dc2d3d31b3434d3eb5fc991a3412473efa8",
+    "19-cold-resize.json": "91ec3436dfb4505e90874e2dad931685f6b6aff5fa6652fe3cf69efc205c9752",
+    "20-cold-open-book/image-metrics.json": "25c1a7246bc730c8676380b665694121ae394951473349918458c1772e769898",
+    "20-cold-open-book/widget-tree.json": "276a0e1fe537db228660298d4e8a50757a767b67f72a5457352fdd68756e90ce",
+    "20-cold-open-book-input.json": "eee06a8de36714b053f64e0f0a7af25c76de9918f2d8702f3261e4bb308bffcb",
+    "21-body-visual-contract.json": "2a9efa98dc33ee74002e5a4e9aafdceb7694fbc7121dd4d8167bf3e39865a2d3",
+    "22-cold-reader-stable/image-metrics.json": "38236a6870566dfc295d94ae3dfb91b69c419e4bffc7e29da347263e4fd92e72",
+    "22-cold-reader-stable/widget-tree.json": "276a0e1fe537db228660298d4e8a50757a767b67f72a5457352fdd68756e90ce",
+    "23-stable-body-contract.json": "9ff20130f0292b02b82ff20ab7a04602a69e29ae0de3a3e6ff1dc4a058d47811",
+    "24-cold-reader-storage-preferences.plist": "e56f925945bf57f876c26f0fa3a9b73b068557dcf1eb483ad9afdebb41ddc602",
+    "24-cold-reader-storage-storage.json": "2130056211bdbd76563752c872bb7936d712d4a49c993b494f35617f7d2c5074",
+    "25-restoration-contract.json": "f641993796eed01d3e37f05f90c7d669ffd6e157e513602a5d4ac127af3c8743",
+    "26-cleanup.json": "71f630acc5621e1b3b99f737fdd5075141a47c465546e697ad16bc448caffaf0",
+    "action.py": "3cf4aa7263eb94b0a9066106eb2ba8fa770903d3980601a86bad3c6bcea7213f",
+    "archive.py": "c98f11c2ce4a8441e9759a2ade83a728e6afdce7bd9c039bdf287faae788644b",
+    "ax.swift": "2b027793b618fef63793a3661f52abba98bde55060148538b0c0517ff46ab56a",
+    "binding.py": "682f9df01d9fabf003231859f36a2f1b25dedd48213d2c165ec2bc62d27e033e",
+    "capture.py": "eee5e404d9174a4326da905d7a0c7dddbb519480618807208cf059297db9c757",
+    "check-app.swift": "f1139348aed8696afe2c7709d53918a10a682402c9a3b0ec5cb2fcf14a894d5c",
+    "cleanup.py": "8167b10dff20e86720b75e2ab52ec66b584179aac3baf116452accec89f0ede9",
+    "cold.py": "889266e5027a0a11c55c3f725b2c6467f9da8cc8aff1bc52e9622926fb3a1989",
+    "font-book-backup.zip": "d5403fbaa024747c744eb471440f6d75bae1f845d9f71c7237160881df3f9deb",
+    "layout.py": "cb2ede847599603502411a5dc2e2582b427d6a79f7d6769c253baec3e63998f1",
+    "original-files-before.json": "5a5a9260de512c865cdbb4940fe616b84a16c7112f4186be48f530c4201736e6",
+    "panel.py": "ad53707404a08ada693a17b4ba9f4f36ba3b381dd0f83c0c0014d58cb67ef966",
+    "press.swift": "75c0e771046176790f0a609e0c7245c9c3be93139be60c924583d3bae6b2669e",
+    "process-cold.json": "ed3e2bb24bbe230c7ed673602d6c563598ec2b124932af9fda31932329c271a9",
+    "process-cold.log": "e9e671805858310a2e1bd85e99d31a8fec2651ae6e0a10fbc8b857edde8448b0",
+    "process.json": "fc7540337ec05a197859232247f458c507a7fe4859b40a641c7b79027c8457d8",
+    "process.log": "2c964b1fa071a279421d60cbd2ccb43fceaae29f40b5dc721d3debb59893b108",
+    "provenance.json": "c569846a3532c5d496d989c45bb340f55747d551407b04be241e22afe1c44231",
+    "scroll.swift": "8cd58d8cfcbdda89348c0226fc164ded228bb1fcaf9c4e95bd49c54015635b4b",
+    "start.py": "e5fdb861413325921c90875f8031026ce6e3763b8ddd97cc23bb9ae6a1978999",
+    "storage.py": "a92aee160df06f3910ec5e6c94f9426d5eb58513bafcbc38501dfcea8c653c68",
+    "target-application.log": "50fa86f75b73cd9c89f2681ae380af7540081b9c0eacd2a7aca5750a40277947",
+    "vm.py": "2e371f0e5993fd1b09e689796034f37486af6ddb5b231bbc142f0f81216e20ba",
+    "windows.swift": "0bf47c832d79cb14db152608050f11161223d9c91e00a013651c85b21c0637d4"
+  }
+}

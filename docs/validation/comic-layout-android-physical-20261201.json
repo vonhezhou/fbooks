@@ -1,0 +1,726 @@
+{
+  "date": "2026-12-01",
+  "scope": "Android16 Redmi K70 Pro真机：正式入口CBZ导入、LTR/RTL双页Mesh滑动、横向冷恢复、第4页冷进程切纵向与滚动后第5页冷恢复",
+  "result": "受控功能范围通过；未修改产品源码，C真机整项未完成，未宣称物理人手手感或性能达标",
+  "verificationPlan": {
+    "businessRules": "无产品修改，不新增镜像控件测试；既有漫画/翻页回归沿用11/30记录，本轮不重复全量",
+    "realContract": "新独立包正式lib/main.dart；自制5页CBZ、真实VIEW入口、OS触摸注入、SQLite/偏好/ZIP指纹/OS截图交叉核对，三进程恢复",
+    "notVerified": "Shader、iPhone/平板、横屏、系统边缘返回、双书偏移窗格、物理人手触感、性能帧P95/长期负载和无障碍；不将Debug Choreographer信息当性能验收"
+  },
+  "provenance": {
+    "evidenceRoot": "/private/tmp/fbooks-comic-physical-20261201",
+    "device": {
+      "serial": "c7a3d160",
+      "model": "23117RK66C",
+      "androidRelease": "16",
+      "sdk": "36",
+      "displaySize": "Physical size: 1440x3200\nOverride size: 1080x2400",
+      "displayDensity": "Physical density: 560\nOverride density: 420",
+      "existingFbooksPackages": "package:com.github.vonhezhou.fbooks.flow_conversion_acceptance",
+      "originalPrivateDataReadable": false,
+      "reason": "run-as: package not debuggable; no changes sent to existing package",
+      "newBundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+    },
+    "apk": {
+      "path": "/private/tmp/fbooks-comic-physical-20261201/android-host/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 133194617,
+      "sha256": "42b78aa933a2b833146ae2bf8067f3c1ccf19a46c829bd88bffb635905c56dc1",
+      "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+      "target": "lib/main.dart",
+      "temporaryHostOnly": true
+    },
+    "installedAPK": {
+      "deviceAPK": "/data/app/~~fI4G09e5mBwUKYY9lkdneQ==/com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201-GLM4YEqWwm_WBa-B8vsvTA==/base.apk",
+      "sha256": "42b78aa933a2b833146ae2bf8067f3c1ccf19a46c829bd88bffb635905c56dc1",
+      "matchesBuiltAPK": true
+    },
+    "entry": "正式lib/main.dart，无诊断Dart入口、Provider替身或应用内手势回调注入",
+    "host": "临时复制android宿主，只改applicationId/标签并添加临时io.flutter本地Maven仓库；lib/assets/vendor/tool为当前仓库链接，产品平台文件未改",
+    "dartAndVendorInputs": 414,
+    "allInputsUnchangedDuringBuildAndAcceptance": true,
+    "nativeHostManifest": "native-host-inputs.json",
+    "oldBaselineLimit": "前轮临时417输入/88包已不在，不能宣称新包全部字节匹配11/30冻结包；本轮414个Dart/vendor/pubspec输入独立留证，旧5387测试结论仅为历史记录",
+    "cacheEngine": [
+      {
+        "artifact": "arm64_v8a_debug",
+        "file": "arm64_v8a_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.jar",
+        "source": "/Users/von/.gradle/caches/modules-2/files-2.1/io.flutter/arm64_v8a_debug/1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7/ce7f61ecd040e21c35947922f3810d65d20000fe/arm64_v8a_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.jar",
+        "sha1": "ce7f61ecd040e21c35947922f3810d65d20000fe",
+        "cacheFolderSHA1WithoutLeadingZero": "ce7f61ecd040e21c35947922f3810d65d20000fe",
+        "bytes": 180753519,
+        "sourceCacheHashVerified": true
+      },
+      {
+        "artifact": "arm64_v8a_debug",
+        "file": "arm64_v8a_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom",
+        "source": "/Users/von/.gradle/caches/modules-2/files-2.1/io.flutter/arm64_v8a_debug/1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7/616a491fa2c472dacb7412286840c14e7b366d36/arm64_v8a_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom",
+        "sha1": "616a491fa2c472dacb7412286840c14e7b366d36",
+        "cacheFolderSHA1WithoutLeadingZero": "616a491fa2c472dacb7412286840c14e7b366d36",
+        "bytes": 508,
+        "sourceCacheHashVerified": true
+      },
+      {
+        "artifact": "flutter_embedding_debug",
+        "file": "flutter_embedding_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.jar",
+        "source": "/Users/von/.gradle/caches/modules-2/files-2.1/io.flutter/flutter_embedding_debug/1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7/49d0c2d1f622656645017d0eb1eb28cfd619739/flutter_embedding_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.jar",
+        "sha1": "049d0c2d1f622656645017d0eb1eb28cfd619739",
+        "cacheFolderSHA1WithoutLeadingZero": "49d0c2d1f622656645017d0eb1eb28cfd619739",
+        "bytes": 1589924,
+        "sourceCacheHashVerified": true
+      },
+      {
+        "artifact": "flutter_embedding_debug",
+        "file": "flutter_embedding_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom",
+        "source": "/Users/von/.gradle/caches/modules-2/files-2.1/io.flutter/flutter_embedding_debug/1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7/86e78df2406a9f5e3e17e8ce9b7c2f34b9a9d4ab/flutter_embedding_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom",
+        "sha1": "86e78df2406a9f5e3e17e8ce9b7c2f34b9a9d4ab",
+        "cacheFolderSHA1WithoutLeadingZero": "86e78df2406a9f5e3e17e8ce9b7c2f34b9a9d4ab",
+        "bytes": 2542,
+        "sourceCacheHashVerified": true
+      }
+    ],
+    "ownedPids": [
+      "10711",
+      "11051",
+      "13679"
+    ]
+  },
+  "fixture": {
+    "pages": [
+      {
+        "entry": "001.png",
+        "size": [
+          1200,
+          1600
+        ],
+        "background": [
+          232,
+          232,
+          232
+        ],
+        "bytes": 17522,
+        "sha256": "4b9d53e1ef43ad299c7fd7a0feb2e9123dc23fbd84a1c54a2d6b2b8eacdd51ba"
+      },
+      {
+        "entry": "002.png",
+        "size": [
+          1200,
+          1600
+        ],
+        "background": [
+          248,
+          96,
+          96
+        ],
+        "bytes": 19280,
+        "sha256": "9430445e9533ead757c41e7732f93c2236fbdeec91e9eed7176793214cf2ee05"
+      },
+      {
+        "entry": "003.png",
+        "size": [
+          1200,
+          1600
+        ],
+        "background": [
+          96,
+          160,
+          248
+        ],
+        "bytes": 20586,
+        "sha256": "dd93651770862c738e9f666322d7d639a5ef063740506c77c851262192834a36"
+      },
+      {
+        "entry": "004.png",
+        "size": [
+          1600,
+          900
+        ],
+        "background": [
+          96,
+          216,
+          144
+        ],
+        "bytes": 15620,
+        "sha256": "6f5de13f61e8a8fa7e27d4d0109b1c26a251dae16121508ff84e40d13a63579e"
+      },
+      {
+        "entry": "005.png",
+        "size": [
+          1200,
+          1600
+        ],
+        "background": [
+          248,
+          208,
+          96
+        ],
+        "bytes": 19974,
+        "sha256": "14f473a957d92f6483ff6c92b5b81e0201f33ba2addd8d31d33dc14c78e2bd74"
+      }
+    ],
+    "sourceBytes": 52229,
+    "sourceSha256": "7f6bd7d17935dc76d44b8ca186394ee93dfdbffbf3b6550212e845a589105ea9"
+  },
+  "fixtureDeviceCopy": {
+    "sha256": "7f6bd7d17935dc76d44b8ca186394ee93dfdbffbf3b6550212e845a589105ea9",
+    "matchesSource": true,
+    "transfer": "adb push then own run-as cp",
+    "priorPartialBytes": 12285
+  },
+  "functional": {
+    "import": "完整文件SHA核对后仅首次VIEW才导入成功；随后两次同一VIEW均复用原书，所有14份带进度快照均仅一本书",
+    "LTR": "一次OS swipe850,1200→200,1200/650ms，第2页index1及0.4保存，02-ltr-next",
+    "RTL": "实际设置节点选择双页/从右向左；05显示第3页左、第2页右，偏好XML一致",
+    "RTLDrag": "单次200,1200→850,1200/1100ms；06中间OS截图开始0.407秒、返回0.698秒，移动面可见；07显示第5页左、第4页右，index3/0.8",
+    "horizontalCold": {
+      "pids": [
+        "10711",
+        "11051"
+      ],
+      "fullLocatorAndProgressionExact": true,
+      "preferencesExact": true,
+      "bookCount": 1,
+      "bodyCrop": [
+        0,
+        150,
+        1080,
+        2050
+      ],
+      "rgbExact": true,
+      "differenceBox": null
+    },
+    "verticalSwitch": "新PID11051原为第4页，设置中实际选上下滚动；12/13/14均保持index3，横页四边及适宽可见，未写回开头；面板重排后关闭节点由y410改为y578，按新树关闭",
+    "verticalUserScroll": "向前段拖动后15正文RGB与14出现实际差异，随后滚回末页16保存index4/1.0；visible差异不能推导精确距离",
+    "verticalCold": {
+      "pids": [
+        "11051",
+        "13679"
+      ],
+      "fullLocatorAndProgressionExact": true,
+      "preferencesExact": true,
+      "bookCount": 1,
+      "pageIndex": 4,
+      "withinPageOffsetNotStored": true
+    }
+  },
+  "geometry": {
+    "horizontalCases": [
+      {
+        "stage": "01-open",
+        "page": 1,
+        "cell": [
+          0,
+          104,
+          1080,
+          2358
+        ],
+        "measuredBounds": [
+          0,
+          511,
+          1080,
+          1951
+        ],
+        "expectedBounds": [
+          0.0,
+          511.0,
+          1080.0,
+          1951.0
+        ],
+        "markers": {
+          "top": {
+            "bounds": [
+              0,
+              511,
+              1080,
+              532
+            ],
+            "pixels": 22680
+          },
+          "bottom": {
+            "bounds": [
+              0,
+              1930,
+              1080,
+              1951
+            ],
+            "pixels": 22680
+          },
+          "left": {
+            "bounds": [
+              0,
+              533,
+              21,
+              1929
+            ],
+            "pixels": 29316
+          },
+          "right": {
+            "bounds": [
+              1059,
+              533,
+              1080,
+              1929
+            ],
+            "pixels": 29316
+          }
+        }
+      },
+      {
+        "stage": "02-ltr-next",
+        "page": 2,
+        "cell": [
+          0,
+          104,
+          1080,
+          2358
+        ],
+        "measuredBounds": [
+          0,
+          511,
+          1080,
+          1951
+        ],
+        "expectedBounds": [
+          0.0,
+          511.0,
+          1080.0,
+          1951.0
+        ],
+        "markers": {
+          "top": {
+            "bounds": [
+              0,
+              511,
+              1080,
+              532
+            ],
+            "pixels": 22680
+          },
+          "bottom": {
+            "bounds": [
+              0,
+              1930,
+              1080,
+              1951
+            ],
+            "pixels": 22680
+          },
+          "left": {
+            "bounds": [
+              0,
+              533,
+              21,
+              1929
+            ],
+            "pixels": 29316
+          },
+          "right": {
+            "bounds": [
+              1059,
+              533,
+              1080,
+              1929
+            ],
+            "pixels": 29316
+          }
+        }
+      },
+      {
+        "stage": "05-rtl-spread",
+        "page": 3,
+        "cell": [
+          0,
+          104,
+          535,
+          2358
+        ],
+        "measuredBounds": [
+          0,
+          875,
+          534,
+          1587
+        ],
+        "expectedBounds": [
+          0.0,
+          874.3333333333333,
+          535.0,
+          1587.6666666666667
+        ],
+        "markers": {
+          "top": {
+            "bounds": [
+              0,
+              875,
+              534,
+              885
+            ],
+            "pixels": 5340
+          },
+          "bottom": {
+            "bounds": [
+              0,
+              1577,
+              534,
+              1587
+            ],
+            "pixels": 5340
+          },
+          "left": {
+            "bounds": [
+              0,
+              885,
+              10,
+              1577
+            ],
+            "pixels": 6920
+          },
+          "right": {
+            "bounds": [
+              524,
+              885,
+              534,
+              1577
+            ],
+            "pixels": 6920
+          }
+        }
+      },
+      {
+        "stage": "05-rtl-spread",
+        "page": 2,
+        "cell": [
+          545,
+          104,
+          1080,
+          2358
+        ],
+        "measuredBounds": [
+          546,
+          875,
+          1080,
+          1587
+        ],
+        "expectedBounds": [
+          545.0,
+          874.3333333333333,
+          1080.0,
+          1587.6666666666667
+        ],
+        "markers": {
+          "top": {
+            "bounds": [
+              546,
+              875,
+              1080,
+              885
+            ],
+            "pixels": 5340
+          },
+          "bottom": {
+            "bounds": [
+              546,
+              1577,
+              1080,
+              1587
+            ],
+            "pixels": 5340
+          },
+          "left": {
+            "bounds": [
+              546,
+              885,
+              556,
+              1577
+            ],
+            "pixels": 6920
+          },
+          "right": {
+            "bounds": [
+              1070,
+              885,
+              1080,
+              1577
+            ],
+            "pixels": 6920
+          }
+        }
+      },
+      {
+        "stage": "07-rtl-last",
+        "page": 5,
+        "cell": [
+          0,
+          104,
+          535,
+          2358
+        ],
+        "measuredBounds": [
+          0,
+          875,
+          534,
+          1587
+        ],
+        "expectedBounds": [
+          0.0,
+          874.3333333333333,
+          535.0,
+          1587.6666666666667
+        ],
+        "markers": {
+          "top": {
+            "bounds": [
+              0,
+              875,
+              534,
+              885
+            ],
+            "pixels": 5340
+          },
+          "bottom": {
+            "bounds": [
+              0,
+              1577,
+              534,
+              1587
+            ],
+            "pixels": 5340
+          },
+          "left": {
+            "bounds": [
+              0,
+              885,
+              10,
+              1577
+            ],
+            "pixels": 6920
+          },
+          "right": {
+            "bounds": [
+              524,
+              885,
+              534,
+              1577
+            ],
+            "pixels": 6920
+          }
+        }
+      },
+      {
+        "stage": "07-rtl-last",
+        "page": 4,
+        "cell": [
+          545,
+          104,
+          1080,
+          2358
+        ],
+        "measuredBounds": [
+          546,
+          1081,
+          1080,
+          1381
+        ],
+        "expectedBounds": [
+          545.0,
+          1080.53125,
+          1080.0,
+          1381.46875
+        ],
+        "markers": {
+          "top": {
+            "bounds": [
+              546,
+              1081,
+              1080,
+              1088
+            ],
+            "pixels": 3738
+          },
+          "bottom": {
+            "bounds": [
+              546,
+              1374,
+              1080,
+              1381
+            ],
+            "pixels": 3738
+          },
+          "left": {
+            "bounds": [
+              546,
+              1089,
+              553,
+              1373
+            ],
+            "pixels": 1988
+          },
+          "right": {
+            "bounds": [
+              1072,
+              1089,
+              1080,
+              1373
+            ],
+            "pixels": 2272
+          }
+        }
+      }
+    ],
+    "verticalLandscape": {
+      "stage": "14-vertical-stable",
+      "page": 4,
+      "cell": [
+        0,
+        245,
+        1080,
+        857
+      ],
+      "measuredBounds": [
+        0,
+        248,
+        1080,
+        855
+      ],
+      "expectedBounds": [
+        0.0,
+        247.25,
+        1080.0,
+        854.75
+      ],
+      "markers": {
+        "top": {
+          "bounds": [
+            0,
+            248,
+            1080,
+            263
+          ],
+          "pixels": 16200
+        },
+        "bottom": {
+          "bounds": [
+            0,
+            839,
+            1080,
+            855
+          ],
+          "pixels": 17280
+        },
+        "left": {
+          "bounds": [
+            0,
+            264,
+            16,
+            838
+          ],
+          "pixels": 9184
+        },
+        "right": {
+          "bounds": [
+            1064,
+            264,
+            1080,
+            838
+          ],
+          "pixels": 9184
+        }
+      }
+    },
+    "colorSpace": "OS PNG ICC为Display P3 Gamut with sRGB Transfer；先ImageCms转换为sRGB，再以每通道3级容差识别源图颜色",
+    "containPixelTolerance": 2,
+    "fourEdgesObservable": true,
+    "renderer": "当前默认Mesh；本轮未切Shader",
+    "safeViewport": [
+      0,
+      104,
+      1080,
+      2358
+    ],
+    "limit": "布局几何与边标可见性，非性能或物理人手手感"
+  },
+  "fingerprints": {
+    "checks": 14,
+    "allExact": true,
+    "method": "独立ZIP目录CRC32/未压缩字节数对应每份保存locator的页号，保留文档revision原值"
+  },
+  "images": {
+    "metrics": "image-metrics.json",
+    "origin": "Android OS screencap，先本地缩放/压缩后查看；1080×2400 PNG到720×1600 WebP82，原图保留",
+    "color": "PNG包含Display P3 Gamut with sRGB Transfer ICC；早期preview.webp未转换色域，颜色不作验收依据；后续及统一preferredPreview先ImageCms转sRGB，几何断言也先转换并容纳每通道3级量化误差",
+    "nativeInputLimit": "真实硬件OS注入，不等同人工手指；无应用内pointer-ID全轨迹，未改屏幕尺寸/密度/网络设置，1080×2400与420dpi为设备原有override"
+  },
+  "failuresRetained": [
+    {
+      "classification": "临时宿主配置问题，已解决",
+      "files": [
+        "build-android.log",
+        "android-host/flutter_01.log"
+      ],
+      "detail": "初次fbooks rootUri仍指仓库，native-assets无法将临时宿主识别为run package；改临时配置使宿主为包根，lib仍指当前源码。Flutter自动崩溃上报网络超时也保留，未提交外部issue"
+    },
+    {
+      "classification": "临时宿主缺文件，已解决",
+      "files": [
+        "build-android-fixed-host.log",
+        "build-android-with-graph.log"
+      ],
+      "detail": "先缺package_graph，再缺pubspec声明的tool/page_curl_lab/shaders/curl.frag；补同源package_graph/metadata及tool链接，不改依赖或shader"
+    },
+    {
+      "classification": "依赖镜像环境问题，已解决",
+      "files": [
+        "build-android-with-assets.log",
+        "build-android-local-engine.log",
+        "flutter-maven-manifest.json"
+      ],
+      "detail": "镜像未找到当前版本arm64_v8a_debug/flutter_embedding_debug；使用本机原版缓存JAR/POM，4份SHA1核对。Gradle缓存目录省略embedding JAR SHA1前导0，首次严格字符串断言失败；按完整数值等价后核实，无内容替换。该准备脚本失败后shell仍启动一轮相同缺依赖构建，日志保留，之后用退出码守卫顺序步骤"
+    },
+    {
+      "classification": "安装前量具守卫，已解决",
+      "detail": "pm path对不存在包返回1，首次check_output中断于安装前；按真实缺包语义接续，仅安装一次，install.log成功"
+    },
+    {
+      "classification": "ADB文件传输量具问题，已解决",
+      "files": [
+        "incomplete-transfer.cbz",
+        "fixture-device-sha.json"
+      ],
+      "detail": "exec-in/tee仅写12285字节前缀，未发VIEW；读回确认前缀和SHA错误后改adb push/run-as cp，完整52229字节SHA精确后才首次导入，不将截断输入当产品失败"
+    },
+    {
+      "classification": "观察范围",
+      "detail": "工具栏隐藏时原生树无文字节点，初始进度未保存；画面与正式日志证明已开书，不误判加载失败。后续明示no-tree阶段只读存储/截图，不宣称采过原生树"
+    },
+    {
+      "classification": "原包权限边界",
+      "detail": "既有flow_conversion_acceptance不可调试，run-as拒绝，未尝试提权或更改；仅核原包列表保持，不宣称私有数据逐字节保持"
+    },
+    {
+      "classification": "性能未验证",
+      "detail": "Debug日志有首启Skipped92/30frames及平台警告，保留各自PID日志；无Profile/Release时序或帧预算结论"
+    }
+  ],
+  "checks": {
+    "build": "build-android-verified-engine.log成功，原版缓存引擎未更换",
+    "packageIdentity": "aapt badging/安装前包不存在/安装后SHA核对通过",
+    "storage": "每份数据库快照quick_check=ok，完整页码/指纹/偏好及两次新进程恢复通过",
+    "source": "本轮414输入前后摘要保持，git diff --check通过；无产品代码或永久测试改动",
+    "unitBaseline": "沿用11/30已有5387项通过记录，本轮未重跑，不将其称为新包测试报告"
+  },
+  "cleanup": {
+    "ownedPids": [
+      "10711",
+      "11051",
+      "13679"
+    ],
+    "ownedPackageUninstalled": true,
+    "uninstallResult": "Success",
+    "originalPackageListExact": true,
+    "originalPackages": "package:com.github.vonhezhou.fbooks.flow_conversion_acceptance",
+    "originalPrivateDataByteComparison": "未验证：原包不可调试；本轮从未向原包发送写操作",
+    "deviceTemporarySourceAndTreeRemoved": true,
+    "systemDisplayOrNetworkSettingsChanged": false,
+    "sourceFixtureAndEvidenceRetainedLocally": true
+  },
+  "documentationAndSkillAssessment": "同步清单/路线图及临时宿主与P3截图经验；复用现有原生工具，不新增技能；不提交或推送",
+  "next": "继续可用iPhone12及其余已授权真机专项；XR仍不使用，真实服务/缺sidx处理取舍保留待确认"
+}

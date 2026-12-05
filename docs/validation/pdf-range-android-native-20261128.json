@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-28",
+  "scope": "显式磁盘隔离Android手机模拟器PDF范围批注、全选跨页、笔记取消保存及新进程恢复",
+  "result": "受控范围通过；首个完整单词末端目标未达，启动/量具失败均保留",
+  "verificationPlan": {
+    "unit": "本轮Android验收无新增产品修改，匹配来源时间修复后的5355项通过版本；沿用PDF范围编码/失效规则与模块测试。",
+    "realContract": "同一本机两页PDF经正式URL导入，托管字节逐字节一致；来源停止后新进程正式书库重开，不向外部系统遍历分支。",
+    "native": "实际长按/结束手柄拖动、笔记ASCII输入读回、取消/保存、Select all跨两页及单条范围保存，完整记录/像素恢复和正式清理。",
+    "notVerified": "真机、中文逐键输入、Android已有笔记编辑、任意PDF/更多字库、手柄跨页拖动未计通过；全选跨页不冒充手柄跨页。"
+  },
+  "host": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "actualWritableDiskRoot": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device",
+    "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "launcherComponent": "com.github.vonhezhou.fbooks.MainActivity",
+    "pids": [
+      3824,
+      6112
+    ],
+    "bookId": "c4695bde-918c-4575-a753-1cdf3227ed5a",
+    "pixels": [
+      1080,
+      2400
+    ],
+    "freshPackageAbsent": true,
+    "apk": {
+      "apk": "/private/tmp/fbooks-system-open-android-host-20261127/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 133921988,
+      "sha256": "2d9ec343a32d2ba0ced886f147a9b5c0f52f69aedce685db9bb683465aa4e27a"
+    }
+  },
+  "accepted": [
+    "修正磁盘配置后，安装前核对QEMU实际可写磁盘均位于专用目录，PackageManager确认验收包不存在；启动后正式库0本。",
+    "正式Add books→Import from URL输入读回本机映射链接，新增唯一PDF；托管PDF与已渲染检查的两页参考文件逐字节一致，SHA256 c5e66c30…。",
+    "第一页Alpha原生长按，再结束手柄拖动扩大真实选区。实际引文Alpha bravo charli，pdf-text-range page1/start17/end35；不把预期charlie完整单词边界断言计通过。",
+    "Echo独立长按添加笔记，CancelPDFDraft20261128读回后取消，原批注完整行不变；再次保存PDFAndroidNote20261128为page1/start44/end48。系统mInputShown=true及mImeWindowVis=3，不只凭视口变小推断软键盘。",
+    "独立长按India→Select all后，再长按已选文本重新显示菜单，保存一条跨两页高亮；两页各start0/end158，逐页revisionSHA与引文分段相符，完整引文317字符，两页页脚均保留。",
+    "本机PDF来源停止后，OS进程3824→6112，书库正式重开同一ID，三条批注完整记录相同，单条两页范围保持；两页可见高亮裁剪像素完全一致，优化图视觉检查通过。",
+    "正式确认仅移除range-fixture后，书籍/资产/批注/进度/书签/阅读会话均为0，托管PDF/封面均不存在；保留系统首次创建的空本地来源，quick_check为ok。归档后仅关闭自有5556，5554没有接收安装或输入。"
+  ],
+  "failures": [
+    {
+      "classification": "已有量具隔离配置错误",
+      "case": "首次使用-datadir仍打开全局AVD userdata，实际11本而非历史OPDS的一本",
+      "observedQemuPid": 76194,
+      "observedGlobalDataPath": "/Users/von/.android/avd/Codex_Font_Visual_API_36.avd/userdata-qemu.img.qcow2",
+      "actionBoundary": "已经更新隔离验收APK，未启动应用或发送PDF输入。原11本SQLite载荷逐字节保持；未宣称旧APK版本恢复。关闭仅本轮实例，后组使用全新显式磁盘。",
+      "evidence": [
+        {
+          "file": "app_flutter/fbooks.sqlite",
+          "bytesEqual": true,
+          "beforeSha256": "a67b1068283c8cf38c8c75829537141caf829e754b1c0de01890267bed6fa1fe",
+          "afterSha256": "a67b1068283c8cf38c8c75829537141caf829e754b1c0de01890267bed6fa1fe"
+        }
+      ]
+    },
+    {
+      "classification": "新的验收环境启动失败",
+      "case": "显式添加可选SD卡组120秒启动截止失败，验收包未安装",
+      "diagnosis": "原base/overlay检查无损坏；show-kernel明确first-stage mount缺/dev/block/by-name/super、InitFatalReboot约4.5秒循环。",
+      "resolution": "移除新增可选SD卡单变量组成功启动，实际磁盘与包空状态另核验。保留原失败，不增大截止；单次对照不推广为所有SD卡配置根因。"
+    },
+    {
+      "classification": "量具启动组件假设",
+      "case": "安装后使用applicationId/.MainActivity返回Activity class does not exist",
+      "resolution": "PackageManager解析到实际com.github.vonhezhou.fbooks.MainActivity后接续，未重复安装。"
+    },
+    {
+      "classification": "量具本地化标签假设",
+      "case": "Import from link与实际Import from URL不同，守卫在输入前拒绝",
+      "resolution": "按实际原生树标签接续，未重复打开添加菜单。"
+    },
+    {
+      "classification": "原生坐标目标未达，原断言保留失败",
+      "case": "结束手柄目标完整charlie，实际停在charli，范围end35而非36",
+      "resolution": "保存真实批注与失败，不重做高亮覆盖失败；后续仅验实际范围恢复。跨页全选为独立用例。"
+    }
+  ],
+  "fixture": {
+    "reference": "/private/tmp/fbooks-pdf-ipad-native-20261128/range-fixture.pdf",
+    "pages": 2,
+    "bytes": 2581,
+    "sha256": "c5e66c30b5611281d5b63f8ee43090ce9baf2122caf333b6a9bad52dd52b3c98"
+  },
+  "crossPage": {
+    "method": "原生Select all，非手柄跨页拖动",
+    "pageRanges": [
+      {
+        "page": 1,
+        "revision": "a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592",
+        "start": 0,
+        "end": 158,
+        "version": 1
+      },
+      {
+        "page": 2,
+        "revision": "9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894",
+        "start": 0,
+        "end": 158,
+        "version": 1
+      }
+    ],
+    "quoteCharacters": 317
+  },
+  "visual": {
+    "pixelsEqual": true,
+    "crop": [
+      60,
+      140,
+      650,
+      1990
+    ],
+    "originalPixels": [
+      1080,
+      2400
+    ],
+    "originalBytes": 136714,
+    "optimizedPixels": [
+      510,
+      1600
+    ],
+    "optimizedFile": "/private/tmp/fbooks-pdf-android-native-20261128/23-restored-crop.webp",
+    "optimizedBytes": 28980
+  },
+  "cleanup": {
+    "counts": {
+      "stored_publications": 0,
+      "stored_publication_assets": 0,
+      "stored_reading_annotations": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_sessions": 0
+    },
+    "managedFilesRemoved": [
+      {
+        "file": "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/662a2927-cc52-4b8f-aefc-5d8923ac41bb.pdf",
+        "removed": true
+      },
+      {
+        "file": "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/ac902d4a-cda6-45ff-860e-6a09c8c57d3c.png",
+        "removed": true
+      }
+    ],
+    "quickCheck": "ok",
+    "localSourceCount": 1
+  },
+  "archive": {
+    "archive": "/private/tmp/fbooks-pdf-android-native-20261128/final-empty-state.tar",
+    "bytes": 160646144,
+    "sha256": "481194d8abac28fb558180bbeae31a2b42234d475bb11c235827539816f7f559",
+    "sqliteMemberVerified": true
+  },
+  "userDeviceBoundary": "用户确认暂不使用晴天iPhone/iPhone XR，本轮没有向该设备安装包或驱动，也未发送输入。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-pdf-android-native-20261128",
+  "manifest": [
+    {
+      "file": "build.json",
+      "bytes": 214,
+      "sha256": "4a60ebeb776512b7ef80c139ba7f4c0711ffd471386a57e00fbb82f8f5eefc92"
+    },
+    {
+      "file": "wrong-disk-database-preserved.json",
+      "bytes": 250,
+      "sha256": "19b7b2e24d7949121d4881995981be418eb282600c84e790bc9f1d0a29ca183a"
+    },
+    {
+      "file": "isolated-device-proof.json",
+      "bytes": 2111,
+      "sha256": "da60d76de5a1d7c1f680eda5897653f149f989b0befd545ceb6655096a901f0a"
+    },
+    {
+      "file": "preinstall-empty-state.json",
+      "bytes": 1773,
+      "sha256": "40d3e50475045916b591d2c7b7a8a4abd47b3eea2c316a1adbaff7ed62329e71"
+    },
+    {
+      "file": "environment-failure.json",
+      "bytes": 974,
+      "sha256": "3fac84df70fe2d91255427c109c38d094c896f5fa33e0bf217ed58d2994eddb3"
+    },
+    {
+      "file": "isolated-emulator.log",
+      "bytes": 7909,
+      "sha256": "274f8c23da55347451062c3a797840b0276458bb317b041e34b53aa064b06deb"
+    },
+    {
+      "file": "kernel-diagnostic.log",
+      "bytes": 600378,
+      "sha256": "48dc11acf5cf17c1d5ba8d5a6ba962b00481274d196f848c1aa8d33ec942b49e"
+    },
+    {
+      "file": "kernel-no-sdcard.log",
+      "bytes": 397372,
+      "sha256": "85418af34307505e8bd592c937eeee6c0337c0e1ee44f231dcf469f753af9622"
+    },
+    {
+      "file": "01-empty-library.json",
+      "bytes": 11611,
+      "sha256": "470898e51841d1c2f6a6199cd54361e9a1b35eacad59f89645127dd3a48b6cb3"
+    },
+    {
+      "file": "09-partial-boundary-observation.json",
+      "bytes": 746,
+      "sha256": "c31575c3ce927eac90ee01fb97adb720b4364a982f47de3fca4805d02da17f71"
+    },
+    {
+      "file": "12-cancel-contract.json",
+      "bytes": 34,
+      "sha256": "055a41e1c1e16419d3c1c8434c57a1e44fc19c43a97546ac4801fd56fac6fec7"
+    },
+    {
+      "file": "14-ime-state.json",
+      "bytes": 45,
+      "sha256": "212c72edca0e1e8af6d4c761a0bb3180ab5a64c7467613e096d11d7a1a1e9994"
+    },
+    {
+      "file": "15-saved-annotations.json",
+      "bytes": 960,
+      "sha256": "e45469e45d4267d88c61cfed37f5bc59c52ae0d1e41ad2943c7b6a5ab889df2b"
+    },
+    {
+      "file": "18-multi-page-contract.json",
+      "bytes": 1257,
+      "sha256": "3782f24569a8cbe66bc05fb2e5295a70f4b28028d6975eb605f28d14744b4b25"
+    },
+    {
+      "file": "18-all-annotations.json",
+      "bytes": 1878,
+      "sha256": "5443bface2ac1e49742f57d1c31e485bc6749d94db0536d24352c05eb111d1b0"
+    },
+    {
+      "file": "19-file-integrity.json",
+      "bytes": 668,
+      "sha256": "92c4bda843a3a2c3f00b832101a07b414078383709f01231b1cd504a4e918d42"
+    },
+    {
+      "file": "20-origin-stopped.json",
+      "bytes": 73,
+      "sha256": "e25289a594199b12b60b79347aa1b958177ac556491ed9e5aabf29ef130bf1a9"
+    },
+    {
+      "file": "22-restored-contract.json",
+      "bytes": 142,
+      "sha256": "495e10ee570d95d952e73a731fb6425311e9887718a32931a2b6b19c8ffac2a6"
+    },
+    {
+      "file": "23-visual-contract.json",
+      "bytes": 315,
+      "sha256": "746536ebd9d5a8e8c09b74a7b8a6b90671870605ca25199640e1de5eff99894c"
+    },
+    {
+      "file": "28-cleanup-contract.json",
+      "bytes": 658,
+      "sha256": "f6a890863e32caccd12fb717ff68c2cbec1ff43e01f3cda39687c80310486e54"
+    },
+    {
+      "file": "29-final-archive.json",
+      "bytes": 222,
+      "sha256": "e02e589bd79f7f131035107770d13e7605ec5ca3f78e3ee24c7e2c4ddc402fe5"
+    }
+  ],
+  "knowledgeReview": "无需新增技能。复用PDF技能、原生驱动和SQLite只读检查；lessons补-datadir并非隔离证明、安装前实际磁盘核验及可选SD卡单变量边界。清单/roadmap明确跨页全选与未达完整单词末端，不将模拟器或后组成功扩大为真机/首次全绿。"
+}

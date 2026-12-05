@@ -23,15 +23,20 @@ class DriftLibrarySourceRepository implements LibrarySourceRepository {
 
   @override
   Future<void> save(LibrarySource source) async {
+    final entry = StoredLibrarySourcesCompanion.insert(
+      id: source.id,
+      kind: source.kind.name,
+      name: source.name,
+      endpoint: Value(source.endpoint?.toString()),
+      createdAt: DateTime.now(),
+    );
     await _database
         .into(_database.storedLibrarySources)
-        .insertOnConflictUpdate(
-          StoredLibrarySourcesCompanion.insert(
-            id: source.id,
-            kind: source.kind.name,
-            name: source.name,
-            endpoint: Value(source.endpoint?.toString()),
-            createdAt: DateTime.now(),
+        .insert(
+          entry,
+          // 导入或编辑只更新来源配置，创建时间保留首次入库值。
+          onConflict: DoUpdate(
+            (_) => entry.copyWith(createdAt: const Value.absent()),
           ),
         );
   }

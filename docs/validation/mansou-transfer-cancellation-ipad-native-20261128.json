@@ -1,0 +1,522 @@
+{
+  "date": "2026-11-28",
+  "scope": "iOS/iPad独立模拟器正式设置→Mansou下载页，导出传输两时机取消、503与成功恢复",
+  "result": "受控范围通过；量具旧PID/角色/文案截止保留，成功只读接续未重复导入",
+  "verificationPlan": {
+    "unit": "无产品改动，沿用现有取消/失败恢复规则测试与5364项全量、分析通过版本；416项正式输入逐字节保持，不重复业务分支测试。",
+    "realContract": "仅127.0.0.1契约桩，唯一已完成小说任务；严格4次请求：等待头取消、40字节正文取消、503、成功，原生点击正式控件。",
+    "notVerified": "真实服务任务创建/取消、认证/漫画、真机、网络切换/无线断网；无视觉样式变化，不新增截图。"
+  },
+  "instance": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "port": 60932,
+    "bundle": "com.github.vonhezhou.fbooks.mansouCancelAcceptance",
+    "dataContainer": "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/DC111646-2A74-4060-8884-C5D2AD1E3DBE",
+    "sessionId": "9CFDBF97-B3CA-4869-828F-5BCA1B5B1371",
+    "pid": 98289
+  },
+  "binaries": [
+    {
+      "path": "Runner",
+      "bytes": 89600,
+      "sha256": "9e59d8f3682ad9b42c5be28cca48e4a81a5d8e80268f8daf2bd34f1aed8b1588"
+    },
+    {
+      "path": "Runner.debug.dylib",
+      "bytes": 12781712,
+      "sha256": "7d59441ed0bff846d95d1db86e1f00a1118304f11ff992d06a896cd66408e0e8"
+    },
+    {
+      "path": "Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+      "bytes": 148202960,
+      "sha256": "24f7aa40cfca6ba075994eabacb2fe3e5d07c5588493f966ea72ab41fa92a0a8"
+    }
+  ],
+  "cancellations": [
+    {
+      "mode": "headers",
+      "pendingParts": [],
+      "afterParts": [],
+      "allTablesUnchanged": true,
+      "events": [
+        {
+          "time": 1795854693.17295,
+          "event": "download",
+          "mode": "headers"
+        },
+        {
+          "time": 1795854693.173085,
+          "event": "headersHeld"
+        },
+        {
+          "time": 1795854693.968697,
+          "event": "clientDisconnected",
+          "mode": "headers"
+        }
+      ]
+    },
+    {
+      "mode": "body",
+      "pendingParts": [
+        {
+          "path": "Library/Application Support/fbooks/library/738f7c4f-26ec-4d19-89ac-6f8338c111db.epub.part",
+          "bytes": 40
+        }
+      ],
+      "afterParts": [],
+      "allTablesUnchanged": true,
+      "events": [
+        {
+          "time": 1795854694.786535,
+          "event": "download",
+          "mode": "body"
+        },
+        {
+          "time": 1795854694.7867,
+          "event": "bodyChunkSent",
+          "bytes": 40
+        },
+        {
+          "time": 1795854695.552084,
+          "event": "clientDisconnected",
+          "mode": "body"
+        }
+      ]
+    }
+  ],
+  "failure": {
+    "allTablesUnchanged": true,
+    "noPart": true,
+    "events": [
+      {
+        "time": 1795854696.369546,
+        "event": "download",
+        "mode": "failure"
+      },
+      {
+        "time": 1795854696.369741,
+        "event": "status503"
+      }
+    ]
+  },
+  "success": {
+    "managedAssets": [
+      {
+        "id": "ec84a7e3-816a-400f-a4c0-6388dbc7d149",
+        "bytes": 10251,
+        "sha256": "7303ce757750bd7829bddde99ea55c00653f077e498fff1c1d6e99f748cea11b"
+      }
+    ],
+    "sourceRowsUnchanged": true,
+    "noPart": true,
+    "strictDownloadModes": [
+      "headers",
+      "body",
+      "failure",
+      "success"
+    ],
+    "observation": "只读接续，未重复导入，旧按钮文案截止保持"
+  },
+  "failures": [
+    {
+      "file": "setup.log",
+      "classification": "量具PID固定错误",
+      "cause": "simctl启动98287后WDA创建会话激活为98289，20秒旧PID等待截止；保留失败，当前原生前台/观察器98289与空库匹配后接续，未重启。"
+    },
+    {
+      "file": "02-settings-error.json",
+      "classification": "量具节点角色错误",
+      "cause": "设置为StaticText而非Button；未发送点击。按实际树更正谓词后从空库接续。"
+    },
+    {
+      "file": "success-failure.json",
+      "classification": "量具按钮文案错误",
+      "cause": "实际查看已导入书籍，旧谓词查看书籍导致10秒截止；当时已导入一本。保留旧失败，仅只读核实SQL与10251字节/SHA及严格4请求，无重发。"
+    },
+    {
+      "classification": "归档脚本输入编码",
+      "cause": "长中文shell内联脚本报Non-UTF-8，未生成报告；改用本地UTF-8脚本成功归档，不涉及设备操作。"
+    }
+  ],
+  "navigationBoundary": "11组点击源卡片实际进入编辑器，12组取消且配置保持，再从实际管理菜单进入下载任务，未改业务流程或注入导入回调。",
+  "cleanup": {
+    "testBundleUninstalled": true,
+    "allTestDataRemovedByUninstall": true,
+    "originalFilesUnchanged": 34,
+    "originalContainerUnchanged": true,
+    "serverStoppedPid": 95747,
+    "simulatorShutdown": true,
+    "runnerTerminationPids": [
+      95935
+    ],
+    "archive": "final-test-data.tar"
+  },
+  "knowledgeReview": "已按持续授权同步roadmap与backlog；PID/节点/文案核实规则已在lessons存在，无需新增技能。",
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-mansou-cancel-ios-native-20261128",
+    "manifest": [
+      {
+        "file": "01-empty.json",
+        "bytes": 19341,
+        "sha256": "34f0675c6e9064158b75f863d50527cd954d66c0911c9c367ccfc1951f987e13"
+      },
+      {
+        "file": "01-empty.sqlite",
+        "bytes": 110592,
+        "sha256": "cab103623278529e309737e61705d83ca975a574c9bfa0d9e02aa0c8cdb6f8a3"
+      },
+      {
+        "file": "02-settings-error.json",
+        "bytes": 169,
+        "sha256": "bb96120a94314c9ce0f295a4e46e9631d7b9f7d54d17ef14fc83670cb4032430"
+      },
+      {
+        "file": "02-settings-failure.json",
+        "bytes": 19341,
+        "sha256": "a3b22e6c3991e7c99a0618b4694640c093725411bab739e3a55a1f28573cc719"
+      },
+      {
+        "file": "02-settings-failure.sqlite",
+        "bytes": 110592,
+        "sha256": "cab103623278529e309737e61705d83ca975a574c9bfa0d9e02aa0c8cdb6f8a3"
+      },
+      {
+        "file": "03-settings.json",
+        "bytes": 25296,
+        "sha256": "e10af8b76d7524bfe781a8cb2787a3a2b4577bf08fd44ffb794485dd6a54480d"
+      },
+      {
+        "file": "03-settings.sqlite",
+        "bytes": 110592,
+        "sha256": "cab103623278529e309737e61705d83ca975a574c9bfa0d9e02aa0c8cdb6f8a3"
+      },
+      {
+        "file": "04-sources.json",
+        "bytes": 10387,
+        "sha256": "7f7b9cae6fd48032917eca3ca8effe437fc8961cf710ee67a37908897a67e5eb"
+      },
+      {
+        "file": "04-sources.sqlite",
+        "bytes": 110592,
+        "sha256": "cab103623278529e309737e61705d83ca975a574c9bfa0d9e02aa0c8cdb6f8a3"
+      },
+      {
+        "file": "05-add-source.json",
+        "bytes": 11420,
+        "sha256": "7519393746755938846d8e08289526ed1b1e40da5fab06109b8cc551dffec88c"
+      },
+      {
+        "file": "05-add-source.sqlite",
+        "bytes": 110592,
+        "sha256": "cab103623278529e309737e61705d83ca975a574c9bfa0d9e02aa0c8cdb6f8a3"
+      },
+      {
+        "file": "06-editor.json",
+        "bytes": 63929,
+        "sha256": "37f751fa1a299f0cf020d9904568e5096f2539d87909b619c2a249163fab74d8"
+      },
+      {
+        "file": "06-editor.sqlite",
+        "bytes": 110592,
+        "sha256": "cab103623278529e309737e61705d83ca975a574c9bfa0d9e02aa0c8cdb6f8a3"
+      },
+      {
+        "file": "07-url-readback.json",
+        "bytes": 63012,
+        "sha256": "e592c0d91acbaba9a77cd4c5649aea29b304dc4fff94918627d142ac40e8128b"
+      },
+      {
+        "file": "07-url-readback.sqlite",
+        "bytes": 110592,
+        "sha256": "cab103623278529e309737e61705d83ca975a574c9bfa0d9e02aa0c8cdb6f8a3"
+      },
+      {
+        "file": "08-name-readback.json",
+        "bytes": 61528,
+        "sha256": "762ff72926e7aacab660a3347177ed9a3f309ae5d33df5ba5fd7469e34f9d82a"
+      },
+      {
+        "file": "08-name-readback.sqlite",
+        "bytes": 110592,
+        "sha256": "cab103623278529e309737e61705d83ca975a574c9bfa0d9e02aa0c8cdb6f8a3"
+      },
+      {
+        "file": "09-saved.json",
+        "bytes": 12745,
+        "sha256": "8c87df513429343af0a288b5db1e12b4f387cf303c63367697d4f3b8fe6ac76e"
+      },
+      {
+        "file": "09-saved.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "10-source-ready.json",
+        "bytes": 12459,
+        "sha256": "a07cafc0b24cebc4c0c2258247d92eb656a26c87ffbf83cefbde727c9d292c94"
+      },
+      {
+        "file": "10-source-ready.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "11-source-detail.json",
+        "bytes": 15223,
+        "sha256": "3dd297a7ce46dadfc69b53b32f2505bca93ee19b8883398701899046eab5199e"
+      },
+      {
+        "file": "11-source-detail.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "12-editor-cancel.json",
+        "bytes": 12738,
+        "sha256": "da86f38049d0e868e225b04deed9050b5873610fe4d0a8e8bb335851f6f19e32"
+      },
+      {
+        "file": "12-editor-cancel.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "13-source-menu.json",
+        "bytes": 10331,
+        "sha256": "685b0632b1215a97e125923b57bf345fbe7ba55b4f675597b3bd8178ee42637c"
+      },
+      {
+        "file": "13-source-menu.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "14-downloads.json",
+        "bytes": 12307,
+        "sha256": "97e09c601a5af37331a1e7ce13034aa673c49de6fb4966ffdca8b6192b0bb2ec"
+      },
+      {
+        "file": "14-downloads.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "15-headers-pending.json",
+        "bytes": 12098,
+        "sha256": "fcff0d31f36570e6ac6378e801effdaacff6e3b2c9dc8a1bdc203f651abcb0ee"
+      },
+      {
+        "file": "15-headers-pending.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "16-headers-cancelled.json",
+        "bytes": 12690,
+        "sha256": "f0b86a7f89f6abd9a664fe7ceb401f1a8ffb876144b36855e83d507bbedd9017"
+      },
+      {
+        "file": "16-headers-cancelled.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "17-body-pending.json",
+        "bytes": 12131,
+        "sha256": "61b287d5e6184d6f44d01cbbd6c158630d68f6b95a8e0c9cc0136fee6f19b80e"
+      },
+      {
+        "file": "17-body-pending.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "18-body-cancelled.json",
+        "bytes": 12691,
+        "sha256": "7b0a8b07372781f69d7071cfe2673c8c88ed386320495ea7d1e8fe6940909c97"
+      },
+      {
+        "file": "18-body-cancelled.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "19-503-failed.json",
+        "bytes": 13087,
+        "sha256": "8fa03d0b9d961be70bfa81474e593b4963175159241d0258f070dac276cdb25c"
+      },
+      {
+        "file": "19-503-failed.sqlite",
+        "bytes": 110592,
+        "sha256": "623d75b61f3d0e37dac2c171ae6c3a9b5e00424dcad619caf14175b3961089d1"
+      },
+      {
+        "file": "21-success-readonly.json",
+        "bytes": 14655,
+        "sha256": "b20563e9097a4f392767baa95dc7e2f490da4c1482f336ec049d74e1b65c8bc5"
+      },
+      {
+        "file": "21-success-readonly.sqlite",
+        "bytes": 110592,
+        "sha256": "3ced76ead13ff4f69d9773b8c4a739c4f9082158194dc565ec2169f64e62098e"
+      },
+      {
+        "file": "build.log",
+        "bytes": 1189,
+        "sha256": "c0cba6513f2f1c47b0f025db9db1a8b5bd8ba38c0abb87adf7e22689e7b5304a"
+      },
+      {
+        "file": "cancellation-contract.json",
+        "bytes": 1039,
+        "sha256": "c5382733504d6afe7fb59b25d4785871a5fe4d61acb8a8a0b4e54731f39bdf31"
+      },
+      {
+        "file": "cleanup-contract.json",
+        "bytes": 285,
+        "sha256": "ee4c61b2268cee9f5e373f993bc1479ed95f05ed7789f0e2886ab75225c3d659"
+      },
+      {
+        "file": "cleanup.py",
+        "bytes": 2365,
+        "sha256": "770dd8b264826499e012acab6348d38cdfa2af2f3338c5443a1623394151c66d"
+      },
+      {
+        "file": "failure-contract.json",
+        "bytes": 238,
+        "sha256": "214b940002064bed5b12cfe6a976b019b1de8c2b8f7ed2b9594be3360ae457e2"
+      },
+      {
+        "file": "final-test-data.tar",
+        "bytes": 128000,
+        "sha256": "c134d2b75a7486c07b4bf904fa9a8e8ba9f5ed37162d50fed8aff2f4d0b8ded6"
+      },
+      {
+        "file": "instance.json",
+        "bytes": 422,
+        "sha256": "4bb60d3f7ba59425f3046c3c225cef16afd000ec80163d7b60ef8b2a3a14ca66"
+      },
+      {
+        "file": "ipad.xctestrun",
+        "bytes": 6702,
+        "sha256": "6e9ef7a6abe80909be18752045bb223fd6b6694d5d2c6231d775d92231f67544"
+      },
+      {
+        "file": "mode.json",
+        "bytes": 19,
+        "sha256": "ed235abce5554642d0247e631a5024464d084ca9992b201971cd5559e3877d78"
+      },
+      {
+        "file": "native_driver.py",
+        "bytes": 4875,
+        "sha256": "fb07c2e89633231183d51e5cf8d64d5daa5cddcc68c9c01c1d4c8ac18befadee"
+      },
+      {
+        "file": "original-before.json",
+        "bytes": 10063,
+        "sha256": "8cda0dd491f9f0e25c38dabfdd0629f652e7b436bf2a7d0a01f50ec244af842f"
+      },
+      {
+        "file": "probe.dart",
+        "bytes": 6499,
+        "sha256": "1010e250004ee47bc9fb22ab397b3adc4d02c1b2258b58d815e23bf835565219"
+      },
+      {
+        "file": "product-inputs.json",
+        "bytes": 64897,
+        "sha256": "10a6b00037516c4eacba94d9c48f2fffe45486289efb14275c468ccbc7ba6409"
+      },
+      {
+        "file": "pub-get.log",
+        "bytes": 8969,
+        "sha256": "8d8ca6b6abe966c46fe4048be67574f2ac61848aa30168ba748caab3e686da46"
+      },
+      {
+        "file": "scenarios.log",
+        "bytes": 2319,
+        "sha256": "0bddd80ffb319da415b2b10121c8e3edcfc44de18ffd6a968ec4727015b5bf0a"
+      },
+      {
+        "file": "scenarios.py",
+        "bytes": 4221,
+        "sha256": "a905628754b8d21eb4a5b34bd2fc66f6dae39489980420966038caa7951985b4"
+      },
+      {
+        "file": "server-events.jsonl",
+        "bytes": 808,
+        "sha256": "93ec6e94003a818d565072fd106e31ae61a60baa6774698f3e0763dbdabae1fe"
+      },
+      {
+        "file": "server.json",
+        "bytes": 71,
+        "sha256": "49eb117ec45d667941f1ad336aa814cf3f7ec369cbc20b3b3ceef68cf4e8e307"
+      },
+      {
+        "file": "server.log",
+        "bytes": 605,
+        "sha256": "39d5eae4ae44cffe241d6327b5572a8b8f92147e01827a099f1ef1e7ba2e2bda"
+      },
+      {
+        "file": "server.py",
+        "bytes": 3213,
+        "sha256": "650d4832dff77099f6d4bab3340211a05542f64a2b55c26c02d1d2729449c1b5"
+      },
+      {
+        "file": "session-delete.json",
+        "bytes": 42,
+        "sha256": "c813ee9b9b57bc2a8d8143cf737bea40b31840381e3c17ca5eeaf4c1f023aa9e"
+      },
+      {
+        "file": "setup-failure-tree.json",
+        "bytes": 11302,
+        "sha256": "fda1738ed8c29896575ba243c92a05bfa9de7711ab43bcce6bc9837f2a21828e"
+      },
+      {
+        "file": "setup-pid-transition.json",
+        "bytes": 183,
+        "sha256": "0a589b8b9aff7f7311cdeca0d0e16ac4446f4fa45371828f5dc341e4154ddffd"
+      },
+      {
+        "file": "setup.log",
+        "bytes": 222,
+        "sha256": "5b6c5605dbd0d25134ed31b58bea6c9e703be541499d94290d5f52a6fbc90772"
+      },
+      {
+        "file": "setup.py",
+        "bytes": 2230,
+        "sha256": "65f73a2a2642a5c533c92a93a779786acb8f8e2b1c59c3315ae369a908eeb895"
+      },
+      {
+        "file": "success-contract.json",
+        "bytes": 415,
+        "sha256": "b85c2d96e3e6c381f714cfbedddfccf2fd454e1c0956fc6a595ae1ed98e3f492"
+      },
+      {
+        "file": "success-failure-state.json",
+        "bytes": 14654,
+        "sha256": "c535e6a2a9ebf63610c65e248f5df02066659a0f7723c7bebb16c9c423fc4631"
+      },
+      {
+        "file": "success-failure-state.sqlite",
+        "bytes": 110592,
+        "sha256": "3ced76ead13ff4f69d9773b8c4a739c4f9082158194dc565ec2169f64e62098e"
+      },
+      {
+        "file": "success-failure.json",
+        "bytes": 75,
+        "sha256": "7a40317f459619740b7912c40e9d40b2b470b4bed7b50e719275e4d2467538f5"
+      },
+      {
+        "file": "wda-session-response.json",
+        "bytes": 211,
+        "sha256": "f4120d8956ba0a75102737ff754f305e49d9a427d351287970309c13860d79c2"
+      },
+      {
+        "file": "wda.log",
+        "bytes": 255390,
+        "sha256": "eabe813b7dfc7a657e440ebb3438938ee326455c373a3c713c414a4698b154be"
+      }
+    ],
+    "scope": "顶层脚本/日志/原生树/SQLite备份/数据归档；WDA结果目录不递归列举"
+  }
+}

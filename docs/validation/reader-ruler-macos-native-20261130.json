@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-30",
+  "scope": "macOS native reading ruler key, mouse drag, bounded geometry and cold recovery",
+  "result": "drag, preferences, locator and rendered line recovery passed; initial cold native query lacked slider, later available geometry exact",
+  "verificationPlan": {
+    "businessRules": "retain existing reader assistance unit/Widget coverage; unchanged product",
+    "nativeContract": "one R down/up enables ruler, one OS mouse drag, independent native AX geometry and preference read, new OS process restores; one R down/up disables",
+    "notRepeated": "no product changes or new unit cases; analysis and5385 full tests retained, no mobile/device matrices repeated"
+  },
+  "provenance": {
+    "productInputs": 417,
+    "allCurrentHashesMatch": true,
+    "appFiles": 88,
+    "allAppHashesMatch": true,
+    "bundle": "com.github.vonhezhou.fbooks.desktopSlidersAcceptance",
+    "app": "/private/tmp/fbooks-desktop-slider-frame-20261129/FbooksDesktopSlidersAcceptance.app",
+    "ownedPids": [
+      34396,
+      34492
+    ],
+    "baseline": "analysis and5385 unchanged product inputs"
+  },
+  "fixture": {
+    "sourceSha256": "8505cc48bc7e93ec4fb1bba1bb49576e7aef86cef50c783366a7fc7fe3c9cf89",
+    "bytes": 30125,
+    "managedShaExact": true,
+    "quickCheck": "ok",
+    "rulerDisabledByOSKey": true,
+    "nativeSliderAbsentAfterOff": true
+  },
+  "input": {
+    "mechanism": "real OS CGEvent keyCode15 R and mouse private source; guard owned bundle, unlocked session, frontmost PID and800x600 native bounds",
+    "drag": "one down at(400,270),20 moves to(400,333) at25ms,one up",
+    "logicalWindow": [
+      800,
+      600
+    ],
+    "pixelRatio": 2,
+    "traceLimit": "OS script and native/rendered result, no per-app pointer-ID trace or physical human hand claim"
+  },
+  "ruler": {
+    "initialPosition": 0.45,
+    "finalPosition": 0.5549999999999998,
+    "initialNative": {
+      "role": "AXSlider",
+      "value": "45%",
+      "position": [
+        560,
+        522
+      ],
+      "size": [
+        800,
+        24
+      ]
+    },
+    "draggedNative": {
+      "role": "AXSlider",
+      "value": "55%",
+      "position": [
+        560.0,
+        585.0
+      ],
+      "size": [
+        800.0,
+        24.0
+      ]
+    },
+    "sameFullLocatorAcrossDrag": true,
+    "preferencesBeforeCold": {
+      "version": 1,
+      "speed": 30.0,
+      "ruler": true,
+      "focus": false,
+      "volumeKeys": false,
+      "position": 0.5549999999999998,
+      "bandHeight": 120.0,
+      "shortcuts": {}
+    }
+  },
+  "coldRestoration": {
+    "pids": [
+      34396,
+      34492
+    ],
+    "preferencesExact": true,
+    "bookRowExact": true,
+    "locatorExact": true,
+    "nativeBefore": {
+      "role": "AXSlider",
+      "value": "55%",
+      "position": [
+        560.0,
+        585.0
+      ],
+      "size": [
+        800.0,
+        24.0
+      ]
+    },
+    "nativeAfter": {
+      "role": "AXSlider",
+      "value": "55%",
+      "position": [
+        560.0,
+        585.0
+      ],
+      "size": [
+        800.0,
+        24.0
+      ]
+    },
+    "nativeGeometryExactAfterAccessibilityRequest": true,
+    "initialColdNativeRulerAbsent": true,
+    "accessibilityRequestStatus": [
+      "AXManualAccessibility=-25205",
+      "AXEnhancedUserInterface=-25208"
+    ],
+    "nativeObservationLimit": "initial cold query had no slider; subsequent attribute request and read returned it, no cause assigned",
+    "rulerCrop": [
+      0,
+      640,
+      1600,
+      690
+    ],
+    "rulerRgbExact": true,
+    "linePixels": {
+      "before": [
+        {
+          "y": 664,
+          "rgb": [
+            85,
+            100,
+            90
+          ]
+        },
+        {
+          "y": 665,
+          "rgb": [
+            85,
+            100,
+            90
+          ]
+        },
+        {
+          "y": 666,
+          "rgb": [
+            85,
+            100,
+            90
+          ]
+        },
+        {
+          "y": 667,
+          "rgb": [
+            85,
+            100,
+            90
+          ]
+        }
+      ],
+      "after": [
+        {
+          "y": 664,
+          "rgb": [
+            85,
+            100,
+            90
+          ]
+        },
+        {
+          "y": 665,
+          "rgb": [
+            85,
+            100,
+            90
+          ]
+        },
+        {
+          "y": 666,
+          "rgb": [
+            85,
+            100,
+            90
+          ]
+        },
+        {
+          "y": 667,
+          "rgb": [
+            85,
+            100,
+            90
+          ]
+        }
+      ]
+    }
+  },
+  "accepted": [
+    "one native mouse drag45% to55%; position0.5549999999999998 persisted,24pt height and800pt width",
+    "cold preferences/book row/full locator and progression exact; lineRGB[85,100,90] at y664..667 and50px full-width crop exact",
+    "after accessibility observation request the cold native slider value/position/size exact to before restart; initial absence separately retained",
+    "one native R disables slider; later read-only plist confirms false before cleanup",
+    "managed TXT SHA exact to source, old10 books/progress/collections/membership/preferences preserved"
+  ],
+  "visualEvidence": {
+    "source": "own Flutter RepaintBoundary service extension only; no OS screen capture requested",
+    "optimizedCopies": [
+      "02-ruler-enabled.webp",
+      "07-cold-stable.webp"
+    ],
+    "metrics": "image-metrics.json"
+  },
+  "retainedFailures": [
+    {
+      "phase": "cold initial AX query",
+      "classification": "native observation availability, cause not proven",
+      "evidence": [
+        "07-ax.json",
+        "08-enable-ax.log",
+        "08-ax.json"
+      ],
+      "failure": "first query had203 nodes but no ruler, geometry assertion stopped; subsequent AXManualAccessibility/AXEnhancedUserInterface request returned-25205/-25208 yet following tree209 nodes included slider",
+      "resolution": "kept initial query failure; compared later available geometry without another drag/key. No claim that initial native query or manual property request succeeded, no VoiceOver claim."
+    },
+    {
+      "phase": "ruler off cleanup guard",
+      "classification": "short-interval preference file observation",
+      "evidence": [
+        "09-ax.json",
+        "09-ruler-off-observed.json",
+        "10-off-confirm-observed.json",
+        "11-off-readonly-observed.json"
+      ],
+      "failure": "native slider disappeared after one R down/up but two short file snapshots still had ruler=true; guard stopped before process kill/cleanup",
+      "resolution": "only read-only continuation confirmed ruler=false; no repeated key or deadline extension, then stopped and cleaned dedicated profile"
+    }
+  ],
+  "cleanup": {
+    "stored_publications": true,
+    "stored_reading_progresses": true,
+    "stored_book_collections": true,
+    "stored_collection_publications": true,
+    "quickCheck": "ok",
+    "oldPreferencesExact": true,
+    "originalBooks": 10,
+    "ownedPidsStopped": [
+      34396,
+      34492
+    ],
+    "isolatedSupportRemoved": true,
+    "isolatedDatabaseRemoved": true,
+    "removedDbFiles": [
+      "fbooks.sqlite"
+    ],
+    "rulerDisabledViaOSKey": true,
+    "isolatedAssistanceKeyRemovedWithDefaultsAfterStop": true,
+    "initialAssistancePreferenceAbsent": true,
+    "testSourceRetainedAsEvidence": true,
+    "containerShellRetained": true,
+    "initialPreferenceEvidence": "01-open-preferences.plist"
+  },
+  "limitations": [
+    "single generated TXT,800x600 logical macOS window and one sampled drag; not every format/window size/physical input or VoiceOver",
+    "initial cold native tree did not expose slider; availability after unsupported attribute request is an observation, not a proven cause or blanket native accessibility pass",
+    "short disk snapshots sometimes retain old preference; no bounded write latency guarantee",
+    "whole profile assistance key removed via exact container defaults path after process stop, following native R-off confirmation; no user library preferences changed"
+  ],
+  "documentationAssessment": "同步清单/路线图/架构中的桌面阅读尺边界；既有原生查询与只读接续规则已覆盖本轮经验，无需新增/修改技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-reader-ruler-macos-native-20261130",
+    "manifest": "manifest.json",
+    "files": 78,
+    "sha256": "2e585730b0c377d66724865bd3ffad9695244c901889939b24cc73e6e7b0c0d9",
+    "imageMetrics": "image-metrics.json"
+  }
+}

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -267,7 +268,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get libraryEmptyTitle => '你的书库还是空的';
 
   @override
-  String get libraryEmptyDescription => '导入 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2、MP3、M4A 或 M4B 文件后即可开始阅读或收听。';
+  String get libraryEmptyDescription =>
+      '导入 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2、MP3、M4A 或 M4B 文件后即可开始阅读或收听。';
 
   @override
   String get importBooks => '导入书籍';
@@ -537,7 +539,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pluginsDescription => '管理本地导入和已配置的 OPDS 目录。';
 
   @override
-  String get localFilesDescription => '导入本机的 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2、MP3、M4A、M4B 文件，或选择 Markdown/HTML 文件夹及入口文档。';
+  String get localFilesDescription =>
+      '导入本机的 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2、MP3、M4A、M4B 文件，或选择 Markdown/HTML 文件夹及入口文档。';
 
   @override
   String localLibraryBookCount(num count) {
@@ -1138,7 +1141,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mansouApiToken => 'API Token（可选）';
 
   @override
-  String get mansouTokenHelp => '在 Mansou 账号设置中创建 API Token。服务器使用 AUTH_MODE=none 时可留空。';
+  String get mansouTokenHelp =>
+      '在 Mansou 账号设置中创建 API Token。服务器使用 AUTH_MODE=none 时可留空。';
 
   @override
   String get mansouNoServers => '尚未配置 Mansou 服务器。';
@@ -1347,7 +1351,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readingPositionUnavailable => '原阅读位置无法恢复，已显示本章开头。继续阅读后将保存新位置。';
 
   @override
-  String get comicReadingPositionUnavailable => '原阅读页面无法唯一找回，已显示开头。继续阅读后将保存新位置。';
+  String get comicReadingPositionUnavailable =>
+      '原阅读页面无法唯一找回，已显示开头。继续阅读后将保存新位置。';
 
   @override
   String get searchInBook => '书内搜索';
@@ -1504,7 +1509,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerFontImport => '导入 TTF / OTF';
 
   @override
-  String get readerFontImportFailed => '字体导入失败，请选择 40 MiB 以内的有效 TTF 或 OTF 文件后重试。';
+  String get readerFontImportFailed =>
+      '字体导入失败，请选择 40 MiB 以内的有效 TTF 或 OTF 文件后重试。';
 
   @override
   String get readerFontsRetry => '字体加载失败，点击重试';
@@ -1625,7 +1631,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String backupPreview(int books, int bookmarks, int notes, int files, int missing) {
+  String backupPreview(
+    int books,
+    int bookmarks,
+    int notes,
+    int files,
+    int missing,
+  ) {
     return '$books 本书 · $bookmarks 个书签 · $notes 条批注\n$files 个打包文件 · $missing 个未打包或不可用的文件';
   }
 
@@ -1636,7 +1648,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerAutoScroll => '自动滚动';
 
   @override
-  String get readerAutoScrollHint => '适用于连续滚动模式。手动操作、打开面板或进入后台后暂停，恢复需重新启动。漫画到当前章末暂停。';
+  String get readerAutoScrollHint =>
+      '适用于连续滚动模式。手动操作、打开面板或进入后台后暂停，恢复需重新启动。漫画到当前章末暂停。';
 
   @override
   String get readerRuler => '阅读尺';
@@ -1723,7 +1736,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readingStatsOperationFailed => '统计操作失败，请重试。';
 
   @override
-  String get readingStatsPolicy => '阅读操作会恢复计时，闲置超时、后台和面板会暂停。手动暂停后需点继续。页面停留满3秒计入页次，重复阅读重新计入，文字页数随排版变化。';
+  String get readingStatsPolicy =>
+      '阅读操作会恢复计时，闲置超时、后台和面板会暂停。手动暂停后需点继续。页面停留满3秒计入页次，重复阅读重新计入，文字页数随排版变化。';
 
   @override
   String get readingIdleTimeout => '闲置超时';
@@ -1810,7 +1824,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerVerticalLayoutNotice => '本章声明竖排。当前按横排显示，原始列序尚待支持。';
 
   @override
-  String get readerFixedAndVerticalLayoutNotice => '本章声明固定版式和竖排。当前按可重排横排显示，图文位置与列序可能改变。';
+  String get readerFixedAndVerticalLayoutNotice =>
+      '本章声明固定版式和竖排。当前按可重排横排显示，图文位置与列序可能改变。';
 
   @override
   String get audioPlaying => '正在播放';
@@ -1846,7 +1861,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get audioImport => '导入音频文件';
 
   @override
-  String get audioPairingHint => '为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。';
+  String get audioPairingHint =>
+      '为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。';
 
   @override
   String get audioEmpty => '本书尚未配对音频。';
@@ -1856,6 +1872,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get audioRestart => '从头播放';
+
+  @override
+  String get audioStartOnly => '仅从头播放';
+
+  @override
+  String get audioStartOnlyHint => '此文件无法跳转或在重新打开后续播，将从头播放；已有进度不会倒退。';
 
   @override
   String get speechTitle => '朗读';
@@ -1915,7 +1937,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wifiTransferTitle => 'Wi-Fi 传书';
 
   @override
-  String get wifiTransferHelp => '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI、FB2、MP3、M4A 和 M4B，单文件最大 2 GiB。';
+  String get wifiTransferHelp =>
+      '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI、FB2、MP3、M4A 和 M4B，单文件最大 2 GiB。';
 
   @override
   String get wifiCopyAddress => '复制地址';
@@ -1974,7 +1997,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get audiobookshelfApiToken => 'API Token';
 
   @override
-  String get audiobookshelfTokenHelp => '填写 Audiobookshelf 的 API Token，下载权限由服务器账号决定。';
+  String get audiobookshelfTokenHelp =>
+      '填写 Audiobookshelf 的 API Token，下载权限由服务器账号决定。';
 
   @override
   String get audiobookshelfLibraries => '有声书书库';

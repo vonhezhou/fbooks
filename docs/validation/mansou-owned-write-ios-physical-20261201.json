@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-01",
+  "status": "passed_scoped_physical_owned_novel_writes_with_retained_harness_failures",
+  "scope": "iPhone12正式main最小保护副本Release；仅两个本轮唯一默认停用小说源的真实UI批量启用/停用、单项收藏/取消、冷进程重新加载与本机配置恢复/移除。C保持未完成。",
+  "evidenceRoot": "/private/tmp/fbooks-mansou-write-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "XRNotUsed": true
+  },
+  "package": {
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "mode": "Release",
+    "formalMainUnmodified": false,
+    "minimalChanges": [
+      "正式main副本增加Provider override、独立bundle只读身份守卫、Documents允许名单读取",
+      "复用NativeProbeMansouClient网络前仅小说/允许ID保护，并增加精确服务器地址与Mansou类型守卫",
+      "只读定时落盘客户端调用及PID；不新增业务控件、不模拟写失败"
+    ],
+    "productInputsExact": 501,
+    "signedFiles": 160,
+    "entryStaticAnalysis": "passed",
+    "guardTests": {
+      "passed": 2,
+      "scope": "foreign novel and same-ID comic rejected before any HTTP"
+    },
+    "hostAppDelegateRestored": true
+  },
+  "verificationPlan": {
+    "mock": "仅运行现有2项身份保护资格测试；原目标失败重试沿用既有回归，不新增机械用例",
+    "real": "手机直接连接NUC，经正式UI写两个唯一小说源；每步服务器GET、原生状态/截图及冷PID核对，按原始rule身份清理",
+    "notExecuted": [
+      "真实服务器故障/重试",
+      "需认证部署",
+      "漫画源写入",
+      "Android/平板真机",
+      "全主题/全尺寸",
+      "原应用私有库逐字节比较"
+    ],
+    "fullSuite": "无产品修改；501输入SHA与已通过分析/5399项基线精确，不重复全量"
+  },
+  "ownedSources": {
+    "endpoint": "http://<private-ip-1>:3210/",
+    "nonce": "f43e2ad4338b4298b2d9e777c4062126",
+    "sources": [
+      {
+        "id": "local:2b398b44fc31a908",
+        "name": "Fbooks acceptance f43e2ad4338b4298b2d9e777c4062126 0",
+        "url": "https://fbooks-acceptance-f43e2ad4338b4298b2d9e777c4062126-0.invalid/"
+      },
+      {
+        "id": "local:025df569f5da627b",
+        "name": "Fbooks acceptance f43e2ad4338b4298b2d9e777c4062126 1",
+        "url": "https://fbooks-acceptance-f43e2ad4338b4298b2d9e777c4062126-1.invalid/"
+      }
+    ]
+  },
+  "contracts": {
+    "passed": true,
+    "observedOriginalConfigurationChecks": [
+      "10-enabled-novels.json",
+      "11-disabled-novels.json",
+      "12-favorite-novels.json",
+      "16-cold-favorite-novels.json",
+      "17-restored-novels.json",
+      "after-cleanup-novels.json"
+    ],
+    "originalComicCount": 3,
+    "originalNovelCount": 320,
+    "comicFields": [
+      "key",
+      "name",
+      "version",
+      "enabled",
+      "favorite",
+      "script_path",
+      "script_url",
+      "hash",
+      "subscriptionName"
+    ],
+    "novelFields": [
+      "id",
+      "groupId",
+      "name",
+      "url",
+      "hash",
+      "enabled",
+      "favorite",
+      "searchSupported",
+      "downloadSupported"
+    ],
+    "originalCoreAndSubscriptionsExact": true,
+    "healthQualityCacheExcluded": true,
+    "localEmptyDatabase12TablesExact": true,
+    "coldConfig12TablesExact": true,
+    "calls": [
+      {
+        "action": "enabled",
+        "ids": [
+          "local:2b398b44fc31a908",
+          "local:025df569f5da627b"
+        ],
+        "value": true,
+        "simulatedFailure": false
+      },
+      {
+        "action": "enabled",
+        "ids": [
+          "local:2b398b44fc31a908",
+          "local:025df569f5da627b"
+        ],
+        "value": false,
+        "simulatedFailure": false
+      },
+      {
+        "action": "favorite",
+        "ids": [
+          "local:2b398b44fc31a908"
+        ],
+        "value": true
+      },
+      {
+        "action": "favorite",
+        "ids": [
+          "local:2b398b44fc31a908"
+        ],
+        "value": false
+      }
+    ],
+    "callPIDs": [
+      1709,
+      1712
+    ],
+    "serverCleanupCounts": {
+      "comics": 3,
+      "novels": 320
+    },
+    "failWriteNeverCreated": true
+  },
+  "coldProcess": {
+    "beforePID": 1709,
+    "afterPID": 1712,
+    "localDatabase12TablesExact": true,
+    "favoriteFilterShowsOnlyOwnedFavoriteSource": true,
+    "twoSourcesRemainDisabled": true
+  },
+  "serverPreservation": {
+    "endpoint": "http://<private-ip-1>:3210/",
+    "authMode": "none",
+    "phoneBusinessRequestsDirect": true,
+    "USBOnlyWDA": true,
+    "original3Comic320NovelCoreExactAtAllSixObservations": true,
+    "subscriptionsConfigurationExactAtAllObservations": true,
+    "localGroupCountDuringRun": "1→3→1，仅本轮两个临时小说源计数增减",
+    "subscriptionsFullExactAfterCleanup": true,
+    "noAuthCredentialsReadOrDeploymentModified": true,
+    "healthQualityCacheExcluded": true
+  },
+  "retainedFailures": [
+    {
+      "case": "首次URL输入",
+      "classification": "系统环境提示",
+      "result": "无线数据alert使输入前守卫失败，URL及后续步骤未发送；之后alert接口无提示，解析器inputSent=false，不宣称选择了许可"
+    },
+    {
+      "case": "非空搜索框读回",
+      "classification": "量具假设错误",
+      "result": "输入已发送一次，原生value精确nonce但label变空；只读核对后修正量具，不重复输入"
+    },
+    {
+      "case": "临时入口静态检查首轮",
+      "classification": "量具时序错误",
+      "result": "构建finally已删除host临时入口，初次analyze不存在路径exit64；重新复制分析并finally删除，零问题"
+    },
+    {
+      "case": "原样订阅计数断言",
+      "classification": "量具断言范围错误",
+      "result": "本轮导入两个测试源使local count 1→3；保留错误，逐组核count仅增加本轮数量，其他订阅字段精确，清理后全部订阅含count精确"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 34728,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 34713,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "本轮主动SIGINT停止测试驱动"
+  },
+  "documentationAndSkillAssessment": "同步backlog、Mansou专题、roadmap、architecture与量具经验；无需新增技能",
+  "evidence": {
+    "contract": "21-contracts.json",
+    "calls": "17-restored-server-states/Documents/owned-mansou-audit",
+    "nativeColdFavorite": "16-cold-favorite-only",
+    "sourceRuleCleanup": [
+      "cleanup-rule-local-2b398b44fc31a908.json",
+      "cleanup-rule-local-025df569f5da627b.json"
+    ],
+    "imageProcessing": "保留PNG原件；ICC如有转sRGB，上传前1280×1600上限WebP82，逐份image-metrics.json记录字节/尺寸"
+  }
+}

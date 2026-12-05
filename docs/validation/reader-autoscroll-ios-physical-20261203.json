@@ -1,0 +1,540 @@
+{
+  "date": "2026-12-03",
+  "status": "iphone_pdf_autoscroll_background_pause_restart_touch_stop_and_cold_restore_verified",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-autoscroll-recovery-20261203",
+  "scope": "iPhone12独立Release，九页本地PDF，竖屏390×844逻辑尺寸、默认30px/s。未泛化其他格式/速度/长期运行或完整无障碍。",
+  "verificationPlan": {
+    "unit": "直接相关ReaderAssistance与偏好仓库19项通过，覆盖业务状态/失败恢复；本轮无产品代码变化，不新增镜像测试或重复全量。",
+    "native": "正式书卡/辅助面板启动，两个正文帧实际位移；真实Home、稳定后台与SpringBoard后同PID返回静止；显式重启后正文触摸暂停；停止旧进程再正式书卡冷恢复。",
+    "storage": "停止后的12表、完整PDF locator、原件和托管文件SHA与冷启动库比较；偏好直接拷贝失败单列，冷UI实际30px/s/开始按钮核对。",
+    "notVerified": "其他速度/格式/横屏/真实平板/长时间运行、应用分享队列/AppGroup、完整VoiceOver；不重新宣称丢失的原manifest字节校验。"
+  },
+  "package": {
+    "bundle": "com.github.vonhezhou.fbooks.autoScrollPhysical20261203",
+    "buildHistory": "本轮此前已从当时当前源码构建Release、核对505个lib/vendor输入并签名安装；前两临时构建因漏拷pubspec着色器失败，verbose定位后实际工作区构建成功。",
+    "rawBuildEvidenceCurrentlyAvailable": false,
+    "qualification": "工具接续时原临时目录与旧驱动已不存在，原因未知；原构建/签名/安装manifest无法重新读取，不能把历史回执当本轮原始manifest已重验。接续仅使用已安装的唯一测试包，不重装/重导入；新原生/存储证据均重新采集。",
+    "temporaryIdentityBoundary": "独立身份及Documents可见，副本移除ShareExtension、未授予原AppGroup；启动存在share_queue不可用提示，后续真实本地PDF仍可导入/阅读。该提示与分享入口不计通过，未扩大原应用权限。",
+    "wirelessData": "此前系统无线数据提示拦住首次书卡输入，已为临时包选择不允许；本轮本地PDF不依赖无线数据。原提示回执随原临时目录缺失，不称原图已重验。"
+  },
+  "recovery": {
+    "oldDriverActuallyAbsent": true,
+    "old18160PortUnavailable": true,
+    "retainedPackagePresent": true,
+    "retainedSamePIDAtReconnect": 3910,
+    "noRestartSolelyOnObservationTimeout": "先核真实进程/端口/文件缺失，再以新18170驱动会话接续；没有重发导入。",
+    "noInitialStateReconstructionClaim": true
+  },
+  "fixture": {
+    "name": "resnet-cvpr2016.pdf",
+    "pages": 9,
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+  },
+  "backgroundPause": {
+    "pid": 3944,
+    "speedLabel": "30 px/s",
+    "bodyUpShiftLogicalPixelsApprox": 97,
+    "imageMatchError": {
+      "best": 2.9625909331791687,
+      "zeroShift": 26.546362392737223
+    },
+    "homeMethod": "XCUIDevice.pressButton home",
+    "HomeObservations": {
+      "at": 1796263052.238765,
+      "state": 3,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 37,
+        "bundleId": "com.apple.springboard"
+      }
+    },
+    "returnObservations": {
+      "at": 1796263052.914477,
+      "state": 4,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 3944,
+        "bundleId": "com.github.vonhezhou.fbooks.autoScrollPhysical20261203"
+      }
+    },
+    "returnedBodyRGBExact": {
+      "originalResolutionCrop": [
+        1122,
+        1290
+      ],
+      "rawCropRGBExact": true,
+      "sha256": [
+        "5b1c2f16daae863b8c12a302471f5d8e1f37b8fbb9c588c57f81473281a35a3e",
+        "5b1c2f16daae863b8c12a302471f5d8e1f37b8fbb9c588c57f81473281a35a3e"
+      ]
+    },
+    "movementFrames": [
+      "25-moving-a.png",
+      "26-moving-b.png"
+    ],
+    "pausedFrames": [
+      "28-paused-a.png",
+      "29-paused-b.png"
+    ]
+  },
+  "explicitRestartAndStop": {
+    "pid": 3944,
+    "bodyUpShiftLogicalPixelsApprox": 97,
+    "pauseMethod": "single ordinary touch in PDF body",
+    "pauseInput": {
+      "point": [
+        195,
+        420
+      ],
+      "result": null,
+      "at": 1796263200.0309062
+    },
+    "pausedBodyRGBExact": {
+      "originalResolutionCrop": [
+        1122,
+        1290
+      ],
+      "rawCropRGBExact": true,
+      "sha256": [
+        "b8f75375c4d09ac481594f2f9222c49451c41e12640ce4eb5fa198626282ff01",
+        "b8f75375c4d09ac481594f2f9222c49451c41e12640ce4eb5fa198626282ff01"
+      ]
+    },
+    "qualification": "正文普通触摸暂停，未将被隔离签名错误提示遮挡的浮动暂停按钮计为点击通过。"
+  },
+  "coldRestore": {
+    "storage": {
+      "oldPID": 3944,
+      "newPID": 3948,
+      "all12TablesExact": true,
+      "sourcePDFExact": true,
+      "managedPDFExact": true,
+      "preferences": {
+        "before": {
+          "status": "copyFailed",
+          "exitCode": 1,
+          "notClaimingAbsent": true
+        },
+        "after": {
+          "status": "copyFailed",
+          "exitCode": 1,
+          "notClaimingAbsent": true
+        },
+        "exact": null
+      },
+      "locator": [
+        {
+          "publication_id": "a45fef7b-c1bb-4a74-84f8-2df9441b73f2",
+          "locator_type": "pdf-page",
+          "locator_value": "3",
+          "progression": 0.3333333333333333,
+          "updated_at": 1796263195
+        }
+      ]
+    },
+    "reader": {
+      "newPID": 3948,
+      "coldBodyRGBExact": true,
+      "restoredPage": 3,
+      "nativePage3Bounds": [
+        {
+          "type": "XCUIElementTypeOther",
+          "name": "Page 3",
+          "label": "Page 3",
+          "enabled": "true",
+          "visible": "true",
+          "accessible": "true",
+          "x": "4",
+          "y": "182",
+          "width": "382",
+          "height": "493",
+          "index": "0",
+          "traits": ""
+        }
+      ],
+      "renderedTextNodes": 96,
+      "locator": [
+        {
+          "publication_id": "a45fef7b-c1bb-4a74-84f8-2df9441b73f2",
+          "locator_type": "pdf-page",
+          "locator_value": "3",
+          "progression": 0.3333333333333333,
+          "updated_at": 1796263195
+        }
+      ],
+      "coldSpeedLabel": "30 px/s",
+      "coldStartButtonAvailable": true
+    },
+    "bodyRGBExact": {
+      "originalResolutionCrop": [
+        1122,
+        1290
+      ],
+      "rawCropRGBExact": true,
+      "sha256": [
+        "7b6ab3982860d2d390a459c4611c6e7168a2f5b8449d2ce51a8b7b726dc09739",
+        "7b6ab3982860d2d390a459c4611c6e7168a2f5b8449d2ce51a8b7b726dc09739"
+      ]
+    },
+    "noReinstallOrDatabaseSeed": true,
+    "qualification": "PDF契约只保存页码；新PID恢复第3页、30px/s与开始按钮，未自动滚动。只比较冷进程内部静止帧，不要求与热进程页内偏移完全一致。偏好拷贝失败不推断为文件不存在，也不称偏好plist逐字节相等。"
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具与证据环境",
+      "detail": "原临时目录及会话句柄失效，核实际进程/端口也不存在；不能恢复原raw文件，后续另建目录保存证据，不复制生成伪历史manifest。"
+    },
+    {
+      "classification": "前台/系统过渡量具不充分",
+      "detail": "原homescreen后立即读取activeAppInfo返回绑定应用，保护逻辑终止自有进程。再用应用state立即断言仍4，系统图当时仍为PDF；不能据此定产品后台暂停失败，也未证实SDK永久故障。"
+    },
+    {
+      "classification": "过早终态断言",
+      "detail": "真实pressButton home后即时state4与系统关闭动画同时出现；未重发同次Home，后续读到state2及SpringBoard37。随后采用原常用5秒有界状态守卫，不扩大网络/产品超时。最终真实Home后台state3/前台state4与同PID3944通过。"
+    },
+    {
+      "classification": "原生语义缺口",
+      "detail": "窄屏工具栏部分按钮与菜单最后一项可见但原生树未完整返回；依据优化OS图及当前前六项菜单几何一致进入辅助面板。不能扩大为完整可访问性通过。"
+    },
+    {
+      "classification": "偏好文件拷贝失败",
+      "detail": "40/42/49 plist直接拷贝非零；保留原日志，没有从CoreDevice错误推断文件缺失。12表/PDF独立比较、冷UI默认速度与未运行状态另有真实证据。"
+    }
+  ],
+  "cleanup": {
+    "VoiceOverFalse": true,
+    "ownTestPackageUninstalled": true,
+    "nativeSessionDeleted": true,
+    "driverSettingsExact": true,
+    "originalFbooksUserAppMetadataExact": true,
+    "comparedMetadataFields": [
+      "bundleIdentifier",
+      "version",
+      "url"
+    ],
+    "originalFbooksUserAppCount": 5,
+    "UITestRunnerMetadataBefore": {
+      "com.github.vonhezhou.acceptance.fbooks.share.uitests.xctrunner": {
+        "bundleIdentifier": "com.github.vonhezhou.acceptance.fbooks.share.uitests.xctrunner",
+        "version": "1.0",
+        "url": "file:///private/var/containers/Bundle/Application/718D37D2-795E-4364-92E7-CFB6C0A97CC1/ShareAcceptanceUITests-Runner.app/"
+      }
+    },
+    "UITestRunnerMetadataAfter": {
+      "com.github.vonhezhou.acceptance.fbooks.share.uitests.xctrunner": {
+        "bundleIdentifier": "com.github.vonhezhou.acceptance.fbooks.share.uitests.xctrunner",
+        "version": "1.0",
+        "url": "file:///private/var/containers/Bundle/Application/718D37D2-795E-4364-92E7-CFB6C0A97CC1/ShareAcceptanceUITests-Runner.app/"
+      }
+    },
+    "VoiceOver18ptPackageRetained": true,
+    "privateUserLibraryBytesCompared": false,
+    "XRNotUsed": true,
+    "AndroidInstallNotRetried": true,
+    "ownedUSBSignaled": 2706,
+    "ownedXcodebuildInterrupted": 2722,
+    "notClaimingXCTestSuitePass": true
+  },
+  "driverTerminal": {
+    "XCTestExitCode": 75,
+    "meaning": "主动SIGINT后75，非XCTest整套通过",
+    "USBExitCode": 0,
+    "backgroundFlowExitCode": 0,
+    "restartFlowExitCode": 0,
+    "coldFlowExitCode": 0
+  },
+  "validation": {
+    "relatedTests": 19,
+    "sqliteQuickChecks": 6,
+    "productCodeChangesByThisRound": false,
+    "platformTrackedChangesByThisRound": false,
+    "originalPrivateLibraryBytesCompared": false
+  },
+  "imageBoundary": {
+    "originalDevicePNG": [
+      1170,
+      2532
+    ],
+    "localPreviewMax": [
+      1280,
+      1600
+    ],
+    "format": "WebP",
+    "quality": 82,
+    "example": {
+      "start": 1796263463.973909,
+      "sourceReturnedAt": 1796263465.7035048,
+      "screenshotReturnedAt": 1796263465.9725199,
+      "active": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 3948,
+        "bundleId": "com.github.vonhezhou.fbooks.autoScrollPhysical20261203"
+      },
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalBytes": 1308853,
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewBytes": 163724,
+      "visibleButtons": [
+        "重试"
+      ]
+    },
+    "movementAnalysisCrop": "原图(24,450)-(1146,1740)缩至374×430，匹配上移量；暂停/手停/冷恢复又在1122×1290原分辨率裁剪逐字节RGB验证。",
+    "extraToolbarCrop": [
+      1170,
+      330
+    ],
+    "beforeModelUploadOptimized": true
+  },
+  "knowledgeReview": "已有证据/终态/定位保护规则足够，无需新技能；补实际后台转场守卫与丢失证据边界。清单/路线图/架构同步真实受控范围，C整项保持未完成；后续真实来源仅按本机私有环境说明取配置，不在受控文档中复制私有部署或凭据。",
+  "evidenceHashes": {
+    "01-current-nodes.json": "d15f709898735ec451af73b0c6b230a266c301beb54c5e291e8c86c17b500b3a",
+    "01-current.xml": "9167b86bfddee1f59d65cb1e0ae9f08f8d56edc851de21b54d8453b29efe0b65",
+    "02-start-before-nodes.json": "d15f709898735ec451af73b0c6b230a266c301beb54c5e291e8c86c17b500b3a",
+    "02-start-before.xml": "9167b86bfddee1f59d65cb1e0ae9f08f8d56edc851de21b54d8453b29efe0b65",
+    "02-start-input.json": "fa10d07096fdc1dfcdbb5a0258fe6209c0d1e2ad8d715976643395c9a1e6d339",
+    "03-moving-a-frame.json": "5c947aa82107ea4cb400bc76a2d2eb8d2014203fff6516a45cfd5d9b86b0f8f8",
+    "03-moving-a-nodes.json": "716d533d27c69dc59ee46bbabb1e36bed364d14c409fcf22eb131b1e9e874507",
+    "03-moving-a.png": "115d91425d15bb93f2614f630e585b0250b3959f40b77e2781c1d5150f9ac66a",
+    "03-moving-a.webp": "47ca40cedb2944ca2633dcccbd519e0c540d33731dd1de2e6e73bfce1c130429",
+    "03-moving-a.xml": "d9b7bc205023bba1f8f0a495f060678b6db756abac0a58308e4a60b46d983991",
+    "04-movement-contract.json": "6c5685d9f016a447b44f0b970e647d0e3905a917d485d53bac6050da2ec3321a",
+    "04-moving-b-frame.json": "40b4cd8e4fb16c9b15f104696bea1a7b7b09d62aec3ca3e62649dd75de70c518",
+    "04-moving-b-nodes.json": "02e4d880106416f022a48b644adbcba16f96182d8287cff01dae1d7f40d440d8",
+    "04-moving-b.png": "8d77ca0af39b7daa37f71b8ee9730917fa5299a8a9fbee9cf07d06d720480e51",
+    "04-moving-b.webp": "f70ae918e82640ec898de5a7f181205738c3a51332ee9bcb921faf35b7f2c31b",
+    "04-moving-b.xml": "e7a3321f481010761188cd1b6e5b64c571795f69e212820ecdf2b2fd1a93c3a9",
+    "07-after-safety-activate-nodes.json": "68d515172437e20d1ba790fd956a6a44a52be8f58895c09330a356582b6fb62b",
+    "07-after-safety-activate.xml": "764eee9858247dfaaf63ea1214423e589c746ef7801f4b1716d383cf0eac2454",
+    "08-bookcard-nodes.json": "68d515172437e20d1ba790fd956a6a44a52be8f58895c09330a356582b6fb62b",
+    "08-bookcard.xml": "764eee9858247dfaaf63ea1214423e589c746ef7801f4b1716d383cf0eac2454",
+    "08-open-before-nodes.json": "68d515172437e20d1ba790fd956a6a44a52be8f58895c09330a356582b6fb62b",
+    "08-open-before.xml": "764eee9858247dfaaf63ea1214423e589c746ef7801f4b1716d383cf0eac2454",
+    "08-open-input.json": "160bea19c3e8460dd096e4b8259191d9586c8b4e1754b2b28b77971162d8b724",
+    "09-cold-reader-frame.json": "58f6c58ffddffe4ebb59527159669d6270780a65f88aca3da1e0e0fab9eca9bf",
+    "09-cold-reader-nodes.json": "92cfd3be8787833eb48ef39f8a69ed1318b3cec16acd0dcce3f780955a70589a",
+    "09-cold-reader.png": "e4181e19239c5946fb1ad3814278d6c8004224dcc0a1688c5fc1485eef81d517",
+    "09-cold-reader.webp": "7189b531d5c97b6704a3ef834cf7e9dd241633d0cc4d9b71a55fb92452a7b17b",
+    "09-cold-reader.xml": "16d384dc59993e79f124c2ea80e42baaf71712d97dadbafa83cf070a046cfa67",
+    "10-controls-frame.json": "d9d754f6fbd1872ef4ec3cc07d74bd95066fd1390642e0c62393548675f2f81c",
+    "10-controls-nodes.json": "ab65919b929af77e009647c6721cce29041e6e3847221dff808f04315ef6152d",
+    "10-controls.png": "6292143115aae4cc8d06606a83a86db824726571ec7e7b013ddb08462e9c0af8",
+    "10-controls.webp": "cd9bec18f4e2e15332bb21a1c684e303e89194c7e9347b05bea0537b2351752c",
+    "10-controls.xml": "9147f1aa925222feab6ea679b28958afa4dc8edb8191b065df9e459b73475810",
+    "10-show-controls-input.json": "0c718ba98097a8dd801f6ea8ee1713ca9136bbfaa780d10983a374ec8d8b7258",
+    "10-toolbar.webp": "a1ee40dbccf5592621b4f22569715e0c3e2b2316a7b1cf87d031a300f1a752f0",
+    "11-overflow-nodes.json": "8860afb55e73666afa1092120063aaca5d350dbccae64f2a1367152fdd473820",
+    "11-overflow.xml": "b5d960111ce89971b0a84556b564ab737b082eb1c173b3a51aa1b31c3a6ce4a8",
+    "12-assistance-nodes.json": "e1baa9ce2bb691381464083671dbb5bf0bbe5ec5f5401bb2ee902b4fc3684218",
+    "12-assistance.xml": "b039cf21b28c8a7feda0de811407738d14d317b98d1802e9f7d94ef19a816cf7",
+    "13-start-before-nodes.json": "e1baa9ce2bb691381464083671dbb5bf0bbe5ec5f5401bb2ee902b4fc3684218",
+    "13-start-before.xml": "b039cf21b28c8a7feda0de811407738d14d317b98d1802e9f7d94ef19a816cf7",
+    "13-start-input.json": "bfb09955fee1e883b1afcf6ee9a370c4a52a46a3b45990281e23380e7c6f994a",
+    "14-moving-a-frame.json": "7d5b04da4a44b1bf1579a00d9fe2b165890354c810ffd6567c41e34a1d18685f",
+    "14-moving-a-nodes.json": "77d89d146f56ed4aa71f536576b26830e998482f738983726644e612f373f7bd",
+    "14-moving-a.png": "57d98e9d1391ac805b46afb1f1735fef8cbfb93042dccdb1e3328fd96dcb0625",
+    "14-moving-a.webp": "6c000e49f25e3e40b9f3ca0c497c3494874fb67d21357763bd9ce1a8bef92d4d",
+    "14-moving-a.xml": "ce3b33aac8ad2d47c77ddc69575f6a3c07980391578322d63d260a740b257135",
+    "15-moving-b-frame.json": "8129de1ae14b7c9a28b5ceedf9109f8eb678ce90026a95988037d2494d23fbce",
+    "15-moving-b-nodes.json": "024d5c0dc0effa3ba43a21de35f79d9edaef800a5a0348a8812c543070a9cbc4",
+    "15-moving-b.png": "b8f436eb8c22e731ae652c5bba91c212201d271317847de4fba5b46b2b8fa160",
+    "15-moving-b.webp": "b7d3fc217fd909ce3654938b2b05ca7a2471f92a14dcab52350338697aca274e",
+    "15-moving-b.xml": "095495391bf6f7f3f73412697eb1ff7af5ec21023d7cc2e5ffd7abb1bcdf3192",
+    "16-home-global.png": "f459f437be39bc948fa6105661a69b15cf2d6aaf54011214a559c571378911ef",
+    "16-home-global.webp": "8c6717bcc720528cd1f0b81e08f46665dc055ca60299dd814e5be87460e8d89c",
+    "19-real-home-preflight.json": "5df632b56eef24f8f867edebc2d6259375604c71c573965b019e54f0507237c8",
+    "19-real-home-preflight.png": "6196522f5f24ccb833737b876c1e9c832cc284f5bb49a12dacbbbcf8ab02569e",
+    "19-real-home-preflight.webp": "342cb10b4c55ffd16280f7950a246d3df455f9dab49bb1aea5079c910684c101",
+    "20-same-home-settled.json": "6ee68620096f578068a6141bd478c8f31830081eaeb7b297485d21dce73faedc",
+    "20-same-home-settled.png": "0be3025a60c30318f469c654a7509b0e82e631ec832d2f4c49f099fd2af5bade",
+    "20-same-home-settled.webp": "997bfbddd0aaca01b13d573ce5630b513a906b8e884b03d51077a258b881b859",
+    "21-activate-state-observations.json": "0185e0321ec1f11c713ea621cde724369cadc39be4063455b60b75ada0cd97c0",
+    "21-library-nodes.json": "c1f9d646e23c54209b60072311ca629e66226575b60dc0047fda841b2a10f816",
+    "21-library.xml": "f08b7ed6afa496d780080093788971dc9cf89265f39a63ab1af27f85cdc71c10",
+    "22-book-before-nodes.json": "8c55573d34ccf953ce6ec162b6ba79f3624cd82605f8a810d9f2b133835a7801",
+    "22-book-before.xml": "0119e1adc71a1f8dff4be94391f44b55b9582654cf73de2624268c5035763baa",
+    "22-book-input.json": "901a52fd7519c54340d1173ae919b6eda715938215498320d642d01b46ac08d7",
+    "22-controls-frame.json": "c9ba9bb9cf1842147d5b02dbf92486e23724781e6ec5e62887b2443e50c928f3",
+    "22-controls-nodes.json": "c4d565b622181d9d0c8d850b8d3a62d5ac859d76e7c6d366d8a484529d241979",
+    "22-controls.png": "3ad245955f72e30c28eae6695acbd2f3fbe400b9a078a55ac43904eb119d768a",
+    "22-controls.webp": "3d8717ad6b62baa55d78ff69b406f768f8d68e870ffdd486be8b377fbcce20a3",
+    "22-controls.xml": "152e6034c4b732a110b976f5651211ec8e53b92e7a667ab3e3a243734c212e4e",
+    "23-assistance-nodes.json": "25f5cf14c05ea44f2054e6e64bee422514091f7201f6cde584fbac33b0d2bf14",
+    "23-assistance.xml": "9e01f947eb96ad3851bcdf70f27bc85f82d73bfbe791be987358fd09fd8691ea",
+    "23-menu-nodes.json": "5d68be1b0f5ab6edffd622b92fe80ad8173f729130f96b69227a48864f7ea8f9",
+    "23-menu.xml": "d9373a4366803593102297eec5665a81e7ba73dc0a818020f29b14559fc67abf",
+    "24-start-before-nodes.json": "25f5cf14c05ea44f2054e6e64bee422514091f7201f6cde584fbac33b0d2bf14",
+    "24-start-before.xml": "9e01f947eb96ad3851bcdf70f27bc85f82d73bfbe791be987358fd09fd8691ea",
+    "24-start-input.json": "4816093a579baba2f5fc87cdd6d6a7910e1ed68748ac25c5a44538efedb16427",
+    "25-moving-a-frame.json": "4370fb4b698b318f3c53b2f091d11e55ddb886f3712b3c5092a62fe2a89b5258",
+    "25-moving-a-nodes.json": "136a1ca145571b4cfef71ac6bb61a04abe547a289ddbc2cd628976e895265e65",
+    "25-moving-a.png": "44d93d1ce2281c341fbb4865a6d04db5fb14b16bdcfb8526d6956e924ed6100e",
+    "25-moving-a.webp": "19e1f0027fb37255404f36ce6f9ab16ce265625d4b4f8fd50484dea55cf85046",
+    "25-moving-a.xml": "a7d3c63288427d06e01a89c3c2735fc15db1c53d029d69aea7daf94fc685a9c5",
+    "26-moving-b-frame.json": "4ee1579809ab09ede32fd2d0f20e7f35f46ffc03ff9cca4994c2ed7efc945030",
+    "26-moving-b-nodes.json": "9456c7e9ae41f259283234e3af8819fa55d05892d393c23e4b0c01924d0c9115",
+    "26-moving-b.png": "0595d506d2b266f48ea2adcb2a42806ab0c0e2471083343bc34aa061e3124f4c",
+    "26-moving-b.webp": "7f9691b57c928234a72e43ebca2c6c58470f1633fa9c123610f46aec58eb2bad",
+    "26-moving-b.xml": "2f39f65dab59ef222c2587555d13e9f983b4e7ab875bc37d7b7927df00ed3ab6",
+    "27-home-state-observations.json": "16369d885fda337adaa9df39830292c34123395076e53c3392f3eb470e93eb20",
+    "27-home-system.png": "389e6cf9c26ce9862d539b16cbacf486637d4ea952ca12069d5269bb25c35c67",
+    "27-home-system.webp": "b149f2b825fbe0528f8862274006b696b2d18f03e30e15b03000800d2e6770c9",
+    "28-paused-a-frame.json": "9120b1ee71feac0a84f5837dd2d4a8372bfa035b9d13f96db930ba0e6f8b8b6f",
+    "28-paused-a-nodes.json": "3f3ecb39c94dad90f4e3dc207e778633579d3101e92b271a84d2108ece9650ee",
+    "28-paused-a.png": "23ec716031f2876ce0a5fdc808af9e81fdc5456b688538ea06e3c2437293439f",
+    "28-paused-a.webp": "0fbfb888eb8584ffee87ade5ecc39cd607bc1e69b9741666207e963cf6da5dcd",
+    "28-paused-a.xml": "14e28d3faf2e6eb4534d99fa8e09ac85961a5f892ae90eb02f6080eaf7fb39fd",
+    "28-return-state-observations.json": "6037992e448f29b1936acef0c1b8d77ad4ac7bc8c2146215c8421defcc50a099",
+    "29-paused-b-frame.json": "75e0445f3e3ff7821e5e67d987b56c0a8cdeaa429179e9bae211d90268da0f83",
+    "29-paused-b-nodes.json": "3f3ecb39c94dad90f4e3dc207e778633579d3101e92b271a84d2108ece9650ee",
+    "29-paused-b.png": "394a100a39a15ddd549057b3733566bdce703267ac68c946910985590d02b130",
+    "29-paused-b.webp": "1e3629ad17453ccd88c0e1ed11740f9e2cc121fb71862cb3d2aa808eb1f0df1f",
+    "29-paused-b.xml": "14e28d3faf2e6eb4534d99fa8e09ac85961a5f892ae90eb02f6080eaf7fb39fd",
+    "30-settled-background-contract.json": "eda492a7ee92f160e6aa59e56e0adbe97b3b812fa74fc90513b775f16dd7bf14",
+    "31-return-toolbar.webp": "07cadbac793333babeeb0c209bff29ad6c473c497aed39389e4708f6f4685bcf",
+    "32-assistance-nodes.json": "25f5cf14c05ea44f2054e6e64bee422514091f7201f6cde584fbac33b0d2bf14",
+    "32-assistance.xml": "9e01f947eb96ad3851bcdf70f27bc85f82d73bfbe791be987358fd09fd8691ea",
+    "32-menu-nodes.json": "5d68be1b0f5ab6edffd622b92fe80ad8173f729130f96b69227a48864f7ea8f9",
+    "32-menu.xml": "d9373a4366803593102297eec5665a81e7ba73dc0a818020f29b14559fc67abf",
+    "33-restart-before-nodes.json": "25f5cf14c05ea44f2054e6e64bee422514091f7201f6cde584fbac33b0d2bf14",
+    "33-restart-before.xml": "9e01f947eb96ad3851bcdf70f27bc85f82d73bfbe791be987358fd09fd8691ea",
+    "33-restart-input.json": "2da17ee684180dd561517b647a7f0a4ccca9dff496c0d0366d2235b311abe8ef",
+    "34-restarted-a-frame.json": "0f72d2aedac050651df12ff3a75aeb55f301b97016edcf9618f5c95fdf5ef4d9",
+    "34-restarted-a-nodes.json": "3524f1d5b02e5ec259d4d6b197a5a58ac97fbba159ca15a326a101fcb042dbc4",
+    "34-restarted-a.png": "c5ddfc6bca5ce10a842c66e084acb6a632ed2dfdcd2bc387a39345ad7c7c594c",
+    "34-restarted-a.webp": "f5a72c2093df250f03feb6fd7cacab25d4f50603126272cbfcfb2788dff25a54",
+    "34-restarted-a.xml": "e27a8702673dd74a3a2e1434257b4a86ae3fd958ec429bb1aa7b45d96c3c2e55",
+    "35-restarted-b-frame.json": "964d99eface102bd783be738797e5a1e2ef0d6513d40192157bdba5aa3d4a5b2",
+    "35-restarted-b-nodes.json": "ac94c5ed2933a2eb9a8d972288b9bf9a0e4e22afb01d5739e3da89c4eac99ec4",
+    "35-restarted-b.png": "963ba3c55b2bdcee81dba302377560edba893794ace41a36686a468e07296e6f",
+    "35-restarted-b.webp": "eeccd387dcaa4bb100c0ba7566eb102b5a65054fb5730cfdcd630749fcdd07b3",
+    "35-restarted-b.xml": "43cc256d2056007628e16f2f11c6c9b64954066d7e67fc5784e0e8563c7e1c98",
+    "36-manual-paused-a-frame.json": "865a2ab719f7637cfe75d920d665a0c3563b271b3f67bcb1aeadbc5215dedc47",
+    "36-manual-paused-a-nodes.json": "a99302eca7e76e9fb789a6877054d2b6f3d7972a89b170fbc8813a8e2737e577",
+    "36-manual-paused-a.png": "bed9cb31578c379bae9c37daafcc3e6f9e71dc48a791735c4e937952c1112499",
+    "36-manual-paused-a.webp": "4ebe46e4b5eb7acf0b40f082449a90ca580a44c44eb30e1c01c1fa044ebe579b",
+    "36-manual-paused-a.xml": "f115fb264f8cee5ab157d26b2ca127d0e27495815c8fa10793694110a563513d",
+    "37-manual-paused-b-frame.json": "e55bcbfbb03c90071b68994b267bce1cbd499a2c8d94f2adec41b7f8f70ebb05",
+    "37-manual-paused-b-nodes.json": "a99302eca7e76e9fb789a6877054d2b6f3d7972a89b170fbc8813a8e2737e577",
+    "37-manual-paused-b.png": "bed9cb31578c379bae9c37daafcc3e6f9e71dc48a791735c4e937952c1112499",
+    "37-manual-paused-b.webp": "4ebe46e4b5eb7acf0b40f082449a90ca580a44c44eb30e1c01c1fa044ebe579b",
+    "37-manual-paused-b.xml": "f115fb264f8cee5ab157d26b2ca127d0e27495815c8fa10793694110a563513d",
+    "38-restart-stop-contract.json": "3ec5480add0747ffd5b5c8a130c7f40824f73e73879fabbeed7ff42e13a68a81",
+    "39-old-terminal.json": "d62367465c4b348e4e4bbbbf2770a6d7a77456d9dd2f4ff074a1857b67dd72fa",
+    "40-stopped/Documents/Fixtures/resnet-cvpr2016.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "40-stopped/Documents/fbooks.sqlite": "f08f450d50944f8ef9f1c75713e629ce671849c60ecbff3dfe7703f5fc51c010",
+    "40-stopped/documents-copy.log": "a3354bce8e82fc860b2581f9732ec537bcd1d189124631c92e44327a78703a53",
+    "40-stopped/managed-copy.log": "f7b2323c2fb7f9114da028d00197897366f0959ccbb1e83fb98409245e4fc27f",
+    "40-stopped/managed.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "40-stopped/preferences-copy.log": "ec90cbcd8e54895c8e19dfa66fd3925ecf8a673291d68e0b44ea632dc3a02789",
+    "40-stopped/snapshot.sqlite": "01c6687fc512fb38ce1d543d1f0c2ef475de6edd8c35f8db3a329cf7475c48e6",
+    "40-stopped/storage.json": "2daa798ba250caa5264329c036ef8eda97a5683362867d6646e1543454ba2a0a",
+    "41-cold-start-state-observations.json": "28e9c53008d917964d268b5818ae2c4965c6e27ec3c33c1048181127a967d276",
+    "42-cold-library/Documents/Fixtures/resnet-cvpr2016.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "42-cold-library/Documents/fbooks.sqlite": "f08f450d50944f8ef9f1c75713e629ce671849c60ecbff3dfe7703f5fc51c010",
+    "42-cold-library/documents-copy.log": "5d623a48cbcc08025445167db1eab0fec6a5342d0285f3193c3486509c81cac9",
+    "42-cold-library/managed-copy.log": "a41b7cac222e077ed194a5f377ef4c38b49f21c08dcaa77c29b9a90ce26cd770",
+    "42-cold-library/managed.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "42-cold-library/preferences-copy.log": "ec90cbcd8e54895c8e19dfa66fd3925ecf8a673291d68e0b44ea632dc3a02789",
+    "42-cold-library/snapshot.sqlite": "01c6687fc512fb38ce1d543d1f0c2ef475de6edd8c35f8db3a329cf7475c48e6",
+    "42-cold-library/storage.json": "2daa798ba250caa5264329c036ef8eda97a5683362867d6646e1543454ba2a0a",
+    "43-cold-storage-contract.json": "d640064eb0ae17559af70b4988b093121df391767019c6fdb854d3cfc445854b",
+    "44-cold-card-nodes.json": "fb1477244063edff9a9068913026a83badcc944f81bdeb5c54f50515c91b7347",
+    "44-cold-card.xml": "3f68716db39d2ec5285db9922bab814e49f0cd501176ed64b89b51b3b2dff1d6",
+    "44-open-cold-book-before-nodes.json": "fb1477244063edff9a9068913026a83badcc944f81bdeb5c54f50515c91b7347",
+    "44-open-cold-book-before.xml": "3f68716db39d2ec5285db9922bab814e49f0cd501176ed64b89b51b3b2dff1d6",
+    "44-open-cold-book-input.json": "3f21c49da47330b11301de0fe9eb47dd613558e5ff0dee89658583bb5cfc22a4",
+    "45-cold-reader-a-frame.json": "c4cf0f8acfe4a8f2b774326c22e91958bf7d4de5ecde10ed45df6e38e8449bad",
+    "45-cold-reader-a-nodes.json": "a5d8b20028d41333d99b1642fb0d47884b6663417e47a0b64133257535190e00",
+    "45-cold-reader-a.png": "b00e8cd6857e1dc4eb50bc20587b11cc98f4e5853bf6b0172cd6a315b6997cc3",
+    "45-cold-reader-a.webp": "d78fb9c0975a894ad0fe18c6b64e38a88a6f582abccd4383338755d0ea2d0cd0",
+    "45-cold-reader-a.xml": "bfb800f58bd62e71869bbbc64a5a1b68120e8ab174056c8b4b675c54fddefbdd",
+    "46-cold-reader-b-frame.json": "09abc915773e0b40ada8e6a8ed84c228e221cf6a6d824c5a7a124955efbe6cab",
+    "46-cold-reader-b-nodes.json": "7703be110a46b8a78fa9352e95d632a9081d3bfea309a93c6660327b3b922477",
+    "46-cold-reader-b.png": "b00e8cd6857e1dc4eb50bc20587b11cc98f4e5853bf6b0172cd6a315b6997cc3",
+    "46-cold-reader-b.webp": "d78fb9c0975a894ad0fe18c6b64e38a88a6f582abccd4383338755d0ea2d0cd0",
+    "46-cold-reader-b.xml": "85d4aaae9a4e831afdac917f951bf3846ced65ca6cf09997b46512a55e2acb55",
+    "47-cold-reader-contract.json": "3fb6cbaf1884fa6fba776ed34917a44c6da877224140f18d0f27416e14c6b0c5",
+    "48-close-assistance-before-nodes.json": "778922488c42db3689ba0f5c0bf670ba13b2406d48baddef695f73c14560dd4c",
+    "48-close-assistance-before.xml": "1a7a6d9e72ef3426a0f589199ccd8e228e021e6aecc5f1ea52aaf18079c5d50f",
+    "48-close-assistance-input.json": "9d827d2404e0c8705651704369bb830dbf23e83d60ec56b7c1913a170c809917",
+    "48-cold-assistance-nodes.json": "778922488c42db3689ba0f5c0bf670ba13b2406d48baddef695f73c14560dd4c",
+    "48-cold-assistance.xml": "1a7a6d9e72ef3426a0f589199ccd8e228e021e6aecc5f1ea52aaf18079c5d50f",
+    "48-cold-menu-nodes.json": "040bd4c970eef68df70a08f8e3d46f7dc824da24eb7b6045598ad6e80ec4e15e",
+    "48-cold-menu.xml": "b903473f017c13473ed0b106b7a3c203b4acfb7bf44036c79afe77d87da833ba",
+    "49-final/Documents/Fixtures/resnet-cvpr2016.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "49-final/Documents/fbooks.sqlite": "5a154db6d8e34a1adab31cc3e7b5512b6d60d445915d7f51b0bad898fd50e4a1",
+    "49-final/documents-copy.log": "77ee26db7b550fc6c20133a65c1b6b3de15474ea24535aba53203d4dfbd91470",
+    "49-final/managed-copy.log": "cd7e4d56c7438c5774ba7db77edf3bc606b1f0643a676fea5038e2a148278980",
+    "49-final/managed.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "49-final/preferences-copy.log": "ec90cbcd8e54895c8e19dfa66fd3925ecf8a673291d68e0b44ea632dc3a02789",
+    "49-final/snapshot.sqlite": "61ea8bc90a34c3e3b01a63eb1084d30d7c39921019c8eaecfbaad45d272e5f07",
+    "49-final/storage.json": "5a044442d725e36e9ed076d4e4b5da7b87737f3ace36d1a27219d80258f4ec5b",
+    "50-uninstall.json": "afb5f148fe5cc2c78859a06a87a3ba312f1b0abe24bacffd8c3ff432bd3e655a",
+    "50-uninstall.log": "fe6392f93e98560a3e83a03b44597798c92392632a5cbc5f2fc937904c141929",
+    "51-apps-after.json": "14aa92c12c4022bba030538d8904820a717db2772442b5d33a8ad53bb0ecf5fe",
+    "51-apps-after.log": "21100556d7eca0e4c667ff94c54ab6f1061654e1d86a1561d6aa2fd8a9f42b4c",
+    "52-cleanup-before-driver-stop.json": "b35ec8c7408a86249cffab45c1f20548b57163aa2c187977e03fe01e7525fe26",
+    "52-cleanup.json": "02a8606d7558861e134e6e41b685b0e22453e4b4984781eb54623393293799fd",
+    "53-raw-crop-contract.json": "5b5886b701914806c7f52fc7544aff5f2cb12cf1daa8bf2f9cd86e6e944c4fae",
+    "__pycache__/guards.cpython-312.pyc": "0322b6e4acbf2b1506e790da9f85df40646d1ad095281bf719b436ec51618cad",
+    "__pycache__/native.cpython-312.pyc": "24b429bbe4db7da17216134d00748ed6c45e0fa21a902949053d265a938111b4",
+    "apps.json": "a097643705ea8b21ebc39e93b8a3e0680ca01dffed8fd8d06ddfad4da10a8431",
+    "apps.log": "bbcb748f43ac6156d653924e8132650f6b2ca0d9f9b9d6b384fadfa84e50861c",
+    "archive.py": "359f3b31e3ada199424553d1b730dbb5b64edf72da1a9d8289444c3b5404178c",
+    "background-failure.json": "7d351c4fdb7176b3210b2a16de87c49f8b0932d058873b534ef94d4f272be9e9",
+    "background-state-failure.json": "8e18ad53e9eb9c6eac697f1c3f0afc0afb9f097bc766a6c64e2d220106353097",
+    "cleanup.log": "48b435948bf5f8504cdcaf71cc31287e9b6a0be92a152730f166ff3a2ad96c8f",
+    "cleanup.py": "2907200cc525d83488cdf28419b8b99277e168b3acbc4e12d4b7220a41b8042a",
+    "cold-start.log": "ddcd6094646af36baac5b96e5ac7147d2d6963e20ac26091e32c4d2f4f978eb1",
+    "cold-start.py": "8407603f2aee6c3bcb7de89d7685cad757b8a7d5dcbc10f89a5a33ad60552148",
+    "driver-settings-before.json": "dc22c7fd9bca612d1b001dea58936e44dfc7d8d16b1a66dc1fde684adf5db8e6",
+    "final-storage.log": "c8a2cb93c8d310469b2a259d90dcde877d8a9f8c4d46a709e63a5fa533729b09",
+    "guards.py": "4f593460e3607b64fd5087679ad9cbbf009208b7f06066473a91e5af729e15d4",
+    "last-error.json": "ad101f43630cf508b284b2ef85ab978cda77f31fbd971bc3000bbe7917983ede",
+    "lock.json": "18723e0fc801d461c37d11c59774c598402ad88bd42dabb0cda0d097014836f7",
+    "lock.log": "f81fdcea36aa7107c2899cedb71baae44c26f4f65fd3a775a85005cdada05fec",
+    "native.py": "645a3dcf22499dae0fbcb8c182a3d0d42ab2279ccd3656f87914a9e295f1e84b",
+    "related-tests.log": "fd23fddcf35490ab6865ca7667084616a53f0495c93b423928e5310c46f1016c",
+    "run-background-settled.log": "743270ca87240cf0db9467ee492d4a87c4bc68ede7cd936028851449398cc45d",
+    "run-background-settled.py": "9ef443ee1ee414278af1199e4ef8c6418dd96ddc493a7b9945a1229238cd3522",
+    "run-background-state.log": "74cdc43716bdf420c567f57c993ab2c6e27c1cf51e31de82761de9b81c6c81ca",
+    "run-background-state.py": "9407289a7c84e7b8aa5fddc032b67c3ff29b262fd8319456dfa2e06d1f38c03b",
+    "run-background.log": "30a7cbc73d2949e1f0c963d60aa0bdad782db46d6003cec0a7170dca1386640b",
+    "run-background.py": "baed834e6da81800bb804354e02433d5bf7960ff4f5cfbca56a32fe740cef2f0",
+    "run-restart-stop.log": "9fadab71a1ed41afb092ba6a55cb472c1f9e030ba02a7624ef23b9541cba8c56",
+    "run-restart-stop.py": "6160b3db8dfe71ab466efb01e1850c26ca4f5f0e5ee017cefd25e32d0e0d11af",
+    "session-response.json": "79a86f7500aee0bad2b1ff969caa244ddb62acfccebfc288ff4e36413da1a587",
+    "session.json": "79aca362ff09e2d6f89c7b66977c1596e45ff8543f2ecdbad7a2eb6d2d8e4341",
+    "session.log": "b1cd62edc4aadd4023be109d5e441275f0880d3edc13b4603abe23982dfbf5c3",
+    "start-session.py": "dc000579176a31202e9dcc349b48ffd2a56da447c991abb28523891221ed4924",
+    "start-wda.py": "b3f975f8dd7aa786b27685da6167cef1232b972248f2820825b73223fee82984",
+    "storage.py": "c79c748094c9dd6506322b3d2daf29d3d50932b0feae51053c2add9234c8f6f8",
+    "usb-process.json": "7ae69d69a8691a2612c2da9c245c9f2ce1a60a532a35a69e64fa3fe733b08b3a",
+    "usb.cjs": "91cd1b45c74affc55ad3e1279faf7e830f2615ddd28a3c43196625ca3289bcff",
+    "verify-cold-reader.log": "7212a42e87e342025f455ef72b9dae66075e7348a1da9053936b03ecc04065aa",
+    "verify-cold-reader.py": "3c0b0905244a437c7b1c647c853c09758cf9a6a43e2e8786e0464664bbcbb591",
+    "wda-command.json": "b9d9a6232abee4cdf6f7d004bad41f498284cc4bd95d9a25cfe055f4d2a13464",
+    "wda-exit.json": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91",
+    "wda-process.json": "6f31f3e336bc6fbaaef1fbd52cfd6966b1cc6ec0b5e3e611dc24b9fffa62fc97",
+    "wda.log": "2afa26562eb036f3e1a099061f09e86511c09f71a55f0bbdb16c6d4d1645277a"
+  }
+}

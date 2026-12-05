@@ -1,0 +1,1100 @@
+{
+  "date": "2026-12-01",
+  "status": "native_loss_reproduced_and_orphan_semantics_delta_captured",
+  "scope": "正式main原样转发语义观察器；无产品/SDK修改的PID1946复现，关闭输入守卫失败、未发点击。",
+  "evidenceRoot": "/private/tmp/fbooks-mp3-semantics-delta-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "pid": 1946,
+    "XRNotUsed": true
+  },
+  "packageMode": "Release",
+  "forwarding": {
+    "parameterCount": 43,
+    "allForwardedExactlyOnce": true,
+    "preservesFromFirstBatch": true,
+    "budget": 10000,
+    "sdkMutation": false,
+    "observerSHA256": "3d6c65701f4ebd84618447181b86b897c0fc2d4f9f3211d8d5cb813960845c8d"
+  },
+  "observations": {
+    "semanticBatchTotal": 142,
+    "dropped": 0,
+    "semanticsEnabled": [
+      true,
+      true
+    ],
+    "criticalBatches": [
+      {
+        "index": 112,
+        "epochUs": 1796131585639613,
+        "nodes": [
+          {
+            "id": 1,
+            "flags": [
+              "isFocusable"
+            ],
+            "label": "01-physical-audio\n已暂停 · 0:00:04",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ],
+            "traversal": [
+              69,
+              58,
+              59,
+              60,
+              61
+            ],
+            "hitTest": [
+              61,
+              60,
+              59,
+              58,
+              69
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 69,
+            "flags": [],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 70,
+            "flags": [],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          }
+        ]
+      },
+      {
+        "index": 113,
+        "epochUs": 1796131585657589,
+        "nodes": [
+          {
+            "id": 1,
+            "flags": [
+              "isFocusable"
+            ],
+            "label": "01-physical-audio\n已暂停 · 0:00:04",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ],
+            "traversal": [
+              69,
+              58,
+              59,
+              60,
+              95,
+              61
+            ],
+            "hitTest": [
+              61,
+              60,
+              59,
+              58,
+              95,
+              70,
+              69
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 69,
+            "flags": [],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ],
+            "traversal": [
+              71
+            ],
+            "hitTest": [
+              71
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 95,
+            "flags": [
+              "isLiveRegion"
+            ],
+            "label": "无法添加出版物：(-11849) Operation Stopped",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              390.0,
+              47.57834659613434
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 71,
+            "flags": [
+              "scopesRoute"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              16.726784420907507,
+              844.0
+            ],
+            "traversal": [
+              91,
+              72,
+              73
+            ],
+            "hitTest": [
+              91,
+              73,
+              72
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 72,
+            "flags": [],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              16.726784420907507,
+              4.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 73,
+            "flags": [],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              16.726784420907507,
+              729.0
+            ],
+            "traversal": [
+              90
+            ],
+            "hitTest": [
+              90
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 91,
+            "flags": [
+              "isButton",
+              "hasEnabledState",
+              "isEnabled",
+              "isFocusable"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              4.7267844209075065,
+              48.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 90,
+            "flags": [
+              "hasImplicitScrolling"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              16.726784420907507,
+              729.0
+            ],
+            "traversal": [
+              74,
+              75,
+              77,
+              78,
+              79,
+              80,
+              81,
+              83,
+              88
+            ],
+            "hitTest": [
+              88,
+              83,
+              81,
+              80,
+              79,
+              78,
+              77,
+              75,
+              74
+            ],
+            "traversalParent": -1,
+            "scroll": 0.0
+          },
+          {
+            "id": 74,
+            "flags": [
+              "isHidden"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              12.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 75,
+            "flags": [
+              "isHidden"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              48.0
+            ],
+            "traversal": [
+              76
+            ],
+            "hitTest": [
+              76
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 77,
+            "flags": [
+              "isHidden"
+            ],
+            "label": "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              40.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 78,
+            "flags": [
+              "isHidden"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              16.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 79,
+            "flags": [
+              "isHidden"
+            ],
+            "label": "01-physical-audio",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              20.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 80,
+            "flags": [
+              "isHidden"
+            ],
+            "label": "0:00:04 / 0:00:24",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              20.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 81,
+            "flags": [
+              "isHidden"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              48.0
+            ],
+            "traversal": [
+              82,
+              70
+            ],
+            "hitTest": [
+              82
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 83,
+            "flags": [
+              "isButton",
+              "isHidden",
+              "isFocusable",
+              "hasExpandedState"
+            ],
+            "label": "1.0×",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              56.0
+            ],
+            "traversal": [
+              84,
+              85,
+              86
+            ],
+            "hitTest": [
+              86,
+              85,
+              84
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 88,
+            "flags": [
+              "isSelected",
+              "isButton",
+              "hasEnabledState",
+              "isEnabled",
+              "isHidden",
+              "isFocusable",
+              "hasSelectedState"
+            ],
+            "label": "01-physical-audio",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              56.0
+            ],
+            "traversal": [
+              89
+            ],
+            "hitTest": [
+              89
+            ],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 76,
+            "flags": [
+              "isButton",
+              "hasEnabledState",
+              "isEnabled",
+              "isHidden",
+              "isFocusable"
+            ],
+            "label": "导入音频文件",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              350.0,
+              48.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 82,
+            "flags": [
+              "hasEnabledState",
+              "isEnabled",
+              "isHidden",
+              "isFocusable",
+              "isSlider"
+            ],
+            "label": "",
+            "value": "18%",
+            "rect": [
+              55.43117509986685,
+              0.0,
+              48.0,
+              48.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 84,
+            "flags": [
+              "isButton",
+              "hasEnabledState",
+              "isHidden"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              48.0,
+              48.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 85,
+            "flags": [
+              "isButton",
+              "hasEnabledState",
+              "isEnabled",
+              "isHidden",
+              "isFocusable"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              56.0,
+              56.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 86,
+            "flags": [
+              "isButton",
+              "hasEnabledState",
+              "isHidden"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              48.0,
+              48.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          },
+          {
+            "id": 89,
+            "flags": [
+              "isButton",
+              "hasEnabledState",
+              "isEnabled",
+              "isHidden",
+              "isFocusable",
+              "hasExpandedState"
+            ],
+            "label": "",
+            "value": "",
+            "rect": [
+              0.0,
+              0.0,
+              48.0,
+              48.0
+            ],
+            "traversal": [],
+            "hitTest": [],
+            "traversalParent": -1,
+            "scroll": null
+          }
+        ]
+      }
+    ],
+    "reachabilityAnomalies": [
+      {
+        "batch": 113,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 114,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 115,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 116,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 117,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 118,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 119,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 120,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 121,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 122,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 123,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 124,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 125,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 126,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 127,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 128,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": [
+          {
+            "parent": 81,
+            "child": 70,
+            "everPublished": true
+          }
+        ]
+      },
+      {
+        "batch": 129,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 130,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 131,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 132,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 133,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 134,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 135,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 136,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 137,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 138,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 139,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 140,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 141,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      },
+      {
+        "batch": 142,
+        "missingReachable": [
+          70
+        ],
+        "missingReferences": []
+      }
+    ],
+    "first112": "节点70被发布但未被根树引用；该批结束的遍历回收模型会删除它",
+    "next113": "父81的traversal和父1的hitTest引用70，当前批未包含70；直到失败快照仍未重发",
+    "native": "首次播放器21有标签节点，重开后仅App根；UIKit末端FlutterSemanticsObject零尺寸无子",
+    "savedPositionMs": 4411
+  },
+  "sourceAnalysis": {
+    "sdkFrameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+    "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+    "archived": "/private/tmp/fbooks-mp3-semantics-delta-ios-physical-20261201/engine-source",
+    "pruning": "accessibility_bridge.mm UpdateSemantics结束按root.children遍历并删除不可达对象",
+    "missingReference": "GetOrCreateObject对缺失uid使用updates[uid]，缺失条目默认SemanticsNode.id=0；随后按node.id取对象存在覆盖根的风险",
+    "qualification": "根变空与源码风险及异常增量吻合；没有直接观测engine内部map或UIKit对象uid，不把Python遍历模型当完整engine执行证明；unordered_map插入顺序/rehash未直接测量"
+  },
+  "contracts": {
+    "failureReproduced": true,
+    "pid": 1946,
+    "firstCapturedNativeLoss": "07-reopened-player",
+    "failureStep": "close-reopened input guard; close not sent",
+    "flutterObservations": [
+      {
+        "phase": "00-empty",
+        "flutterNodes": 22,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 591
+      },
+      {
+        "phase": "03-player",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1187
+      },
+      {
+        "phase": "04-paused",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1805
+      },
+      {
+        "phase": "05-closed",
+        "flutterNodes": 29,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1165
+      },
+      {
+        "phase": "06-rejected",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1388
+      },
+      {
+        "phase": "07-reopened",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1068
+      },
+      {
+        "phase": "failure-flutter",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1150
+      },
+      {
+        "phase": "failure-uikit",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 697
+      },
+      {
+        "phase": "12-failure-final",
+        "flutterNodes": 30,
+        "bothSemanticsEnabled": true,
+        "completeChildReferences": true,
+        "snapshotDurationMicros": 1028
+      }
+    ],
+    "nativeObservations": [
+      {
+        "phase": "03-initial-player",
+        "labelledNodes": 21
+      },
+      {
+        "phase": "04-paused-after-advance",
+        "labelledNodes": 21
+      },
+      {
+        "phase": "05-closed-stable",
+        "labelledNodes": 20
+      },
+      {
+        "phase": "06-damaged-rejected",
+        "labelledNodes": 21
+      },
+      {
+        "phase": "07-reopened-player",
+        "labelledNodes": 1
+      },
+      {
+        "phase": "failure-native-before-probe",
+        "labelledNodes": 1
+      },
+      {
+        "phase": "failure-native-after-uikit",
+        "labelledNodes": 1
+      },
+      {
+        "phase": "12-failure-final-native",
+        "labelledNodes": 1
+      }
+    ],
+    "uikitObjectCount": 3,
+    "uikitTerminalZeroSize": true,
+    "uikitReadDidNotRestoreNativeControls": true,
+    "audioPausedPositionMs": 4411,
+    "durationMs": 24032,
+    "data": {
+      "all12TablesExactAcrossFailure": true,
+      "comparedStages": [
+        "05-closed-stable",
+        "06-damaged-rejected",
+        "07-reopened-player",
+        "failure-native-before-probe",
+        "failure-native-after-uikit",
+        "12-failure-final-native"
+      ],
+      "positionMs": 4411,
+      "locator": {
+        "publication_id": "0dc2c148-dfe4-474b-a3d4-f54b5b4c9fdb",
+        "locator_type": "audio-clock",
+        "locator_value": "{\"track\":\"0dc2c148-dfe4-474b-a3d4-f54b5b4c9fdb:primary-audio\",\"revision\":\"7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765\",\"positionMs\":4411}",
+        "progression": 0.18354693741677763,
+        "updated_at": 1796131516
+      }
+    },
+    "originalSourceFilesExact": true,
+    "managedSHA256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765",
+    "noFrameworkErrorsInArchivedLog": true,
+    "boundary": "Existing Flutter graph retained and child IDs complete; missing UIKit before XCTest, but publishing deltas/engine bridge cause still unknown"
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 67201,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 67186,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "本轮主动SIGINT结束XCTest"
+  },
+  "documentationAndSkillAssessment": "已有lessons覆盖增量/当前图的证据区别，无需重复规则或新增技能。",
+  "adaptiveFixFollowUp": {
+    "report": "audio-mp3-adaptive-ios-physical-20261201.json",
+    "baseline": "PID1946同流程增量复现，孤立70随后引用但未重发",
+    "candidate": "仅iOS音频进度条adaptive，同真实流程通过；原生拖动9441ms和新PID1997冷恢复，原失败保留",
+    "qualification": "未改SDK，不将未直接观测的engine内部执行写成动态证据；其他验收缺口不关闭"
+  }
+}

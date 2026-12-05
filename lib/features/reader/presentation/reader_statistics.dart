@@ -357,26 +357,35 @@ class ReaderTimerButton extends StatelessWidget {
           : Icons.timer_outlined,
       size: 17,
     );
+    final description = '${state._label(context)} $duration';
+    if (compact) {
+      // 描述属于实际可操作按钮，不能合入工具栏父节点。
+      return IconButton(
+        key: const Key('reading-timer-status'),
+        tooltip: description,
+        color: foregroundColor,
+        onPressed: () => state._show(context),
+        icon: icon,
+      );
+    }
     return Tooltip(
-      message: '${state._label(context)} $duration',
-      child: compact
-          ? IconButton(
-              key: const Key('reading-timer-status'),
-              color: foregroundColor,
-              onPressed: () => state._show(context),
-              icon: icon,
-            )
-          : TextButton.icon(
-              key: const Key('reading-timer-status'),
-              style: TextButton.styleFrom(
-                foregroundColor: foregroundColor,
-                minimumSize: const Size(48, 48),
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-              ),
-              onPressed: () => state._show(context),
-              icon: icon,
-              label: Text(duration, style: const TextStyle(fontSize: 12)),
-            ),
+      message: description,
+      excludeFromSemantics: true,
+      child: TextButton.icon(
+        key: const Key('reading-timer-status'),
+        style: TextButton.styleFrom(
+          foregroundColor: foregroundColor,
+          minimumSize: const Size(48, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+        ),
+        onPressed: () => state._show(context),
+        icon: icon,
+        label: Text(
+          duration,
+          semanticsLabel: description,
+          style: const TextStyle(fontSize: 12),
+        ),
+      ),
     );
   }
 }

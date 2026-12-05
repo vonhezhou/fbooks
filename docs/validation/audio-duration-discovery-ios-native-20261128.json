@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-28",
+  "scope": "最新loadAudioDuration的iOS真实后端契约；专用入口直接调用正式inspector和engine，不计正式UI或SQLite续播验收",
+  "status": "passed",
+  "environment": {
+    "device": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "bundle": "com.github.vonhezhou.fbooks.audioDurationAcceptance",
+    "host": "/private/tmp/fbooks-audio-duration-ios-host-20261128",
+    "binaries": [
+      {
+        "path": "Runner",
+        "bytes": 89600,
+        "sha256": "5d709ff868cca7e8cd60a78f7142b08e1043ff7122a4e92456dfda40f15ad808"
+      },
+      {
+        "path": "Runner.debug.dylib",
+        "bytes": 12781856,
+        "sha256": "8cac1ae1be2051b2504e46869f06fd1db1137c0e65b4086eb352ecf83f377479"
+      },
+      {
+        "path": "Frameworks/App.framework/flutter_assets/kernel_blob.bin",
+        "bytes": 79606624,
+        "sha256": "7e7186134aadf214faee31ad553241a23eb4a98172bfb2c68983087fa9f2a0ea"
+      }
+    ]
+  },
+  "plan": "迟到事件、重放、截止和释放由9项直接单测覆盖，不重复平台逐分支；iOS仅验证有效碎片文件、128字节截断文件真实拒绝及同引擎恢复。补充首次引擎非零位置实际播放，不据暂停getter判定。",
+  "contract": {
+    "pid": 95344,
+    "identity": "com.github.vonhezhou.fbooks.audioDurationAcceptance",
+    "passed": true,
+    "coldEngineDurationMs": 12000,
+    "coldEngineLoadMs": 631,
+    "beforePlayMs": 7000,
+    "afterPlayMs": 7635,
+    "inspectorDurationMs": 12000,
+    "inspectorExpectedError": "(-11829) Cannot Open",
+    "engineExpectedError": "(-11829) Cannot Open",
+    "recoveredDurationMs": 12000,
+    "fixtureSha256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+    "frameworkErrors": [],
+    "engineErrors": [
+      {
+        "error": "(-11829) Cannot Open",
+        "expected": true
+      }
+    ]
+  },
+  "sourceBoundary": "416项正式产品输入与Android已通过5364项的版本逐字节相同；iOS使用当前正式helper，无产品诊断修改。此次独立入口先调用引擎，再调用inspector。",
+  "cleanup": {
+    "probeUninstalled": true,
+    "originalContainerUnchanged": true,
+    "originalFilesPreserved": 34,
+    "simulatorShutdown": true,
+    "probeArchive": "probe-data.tar"
+  },
+  "limits": [
+    "未作真实声音听辨、物理真机或正式播放器持久化验证",
+    "iOS实际7秒播放通过不能覆盖Android同文件Unseekable失败，处理策略仍待用户选择",
+    "本轮平台得到12秒，Android12.014秒，保留后端差异；不以章节推算时长",
+    "构建提示flutter_tts未来SwiftPM支持要求；当前构建通过，无依赖修改"
+  ],
+  "validation": "独立模拟器包构建及真实契约通过；未改正式产品代码，沿用已通过的分析、104项音频与5364项全量，不重复执行。",
+  "knowledgeReview": "按持续授权同步roadmap与backlog；无新增通用经验或技能需求。",
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-audio-duration-ios-native-20261128",
+    "manifest": [
+      {
+        "file": "build.log",
+        "bytes": 1190,
+        "sha256": "593b44cd44745491075017049f61c78d251ace29045b4efd5ae784f9d92d8e02"
+      },
+      {
+        "file": "cleanup-contract.json",
+        "bytes": 166,
+        "sha256": "0d5ffeff99c3c654591553540d78dd9608e8071b4a1e635625732425725c4cb9"
+      },
+      {
+        "file": "cleanup.py",
+        "bytes": 1711,
+        "sha256": "ca7e58022c9d19f8cfdfe268ebe65bd5b9fc4c1f29f3ff860e9e43a2a2998f63"
+      },
+      {
+        "file": "duration_probe.dart",
+        "bytes": 4097,
+        "sha256": "6fc2e63793dc283ca1a0b4a1d820d26b8fd247dca696dd2a8498fe3319e3c763"
+      },
+      {
+        "file": "launched.json",
+        "bytes": 129,
+        "sha256": "26a1c8e1ea0ccc4e760dcf506b8104805c70b0d123ecc0a8aafb0a1057fb707d"
+      },
+      {
+        "file": "original-after.json",
+        "bytes": 10063,
+        "sha256": "8cda0dd491f9f0e25c38dabfdd0629f652e7b436bf2a7d0a01f50ec244af842f"
+      },
+      {
+        "file": "original-before.json",
+        "bytes": 10063,
+        "sha256": "8cda0dd491f9f0e25c38dabfdd0629f652e7b436bf2a7d0a01f50ec244af842f"
+      },
+      {
+        "file": "probe-data.tar",
+        "bytes": 65024,
+        "sha256": "0bb5ba5d353bee02d6055649ea9b561e244b4512190a341d5fba872bbe19dd0e"
+      },
+      {
+        "file": "product-inputs.json",
+        "bytes": 64896,
+        "sha256": "8f05cd24bc4f4c5319f2a8012eb19eabf27dcaa8bb519a2bdc5fe07186bacfee"
+      },
+      {
+        "file": "pub-get.log",
+        "bytes": 8950,
+        "sha256": "b6695d197890edf3db9b6ea9bca734d510fd6b2281e4abcb43e00a2f25a34ece"
+      },
+      {
+        "file": "report.json",
+        "bytes": 589,
+        "sha256": "0f15106812ce1bf315b2e3868adda330d8e624145c61c0d5d2fa334ce585ae25"
+      },
+      {
+        "file": "run.log",
+        "bytes": 533,
+        "sha256": "a97835dfd87f34b6026ab15cb498cb095e7dbfecaaee37624b69e864fa35f20d"
+      },
+      {
+        "file": "run.py",
+        "bytes": 3109,
+        "sha256": "161536a5fbcf8d1b1627827355fad85ce1c398ba2df2d4aa911cdacc2b2286ec"
+      }
+    ]
+  }
+}

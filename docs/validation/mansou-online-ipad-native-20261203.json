@@ -1,0 +1,708 @@
+{
+  "date": "2026-12-03",
+  "status": "passed-with-retained-observer-failures",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-online-ipad-20261203",
+  "summary": "真实Mansou免认证实例的iPad原生单源范围选择、中文软键盘搜索、在线两章正文、1654章目录与新进程续读通过；服务原有源和任务保持。",
+  "environment": {
+    "device": "全新隔离iPad Pro11-inch(M4)，iOS26.5模拟器，834×1210逻辑尺寸",
+    "entrypoint": "lib/main.dart",
+    "build": "Debug独立bundle",
+    "productInputsMatched": 545,
+    "signedBundleFilesMatched": 213,
+    "package": "复用当前源码精确匹配的OPDS导航修复正式包，更改仅仓库外隔离bundle/扩展身份。",
+    "productCodeModified": false,
+    "repositoryPlatformFilesModified": false
+  },
+  "prerequisites": {
+    "iPhone12": "本轮只读devicectl确认仍passcodeRequired=true；沿用待解锁前置，未启动真机驱动。",
+    "android": "adb连接仍在，沿用既有USB安装许可及重试待答状态，不重试安装。",
+    "XR": "仍排除，不安装驱动或应用。",
+    "server": "健康200，既有非凡看书源仍启用并支持搜索/下载；只使用既有数据。"
+  },
+  "verificationPlan": {
+    "mockAndBaseline": "无产品代码修改；复用产品输入精确相同的5469项全量、64模块和静态检查基线，不重复执行。",
+    "realNative": "只验证本机配置、全局搜索范围中真实勾选唯一既有内部源、一次中文搜索、精确书目、两章正文、目录与新PID恢复。正文使用既有同日/历史真实HTTP内容作对照，不逐分支启动外部服务。",
+    "preservation": "操作前后只读核对320小说源核心、漫画源核心与全部原有下载任务完整JSON；只排除已知动态quality/health字段。",
+    "notVerified": "不做真机、真实声音、物理断网、网络切换、服务器下载创建/取消、源写操作、所有小说源或完整无障碍矩阵。"
+  },
+  "nativeConfiguration": {
+    "localSourceInput": {
+      "endpointReadbackExact": true,
+      "nameReadbackExact": true,
+      "tokenLeftEmptyForExistingNoAuthDeployment": true,
+      "eachTypedOnce": true,
+      "at": 1796288038.806988
+    },
+    "sourceScope": "取消本地书库和服务器全选，实际展开内部源并仅勾选非凡看书，保存后范围1；再选书籍类型。",
+    "persistedScope": "停机plist仅一个内部小说源key，冷进程偏好字节精确；未用SQL或偏好播种代替选择交互。",
+    "serverAuthentication": "现有AUTH_MODE=none部署，API Token留空；不外推认证部署。"
+  },
+  "search": {
+    "query": "斗破苍穹",
+    "keyboardSubmitOnce": true,
+    "selectedSource": "非凡看书",
+    "exactTarget": "斗破苍穹／天蚕土豆",
+    "targetRemoteBookURL": "https://www.feifanks.com/section/80368/",
+    "observations": "原30秒检查要求目标在首屏可见而失败，首屏已有其他真实结果。随后只滚动同一结果列表，原先一次滚动加后续一次滚动找到精确目标，未重发查询。",
+    "persistedBookIdentityVerified": true
+  },
+  "onlineReading": {
+    "firstChapter": {
+      "raw969CharacterPreviewIncludedExactly": true,
+      "UTF8SHA256": "402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e",
+      "comparisonUsesExistingNativeSnapshot": true
+    },
+    "firstReadiness": [
+      {
+        "seconds": 0.12546833300000004,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 0.5640172920000001,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 0.9829049580000001,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 1.4205714170000001,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 1.8608341669999997,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 2.295247292,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 2.734049958,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 3.173106292,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 3.6157069579999996,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 4.0548079999999995,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 4.49336075,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 4.91900875,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 5.34208125,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 5.764663042,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 6.183982833,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 6.774944833,
+        "bodyNodes": 0,
+        "retryVisible": false
+      },
+      {
+        "seconds": 7.134150667,
+        "bodyNodes": 1,
+        "retryVisible": false
+      }
+    ],
+    "secondChapter": {
+      "nativeBodyCharacters": 936,
+      "UTF8SHA256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+      "matchesPreviousRealContractExactly": true,
+      "completeLocator": {
+        "publication_id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":0,\"end\":0}",
+        "progression": 0.0012091898428053204,
+        "updated_at": 1796289028
+      },
+      "nonzeroBookProgression": true,
+      "chapterLocalOffset": 0,
+      "immediateEarlierChapter1SnapshotRetained": true,
+      "chapterSelectionNotRepeated": true
+    },
+    "firstTitle": "第一章陨落的天才",
+    "secondTitle": "第二章斗气大陆",
+    "chapterCount": 1654,
+    "locatorQualification": "全书比例约0.001209，书卡百分数显示0%为取整；第二章章内offset=0，不冒称章内非零偏移。",
+    "reference": "mansou-online-live-contract-20261127.json"
+  },
+  "coldRecovery": {
+    "library": {
+      "oldPID": 70088,
+      "newPID": 74286,
+      "all12TablesExact": true,
+      "preferencesBytesExact": true,
+      "savedScopeContainsOnlyTargetNovelSource": true,
+      "scopeCount": 1,
+      "observations": [
+        {
+          "seconds": 0.4712477919999998,
+          "PID": 74286,
+          "coldCardReady": true
+        }
+      ],
+      "storage": {
+        "quickCheck": "ok",
+        "tables": 12,
+        "sourceCount": 1,
+        "sourceKind": "mansou",
+        "OPDSPrivateURLAndTokenAbsentFromContainer": true,
+        "scannedFiles": 10
+      }
+    },
+    "reader": {
+      "newPID": 74286,
+      "native936CharactersAndSHA256Exact": true,
+      "fullLocatorAndProgressionExact": true,
+      "unchangedOther10Tables": true,
+      "changedTables": [],
+      "bodyReadiness": [
+        {
+          "seconds": 0.12081083399999981,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 0.5400108339999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 0.9937126669999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 1.4097809590000001,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 1.8538906249999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 2.2746015,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 2.7027525,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 3.129316459,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 3.535411667,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 3.9506296250000004,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 4.362216084,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 4.77330025,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 5.187023084,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 5.588225209,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 5.989180292,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 6.392379917,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 6.7968681250000005,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 7.197450709000001,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 7.6032002499999995,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 8.006331459,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 8.411957124999999,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 8.81841225,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 9.230060583999999,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 9.636427124999999,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 10.04707625,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 10.453583917,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 10.864905041999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 11.273564708999999,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 11.684293167,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 12.135646208999999,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 12.576763042,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 13.020954667,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 13.451215709,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 13.869312292,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 14.279065874999999,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 14.692617875,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 15.131078374999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 15.566532374999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 15.999437999999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 16.454157709,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 17.084134499999998,
+          "secondBodyNodes": 0
+        },
+        {
+          "seconds": 17.778691333999998,
+          "secondBodyNodes": 1
+        }
+      ],
+      "storage": {
+        "quickCheck": "ok",
+        "tables": 12,
+        "sourceCount": 1,
+        "sourceKind": "mansou",
+        "OPDSPrivateURLAndTokenAbsentFromContainer": true,
+        "scannedFiles": 10
+      }
+    },
+    "pixels": {
+      "crop": [
+        48,
+        220,
+        1572,
+        1900
+      ],
+      "colorSpace": "sRGB",
+      "hotRGBA_SHA256": "ba169aac8847bc7ce3b4bdf4c51934c7c598e336e4001f405fad18cb1864ef0c",
+      "coldRGBA_SHA256": "ba169aac8847bc7ce3b4bdf4c51934c7c598e336e4001f405fad18cb1864ef0c",
+      "bodyPixelsExact": true
+    },
+    "finalState": "正式关闭冷阅读器后，完整locator/比例保持，其余10表精确；仅正常进度updated_at和新增阅读会话变化，停止后快照精确。"
+  },
+  "serverPreservation": {
+    "all320NovelSourceFieldsExceptQualityHealthExact": true,
+    "comicSourceCoreConfigurationExact": true,
+    "existingComicDownloadTasksFullJSONExact": true,
+    "existingNovelDownloadTasksFullJSONExact": true,
+    "serverTasksCreated": 0,
+    "serverSourcesChanged": 0
+  },
+  "failuresRetained": [
+    {
+      "case": "Mansou browse entry",
+      "classification": "量具入口假设错误",
+      "detail": "误等Mansou出现在浏览页，原5秒失败保留；代码和当前画面确认浏览只列OPDS/Audiobookshelf。改用实际全局搜索范围，不重配来源，失败时未发送搜索。"
+    },
+    {
+      "case": "initial30s target visibility",
+      "classification": "观察条件未覆盖滚动列表",
+      "detail": "目标首屏不可见导致原30秒失败；不当作HTTP超时、空结果或来源故障。后续只滚动已返回列表找到目标，不增加原截止或重发查询。"
+    },
+    {
+      "case": "element click receipt",
+      "classification": "原生输入未完成导航，具体原因未定",
+      "detail": "精确元素click有回执，但画面与树仍为搜索；不推断HTTP详情失败。两次目标几何稳定且可见后只补一次明确坐标点击，成功进入详情。未证明滚动惯性等具体原因。"
+    },
+    {
+      "case": "immediate second-chapter locator",
+      "classification": "即时观察到已有异步状态边界，具体保存时序未插桩",
+      "detail": "第二章936字已显示时即时SQLite仍指首章；未重复选章或补写进度，后续自然读到第二章。新记录updated_at约为选章后7.25秒，不将此当作提交延迟测量。最终正式关闭及新PID12表/偏好/定位/正文精确。"
+    },
+    {
+      "case": "sidebar semantics",
+      "classification": "原生树局部标签缺失，未定因",
+      "detail": "侧栏搜索图标在实际画面存在，但当前树无标签；仅以当前截图定位一次坐标输入。此流程不计完整无障碍通过。"
+    }
+  ],
+  "driverLifecycle": {
+    "source": "复用此前编译通过的脱敏键盘驱动，不重编译或改产品工程；自动截图/录屏未启用，手动截图先本地压缩。",
+    "shutdown": "删除会话后调用驱动既有GET /wda/shutdown，delegate.stopServing终止keepAlive循环，未发送中断信号。",
+    "exitCode": 0,
+    "qualification": "WDA runner正常结束，不把单个驱动常驻测试的完成升级为应用完整XCTest测试套件通过。",
+    "previousFailure": "上轮OPDS的主动中断/结果日志保存失败73保留在原报告，本轮不覆盖或重写历史。"
+  },
+  "images": {
+    "source": "1668×2420 PNG本地原图保留",
+    "preview": "本地sips生成1400px副本，比较JPEG/PNG实际字节后提交较小清晰版本；首章与第二章画面已查看。",
+    "pixelComparison": "原始PNG固定区域[48,220,1572,1900]转sRGB RGBA后精确摘要；排除顶部/底部工具栏，不声称整屏完全相同。"
+  },
+  "cleanup": {
+    "ownPackageUninstalled": true,
+    "ownSimulatorShutdownAndDeleted": true,
+    "ownDataContainerAbsent": true,
+    "ownDriverWrapperAndChildAbsent": true,
+    "ownPort18220Closed": true,
+    "driverNormalShutdownExit": 0,
+    "businessArchiveFiles": 3,
+    "archiveSHA256Verified": true,
+    "current545InputsExactAndSameAs5469Baseline": true,
+    "physicalDevicesOperated": false,
+    "originalUserLibraryAccessed": false,
+    "desktopFocusCommandsSent": false,
+    "desktopForegroundCompared": false
+  },
+  "limits": [
+    "仅这一免认证真实实例、单小说源、受控书目和纵屏iPad模拟器。",
+    "冷续读时网络可用，不称离线阅读或物理断网通过。",
+    "已验证正常关闭后的冷恢复，未验证任意切章瞬间强杀保存边界。",
+    "未在本轮手机/真实平板上重验，C整项及其他环境事项继续保持未完成。"
+  ],
+  "knowledgeReview": "架构补齐当前Mansou从全局搜索范围进入的事实，清单和路线图同步受控在线阅读证据；首屏可见性、输入回执与数据库提交均须分开判断。复用既有驱动正常关闭接口即可，无需新增技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/preflight.json",
+      "bytes": 134,
+      "sha256": "f05b5ddc47b9f654970bcca254b09d3f6797bad8a662e3ab6d1db281db90ee67"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/backend-requests.json",
+      "bytes": 538,
+      "sha256": "1b7456b770c8bb0db5dfc9f0adaf9bb34c70f60c48383cc3a621fd6059332b69"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/product-inputs.json",
+      "bytes": 68805,
+      "sha256": "77b9c56e182440df93900ebdeac51673fd97e97dabb5f7e6966a1faaa2ef4934"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/app-manifest.json",
+      "bytes": 31190,
+      "sha256": "b88b15379e5b2e9fa06d11a976072bdd839382fd4e91e4ba230fbb7948de0b62"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/12-input-contract.json",
+      "bytes": 157,
+      "sha256": "575c965e53ed12a17f4e3415b32fb4e7aa4436f487899cc810a9962f0c99101c"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/19-navigation-entry-correction.json",
+      "bytes": 217,
+      "sha256": "61416211cb73ac980504a4567b9e068c09f25e0ac4f5b68ace9418c3a1ad9908"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/19-source-browse-row-failure.json",
+      "bytes": 997,
+      "sha256": "c042739e66b8261c4ecd26c5ee1827d68f101cbbe3f2b50637032940866f22dd"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/23-global-search-visual-input.json",
+      "bytes": 112,
+      "sha256": "d5f739241b01d01626e65a4479db9466645f88553cc0414d39b27adefb5a8880"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/40-search-input.json",
+      "bytes": 267,
+      "sha256": "1fb612ee6b000aea74fe4d44067fcba8bfdeae3e06b36e7588d574e5107aaa0c"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/41-search-failure.json",
+      "bytes": 5825,
+      "sha256": "2de6bcb4cb055c72798568da845df1e30d0cc56710ffa1a8c136f19b79063130"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/45-scroll-observations.json",
+      "bytes": 462,
+      "sha256": "6d85c553cd73c5ce3e68a47c1958cbb820de0d29a853750a3b33c656966cba9d"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/45-target-found.json",
+      "bytes": 677,
+      "sha256": "a41a303bc3188fef240ee0b4dde83075bae0a7525944bb32a1cf436c93a91f7a"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/46-open-target-input.json",
+      "bytes": 418,
+      "sha256": "2bc35d4d2822eab85735394c34a158fd5ec56a766682f2f3029db0be282c5d09"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/51-settled-target-input.json",
+      "bytes": 275,
+      "sha256": "277ea2642394b549241b690508e78bb7a7b5b9dfcff165c6b3a572a66ebcb96b"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/52-details-contract.json",
+      "bytes": 191,
+      "sha256": "f3f1cf3084a63c99d3acdbc7534d7ff3200e182308c404412fdde03201f3167b"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/55-first-chapter-contract.json",
+      "bytes": 2216,
+      "sha256": "0b9be2ec9581cd99017f393de252bca7fb8e9e61a837a54197250bc1d0e9efe4"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/55b-first-raw-preview-contract.json",
+      "bytes": 183,
+      "sha256": "4b57b66e5cedd9bade95d3bbcbf909500bc9fe87c2bc4618dac5ef768ef32b5b"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/62-immediate-progress-failure.json",
+      "bytes": 136,
+      "sha256": "b93e5a656c6f88c93f8d805426270124e64300ad510e29042034a46e85e8466e"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/62-second-chapter-contract.json",
+      "bytes": 788,
+      "sha256": "5e36db6fcaf64241133229bd828fe5a54c07050a481b159bd65ef0acff5fa21e"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/68-cold-storage-contract.json",
+      "bytes": 483,
+      "sha256": "ec39775a93e30dad683e6e0a157b345e3d211af86fe4bd6ff74373c1382fc5b2"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/73-cold-reader-contract.json",
+      "bytes": 3466,
+      "sha256": "80b71703955b611940c455c4b241b481e7d755f304002789ee09e8cd790835e1"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/74-body-pixel-contract.json",
+      "bytes": 283,
+      "sha256": "55eccaf8da6d50a8af7ca979344ed2bc5014a69d862f6ff7adf4e81342628ac8"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/83-server-preservation.json",
+      "bytes": 264,
+      "sha256": "1389329d9c786ef43d9d62840d7bea6809d1c6a0672cf522152134927e5fce7f"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/passed.json",
+      "bytes": 680,
+      "sha256": "742856e44b02a764620e0fc54d8eaf070bd8868eb1d96d06408a24bf1291f7ac"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/cleanup.json",
+      "bytes": 483,
+      "sha256": "e52bda73663e1347a362009a2eb7e81c94b62ec373358f9ade4de7e4fc7e1095"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/archive-manifest.json",
+      "bytes": 377,
+      "sha256": "faad73febf3200b9ce8aa08fa38f461f27d6830388f1f6a00192de633815c367"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/driver-config.json",
+      "bytes": 125,
+      "sha256": "2c006c712a1ca6d16cabcd5997006e247147501259b530f051ffaf7c8d1d2977"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/driver-command.json",
+      "bytes": 276,
+      "sha256": "ea89c9eabbf863dd74b777af21ec5f9472622b1c9f55121ef48cb85e98929230"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/driver-shutdown-request.json",
+      "bytes": 113,
+      "sha256": "41af6e4dad5206acf536222b4c2b72febea1688a4fb8e5609384d2c4924e8dd7"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/driver-exit.json",
+      "bytes": 15,
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/56-first-reader-frame.json",
+      "bytes": 762,
+      "sha256": "18d1d2d21a27b30278958b735ceb34a45d6ebe06cc6b6d02a0ddc02761f2705d"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/63-second-reader-frame.json",
+      "bytes": 1001,
+      "sha256": "66183fd4d9cd209df14baea24f50d7dfa6bfa48ec515b1344054a7261b19b5bf"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/74-cold-reader-frame.json",
+      "bytes": 759,
+      "sha256": "c63a958bc97058d7231d3816d153601a682b3208cbe4c23c14f182a35bc00e06"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/setup.py",
+      "bytes": 2087,
+      "sha256": "67e63492624ebab6a1ddfbea20551931d45e57b63f4c71a99adf49681c1814f2"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/backend.py",
+      "bytes": 1843,
+      "sha256": "88b8691393d09a720ff428f663bd8474b72f115e366189ce1b97e46fceaf7be6"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/configure.py",
+      "bytes": 2202,
+      "sha256": "12532ebf76ae6acf9bf7bfcf1af9a198e04cc4bc490321cb11310abc889e1196"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/search-one-source.py",
+      "bytes": 2300,
+      "sha256": "83875d311501a96c30b5d8d6f26f7bd2e06f793eb730ea9f4b2f18798b128994"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/find-controlled-book.py",
+      "bytes": 2349,
+      "sha256": "21f066df0ecb2e3774b6c857b443034c8065624269e07d3cce0aec70a24e8b55"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/open-settled-target.py",
+      "bytes": 1860,
+      "sha256": "55edf2c0a0c74f5e0decd9ec47acbd3289da15d906705f2269d81bc75390a5b0"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/read-first.py",
+      "bytes": 2292,
+      "sha256": "fa7b395b8a35f25040a38c36645d69a04bf24c62b76bd9ac192f31cf8d676277"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/read-second.py",
+      "bytes": 2210,
+      "sha256": "aae0d7861f7944820b231bd8e06f15751abe8f9e33f4f7f1e6ffa67ce8b1c239"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/cold-start.py",
+      "bytes": 2594,
+      "sha256": "bbba9a08669a95079354a06de985f87566e058c91e266a48cd67723bb26b26e2"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/cold-reader.py",
+      "bytes": 2808,
+      "sha256": "d8196d36206aad9f145e74f09baf0f3c89bba321c62b580ba1f332d8865b3ca5"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/finish.py",
+      "bytes": 4773,
+      "sha256": "2325a191c0b2ad076b5ecef4a0e97bfd8c6ad668e2491268656dbd6b212ad1b6"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/cleanup.py",
+      "bytes": 2481,
+      "sha256": "3f12d5dd2894e791885c86570dfdff6007e90b07718c14a2d6a2bde3152b6c44"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/start-driver.py",
+      "bytes": 2246,
+      "sha256": "06da2a8c4da5c99d8c161af2a436994769d6ef4c7d7f16be451ea2cd9665ecc6"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/native.py",
+      "bytes": 3943,
+      "sha256": "c3d61b1366ef3c6a031cb5c2363216f065b0a4b7ce3a96a57012623f37d3b8f3"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-online-ipad-20261203/storage.py",
+      "bytes": 2152,
+      "sha256": "add21542b6333559327eb818d8343b56b782d1c56665297a2b7080a6d90434ed"
+    },
+    {
+      "path": "/private/tmp/fbooks-device-prerequisites-current-20261203/devices.json",
+      "bytes": 32890,
+      "sha256": "25d321f8d2824d35daaa8ec9c3ac75ee66bda1e5056d61b0bbb7a369309fbeff"
+    },
+    {
+      "path": "/private/tmp/fbooks-device-prerequisites-current-20261203/iphone-lock.json",
+      "bytes": 614,
+      "sha256": "2ce580178df3275b4e8a270052c79af2dc6bdbbf82d532f4de3fbb1d472579d3"
+    }
+  ]
+}

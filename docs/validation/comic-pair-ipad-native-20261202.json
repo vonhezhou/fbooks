@@ -1,0 +1,426 @@
+{
+  "date": "2026-12-02",
+  "status": "ipad_simulator_pair_layout_rotation_navigation_and_cold_restore_passed_native_toolbar_geometry_gap_open",
+  "scope": "正式main独立Debug iPad Pro11 M5/iOS26.5模拟器，非真实平板；无产品代码修改。",
+  "evidenceRoot": "/private/tmp/fbooks-comic-pair-ipad-native-20261202",
+  "device": {
+    "udid": "15945846-5EAC-433E-BAC7-BDC929192AFE",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "portrait": [
+      834,
+      1210
+    ],
+    "landscape": [
+      1210,
+      834
+    ]
+  },
+  "verificationPlan": {
+    "unit": "无产品改动，501产品输入与5400项通过基线精确，不新增镜像测试或重复全量",
+    "native": "Files正式多选导入两CBZ、书卡/伴读、标签/旋转/横屏独立前向和右侧联动反向、退出及新PID重建",
+    "notVerified": [
+      "真实iPad/发布/Profile性能/人手旋转",
+      "远程跨章/其他格式/系统边缘/完整pointer-ID轨迹",
+      "自动恢复双书工作区或联动开关",
+      "原生工具栏旧偏移根因与VoiceOver"
+    ]
+  },
+  "layoutAndNavigation": {
+    "portraitViewport": [
+      834,
+      1210
+    ],
+    "landscapeViewport": [
+      1210,
+      834
+    ],
+    "landscapeTwoEqualHeaders": true,
+    "layoutBodyOffsetFromImplementation": 606,
+    "bodyOffsetQualification": "按当前布局宽度公式推算，原生右窗格输入与OS图另证实际分栏；未读取底层render全局rect",
+    "portraitBravoIndependentForward": true,
+    "landscapeAlphaIndependentForwardBravoProgressExact": true,
+    "landscapeRightLinkedReverseBothPage0": true,
+    "portraitTabsAfterRotationPreserved": true,
+    "originalPageDeadlineSeconds": 5,
+    "nativeInputsOnceEach": true
+  },
+  "distinctLocations": [
+    {
+      "title": "ALPHA",
+      "publication_id": "530990dc-4ed1-425f-88a3-f4129a361656",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8255a4f6c4e63213d3483c2cbfe8be21053c21324ccbaba58c94ef50f37f52a8\",\"fingerprint\":\"zip-crc32-v1:3174631948:16870\"}",
+      "progression": 0.4,
+      "updated_at": 1796177880
+    },
+    {
+      "title": "BRAVO",
+      "publication_id": "1b55031a-df49-4bd9-92d7-fb5c91192c0d",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":0,\"chapter\":null,\"revision\":\"f3dc8d8539b4fb14dc3c4adf6e1fc5b8caac0e259316a2aa846b55f76b265792\",\"fingerprint\":\"zip-crc32-v1:28312485:21667\"}",
+      "progression": 0.2,
+      "updated_at": 1796177726
+    }
+  ],
+  "coldRestore": {
+    "oldPID": 19058,
+    "newPID": 24483,
+    "coldLibraryAll12TablesExact": true,
+    "coldRealBookAndCompanionRebuilt": true,
+    "distinctProgressRows": [
+      {
+        "publication_id": "1b55031a-df49-4bd9-92d7-fb5c91192c0d",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":0,\"chapter\":null,\"revision\":\"f3dc8d8539b4fb14dc3c4adf6e1fc5b8caac0e259316a2aa846b55f76b265792\",\"fingerprint\":\"zip-crc32-v1:28312485:21667\"}",
+        "progression": 0.2,
+        "updated_at": 1796177726
+      },
+      {
+        "publication_id": "530990dc-4ed1-425f-88a3-f4129a361656",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8255a4f6c4e63213d3483c2cbfe8be21053c21324ccbaba58c94ef50f37f52a8\",\"fingerprint\":\"zip-crc32-v1:3174631948:16870\"}",
+        "progression": 0.4,
+        "updated_at": 1796177880
+      }
+    ],
+    "coldExactTables": [
+      "stored_publications",
+      "stored_library_sources",
+      "stored_publication_assets",
+      "stored_reading_progresses",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks"
+    ],
+    "oldSessionRowsExact": true,
+    "vmObserverAddressUnavailableWithinOriginal10secs": true,
+    "sameProcessContinuedWithoutRestart": true,
+    "toolbarNativeGeometryGapRetained": true
+  },
+  "nativeGeometry": {
+    "initialAndColdSingleToolbar": {
+      "button": "并排打开另一本书",
+      "nativeRect": [
+        204,
+        72,
+        48,
+        48
+      ],
+      "osIconCenter": [
+        228,
+        64
+      ],
+      "elementClickDidNotNavigateWithin5s": true,
+      "realOSCoordinateTouchOpenedDialog": true,
+      "settingsButtonAligned": true
+    },
+    "afterClosingAlphaAndShowingBravoToolbar": {
+      "nativeRect": [
+        204,
+        40,
+        48,
+        48
+      ],
+      "flutterParentTranslationY": 32,
+      "flutterChildTranslation": [
+        204,
+        8
+      ],
+      "flutterRect": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "flutterRootDPR": 2,
+      "computedLogicalRect": [
+        204,
+        40,
+        48,
+        48
+      ],
+      "nativeElementClickOpenedActualDialog": true,
+      "expectedDialogLabels": [
+        "并排打开另一本书",
+        "搜索书库",
+        "ALPHA"
+      ]
+    },
+    "conclusion": "偏移非恒定；现态Flutter与原生一致不能证明历史增量正确。未定因，不加坐标或重建兜底。",
+    "observationLimit": "23-*语义输出被后续单书采集覆盖，只有25-*及其明确单书阶段有资格；不宣称保留双书Flutter语义原始样本。"
+  },
+  "failuresRetained": [
+    {
+      "case": "Files初始前缀等待",
+      "classification": "量具标签假设",
+      "detail": "实际含ALPHA.cbz；选择前守卫拒绝，按真实标签接续，未重复导入"
+    },
+    {
+      "case": "初始/冷单书伴读原生几何",
+      "classification": "已有路径未定因",
+      "detail": "element click回执成功但无面板；OS真实触摸接续，旧失败不撤销"
+    },
+    {
+      "case": "冷控制台10秒未见VM URL",
+      "classification": "观察入口发现失败",
+      "detail": "同PID继续，经精确包名公开Bonjour及端口/PID核实认证VM；无重启"
+    },
+    {
+      "case": "单书面板标签断言",
+      "classification": "量具标签假设",
+      "detail": "误断言并排阅读/选择；只读原树实际含并排打开另一本书、搜索书库、ALPHA，未重发点击"
+    },
+    {
+      "case": "沙箱本地VM读取",
+      "classification": "环境权限",
+      "detail": "沙箱拒绝localhost后使用获准只读执行，非应用失败"
+    }
+  ],
+  "cleanup": {
+    "orientation": "PORTRAIT",
+    "driverSettingsExact": true,
+    "alignedElementOpenedDialog": true,
+    "productInputsExact": 501,
+    "appTerminated": 24483,
+    "deleteSession": {
+      "value": null,
+      "sessionId": null
+    },
+    "appUninstalled": true,
+    "wdaSIGINT": 18874,
+    "wdaExitCode": 73,
+    "wdaResult": "功能完成后主动SIGINT，TEST EXECUTE INTERRUPTED；不宣称整套XCTest通过",
+    "consoleCLI24474AndApp24483Exited": true,
+    "ownedSimulatorShutdownAndDeleted": true,
+    "originalIPhone17Simulator": "保留原Booted状态，未操作其数据",
+    "finalSimulatorInventoryVerified": true
+  },
+  "productInputs": {
+    "count": 501,
+    "sha256": "3f4973e525fe33112b106b4c163caca7a9cda7a1121eda2763c709a81cddee39",
+    "exactWith5400BaselineAndAfterRun": true
+  },
+  "sourceAndManagedManifest": [
+    {
+      "path": "Documents/Fixtures/ALPHA.cbz",
+      "bytes": 38561,
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "entries": [
+        {
+          "name": "001.png",
+          "crc32": 410987284,
+          "bytes": 15529
+        },
+        {
+          "name": "002.png",
+          "crc32": 3174631948,
+          "bytes": 16870
+        },
+        {
+          "name": "003.png",
+          "crc32": 3657572334,
+          "bytes": 17361
+        },
+        {
+          "name": "004.png",
+          "crc32": 2838230605,
+          "bytes": 13281
+        },
+        {
+          "name": "005.png",
+          "crc32": 2571860667,
+          "bytes": 16988
+        }
+      ]
+    },
+    {
+      "path": "Documents/Fixtures/BRAVO.cbz",
+      "bytes": 67601,
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+      "entries": [
+        {
+          "name": "001.png",
+          "crc32": 28312485,
+          "bytes": 21667
+        },
+        {
+          "name": "002.png",
+          "crc32": 2934892484,
+          "bytes": 22812
+        },
+        {
+          "name": "003.png",
+          "crc32": 2005812454,
+          "bytes": 23334
+        },
+        {
+          "name": "004.png",
+          "crc32": 3537366123,
+          "bytes": 19527
+        },
+        {
+          "name": "005.png",
+          "crc32": 3811273671,
+          "bytes": 23066
+        }
+      ]
+    },
+    {
+      "path": "Library/Application Support/fbooks/library/2674d50b-dfc5-46be-a60a-320715d2b154.cbz",
+      "bytes": 67601,
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+      "entries": [
+        {
+          "name": "001.png",
+          "crc32": 28312485,
+          "bytes": 21667
+        },
+        {
+          "name": "002.png",
+          "crc32": 2934892484,
+          "bytes": 22812
+        },
+        {
+          "name": "003.png",
+          "crc32": 2005812454,
+          "bytes": 23334
+        },
+        {
+          "name": "004.png",
+          "crc32": 3537366123,
+          "bytes": 19527
+        },
+        {
+          "name": "005.png",
+          "crc32": 3811273671,
+          "bytes": 23066
+        }
+      ]
+    },
+    {
+      "path": "Library/Application Support/fbooks/library/82b0e713-f678-4a9e-bc13-1c9dc500bc87.cbz",
+      "bytes": 38561,
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "entries": [
+        {
+          "name": "001.png",
+          "crc32": 410987284,
+          "bytes": 15529
+        },
+        {
+          "name": "002.png",
+          "crc32": 3174631948,
+          "bytes": 16870
+        },
+        {
+          "name": "003.png",
+          "crc32": 3657572334,
+          "bytes": 17361
+        },
+        {
+          "name": "004.png",
+          "crc32": 2838230605,
+          "bytes": 13281
+        },
+        {
+          "name": "005.png",
+          "crc32": 2571860667,
+          "bytes": 16988
+        }
+      ]
+    },
+    {
+      "path": "tmp/ALPHA.cbz",
+      "bytes": 38561,
+      "sha256": "aff63522ff2c1fda655f5829c1c6c69872bf6e3b378b9dcab5318519bd945889",
+      "entries": [
+        {
+          "name": "001.png",
+          "crc32": 410987284,
+          "bytes": 15529
+        },
+        {
+          "name": "002.png",
+          "crc32": 3174631948,
+          "bytes": 16870
+        },
+        {
+          "name": "003.png",
+          "crc32": 3657572334,
+          "bytes": 17361
+        },
+        {
+          "name": "004.png",
+          "crc32": 2838230605,
+          "bytes": 13281
+        },
+        {
+          "name": "005.png",
+          "crc32": 2571860667,
+          "bytes": 16988
+        }
+      ]
+    },
+    {
+      "path": "tmp/BRAVO.cbz",
+      "bytes": 67601,
+      "sha256": "b3470ca0ccf09e707bc585cdd3320c074e36b17e90adb4c2a2e036d3abb07493",
+      "entries": [
+        {
+          "name": "001.png",
+          "crc32": 28312485,
+          "bytes": 21667
+        },
+        {
+          "name": "002.png",
+          "crc32": 2934892484,
+          "bytes": 22812
+        },
+        {
+          "name": "003.png",
+          "crc32": 2005812454,
+          "bytes": 23334
+        },
+        {
+          "name": "004.png",
+          "crc32": 3537366123,
+          "bytes": 19527
+        },
+        {
+          "name": "005.png",
+          "crc32": 3811273671,
+          "bytes": 23066
+        }
+      ]
+    }
+  ],
+  "evidenceFiles": [
+    "13-layout-pair-contract.json",
+    "14-distinct-locations-contract.json",
+    "15-before-cold-library/state.json",
+    "16-cold-readonly/state.json",
+    "19-cold-alpha-tab",
+    "19-cold-bravo-tab",
+    "20-cold-contract.json",
+    "25-single-toolbar",
+    "25-flutter-semantics.json",
+    "25-semantic-geometry-decoded.json",
+    "26-companion-element.json",
+    "26-companion-element-observed/state.json",
+    "27-cleanup.json",
+    "28-final-simulators.json"
+  ],
+  "documentationAssessment": "双书横竖屏/冷恢复与原生几何缺口同步既有架构、路线图、清单；无需新增技能。C保持未完成。",
+  "evidenceHashes": {
+    "13-layout-pair-contract.json": "71cc81d345161b4cfef766f1d583e4d42720fc2f1afb5ca72d16df019ea04d51",
+    "14-distinct-locations-contract.json": "7ef7c49bc28aff6788212720a041f4e3f18458bf367a634144a5a95bcef98b9a",
+    "15-before-cold-library/state.json": "2944ed5d05043a7db8ecc2b9e4064bf2ba6dea1f8f0364e8aefe4710750e3cc3",
+    "16-cold-readonly/state.json": "493b00ea07cc3c7376ff237a64c570799f3fca5332fd3f83736161b57d6bf961",
+    "20-cold-contract.json": "43638534a0626a8ad218fba8497a803adb429eeac82f75b8b560509e81f5e68a",
+    "25-flutter-semantics.json": "57852e1de55cad375be874e7df9f6637ae453b7058c6e7e8dd4f058d1a1229a3",
+    "25-semantic-geometry-decoded.json": "cac81fa6eaefe5b18178594452011990e3846a2346ee6db462a90c24e5e29827",
+    "26-companion-element.json": "67e674cf74b10ef6122f3580317ef5acb32d64b1717759caf542a02f6cb85639",
+    "26-companion-element-observed/state.json": "b797595c9b68089cf432d69578c8771321e402093a96aa1e153ca39f68449005",
+    "27-cleanup.json": "8bed17fe96796145436ac09c60438ffdb64178d77ace975269e52697e2c59406",
+    "28-final-simulators.json": "cd99cab222e1b6170b58cf1a4f3c357b4cba9bfe8b37621c08e3430e44a2f6ae"
+  }
+}

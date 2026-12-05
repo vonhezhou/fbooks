@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-04",
+  "status": "passed_scoped_markdown_physical_acceptance",
+  "device": {
+    "model": "23117RK66C",
+    "Android": 16,
+    "API": 36,
+    "bundle": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "formalMain": true,
+    "debug": true,
+    "XRUsed": false
+  },
+  "evidenceRoot": "/private/tmp/fbooks-directory-android-physical-20261204",
+  "fixEvidenceRoot": "/private/tmp/fbooks-directory-picker-fix-20261204",
+  "installation": {
+    "originalInstallation": {
+      "exitCode": 0,
+      "stdout": "Performing Streamed Install\nSuccess\n",
+      "stderr": "",
+      "startedAt": 1796378808.4894998,
+      "endedAt": 1796378814.3659751,
+      "singleObservedAttempt": true,
+      "ordinaryConfirmations": 1,
+      "observerStoppedReason": null,
+      "securitySettingsChanged": false
+    },
+    "fixInPlaceUpdate": {
+      "exitCode": 0,
+      "stdout": "Performing Streamed Install\nSuccess\n",
+      "stderr": "",
+      "startedAt": 1796379881.0704598,
+      "endedAt": 1796379885.8310678,
+      "singleObservedAttempt": true,
+      "ordinaryConfirmations": 0,
+      "observerStoppedReason": null,
+      "securitySettingsChanged": false
+    },
+    "newAPK_SHA256": "aa5da3da65e298a112d6fa7a68bbecf02a533a289a49c78dd948d0cb5a816aa9",
+    "APKBytes": 133242757,
+    "noUninstallOrClearData": true,
+    "securitySettingsChanged": false
+  },
+  "failureBeforeFix": {
+    "error": "PlatformException(document_folder, Choose an entry document within the selected directory, null, null)",
+    "rootCause": "系统树选择器与OEM入口选择器返回不同authority及document ID编码；现有归属校验正确拒绝",
+    "treeAuthority": "com.android.externalstorage.documents",
+    "entryAuthority": "com.android.fileexplorer.documents",
+    "databaseTablesAfterFailureEmpty": 12,
+    "ownPermissionEvidence": "133-own-uri-permissions.log",
+    "treeGrantConfirmationInputNotCapturedInOriginalAttempt": true
+  },
+  "fix": {
+    "files": [
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/DocumentFolderBridge.kt"
+    ],
+    "behavior": "解析目录Intent的具体处理包，入口Intent沿用该包；添加OPEN_DOCUMENT_TREE可见性声明；结束和取消清除选择器状态",
+    "security": "保留同authority及目录ID子路径校验；不映射OEM绝对路径，不改变默认文件管理器",
+    "scopeLimit": "系统解析器未给出具体包时沿用原默认交接；不宣称所有第三方提供方已兼容"
+  },
+  "passed": {
+    "treeCancelBeforeFix": {
+      "treeCancelledThroughRealSystemBack": true,
+      "all12TablesExact": true,
+      "publicationCount": 0
+    },
+    "actualPickerAfterFix": "com.google.android.documentsui",
+    "importedPublicationCount": 1,
+    "managedIntegrity": {
+      "zipCRC": "ok",
+      "managedSHA256": "12a4e0b3b6c9b477ad202b8955130cb5d957e249a754460dd5b263842d7e659f",
+      "filesExact": {
+        "README.md": {
+          "bytes": 2459,
+          "sha256": "dd4e0b3d7d3ced8255d32ce48974c9b2f292bb3bdc632c36f52982b28e5d23d7"
+        },
+        "second.md": {
+          "bytes": 84,
+          "sha256": "4cb8f527bd190e2768aa302141c243600e29edf99e97f3bb74a1a05a4f87c0b6"
+        },
+        "tile.png": {
+          "bytes": 390,
+          "sha256": "6e55df10681a7071439f9fca49d3df45278828cc01a8ef48cbc282c84949b1ef"
+        }
+      }
+    },
+    "bodyAndImageVisible": {
+      "nativeBody": "154-reader-settled.xml",
+      "optimizedScreenshot": "155-reader.jpg",
+      "image": "蓝色200×120原图实际显示",
+      "compression": {
+        "155-reader.png": {
+          "bytes": 243168,
+          "dimensions": "/private/tmp/fbooks-directory-android-physical-20261204/155-reader.png\n  pixelWidth: 1080\n  pixelHeight: 2400\n"
+        },
+        "155-reader.jpg": {
+          "bytes": 161664,
+          "dimensions": "/private/tmp/fbooks-directory-android-physical-20261204/155-reader.jpg\n  pixelWidth: 630\n  pixelHeight: 1400\n"
+        }
+      }
+    },
+    "secondChapterLink": "156-follow-second-link-input.json",
+    "savedFullProgress": [
+      {
+        "publication_id": "97f1ebf0-27a9-4cb7-b8bc-61c13e0669ee",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"markdown:second.md\",\"version\":1,\"key\":\"markdown:second.md\",\"revision\":\"70-5630bfc7-83723379\",\"start\":0,\"end\":0}",
+        "progression": 1.0,
+        "updated_at": 1796380087
+      }
+    ],
+    "entryCancel": {
+      "status": "passed_with_prior_reading_session_finalization",
+      "exactTables": 11,
+      "exactPublicationAssetsAndFullProgress": true,
+      "priorSessionOnlyChangedFields": [
+        "updated_at",
+        "duration_ms"
+      ],
+      "sessionUpdateTimestampBeforePickerInput": true,
+      "initial12TableAssertionRejected": true,
+      "backNavigatesParentsBeforeExiting": true
+    },
+    "repeatImport": {
+      "all12TablesExact": true,
+      "samePublicationID": true,
+      "sameFullSecondChapterProgress": true,
+      "labels": [
+        "书库",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "SAF Markdown Acceptance\n100%",
+        "书籍操作",
+        "已添加 0 项，1 项已在书库中，0 项不受支持。",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个"
+      ]
+    },
+    "sourceDeletionAndColdRestore": {
+      "sourceRemoved": true,
+      "all12TablesExactBeforeReopen": true,
+      "oldPID": "31232",
+      "newPID": "3280",
+      "secondChapterBodyVisible": true,
+      "fullProgressExact": true
+    },
+    "sourceRemovalOnlyExactOwnedFixture": {
+      "onlyOwnFixtureFiles": [
+        {
+          "file": "README.md",
+          "sha256": "dd4e0b3d7d3ced8255d32ce48974c9b2f292bb3bdc632c36f52982b28e5d23d7"
+        },
+        {
+          "file": "second.md",
+          "sha256": "4cb8f527bd190e2768aa302141c243600e29edf99e97f3bb74a1a05a4f87c0b6"
+        },
+        {
+          "file": "tile.png",
+          "sha256": "6e55df10681a7071439f9fca49d3df45278828cc01a8ef48cbc282c84949b1ef"
+        }
+      ],
+      "directory": "/sdcard/Download/FbooksDocument20261204"
+    },
+    "formalRepair": {
+      "actualSuccessText": "“SAF Markdown Acceptance”已使用所选文件。",
+      "samePublicationID": true,
+      "fullProgressExact": true,
+      "managedFilesExact": 3,
+      "zipCRC": "ok",
+      "changedTables": [
+        "stored_publications",
+        "stored_publication_assets"
+      ],
+      "managedSHA256": "6ffd5ac684f5c8dbc0731ff1781990c9512242776dd5d47b8de5331ab016bda9",
+      "original15sTextGuardFailed": true,
+      "guardExpectedWrongSuccessWording": true,
+      "repairRepeated": false
+    },
+    "repairedSecondChapterVisible": "199-repaired-reader-0.xml"
+  },
+  "verification": {
+    "flutterAnalyze": "No issues found",
+    "targetedTestsPassed": 16,
+    "fullTestsPassed": 5475,
+    "nativeBuild": "build-official.log exit 0",
+    "initialBuildFailure": {
+      "category": "environment",
+      "task": ":app:mergeDebugAssets",
+      "reason": "当前镜像缺少锁定Flutter引擎工件",
+      "resolution": "同版本切官方依赖源，21.4秒构建成功；原build.log保留"
+    },
+    "mockScope": "现有Dart授权读取/取消/失败清理与修复业务回归；不将Mock认作原生路由验证",
+    "realScope": "同一真机选择、取消、资源读取与修复",
+    "noUnrelatedTestExpansion": true
+  },
+  "probeFailuresRetained": [
+    "108即时过渡树未就绪，输入未发",
+    "164前台守卫检查过早，授权输入未发",
+    "首次BACK只导航父目录；随后分步返回才取消",
+    "取消原12表相等断言失败：只有阅读结束updated_at/duration_ms写入，时间早于选择器输入，11表及完整进度保持",
+    "186工具栏已自动隐藏，5秒关闭目标未找到；轻点显示后首次关闭",
+    "196等待错误成功文案导致15秒拒收；原首树已显示已使用所选文件，只读核同次结果，不重修复",
+    "本机Python无PIL，截图前置失败，改已有sips，无新增依赖"
+  ],
+  "audit": {
+    "original420PackageUIDLinesPresent": true,
+    "currentPackageLineCount": 421,
+    "currentProductInputsExact": 548,
+    "fixSnapshotInputsExact": 434,
+    "onlyProductChanges": [
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/DocumentFolderBridge.kt"
+    ],
+    "independentPackageRetainedForRemainingAndroidAcceptance": true
+  },
+  "remaining": [
+    "Android HTML与图片文件夹真机专项",
+    "其他设备/第三方文档提供方/完整无障碍范围",
+    "后续Android专项完成后统一清理自有包、驱动和夹具"
+  ],
+  "documentationAssessment": "同步根因、实际通过边界及待验项；后续HTML验收补充tasks/lessons.md逐次核SAF目录身份经验，无需新增或修改技能",
+  "commitSuggestion": "fix(android): 保持文档目录两阶段使用同一选择器",
+  "followupHTMLAndBoundary": "html-folder-android-physical-20261204.json"
+}

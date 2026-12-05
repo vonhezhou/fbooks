@@ -22,6 +22,7 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
     Future<void>? abortTrigger,
   }) async {
     _logger.info('OPDS download request started.');
+    uri = credentials?.url?.conceal(uri) ?? uri;
     try {
       var requestAbort = abortTrigger ?? this.abortTrigger;
       if (abortTrigger != null && this.abortTrigger != null) {
@@ -30,12 +31,16 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
       var current = uri;
       late http.StreamedResponse response;
       for (var redirects = 0; ; redirects++) {
+        final target = credentials?.url?.reveal(current) ?? current;
         final request = requestAbort == null
-            ? http.Request('GET', current)
-            : http.AbortableRequest('GET', current, abortTrigger: requestAbort);
+            ? http.Request('GET', target)
+            : http.AbortableRequest('GET', target, abortTrigger: requestAbort);
         request.followRedirects = false;
-        if (credentials != null && current.origin == uri.origin) {
-          request.headers['Authorization'] = credentials.authorizationHeader;
+        if (credentials?.hasBasic == true &&
+            current.origin == uri.origin &&
+            (credentials?.url == null ||
+                current.origin == credentials!.url!.origin)) {
+          request.headers['Authorization'] = credentials!.authorizationHeader;
         }
         response = await _client.send(request);
         if (!const {301, 302, 303, 307, 308}.contains(response.statusCode)) {
@@ -53,7 +58,9 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
             uri,
           );
         }
-        current = next.removeFragment();
+        current =
+            credentials?.url?.conceal(next.removeFragment()) ??
+            next.removeFragment();
       }
       if (response.statusCode < 200 || response.statusCode >= 300) {
         await response.stream.listen(null).cancel();
@@ -68,7 +75,23 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
 
       _logger.info('OPDS download request accepted.');
       return RemoteAssetResponse(
-        bytes: response.stream.map(Uint8List.fromList),
+        bytes: response.stream.map(Uint8List.fromList).handleError((
+          Object error,
+          StackTrace stack,
+        ) {
+          if (credentials?.url != null) {
+            Error.throwWithStackTrace(
+              error is http.RequestAbortedException
+                  ? http.RequestAbortedException(uri)
+                  : http.ClientException(
+                      'Authenticated OPDS response stream failed',
+                      uri,
+                    ),
+              stack,
+            );
+          }
+          Error.throwWithStackTrace(error, stack);
+        }),
         fileName: _fileName(response.headers['content-disposition'], current),
         mediaType: response.headers['content-type']?.split(';').first.trim(),
         contentLength: int.tryParse(response.headers['content-length'] ?? ''),
@@ -81,6 +104,21 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
         null,
         stackTrace,
       );
+      if (credentials?.url != null && error is http.RequestAbortedException) {
+        Error.throwWithStackTrace(
+          http.RequestAbortedException(uri),
+          stackTrace,
+        );
+      }
+      if (credentials?.url != null) {
+        Error.throwWithStackTrace(
+          http.ClientException(
+            'Authenticated OPDS download failed (${error.runtimeType})',
+            uri,
+          ),
+          stackTrace,
+        );
+      }
       Error.throwWithStackTrace(error, stackTrace);
     }
   }

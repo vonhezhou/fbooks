@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-02",
+  "status": "leading_mp4_boxes_cannot_bypass_android_start_only_policy",
+  "scope": "修复上一轮Android不可定位M4B能力判定仅检查首盒的覆盖缺口。前置填充/厂商盒后仍识别ftyp、moof与sidx；保留非MP4原定位能力。仅一处产品文件和两项解析回归，不改控制器/UI/保存规则。",
+  "evidenceRoot": "/private/tmp/fbooks-audio-padded-mp4-20261202",
+  "predecessor": "audio-start-only-android-20261202.json",
+  "problem": {
+    "trigger": "合法标准MP4在ftyp前有free、skip、wide或uuid盒。旧代码仅检查offset4是否ftyp而直接返回true，导致无sidx碎片可重新启用跳转。",
+    "classification": "上一轮新增识别策略的覆盖缺口，本轮修复",
+    "red": "red.log：新增前置盒回归Expected false/Actual true，其余6项通过；真实补偿偏移的填充变体也直接复现before=true。"
+  },
+  "change": {
+    "implementation": "复用已有有界盒头读取，扫描顶层盒识别ftyp而不要求它在第一个；独立积累sidx/moof标志，允许索引在前或在后。",
+    "nonMp4": "未遇ftyp的非MP4盒解析失败继续保留旧能力，由原生解码器验证；已确认MP4的损坏盒长度仍抛原FormatException，文件finally关闭。",
+    "memory": "仍跳过载荷、恒定内存，不新增依赖/格式转换/数据库字段或整文件读取。",
+    "inputs": {
+      "baseline": "audio-start-only-android-20261202 / 5412 tests",
+      "count": 501,
+      "onlyChanged": [
+        "lib/data/audio/mp4_audio_chapter_reader.dart"
+      ],
+      "other500InputsExact": true
+    }
+  },
+  "verificationPlan": {
+    "controlled": "真实临时文件覆盖free/skip/wide/uuid/64位前置盒，含索引正例、无索引反例及填充形状头后的MP3；共用章节回归一起运行，无同进程纯规则Mock。",
+    "validFixture": "从现有真实碎片样本生成24字节free前置变体，按规范补偿两条tfra的moof绝对偏移；FFprobe时长及完整音轨PCM对照验证文件有效性，然后同字节执行旧/新Dart能力识别。",
+    "notRepeated": "本轮仅修改本地头部识别，后端接口、控制器和UI均未变；不重复上一轮Media3+SQLite/原生三尺寸/冷恢复矩阵，不能将FFmpeg校验声称为当前变体的Media3播放或真机通过。"
+  },
+  "validFixture": {
+    "prefix": "24-byte free box",
+    "tfraOffsetsRelocatedForValidContainer": [
+      {
+        "tfraOffset": 54615,
+        "entry": 0,
+        "oldMoofOffset": 1286,
+        "newMoofOffset": 1310
+      },
+      {
+        "tfraOffset": 54658,
+        "entry": 0,
+        "oldMoofOffset": 1286,
+        "newMoofOffset": 1310
+      }
+    ],
+    "samples": [
+      {
+        "path": "/Users/von/Codes/private/fbooks/test/fixtures/audio/chapters-fragmented.m4b",
+        "fileBytes": 54693,
+        "fileSHA256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+        "probe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "aac"
+            },
+            {
+              "index": 1,
+              "codec_name": "bin_data"
+            }
+          ],
+          "format": {
+            "duration": "12.023220",
+            "size": "54693"
+          }
+        },
+        "pcmBytes": 1060864,
+        "pcmSHA256": "1fd62411f78b6b87523c7b21228ae0c9ca760f9198417d226d57e1cca6d606d0",
+        "stderr": ""
+      },
+      {
+        "path": "/private/tmp/fbooks-audio-padded-mp4-20261202/padded-fragmented.m4b",
+        "fileBytes": 54717,
+        "fileSHA256": "7b93807de6fa7210923ecf84b29d955d6cfc5e452fb1080808371c38ffdbc6ad",
+        "probe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "aac"
+            },
+            {
+              "index": 1,
+              "codec_name": "bin_data"
+            }
+          ],
+          "format": {
+            "duration": "12.023220",
+            "size": "54717"
+          }
+        },
+        "pcmBytes": 1060864,
+        "pcmSHA256": "1fd62411f78b6b87523c7b21228ae0c9ca760f9198417d226d57e1cca6d606d0",
+        "stderr": ""
+      }
+    ],
+    "decodedPCMExact": true,
+    "durationExact": true,
+    "scope": "FFmpeg检查变体有效性，不等同实际Media3播放或真机验收"
+  },
+  "sameValidFileClassification": {
+    "beforeCanSeek": true,
+    "afterCanSeek": false,
+    "validPaddedFixture": "file:///private/tmp/fbooks-audio-padded-mp4-20261202/padded-fragmented.m4b"
+  },
+  "sourceBasis": {
+    "url": "https://github.com/androidx/media/blob/1.4.1/libraries/extractor/src/main/java/androidx/media3/extractor/mp4/Sniffer.java",
+    "ref": "1.4.1",
+    "blobSHA": "cb2c16b948cec764f552a281765bd3c753e630ba",
+    "local": "Media3_Sniffer_1_4_1.java",
+    "finding": "sniffInternal逐盒跳过非ftyp数据，ftyp前的合法盒不是拒绝条件；不能以首盒身份代替整个MP4头识别。"
+  },
+  "tests": {
+    "red": "预期失败已保留，不重标为通过",
+    "direct": "44项MP4定位能力/章节解析通过，green.log",
+    "full": "5414项通过，full-tests.log；较5412基线新增两项测试",
+    "analyze": "No issues found，analyze.log",
+    "format": "两文件0格式改动，git diff --check通过"
+  },
+  "limits": [
+    "本轮未在Android Media3实际播放新增填充变体，也未做真机/声音/性能验收",
+    "非ftyp容器保持原能力，不将标准MP4探针扩大为任意媒体格式能力判定",
+    "FFprobe原/变体同为12.023220秒，不能替代上一轮Android的12014ms时长"
+  ],
+  "cleanup": "仅本机有限时文件/编解码子进程，全部执行结束；测试临时目录由tearDown移除，合法变体与原始证据留在仓库外。未启动驱动、设备或服务，未改原fixture字节。",
+  "documentationAssessment": "补齐能力判断与后端合法输入一致的回归，沿用现有单测/静态技能；同步现有架构、路线图和清单，不新增技能，C整组仍保持未完成。",
+  "evidenceHashes": {
+    "reader-before.dart": "2f7373f69cbac74fdea0dd8375ab9cbfa194b858dd6cac79d0a1c14198bc4b16",
+    "test-before.dart": "c68938fa38fb89eca887fd433de9f912858ab320fa1ea9ce351d3d3513dd9ecc",
+    "reader-change.diff": "76f9209430dd4154390cc8b102e2034a909934cb7b5d62ed27d0d6112ea429e8",
+    "red.log": "9ae642c7098543f6d2554559783ad2e929fcc686d255bc5ef682d0094a3fb442",
+    "green.log": "3e9847501b619d89bdde098e9595c4dd4fb8f1a282e7cb19bf53cd03c13fcb5d",
+    "analyze.log": "0fb741c362b387baebf4d5f0357b452e0d74d86fc3a873c59536a9003173be18",
+    "full-tests.log": "f0279e5d3be587d5a223c376bdb57c781873e5cf8bec4274a88aca9853a876c8",
+    "validate-padded-fixture.py": "f8ffd80949ef6624eb91b0347e21bd7d71caa230e69e8e413b3f8544f3ad9b63",
+    "padded-fragmented.m4b": "7b93807de6fa7210923ecf84b29d955d6cfc5e452fb1080808371c38ffdbc6ad",
+    "padded-fixture-contract.json": "234d9f02905ee866ff1c72ef70c895ac30b5af3958d5ba42a51f43d2cd5c6671",
+    "check-fixture.dart": "dba93b121186eaeaf33185eef3d8a0f770d284fe7a5169e5f04e25bd164a80b4",
+    "actual-fixture-classification.json": "584f61fa72751531490f7351473d6068569c95696b2ac2c89c705af22fef9a9d",
+    "Media3_Sniffer_1_4_1.java": "9c809630d62c84691a1ec47425a3e29d03a44e6bd9a9dc74283faa2880131c81",
+    "product-inputs-final.json": "7f07ac2cd31c05c402ad31b12184f8690f83a95c94ca2da941e512437c8a3b2f",
+    "product-input-change.json": "b8c02fafc221aa169180b80299f93253f469358a6d5809b6896bdd472e250973"
+  }
+}

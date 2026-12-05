@@ -1,0 +1,558 @@
+{
+  "date": "2026-12-01",
+  "status": "controlled_local_image_folder_physical_acceptance_passed",
+  "scope": "iPhone12/iOS27.2.1，独立包Files本机目录：真实目录选择/下拉取消、自然排序与忽略项、源文件不变、重复导入、精确源删除后的新进程续读、空目录拒绝及恢复；C整项不勾完",
+  "result": "受控范围通过，无产品修改；CLI误清独立容器的量具故障单列，未将重建测试数据作为产品恢复。外部本机位置/第三方提供方/长期授权/分享/性能未扩大验证。",
+  "verificationPlan": {
+    "businessRules": "沿用既有image_folder_picker_test.dart及导入回归；本轮无产品修改，不新增镜像测试、不重复全量。既有5387仅历史结果，非本轮新执行",
+    "realContract": "正式lib/main.dart独立Release包，UIDocumentPicker真实选择与取消；自制3图/6文件，OS触摸、SQLite、源/托管字节与独立内容身份/ZIP指纹、进程恢复交叉核对；真实错误路径为空目录",
+    "archive": "501项输入/160包摘要、证据JSON/manifest/链接及Git差异",
+    "notVerified": [
+      "外部本机目录的独立security-scope授权",
+      "第三方云盘/文档提供方（既有延期）",
+      "长期目录权限和重启设备后授权",
+      "原应用私有库逐字节保持",
+      "偏好plist完整恢复",
+      "分享功能/生产签名发布产物",
+      "帧性能/人工手感/VoiceOver"
+    ]
+  },
+  "provenance": {
+    "evidenceRoot": "/private/tmp/fbooks-image-folder-ios-physical-20261201",
+    "device": {
+      "udid": "00008101-000110183612001E",
+      "model": "iPhone12",
+      "os": "27.2.1",
+      "logicalSize": [
+        390,
+        844
+      ],
+      "screenshotSize": [
+        1170,
+        2532
+      ]
+    },
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "displayName": "Fbooks Comic Physical（复用既有独立验收包）",
+    "entry": "lib/main.dart",
+    "mode": "Release",
+    "package": "/private/tmp/fbooks-comic-ios-physical-20261201/FbooksComicPhysicalAcceptance.app",
+    "audit": [
+      {
+        "manifest": "product-inputs.json",
+        "files": 501,
+        "allFinalSHA256Exact": true
+      },
+      {
+        "manifest": "app-manifest.json",
+        "files": 160,
+        "allFinalSHA256Exact": true
+      }
+    ],
+    "temporaryHostBoundary": {
+      "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+      "shareExtension": "built but removed from deployment",
+      "appGroup": null,
+      "team": "L7BGRFYW5L",
+      "entry": "lib/main.dart",
+      "temporaryOnly": true,
+      "shareQueue": "temporary native private ApplicationSupport empty queue",
+      "signing": "existing wildcard development profile, no new account/AppID"
+    },
+    "hostLimit": "既有L7通配开发签名；临时私有空分享队列、独立钥匙串及移除部署分享扩展；不访问原App Group，不作为分享/发布验收，详细前置见comic-ios-physical-preparation-20261201.json",
+    "productCodeChanged": false,
+    "XRNotUsed": true,
+    "AndroidReadiness": "本轮只读复核仍锁屏，未操作Android"
+  },
+  "fixture": {
+    "expectedNaturalImageOrder": [
+      "1.png",
+      "Chapter 1/2.png",
+      "Chapter 1/10.png"
+    ],
+    "allFiles": [
+      {
+        "path": ".hidden/ignored.png",
+        "bytes": 43,
+        "sha256": "43daa6eed481397a2dec9422c50a093c12a64d27128c38b33f60cd0da6493fd6"
+      },
+      {
+        "path": "1.png",
+        "bytes": 17856,
+        "sha256": "7740b35480424342008fcdfd5261aa1cb2d21db1850e0ca88e56a19e50c24294"
+      },
+      {
+        "path": "Chapter 1/10.png",
+        "bytes": 15674,
+        "sha256": "f234058f03cba711f7f715993d6bb63615e53e943853bb22311f49b00f52aeec"
+      },
+      {
+        "path": "Chapter 1/2.png",
+        "bytes": 19758,
+        "sha256": "5188559900e183e7621667a41b975cd8fea11ace51d042360c595db35a751b73"
+      },
+      {
+        "path": "__MACOSX/ignored.png",
+        "bytes": 45,
+        "sha256": "3493b2c8b934f6e52e7d5fbde7eb54df420cf704feb5a2dccd87a022805efdac"
+      },
+      {
+        "path": "notes.txt",
+        "bytes": 46,
+        "sha256": "1235eccd81f622b82965b7c0468b888dbab0f28c37708354674ec50f14a1a063"
+      }
+    ]
+  },
+  "input": {
+    "driver": "复用预装WDA，Xcode test-without-building启动一次，127.0.0.1:18128 USB转发至8100；不使用管理员隧道或桌面鼠标",
+    "guard": "每次输入确认独立前台bundle且设备未锁屏；仅选择确切测试目录，拒绝未知位置",
+    "touch": "原生按钮坐标由当前系统树唯一节点计算；阅读/取消采用W3C touch down/pause/move/up；非人工手指，无完整应用内pointer-ID轨迹",
+    "network": "系统中国区域无线数据授权弹窗明确选择不允许，只针对独立包；不是本地网络隐私授权/无线断网验收，不补记Wi-Fi授权专项"
+  },
+  "accepted": {
+    "initialDeviceFiles": {
+      "files": 6,
+      "allDeviceSHA256Exact": true,
+      "copiedBackFrom": "01-library/Documents/Fbooks Image Folder Physical"
+    },
+    "cancel": {
+      "cancelMethod": "W3C touch down/pause/move/up sheet pull-down195,55→195,720 /700ms",
+      "allCapturedBusinessTablesExact": true,
+      "publicationCount": 0,
+      "addBooksButtonVisibleAfterCancel": true,
+      "subsequentRealPickerSuccessful": true
+    },
+    "initialImport": {
+      "managedCBZ": "12-support-after-import/fbooks/library/d25424be-48fc-4d0c-b11d-b47e9f6c40d6.cbz",
+      "managedSHA256": "2fa300a0d5ee4dcd1f2c413274db2f58de0598c5a78979510e0eab27e46a4b4a",
+      "naturalOrderExact": true,
+      "entries": [
+        {
+          "name": "1.png",
+          "bytes": 17856,
+          "sourceSHAExact": true
+        },
+        {
+          "name": "Chapter 1/2.png",
+          "bytes": 19758,
+          "sourceSHAExact": true
+        },
+        {
+          "name": "Chapter 1/10.png",
+          "bytes": 15674,
+          "sourceSHAExact": true
+        }
+      ],
+      "ignoredFilesAbsent": true,
+      "all6SourceFilesUnchanged": true
+    },
+    "dedup": {
+      "sameSingleBookId": true,
+      "bookRowExact": true,
+      "fullProgressRowExact": true,
+      "pageIndex": 1,
+      "all6SourceFilesUnchanged": true
+    },
+    "naturalPageReading": "FIRST PAGE真实卡片打开，330,420→70,420/700ms后SECOND PAGE，保存index1/progression2/3",
+    "sourceDeletion": {
+      "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+      "exactRemovedDirectory": "Documents/Fbooks Image Folder Physical",
+      "all6SourceHashesVerifiedBeforeDelete": true,
+      "sourceDirectoryAbsent": true,
+      "databaseStillPresent": true,
+      "documents": [
+        ".",
+        "..",
+        "fbooks.sqlite"
+      ],
+      "managedFile": "Library/Application Support/fbooks/library/0c141a02-b6a1-456e-af84-7e2103e55afa.cbz",
+      "managedSHA256": "ec737a08a55141518ee40d898cf8b049857e3f24e634585de61825907b1c260f",
+      "managedBytes": 29892,
+      "managedSHA256Exact": true,
+      "dbBefore": {
+        "size": 110592,
+        "blocks": 216,
+        "nlink": 1,
+        "ifmt": "S_IFREG",
+        "mtimeMs": 1796094828160.9346,
+        "birthtimeMs": 1796094702739.5742
+      },
+      "dbAfter": {
+        "size": 110592,
+        "blocks": 216,
+        "nlink": 1,
+        "ifmt": "S_IFREG",
+        "mtimeMs": 1796094828160.9346,
+        "birthtimeMs": 1796094702739.5742
+      }
+    },
+    "sourceDeletedColdRestore": {
+      "pids": [
+        1136,
+        1140
+      ],
+      "bookRowExact": true,
+      "fullProgressRowExact": true,
+      "preferenceLimit": "本组未修改偏好，两个plist复制均返回CoreDevice7000，未取得文件；该返回本身不足以区分文件不存在或访问问题，不宣称完整偏好恢复通过",
+      "sourceDirectoryAbsent": true,
+      "bodyCrop": [
+        0,
+        150,
+        1170,
+        2300
+      ],
+      "bodyRGBExact": true,
+      "differenceBox": null,
+      "preferenceFilesRetrievedInEitherSnapshot": false
+    },
+    "emptyDirectoryError": {
+      "errorShownInNativeTree": "无法添加出版物：FormatException: The folder contains no supported images",
+      "bookRowExact": true,
+      "fullProgressRowExact": true,
+      "singleBookRetained": true,
+      "nativeMessageBoundsHeightAtCapture": 2,
+      "visualLimit": "仅证明错误文字进入原生树；不将瞬态2px节点称为完整提示条布局通过"
+    },
+    "errorRecovery": {
+      "singleBookIdExact": true,
+      "bookRowExact": true,
+      "fullProgressRowExact": true,
+      "all6RestoredSourceSHA256Exact": true,
+      "pickerReopenedAfterError": true
+    },
+    "errorRecoveryLog": "43-final-support/fbooks/logs/fbooks.log实际imported=0,duplicates=1,unsupported=0，证明成功接续，而非仅面板关闭",
+    "zipFingerprintsAndFinalManagedFile": {
+      "checks": [
+        {
+          "stage": "16-reader-second",
+          "pageIndex": 1,
+          "fingerprintExact": true
+        },
+        {
+          "stage": "19-duplicate-returned",
+          "pageIndex": 1,
+          "fingerprintExact": true
+        },
+        {
+          "stage": "28-fresh-second",
+          "pageIndex": 1,
+          "fingerprintExact": true
+        },
+        {
+          "stage": "31-exact-source-gone",
+          "pageIndex": 1,
+          "fingerprintExact": true
+        },
+        {
+          "stage": "33-cold-library",
+          "pageIndex": 1,
+          "fingerprintExact": true
+        },
+        {
+          "stage": "34-cold-reader",
+          "pageIndex": 1,
+          "fingerprintExact": true
+        },
+        {
+          "stage": "38-empty-rejected",
+          "pageIndex": 1,
+          "fingerprintExact": true
+        },
+        {
+          "stage": "41-error-recovery-returned",
+          "pageIndex": 1,
+          "fingerprintExact": true
+        }
+      ],
+      "singleManagedCBZ": true,
+      "managedSHA256ExactAfterErrorRecovery": true,
+      "managedSHA256": "ec737a08a55141518ee40d898cf8b049857e3f24e634585de61825907b1c260f"
+    },
+    "independentContentIdentity": {
+      "canonicalInput": [
+        [
+          "1.png",
+          17856,
+          "7740b35480424342008fcdfd5261aa1cb2d21db1850e0ca88e56a19e50c24294"
+        ],
+        [
+          "Chapter 1/2.png",
+          19758,
+          "5188559900e183e7621667a41b975cd8fea11ace51d042360c595db35a751b73"
+        ],
+        [
+          "Chapter 1/10.png",
+          15674,
+          "f234058f03cba711f7f715993d6bb63615e53e943853bb22311f49b00f52aeec"
+        ]
+      ],
+      "contentIdentity": "fbooks-image-folder://sha256/a2d2d53b159892dd12c05c8038fc7a57676c1cd0990f32f0bff1563871a40b95",
+      "storedAliasExact": true
+    },
+    "finalZIPSourceBytes": [
+      {
+        "entry": "1.png",
+        "bytes": 17856,
+        "sourceSHA256Exact": true
+      },
+      {
+        "entry": "Chapter 1/2.png",
+        "bytes": 19758,
+        "sourceSHA256Exact": true
+      },
+      {
+        "entry": "Chapter 1/10.png",
+        "bytes": 15674,
+        "sourceSHA256Exact": true
+      }
+    ],
+    "database": "所有成功取得的数据库快照quick_check=ok；21-source-removed仅部分失败快照，不计通过"
+  },
+  "dataSegments": [
+    {
+      "pid": 1119,
+      "bookId": "90883f7d-a5bd-4a0c-a104-8ed4498e0e04",
+      "accepted": "01–20：取消/成功导入/自然排序/忽略项/源字节保持/第2页/去重",
+      "endedBy": "CLI源清理命令后独立容器根内仅空骨架，数据库/托管文件不在；旧进程终止，不再用其内存UI验证后续",
+      "archive": "旧SQLite、托管CBZ及截图已事前保存，失败不抹去已成立证据"
+    },
+    {
+      "pids": [
+        1136,
+        1140
+      ],
+      "bookId": "34c6157c-20fc-45ee-ae74-d0eba065732b",
+      "accepted": "24–45：以新空库正式导入建立前置，精确删除源后同书新进程恢复、空目录错误和成功恢复",
+      "boundary": "未灌入旧SQLite或托管资产；冷恢复仅指1136→1140同一书ID，不将1119→1136重新导入称产品恢复",
+      "archiveBytes": "两段托管ZIP整体SHA不同，分别留证；各段条目字节/独立内容身份/对应locator已核对，不称同一托管产物"
+    }
+  ],
+  "failuresRetained": [
+    {
+      "category": "系统授权遮挡/量具观察不足",
+      "detail": "应用source树未包含无线数据警告，添加后菜单未显示。最初推测动画未结束不准确；5秒只读观察仍无目标后，07优化截图及08系统alert接口确认警告，09明确拒绝后接续。两次未找到图片目录标签均未发送输入，不重复或放宽超时转绿"
+    },
+    {
+      "category": "量具对CLI作用范围判断错误，非产品改动",
+      "detail": "source-removal.json/log记录以独立appDataContainer、固定Documents/Fbooks Image Folder Physical为destination执行copy to --remove-existing-content true，返回CoreDevice7000；随后Documents复制失败、22只读枚举显示容器根仅空目录，数据库及托管文件不在。具体CLI内部路径机制未定，不能把它当受控源删除。仅独立包受影响，未对原应用执行该命令。已终止旧段并完整保留事前证据，后续不用该标志",
+      "subsequentShellError": "该命令失败后旧shell仍运行下一只读快照，21部分目录不计通过；后续依赖步骤统一subprocess check=True，失败停止",
+      "resolution": "AFC明确路径接口先在独立tmp删除子目录canary，验证兄弟文件和容器根保留；新段仅删除固定源目录，并核源6文件SHA、数据库存在和托管SHA未变，之后才做冷恢复"
+    },
+    {
+      "category": "归档假设错误/未取到偏好文件",
+      "detail": "首次冷恢复归档假设plist存在而FileNotFound；两次复制均CoreDevice7000，返回本身不足以证明设备文件不存在或区分权限问题。本组不修改偏好，也不宣称完整plist恢复；仅接续归档，不重复冷重启或输入"
+    },
+    {
+      "category": "主动收尾中断与诊断失败",
+      "detail": "功能完成后SIGINT停止Xcode，exit75，TEST EXECUTE INTERRUPTED；Xcode附带诊断收集失败和本地部分诊断zip保留在xcresult，不称整套XCTest通过或产品失败。xcresult不纳入证据文件manifest/上传"
+    }
+  ],
+  "images": [
+    {
+      "original": "01-library/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 363912,
+      "hasICC": false,
+      "preview": "01-library/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 19376,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    },
+    {
+      "original": "05-picker-cancel-affordance/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 165933,
+      "hasICC": false,
+      "preview": "05-picker-cancel-affordance/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 18392,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    },
+    {
+      "original": "07-menu-not-observed/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 430602,
+      "hasICC": false,
+      "preview": "07-menu-not-observed/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 27046,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    },
+    {
+      "original": "11-import-returned/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 403681,
+      "hasICC": false,
+      "preview": "11-import-returned/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 19128,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    },
+    {
+      "original": "15-reader-first/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 319181,
+      "hasICC": false,
+      "preview": "15-reader-first/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 7094,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    },
+    {
+      "original": "16-reader-second/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 264821,
+      "hasICC": false,
+      "preview": "16-reader-second/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 6962,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    },
+    {
+      "original": "28-fresh-second/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 264364,
+      "hasICC": false,
+      "preview": "28-fresh-second/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 6886,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    },
+    {
+      "original": "34-cold-reader/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 264336,
+      "hasICC": false,
+      "preview": "34-cold-reader/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 6856,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    },
+    {
+      "original": "38-empty-rejected/original.png",
+      "originalSize": [
+        1170,
+        2532
+      ],
+      "originalFormat": "PNG",
+      "originalBytes": 420982,
+      "hasICC": false,
+      "preview": "38-empty-rejected/preview.webp",
+      "previewSize": [
+        739,
+        1600
+      ],
+      "previewFormat": "WEBP",
+      "previewBytes": 21636,
+      "quality": 82,
+      "processing": "若含ICC先转sRGB，再限制长边1600；原PNG保留，查看优化副本"
+    }
+  ],
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 28694,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 28654,
+        "signal": "SIGINT"
+      }
+    ],
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "processExitCodes": {
+      "usbForward": 0,
+      "xcodeTest": 75
+    },
+    "xcodeExitMeaning": "功能完成后主动SIGINT停止，TEST EXECUTE INTERRUPTED；不称整套XCTest通过"
+  },
+  "evidenceManifest": {
+    "path": "/private/tmp/fbooks-image-folder-ios-physical-20261201/evidence-manifest.json",
+    "sha256": "d090faa44dccbe2dd9fb374e1464cec90965c4ad4dc788027c78673e1bba8b53",
+    "files": 374,
+    "excluded": [
+      "wda.xcresult",
+      "__pycache__"
+    ],
+    "retention": "原PNG/优化图/SQLite/日志及包位于临时目录，不承诺永久留存；仓库保留验收摘要和manifest摘要"
+  },
+  "documentationAndSkillAssessment": "同步清单、路线图与系统警告/容器删除边界/偏好复制错误经验；无需新增技能，本轮未创建或修改技能文件，未commit/push"
+}

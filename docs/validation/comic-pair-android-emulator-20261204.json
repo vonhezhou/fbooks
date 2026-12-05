@@ -1,0 +1,794 @@
+{
+  "date": "2026-12-04",
+  "status": "wide_library_safearea_fixed_and_scoped_android_pair_contracts_passed",
+  "scope": "Android专属模拟器：移动宽屏书库安全区根因修复、左右双书mesh仿真翻页的右偏移触摸、联动与活动计时、手动暂停/恢复、显式双书冷重建",
+  "environment": {
+    "serial": "emulator-5560",
+    "dedicatedAVD": "FbooksShareAcceptance20261204",
+    "api": 36,
+    "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "physicalDeviceUsed": false,
+    "formalMain": true,
+    "testEntrypointOrProviderOverrides": false,
+    "rootProductInputs": 548,
+    "rootNativeInputs": 18,
+    "rootInputsStillMatchFrozenBuild": true,
+    "APK_SHA256": "d67ef36beaa2b0e210805250139b6474852d0c30cd649b1f4288e0a2ccc671a3",
+    "pairedLogicalSize": [
+      1280,
+      800
+    ],
+    "originalDisplayRestored": true
+  },
+  "productFix": {
+    "problem": "宽度达到1200逻辑像素时书库走宽屏Scaffold/Row且未消费系统SafeArea，添加按钮中心y60落入状态栏top63的触摸区域，真实点击未打开菜单。",
+    "minimalChange": "仅宽屏Scaffold body增加SafeArea；零Insets桌面仍沿用既有位置，紧凑分支未改。",
+    "source": "lib/features/library/presentation/library_landing_page.dart",
+    "regression": "test/app/fbooks_app_test.dart:wide mobile import action avoids system touch regions",
+    "red": "旧实现按钮top16低于测试top42，回归先红；原生初次点击/后续Local files守卫失败保留。",
+    "nativeAfter": "同模拟器同尺寸覆盖安装后12表精确；按钮[1812,88,1884,160]中心124，首次修复后点击打开真实菜单。",
+    "dependenciesOrSchemaChanged": false
+  },
+  "verificationPlan": {
+    "widget": "非零top/bottom/side系统inset下检查宽屏导入按钮几何并实际打开菜单；同文件32项书库导航、多尺寸及桌面窗口控件回归。",
+    "realContract": "系统本机存储真实多选两自制4页CBZ；正式书卡/伴读建立左右分栏；偏移右窗格单次正反拖动、联动正反、页色/完整定位和SQLite计时；真实面板暂停/恢复；进程终态后冷库和显式双书重建；三尺寸添加菜单与优化截图。",
+    "excluded": "不穷举外部真实分支；远程漫画跨章、物理真机/真实平板/外设手感/帧性能、完整无障碍、自动双书工作区恢复、原生桌面平台本轮人工复验均未完成。"
+  },
+  "validation": {
+    "directTestsPassed": 32,
+    "analysis": "No issues found",
+    "fullTestsPassed": 5486,
+    "nativeAPKBuildSeconds": 107.5,
+    "sameWideNativeButtonFixed": true,
+    "rightPaneGlobalOffsetPixels": 961,
+    "rightIndependentForwardAndReversePreserveOtherFullPosition": true,
+    "linkedReverseAndForwardActualColorsAndLocatorsMatch": true,
+    "onlyActiveRightDurationAndVisitCountGrow": true,
+    "passiveLeftIdentityDurationAndCountedVisitsExact": true,
+    "manualPausePageFlipUpdatesPositionOnly": true,
+    "explicitResumeRestartsTiming": true,
+    "coldLibraryAll12TablesExactAgainstClosedFiveBookBaseline": true,
+    "coldRestoredPairFullFourthPageLocatorsAndColorsExact": true,
+    "oldSessionRowsPreserved": true,
+    "threeNativeLibraryDimensionsReviewedAndImportMenusPassed": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "已有产品问题，已修复",
+      "detail": "状态栏触摸区域截获宽屏导入按钮；Widget红例与真实系统Insets/OS图共同证实，未重复原点击转绿。"
+    },
+    {
+      "classification": "量具控件显隐推断",
+      "detail": "翻页后的即时空树被误当工具栏隐藏，额外正文触摸隐藏右栏；恢复输入未发送。稳定树确认后只补显隐/首次恢复，暂停和第三页导航未重放。"
+    },
+    {
+      "classification": "量具页次采样预算错误",
+      "detail": "显式恢复后首5.1秒时长319188→323422ms，页次仍5。页次需3秒停留再到下一次5秒保存；保留原断言失败，同PID同页无重放的稍后只读观察为378425ms/6页。不称原5.1秒页次门槛通过。"
+    },
+    {
+      "classification": "量具终态检查即时失败",
+      "detail": "force-stop已结束进程，但旧Activity记录正销毁，守卫阻止新启动。稍后同次停止已无记录才发首次冷启动；未再次停止/重装/导入。"
+    },
+    {
+      "classification": "清理断言过宽",
+      "detail": "两书读至末页时正式代码自动加入Finished，删除两书成员后保留空系统定义。最终仅该定义新增，其余11表/原3书/4托管资产/偏好精确。清理及后续布局的12表全等断言失败保留，不直接删库行强行转绿；接续脚本旧控制台12tables文字已明确更正。"
+    },
+    {
+      "classification": "无障碍范围限制",
+      "detail": "右侧计时图标在原生树是空标签按钮；OS优化局部图与真实矩形核准后操作通过，不能据此称完整屏幕阅读器标签通过。"
+    },
+    {
+      "classification": "原生动画即时观察边界",
+      "detail": "菜单/伴读首次截图可仍含前一界面或部分节点；仅稳定树和实际后置状态计证，不重发已成功输入。"
+    }
+  ],
+  "cleanup": {
+    "twoOwnBooksRemovedThroughFormalUI": true,
+    "twoExternalSourcesRetainedAfterProductDeletionThenSHAVerifiedAndRemoved": true,
+    "originalThreeBooksAndTheirRowsPreserved": true,
+    "all11OtherTablesExactToOriginalBaseline": true,
+    "onlyAdditionalRow": "empty system:finished collection definition, no members",
+    "all4OriginalManagedAssetsAndSharedPreferencesExact": true,
+    "originalDisplaySize1080x2400AndDensity420Restored": true,
+    "sourcePackageNeverClearedOrUninstalled": true,
+    "dedicatedAVDAndOwnPackagesKeptForNextChecks": true,
+    "noReaderOrTimerLeftActive": true
+  },
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/fixture.json",
+      "sha256": "9180187c0ec2fc66a3593da689ad6f64ca1ea6db94a4825062c6c0813cb5700a",
+      "result": {
+        "ownSyntheticBooks": [
+          {
+            "title": "AndroidPairAlpha20261204",
+            "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/AndroidPairAlpha20261204.cbz",
+            "bytes": 37373,
+            "sha256": "2dce0af65069f2d3f76dfdb8ccb261e385ef8ec8fd69ed2fef1bfd20e3869521",
+            "pages": [
+              {
+                "entry": "001.png",
+                "rgb": [
+                  30,
+                  100,
+                  210
+                ],
+                "bytes": 12710,
+                "sha256": "4a5d4734ae2112cc361b6cf8b267496f9d56c63819542bb38fd69c4cb67613ee"
+              },
+              {
+                "entry": "002.png",
+                "rgb": [
+                  200,
+                  40,
+                  60
+                ],
+                "bytes": 14013,
+                "sha256": "74c3d4693993ea1dd37bc1cf0afcb22def69ff0baa80c51f2394ef026327fc0a"
+              },
+              {
+                "entry": "003.png",
+                "rgb": [
+                  40,
+                  170,
+                  80
+                ],
+                "bytes": 14636,
+                "sha256": "299e4b438031d9bc18ead147b0146a5209daaeaf16aa397dee1d1a8faa66634d"
+              },
+              {
+                "entry": "004.png",
+                "rgb": [
+                  230,
+                  190,
+                  40
+                ],
+                "bytes": 12766,
+                "sha256": "9df51722ca90eea0383c973500eb5762e1a806a3d09d0748b2e0c0e607c6519f"
+              }
+            ]
+          },
+          {
+            "title": "AndroidPairBravo20261204",
+            "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/AndroidPairBravo20261204.cbz",
+            "bytes": 58251,
+            "sha256": "656e3b37419b38c99b0e9beb49b246f598aaceb8231e460c0159e82179ec52de",
+            "pages": [
+              {
+                "entry": "001.png",
+                "rgb": [
+                  120,
+                  60,
+                  180
+                ],
+                "bytes": 18294,
+                "sha256": "3598365f49441eed3d3ebcdddb4b07139cd52f8eb0ea4d4ed821422b49c25f56"
+              },
+              {
+                "entry": "002.png",
+                "rgb": [
+                  230,
+                  110,
+                  30
+                ],
+                "bytes": 19010,
+                "sha256": "0b6cbfb592b1a545526d0c421af7a96e59a1ed1f0b966fb2cee5381a15f8b753"
+              },
+              {
+                "entry": "003.png",
+                "rgb": [
+                  30,
+                  180,
+                  190
+                ],
+                "bytes": 19460,
+                "sha256": "a2a19bc3136bb98602c602d3cb37695feb32863ce53de9b847c7991a8d4adbbe"
+              },
+              {
+                "entry": "004.png",
+                "rgb": [
+                  220,
+                  90,
+                  160
+                ],
+                "bytes": 18034,
+                "sha256": "81d20e94be2e55b14fc9d62272e28e894773a08675c8ef1a0c9e507ec65fca7c"
+              }
+            ]
+          }
+        ],
+        "noOriginalBookReusedOrEdited": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/00-display-baseline.json",
+      "sha256": "665aa202b10a8feece8307e2433eb8386bdcbde39c1dfaf5874e656090b20a3e",
+      "result": {
+        "size": "Physical size: 1080x2400\n",
+        "density": "Physical density: 420\n",
+        "foreground": "com.github.vonhezhou.fbooks.acceptance20261204/com.github.vonhezhou.fbooks.MainActivity"
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/01-display-change.json",
+      "sha256": "bc508d7531449d8f1dab856ff258cbebf59845adbabcd6bc9e59f1aeaa39f559",
+      "result": {
+        "size": "Physical size: 1080x2400\nOverride size: 1920x1200\n",
+        "density": "Physical density: 420\nOverride density: 240\n",
+        "intendedLogicalSize": [
+          1280,
+          800
+        ],
+        "dedicatedEmulatorOnly": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/03a-preview.json",
+      "sha256": "dc4ff85529fb044b733eebf48524be92f1a87a4491d5bea0382caefe37a66704",
+      "result": {
+        "raw": {
+          "dimensions": [
+            1920,
+            1200
+          ],
+          "bytes": 211439
+        },
+        "preview": {
+          "dimensions": [
+            1440,
+            900
+          ],
+          "bytes": 25810
+        },
+        "originalRetained": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/11-safearea-contract.json",
+      "sha256": "fe0a845537e7f09c35cf70af885189357045f319b85210e269e2b7513c00752b",
+      "result": {
+        "sameDedicatedEmulatorAndWideSize": true,
+        "oldAddButtonBounds": [
+          1812,
+          24,
+          1884,
+          96
+        ],
+        "oldCenterY": 60,
+        "systemStatusBarTappableTopPixels": 63,
+        "newAddButtonBounds": [
+          1812,
+          88,
+          1884,
+          160
+        ],
+        "newCenterY": 124.0,
+        "realNativeAddClickOpensImportMenu": true,
+        "all12TablesExactAcrossPackageUpdate": true,
+        "physicalDeviceUsed": false,
+        "artifactSHA256": "d67ef36beaa2b0e210805250139b6474852d0c30cd649b1f4288e0a2ccc671a3"
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/35-independent-forward-contract.json",
+      "sha256": "1837a9dbb901e2ddb72da69df7c3f1fcbb08be7e27b22212caedbaa4137b668b",
+      "result": {
+        "positions": {
+          "01b56c61-db4b-435f-a14b-d8c715b1ceee": 0,
+          "08d91bac-1eb2-477c-b3bd-6f0a53c69e97": 1
+        },
+        "alphaFullProgressExactIncludingAbsence": true,
+        "singleRightPaneDrag": true,
+        "actualPageColors": [
+          {
+            "rgb": [
+              30,
+              100,
+              210
+            ],
+            "fraction": 1.0
+          },
+          {
+            "rgb": [
+              230,
+              110,
+              30
+            ],
+            "fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/52-pair-linked-statistics-contract.json",
+      "sha256": "7bfebf76340bc85f5e4c4b66291be48546883aa4cca8ee8bb2a27aa8fb4ef5c4",
+      "result": {
+        "independentRightReversePreservesFullAlphaProgress": true,
+        "rightPaneOffset": 961,
+        "linkedReverseBothPageIndex": 0,
+        "linkedForwardBothPageIndex": 1,
+        "activeRightBaseline": {
+          "id": "a3531e18-ad03-4168-b815-fd2e45dfd985",
+          "publication_id": "08d91bac-1eb2-477c-b3bd-6f0a53c69e97",
+          "generation": 0,
+          "started_at": 1796393305,
+          "updated_at": 1796393505,
+          "duration_ms": 198015,
+          "pages_read": 3,
+          "page_index": 1,
+          "page_count": 4
+        },
+        "activeRightAfter": {
+          "id": "a3531e18-ad03-4168-b815-fd2e45dfd985",
+          "publication_id": "08d91bac-1eb2-477c-b3bd-6f0a53c69e97",
+          "generation": 0,
+          "started_at": 1796393305,
+          "updated_at": 1796393515,
+          "duration_ms": 207869,
+          "pages_read": 4,
+          "page_index": 1,
+          "page_count": 4
+        },
+        "inactiveLeftBaseline": {
+          "id": "f30c8641-3f67-4eb7-8c7b-043ebb94c216",
+          "publication_id": "01b56c61-db4b-435f-a14b-d8c715b1ceee",
+          "generation": 0,
+          "started_at": 1796393244,
+          "updated_at": 1796393500,
+          "duration_ms": 34441,
+          "pages_read": 1,
+          "page_index": 1,
+          "page_count": 4
+        },
+        "inactiveLeftReverse": {
+          "id": "f30c8641-3f67-4eb7-8c7b-043ebb94c216",
+          "publication_id": "01b56c61-db4b-435f-a14b-d8c715b1ceee",
+          "generation": 0,
+          "started_at": 1796393244,
+          "updated_at": 1796393500,
+          "duration_ms": 34441,
+          "pages_read": 1,
+          "page_index": 0,
+          "page_count": 4
+        },
+        "inactiveLeftAfter": {
+          "id": "f30c8641-3f67-4eb7-8c7b-043ebb94c216",
+          "publication_id": "01b56c61-db4b-435f-a14b-d8c715b1ceee",
+          "generation": 0,
+          "started_at": 1796393244,
+          "updated_at": 1796393500,
+          "duration_ms": 34441,
+          "pages_read": 1,
+          "page_index": 1,
+          "page_count": 4
+        },
+        "inactiveIdentityDurationAndCountedVisitsExact": true,
+        "activeDurationAndVisitsIncrease": true,
+        "timingObservationUsesDefined5SecondSavePeriod": true,
+        "actualFinalPageColors": [
+          {
+            "rgb": [
+              200,
+              40,
+              60
+            ],
+            "fraction": 1.0
+          },
+          {
+            "rgb": [
+              230,
+              110,
+              30
+            ],
+            "fraction": 1.0
+          }
+        ],
+        "singleInputPerNavigation": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/64c-transition-observation-failure.json",
+      "sha256": "c93a2babe8e4d87d4eb8142fa02ac783995d65c6e5ad909b4d8cd7e2306ea941",
+      "result": {
+        "manualPauseAndThirdPageCommitted": true,
+        "resumeNotSent": true,
+        "initialImmediateTreeEmpty": true,
+        "wrongVisibilityInferenceTriggeredOneBodyTap": true,
+        "currentStableTreeOnlyLeftToolbar": true,
+        "noNavigationReplayed": true,
+        "nextStep": "Reveal currently confirmed hidden right toolbar once, then wait filtered button stability before first resume input."
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/71-manual-pause-contract.json",
+      "sha256": "c54306a4d47d26350b1e36bc21020f72118c5ddd81c422929120512756a2a6b4",
+      "result": {
+        "manualPauseBaselineRight": {
+          "id": "a3531e18-ad03-4168-b815-fd2e45dfd985",
+          "publication_id": "08d91bac-1eb2-477c-b3bd-6f0a53c69e97",
+          "generation": 0,
+          "started_at": 1796393305,
+          "updated_at": 1796393626,
+          "duration_ms": 319188,
+          "pages_read": 5,
+          "page_index": 1,
+          "page_count": 4
+        },
+        "manualPauseAfterPageRight": {
+          "id": "a3531e18-ad03-4168-b815-fd2e45dfd985",
+          "publication_id": "08d91bac-1eb2-477c-b3bd-6f0a53c69e97",
+          "generation": 0,
+          "started_at": 1796393305,
+          "updated_at": 1796393626,
+          "duration_ms": 319188,
+          "pages_read": 5,
+          "page_index": 2,
+          "page_count": 4
+        },
+        "explicitResumeFirst5sObservation": {
+          "id": "a3531e18-ad03-4168-b815-fd2e45dfd985",
+          "publication_id": "08d91bac-1eb2-477c-b3bd-6f0a53c69e97",
+          "generation": 0,
+          "started_at": 1796393305,
+          "updated_at": 1796393765,
+          "duration_ms": 323422,
+          "pages_read": 5,
+          "page_index": 3,
+          "page_count": 4
+        },
+        "explicitResumeSamePIDLaterObservation": {
+          "id": "a3531e18-ad03-4168-b815-fd2e45dfd985",
+          "publication_id": "08d91bac-1eb2-477c-b3bd-6f0a53c69e97",
+          "generation": 0,
+          "started_at": 1796393305,
+          "updated_at": 1796393820,
+          "duration_ms": 378425,
+          "pages_read": 6,
+          "page_index": 3,
+          "page_count": 4
+        },
+        "inactiveAlphaBaseline": {
+          "id": "f30c8641-3f67-4eb7-8c7b-043ebb94c216",
+          "publication_id": "01b56c61-db4b-435f-a14b-d8c715b1ceee",
+          "generation": 0,
+          "started_at": 1796393244,
+          "updated_at": 1796393500,
+          "duration_ms": 34441,
+          "pages_read": 1,
+          "page_index": 1,
+          "page_count": 4
+        },
+        "inactiveAlphaFinal": {
+          "id": "f30c8641-3f67-4eb7-8c7b-043ebb94c216",
+          "publication_id": "01b56c61-db4b-435f-a14b-d8c715b1ceee",
+          "generation": 0,
+          "started_at": 1796393244,
+          "updated_at": 1796393500,
+          "duration_ms": 34441,
+          "pages_read": 1,
+          "page_index": 3,
+          "page_count": 4
+        },
+        "manualPauseSurvivesRealLinkedPageFlip": true,
+        "pageIndexUpdatesWithoutCountOrDurationWhilePaused": true,
+        "onlyExplicitResumeRestartsTiming": true,
+        "inactiveAlphaDurationAndVisitsPreserved": true,
+        "first5sVisitAssertionFailedAndNotReclassified": true,
+        "reasonForLaterObservation": "Page visits require3s dwell before next5s save. First5.1s sample had resumed duration but not visit count; later read same unchanged process/page, no navigation or resume repeated.",
+        "visibilityGuardFailureRetained": "64c-transition-observation-failure.json"
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/78b-immediate-terminal-guard.json",
+      "sha256": "5e405b251ddbc74cb4d1ee61d7a37afc9cf78acceea139e693a6abaf8b280be0",
+      "result": {
+        "ownPackageStopAlreadyComplete": true,
+        "newLaunchNotSentByOriginalScript": true,
+        "immediateActivityRemovalStillInProgress": true,
+        "laterSameStopHasNoSourceActivityRecord": true,
+        "noStopOrReaderActionRepeated": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/88-cold-pair-contract.json",
+      "sha256": "23ba916a239e2e8a85a769ceafc1a8eb29a64102f002963a8d2563b321e51add",
+      "result": {
+        "oldPID": "15808",
+        "newPID": "18291",
+        "UID": "10213",
+        "oldProcessAndActivityAbsentBeforeStart": true,
+        "all12TablesExactAtColdLibrary": true,
+        "explicitBookCardAndCompanionRebuild": true,
+        "bothFullLocatorsAndProgressionsExact": true,
+        "bothActualFourthPageColors": [
+          {
+            "rgb": [
+              230,
+              190,
+              40
+            ],
+            "fraction": 1.0
+          },
+          {
+            "rgb": [
+              220,
+              90,
+              160
+            ],
+            "fraction": 1.0
+          }
+        ],
+        "oldHistoricalSessionRowsPreserved": true,
+        "linkStartsDisabled": true,
+        "automaticWorkspaceRecoveryNotClaimed": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/97-cleanup-contract.json",
+      "sha256": "1f9ade524b4e053f3b0e77b1f6a455bdb34c5902c68ba1e304efce9a3d8264a0",
+      "result": {
+        "all11OtherTablesExactToOriginal3BookBaseline": true,
+        "extraEmptyFinishedSystemDefinitionRetained": true,
+        "allOriginalManagedAssetsExact": [
+          {
+            "assetID": "b0bf3df3-2f02-497d-b49f-2a842c054233",
+            "path": "files/fbooks/library/b0bf3df3-2f02-497d-b49f-2a842c054233.md",
+            "sha256": "6ffd5ac684f5c8dbc0731ff1781990c9512242776dd5d47b8de5331ab016bda9"
+          },
+          {
+            "assetID": "cb7d8d85-d527-4e23-b9c9-f9b48351ab27",
+            "path": "files/fbooks/library/cb7d8d85-d527-4e23-b9c9-f9b48351ab27.html",
+            "sha256": "c5c142cc987e94b4fbb84906fa15150365867e6d3f8c984b67344ee21bda2a82"
+          },
+          {
+            "assetID": "a69a93c7-f1fc-409e-8ea9-cf6533b93a7d",
+            "path": "files/fbooks/library/a69a93c7-f1fc-409e-8ea9-cf6533b93a7d.cbz",
+            "sha256": "c126d63f97a17cc2d2a60515008eec50803cba97eb801e0e231964e944b28b85"
+          },
+          {
+            "assetID": "7686cf91-698a-47ab-bc03-f2e0fd3e5445",
+            "path": "files/fbooks/library/7686cf91-698a-47ab-bc03-f2e0fd3e5445.png",
+            "sha256": "613f6ccf4e86cabb5edf6f0f5bcd0072e81547d0dfce249a99b39e197c9071e8"
+          }
+        ],
+        "sharedPreferencesExact": true,
+        "twoOwnBooksRemovedThroughFormalUI": true,
+        "externalOriginalsRetainedAndSHAExactAfterProductDeleteThenOwnFilesRemoved": true,
+        "ownExternalDirectoryRemoved": true,
+        "sourceNotClearedOrUninstalled": true,
+        "displayAlreadyRestoredByCompletedLayoutChecks": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/102-layout-contract.json",
+      "sha256": "5cab37968494bd014ac4bc5616d57cb64c7fc096e75e501a46fd4acd3dd8971a",
+      "result": {
+        "threeNativeLibraryLayouts": [
+          {
+            "rawSize": [
+              1920,
+              1200
+            ],
+            "rawBytes": 210879,
+            "preview": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/98-wide-library.webp",
+            "previewSize": [
+              1280,
+              800
+            ],
+            "previewBytes": 20712,
+            "addButtonBounds": [
+              1812,
+              88,
+              1884,
+              160
+            ],
+            "realAddOpensMenuAndClosesWithoutImport": true
+          },
+          {
+            "rawSize": [
+              1280,
+              1200
+            ],
+            "rawBytes": 180487,
+            "preview": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/99-tablet-library.webp",
+            "previewSize": [
+              1280,
+              1200
+            ],
+            "previewBytes": 28686,
+            "addButtonBounds": [
+              1172,
+              1044,
+              1256,
+              1128
+            ],
+            "realAddOpensMenuAndClosesWithoutImport": true
+          },
+          {
+            "rawSize": [
+              1080,
+              2400
+            ],
+            "rawBytes": 625973,
+            "preview": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/100-phone-library.webp",
+            "previewSize": [
+              720,
+              1600
+            ],
+            "previewBytes": 32198,
+            "addButtonBounds": [
+              891,
+              1974,
+              1038,
+              2121
+            ],
+            "realAddOpensMenuAndClosesWithoutImport": true
+          }
+        ],
+        "originalDisplaySizeAndDensityRestoredExact": true,
+        "all11OtherTablesExact": true,
+        "onlyExtraEmptyFinishedSystemDefinition": [
+          {
+            "id": "system:finished",
+            "name": "Finished",
+            "kind": "system",
+            "description": null,
+            "cover_uri": null,
+            "created_at": 0,
+            "updated_at": 0
+          }
+        ],
+        "originalThreeBooksPreserved": true,
+        "originalOverbroad12TableAssertionRetained": "103-system-collection-observation.json",
+        "screenshotsAwaitVisualReview": false,
+        "physicalDeviceUsed": false,
+        "allThreeOptimizedPreviewsActuallyReviewed": true,
+        "visualResult": "三尺寸主要导航、卡片及添加按钮均在视口内；宽屏按钮已避开状态栏；平板书名按现有省略号截断，手机下排卡片可滚动。仅尺寸取样，不是物理平板或原生桌面平台手验。"
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/103-system-collection-observation.json",
+      "sha256": "d237dfd814fa24e3c0a64d06c4ff9dc15f722f6c5bde8dc959432b8b11b1d4fc",
+      "result": {
+        "original12TableEqualityAssertionFailed": true,
+        "all11OtherTablesExact": true,
+        "extraEmptySystemDefinition": [
+          {
+            "id": "system:finished",
+            "name": "Finished",
+            "kind": "system",
+            "description": null,
+            "cover_uri": null,
+            "created_at": 0,
+            "updated_at": 0
+          }
+        ],
+        "causeVerifiedAt": "lib/features/reader/presentation/comic_reader_page.dart:_persistPosition automatically adds last-page books to Finished; deletion removes members and retains system definition.",
+        "noOriginalBookOrUserCollectionChanged": true,
+        "noDirectDatabaseCleanupToForceEquality": true,
+        "layoutInputsAlreadyCompletedBeforeFinalEqualityAssertion": true,
+        "consoleCorrection": "接续清理脚本末句沿用了旧的12tables精确文字；真实JSON与同次快照为其余11表精确、仅新增空Finished系统定义，未按控制台旧文案计全库相等。"
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/55-toolbar-preview.json",
+      "sha256": "6096a777da9e6ab509bcf45fef4fd3ee7866cd8d7b37a1e883113aef6b2f5277",
+      "result": {
+        "raw": {
+          "size": [
+            1920,
+            1200
+          ],
+          "bytes": 101039
+        },
+        "crop": {
+          "rect": [
+            960,
+            220,
+            1920,
+            316
+          ],
+          "size": [
+            960,
+            96
+          ],
+          "bytes": 5490
+        },
+        "originalRetained": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-library-safearea-fix-20261204/artifact.json",
+      "sha256": "936cf2d09817f20fd019fc52c3ad8e17ff83744e3bae99d4f961b29d8f130a44",
+      "result": {
+        "path": "/private/tmp/fbooks-library-safearea-fix-20261204/project/build/app/outputs/flutter-apk/app-debug.apk",
+        "bytes": 133252337,
+        "sha256": "d67ef36beaa2b0e210805250139b6474852d0c30cd649b1f4288e0a2ccc671a3",
+        "ZIP_CRC": "ok",
+        "formalMain": true,
+        "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+        "noSchemaOrDependencyChange": true
+      }
+    },
+    {
+      "path": "/private/tmp/fbooks-library-safearea-fix-20261204/dependency-contract.json",
+      "sha256": "f30d655f3ccec1d39700fc3eef01264c788e4d2ac8891570e9b6bda3934f8716",
+      "result": {
+        "lockBytesExact": true,
+        "hostedPackageRootsExact": true,
+        "packageCount": 213,
+        "ownPathPackagesWithinTemporaryProject": true
+      }
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/02-add-input.json",
+      "sha256": "67ab00c0d5eb4b912f0439f640fffd003ab6e3167469137b24b5007252ff3477"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/03b-system-window-evidence.txt",
+      "sha256": "f9d3ddb71dc5c2fb9a8c8c55e4a85b7e6555954685fcf7df56582022874b1870"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/19-longpress-alpha-input.json",
+      "sha256": "327a8d0e0beb064069bd65d2687881a76d69cf87f932308f333e462689bdcf5b"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/22-confirm-two-files-input.json",
+      "sha256": "3a90b3bbc39b6e087574e2e88627357085890c971756f1f87047027580d3ebfb"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/33-right-independent-forward-input.json",
+      "sha256": "c6ee14470c9d6eca75067eb9fe9437e4e7cfe70e5b11664f39dccacbdc76ef2e"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/37-right-independent-reverse-input.json",
+      "sha256": "8c487002b1e62d482490235c614b953c6bd050493a4def68c9cd911fae3a3503"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/46-right-linked-reverse-input.json",
+      "sha256": "2129ea0203d2513efcc501d735be460d3e125e8e2d8f4119c1bbad595107d324"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/49-right-linked-forward-input.json",
+      "sha256": "b4e7f9e6c2c38982d6e1e34ec469dbb5223b142e657263c8fc969d935c6b096c"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/58-manual-pause-input.json",
+      "sha256": "874571c871bc62467ced4fc275b09df5e4942bfb954c3e2ab79ec541369133c3"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-pair-android-emulator-20261204/66-explicit-resume-input.json",
+      "sha256": "3309faa8aa77d022f65a4a044633677f9a9fafed8b0c5171cd12461dfaa55517"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/private/tmp/fbooks-library-safearea-fix-20261204/red-test.log",
+      "sha256": "e70a25e97c13f5681b4a83875431618f948cadf7c8521adc8f9b9419e08612c9"
+    },
+    {
+      "path": "/private/tmp/fbooks-library-safearea-fix-20261204/direct-test.log",
+      "sha256": "99d626caf867787abd1b52dfdce0ea2bb443bcce6c698b31664438724e0171f7"
+    },
+    {
+      "path": "/private/tmp/fbooks-library-safearea-fix-20261204/analyze.log",
+      "sha256": "d4734aa3d05629f0c7920c512613159c0676f34d651d1d312172746ae53eda6e"
+    },
+    {
+      "path": "/private/tmp/fbooks-library-safearea-fix-20261204/full-test.log",
+      "sha256": "a313675c2a25e7c983da9b51402f3d8e45e45c6c74fcf7778bcb70b715128a8c"
+    },
+    {
+      "path": "/private/tmp/fbooks-library-safearea-fix-20261204/build.log",
+      "sha256": "f1180da1b2aeedb516347e8fa3736f890efc3231b4db9fe62a2e75bdb2f11003"
+    }
+  ],
+  "documentationAssessment": "已同步授权报告/清单/roadmap，并完善既有安全区经验：宽屏断点不代表桌面OS、非零inset回归与原生系统区域联合验证。无需新增技能；本轮未修改architecture，既有分享文档额外授权仍待答复。",
+  "commitOrPush": false,
+  "timerSemanticsFollowup": {
+    "report": "reader-timer-semantics-android-emulator-20261204.json",
+    "scope": "后续TXT的手机紧凑/宽屏完整/稳定新平板会话证明共享ReaderTimerButton语义归属缺陷并修复；本历史双书空标签取样保留，不追认原双书完整无障碍通过。"
+  }
+}

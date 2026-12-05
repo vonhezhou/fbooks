@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-01",
+  "status": "functional_subset_passed_with_native_semantic_recovery_failure",
+  "scope": "iPhone12正式main独立Release：自制静音MP3真实Files交接、实际播放推进/暂停、20字节损坏文件拒绝、有效文件重复交接数据去重与新PID精确恢复。损坏拒绝后重复打开时原生语义仅剩根，未计完整交互恢复通过；C不勾完。",
+  "evidenceRoot": "/private/tmp/fbooks-mp3-ios-physical-20261201",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "XRNotUsed": true
+  },
+  "package": {
+    "path": "/private/tmp/fbooks-reader-slider-native-fixed-ios-physical-20261201/FbooksReaderSliderNativeFixed.app",
+    "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "displayName": "Fbooks Comic Physical",
+    "UIFileSharingEnabled": true,
+    "formalMainRelease": true,
+    "entry": "lib/main.dart",
+    "release160SignedFilesReused": true,
+    "product501InputsExact": true,
+    "diagnosticDartOrProviderOverride": false,
+    "hostDifference": "沿用临时独立宿主FileSharingEnabled=true暴露自有Fixtures；不是仓库完整Info相等"
+  },
+  "fixtures": [
+    {
+      "path": "01-physical-audio.mp3",
+      "bytes": 95963,
+      "sha256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765"
+    },
+    {
+      "path": "02-damaged-audio.mp3",
+      "bytes": 20,
+      "sha256": "dd84353cd8f6774aa22a313e6c6a442922793f86fedbf0a2e90638d475de5b7c"
+    }
+  ],
+  "fixtureProvenance": {
+    "valid": "本地ffmpeg lavfi anullsrc 44100Hz mono，24秒，libmp3lame q4；ID3 title=PhysicalMP3Alpha/artist=FbooksAcceptance，产品书名实际采用文件名01-physical-audio，不据本轮声称ID3元数据识别",
+    "invalid": "20字节ID3前缀+BROKEN-MP3；FFprobe非零拒绝",
+    "sourceSilence": true,
+    "ffprobe": {
+      "formatDurationSeconds": "24.000000",
+      "streamDurationSeconds": "24.000000",
+      "bytes": "95963",
+      "codec": "mp3"
+    }
+  },
+  "verificationPlan": {
+    "mock": "无产品修改，不新增镜像单测，既有音频导入/失败恢复规则沿用已通过基线",
+    "real": "AVFoundation实际MP3成功/损坏错误，Files原生长按→打开方式→独立包；实际play/pause、UI时钟、SQLite/完整locator、冷PID和源/托管SHA",
+    "notExecuted": [
+      "真实声音听辨",
+      "锁屏/控制中心",
+      "耳机/来电/长期后台",
+      "其他MP3编码/全音量音质",
+      "Android/平板真机",
+      "原应用私有库逐字节比较",
+      "结束播放后的last-track最终磁盘清除"
+    ],
+    "baseline": "501输入匹配分析/5399项通过版本，无产品改动不重复全量"
+  },
+  "playback": {
+    "realNativePlayAndPause": true,
+    "observations": [
+      {
+        "hostAt": 1796128488.0691671,
+        "clock": [
+          "0:00:00 / 0:00:24"
+        ],
+        "toolbarPause": 1
+      },
+      {
+        "hostAt": 1796128488.532344,
+        "clock": [
+          "0:00:00 / 0:00:24"
+        ],
+        "toolbarPause": 1
+      },
+      {
+        "hostAt": 1796128489.070064,
+        "clock": [
+          "0:00:00 / 0:00:24"
+        ],
+        "toolbarPause": 1
+      },
+      {
+        "hostAt": 1796128489.588465,
+        "clock": [
+          "0:00:01 / 0:00:24"
+        ],
+        "toolbarPause": 1
+      },
+      {
+        "hostAt": 1796128490.089329,
+        "clock": [
+          "0:00:02 / 0:00:24"
+        ],
+        "toolbarPause": 1
+      }
+    ],
+    "savedPositionMs": 3857,
+    "durationMs": 24032,
+    "hostElapsedSeconds": 7.477179207999143,
+    "sourceIsSilence": true
+  },
+  "contracts": {
+    "passedFunctionalSubset": true,
+    "nativeSemanticRecoveryAfterBadAndRepeatedGoodPassed": false,
+    "coldSemanticRecoveryPassed": true,
+    "all12TablesExactStages": [
+      "06-damaged-rejected",
+      "07-good-repeat-player",
+      "08-recovery-after-guard",
+      "09-cold-library",
+      "10-cold-audio-player",
+      "11-cold-closed-stable"
+    ],
+    "positionMs": 3857,
+    "iosDurationMs": 24032,
+    "ffprobeDurationMs": 24000,
+    "durationDifferenceMs": 32,
+    "durationCause": "未定位，不把两后端时长称为精确相等",
+    "completeAudioLocator": {
+      "track": "e1f21ea5-e31b-4431-a4ae-0fa1d8d75c79:primary-audio",
+      "revision": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765",
+      "positionMs": 3857
+    },
+    "originalSourcesExact": true,
+    "managedSHA256": "7d7f238aa52b898fddeb1b954943527cc2e24c3879d999daeabed0e5f1517765",
+    "noBad20ByteManagedFile": true,
+    "stopChangedUpdatedAtOnlyTables": [
+      "stored_audio_tracks",
+      "stored_reading_progresses"
+    ],
+    "coldPIDs": [
+      1804,
+      1809
+    ],
+    "probes": {
+      "globalActive": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 1804,
+        "bundleId": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201"
+      },
+      "accessibleSource": {}
+    },
+    "noFrameworkErrorsInArchivedLog": true
+  },
+  "nativeSemanticFailure": {
+    "triggerSequence": [
+      "Files打开有效MP3",
+      "实际播放→暂停3857ms→正常关闭",
+      "Files打开损坏MP3，实际(-11849) Operation Stopped拒绝，12表精确",
+      "Files再次打开有效MP3，数据/位置保持但原生控件消失"
+    ],
+    "failedCase": "07-good-repeat-player之后等待关闭按钮5秒未匹配，关闭输入未发送",
+    "classification": "既有正式冻结包/原生环境边界问题，层次与根因未定；本轮无产品修改，不归为本轮产品改动引入",
+    "evidence": [
+      "wait-source-failed.xml",
+      "07-good-repeat-player/tree.xml",
+      "08-recovery-after-guard/tree.xml",
+      "08-recovery-after-guard/original.png",
+      "08-native-semantic-probes.json"
+    ],
+    "observed": "全局前台确认独立包PID1804；OS图有完整播放器/暂停3秒，而XML有标签节点仅应用根，accessibleSource={}。固定原5秒失败及后续只读图/接口保留，不重发交接/关闭。",
+    "attemptedDiagnosis": [
+      "全局前台与锁屏守卫",
+      "应用原生XML与accessibleSource",
+      "OS原生优化截图",
+      "重复打开前后12表/AudioLocator完整一致",
+      "1804→1809冷进程重新书卡打开/关闭对照"
+    ],
+    "coldRecovery": "1809控件恢复，播放器原生21节点含导入/关闭/24秒时钟，正常关闭后稳定书库控件可用；不以新PID成功覆盖原PID失败",
+    "affectedBoundary": "本轮XCTest/原生无障碍暴露失败，实际画面与数据仍在；失败期间未另测触摸可用性或VoiceOver，不泛化为完全不可操作",
+    "relatedCode": "音频audio-position目前仍是连续Material Slider；没有用对八项排版滑块的既有修复直接推导根因或修改本控件"
+  },
+  "durationBoundary": {
+    "iosMs": 24032,
+    "ffprobeMs": 24000,
+    "differenceMs": 32,
+    "uiWholeSeconds": 24,
+    "cause": "未定位；不把两后端时长称精确一致"
+  },
+  "stop": {
+    "nativeEndPlaybackInputSent": true,
+    "miniPlayerButtonsAbsentAfterward": true,
+    "databaseChange": "仅最后音轨/进度updated_at刷新，完整位置/locator及其他表保持",
+    "immediateDiskPreference": {
+      "flutter.audio-playback.last-track": "e1f21ea5-e31b-4431-a4ae-0fa1d8d75c79:primary-audio"
+    },
+    "boundary": "UI已结束；即时NSUserDefaults磁盘副本仍有旧last-track，清理前未取得后续清除读回，不称持久选择键已清空"
+  },
+  "cleanup": {
+    "ownPackageAbsent": true,
+    "ownNativeSessionDeleted": true,
+    "originalFbooksAppCount": 5,
+    "originalFbooksAppBundleVersionURLExact": true,
+    "originalPrivateDataByteComparison": "未执行；只操作独立包，不以应用元数据代替私有库逐字节证明",
+    "preinstalledWDARetained": true,
+    "signals": [
+      {
+        "pid": 50119,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 50093,
+        "signal": "SIGINT"
+      }
+    ],
+    "processTerminalExitCodesPending": false,
+    "originalAppsNotLaunchedOrWrittenByThisRun": true,
+    "wdaExitCode": 75,
+    "usbExitCode": 0,
+    "wdaExitReason": "主动SIGINT停止XCTest"
+  },
+  "documentationAndSkillAssessment": "同步backlog/roadmap/architecture与MP3部分通过/语义失败边界；现有lessons已有原生根树/冷恢复不得覆盖旧失败规则，无需重复新规则或新技能",
+  "imagePolicy": "原PNG保留，进入模型前ICC如有转sRGB、最大1280×1600 WebP82，逐份image-metrics记录；本轮只查看语义缺失后的关键OS图",
+  "minimalFollowUp": {
+    "record": "audio-semantics-minimal-ios-physical-20261201.json",
+    "result": "无Slider、连续Material、Slider.adaptive三新PID18阶段纯Flutter最小流程均保留语义；无真实音频/Files/Provider时序，正式缺口未定位或修复，不盲替换控件"
+  },
+  "crossLayerFollowUp": {
+    "record": "audio-semantics-cross-layer-ios-physical-20261201.json",
+    "result": "正式main观察包1861同流程重现；Flutter30节点/语义开关true/播放状态保持，原生根1/UIKit3末端零尺寸。边界收窄至发布/原生桥接，具体根因与修复未完成。"
+  },
+  "adaptiveFixFollowUp": {
+    "report": "audio-mp3-adaptive-ios-physical-20261201.json",
+    "baseline": "PID1946同流程增量复现，孤立70随后引用但未重发",
+    "candidate": "仅iOS音频进度条adaptive，同真实流程通过；原生拖动9441ms和新PID1997冷恢复，原失败保留",
+    "qualification": "未改SDK，不将未直接观测的engine内部执行写成动态证据；其他验收缺口不关闭"
+  }
+}

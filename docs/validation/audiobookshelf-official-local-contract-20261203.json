@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-03",
+  "status": "passed_official_local_server_contract_import_and_offline_storage_resume",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-abs-live-20261203",
+  "scope": "官方Audiobookshelf真实源码构建实例，合成31本双轨书籍，仅回环监听；不是HTTP桩，不替代用户目标部署或原生音频播放器。",
+  "officialSource": {
+    "repository": "advplyr/audiobookshelf",
+    "release": "v2.38.0",
+    "releaseURL": "https://github.com/advplyr/audiobookshelf/releases/tag/v2.38.0",
+    "publishedAt": "2026-11-17T23:41:19Z",
+    "tagObjectSHA": "1fa9e53b81828323c26de6a6419cee14b08ef736",
+    "commitSHA": "1430c9fc642d586ff91c8d4cbed20aab2c47e473",
+    "packageGitBlobSHA": "1447c13e1fa1e0537ea3a6346ae86fa20e582be3",
+    "archiveURL": "https://codeload.github.com/advplyr/audiobookshelf/tar.gz/1430c9fc642d586ff91c8d4cbed20aab2c47e473",
+    "noLocalContainerRuntimeFound": true,
+    "earlierREADMEUppercase404ResolvedByRootListing": true
+  },
+  "sourceIntegrity": {
+    "pinnedCommit": "1430c9fc642d586ff91c8d4cbed20aab2c47e473",
+    "archiveBytes": 5713691,
+    "archiveSHA256": "91eef86158663183c224fb90c158a7cc6567dbc73eef9f748707667b41a21b84",
+    "packageGitBlobMatches": true,
+    "version": "2.38.0",
+    "filesExtracted": 1195,
+    "elapsedSeconds": 3.598735041
+  },
+  "runtime": {
+    "node": "24.22.3",
+    "sqlite": "3.44.2",
+    "bind": "127.0.0.1:18338",
+    "frontendBuilt": false,
+    "apiOnly": true,
+    "optionalNunicodeExtensionLoaded": false,
+    "binaryPaths": "使用本机FFmpeg/FFprobe；官方SKIP_BINARIES_CHECK仅跳过二进制查找，真实解码仍执行。",
+    "dependencyInstall": "临时目录npm ci --include=dev --ignore-scripts；sqlite3单独原生安装并实际require成功；npm run build:server成功。"
+  },
+  "verificationPlan": {
+    "mock": "失败回滚、取消、并发、轨道变化等业务分支沿用既有单元覆盖；不在真实服务逐分支重跑。",
+    "realContract": "正式HTTP适配器认证、31本分页、搜索、详情、两轨下载SHA及无效密钥401；正式导入器+真实SQLite/文件/FFmpeg。",
+    "notVerified": "用户特定部署/代理配置；原生音频播放声音与锁屏控制；真实传输中断和重下载恢复未执行。"
+  },
+  "contract": {
+    "officialServer": true,
+    "libraries": 1,
+    "pageSizes": [
+      30,
+      1
+    ],
+    "distinctBooks": 31,
+    "searchCount": 1,
+    "detailTrackCount": 2,
+    "downloads": [
+      {
+        "fileName": "01.mp3",
+        "bytes": 24468,
+        "sha256": "412fa72ebb6b4ade9e95dee413f2d7997d545e2dcba150ee2098da310ad6b9ce"
+      },
+      {
+        "fileName": "02.mp3",
+        "bytes": 32618,
+        "sha256": "0174bbd28d7450e4f818de06b7213cc972f810aa03ce64694c750c5d63d46cf8"
+      }
+    ],
+    "invalidToken401": true,
+    "requests": [
+      {
+        "path": "/api/libraries",
+        "query": "",
+        "status": 200,
+        "bearerPresent": true
+      },
+      {
+        "path": "/api/libraries/aff77be4-8d47-4fde-8757-e1e62a3448a3/items",
+        "query": "page=0&limit=30&expanded=1&sort=media.metadata.title",
+        "status": 200,
+        "bearerPresent": true
+      },
+      {
+        "path": "/api/libraries/aff77be4-8d47-4fde-8757-e1e62a3448a3/items",
+        "query": "page=1&limit=30&expanded=1&sort=media.metadata.title",
+        "status": 200,
+        "bearerPresent": true
+      },
+      {
+        "path": "/api/libraries",
+        "query": "",
+        "status": 200,
+        "bearerPresent": true
+      },
+      {
+        "path": "/api/libraries/aff77be4-8d47-4fde-8757-e1e62a3448a3/search",
+        "query": "q=Fbooks+Contract+00&limit=100",
+        "status": 200,
+        "bearerPresent": true
+      },
+      {
+        "path": "/api/items/637cbff8-008f-422c-8e3b-ba72bbb02a23",
+        "query": "expanded=1",
+        "status": 200,
+        "bearerPresent": true
+      },
+      {
+        "path": "/api/items/637cbff8-008f-422c-8e3b-ba72bbb02a23/file/45987851/download",
+        "query": "",
+        "status": 200,
+        "bearerPresent": true
+      },
+      {
+        "path": "/api/items/637cbff8-008f-422c-8e3b-ba72bbb02a23/file/45987852/download",
+        "query": "",
+        "status": 200,
+        "bearerPresent": true
+      },
+      {
+        "path": "/api/libraries",
+        "query": "",
+        "status": 401,
+        "bearerPresent": true
+      }
+    ]
+  },
+  "importAndOffline": {
+    "productionImporter": true,
+    "originalImportNotRepeated": true,
+    "realSQLite": true,
+    "tracks": [
+      {
+        "title": "01.mp3",
+        "sha256": "412fa72ebb6b4ade9e95dee413f2d7997d545e2dcba150ee2098da310ad6b9ce",
+        "durationMs": 3000
+      },
+      {
+        "title": "02.mp3",
+        "sha256": "0174bbd28d7450e4f818de06b7213cc972f810aa03ce64694c750c5d63d46cf8",
+        "durationMs": 4000
+      }
+    ],
+    "HTTPClientNotCreatedInFollowup": true,
+    "resumePositionMs": 2000,
+    "resumeRate": 1.25,
+    "resumeTrackAndRevisionExact": true,
+    "ffmpegOfflineSeekDecodeExit": 0,
+    "PCMBytes": 88200,
+    "nativeAudioPlayback": false
+  },
+  "revocation": {
+    "apiKeyRevoked": true,
+    "revokedKey401": true,
+    "authSessionsRemaining": 0,
+    "requests": [
+      {
+        "path": "/api/api-keys/77ad59d0-bc5d-4f38-bc58-5662e31bbd7b",
+        "method": "DELETE",
+        "status": 200
+      },
+      {
+        "path": "/api/libraries",
+        "method": "GET",
+        "status": 401
+      },
+      {
+        "path": "/api/me/sessions",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "path": "/api/me/sessions/4d33683e-6233-412c-939b-5bb4cc7f27de",
+        "method": "DELETE",
+        "status": 200
+      },
+      {
+        "path": "/api/me/sessions",
+        "method": "GET",
+        "status": 200
+      }
+    ]
+  },
+  "cleanup": {
+    "serverTerminalExit": 143,
+    "serverStoppedByOwnedSIGTERM": true,
+    "apiKeyRevoked": true,
+    "authSessionsRemaining": 0,
+    "privateConfigurationRemoved": true,
+    "metadataRemoved": true,
+    "credentialsFileRemoved": true
+  },
+  "baseline": {
+    "productCodeChanged": false,
+    "iPhoneProductInputsMatched": 548,
+    "commonInputsMatching5469": 509,
+    "flutterAnalyzeRerun": false,
+    "fullSuiteRerun": false,
+    "temporaryOfflineFollowupTestsPassed": 1
+  },
+  "retainedFailures": [
+    {
+      "case": "README.md 404",
+      "classification": "资料定位大小写错误",
+      "resolution": "根目录只读列表确认readme.md。"
+    },
+    {
+      "case": "沙箱npm DNS ENOTFOUND",
+      "classification": "环境网络访问权限",
+      "resolution": "保留原日志后仅临时依赖下载使用授权网络。"
+    },
+    {
+      "case": "official ABS multitrack import and offline persisted resume",
+      "classification": "量具错误；FFmpeg PCM二进制被默认UTF-8解码，FormatException offset5854",
+      "resolution": "原次导入/真实解码/保存时钟/重开数据库已完成；保留失败，用独立只读测试以stdoutEncoding:null读取原SQLite和文件，不重复导入或网络；88200字节PCM，1项通过。"
+    }
+  ],
+  "limitations": [
+    "官方本机源码实例未构建网页前端；可选nunicode扩展未加载，未验证重音/Unicode折叠搜索。",
+    "离线续播仅持久化轨道/位置/速率及FFmpeg本地seek解码；未声称原生播放器真机声音通过。",
+    "真实失败恢复和原生离线续播继续保留清单待验，服务端进度同步/ebookFile配对仍延期。"
+  ],
+  "evidence": [
+    {
+      "path": "pinned-source.json",
+      "bytes": 596,
+      "sha256": "510f2400cd1ed383478e9e087aea662c8debe36223b2a89e1f0bed1c28a8ee90"
+    },
+    {
+      "path": "source-fetch-result.json",
+      "bytes": 293,
+      "sha256": "a2fd25a9028fc8587a1886fdb23e82af69cde7e113cdf3c2f161aff478444ff2"
+    },
+    {
+      "path": "build-server.log",
+      "bytes": 69,
+      "sha256": "ac3026e033123f6bc5fbf49a0139406cdcf9b30e6fc5387140623d84b0bec34c"
+    },
+    {
+      "path": "sqlite3-rebuild.log",
+      "bytes": 154,
+      "sha256": "520afc7306d514f83c71817f54d7e37895ea9afc8efb21f84f59def6aa481c38"
+    },
+    {
+      "path": "setup-safe.json",
+      "bytes": 542,
+      "sha256": "9f8fed4ccd4daa1773d9d2778fa2132f168d33a50ec9fd00b31532637debca8a"
+    },
+    {
+      "path": "contract-result.json",
+      "bytes": 1946,
+      "sha256": "e71b9ab38b77b7465387389e418bc9976ee6efec18dc00160c2e1bd98aa880b3"
+    },
+    {
+      "path": "import-test.log",
+      "bytes": 496,
+      "sha256": "a06b151f7b29b8d62f64e2cb471207f4e80b4f1be73aaa434a228e2bcd10cc52"
+    },
+    {
+      "path": "offline-followup-test.log",
+      "bytes": 183,
+      "sha256": "2cf1e58dd567e5963d616e9ca09fd19628e54647bbe8f7d95c6c06108c9da7e7"
+    },
+    {
+      "path": "import-result.json",
+      "bytes": 507,
+      "sha256": "32383cfd36ff4ccf6512cf6672959904a0aa19e9dcfdfa62e4022c56f590fb61"
+    },
+    {
+      "path": "revoke-result.json",
+      "bytes": 627,
+      "sha256": "ef31a10519640af1cffc0c89a364b629fee2f6157e4993c073216ccb779425ed"
+    },
+    {
+      "path": "stop-request.json",
+      "bytes": 99,
+      "sha256": "c77d7befc8de7f67524960be8882313e4a49742356494414103ad4535833bf40"
+    },
+    {
+      "path": "cleanup-result.json",
+      "bytes": 9744,
+      "sha256": "e86179da9cdc3e4ba85a45a13452b7dd34c36af02b34442f7608ab11e4c0c2fe"
+    },
+    {
+      "path": "bin/contract.dart",
+      "bytes": 3952,
+      "sha256": "29b40377208632491c2624968207159edf3068e59f26c79bdbdf123de178a0b1"
+    },
+    {
+      "path": "import_contract_test.dart",
+      "bytes": 4969,
+      "sha256": "bed7a2b4c423c4a83daba0154c0a27931a9faa84e66dac1bbc5926ab1a728637"
+    },
+    {
+      "path": "offline_followup_test.dart",
+      "bytes": 4088,
+      "sha256": "4a63246793ab39a0b485baf577eed3f341f72687e160c4e3a5f249b1ad04d2fe"
+    }
+  ]
+}

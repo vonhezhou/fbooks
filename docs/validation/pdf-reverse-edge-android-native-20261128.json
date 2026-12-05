@@ -1,0 +1,304 @@
+{
+  "date": "2026-11-28",
+  "scope": "Android PDF起始手柄顶部边缘反向滚动与离线恢复",
+  "status": "受控范围通过",
+  "verificationPlan": {
+    "unit": "本轮无产品改动，沿用已通过的7项边缘、3项菜单及5378项全量，不重复运行",
+    "native": "相同两页PDF的原生起始手柄，固定终点、逐页范围和精确引文；同指针停留前后画面证明滚动，来源停止后新进程恢复",
+    "notCovered": "iPad反向边缘、水平边缘、复杂PDF、真机与无障碍"
+  },
+  "device": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "pixels": [
+      1080,
+      2400
+    ],
+    "density": 420,
+    "physical": false,
+    "disks": {
+      "pid": 36004,
+      "command": "36004 /Users/von/Library/Android/sdk/emulator/qemu/darwin-aarch64/qemu-system-aarch64-headless -avd Codex_Font_Visual_API_36 -datadir /private/tmp/fbooks-pdf-android-native-20261128/isolated-device -data /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img -cache /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img -encryption-key /private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img -port 5556 -no-window -no-audio -no-snapshot -gpu swiftshader -no-boot-anim -memory 3072",
+      "disks": [
+        {
+          "fd": "30",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img.qcow2"
+        },
+        {
+          "fd": "31",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/encryptionkey.img"
+        },
+        {
+          "fd": "32",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img.qcow2"
+        },
+        {
+          "fd": "33",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/userdata.img"
+        },
+        {
+          "fd": "34",
+          "access": "u",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img.qcow2"
+        },
+        {
+          "fd": "35",
+          "access": "r",
+          "name": "/private/tmp/fbooks-pdf-android-native-20261128/isolated-device/cache.img"
+        }
+      ]
+    },
+    "otherTask5554Untouched": true,
+    "excludedIPhoneNotUsed": true
+  },
+  "product": {
+    "apk": "frozen-product.apk",
+    "sha256": "44f493f74060eb2ee26bc057b00e4d6087a138bb16a462bf9f554c1ff88faf01",
+    "inputs": "product-inputs.json",
+    "inputCount": 417,
+    "currentFilesMatch": true,
+    "noProductChanges": true,
+    "previousValidation": "pdf-edge-scroll-and-menu-android-native-20261128.json"
+  },
+  "firstReverseGroup": {
+    "record": {
+      "id": "67aef555-935d-4df1-9b18-945242c1a4a4",
+      "publication_id": "ea088de4-5e1b-44e0-9d8d-a4bf9cbab11b",
+      "locator_type": "pdf-text-range",
+      "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":2,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":22,\"version\":1}]}",
+      "quote": "F Range Page 1\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha",
+      "color": "yellow",
+      "note": "",
+      "created_at": 1795868328,
+      "updated_at": 1795868328
+    },
+    "fixedEndPage": 2,
+    "fixedEnd": 22,
+    "quoteMatchesExactSourceRanges": true,
+    "progressAfterDeferredTapWindow": 1,
+    "nativeHold": {
+      "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "downTimeMs": 183538,
+      "actualHoldMs": 4013,
+      "requestedDragMs": 1200,
+      "trace": [
+        {
+          "action": 0,
+          "x": 65,
+          "y": 1145,
+          "uptimeMs": 183538
+        },
+        {
+          "action": 2,
+          "x": 130,
+          "y": 85,
+          "uptimeMs": 184738
+        },
+        {
+          "action": 2,
+          "x": 130,
+          "y": 85,
+          "uptimeMs": 184765
+        },
+        {
+          "action": 2,
+          "x": 130,
+          "y": 85,
+          "uptimeMs": 188778
+        },
+        {
+          "action": 1,
+          "x": 130,
+          "y": 85,
+          "uptimeMs": 188786
+        }
+      ]
+    },
+    "claim": "含4秒停留的反向边缘手势；未独立观测滚动在停留阶段的增量"
+  },
+  "independentHoldGroup": {
+    "driver": {
+      "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "downTimeMs": 329847,
+      "actualHoldMs": 4011,
+      "requestedDragMs": 200,
+      "trace": [
+        {
+          "action": 0,
+          "x": 65,
+          "y": 1231,
+          "uptimeMs": 329847
+        },
+        {
+          "action": 2,
+          "x": 130,
+          "y": 85,
+          "uptimeMs": 330050
+        },
+        {
+          "capture": "start",
+          "startMs": 330076,
+          "endMs": 330309
+        },
+        {
+          "action": 2,
+          "x": 130,
+          "y": 85,
+          "uptimeMs": 330309
+        },
+        {
+          "action": 2,
+          "x": 130,
+          "y": 85,
+          "uptimeMs": 334320
+        },
+        {
+          "capture": "end",
+          "startMs": 334336,
+          "endMs": 334617
+        },
+        {
+          "action": 1,
+          "x": 130,
+          "y": 85,
+          "uptimeMs": 334617
+        }
+      ],
+      "visualHoldEvidence": {
+        "startCropPixels": [
+          98,
+          1055,
+          460,
+          1094
+        ],
+        "bestEndCropPixels": [
+          98,
+          1546,
+          460,
+          1585
+        ],
+        "luminanceThreshold": 150,
+        "textMaskIntersectionOverUnion": 0.9218529707955689,
+        "verticalMovementPhysicalPixelsApprox": 491,
+        "uncertaintyPixels": 1,
+        "samePointerHeldAtBothCaptures": true,
+        "rgbExactMatch": false,
+        "failedInitialMetric": "RGB模板无逐像素相同位置；黑色各通道<100阈值因叠加高亮无命中，均不能作像素一致声明"
+      }
+    },
+    "annotation": {
+      "record": {
+        "id": "f3115a97-d4db-40b2-910a-e9898eea729e",
+        "publication_id": "ea088de4-5e1b-44e0-9d8d-a4bf9cbab11b",
+        "locator_type": "pdf-text-range",
+        "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"a340f606d4004afa24efa56db9586ecb05ba82e6d7b178d54a552e7b398b1592\",\"start\":2,\"end\":158,\"version\":1},{\"page\":2,\"revision\":\"9f2eadda30d8eb1d109660337bf042e0fcc181e16a8781a8aa88a23ac6609894\",\"start\":0,\"end\":48,\"version\":1}]}",
+        "quote": "F Range Page 1\nAlpha bravo charlie delta.\nEcho foxtrot golf hotel.\nIndia juliet kilo lima.\nMike november oscar papa.\nIndependent annotation fixture - page 1\nPDF Range Page 2\nAlpha bravo charlie delta.\nEcho",
+        "color": "yellow",
+        "note": "",
+        "created_at": 1795868483,
+        "updated_at": 1795868483
+      },
+      "priorRecordUnchanged": true,
+      "fixedEnd": 48,
+      "quoteMatchesExactSourceRanges": true,
+      "pageOneProgressRetained": true
+    },
+    "interpretation": "200ms接近边缘后坐标固定130/85，停留起止截图均在同一次DOWN与UP之间；第2页标题向下移动约491±1px，证明停留期反向滚动。不是逐像素相同声明"
+  },
+  "offlineRestart": {
+    "oldPid": 3046,
+    "newPid": 4880,
+    "completeAnnotationRowsIdentical": true,
+    "sourceRowsIdentical": true,
+    "pageOneProgressRestored": true,
+    "singlePageDefaultRetained": true,
+    "sourceStoppedPid": 36087
+  },
+  "visual": {
+    "crop": [
+      70,
+      160,
+      590,
+      1315
+    ],
+    "rgbDifferenceBoundingBox": null,
+    "originalBytes": 136555,
+    "originalPixels": [
+      1080,
+      2400
+    ],
+    "optimizedBytes": 23646,
+    "optimizedPixels": [
+      720,
+      1600
+    ]
+  },
+  "visualInspection": "27-restored.webp第一页面首及两页高亮可见；原图保留，优化副本后查看",
+  "cleanup": {
+    "allBusinessTablesEqualBaseline": true,
+    "originalPreferencesUnchanged": true,
+    "managedFilesAbsent": [
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/9cd864fd-a21e-4632-9678-fb9c0b841e67.pdf",
+      "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/bb43300e-9b5d-4005-91f9-e47c5bec7434.png"
+    ],
+    "installedApkSha256": "44f493f74060eb2ee26bc057b00e4d6087a138bb16a462bf9f554c1ff88faf01",
+    "quickCheck": "ok",
+    "archiveMembers": [
+      {
+        "path": "final-archive.sqlite",
+        "bytes": 110592,
+        "sha256": "b917d070c3208670a0cf09fd7b8dd6796231455a92398c030a643ac10e3d000f"
+      },
+      {
+        "path": "final-preferences.xml",
+        "bytes": 926,
+        "sha256": "2c7bb79532e3ffdbdfca9ee5569c8a35a44cc09fa1b879c040ed3c9fa508fec6"
+      },
+      {
+        "path": "36-removed.json",
+        "bytes": 13709,
+        "sha256": "ce3398f99261295e80d522b92621aba95bf89dd579ed38c917fac64b9d68d2ee"
+      },
+      {
+        "path": "26-second-contract.json",
+        "bytes": 940,
+        "sha256": "4cbff1ed0ca47fec0dbb6eff77221c49fa5edafadfee089605e03c62c1b28fc1"
+      }
+    ],
+    "archiveScope": "consistent SQLite backup, exact preferences and business evidence; excludes Flutter assets",
+    "guestSynced": true,
+    "appForceStopped": true,
+    "emulatorKillRequested": true,
+    "device": "emulator-5556"
+  },
+  "emulatorExitCode": 0,
+  "sourceExitCode": 130,
+  "retainedFailures": [
+    {
+      "failure": "通用drive.py swipe只允许设置面板，长按调用在输入前被guard拒绝",
+      "classification": "验收驱动边界",
+      "resolution": "未发送失败动作；按第二页实际字行几何单次发原生长按，不放宽原guard"
+    },
+    {
+      "failure": "停留截图RGB精确匹配无位置，黑色各通道<100阈值无命中",
+      "classification": "图像量具假设",
+      "resolution": "保留非像素相同结论；使用灰度<150字形掩码，IoU约0.922，位移只称491±1px"
+    }
+  ],
+  "limitations": [
+    "未证明所有方向或所有PDF均支持",
+    "首组1200ms接近后有4013ms停留，但未独立观测停留增量；以第二组同指针起止截图补足",
+    "iPad反向边缘、水平边缘、复杂PDF、真机和无障碍仍未验"
+  ],
+  "documentationAssessment": "同步现有路线图、清单和证据；同指针停留规则已有，补强其观测条件，不新增技能",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-reverse-edge-android-native-20261128",
+    "manifest": "evidence-manifest.json",
+    "files": 191,
+    "sha256": "6839bb785fa84b564eb2c7fef139a0742c09f68cd213934a3a55dd1809dc73e5"
+  }
+}

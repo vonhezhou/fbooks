@@ -12,6 +12,7 @@ import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
 import 'package:fbooks/data/persistence/drift_publication_repository.dart';
 import 'package:fbooks/data/persistence/drift_reading_progress_repository.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -43,6 +44,10 @@ class _Files implements ManagedAssetStore {
 }
 
 class _Inspector implements AudioFileInspector {
+  bool seekable = true;
+  @override
+  Future<bool> supportsSeeking(Uri file) async => seekable;
+
   @override
   Future<Duration> inspect(Uri file) async {
     final bytes = await File.fromUri(file).readAsBytes();
@@ -189,6 +194,38 @@ void main() {
     expect((await prepare.prepare(book.id)).id, primary.id);
     await expectLater(tracks.delete(book.id, primary.id), throwsStateError);
   });
+  test(
+    'same-revision start-only primary restart retains the audio locator',
+    () async {
+      inspector.seekable = false;
+      final original = await source('book.m4b', [1, 2]);
+      final book = (await importer.importCandidates([original]))
+          .imported
+          .single;
+      final primary = await prepare.prepare(book.id);
+      await tracks.saveProgress(
+        primary.id,
+        revision: primary.revision,
+        position: const Duration(seconds: 17),
+        duration: primary.duration,
+        rate: 1.5,
+      );
+      final before = await DriftReadingProgressRepository(database)
+          .load(book.id);
+      inspector.seekable = false;
+      final restarted = await prepare.prepare(book.id, restart: true);
+      expect(restarted.position, const Duration(seconds: 17));
+      expect(restarted.rate, 1.5);
+      final after = await DriftReadingProgressRepository(database)
+          .load(book.id);
+      expect(
+        ReadingLocatorCodec.encode(after!.locator).value,
+        ReadingLocatorCodec.encode(before!.locator).value,
+      );
+      expect(after.progression, before.progression);
+    },
+  );
+
   test(
     'revised audio keeps its old checkpoint until an explicit primary restart',
     () async {

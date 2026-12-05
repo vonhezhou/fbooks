@@ -1,0 +1,526 @@
+{
+  "date": "2026-11-29",
+  "scope": "iPad portrait simulator public complex PDF independent end/start handle cross-page selection",
+  "device": {
+    "udid": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+    "name": "FbooksOPDSiPad20261127",
+    "port": 60935,
+    "bundle": "com.github.vonhezhou.fbooks.mansouCancelAcceptance",
+    "dataContainer": "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/A7492867-6173-4C1D-A360-95B9E34ED99D",
+    "sessionId": "648C66B0-93D2-41AE-8341-6594734A9DE6",
+    "pid": 62448
+  },
+  "source": {
+    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+    "file": "resnet-cvpr2016.pdf",
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "pages": 9,
+    "structuredText": "structured-text.json",
+    "structuredTextSha256": "b71fecb5923859b1fa44696fe2a082b71def1e9277581ee042316ee8cec50f45"
+  },
+  "product": {
+    "inputs": 417,
+    "allInputsMatchWorkspace": true,
+    "appFiles": 216,
+    "allAppFilesMatchManifest": true,
+    "noProductChanges": true,
+    "baseline": "same 417 product inputs as prior 44 modules/analyze/full5379 passing source; no repeated tests this round"
+  },
+  "packaging": {
+    "bundleIdentifiers": {
+      "Info.plist": {
+        "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+        "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance"
+      },
+      "PlugIns/ShareExtension.appex/Info.plist": {
+        "old": "com.github.vonhezhou.fbooks.systemOpenAcceptance.ShareExtension",
+        "new": "com.github.vonhezhou.fbooks.mansouCancelAcceptance.ShareExtension"
+      }
+    },
+    "adHocSignatureVerified": true,
+    "originalAppNeverInstalled": true,
+    "files": 216
+  },
+  "forward": {
+    "plan": {
+      "start": [
+        140,
+        386
+      ],
+      "end": [
+        520,
+        1140
+      ],
+      "stationaryMoveMs": 4000,
+      "expectedFixedStart": 169,
+      "allSelectUsed": false
+    },
+    "driver": {
+      "requestSeconds": 4.538813834,
+      "captures": [
+        {
+          "requestElapsed": 1.201228,
+          "requestStillRunning": true,
+          "file": "08-forward-during-1.2-original.png"
+        },
+        {
+          "requestElapsed": 3.506871,
+          "requestStillRunning": true,
+          "file": "08-forward-during-3.5-original.png"
+        }
+      ],
+      "errors": [],
+      "requestCompleted": true,
+      "stationaryMoveRequestedMs": 4000
+    },
+    "saved": {
+      "record": {
+        "id": "051ea207-047e-4cbe-8a71-5d3d526e6557",
+        "publication_id": "8cc8ce02-564b-4a40-b2c2-f63a4f7850b6",
+        "locator_type": "pdf-text-range",
+        "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":169,\"end\":4240,\"version\":1},{\"page\":2,\"revision\":\"6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e\",\"start\":0,\"end\":4883,\"version\":1}]}",
+        "quote": "Deeper neural networks are more difficult to train. We\npresent a residual learning framework to ease the training\nof networks that are substantially deeper than those used\npreviously. We explicitly reformulate the layers as learn\u0002ing residual functions with reference to the layer inputs, in\u0002stead of learning unreferenced functions. We provide com\u0002prehensive empirical evidence showing that these residual\nnetworks are easier to optimize, and can gain accuracy from\nconsiderably increased depth. On the ImageNet dataset we\nevaluate residual nets with a depth of up to 152 layers—8×\ndeeper than VGG nets [40] but still having lower complex\u0002ity. An ensemble of these residual nets achieves 3.57% error\non the ImageNet test set. This result won the 1st place on the\nILSVRC 2015 classification task. We also present analysis\non CIFAR-10 with 100 and 1000 layers.\nThe depth of representations is of central importance\nfor many visual recognition tasks. Solely due to our ex\u0002tremely deep representations, we obtain a 28% relative im\u0002provement on the COCO object detection dataset. Deep\nresidual nets are foundations of our submissions to ILSVRC\n& COCO 2015 competitions1\n, where we also won the 1st\nplaces on the tasks of ImageNet detection, ImageNet local\u0002ization, COCO detection, and COCO segmentation.\n1. Introduction\nDeep convolutional neural networks [22, 21] have led\nto a series of breakthroughs for image classification [21,\n49, 39]. Deep networks naturally integrate low/mid/high\u0002level features [49] and classifiers in an end-to-end multi\u0002layer fashion, and the “levels” of features can be enriched\nby the number of stacked layers (depth). Recent evidence\n[40, 43] reveals that network depth is of crucial importance,\nand the leading results [40, 43, 12, 16] on the challenging\nImageNet dataset [35] all exploit “very deep” [40] models,\nwith a depth of sixteen [40] to thirty [16]. Many other non\u0002trivial visual recognition tasks [7, 11, 6, 32, 27] have also\n1http://image-net.org/challenges/LSVRC/2015/ and\nhttp://mscoco.org/dataset/#detections-challenge2015.\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntraining error (%)\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntest error (%)\n56-layer\n20-layer\n56-layer\n20-layer\nFigure 1. Training error (left) and test error (right) on CIFAR-10\nwith 20-layer and 56-layer “plain” networks. The deeper network\nhas higher training error, and thus test error. Similar phenomena\non ImageNet is presented in Fig. 4.\ngreatly benefited from very deep models.\nDriven by the significance of depth, a question arises: Is\nlearning better networks as easy as stacking more layers?\nAn obstacle to answering this question was the notorious\nproblem of vanishing/exploding gradients [14, 1, 8], which\nhamper convergence from the beginning. This problem,\nhowever, has been largely addressed by normalized initial\u0002ization [23, 8, 36, 12] and intermediate normalization layers\n[16], which enable networks with tens of layers to start con\u0002verging for stochastic gradient descent (SGD) with back\u0002propagation [22].\nWhen deeper networks are able to start converging, a\ndegradation problem has been exposed: with the network\ndepth increasing, accuracy gets saturated (which might be\nunsurprising) and then degrades rapidly. Unexpectedly,\nsuch degradation is not caused by overfitting, and adding\nmore layers to a suitably deep model leads to higher train\u0002ing error, as reported in [10, 41] and thoroughly verified by\nour experiments. Fig. 1 shows a typical example.\nThe degradation (of training accuracy) indicates that not\nall systems are similarly easy to optimize. Let us consider a\nshallower architecture and its deeper counterpart that adds\nmore layers onto it. There exists a solution by construction\nto the deeper model: the added layers are identity mapping,\nand the other layers are copied from the learned shallower\nmodel. The existence of this constructed solution indicates\nthat a deeper model should produce no higher training error\nthan its shallower counterpart. But experiments show that\nour current solvers on hand are unable to find solutions that\n1770\nidentity\nweight layer\nweight layer\nrelu\nrelu\nF(x) + x\nx\nF(x)\nx\nFigure 2. Residual learning: a building block.\nare comparably good or better than the constructed solution\n(or unable to do so in feasible time).\nIn this paper, we address the degradation problem by\nintroducing a deep residual learning framework. In\u0002stead of hoping each few stacked layers directly fit a\ndesired underlying mapping, we explicitly let these lay\u0002ers fit a residual mapping. Formally, denoting the desired\nunderlying mapping as H(x), we let the stacked nonlinear\nlayers fit another mapping of F(x) := H(x)−x. The orig\u0002inal mapping is recast into F(x)+x. We hypothesize that it\nis easier to optimize the residual mapping than to optimize\nthe original, unreferenced mapping. To the extreme, if an\nidentity mapping were optimal, it would be easier to push\nthe residual to zero than to fit an identity mapping by a stack\nof nonlinear layers.\nThe formulation of F(x)+x can be realized by feedfor\u0002ward neural networks with “shortcut connections” (Fig. 2).\nShortcut connections [2, 33, 48] are those skipping one or\nmore layers. In our case, the shortcut connections simply\nperform identity mapping, and their outputs are added to\nthe outputs of the stacked layers (Fig. 2). Identity short\u0002cut connections add neither extra parameter nor computa\u0002tional complexity. The entire network can still be trained\nend-to-end by SGD with backpropagation, and can be eas\u0002ily implemented using common libraries (e.g., Caffe [19])\nwithout modifying the solvers.\nWe present comprehensive experiments on ImageNet\n[35] to show the degradation problem and evaluate our\nmethod. We show that: 1) Our extremely deep residual nets\nare easy to optimize, but the counterpart “plain” nets (that\nsimply stack layers) exhibit higher training error when the\ndepth increases; 2) Our deep residual nets can easily enjoy\naccuracy gains from greatly increased depth, producing re\u0002sults substantially better than previous networks.\nSimilar phenomena are also shown on the CIFAR-10 set\n[20], suggesting that the optimization difficulties and the\neffects of our method are not just akin to a particular dataset.\nWe present successfully trained models on this dataset with\nover 100 layers, and explore models with over 1000 layers.\nOn the ImageNet classification dataset [35], we obtain\nexcellent results by extremely deep residual nets. Our 152-\nlayer residual net is the deepest network ever presented on\nImageNet, while still having lower complexity than VGG\nnets [40]. Our ensemble has 3.57% top-5 error on the\nImageNet test set, and won the 1st place in the ILSVRC\n2015 classification competition. The extremely deep rep\u0002resentations also have excellent generalization performance\non other recognition tasks, and lead us to further win the\n1st places on: ImageNet detection, ImageNet localization,\nCOCO detection, and COCO segmentation in ILSVRC &\nCOCO 2015 competitions. This strong evidence shows that\nthe residual learning principle is generic, and we expect that\nit is applicable in other vision and non-vision problems.\n2. Related Work\nResidual Representations. In image recognition, VLAD\n[18] is a representation that encodes by the residual vectors\nwith respect to a dictionary, and Fisher Vector [30] can be\nformulated as a probabilistic version [18] of VLAD. Both\nof them are powerful shallow representations for image re\u0002trieval and classification [4, 47]. For vector quantization,\nencoding residual vectors [17] is shown to be more effec\u0002tive than encoding original vectors.\nIn low-level vision and computer graphics, for solv\u0002ing Partial Differential Equations (PDEs), the widely used\nMultigrid method [3] reformulates the system as subprob\u0002lems at multiple scales, where each subproblem is respon\u0002sible for the residual solution between a coarser and a finer\nscale. An alternative to Multigrid is hierarchical basis pre\u0002conditioning [44, 45], which relies on variables that repre\u0002sent residual vectors between two scales. It has been shown\n[3, 44, 45] that these solvers converge much faster than stan\u0002dard solvers that are unaware of the residual nature of the\nsolutions. These methods suggest that a good reformulation\nor preconditioning can simplify the optimization.\nShortcut Connections. Practices and theories that lead to\nshortcut connections [2, 33, 48] have been studied for a long\ntime. An early practice of training multi-layer perceptrons\n(MLPs) is to add a linear layer connected from the network\ninput to the output [33, 48]. In [43, 24], a few interme\u0002diate layers are directly connected to auxiliary classifiers\nfor addressing vanishing/exploding gradients. The papers\nof [38, 37, 31, 46] propose methods for centering layer re\u0002sponses, gradients, and propagated errors, implemented by\nshortcut connections. In [43], an “inception” layer is com\u0002posed of a shortcut branch and a few deeper branches.\nConcurrent with",
+        "color": "yellow",
+        "note": "",
+        "created_at": 1795883003,
+        "updated_at": 1795883003
+      },
+      "ranges": [
+        {
+          "page": 1,
+          "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+          "start": 169,
+          "end": 4240,
+          "version": 1
+        },
+        {
+          "page": 2,
+          "revision": "6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e",
+          "start": 0,
+          "end": 4883,
+          "version": 1
+        }
+      ],
+      "buttons": [
+        {
+          "label": "复制",
+          "x": 378.0,
+          "y": 1053.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "全选",
+          "x": 441.0,
+          "y": 1053.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "高亮",
+          "x": 503.0,
+          "y": 1053.0,
+          "width": 64.0,
+          "height": 58.0
+        },
+        {
+          "label": "添加笔记",
+          "x": 566.0,
+          "y": 1053.0,
+          "width": 94.0,
+          "height": 58.0
+        }
+      ],
+      "previousFullRowsUnchanged": true,
+      "allSelectUsed": false,
+      "fixedStartPreserved": true,
+      "allRevisionsMatch": true,
+      "quoteMatchesExactSource": true,
+      "quoteSha256": "af9883b95647f672fd3b27cb7b54df1f962794c9b723c13539e5d6f65e4f79f1",
+      "quoteLengthUtf16": 8955,
+      "progress": [
+        {
+          "publication_id": "8cc8ce02-564b-4a40-b2c2-f63a4f7850b6",
+          "locator_type": "pdf-page",
+          "locator_value": "2",
+          "progression": 0.2222222222222222,
+          "updated_at": 1795882969
+        }
+      ]
+    }
+  },
+  "reverse": {
+    "initialSelection": {
+      "nativeLine": {
+        "y": 623,
+        "x": 414,
+        "width": 308,
+        "height": 13
+      },
+      "word": "Residual",
+      "expectedWordRange": [
+        3081,
+        3089
+      ],
+      "page": 2,
+      "action": {
+        "actions": [
+          {
+            "type": "pointer",
+            "id": "reverseWord",
+            "parameters": {
+              "pointerType": "touch"
+            },
+            "actions": [
+              {
+                "type": "pointerMove",
+                "duration": 0,
+                "x": 430,
+                "y": 629
+              },
+              {
+                "type": "pointerDown",
+                "button": 0
+              },
+              {
+                "type": "pause",
+                "duration": 850
+              },
+              {
+                "type": "pointerUp",
+                "button": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "plan": {
+      "start": [
+        400,
+        611
+      ],
+      "end": [
+        520,
+        40
+      ],
+      "stationaryMoveMs": 4000,
+      "expectedFixedEnd": 3089,
+      "allSelectUsed": false
+    },
+    "driver": {
+      "requestSeconds": 4.6410962080000004,
+      "captures": [
+        {
+          "requestElapsed": 1.2097272079999999,
+          "requestStillRunning": true,
+          "file": "19-reverse-during-1.2-original.png"
+        },
+        {
+          "requestElapsed": 3.508690333,
+          "requestStillRunning": true,
+          "file": "19-reverse-during-3.5-original.png"
+        }
+      ],
+      "errors": [],
+      "requestCompleted": true,
+      "stationaryMoveRequestedMs": 4000
+    },
+    "saved": {
+      "record": {
+        "id": "1963542e-b7d4-4d16-85e9-769cc207bb57",
+        "publication_id": "8cc8ce02-564b-4a40-b2c2-f63a4f7850b6",
+        "locator_type": "pdf-text-range",
+        "locator_value": "{\"page\":1,\"ranges\":[{\"page\":1,\"revision\":\"68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25\",\"start\":37,\"end\":4240,\"version\":1},{\"page\":2,\"revision\":\"6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e\",\"start\":0,\"end\":3089,\"version\":1}]}",
+        "quote": "gnition\nKaiming He Xiangyu Zhang Shaoqing Ren Jian Sun\nMicrosoft Research\n{kahe, v-xiangz, v-shren, jiansun}@microsoft.com\nAbstract\nDeeper neural networks are more difficult to train. We\npresent a residual learning framework to ease the training\nof networks that are substantially deeper than those used\npreviously. We explicitly reformulate the layers as learn\u0002ing residual functions with reference to the layer inputs, in\u0002stead of learning unreferenced functions. We provide com\u0002prehensive empirical evidence showing that these residual\nnetworks are easier to optimize, and can gain accuracy from\nconsiderably increased depth. On the ImageNet dataset we\nevaluate residual nets with a depth of up to 152 layers—8×\ndeeper than VGG nets [40] but still having lower complex\u0002ity. An ensemble of these residual nets achieves 3.57% error\non the ImageNet test set. This result won the 1st place on the\nILSVRC 2015 classification task. We also present analysis\non CIFAR-10 with 100 and 1000 layers.\nThe depth of representations is of central importance\nfor many visual recognition tasks. Solely due to our ex\u0002tremely deep representations, we obtain a 28% relative im\u0002provement on the COCO object detection dataset. Deep\nresidual nets are foundations of our submissions to ILSVRC\n& COCO 2015 competitions1\n, where we also won the 1st\nplaces on the tasks of ImageNet detection, ImageNet local\u0002ization, COCO detection, and COCO segmentation.\n1. Introduction\nDeep convolutional neural networks [22, 21] have led\nto a series of breakthroughs for image classification [21,\n49, 39]. Deep networks naturally integrate low/mid/high\u0002level features [49] and classifiers in an end-to-end multi\u0002layer fashion, and the “levels” of features can be enriched\nby the number of stacked layers (depth). Recent evidence\n[40, 43] reveals that network depth is of crucial importance,\nand the leading results [40, 43, 12, 16] on the challenging\nImageNet dataset [35] all exploit “very deep” [40] models,\nwith a depth of sixteen [40] to thirty [16]. Many other non\u0002trivial visual recognition tasks [7, 11, 6, 32, 27] have also\n1http://image-net.org/challenges/LSVRC/2015/ and\nhttp://mscoco.org/dataset/#detections-challenge2015.\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntraining error (%)\n0 1 2 3 4 5 6\n0\n10\n20\niter. (1e4)\ntest error (%)\n56-layer\n20-layer\n56-layer\n20-layer\nFigure 1. Training error (left) and test error (right) on CIFAR-10\nwith 20-layer and 56-layer “plain” networks. The deeper network\nhas higher training error, and thus test error. Similar phenomena\non ImageNet is presented in Fig. 4.\ngreatly benefited from very deep models.\nDriven by the significance of depth, a question arises: Is\nlearning better networks as easy as stacking more layers?\nAn obstacle to answering this question was the notorious\nproblem of vanishing/exploding gradients [14, 1, 8], which\nhamper convergence from the beginning. This problem,\nhowever, has been largely addressed by normalized initial\u0002ization [23, 8, 36, 12] and intermediate normalization layers\n[16], which enable networks with tens of layers to start con\u0002verging for stochastic gradient descent (SGD) with back\u0002propagation [22].\nWhen deeper networks are able to start converging, a\ndegradation problem has been exposed: with the network\ndepth increasing, accuracy gets saturated (which might be\nunsurprising) and then degrades rapidly. Unexpectedly,\nsuch degradation is not caused by overfitting, and adding\nmore layers to a suitably deep model leads to higher train\u0002ing error, as reported in [10, 41] and thoroughly verified by\nour experiments. Fig. 1 shows a typical example.\nThe degradation (of training accuracy) indicates that not\nall systems are similarly easy to optimize. Let us consider a\nshallower architecture and its deeper counterpart that adds\nmore layers onto it. There exists a solution by construction\nto the deeper model: the added layers are identity mapping,\nand the other layers are copied from the learned shallower\nmodel. The existence of this constructed solution indicates\nthat a deeper model should produce no higher training error\nthan its shallower counterpart. But experiments show that\nour current solvers on hand are unable to find solutions that\n1770\nidentity\nweight layer\nweight layer\nrelu\nrelu\nF(x) + x\nx\nF(x)\nx\nFigure 2. Residual learning: a building block.\nare comparably good or better than the constructed solution\n(or unable to do so in feasible time).\nIn this paper, we address the degradation problem by\nintroducing a deep residual learning framework. In\u0002stead of hoping each few stacked layers directly fit a\ndesired underlying mapping, we explicitly let these lay\u0002ers fit a residual mapping. Formally, denoting the desired\nunderlying mapping as H(x), we let the stacked nonlinear\nlayers fit another mapping of F(x) := H(x)−x. The orig\u0002inal mapping is recast into F(x)+x. We hypothesize that it\nis easier to optimize the residual mapping than to optimize\nthe original, unreferenced mapping. To the extreme, if an\nidentity mapping were optimal, it would be easier to push\nthe residual to zero than to fit an identity mapping by a stack\nof nonlinear layers.\nThe formulation of F(x)+x can be realized by feedfor\u0002ward neural networks with “shortcut connections” (Fig. 2).\nShortcut connections [2, 33, 48] are those skipping one or\nmore layers. In our case, the shortcut connections simply\nperform identity mapping, and their outputs are added to\nthe outputs of the stacked layers (Fig. 2). Identity short\u0002cut connections add neither extra parameter nor computa\u0002tional complexity. The entire network can still be trained\nend-to-end by SGD with backpropagation, and can be eas\u0002ily implemented using common libraries (e.g., Caffe [19])\nwithout modifying the solvers.\nWe present comprehensive experiments on ImageNet\n[35] to show the degradation problem and evaluate our\nmethod. We show that: 1) Our extremely deep residual nets\nare easy to optimize, but the counterpart “plain” nets (that\nsimply stack layers) exhibit higher training error when the\ndepth increases; 2) Our deep residual nets can easily enjoy\naccuracy gains from greatly increased depth, producing re\u0002sults substantially better than previous networks.\nSimilar phenomena are also shown on the CIFAR-10 set\n[20], suggesting that the optimization difficulties and the\neffects of our method are not just akin to a particular dataset.\nWe present successfully trained models on this dataset with\nover 100 layers, and explore models with over 1000 layers.\nOn the ImageNet classification dataset [35], we obtain\nexcellent results by extremely deep residual nets. Our 152-\nlayer residual net is the deepest network ever presented on\nImageNet, while still having lower complexity than VGG\nnets [40]. Our ensemble has 3.57% top-5 error on the\nImageNet test set, and won the 1st place in the ILSVRC\n2015 classification competition. The extremely deep rep\u0002resentations also have excellent generalization performance\non other recognition tasks, and lead us to further win the\n1st places on: ImageNet detection, ImageNet localization,\nCOCO detection, and COCO segmentation in ILSVRC &\nCOCO 2015 competitions. This strong evidence shows that\nthe residual learning principle is generic, and we expect that\nit is applicable in other vision and non-vision problems.\n2. Related Work\nResidual",
+        "color": "yellow",
+        "note": "",
+        "created_at": 1795883121,
+        "updated_at": 1795883121
+      },
+      "ranges": [
+        {
+          "page": 1,
+          "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+          "start": 37,
+          "end": 4240,
+          "version": 1
+        },
+        {
+          "page": 2,
+          "revision": "6bbea2e635b8e33874c57d4039a8460d0247a26620a5ecfe3c2c451656cfee4e",
+          "start": 0,
+          "end": 3089,
+          "version": 1
+        }
+      ],
+      "buttons": [
+        {
+          "label": "复制",
+          "x": 403.0,
+          "y": 117.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "全选",
+          "x": 466.0,
+          "y": 117.0,
+          "width": 63.0,
+          "height": 58.0
+        },
+        {
+          "label": "高亮",
+          "x": 528.0,
+          "y": 117.0,
+          "width": 64.0,
+          "height": 58.0
+        },
+        {
+          "label": "添加笔记",
+          "x": 591.0,
+          "y": 117.0,
+          "width": 94.0,
+          "height": 58.0
+        }
+      ],
+      "previousFullRowsUnchanged": true,
+      "allSelectUsed": false,
+      "fixedEndPreserved": true,
+      "allRevisionsMatch": true,
+      "quoteMatchesExactSource": true,
+      "quoteSha256": "b6d4eaccbf0bd7fa802ee005b49b9eee60812dd3f4e0612ae24fdd670dbb1db3",
+      "quoteLengthUtf16": 7293,
+      "progress": [
+        {
+          "publication_id": "8cc8ce02-564b-4a40-b2c2-f63a4f7850b6",
+          "locator_type": "pdf-page",
+          "locator_value": "1",
+          "progression": 0.1111111111111111,
+          "updated_at": 1795883085
+        }
+      ]
+    }
+  },
+  "offlineRestore": {
+    "oldPid": 62048,
+    "newPid": 62448,
+    "fullAnnotationRowsIdentical": true,
+    "sourceAndAssetRowsIdentical": true,
+    "completeLocatorRestored": true,
+    "locator": {
+      "publication_id": "8cc8ce02-564b-4a40-b2c2-f63a4f7850b6",
+      "locator_type": "pdf-page",
+      "locator_value": "1",
+      "progression": 0.1111111111111111,
+      "updated_at": 1795883085
+    },
+    "flutterPreferencesIdentical": true,
+    "flutterPreferences": {},
+    "managedFilesSha256": {
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/A7492867-6173-4C1D-A360-95B9E34ED99D/Library/Application Support/fbooks/library/b0545157-8824-4e34-a4c4-0bf6c78a785c.pdf": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+      "/Users/von/Library/Developer/CoreSimulator/Devices/F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA/data/Containers/Data/Application/A7492867-6173-4C1D-A360-95B9E34ED99D/Library/Application Support/fbooks/library/fc269467-de6d-44ce-8f38-0181936f5011.png": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+    },
+    "sourceStoppedPid": 61959
+  },
+  "visual": {
+    "images": [
+      {
+        "path": "07-deeper-selected-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1336016,
+        "optimized": "07-deeper-selected-optimized.webp",
+        "optimizedPixels": [
+          820,
+          1180
+        ],
+        "optimizedBytes": 128556
+      },
+      {
+        "path": "08-forward-during-1.2-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1398849,
+        "optimized": "08-forward-during-1.2-optimized.webp",
+        "optimizedPixels": [
+          820,
+          1180
+        ],
+        "optimizedBytes": 137558
+      },
+      {
+        "path": "08-forward-during-3.5-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1580209,
+        "optimized": "08-forward-during-3.5-optimized.webp",
+        "optimizedPixels": [
+          820,
+          1180
+        ],
+        "optimizedBytes": 163198
+      },
+      {
+        "path": "18-reverse-word-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1707405,
+        "optimized": "18-reverse-word-optimized.webp",
+        "optimizedPixels": [
+          820,
+          1180
+        ],
+        "optimizedBytes": 170194
+      },
+      {
+        "path": "19-reverse-during-1.2-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1608612,
+        "optimized": "19-reverse-during-1.2-optimized.webp",
+        "optimizedPixels": [
+          820,
+          1180
+        ],
+        "optimizedBytes": 153040
+      },
+      {
+        "path": "19-reverse-during-3.5-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1259687,
+        "optimized": "19-reverse-during-3.5-optimized.webp",
+        "optimizedPixels": [
+          820,
+          1180
+        ],
+        "optimizedBytes": 114852
+      },
+      {
+        "path": "21-before-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1267758,
+        "optimized": "21-before-optimized.webp",
+        "optimizedPixels": [
+          820,
+          1180
+        ],
+        "optimizedBytes": 114956
+      },
+      {
+        "path": "23-restored-original.png",
+        "pixels": [
+          1640,
+          2360
+        ],
+        "bytes": 1267758,
+        "optimized": "23-restored-optimized.webp",
+        "optimizedPixels": [
+          820,
+          1180
+        ],
+        "optimizedBytes": 114956
+      }
+    ],
+    "bodyCrop": [
+      20,
+      85,
+      1620,
+      2310
+    ],
+    "bodyRgbIdentical": true,
+    "differenceBoundsInCrop": null,
+    "interpretation": "Exact independent PNG crop comparison; page locator and annotation contracts verified separately"
+  },
+  "visualInspection": "Both groups have two independent captures before request completion; page identities and text positions change during same-coordinate move. Saved yellow highlights are visible after restart. Magnifier obscures a local area during selection, not claimed as inspected.",
+  "cleanup": {
+    "testBundleUninstalled": true,
+    "allTestDataRemoved": true,
+    "originalContainerUnchanged": true,
+    "originalFilesUnchanged": 34,
+    "archiveMembers": 11,
+    "archiveFiles": [
+      {
+        "path": "Documents/fbooks.sqlite",
+        "bytes": 131072,
+        "sha256": "f3baa11737948203cd70843a6bbd4cdf4763d84d8bad515c12fbd21a7e037195"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/b0545157-8824-4e34-a4c4-0bf6c78a785c.pdf",
+        "bytes": 603123,
+        "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+      },
+      {
+        "path": "Library/Application Support/fbooks/library/fc269467-de6d-44ce-8f38-0181936f5011.png",
+        "bytes": 88311,
+        "sha256": "759f70125b9248b38dc6286fb433a33766bdb2afb72229c44d09e351480f5b00"
+      },
+      {
+        "path": "Library/Application Support/system-open-native-20261127-01/state.json",
+        "bytes": 1174,
+        "sha256": "bc4dec01b0f037a6ee8f9385964e1fae9976dcb1d9350ac8432b1a2fed68e5f9"
+      }
+    ],
+    "archiveBytes": 849920,
+    "quickCheck": "ok",
+    "archiveDatabaseRowsIdentical": true,
+    "archiveAnnotationCount": 2,
+    "simulatorShutdown": true,
+    "runnerTerminationPid": 61960,
+    "runnerExitCode": 73,
+    "sourceExitCode": 130
+  },
+  "processExitCodes": {
+    "wda": 73,
+    "source": 130,
+    "setup": 0,
+    "importDriver": 0,
+    "forwardSelection": 0,
+    "forwardHold": 0,
+    "forwardSave": 0,
+    "reverseSelection": 0,
+    "reverseHold": 0,
+    "reverseSave": 0,
+    "restart": 0,
+    "cleanup": 0
+  },
+  "retainedFailures": [
+    {
+      "failure": "WDA SIGINT final log collection interrupted; exit73",
+      "classification": "existing driver finalization environment issue",
+      "evidence": "wda.log",
+      "impact": "not a whole XCTest pass; waited for terminal runner before simulator shutdown"
+    }
+  ],
+  "limitations": [
+    "Only this public PDF and portrait iPad simulator; not physical iPad or all complex PDFs/layouts",
+    "W3C requested same-coordinate move4000ms plus in-flight images prove movement while held; HTTP duration is not a precise native stationary clock",
+    "Two-page saved ranges here; Android four-page groups have independent evidence",
+    "Complete native menu nodes/clicks verified, not full VoiceOver speech/navigation",
+    "Independent current snapshot body RGB matches; does not erase Android viewport failures or prove every PDF locator restores arbitrary offsets"
+  ],
+  "documentationAssessment": "同步架构、路线图及清单，明确双向固定端、两页范围和实际原生输入/停留时钟边界。既有经验已覆盖，无需新增技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-pdf-complex-crosspage-ipad-native-20261129",
+    "manifest": "evidence-manifest.json",
+    "files": 109,
+    "sha256": "367cc6a3cbf8ceb6cdfa23da73250964f6b70f89512e00ca43b80fd95b55fddf"
+  }
+}

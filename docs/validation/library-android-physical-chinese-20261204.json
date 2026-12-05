@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-04",
+  "status": "controlled_metadata_and_collection_android_physical_acceptance_passed",
+  "scope": "Android真机正式main独立Debug：两TXT原生多选导入、实际搜狗拼音逐键候选、作者草稿取消/四星保存、批量两书新建中文书单、新PID归属/编辑器读回、删除取消/确认与来源恢复；C整项保持未完成",
+  "evidenceRoot": "/private/tmp/fbooks-library-android-physical-20261204",
+  "device": {
+    "model": "23117RK66C",
+    "serial": "c7a3d160",
+    "android": 16,
+    "api": 36,
+    "XRNotUsed": true
+  },
+  "provenance": {
+    "bundle": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "APKBytes": 133242681,
+    "APK_SHA256": "73fc3cc0e0dc5a9943fcb804e10977c08ce2dcbcbbd102300f56f7ba55cb2732",
+    "ABI": "arm64-v8a",
+    "mainActivity": "com.github.vonhezhou.fbooks.MainActivity",
+    "formalMain": true,
+    "debug": true,
+    "signatureVerified": true,
+    "ZIPCRC": "ok",
+    "iconAndShaderIncluded": true,
+    "sourceChangedAfterBuild": [],
+    "originalHostInputsExact": 27,
+    "installAttempted": true,
+    "APKPath": "/private/tmp/fbooks-android-current-physical-20261204/project/build/app/outputs/flutter-apk/app-debug.apk",
+    "packageConfigPackageRootsExact": true,
+    "pubspecLockSHA256": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914"
+  },
+  "installation": {
+    "exitCode": 0,
+    "stdout": "Performing Streamed Install\nSuccess\n",
+    "stderr": "",
+    "startedAt": 1796356275.0115998,
+    "endedAt": 1796356281.45589,
+    "APK_SHA256": "73fc3cc0e0dc5a9943fcb804e10977c08ce2dcbcbbd102300f56f7ba55cb2732",
+    "userConfirmedUSBInstallEnabledAndRetry": true
+  },
+  "verificationPlan": {
+    "unit": "沿用既有SQLite失败、元数据覆盖和书单事务/草稿重试回归；本轮无产品改动，不重跑已通过的flutter analyze与5475项基线",
+    "physical": "正式菜单和系统文件选择器真实操作；拼音逐键软键触摸及候选点击，原生树/数据库和优化截图交叉核对",
+    "notVerified": [
+      "真实平板和其他入口",
+      "真机SQLite故障注入/重试（已有受控回归）",
+      "原应用私有库字节比较",
+      "TalkBack和发布签名",
+      "本轮正式删除测试书（通过卸载独立包清理）"
+    ]
+  },
+  "nativeInput": {
+    "import": "OEM安全访问文件选择器实际多选两TXT，单次确认导入",
+    "sourceFixtures": [
+      {
+        "file": "ALPHA.txt",
+        "bytes": 86,
+        "sha256": "500cbb0b277b0f320b8b2afb7bd843b5d450ca3e54b7a2eba9a5a49ff1086e56"
+      },
+      {
+        "file": "BETA.txt",
+        "bytes": 73,
+        "sha256": "10c60260199c91132f731fa71145a30e2189ac81450bf65bde6b80ec8b7ecd83"
+      }
+    ],
+    "draftKeys": "31-pinyin-key-trace.json",
+    "draftCandidate": "作者，第2候选",
+    "savedKeys": "42-pinyin-key-trace.json",
+    "savedCandidate": "作者，第1候选，按新截图选择并读回",
+    "collectionKeys": "59-yuedu-key-trace.json",
+    "collectionCandidate": "阅读",
+    "noUnicodeOrControllerInjection": true,
+    "keyboard": {
+      "defaultIMEUnchanged": true,
+      "originalMode": "English",
+      "restoredMode": "English",
+      "visualEvidence": "64-restored-keyboard.jpg"
+    }
+  },
+  "draftCancellation": {
+    "all12TablesExactBeforeDraftDuringDraftAndAfterCancel": true,
+    "bookCount": 2,
+    "newCollections": 0,
+    "userMetadataUnchanged": true
+  },
+  "coldRestart": {
+    "oldPID": 30224,
+    "newPID": 32273,
+    "all12TablesExact": true,
+    "chineseAuthorAndRating4Exact": true,
+    "collectionName": "阅读",
+    "membershipRows": 2,
+    "actualColdMemberTitles": [
+      "ALPHA",
+      "BETA"
+    ],
+    "observations": [
+      {
+        "elapsed": 1.375888292,
+        "bookTitles": [],
+        "ready": false
+      },
+      {
+        "elapsed": 3.057216,
+        "bookTitles": [
+          "ALPHA",
+          "BETA"
+        ],
+        "ready": true
+      }
+    ]
+  },
+  "coldEditorReadback": {
+    "author": "作者",
+    "rating": 4,
+    "authorExact": true,
+    "ratingSelected": true,
+    "evidence": "86-cold-editor.xml"
+  },
+  "deleteContract": {
+    "cancelAll12TablesExact": true,
+    "deleteCollectionAndMembershipEmpty": true,
+    "other10TablesExact": true,
+    "publicationsRetained": 2
+  },
+  "sourceRestore": {
+    "onlyDifferenceFromImport": [
+      {
+        "table": "stored_publications",
+        "id": "74a5ed7f-d6b1-4b48-88d5-18dec9bf4aeb",
+        "field": "updated_at",
+        "before": 1796356582,
+        "after": 1796358552
+      }
+    ],
+    "managedFiles": [
+      {
+        "publication": "ALPHA",
+        "sha256": "500cbb0b277b0f320b8b2afb7bd843b5d450ca3e54b7a2eba9a5a49ff1086e56",
+        "verifiedArchives": [
+          "19-imported-baseline",
+          "74-before-cold",
+          "76-cold-storage",
+          "103-after-delete",
+          "114-source-restored"
+        ]
+      },
+      {
+        "publication": "BETA",
+        "sha256": "10c60260199c91132f731fa71145a30e2189ac81450bf65bde6b80ec8b7ecd83",
+        "verifiedArchives": [
+          "19-imported-baseline",
+          "74-before-cold",
+          "76-cold-storage",
+          "103-after-delete",
+          "114-source-restored"
+        ]
+      }
+    ]
+  },
+  "cleanup": {
+    "sourceFilesSHAExact": true,
+    "defaultIMEExact": true,
+    "originalEnglishModeVisualEvidence": "64-restored-keyboard.jpg",
+    "driverSHA256": "58fc5972f40b557138ce87bce61d6bc4d67c9da81197e22ee68b242b1f105e68",
+    "independentPackageUninstalled": true,
+    "sourceDirectoryAndDriverRemoved": true,
+    "originalPackageUIDsExact": true,
+    "originalPackageCount": 420,
+    "originalPrivateDataCompared": false,
+    "productBookDeletionTested": false
+  },
+  "failuresAndLimits": [
+    {
+      "category": "measurement",
+      "failure": "文件选择器展开动画列表暂缺；一次Download触摸未导航；裸ALPHA标签不匹配",
+      "handling": "保留失败和回执，稳定矩形/实际ALPHA\\nTXT标签守卫后仅接续未执行动作，不重导入"
+    },
+    {
+      "category": "measurement",
+      "failure": "返回详情后以及打开详情后即时原生树为空，下一输入唯一守卫拒绝",
+      "evidence": [
+        "89-leave-members-before.xml",
+        "107-restore-editor-before.xml"
+      ],
+      "handling": "只读确认稳定界面，仅发送未执行的89返回/107编辑；不重放已完成返回或详情动作"
+    },
+    {
+      "category": "measurement",
+      "failure": "sips裁剪未生效或得到空白图，原metadata错误",
+      "handling": "保留原错误metadata并更正实际尺寸/字节，拒绝空白图；有效证据采用原图本地缩至720x1600完整JPEG",
+      "correctedMetadata": "30-keyboard-crop-image.json"
+    },
+    {
+      "category": "environment",
+      "failure": "本轮接续沙箱内ADB无法绑定5037和访问USB",
+      "handling": "按既有用户许可通过沙箱外ADB接续，无产品或设备设置改动"
+    },
+    {
+      "category": "measurement",
+      "failure": "本地只读归档比较首次缺少json导入，NameError",
+      "handling": "修正量具导入后只读比较既有五份归档，未重复产品动作"
+    }
+  ],
+  "imageEvidence": [
+    {
+      "originalPixels": [
+        1080,
+        2400
+      ],
+      "originalBytes": 200515,
+      "previewPixels": [
+        720,
+        1600
+      ],
+      "previewBytes": 133508,
+      "previewPath": "/private/tmp/fbooks-library-android-physical-20261204/32-pinyin-composition.jpg",
+      "cropApplied": false,
+      "originalRetained": true
+    },
+    {
+      "originalPixels": [
+        1080,
+        2400
+      ],
+      "originalBytes": 197732,
+      "previewPixels": [
+        720,
+        1600
+      ],
+      "previewBytes": 133622,
+      "previewPath": "/private/tmp/fbooks-library-android-physical-20261204/43-pinyin-composition.jpg",
+      "cropApplied": false,
+      "originalRetained": true
+    },
+    {
+      "originalPixels": [
+        1080,
+        2400
+      ],
+      "originalBytes": 176965,
+      "previewPixels": [
+        720,
+        1600
+      ],
+      "previewBytes": 115919,
+      "previewPath": "/private/tmp/fbooks-library-android-physical-20261204/60-collection-composition.jpg",
+      "originalRetained": true
+    },
+    {
+      "originalPixels": [
+        1080,
+        2400
+      ],
+      "originalBytes": 162731,
+      "previewPixels": [
+        720,
+        1600
+      ],
+      "previewBytes": 109443,
+      "previewPath": "/private/tmp/fbooks-library-android-physical-20261204/64-restored-keyboard.jpg",
+      "originalRetained": true
+    }
+  ],
+  "documentationAssessment": "更新验收报告、roadmap和清单中Android真机边界；既有lesson已覆盖逐项回执/动态候选/输入法恢复，不新增技能。裁剪经验补充为失败结果必须核实际尺寸及内容。"
+}

@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-29",
+  "scope": "macOS real mouse text slider alternative own-render preflight",
+  "result": "unverified: current macOS session locked; no reliable on-screen coordinate mapping",
+  "build": {
+    "result": "passed",
+    "log": "build.log",
+    "bundle": "com.github.vonhezhou.fbooks.desktopSlidersAcceptance",
+    "ownedPid": 70867,
+    "signedSandboxed": true,
+    "appManifest": "app-manifest.json",
+    "appFiles": 88,
+    "productInputs": 417,
+    "productChanged": false
+  },
+  "verificationPlan": "独立新bundle/入口守卫，空库核对；仅捕获自身Flutter RepaintBoundary，先核原生窗口/前台与坐标，再允许鼠标输入。",
+  "accepted": [
+    "own-render extension returned800x600 logical, DPR2 PNG1600x1200; empty isolated library, no framework errors",
+    "package identity and executable path match isolated app",
+    "old10 books, progress, collections, membership and app preferences match20261127 baseline; SQLite quick_check ok",
+    "owned process stopped; dedicated app support removed; no import or mouse input"
+  ],
+  "environment": {
+    "accessibilityTrusted": true,
+    "inputAllowed": true,
+    "screenCaptureAllowed": false,
+    "screenCaptureRequested": false,
+    "screenIsLocked": true,
+    "frontmostBundle": "com.apple.loginwindow",
+    "activationReturned": true,
+    "targetActuallyActive": false,
+    "CGWindowBounds": "zero width/height; no reliable target",
+    "AXWindows": "returns AXApplication rather than window"
+  },
+  "failureClassification": "environment: locked session, not product slider failure",
+  "ownRender": {
+    "path": "01-empty.png",
+    "source": "own Flutter renderer, not OS screenshot",
+    "original": {
+      "width": 1600,
+      "height": 1200,
+      "format": "PNG",
+      "bytes": 132384
+    },
+    "viewedCopy": {
+      "path": "01-empty.webp",
+      "width": 1280,
+      "height": 960,
+      "format": "WebP",
+      "quality": 82,
+      "bytes": 16244
+    },
+    "notClaimed": "slider visual acceptance or OS screenshot"
+  },
+  "cleanup": {
+    "stored_publications": true,
+    "stored_reading_progresses": true,
+    "stored_book_collections": true,
+    "stored_collection_publications": true,
+    "quickCheck": "ok",
+    "appPreferencesExact": true,
+    "ownedPid": 70867,
+    "ownedPidStopped": true,
+    "isolatedSupportRemoved": true,
+    "originalBooks": 10,
+    "mouseEventsSent": 0,
+    "newPublications": 0,
+    "newEmptyContainerShellRetained": true
+  },
+  "limitations": [
+    "mouse sliders, preference change and cold restoration remain unverified",
+    "no screen recording permission requested and no lock screen interaction attempted",
+    "only own empty app library render checked"
+  ],
+  "documentationAssessment": "同步锁屏阻塞及自身渲染可用事实；采用桌面会话预检避免误判辅助功能根因，暂无足够重复收益新增技能。",
+  "evidence": {
+    "directory": "/private/tmp/fbooks-desktop-slider-frame-20261129",
+    "manifest": "manifest.json",
+    "files": 19,
+    "sha256": "091a278441460c9eb85bfc6223628cca1aecb1f506ff9ae39f8e69feb541c5d8"
+  }
+}
