@@ -41,25 +41,28 @@ class TrackedDownloads {
     Future<T> execute(bool retrying) {
       final running = _active[key];
       if (running != null) return running.then((value) => value as T);
-      final future = Future<T>(() async {
+      final completion = Completer<T>();
+      _active[key] = completion.future;
+      Future<void> perform() async {
         tasks.update(id, TransferStage.transferring, receivedBytes: 0);
         try {
           final result = await operation(id, retrying);
           tasks.update(id, TransferStage.completed);
-          return result;
-        } catch (error) {
+          completion.complete(result);
+        } catch (error, stackTrace) {
           tasks.update(
             id,
             cancelled() ? TransferStage.cancelled : TransferStage.failed,
             error: cancelled() ? null : 'download',
           );
-          rethrow;
+          completion.completeError(error, stackTrace);
         } finally {
           _active.remove(key);
         }
-      });
-      _active[key] = future;
-      return future;
+      }
+
+      unawaited(perform());
+      return completion.future;
     }
 
     id = tasks.add(

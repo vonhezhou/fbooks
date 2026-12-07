@@ -89,16 +89,18 @@ void main() {
   });
 
   test(
-    'completed uploads restart idle time and queued bytes survive expiry',
+    'pending import pauses idle time and failed bytes survive later expiry',
     () async {
       final old = timers.single;
-      final rearmed = armed.stream.first;
       expect(await upload('book.txt', 'Keep this book'), 202);
+      expect(timers, hasLength(1));
+      final pending = (await transfer.takePending()).single;
+      final rearmed = armed.stream.first;
+      await transfer.finish(pending.id, succeeded: false);
       final current = await rearmed;
       expect(old.isActive, isFalse);
       expect(current.duration, const Duration(minutes: 10));
       await expire(current);
-      final pending = (await transfer.takePending()).single;
       expect(
         await File.fromUri(pending.locations.single).readAsString(),
         'Keep this book',
@@ -172,12 +174,11 @@ void main() {
     old.fire(evenIfCancelled: true);
     await Future<void>.delayed(Duration.zero);
     expect(transfer.state.running, isTrue);
-    final rearmed = armed.stream.first;
     request.add([3, 4]);
     final response = await request.close();
     expect(response.statusCode, 202);
     await response.drain<void>();
-    final current = await rearmed;
+    expect(timers, hasLength(1));
     final pending = (await transfer.takePending()).single;
     expect(await File.fromUri(pending.locations.single).readAsBytes(), [
       1,
@@ -185,7 +186,10 @@ void main() {
       3,
       4,
     ]);
+    final rearmed = armed.stream.first;
+    await transfer.finish(pending.id);
+    final current = await rearmed;
     await expire(current);
-    expect(transfer.state.pendingCount, 1);
+    expect(transfer.state.pendingCount, 0);
   });
 }

@@ -1,3 +1,8 @@
+import 'package:fbooks/data/transfers/disk_capacity.dart';
+import 'package:fbooks/application/transfers/wifi_import_worker.dart';
+import 'package:fbooks/application/transfers/transfer_tasks.dart';
+import 'package:fbooks/application/transfers/tracked_downloads.dart';
+
 import 'dart:typed_data';
 
 import 'package:fbooks/application/opds/opds_url_credentials.dart';
@@ -696,7 +701,10 @@ final systemFileOpenSourceProvider = Provider<SystemFileOpenSource>(
   (ref) => const EmptySystemFileOpenSource(),
 );
 final wifiTransferProvider = Provider<WifiTransfer>((ref) {
-  final transfer = LocalWifiTransfer();
+  final transfer = LocalWifiTransfer(
+    tasks: ref.watch(transferTasksProvider),
+    availableBytes: ref.watch(availableStorageBytesProvider),
+  );
   ref.onDispose(() => unawaited(transfer.close()));
   return transfer;
 });
@@ -710,7 +718,6 @@ final wifiTransferStateProvider = StreamProvider<WifiTransferState>((
 final pendingFileOpenSourceProvider = Provider<SystemFileOpenSource>((ref) {
   final source = CompositeSystemFileOpenSource({
     'system': ref.watch(systemFileOpenSourceProvider),
-    'wifi': ref.watch(wifiTransferProvider),
   });
   ref.onDispose(() => unawaited(source.close()));
   return source;
@@ -1299,3 +1306,41 @@ final speechPlaybackProvider = StreamProvider<SpeechPlayback>((ref) async* {
   yield controller.state;
   yield* controller.changes;
 });
+
+final transferTasksProvider = Provider<TransferTasks>((ref) {
+  final tasks = TransferTasks();
+  ref.onDispose(() => unawaited(tasks.close()));
+  return tasks;
+});
+final transferTasksStateProvider = StreamProvider<List<TransferTask>>((
+  ref,
+) async* {
+  final tasks = ref.watch(transferTasksProvider);
+  yield tasks.tasks;
+  yield* tasks.changes;
+});
+final trackedDownloadsProvider = Provider<TrackedDownloads>(
+  (ref) => TrackedDownloads(
+    tasks: ref.watch(transferTasksProvider),
+    opdsImporter: () => ref.read(opdsAcquisitionImporterProvider),
+    mansouImporter: () => ref.read(mansouDownloadImporterProvider),
+    audioImporter: () => ref.read(audiobookshelfImporterProvider),
+    urlImporter: () => ref.read(publicationUrlImporterProvider),
+  ),
+);
+
+final wifiImportWorkerProvider = Provider<WifiImportWorker>((ref) {
+  final worker = WifiImportWorker(
+    transfer: ref.watch(wifiTransferProvider),
+    opener: ref.watch(openSystemPublicationsProvider),
+    coordinator: ref.watch(publicationImportCoordinatorProvider),
+    tasks: ref.watch(transferTasksProvider),
+  );
+  worker.start();
+  ref.onDispose(() => unawaited(worker.close()));
+  return worker;
+});
+
+final availableStorageBytesProvider = Provider<Future<int?> Function(String)>(
+  (ref) => availableStorageBytes,
+);

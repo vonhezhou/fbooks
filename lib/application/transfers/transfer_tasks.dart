@@ -54,11 +54,13 @@ class TransferTasks {
   final _retry = <String, Future<void> Function()>{};
   final _skip = <String, Future<void> Function()>{};
   final _actions = <String>{};
+  final _hidden = <String>{};
   final _changes = StreamController<List<TransferTask>>.broadcast(sync: true);
   bool _closed = false;
 
-  List<TransferTask> get tasks =>
-      List.unmodifiable(_tasks.values.toList().reversed);
+  List<TransferTask> get tasks => List.unmodifiable(
+    _tasks.values.where((task) => !_hidden.contains(task.id)).toList().reversed,
+  );
   Stream<List<TransferTask>> get changes => _changes.stream;
   TransferTask? operator [](String id) => _tasks[id];
 
@@ -73,6 +75,7 @@ class TransferTasks {
     Future<void> Function()? skip,
   }) {
     final key = id ?? const Uuid().v4();
+    _hidden.remove(key);
     _tasks[key] = TransferTask(
       id: key,
       title: title,
@@ -97,6 +100,7 @@ class TransferTasks {
   }) {
     final task = _tasks[id];
     if (task == null) return;
+    if (stage.active || stage == TransferStage.failed) _hidden.remove(id);
     _tasks[id] = TransferTask(
       id: id,
       title: task.title,
@@ -139,14 +143,17 @@ class TransferTasks {
   void clearFinished({bool includeWifi = true}) {
     final ids = _tasks.values
         .where(
-          (task) =>
-              !task.stage.active &&
-              task.stage != TransferStage.failed &&
-              (includeWifi || task.kind != TransferKind.wifi),
+          (task) => !task.stage.active && task.stage != TransferStage.failed,
         )
         .map((task) => task.id)
         .toList();
     for (final id in ids) {
+      // 接收会话内保留已隐藏的结果，浏览器仍需查询入库确认。
+      if (!includeWifi && _tasks[id]?.kind == TransferKind.wifi) {
+        _hidden.add(id);
+        continue;
+      }
+      _hidden.remove(id);
       _tasks.remove(id);
       _cancel.remove(id);
       _retry.remove(id);

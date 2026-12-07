@@ -64,4 +64,18 @@ void main() {
     tasks.update(id, TransferStage.completed);
     expect(tasks.canRetry(id), isFalse);
   });
+  test(
+    'cleared Wi-Fi results remain queryable until receiver session ends',
+    () async {
+      final tasks = TransferTasks();
+      addTearDown(tasks.close);
+      final id = tasks.add(title: 'Book', kind: TransferKind.wifi);
+      tasks.update(id, TransferStage.completed);
+      tasks.clearFinished(includeWifi: false);
+      expect(tasks.tasks, isEmpty);
+      expect(tasks[id]!.stage, TransferStage.completed);
+      tasks.clearFinished();
+      expect(tasks[id], isNull);
+    },
+  );
 }

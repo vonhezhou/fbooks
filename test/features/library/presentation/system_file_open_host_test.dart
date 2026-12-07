@@ -1,3 +1,6 @@
+import 'package:fbooks/application/library/wifi_transfer.dart';
+import 'package:fbooks/application/transfers/transfer_tasks.dart';
+
 import '../../../support/memory_wifi_transfer.dart';
 
 import 'dart:async';
@@ -53,6 +56,21 @@ class _Source implements SystemFileOpenSource {
   }
 }
 
+class _WifiSource extends _Source implements WifiTransfer {
+  @override
+  WifiTransferState get state => const WifiTransferState();
+  @override
+  Stream<WifiTransferState> get states => const Stream.empty();
+  @override
+  Future<List<WifiTransferAddress>> addresses() async => [];
+  @override
+  Future<void> start(WifiTransferAddress address) async {}
+  @override
+  Future<void> stop() async {}
+  @override
+  Future<void> close() => events.close();
+}
+
 class _Importer implements LocalPublicationDropImporter {
   Future<LocalPublicationImportResult?> Function(Uri)? action;
   @override
@@ -92,11 +110,14 @@ void main() {
   });
   tearDown(() => source.events.close());
 
-  Future<void> pump(WidgetTester tester) async {
+  Future<void> pump(WidgetTester tester, {WifiTransfer? wifi}) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          memoryWifiTransferOverride,
+          if (wifi == null)
+            memoryWifiTransferOverride
+          else
+            wifiTransferProvider.overrideWithValue(wifi),
           systemFileOpenSourceProvider.overrideWithValue(source),
           openSystemPublicationsProvider.overrideWithValue(
             OpenSystemPublications(importer, FakePublicationRepository()),
@@ -134,6 +155,47 @@ void main() {
     expect(find.text('Library'), findsOneWidget);
     expect(source.completion['wifi-file'], isTrue);
   });
+
+  testWidgets(
+    'Wi-Fi import completes behind an open dialog without navigation',
+    (tester) async {
+      final wifi = _WifiSource();
+      await pump(tester, wifi: wifi);
+      final context = tester.element(find.text('Library'));
+      final container = ProviderScope.containerOf(context);
+      container
+          .read(transferTasksProvider)
+          .add(id: 'wifi-task', title: 'first.txt', kind: TransferKind.wifi);
+      unawaited(
+        showDialog<void>(
+          context: context,
+          builder: (_) => const AlertDialog(content: Text('Unsaved draft')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      wifi.pending.add(
+        SystemFileOpenRequest(
+          id: 'batch',
+          locations: [first],
+          persistent: true,
+          openAfterImport: false,
+          transferId: 'wifi-task',
+        ),
+      );
+      wifi.events.add(null);
+      await tester.pumpAndSettle();
+      expect(wifi.completion['batch'], isTrue);
+      expect(
+        container.read(transferTasksProvider)['wifi-task']!.stage,
+        TransferStage.completed,
+      );
+      expect(find.text('Unsaved draft'), findsOneWidget);
+      expect(find.byType(ReaderWorkspacePage), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await wifi.close();
+    },
+  );
 
   for (final platform in [TargetPlatform.android, TargetPlatform.macOS]) {
     testWidgets('Wi-Fi background behavior for $platform', (tester) async {

@@ -35,6 +35,7 @@ class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    ref.read(wifiImportWorkerProvider);
     _source = ref.read(pendingFileOpenSourceProvider);
     _wifi = ref.read(wifiTransferProvider);
     _open = ref.read(openSystemPublicationsProvider);

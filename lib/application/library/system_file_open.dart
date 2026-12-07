@@ -15,6 +15,7 @@ class SystemFileOpenRequest {
     this.persistent = false,
     this.sourceLocations = const {},
     this.openAfterImport = true,
+    this.transferId,
   });
 
   final String id;
@@ -22,6 +23,7 @@ class SystemFileOpenRequest {
   final bool persistent;
   final Map<Uri, Uri> sourceLocations;
   final bool openAfterImport;
+  final String? transferId;
 }
 
 abstract interface class SystemFileOpenSource {
@@ -70,6 +72,7 @@ class CompositeSystemFileOpenSource implements SystemFileOpenSource {
               persistent: request.persistent,
               sourceLocations: request.sourceLocations,
               openAfterImport: request.openAfterImport,
+              transferId: request.transferId,
             ),
           );
         }
