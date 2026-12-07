@@ -30,7 +30,6 @@ class _UrlImportDialogState extends ConsumerState<UrlImportDialog> {
 
   @override
   void dispose() {
-    _cancellation?.cancel();
     _address.dispose();
     super.dispose();
   }
@@ -54,8 +53,8 @@ class _UrlImportDialogState extends ConsumerState<UrlImportDialog> {
     });
     try {
       final result = await ref
-          .read(publicationUrlImporterProvider)
-          .import(
+          .read(trackedDownloadsProvider)
+          .url(
             uri,
             cancellation: cancellation,
             onProgress: (progress) {

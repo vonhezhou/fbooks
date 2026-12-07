@@ -118,8 +118,6 @@ class _CatalogBookDetailsPageState
   @override
   void dispose() {
     _request.isCancelled = true;
-    _transfer?.isCancelled = true;
-    _opdsTransfer?.cancel();
     _poll?.cancel();
     super.dispose();
   }
@@ -231,8 +229,8 @@ class _CatalogBookDetailsPageState
       final cancellation = MansouImportCancellation();
       _transfer = cancellation;
       final publication = await ref
-          .read(audiobookshelfImporterProvider)
-          .acquire(
+          .read(trackedDownloadsProvider)
+          .audio(
             book,
             cancellation,
             onProgress: (fraction) {
@@ -254,8 +252,8 @@ class _CatalogBookDetailsPageState
     final cancellation = OpdsDownloadCancellation();
     _opdsTransfer = cancellation;
     final publication = await ref
-        .read(opdsAcquisitionImporterProvider)
-        .acquire(
+        .read(trackedDownloadsProvider)
+        .opds(
           source: book.source,
           publication: book.opdsPublication,
           acquisition: book.acquisitions.first,
@@ -280,8 +278,8 @@ class _CatalogBookDetailsPageState
     final cancellation = MansouImportCancellation();
     _transfer = cancellation;
     final publication = await ref
-        .read(mansouDownloadImporterProvider)
-        .acquire(
+        .read(trackedDownloadsProvider)
+        .mansou(
           source: widget.book.source,
           download: _task!,
           format: widget.book.isComic

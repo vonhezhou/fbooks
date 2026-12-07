@@ -3683,7 +3683,7 @@ abstract class AppLocalizations {
   /// No description provided for @wifiTransferHelp.
   ///
   /// In en, this message translates to:
-  /// **'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each. Transfers are unencrypted; use a trusted local network. Reception stops after 10 idle minutes, but never during an upload.'**
+  /// **'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each. Transfers are unencrypted; use a trusted local network. Reception stops after 10 idle minutes. Uploading and importing pause the idle timer.'**
   String get wifiTransferHelp;
 
   /// No description provided for @wifiCopyAddress.
@@ -3701,7 +3701,7 @@ abstract class AppLocalizations {
   /// No description provided for @wifiTransferRunning.
   ///
   /// In en, this message translates to:
-  /// **'Receiving is enabled. On mobile, keep Fbooks in the foreground. Close this window to continue importing.'**
+  /// **'Receiving is enabled. Keep Fbooks in the foreground on mobile. Received books are imported automatically.'**
   String get wifiTransferRunning;
 
   /// No description provided for @wifiNoAddress.
@@ -3719,7 +3719,7 @@ abstract class AppLocalizations {
   /// No description provided for @wifiQueueHelp.
   ///
   /// In en, this message translates to:
-  /// **'Uploaded files are retained until import succeeds. Close this window to import or retry failed files.'**
+  /// **'Received files are imported automatically. Failed files are kept for retry in Transfers.'**
   String get wifiQueueHelp;
 
   /// No description provided for @wifiTransferError.
@@ -4231,6 +4231,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expand player'**
   String get expandPlayback;
+
+  /// No description provided for @transferTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get transferTasks;
+
+  /// No description provided for @transferAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get transferAll;
+
+  /// No description provided for @transferDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads'**
+  String get transferDownloads;
+
+  /// No description provided for @transferClearFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear finished tasks'**
+  String get transferClearFinished;
+
+  /// No description provided for @transferEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transfer tasks'**
+  String get transferEmpty;
+
+  /// No description provided for @transferWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to transfer'**
+  String get transferWaiting;
+
+  /// No description provided for @transferReceiving.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving'**
+  String get transferReceiving;
+
+  /// No description provided for @transferWaitingImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to import'**
+  String get transferWaitingImport;
+
+  /// No description provided for @transferCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to library'**
+  String get transferCompleted;
+
+  /// No description provided for @transferDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in library'**
+  String get transferDuplicate;
+
+  /// No description provided for @transferFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get transferFailed;
+
+  /// No description provided for @transferCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get transferCancelled;
+
+  /// No description provided for @transferSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get transferSkipped;
+
+  /// No description provided for @transferSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get transferSkip;
+
+  /// No description provided for @transferFailureHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing failed. Retry to continue.'**
+  String get transferFailureHelp;
+
+  /// No description provided for @transferStorageLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough device storage. Free space and retry.'**
+  String get transferStorageLow;
+
+  /// No description provided for @transferStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Device storage could not be checked. Reception is paused; retry later.'**
+  String get transferStorageUnavailable;
+
+  /// No description provided for @wifiTransferSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers are unencrypted. Use a trusted local network.'**
+  String get wifiTransferSecurity;
+
+  /// No description provided for @transferWaitingUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for browser upload'**
+  String get transferWaitingUpload;
+
+  /// No description provided for @transferImportFailureHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The received file is kept. Retry import, or skip to remove this pending file.'**
+  String get transferImportFailureHelp;
+
+  /// No description provided for @transferUploadFailureHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload did not finish. Continue in the original browser, or skip this book.'**
+  String get transferUploadFailureHelp;
 }
 
 class _AppLocalizationsDelegate

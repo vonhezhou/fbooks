@@ -3099,14 +3099,30 @@ WDA/USB清理，原5应用元数据保持，原私有库字节未比较。Androi
 
 ### Wi-Fi book transfer
 
+2026-12-07 [本机传输任务与逐本传书](validation/transfer-tasks-20261207.json)：统一全部／下载／Wi-Fi 任务页，浏览器登记批次并逐本等待自动入库，失败保留与重试／跳过，关闭窗口不阻塞。按实际收件卷预留最大导入副本与512MiB，空间不足507／容量未知503。分析与全量5522通过，三尺寸明暗交互、真实回环HTTP、脚本契约及macOS原生空间成功／错误路径通过；macOS／iOS无签名／Android Debug构建通过。任务历史限会话，新协议真机无线与Windows／Linux运行未验，不外推整项验收。
+
+- [x] Unified local Transfers page with All / Downloads / Wi-Fi tabs. OPDS,
+  Mansou exports, Audiobookshelf and URL imports report transfer and import
+  results, keep running when their task page closes, and retain failed tasks for retry.
+  Source-side server downloads remain in the source page. Display history is
+  session-scoped; durable Wi-Fi inbox recovery remains supported.
+- [x] Browser batch registration and idempotent acknowledgements, per-book
+  upload followed by automatic import, duplicate detection and result polling.
+  The next registered book waits for its predecessor; failed imports retain
+  received files for retry or explicit skip. Receiver dialogs no longer block import.
+- [x] Directory-specific free-space checks before reception, during streaming
+  and before queue commit. Reserve one largest import copy plus 512 MiB;
+  insufficient space returns 507 and unavailable capacity returns 503. No fixed
+  total queue-size or book-count quota. Native capacity and visual coverage are
+  reported separately; no claim of universal full-disk or wireless acceptance.
 - [x] Manual IPv4 listener with an ephemeral port and an eight-digit session
   code, bilingual browser upload, progress and cancellation. One upload at a
   time, with a 2 GiB file limit. Durable versioned batches reuse managed import,
   content deduplication, the import coordinator and retry after failure.
 - [x] Mobile backgrounding stops reception and cleans unfinished uploads.
   Returning to the foreground requires explicit activation. Desktop reception
-  also stops after ten idle minutes. A valid upload suspends the idle timer;
-  completion or failure starts a fresh ten-minute interval. Automatic stopping
+  also stops after ten idle minutes. Uploads and pending/active imports suspend
+  the idle timer; completion or deferred failure starts a fresh ten-minute interval. Automatic stopping
   clears connection credentials and preserves committed batches. The reception
   dialog warns that transfer is unencrypted and requires a trusted local network.
   Apple hosts declare local-network usage and

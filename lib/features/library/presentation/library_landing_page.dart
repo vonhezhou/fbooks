@@ -1,5 +1,5 @@
+import 'package:fbooks/features/transfers/presentation/transfer_tasks_page.dart';
 import 'package:fbooks/features/library/presentation/url_import_dialog.dart';
-import 'package:fbooks/features/library/presentation/wifi_transfer_dialog.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/features/library/presentation/publication_drop_target.dart';
 import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
@@ -391,7 +391,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   );
 
   List<Widget> _compactActions(BuildContext context) => [
-    const WifiTransferButton(onlyWhenRunning: true),
+    const TransferTasksButton(),
   ];
 
   Future<void> _showAddBooks() async {
@@ -435,10 +435,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
       case 'url':
         await _importUrl();
       case 'wifi':
-        await showDialog<void>(
-          context: context,
-          builder: (_) => const WifiTransferDialog(),
-        );
+        await showTransferTasks(context, initialIndex: 2);
     }
   }
 
@@ -951,7 +948,7 @@ class _DesktopHeader extends StatelessWidget {
                 ? DragToMoveArea(child: title)
                 : title,
           ),
-          const WifiTransferButton(onlyWhenRunning: true),
+          const TransferTasksButton(),
           IconButton(
             tooltip: AppLocalizations.of(context).addBooks,
             onPressed: onImport,

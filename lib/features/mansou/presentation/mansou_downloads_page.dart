@@ -99,12 +99,6 @@ class _DownloadTileState extends ConsumerState<_DownloadTile> {
   String? _error;
   Publication? _publication;
 
-  @override
-  void dispose() {
-    _cancellation?.isCancelled = true;
-    super.dispose();
-  }
-
   Future<void> _import(PublicationFormat format) async {
     if (_cancellation != null) return;
     final cancellation = MansouImportCancellation();
@@ -115,8 +109,8 @@ class _DownloadTileState extends ConsumerState<_DownloadTile> {
     });
     try {
       final publication = await ref
-          .read(mansouDownloadImporterProvider)
-          .acquire(
+          .read(trackedDownloadsProvider)
+          .mansou(
             source: widget.source,
             download: widget.download,
             format: format,

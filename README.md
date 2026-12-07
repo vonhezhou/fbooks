@@ -75,7 +75,9 @@ The confirmed navigation order is Library, Collections, Browse, Search, and Sett
 Source management lives in Settings, with a shortcut from Browse. Browse hosts
 supported OPDS and Audiobookshelf catalogs and retains directory navigation across
 tabs. Files, folders, links, and Wi-Fi transfers share the library’s Add books
-entry. Active Wi-Fi reception remains accessible from the library toolbar.
+entry. The library toolbar opens Transfers, with All, Downloads and Wi-Fi tabs.
+Wi-Fi browser batches upload and import each book before continuing; closing the
+receiver window does not block import. Received files survive import failures for retry.
 Remaining acceptance is tracked in [the backlog](tasks/reader-feature-backlog.md).
 
 ## Development

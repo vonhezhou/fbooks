@@ -1938,7 +1938,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wifiTransferHelp =>
-      '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI、FB2、MP3、M4A 和 M4B，单文件最大 2 GiB。传输未加密，请在可信局域网使用。空闲 10 分钟后自动关闭，上传期间不会自动关闭。';
+      '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI、FB2、MP3、M4A 和 M4B，单文件最大 2 GiB。传输未加密，请在可信局域网使用。空闲 10 分钟后自动关闭，上传和导入期间暂停计时。';
 
   @override
   String get wifiCopyAddress => '复制地址';
@@ -1947,7 +1947,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wifiConnectionCode => '连接口令';
 
   @override
-  String get wifiTransferRunning => '已开启接收。手机端请保持 Fbooks 在前台。关闭此窗口后继续导入。';
+  String get wifiTransferRunning => '已开启接收。手机端请保持 Fbooks 在前台，收到的书籍会自动导入。';
 
   @override
   String get wifiNoAddress => '未找到局域网 IPv4 地址，请连接 Wi-Fi 后重试。';
@@ -1956,7 +1956,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wifiNetworkAddress => '网络地址';
 
   @override
-  String get wifiQueueHelp => '已上传文件会保留到导入成功。关闭此窗口后导入，失败文件可重试。';
+  String get wifiQueueHelp => '收到的文件自动导入，失败文件会保留，可在传输任务中重试。';
 
   @override
   String get wifiTransferError => '传书失败，请检查局域网连接和存储空间后重试。';
@@ -2221,4 +2221,67 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get expandPlayback => '展开播放器';
+
+  @override
+  String get transferTasks => '传输任务';
+
+  @override
+  String get transferAll => '全部';
+
+  @override
+  String get transferDownloads => '下载';
+
+  @override
+  String get transferClearFinished => '清除已结束任务';
+
+  @override
+  String get transferEmpty => '暂无传输任务';
+
+  @override
+  String get transferWaiting => '等待传输';
+
+  @override
+  String get transferReceiving => '接收中';
+
+  @override
+  String get transferWaitingImport => '等待导入';
+
+  @override
+  String get transferCompleted => '已加入书库';
+
+  @override
+  String get transferDuplicate => '书库已存在';
+
+  @override
+  String get transferFailed => '失败';
+
+  @override
+  String get transferCancelled => '已取消';
+
+  @override
+  String get transferSkipped => '已跳过';
+
+  @override
+  String get transferSkip => '跳过';
+
+  @override
+  String get transferFailureHelp => '处理失败，请重试。';
+
+  @override
+  String get transferStorageLow => '设备空间不足，请释放空间后重试。';
+
+  @override
+  String get transferStorageUnavailable => '暂时无法检查设备可用空间，已暂停接收，请稍后重试。';
+
+  @override
+  String get wifiTransferSecurity => '传输未加密，请在可信局域网使用。';
+
+  @override
+  String get transferWaitingUpload => '等待浏览器上传';
+
+  @override
+  String get transferImportFailureHelp => '原文件已保留，可重试导入；跳过会移除这份待导入文件。';
+
+  @override
+  String get transferUploadFailureHelp => '上传未完成，请在原浏览器继续，或跳过这本书。';
 }

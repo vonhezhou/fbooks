@@ -2023,7 +2023,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wifiTransferHelp =>
-      'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each. Transfers are unencrypted; use a trusted local network. Reception stops after 10 idle minutes, but never during an upload.';
+      'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each. Transfers are unencrypted; use a trusted local network. Reception stops after 10 idle minutes. Uploading and importing pause the idle timer.';
 
   @override
   String get wifiCopyAddress => 'Copy address';
@@ -2033,7 +2033,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wifiTransferRunning =>
-      'Receiving is enabled. On mobile, keep Fbooks in the foreground. Close this window to continue importing.';
+      'Receiving is enabled. Keep Fbooks in the foreground on mobile. Received books are imported automatically.';
 
   @override
   String get wifiNoAddress =>
@@ -2044,7 +2044,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wifiQueueHelp =>
-      'Uploaded files are retained until import succeeds. Close this window to import or retry failed files.';
+      'Received files are imported automatically. Failed files are kept for retry in Transfers.';
 
   @override
   String get wifiTransferError =>
@@ -2322,4 +2322,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expandPlayback => 'Expand player';
+
+  @override
+  String get transferTasks => 'Transfers';
+
+  @override
+  String get transferAll => 'All';
+
+  @override
+  String get transferDownloads => 'Downloads';
+
+  @override
+  String get transferClearFinished => 'Clear finished tasks';
+
+  @override
+  String get transferEmpty => 'No transfer tasks';
+
+  @override
+  String get transferWaiting => 'Waiting to transfer';
+
+  @override
+  String get transferReceiving => 'Receiving';
+
+  @override
+  String get transferWaitingImport => 'Waiting to import';
+
+  @override
+  String get transferCompleted => 'Added to library';
+
+  @override
+  String get transferDuplicate => 'Already in library';
+
+  @override
+  String get transferFailed => 'Failed';
+
+  @override
+  String get transferCancelled => 'Cancelled';
+
+  @override
+  String get transferSkipped => 'Skipped';
+
+  @override
+  String get transferSkip => 'Skip';
+
+  @override
+  String get transferFailureHelp => 'Processing failed. Retry to continue.';
+
+  @override
+  String get transferStorageLow =>
+      'Not enough device storage. Free space and retry.';
+
+  @override
+  String get transferStorageUnavailable =>
+      'Device storage could not be checked. Reception is paused; retry later.';
+
+  @override
+  String get wifiTransferSecurity =>
+      'Transfers are unencrypted. Use a trusted local network.';
+
+  @override
+  String get transferWaitingUpload => 'Waiting for browser upload';
+
+  @override
+  String get transferImportFailureHelp =>
+      'The received file is kept. Retry import, or skip to remove this pending file.';
+
+  @override
+  String get transferUploadFailureHelp =>
+      'Upload did not finish. Continue in the original browser, or skip this book.';
 }

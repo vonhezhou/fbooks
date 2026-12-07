@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-07",
+  "scope": "本机传输任务、Wi-Fi逐本入库与空间保护",
+  "checks": {
+    "analyze": {
+      "result": "passed",
+      "issues": 0
+    },
+    "full_flutter_tests": {
+      "result": "passed",
+      "count": 5522
+    },
+    "targeted_recovery_and_modal_tests": {
+      "result": "passed",
+      "count": 17
+    },
+    "widget_matrix": {
+      "widths": [
+        390,
+        800,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "count": 6,
+      "result": "passed"
+    },
+    "manual_flutter_render_review": [
+      "390 light",
+      "800 dark",
+      "1280 light"
+    ],
+    "browser_script_contract": {
+      "runtime": "Node VM with external fetch/XHR and DOM boundaries",
+      "result": "passed",
+      "cases": [
+        "wait for import acknowledgement before next upload",
+        "skip failed book",
+        "recover lost batch registration response without duplicate rows"
+      ]
+    },
+    "native_storage_contract": {
+      "platform": "macOS",
+      "success": "positive integer byte count for existing temporary directory",
+      "error": "null for nonexistent directory",
+      "direct_process_exit": 0
+    },
+    "builds": {
+      "macos_debug": "passed",
+      "ios_debug_unsigned": "passed",
+      "android_debug": "passed"
+    },
+    "apple_bundles": "disk-space reason E174.1 present in both built application resources"
+  },
+  "storage_policy": {
+    "reserve_bytes": 536870912,
+    "stream_check_bytes": 8388608,
+    "admission": "remaining upload bytes + largest pending/current import copy + reserve",
+    "unknown_capacity": "503; reject current receipt",
+    "insufficient_capacity": "507; remove uncommitted current file",
+    "fixed_total_queue_quota": false
+  },
+  "recovered_failures": [
+    {
+      "category": "test harness",
+      "issue": "English tooltip lookup against Chinese back button; record/Map identity equality; screenshot asynchronous capture in fake clock",
+      "resolution": "actual BackButton lookup, structural field comparison, complete capture within runAsync"
+    },
+    {
+      "category": "introduced",
+      "issue": "deferred download startup delayed original progress and cancellation UI",
+      "resolution": "reserve active operation before starting it synchronously; original assertions retained"
+    },
+    {
+      "category": "introduced",
+      "issue": "storage early rejection/stream cancellation could lose the HTTP error response",
+      "resolution": "subscribe through response flush, then cancel; original five-second contract deadline retained"
+    },
+    {
+      "category": "tool environment",
+      "issue": "pub add inherited terminal mirror and rewrote unrelated lock entries",
+      "resolution": "restore original host and all existing versions; lockfile delta only disk_usage"
+    },
+    {
+      "category": "tool lifecycle",
+      "issue": "smoke entry exited before Flutter debugger connected",
+      "resolution": "original tool failure retained; independent direct native process passed with exit 0"
+    }
+  ],
+  "limits": [
+    "task display history is session-scoped; completed download tasks do not provide cross-process resume",
+    "Wi-Fi received inbox files remain durable and reconstruct tasks after restart",
+    "no physical-device wireless acceptance of the new batch protocol",
+    "iOS/Android native capacity runtime and Windows/Linux native runtime not exercised",
+    "space checks are snapshots; format expansion and concurrent external writers can still fail",
+    "verification used the shared workspace with preexisting changes preserved; commits stage only this task"
+  ],
+  "file_sha256": {
+    "lib/application/transfers/transfer_tasks.dart": "2afee32d3cdd8c3af10f6e3fb9d7891cdacd1cdd6603f23a965552fce0ac6596",
+    "lib/application/transfers/tracked_downloads.dart": "9cfe9f6f242230799a79f79e1a47f0064682dbae4e71c1fb435c86b01f7b88c5",
+    "lib/application/transfers/wifi_import_worker.dart": "7c8a70ea0f2abbecf57a03379e7e65910e584958b245fc989d528467e7bc476a",
+    "lib/data/import/wifi_upload_page.dart": "39edd2fea0a76385927c110d6936d150e08992deb1854d609ea37c11d0992097",
+    "lib/features/transfers/presentation/transfer_tasks_page.dart": "2f66bdba51b11b9c0eeb7110ee0fbd49e21a044ca08fab12d02499a45f87ee9c"
+  },
+  "skills_assessment": "Existing unit-test, Widget, responsive-layout, static-analysis and Xcode setup skills are sufficient; no new skill created."
+}
