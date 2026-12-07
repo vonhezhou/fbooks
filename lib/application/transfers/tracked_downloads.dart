@@ -1,0 +1,212 @@
+import 'dart:async';
+
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/publication_url_importer.dart';
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/mansou/mansou_download_importer.dart';
+import 'package:fbooks/application/opds/opds_acquisition_importer.dart';
+import 'package:fbooks/application/opds/opds_catalog.dart';
+import 'package:fbooks/application/sources/source_catalog.dart';
+import 'package:fbooks/application/transfers/transfer_tasks.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+
+/// 复用原下载器的提交与回滚边界，仅统一生命周期和可观察状态。
+class TrackedDownloads {
+  TrackedDownloads({
+    required this.tasks,
+    required this.opdsImporter,
+    required this.mansouImporter,
+    required this.audioImporter,
+    required this.urlImporter,
+  });
+  final TransferTasks tasks;
+  final OpdsAcquisitionImporter Function() opdsImporter;
+  final MansouDownloadImporter Function() mansouImporter;
+  final AudiobookshelfImporter Function() audioImporter;
+  final PublicationUrlImporter Function() urlImporter;
+  final _active = <String, Future<Object>>{};
+
+  Future<T> _run<T extends Object>({
+    required String key,
+    required String title,
+    required Future<T> Function(String id, bool retrying) operation,
+    required void Function() cancel,
+    required bool Function() cancelled,
+  }) {
+    final active = _active[key];
+    if (active != null) return active.then((value) => value as T);
+    late final String id;
+    Future<T> execute(bool retrying) {
+      final running = _active[key];
+      if (running != null) return running.then((value) => value as T);
+      final future = Future<T>(() async {
+        tasks.update(id, TransferStage.transferring, receivedBytes: 0);
+        try {
+          final result = await operation(id, retrying);
+          tasks.update(id, TransferStage.completed);
+          return result;
+        } catch (error) {
+          tasks.update(
+            id,
+            cancelled() ? TransferStage.cancelled : TransferStage.failed,
+            error: cancelled() ? null : 'download',
+          );
+          rethrow;
+        } finally {
+          _active.remove(key);
+        }
+      });
+      _active[key] = future;
+      return future;
+    }
+
+    id = tasks.add(
+      title: title,
+      kind: TransferKind.download,
+      cancel: cancel,
+      retry: () async {
+        await execute(true);
+      },
+    );
+    return execute(false);
+  }
+
+  Future<Publication> opds({
+    required LibrarySource source,
+    required OpdsPublication publication,
+    required OpdsAcquisition acquisition,
+    OpdsDownloadCancellation? cancellation,
+    void Function(OpdsDownloadProgress)? onProgress,
+  }) {
+    var token = cancellation ?? OpdsDownloadCancellation();
+    return _run(
+      key: 'opds:${source.id}:${acquisition.href}',
+      title: publication.title,
+      cancel: () => token.cancel(),
+      cancelled: () => token.isCancelled,
+      operation: (id, retrying) {
+        if (retrying) token = OpdsDownloadCancellation();
+        return opdsImporter().acquire(
+          source: source,
+          publication: publication,
+          acquisition: acquisition,
+          cancellation: token,
+          onProgress: (value) {
+            tasks.update(
+              id,
+              value.fraction == 1
+                  ? TransferStage.importing
+                  : TransferStage.transferring,
+              receivedBytes: value.receivedBytes,
+              totalBytes: value.totalBytes,
+              fraction: value.fraction,
+            );
+            onProgress?.call(value);
+          },
+        );
+      },
+    );
+  }
+
+  Future<Publication> mansou({
+    required LibrarySource source,
+    required MansouDownload download,
+    required PublicationFormat format,
+    required MansouImportCancellation cancellation,
+    void Function(double?)? onProgress,
+  }) {
+    var token = cancellation;
+    return _run(
+      key: 'mansou:${download.identity(source)}',
+      title: download.title,
+      cancel: () => token.isCancelled = true,
+      cancelled: () => token.isCancelled,
+      operation: (id, retrying) {
+        if (retrying) token = MansouImportCancellation();
+        return mansouImporter().acquire(
+          source: source,
+          download: download,
+          format: format,
+          cancellation: token,
+          onProgress: (fraction) {
+            tasks.update(
+              id,
+              fraction == 1
+                  ? TransferStage.importing
+                  : TransferStage.transferring,
+              fraction: fraction,
+            );
+            onProgress?.call(fraction);
+          },
+        );
+      },
+    );
+  }
+
+  Future<Publication> audio(
+    CatalogBook book,
+    MansouImportCancellation cancellation, {
+    void Function(double)? onProgress,
+  }) {
+    var token = cancellation;
+    return _run(
+      key: 'audio:${book.identity}',
+      title: book.title,
+      cancel: () => token.isCancelled = true,
+      cancelled: () => token.isCancelled,
+      operation: (id, retrying) {
+        if (retrying) token = MansouImportCancellation();
+        return audioImporter().acquire(
+          book,
+          token,
+          onProgress: (fraction) {
+            tasks.update(
+              id,
+              fraction == 1
+                  ? TransferStage.importing
+                  : TransferStage.transferring,
+              fraction: fraction,
+            );
+            onProgress?.call(fraction);
+          },
+        );
+      },
+    );
+  }
+
+  Future<LocalPublicationImportResult> url(
+    Uri uri, {
+    UrlImportCancellation? cancellation,
+    void Function(UrlImportProgress)? onProgress,
+  }) {
+    var token = cancellation ?? UrlImportCancellation();
+    // 路径与查询参数可能包含私人信息，任务标题只展示主机名。
+    return _run(
+      key: 'url:$uri',
+      title: uri.host,
+      cancel: () => token.cancel(),
+      cancelled: () => token.isCancelled,
+      operation: (id, retrying) {
+        if (retrying) token = UrlImportCancellation();
+        return urlImporter().import(
+          uri,
+          cancellation: token,
+          onProgress: (value) {
+            tasks.update(
+              id,
+              value.importing
+                  ? TransferStage.importing
+                  : TransferStage.transferring,
+              receivedBytes: value.receivedBytes,
+              totalBytes: value.totalBytes,
+              fraction: value.fraction,
+            );
+            onProgress?.call(value);
+          },
+        );
+      },
+    );
+  }
+}
