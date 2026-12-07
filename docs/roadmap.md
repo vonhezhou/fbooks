@@ -3105,7 +3105,11 @@ WDA/USB清理，原5应用元数据保持，原私有库字节未比较。Androi
   content deduplication, the import coordinator and retry after failure.
 - [x] Mobile backgrounding stops reception and cleans unfinished uploads.
   Returning to the foreground requires explicit activation. Desktop reception
-  remains active until stopped. Apple hosts declare local-network usage and
+  also stops after ten idle minutes. A valid upload suspends the idle timer;
+  completion or failure starts a fresh ten-minute interval. Automatic stopping
+  clears connection credentials and preserves committed batches. The reception
+  dialog warns that transfer is unencrypted and requires a trusted local network.
+  Apple hosts declare local-network usage and
   the macOS Release sandbox allows inbound connections.
 - [x] 2026-11-17 macOS/Edge acceptance covered three native window sizes,
   multi-file transfer, deduplication and actual database-failure recovery in a

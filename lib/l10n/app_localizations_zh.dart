@@ -1938,7 +1938,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wifiTransferHelp =>
-      '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI、FB2、MP3、M4A 和 M4B，单文件最大 2 GiB。';
+      '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI、FB2、MP3、M4A 和 M4B，单文件最大 2 GiB。传输未加密，请在可信局域网使用。空闲 10 分钟后自动关闭，上传期间不会自动关闭。';
 
   @override
   String get wifiCopyAddress => '复制地址';

@@ -2023,7 +2023,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wifiTransferHelp =>
-      'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each.';
+      'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each. Transfers are unencrypted; use a trusted local network. Reception stops after 10 idle minutes, but never during an upload.';
 
   @override
   String get wifiCopyAddress => 'Copy address';

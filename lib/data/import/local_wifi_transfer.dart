@@ -30,15 +30,20 @@ class LocalWifiTransfer implements WifiTransfer {
   LocalWifiTransfer({
     Future<Directory> Function()? directory,
     this.maximumFileBytes = wifiMaximumFileBytes,
+    Timer Function(Duration, void Function())? createTimer,
     DateTime Function()? now,
   }) : _directory =
            directory ??
            (() async => Directory(
              '${(await getApplicationSupportDirectory()).path}/wifi-inbox',
            )),
+       _createTimer = createTimer ?? Timer.new,
        _now = now ?? DateTime.now;
   final Future<Directory> Function() _directory;
   final int maximumFileBytes;
+  static const _idleTimeout = Duration(minutes: 10);
+  final Timer Function(Duration, void Function()) _createTimer;
+  Timer? _idleTimer;
   final DateTime Function() _now;
   final _updates = StreamController<WifiTransferState>.broadcast(sync: true);
   final _changes = StreamController<void>.broadcast(sync: true);
@@ -179,6 +184,7 @@ class LocalWifiTransfer implements WifiTransfer {
           _publish();
         },
       );
+      _armIdleTimer();
       _publish();
     } catch (error) {
       await _stop();
@@ -187,6 +193,27 @@ class LocalWifiTransfer implements WifiTransfer {
       rethrow;
     }
   });
+
+  void _armIdleTimer() {
+    _idleTimer?.cancel();
+    final server = _server;
+    if (server == null || _upload != null) return;
+    late final Timer timer;
+    timer = _createTimer(_idleTimeout, () {
+      unawaited(
+        _operation(() async {
+          // 排队期间可能已开始上传或重开服务，旧计时器不能影响当前会话。
+          if (!identical(_idleTimer, timer) ||
+              !identical(_server, server) ||
+              _upload != null) {
+            return;
+          }
+          await _stop();
+        }),
+      );
+    });
+    _idleTimer = timer;
+  }
 
   Future<void> _reply(
     HttpRequest request,
@@ -271,12 +298,16 @@ class LocalWifiTransfer implements WifiTransfer {
       await _reply(request, HttpStatus.conflict, '{"error":"busy"}');
       return;
     }
-    final upload = _receive(request, fileName, _generation);
+    _idleTimer?.cancel();
+    _idleTimer = null;
+    final generation = _generation;
+    final upload = _receive(request, fileName, generation);
     _upload = upload;
     try {
       await upload;
     } finally {
       if (identical(_upload, upload)) _upload = null;
+      if (generation == _generation) _armIdleTimer();
     }
   }
 
@@ -415,6 +446,8 @@ class LocalWifiTransfer implements WifiTransfer {
   }
 
   Future<void> _stop() async {
+    _idleTimer?.cancel();
+    _idleTimer = null;
     ++_generation;
     final server = _server;
     _server = null;
