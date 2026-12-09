@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-09",
+  "status": "text_input_current_scope_complete_with_explicit_user_acceptance",
+  "userDecision": {
+    "quote": "按正常吧，不能复现不是吗？",
+    "accepted": "按当前正常验证结果完成文字阅读与输入验收，保留历史计时异常为未定因记录。"
+  },
+  "verification": {
+    "fullTestsPassed": 5554,
+    "analysis": "No issues found",
+    "workspaceFirstTapRegressionMs": [
+      0,
+      50
+    ],
+    "countingStateNativeFirstTapsPassed": 32,
+    "freshBootTracedAndUntracedPassed": true,
+    "productInputsRecheckedExact": 519,
+    "verifiedInputManifestFilesUnchanged": 1521
+  },
+  "retainedObservations": [
+    {
+      "date": "2026-12-04",
+      "observation": "窗口缩小后首次计时点击未确认面板打开，旧现场缺原始派发与路由轨迹。"
+    },
+    {
+      "date": "2026-12-09",
+      "observation": "首次无追踪ADB合成点击在原5秒内未开统计面板，后续对照未复现。"
+    }
+  ],
+  "classification": "旧失败保留为已调查、当前未复现、原因未定；不改写成已找到根因并修复，不以新通过撤销旧失败。",
+  "followup": "今后若再出现，用已校准的系统输入追踪继续定位。",
+  "pdf": "菜单首次短按重建取消点击的已复现缺陷已修复；当前真机跨栏保存及冷恢复证据保持。",
+  "evidence": [
+    "docs/validation/reader-timer-cold-boot-and-flow-regression-20261209.json",
+    "docs/validation/reader-workspace-timer-resize-20261209.json",
+    "docs/validation/pdf-short-highlight-cold-android-physical-20261209.json"
+  ],
+  "scopeUnchanged": "仅应用用户确认的文字项收尾边界；A7、B4/B5及D原延期保持。",
+  "documentationAndSkillAssessment": "同步验收清单、路线图和最终审计，无产品代码改变，无需新增技能。"
+}

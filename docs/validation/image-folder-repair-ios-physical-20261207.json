@@ -1,0 +1,538 @@
+{
+  "date": "2026-12-07",
+  "status": "scoped_physical_iphone_image_folder_repair_cancel_new_directory_and_cold_resume_passed",
+  "scope": "iPhone12/iOS27.2.1，正式main独立Release，从不同本机图片目录修复缺失托管CBZ，保留原书/元数据/第2页指纹位置并冷恢复；不将C整项勾完。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-image-repair-ios-physical-20261207",
+  "qualification": {
+    "frozenSource": {
+      "frozenInputs": 1426,
+      "temporaryChangedInputs": [
+        "ios/Shared/ShareInbox.swift",
+        "ios/Flutter/flutter_export_environment.sh",
+        "ios/Flutter/Generated.xcconfig"
+      ],
+      "currentRootChangedInputs": [],
+      "signedFilesExact": 164,
+      "observedAtUTC": "2026-12-07T12:47:04.173309+00:00"
+    },
+    "signedFiles": 164,
+    "formalMain": true,
+    "providerOverrides": false,
+    "directDatabaseOrPreferencesWrites": false,
+    "temporaryNativeBoundary": {
+      "onlyChangedFile": "ios/Shared/ShareInbox.swift",
+      "purpose": "独立签名不访问原AppGroup；空队列位于本验收包ApplicationSupport。",
+      "notClaiming": "分享扩展接收/AppGroup/发布签名验收",
+      "productDartChanged": false,
+      "temporaryOnly": true
+    },
+    "build": {
+      "xcodeSeconds": 51.8,
+      "release": true,
+      "signing": "既有通配开发签名，新独立bundle；未注册账号或AppID。",
+      "shareExtensionRemovedFromDeployment": true
+    },
+    "notReleaseOrAppGroupAcceptance": true
+  },
+  "verificationPlan": {
+    "unitAndWidget": "固定源码11项目录/修复分流及6项修复用例，覆盖源身份、格式限制、错误清理、取消分流和修复保护。",
+    "realContract": "真实系统目录选择器、AFC精确单文件探针、正式导入/本地托管缺失、修复选择器W3C取消、不同目录修复、新PID恢复及正式清理。",
+    "notRepeated": "无仓库产品源码/依赖/schema修改，不重复全量Flutter测试或静态分析；本轮17项通过与原生证据不作为全应用/发布签名通过。",
+    "excluded": "仅本机独立容器目录，不证明外部提供方授权、第三方云盘或分享回调后延迟读取。"
+  },
+  "automatedTests": {
+    "directoryAndRepairPickerPassed": 11,
+    "repairerPassed": 6,
+    "totalPassed": 17
+  },
+  "fixtures": [
+    {
+      "relative": "Repair Original/1.png",
+      "bytes": 4132,
+      "sha256": "2c1647900795e30023c0fff7478baaa8490ac4b422a2909da19112f5a6673b44",
+      "dimensions": [
+        700,
+        980
+      ]
+    },
+    {
+      "relative": "Repair Original/Chapter 1/2.png",
+      "bytes": 4133,
+      "sha256": "f22bdecd3791b5e1b91035dea4ce08b142298ec4e16d66eb59a6e254f2a0985a",
+      "dimensions": [
+        700,
+        980
+      ]
+    },
+    {
+      "relative": "Repair Original/Chapter 1/10.png",
+      "bytes": 4132,
+      "sha256": "d3591904d95feb08907b88a2844737cb391eddd9fefc666687e97b13c0288545",
+      "dimensions": [
+        700,
+        980
+      ]
+    },
+    {
+      "relative": "Repair Replacement/1.png",
+      "bytes": 4132,
+      "sha256": "2c1647900795e30023c0fff7478baaa8490ac4b422a2909da19112f5a6673b44",
+      "dimensions": [
+        700,
+        980
+      ]
+    },
+    {
+      "relative": "Repair Replacement/Chapter 1/2.png",
+      "bytes": 4133,
+      "sha256": "f22bdecd3791b5e1b91035dea4ce08b142298ec4e16d66eb59a6e254f2a0985a",
+      "dimensions": [
+        700,
+        980
+      ]
+    },
+    {
+      "relative": "Repair Replacement/Chapter 1/10.png",
+      "bytes": 4132,
+      "sha256": "d3591904d95feb08907b88a2844737cb391eddd9fefc666687e97b13c0288545",
+      "dimensions": [
+        700,
+        980
+      ]
+    }
+  ],
+  "probeAndMissingPreparation": {
+    "guard": "仅固定自有bundle，精确普通单链接文件路径、SHA和长度；禁止根目录/数据库/跨目录计划。",
+    "guardRejectedPlansBeforeConnection": 6,
+    "probe": {
+      "bundle": "com.github.vonhezhou.fbooks.imageRepair20261207",
+      "exactTarget": "Documents/Fixtures/AfcProbe.bin",
+      "verifiedSHA256": "daddc5d3c9e545a52aead98c8ac4f1ad632536253c2a9fc24f5f07d3a634c8d2",
+      "verifiedBytes": 33,
+      "regularSingleLinkFile": true,
+      "targetAbsent": true,
+      "databaseSHA256Unchanged": "3674b837259c74b90f1200e03793558ff4f5a0603a94255849bc370d6416f216",
+      "originalAndReplacementTopLevelExact": true
+    },
+    "managedFileMissing": {
+      "bundle": "com.github.vonhezhou.fbooks.imageRepair20261207",
+      "exactTarget": "Library/Application Support/fbooks/library/20a19e18-bd92-4618-b34e-6b0c3f99c364.cbz",
+      "verifiedSHA256": "fceefdf0720d72e3583c337d0f534616100b0824118ccbc9544bb80818a9da39",
+      "verifiedBytes": 910,
+      "regularSingleLinkFile": true,
+      "targetAbsent": true,
+      "databaseSHA256Unchanged": "8de9a5f72f8f97f709795b9e58fb3bc906c77e0ab34b8853212c1ed15649878a",
+      "originalAndReplacementTopLevelExact": true
+    },
+    "boundary": "AFC只用于量具制造已归档托管副本缺失，不冒充产品删除功能；原数据库/封面/六份源图片保持。"
+  },
+  "baseline": {
+    "book": {
+      "id": "70f7f651-5ecc-4823-8f3e-d22cc3083610",
+      "source_id": "local-library",
+      "title": "Repair Original",
+      "authors_json": "[]",
+      "format": "comicArchive",
+      "description": null,
+      "cover_uri": null,
+      "published_at": null,
+      "tags_json": "[]",
+      "metadata_json": "{\"publisher\":null,\"language\":null,\"identifier\":null,\"series\":null,\"seriesNumber\":null}",
+      "user_metadata_json": "{}",
+      "created_at": 1796646398,
+      "updated_at": 1796646398
+    },
+    "progress": {
+      "publication_id": "70f7f651-5ecc-4823-8f3e-d22cc3083610",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"ddc45bed013ec4affb84423cb8ecfdb485644b53c64be9adacb5bb65d914773a\",\"fingerprint\":\"zip-crc32-v1:2895673829:4133\"}",
+      "progression": 0.6666666666666666,
+      "updated_at": 1796646527
+    },
+    "assets": [
+      {
+        "id": "45231ef9-9807-4e5d-815f-af5dc29c3e86",
+        "publication_id": "70f7f651-5ecc-4823-8f3e-d22cc3083610",
+        "kind": "importedSource",
+        "location": "fbooks-image-folder://sha256/2d6ec57f0b7d2cd8c119da1e8d5fdd9b899fab8824224241403a1117f92956b8",
+        "media_type": null,
+        "created_at": 1796646398
+      },
+      {
+        "id": "0f34349b-b877-4aa4-b5e9-417503c731c0",
+        "publication_id": "70f7f651-5ecc-4823-8f3e-d22cc3083610",
+        "kind": "importedSource",
+        "location": "file:///private/var/mobile/Containers/Data/Application/93C257CD-6EBD-44D7-8F10-02CBDA3BFE64/Documents/Fixtures/Repair%20Original/",
+        "media_type": "application/vnd.comicbook+zip",
+        "created_at": 1796646398
+      },
+      {
+        "id": "20a19e18-bd92-4618-b34e-6b0c3f99c364",
+        "publication_id": "70f7f651-5ecc-4823-8f3e-d22cc3083610",
+        "kind": "managedFile",
+        "location": "file:///var/mobile/Containers/Data/Application/93C257CD-6EBD-44D7-8F10-02CBDA3BFE64/Library/Application%20Support/fbooks/library/20a19e18-bd92-4618-b34e-6b0c3f99c364.cbz",
+        "media_type": "application/vnd.comicbook+zip",
+        "created_at": 1796646398
+      },
+      {
+        "id": "5b59fab0-58e2-4e3c-a3d6-d293d2b7c1fc",
+        "publication_id": "70f7f651-5ecc-4823-8f3e-d22cc3083610",
+        "kind": "coverImage",
+        "location": "file:///var/mobile/Containers/Data/Application/93C257CD-6EBD-44D7-8F10-02CBDA3BFE64/Library/Application%20Support/fbooks/library/5b59fab0-58e2-4e3c-a3d6-d293d2b7c1fc.png",
+        "media_type": "image/png",
+        "created_at": 1796646398
+      }
+    ],
+    "managedPlan": {
+      "bundle": "com.github.vonhezhou.fbooks.imageRepair20261207",
+      "target": "Library/Application Support/fbooks/library/20a19e18-bd92-4618-b34e-6b0c3f99c364.cbz",
+      "sha256": "fceefdf0720d72e3583c337d0f534616100b0824118ccbc9544bb80818a9da39",
+      "bytes": 910
+    },
+    "naturalOrderAndSourceBytesExact": true,
+    "allSixSourceFilesExact": true,
+    "quickCheck": "ok"
+  },
+  "repairCancellation": {
+    "allTwelveTablesExact": true,
+    "managedCBZStillAbsent": true,
+    "allSixSourceFilesSHAExact": true,
+    "realCancelProtocol": "W3C pointer touch move700ms after20ms pause",
+    "priorHoldDragFailureRetained": true
+  },
+  "repair": {
+    "bookRowExactExceptUpdatedAt": true,
+    "updatedAtBeforeAfter": [
+      1796646398,
+      1796647071
+    ],
+    "fullProgressRowExact": true,
+    "allOtherTablesExactExcept": [
+      "stored_publication_assets",
+      "stored_publications"
+    ],
+    "sameImageFolderContentIdentity": "fbooks-image-folder://sha256/2d6ec57f0b7d2cd8c119da1e8d5fdd9b899fab8824224241403a1117f92956b8",
+    "newSourceDirectory": "Documents/Fixtures/Repair Replacement",
+    "newManagedFile": "Library/Application Support/fbooks/library/1ef52cae-1a93-4fe0-a9b8-19c4cf3209ee.cbz",
+    "managedSHA256": "53a15835e2eece4c3ac7a1a79dd1ea6e76e802a201822bc969ea8771499cfcc1",
+    "zipEntriesExact": [
+      "1.png",
+      "Chapter 1/2.png",
+      "Chapter 1/10.png"
+    ],
+    "eachImageSHAExact": true,
+    "originalAndReplacementSixFilesExact": true,
+    "noDirectDatabaseWrites": true,
+    "initialWholePublicationRowAssertionRejected": "updated_at依法由修复变更；仅修正量具断言，复用原同份快照，不重复修复"
+  },
+  "cold": {
+    "processes": {
+      "oldPID": 9583,
+      "newPID": 9590,
+      "sameBundle": true
+    },
+    "state": {
+      "allTwelveTablesExact": true,
+      "preferencesExact": true,
+      "allManagedFilesSHA256": {
+        "2c3977e1-84d9-4b98-9176-1726f927a1db.png": "2c1647900795e30023c0fff7478baaa8490ac4b422a2909da19112f5a6673b44",
+        "1ef52cae-1a93-4fe0-a9b8-19c4cf3209ee.cbz": "53a15835e2eece4c3ac7a1a79dd1ea6e76e802a201822bc969ea8771499cfcc1"
+      },
+      "allSourceFilesSHAExact": true,
+      "quickCheckBoth": "ok"
+    },
+    "nativePage": {
+      "nativePageInput": "2",
+      "totalPages": "3",
+      "actualLabel": "2 / 3"
+    },
+    "pixels": {
+      "comparedPixels": 1989000,
+      "comparison": "CoreGraphics cropped RGBA8 sRGB",
+      "crop": [
+        0,
+        330,
+        1170,
+        1700
+      ],
+      "differentPixels": 0,
+      "sourceDimensions": [
+        1170,
+        2532
+      ]
+    },
+    "actualVisual": "已核修复前/冷恢复后两张OS图，均为第2/3页的红色页，contain和工具栏位置一致；不外推所有复杂布局。"
+  },
+  "retainedFailures": [
+    {
+      "stage": "first menu element click",
+      "classification": "原因未定",
+      "observation": "书籍操作原生元素click未出现菜单，后续打开入口守卫超时；稳定树与OS图仍书库。",
+      "resolution": "原失败保留，核屏幕矩形后改用原生坐标触摸，再从正式菜单打开；不据新模态成功追认原click。"
+    },
+    {
+      "stage": "cancel label",
+      "classification": "量具标签假设",
+      "observation": "当前目录选择器没有可见Cancel，8秒守卫拒绝前未发送取消点击。",
+      "qualification": "16-after-cancel-container实际仍在选择器内，不能以文件名当作取消证据。"
+    },
+    {
+      "stage": "hold-drag cancel",
+      "classification": "量具输入API语义错误",
+      "observation": "/wda/dragfromtoforduration duration700ms是起点长按，打开Files菜单；未返回书库。",
+      "evidence": "已读当前WDA实现fb_pressAtCoordinate:forDuration:thenDragToCoordinate。",
+      "resolution": "先关闭该系统菜单，再按原W3C touch协议20ms暂停/700ms移动完成取消；两模态分别记录，不提高截止。"
+    },
+    {
+      "stage": "history back",
+      "classification": "量具导航假设",
+      "observation": "返回回到了位置列表，未见预期父目录；只读确认后从我的iPhone重新逐级选本轮新目录。"
+    },
+    {
+      "stage": "repair publication row equality",
+      "classification": "量具断言边界",
+      "observation": "整书行比较因updated_at由修复正常更新而拒绝。",
+      "resolution": "同份快照按契约核其余所有元数据与书ID精确，完整进度整行精确；未重发修复或放宽位置断言。"
+    },
+    {
+      "stage": "cleanup all-app metadata",
+      "classification": "同期外部状态变化",
+      "observation": "原3包名集合相同，其中一个非Fbooks应用的bundleVersion/url改变；本轮未操作该包，具体执行归属不推定。",
+      "qualification": "全部元数据一致断言失败保留；按真实分类：基线为两个非Fbooks应用和旧独立驱动，无Fbooks主包，另两项元数据精确。原始差异仅留本机受限目录。"
+    }
+  ],
+  "cleanup": {
+    "formal": {
+      "tableCounts": {
+        "stored_library_sources": 1,
+        "stored_publications": 0,
+        "stored_reading_progresses": 0,
+        "stored_reading_bookmarks": 0,
+        "stored_reading_annotations": 0,
+        "stored_publication_assets": 0,
+        "stored_book_collections": 0,
+        "stored_collection_publications": 0,
+        "stored_backup_restores": 0,
+        "stored_reading_sessions": 0,
+        "stored_reading_statistics_states": 0,
+        "stored_audio_tracks": 0
+      },
+      "managedLibraryEmpty": true,
+      "allSixOriginalReplacementSourceFilesExact": true,
+      "quickCheck": "ok"
+    },
+    "ownedEnvironment": {
+      "originalAppCount": 3,
+      "originalExactMetadataCount": 2,
+      "originalFbooksMainAppsCount": 0,
+      "originalBundleIdSetExact": true,
+      "allOriginalAppsMetadataExact": false,
+      "nonFbooksConcurrentChangeFields": [
+        [
+          "bundleVersion",
+          "url"
+        ]
+      ],
+      "nonFbooksMutationByThisRun": false,
+      "ownAppAndDriverAbsent": true,
+      "ownProcessesAbsent": {
+        "wrapper": true,
+        "xcodebuild": true,
+        "usb": true
+      },
+      "usbLoopbackPortClosed": true,
+      "driverExitCode": 75,
+      "driverActivelyStoppedNotSuitePassed": true,
+      "usbExitCode": 143,
+      "originalPrivateContainersNotRead": true,
+      "originalPrivateBytesNotCompared": true
+    },
+    "systemSettingsChangedByHarness": false,
+    "originalPrivateLibraryBytesCompared": false
+  },
+  "remaining": "iOS分享回调后的首次延迟读取仍待真实接收目标；图片目录修复选择器本机受控范围已补，不重复列待验，也不外推外部提供方或C整项完成。",
+  "documentationAndSkillReview": "已授权同步清单/路线图/验收索引和WDA长按语义经验；现有技能足够，无需新增或修改技能。",
+  "visualMedia": [
+    {
+      "originalFile": "09-library-original.png",
+      "originalPixels": [
+        1170,
+        2532
+      ],
+      "originalBytes": 353309,
+      "optimizedFile": "09-library-view.jpg",
+      "optimizedPixels": [
+        554,
+        1200
+      ],
+      "optimizedBytes": 34195,
+      "beforeViewing": "sips long edge1200 JPEG80; original retained"
+    },
+    {
+      "originalFile": "12-page2-original.png",
+      "originalPixels": [
+        1170,
+        2532
+      ],
+      "originalBytes": 266003,
+      "optimizedFile": "12-page2-view.jpg",
+      "optimizedPixels": [
+        554,
+        1200
+      ],
+      "optimizedBytes": 28557,
+      "beforeViewing": "sips long edge1200 JPEG80; original retained"
+    },
+    {
+      "originalFile": "34-cold-page2-original.png",
+      "originalPixels": [
+        1170,
+        2532
+      ],
+      "originalBytes": 265766,
+      "optimizedFile": "34-cold-page2-view.jpg",
+      "optimizedPixels": [
+        554,
+        1200
+      ],
+      "optimizedBytes": 28447,
+      "beforeViewing": "sips long edge1200 JPEG80; original retained"
+    }
+  ],
+  "commitOrPush": false,
+  "recordedAtUTC": "2026-12-07T12:48:12.475906+00:00",
+  "evidence": [
+    {
+      "file": "source-inputs.json",
+      "sha256": "07a9c605458a9efbf87607ed6743df4e35cfd273f865d46a077fa0886e6a036e"
+    },
+    {
+      "file": "native-adaptation.json",
+      "sha256": "5acdd5d867e3a105842fd5cd1c8763952c3a087ab9303f11f7cbae2ea457a544"
+    },
+    {
+      "file": "build-qualification.json",
+      "sha256": "0fb18c813385a5a94020edc2c01d885d729e81ca8f1be3dec0fe7803cb93767d"
+    },
+    {
+      "file": "43-final-source-qualification.json",
+      "sha256": "5b931241da1cde0dad966ef2ede3e6d9ec883aa33284b1f97da8a4abb5afe317"
+    },
+    {
+      "file": "app-manifest.json",
+      "sha256": "9aea5d9f50ce85fa1be1d299f3f76e668f27410cdbd2558725bb31b069cec926"
+    },
+    {
+      "file": "build.log",
+      "sha256": "1f6136225e090ed51d9c2328d4242b01e8ae7ea18463679ae84558304dca34ad"
+    },
+    {
+      "file": "pub-get.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    {
+      "file": "direct-tests.log",
+      "sha256": "f9aeadee7f0cc1d786b5cb94e045080db8fa233f884c31fe5807fd3b1bc2e8c8"
+    },
+    {
+      "file": "repairer-tests.log",
+      "sha256": "c31c386d6ce8ffaacf9c3c688fb24d09845da1c35c8dada445d5a7d081a83e9b"
+    },
+    {
+      "file": "fixture-manifest.json",
+      "sha256": "e81fa4ca93c1b272e3ad2ee308fe88cfc0e8db90e7afced7b1b5039d2e3930f7"
+    },
+    {
+      "file": "probe-plan.json",
+      "sha256": "aebe73bb3b06ea611a251596acb8383f169b6d5aa14ac18702c293695a8bd929"
+    },
+    {
+      "file": "02-afc-probe-result.json",
+      "sha256": "b51939eff142132569fdd300e2753282820405f3ab5a6b1c80c5349bf1285996"
+    },
+    {
+      "file": "13-baseline-assertions.json",
+      "sha256": "4d0a472044dc3be64fa062c8be3400a659ff0436a207ec5d8d5636aca028b86c"
+    },
+    {
+      "file": "13-managed-plan.json",
+      "sha256": "2e4420c8d7790d94da1a9b1b85c9c052608f40d8cb9d94c274f26e7938385a65"
+    },
+    {
+      "file": "14-managed-missing-result.json",
+      "sha256": "022da385734013ef7044ad0f6b77d3b5e032d5ff95b216e7caa968d3771988f9"
+    },
+    {
+      "file": "21-w3c-cancel-request.json",
+      "sha256": "8b0bbaece3bbf3d201d81120204ec19c49d978008a9801c0d448247cebf34117"
+    },
+    {
+      "file": "21-w3c-cancel-response.json",
+      "sha256": "d041a7de1f515ff22dc71079f0dab7fe747fda23373c95635b01a8ebab716d32"
+    },
+    {
+      "file": "23-cancel-assertions.json",
+      "sha256": "26ee3388e8f2a26df1058b9946430b674a22a51bf17148681c1e1724cda16baf"
+    },
+    {
+      "file": "30-repair-assertions.json",
+      "sha256": "c357e09592b2d83f7564efa615dc0a97f180596c286685e4ec936414d269f172"
+    },
+    {
+      "file": "31-cold-process-assertions.json",
+      "sha256": "fc32bacdad94897c488b52c00bbcf7a548bf29653e69504d8b1c95aec85f9d77"
+    },
+    {
+      "file": "33-cold-state-assertions.json",
+      "sha256": "c5ed25776f68636d75c82dd12e464476685a1538390701944516769c1676a1c8"
+    },
+    {
+      "file": "34-native-page-assertions.json",
+      "sha256": "4085d22374eb74df7a0e0c99e85196e71cac51fe04b23865609438d115264378"
+    },
+    {
+      "file": "35-cold-pixels.json",
+      "sha256": "5787e911329ebc99b2e5dddded281f946c93434df7a11543a669e676be94b101"
+    },
+    {
+      "file": "38-formal-cleanup-assertions.json",
+      "sha256": "4d3fadbed20382c4b039062c9b411f6eb06b5e1118152d3e6a3ee70a325c8060"
+    },
+    {
+      "file": "42-cleanup-assertions.json",
+      "sha256": "e0a810a6176d605c0225ac3d6d6bfdb9658deae857f06ed26858a696c86cfe2f"
+    },
+    {
+      "file": "driver-exit.json",
+      "sha256": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+    },
+    {
+      "file": "afc-guard.cjs",
+      "sha256": "449e7eaf67b18cd6cfb06993eefcdf4cd4d4ceca966d098159521d3c68037d57"
+    },
+    {
+      "file": "afc-tool-version.json",
+      "sha256": "3c6aa7602313b6797fb091549bfddcf639c5c4230e338b955da19165739be286"
+    },
+    {
+      "file": "afc-tool/package-lock.json",
+      "sha256": "defa6e738ab14318dc303b7fd7d07667b3bc70e9dc7904b1e268d18d110fac30"
+    },
+    {
+      "file": "wda.py",
+      "sha256": "4e7a5b1fd4841f57cbd6991dd20fb85bd17f419c5045de6f8a3dacb58cb29e50"
+    },
+    {
+      "file": "12-page2-original.png",
+      "sha256": "eb4a49d36a20b3604964cd908eddf39c5923f4947ae1b02978f4d882ef91b367"
+    },
+    {
+      "file": "34-cold-page2-original.png",
+      "sha256": "2d2ac569903d82e17b91e48935e99b0039e3230254ebed26a5e4a118b540e337"
+    },
+    {
+      "file": "assert-repair.py",
+      "sha256": "abd7fa02c71329484c177373950980b3849670a486745ecb5a784b020f5c659a"
+    }
+  ]
+}

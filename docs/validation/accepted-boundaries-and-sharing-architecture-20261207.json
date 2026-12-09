@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-07",
+  "status": "user_approved_specific_ios_boundary_and_architecture_fact_update_applied",
+  "userDecisions": {
+    "iosDirectMulti": "接受这个具体限制（推荐）",
+    "architectureUpdate": "同意更新该架构段落（推荐）"
+  },
+  "scope": {
+    "ios": "仅iPhone12/iOS27.2.1与iPad/iOS26.5的Files直接多选只交一个URL；批量使用已验系统分享，保留其他组合/提供方及整项其余要求。",
+    "architecture": "Android书籍/元数据原生只读桥与独立快照；备份另存request backup.zip，按实际取消/异常/未知条件清理；其他平台行为不变。"
+  },
+  "originalFailuresPreserved": true,
+  "noAutomaticCItemCompletion": true,
+  "noProductCodeChanges": true,
+  "noDeviceOrServerWrites": true,
+  "verificationPlan": "只检查已改文档与实现一致、JSON/证据摘要/引用和git diff；不重复5488全量。",
+  "implementationReferences": [
+    "lib/data/library/platform_publication_file_actions.dart",
+    "lib/data/backup/platform_backup_file_exchange.dart",
+    "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/PublicationFileShareBridge.kt",
+    "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/PublicationSharePath.kt"
+  ],
+  "existingBoundaryEvidence": [
+    "docs/validation/system-open-ios-multi-native-boundary-20261128.json",
+    "docs/validation/system-open-ios-multi-physical-boundary-20261201.json"
+  ],
+  "sourceDocHashesAfterApplication": {
+    "docs/architecture.md": "201e8a03f2a1b2d8d8d5e2623bc101728db406a3b9414ba3997b5db472314396",
+    "tasks/reader-feature-backlog.md": "a70aaa88bcdf3723434ee84f855794d0f7d01643b2277cecc12aa8482ea885e4",
+    "docs/roadmap.md": "97b16ab8bfb9bbe51b160361f75d2eaf5f023adca8a91ce57802a1f37b6d6f92"
+  },
+  "patchEvidence": [
+    {
+      "path": "/private/tmp/fbooks-review-decisions-20261207/architecture-share-backup.patch",
+      "sha256": "59299f12e262d9db186f3151eade8f207c54ee55d7765c6f4e9665c1580b62b4"
+    },
+    {
+      "path": "/private/tmp/fbooks-review-decisions-20261207/ios-direct-multi-boundary.patch",
+      "sha256": "4ea1063df2994bbbe8ae3fd09e72d0f1edeaea93d10200542d1b8787c2d5f81b"
+    },
+    {
+      "path": "/private/tmp/fbooks-review-decisions-20261207/applied.json",
+      "sha256": "cb15ce4ddae008e8958002dc98873503f1a267e15ed40251d5988a35a80178d6"
+    }
+  ],
+  "documentationAssessment": "纠正仍在使用的架构事实并记录已接受验收边界；其余历史受控证据不改写，已有经验足够，无需新增或修改技能。"
+}

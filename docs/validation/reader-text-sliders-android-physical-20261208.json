@@ -1,0 +1,1237 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_android_physical_eight_text_sliders_book_override_ui_storage_cold_resume_and_cleanup_passed_measurement_failures_retained",
+  "notEntireChecklistCompletion": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-text-sliders-android-physical-run-20261208",
+  "device": {
+    "model": "23117RK66C",
+    "android": "16",
+    "api": "36"
+  },
+  "serial": "c7a3d160",
+  "configuredDisplayPixels": [
+    1080,
+    2400
+  ],
+  "rotationDuringInput": 0,
+  "scope": "正式main独立Debug arm64、原创20段TXT；仅本书八项排版滑块一次原生拖动、实际UI/XML逐项核对、规范锚点保护、新PID冷恢复与正式清理。",
+  "authorization": "目标恢复后实时showing/mIsShowing/mInputRestricted=false且SCREEN_STATE_ON；原USB安装授权沿用，未再询问。XR/模拟器未操作。",
+  "verificationPlan": {
+    "mockUnit": "无产品代码改动，不新增镜像测试；复用5522全量/分析及7工具链边界基线",
+    "realContract": "APK设备字节/UID身份、OEM实际选择器导入；八滑块逐项一次坐标输入与UI/XML、同字段保护；新PID12表/偏好/源SHA和完整locator；本书覆盖关闭/唯一书正式移除/原设置与包UID还原",
+    "excluded": "不重复FB2笔记/字体/PDF输入，不扩全格式交互矩阵；无新增FPS、TalkBack/外部翻页器、人工手感或真实平板验收"
+  },
+  "artifact": {
+    "preparationReport": "docs/validation/reader-text-sliders-android-physical-preflight-20261208.json",
+    "installedIdentity": {
+      "package": "com.github.vonhezhou.fbooks.textSliders20261208",
+      "installedAPKPath": "/data/app/~~hVCE0aBiaw6VwGcTfRLXEA==/com.github.vonhezhou.fbooks.textSliders20261208-lbMYGoUKVWNmTyvXXoKkDg==/base.apk",
+      "installedAPK_SHA256": "7b4acc9589f43479602eac6d7d96578e2400e6f8e3e2de03e32755583bb96ace",
+      "UIDRecord": "package:com.github.vonhezhou.fbooks.textSliders20261208 uid:10305",
+      "installedBytes": 133353121
+    },
+    "sourceAtEnd": {
+      "root1362InputsExact": true,
+      "root24AndroidHostInputsExact": true,
+      "APKStillMatchesOriginalQualifiedArtifact": true,
+      "stayOnActualFalseAfterRestore": true,
+      "currentPolicyFields": {
+        "showing": [
+          "false"
+        ],
+        "mIsShowing": [
+          "false"
+        ],
+        "mInputRestricted": [
+          "false"
+        ],
+        "screenState": [
+          "SCREEN_STATE_ON"
+        ]
+      },
+      "noProductOrRootPlatformChangesThisRun": true,
+      "sourceInputsManifest": "/private/tmp/fbooks-text-sliders-android-physical-20261208/source-inputs.json",
+      "androidHostManifest": "/private/tmp/fbooks-text-sliders-android-physical-20261208/android-host-inputs.json"
+    },
+    "formalMain": true,
+    "providerOverrides": false
+  },
+  "import": {
+    "oneOwnedTXTOnly": true,
+    "fixture": "Text Sliders Physical 1208.txt",
+    "fixtureBytes": 2407,
+    "fixtureSHA256": "d3b1912e71737c5a91e8182acb01e17464dd45cb16b2ee1718eca10205995936",
+    "OEMSelectionPreview": "预览(1/100)",
+    "IMEHiddenBeforeConfirmation": true,
+    "actualDeviceFileBytesMatched": true,
+    "OEMSearchNegativeRetained": "完整查询已读回但显示没有找到相关文件；文件实际存在且SHA正确，具体搜索缺席原因未定。通过Download/唯一自有目录首次选择，未重建/重导入。"
+  },
+  "eightSliderInputs": [
+    {
+      "field": "fontSize",
+      "label": "字体大小",
+      "beforeValue": 18.0,
+      "actualUIValue": "22 pt",
+      "actualStoredValue": 22.0,
+      "beforeNative": {
+        "label": "字体大小",
+        "value": "18 pt",
+        "fieldBounds": [
+          63,
+          909,
+          1017,
+          951
+        ],
+        "thumbBounds": [
+          275,
+          935,
+          401,
+          1061
+        ],
+        "thumbDescription": "29%, 18 pt",
+        "enabled": true
+      },
+      "afterNative": {
+        "label": "字体大小",
+        "value": "22 pt",
+        "fieldBounds": [
+          63,
+          909,
+          1017,
+          951
+        ],
+        "thumbBounds": [
+          544,
+          935,
+          670,
+          1061
+        ],
+        "thumbDescription": "57%, 22 pt",
+        "enabled": true
+      },
+      "inputReceipt": {
+        "coordinates": [
+          338,
+          998,
+          608,
+          998
+        ],
+        "size": [
+          1080,
+          2400
+        ],
+        "rotationBefore": 0,
+        "nativeTrue": true,
+        "at": 1796691744.704171,
+        "modality": "UiDevice coordinate input, not semantic action"
+      },
+      "onlyThisStoredFieldChanged": true,
+      "globalPreferenceKeysAbsent": true
+    },
+    {
+      "field": "lineHeight",
+      "label": "行高",
+      "beforeValue": 1.7,
+      "actualUIValue": "1.6",
+      "actualStoredValue": 1.6,
+      "beforeNative": {
+        "label": "行高",
+        "value": "1.7",
+        "fieldBounds": [
+          63,
+          1067,
+          1017,
+          1109
+        ],
+        "thumbBounds": [
+          477,
+          1093,
+          603,
+          1219
+        ],
+        "thumbDescription": "50%, 1.7",
+        "enabled": true
+      },
+      "afterNative": {
+        "label": "行高",
+        "value": "1.6",
+        "fieldBounds": [
+          63,
+          1067,
+          1017,
+          1109
+        ],
+        "thumbBounds": [
+          359,
+          1093,
+          485,
+          1219
+        ],
+        "thumbDescription": "38%, 1.6",
+        "enabled": true
+      },
+      "inputReceipt": {
+        "coordinates": [
+          540,
+          1156,
+          421,
+          1156
+        ],
+        "size": [
+          1080,
+          2400
+        ],
+        "rotationBefore": 0,
+        "nativeTrue": true,
+        "at": 1796691751.455393,
+        "modality": "UiDevice coordinate input, not semantic action"
+      },
+      "onlyThisStoredFieldChanged": true,
+      "globalPreferenceKeysAbsent": true
+    },
+    {
+      "field": "paragraphSpacing",
+      "label": "段距",
+      "beforeValue": 0.0,
+      "actualUIValue": "16.0 px",
+      "actualStoredValue": 16.0,
+      "beforeNative": {
+        "label": "段距",
+        "value": "0.0 px",
+        "fieldBounds": [
+          63,
+          1224,
+          1017,
+          1266
+        ],
+        "thumbBounds": [
+          5,
+          1250,
+          131,
+          1376
+        ],
+        "thumbDescription": "0%, 0.0 px",
+        "enabled": true
+      },
+      "afterNative": {
+        "label": "段距",
+        "value": "16.0 px",
+        "fieldBounds": [
+          63,
+          1224,
+          1017,
+          1266
+        ],
+        "thumbBounds": [
+          320,
+          1250,
+          446,
+          1376
+        ],
+        "thumbDescription": "33%, 16.0 px",
+        "enabled": true
+      },
+      "inputReceipt": {
+        "coordinates": [
+          68,
+          1313,
+          381,
+          1313
+        ],
+        "size": [
+          1080,
+          2400
+        ],
+        "rotationBefore": 0,
+        "nativeTrue": true,
+        "at": 1796691758.0160902,
+        "modality": "UiDevice coordinate input, not semantic action"
+      },
+      "onlyThisStoredFieldChanged": true,
+      "globalPreferenceKeysAbsent": true
+    },
+    {
+      "field": "firstLineIndent",
+      "label": "首行缩进（字）",
+      "beforeValue": 0,
+      "actualUIValue": "2",
+      "actualStoredValue": 2,
+      "beforeNative": {
+        "label": "首行缩进（字）",
+        "value": "0",
+        "fieldBounds": [
+          63,
+          1382,
+          1017,
+          1424
+        ],
+        "thumbBounds": [
+          5,
+          1408,
+          131,
+          1534
+        ],
+        "thumbDescription": "0%, 0",
+        "enabled": true
+      },
+      "afterNative": {
+        "label": "首行缩进（字）",
+        "value": "2",
+        "fieldBounds": [
+          63,
+          1382,
+          1017,
+          1424
+        ],
+        "thumbBounds": [
+          477,
+          1408,
+          603,
+          1534
+        ],
+        "thumbDescription": "50%, 2",
+        "enabled": true
+      },
+      "inputReceipt": {
+        "coordinates": [
+          68,
+          1471,
+          540,
+          1471
+        ],
+        "size": [
+          1080,
+          2400
+        ],
+        "rotationBefore": 0,
+        "nativeTrue": true,
+        "at": 1796691764.6276858,
+        "modality": "UiDevice coordinate input, not semantic action"
+      },
+      "onlyThisStoredFieldChanged": true,
+      "globalPreferenceKeysAbsent": true
+    },
+    {
+      "field": "letterSpacing",
+      "label": "字距",
+      "beforeValue": 0.0,
+      "actualUIValue": "1.5 px",
+      "actualStoredValue": 1.5,
+      "beforeNative": {
+        "label": "字距",
+        "value": "0.0 px",
+        "fieldBounds": [
+          63,
+          1539,
+          1017,
+          1581
+        ],
+        "thumbBounds": [
+          5,
+          1565,
+          131,
+          1691
+        ],
+        "thumbDescription": "0%, 0.0 px",
+        "enabled": true
+      },
+      "afterNative": {
+        "label": "字距",
+        "value": "1.5 px",
+        "fieldBounds": [
+          63,
+          1539,
+          1017,
+          1581
+        ],
+        "thumbBounds": [
+          359,
+          1565,
+          485,
+          1691
+        ],
+        "thumbDescription": "38%, 1.5 px",
+        "enabled": true
+      },
+      "inputReceipt": {
+        "coordinates": [
+          68,
+          1628,
+          421,
+          1628
+        ],
+        "size": [
+          1080,
+          2400
+        ],
+        "rotationBefore": 0,
+        "nativeTrue": true,
+        "at": 1796691771.547999,
+        "modality": "UiDevice coordinate input, not semantic action"
+      },
+      "onlyThisStoredFieldChanged": true,
+      "globalPreferenceKeysAbsent": true
+    },
+    {
+      "field": "topPadding",
+      "label": "上边距",
+      "beforeValue": 16.0,
+      "actualUIValue": "32.0 px",
+      "actualStoredValue": 32.0,
+      "beforeNative": {
+        "label": "上边距",
+        "value": "16.0 px",
+        "fieldBounds": [
+          63,
+          1697,
+          1017,
+          1739
+        ],
+        "thumbBounds": [
+          163,
+          1723,
+          289,
+          1849
+        ],
+        "thumbDescription": "17%, 16.0 px",
+        "enabled": true
+      },
+      "afterNative": {
+        "label": "上边距",
+        "value": "32.0 px",
+        "fieldBounds": [
+          63,
+          1697,
+          1017,
+          1739
+        ],
+        "thumbBounds": [
+          320,
+          1723,
+          446,
+          1849
+        ],
+        "thumbDescription": "33%, 32.0 px",
+        "enabled": true
+      },
+      "inputReceipt": {
+        "coordinates": [
+          226,
+          1786,
+          381,
+          1786
+        ],
+        "size": [
+          1080,
+          2400
+        ],
+        "rotationBefore": 0,
+        "nativeTrue": true,
+        "at": 1796691778.1601841,
+        "modality": "UiDevice coordinate input, not semantic action"
+      },
+      "onlyThisStoredFieldChanged": true,
+      "globalPreferenceKeysAbsent": true
+    },
+    {
+      "field": "bottomPadding",
+      "label": "下边距",
+      "beforeValue": 8.0,
+      "actualUIValue": "24.0 px",
+      "actualStoredValue": 24.0,
+      "beforeNative": {
+        "label": "下边距",
+        "value": "8.0 px",
+        "fieldBounds": [
+          63,
+          1854,
+          1017,
+          1896
+        ],
+        "thumbBounds": [
+          84,
+          1880,
+          210,
+          2006
+        ],
+        "thumbDescription": "8%, 8.0 px",
+        "enabled": true
+      },
+      "afterNative": {
+        "label": "下边距",
+        "value": "24.0 px",
+        "fieldBounds": [
+          63,
+          1854,
+          1017,
+          1896
+        ],
+        "thumbBounds": [
+          241,
+          1880,
+          367,
+          2006
+        ],
+        "thumbDescription": "25%, 24.0 px",
+        "enabled": true
+      },
+      "inputReceipt": {
+        "coordinates": [
+          147,
+          1943,
+          302,
+          1943
+        ],
+        "size": [
+          1080,
+          2400
+        ],
+        "rotationBefore": 0,
+        "nativeTrue": true,
+        "at": 1796691784.780123,
+        "modality": "UiDevice coordinate input, not semantic action"
+      },
+      "onlyThisStoredFieldChanged": true,
+      "globalPreferenceKeysAbsent": true
+    },
+    {
+      "field": "horizontalPadding",
+      "label": "页边距",
+      "beforeValue": 24.0,
+      "actualUIValue": "40 px",
+      "actualStoredValue": 40.0,
+      "beforeNative": {
+        "label": "页边距",
+        "value": "24 px",
+        "fieldBounds": [
+          63,
+          2180,
+          1017,
+          2222
+        ],
+        "thumbBounds": [
+          163,
+          2206,
+          289,
+          2332
+        ],
+        "thumbDescription": "17%, 24 px",
+        "enabled": true
+      },
+      "afterNative": {
+        "label": "页边距",
+        "value": "40 px",
+        "fieldBounds": [
+          63,
+          2180,
+          1017,
+          2222
+        ],
+        "thumbBounds": [
+          477,
+          2206,
+          603,
+          2332
+        ],
+        "thumbDescription": "50%, 40 px",
+        "enabled": true
+      },
+      "inputReceipt": {
+        "coordinates": [
+          226,
+          2269,
+          540,
+          2269
+        ],
+        "size": [
+          1080,
+          2400
+        ],
+        "rotationBefore": 0,
+        "nativeTrue": true,
+        "at": 1796691791.475629,
+        "modality": "UiDevice coordinate input, not semantic action"
+      },
+      "onlyThisStoredFieldChanged": true,
+      "globalPreferenceKeysAbsent": true
+    }
+  ],
+  "nativeModality": "UiDevice coordinate swipe、专属包/实际宽高/点边界守卫；不是semantic setProgress或内部业务回调。未捕获Flutter PointerDown/Up，不将steps或驱动总耗时当实际接触时长。",
+  "hot": {
+    "allEightUIAndStoredValuesExact": true,
+    "canonicalLocatorFieldsExact": [
+      "chapter",
+      "key",
+      "revision",
+      "start",
+      "end"
+    ],
+    "beforeLocator": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": 1,
+      "character": 0,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "1843-acd622ba-d425f2",
+      "start": 0,
+      "end": 0
+    },
+    "afterLocator": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": 1,
+      "character": 1,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "1843-acd622ba-d425f2",
+      "start": 0,
+      "end": 0
+    },
+    "legacyFormattingHintsMayChange": true,
+    "stableNonProgressOrTimerTables": [
+      "stored_audio_tracks",
+      "stored_backup_restores",
+      "stored_book_collections",
+      "stored_collection_publications",
+      "stored_library_sources",
+      "stored_publication_assets",
+      "stored_publications",
+      "stored_reading_annotations",
+      "stored_reading_bookmarks"
+    ],
+    "managedFileSHAExact": true
+  },
+  "cold": {
+    "oldPID": "31504",
+    "newPID": "6660",
+    "baselineSnapshot": "18-before-cold-1.json",
+    "all12TablesExactBeforeResume": true,
+    "managedFilesSHAExact": true,
+    "flutterPreferencesSHAExact": true,
+    "fullLocatorAndProgressionExactAfterFormalResume": true,
+    "bookScopeStillEnabled": true,
+    "allEightNativeValues": {
+      "fontSize": {
+        "label": "字体大小",
+        "value": "22 pt",
+        "fieldBounds": [
+          63,
+          909,
+          1017,
+          951
+        ],
+        "thumbBounds": [
+          544,
+          935,
+          670,
+          1061
+        ],
+        "thumbDescription": "57%, 22 pt",
+        "enabled": true
+      },
+      "lineHeight": {
+        "label": "行高",
+        "value": "1.6",
+        "fieldBounds": [
+          63,
+          1067,
+          1017,
+          1109
+        ],
+        "thumbBounds": [
+          359,
+          1093,
+          485,
+          1219
+        ],
+        "thumbDescription": "38%, 1.6",
+        "enabled": true
+      },
+      "paragraphSpacing": {
+        "label": "段距",
+        "value": "16.0 px",
+        "fieldBounds": [
+          63,
+          1224,
+          1017,
+          1266
+        ],
+        "thumbBounds": [
+          320,
+          1250,
+          446,
+          1376
+        ],
+        "thumbDescription": "33%, 16.0 px",
+        "enabled": true
+      },
+      "firstLineIndent": {
+        "label": "首行缩进（字）",
+        "value": "2",
+        "fieldBounds": [
+          63,
+          1382,
+          1017,
+          1424
+        ],
+        "thumbBounds": [
+          477,
+          1408,
+          603,
+          1534
+        ],
+        "thumbDescription": "50%, 2",
+        "enabled": true
+      },
+      "letterSpacing": {
+        "label": "字距",
+        "value": "1.5 px",
+        "fieldBounds": [
+          63,
+          1539,
+          1017,
+          1581
+        ],
+        "thumbBounds": [
+          359,
+          1565,
+          485,
+          1691
+        ],
+        "thumbDescription": "38%, 1.5 px",
+        "enabled": true
+      },
+      "topPadding": {
+        "label": "上边距",
+        "value": "32.0 px",
+        "fieldBounds": [
+          63,
+          1697,
+          1017,
+          1739
+        ],
+        "thumbBounds": [
+          320,
+          1723,
+          446,
+          1849
+        ],
+        "thumbDescription": "33%, 32.0 px",
+        "enabled": true
+      },
+      "bottomPadding": {
+        "label": "下边距",
+        "value": "24.0 px",
+        "fieldBounds": [
+          63,
+          1854,
+          1017,
+          1896
+        ],
+        "thumbBounds": [
+          241,
+          1880,
+          367,
+          2006
+        ],
+        "thumbDescription": "25%, 24.0 px",
+        "enabled": true
+      },
+      "horizontalPadding": {
+        "label": "页边距",
+        "value": "40 px",
+        "fieldBounds": [
+          63,
+          2180,
+          1017,
+          2222
+        ],
+        "thumbBounds": [
+          477,
+          2206,
+          603,
+          2332
+        ],
+        "thumbDescription": "50%, 40 px",
+        "enabled": true
+      }
+    },
+    "allEightStoredValues": {
+      "fontSize": 22.0,
+      "lineHeight": 1.6,
+      "paragraphSpacing": 16.0,
+      "firstLineIndent": 2,
+      "letterSpacing": 1.5,
+      "topPadding": 32.0,
+      "bottomPadding": 24.0,
+      "horizontalPadding": 40.0
+    },
+    "globalPreferenceKeysAbsent": true,
+    "locator": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": 1,
+      "character": 1,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "1843-acd622ba-d425f2",
+      "start": 0,
+      "end": 0
+    }
+  },
+  "independentVerification": {
+    "allEightNativeAndXMLValuesVerified": {
+      "fontSize": 22.0,
+      "lineHeight": 1.6,
+      "paragraphSpacing": 16.0,
+      "firstLineIndent": 2,
+      "letterSpacing": 1.5,
+      "topPadding": 32.0,
+      "bottomPadding": 24.0,
+      "horizontalPadding": 40.0
+    },
+    "eachFieldChangedAlone": true,
+    "cold12TablesIndependentlyReadExact": true,
+    "fullLocatorAndProgressionExact": true,
+    "canonicalLocatorAcrossLayoutExact": true,
+    "oldFormattingHints": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": 1,
+      "character": 0,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "1843-acd622ba-d425f2",
+      "start": 0,
+      "end": 0
+    },
+    "savedAfterLayout": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": 1,
+      "character": 1,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "1843-acd622ba-d425f2",
+      "start": 0,
+      "end": 0
+    },
+    "onlyManagedSourceSHAExact": true,
+    "bookOverrideAndGlobalTextPreferencesCleared": true,
+    "defaultEmptyEncodingMapAfterDeletionPreserved": true,
+    "originalPackageUIDCount": 422,
+    "settingsAndOwnedResourcesCleanupVerified": true,
+    "ownCapturedLogcatNoMatchingFlutterOrFatalErrors": true
+  },
+  "visual": {
+    "twoSelectedCropsActuallyInspected": true,
+    "observed": "字体增大、行重排、首行缩进与留白变化可见，中文/Latin仍可辨。只对组合效果作视觉确认，不独立量测每个px/pt。",
+    "selectedImages": [
+      {
+        "original": "13-before-body-original.png",
+        "candidates": {
+          "13-before-body-crop.png": 253769,
+          "13-before-body-view.png": 266957,
+          "13-before-body-view.jpg": 258148
+        },
+        "selected": "13-before-body-crop.png",
+        "selectedBytes": 253769,
+        "selectedPixels": [
+          996,
+          1800
+        ]
+      },
+      {
+        "original": "17-after-body-original.png",
+        "candidates": {
+          "17-after-body-crop.png": 196738,
+          "17-after-body-view.png": 202363,
+          "17-after-body-view.jpg": 198895
+        },
+        "selected": "17-after-body-crop.png",
+        "selectedBytes": 196738,
+        "selectedPixels": [
+          996,
+          1800
+        ]
+      }
+    ],
+    "notClaimed": "固定裁剪截去部分首尾内容；不把裁剪边缘当页面溢出，不宣称全屏像素相等或完整无障碍。"
+  },
+  "preservedFailures": [
+    {
+      "case": "默认沙箱中的ADB settings只读失败",
+      "classification": "环境权限",
+      "handling": "此前pm path exit1不作缺席证明；正常ADB权限下重新核空stdout/stderr及包名缺席后才安装，无前置设备写入。"
+    },
+    {
+      "case": "Context7库检索fetch failed",
+      "classification": "文档工具网络",
+      "handling": "保留失败说明；使用本机adb help与已有已编译量具/协议，不变更库API或依赖。"
+    },
+    {
+      "case": "OEM查询实际文件名仍无结果",
+      "classification": "外部选择器观察，原因未定",
+      "handling": "源字节SHA核对后从实际Download路径首次导入，原无结果树保留。"
+    },
+    {
+      "case": "正式回库force-stop后pidof缺席exit1被通用封装误判",
+      "classification": "量具预期返回码",
+      "handling": "保留失败，专门只读核exit1且空stdout/stderr/旧主进程缺席；首次冷启动接续，不重复滑块/关闭/停机。"
+    },
+    {
+      "case": "删除后要求所有Flutter偏好为空的断言失败",
+      "classification": "量具断言过严",
+      "handling": "本书和全局文字键已清，实际只剩生产删除流程保存的空漫画编码映射{}。原断言/快照保留；不重复删除、不直接清偏好，卸载独立包清自有余项。",
+      "productionReferences": [
+        "lib/application/library/library_publication_remover.dart:39",
+        "lib/data/preferences/shared_preferences_comic_archive_file_name_encoding_repository.dart:27"
+      ]
+    }
+  ],
+  "overrideCleanup": {
+    "bookOverrideRemovedViaFormalUI": true,
+    "allFlutterPreferenceKeysAbsent": true,
+    "scopeCheckboxFalse": true,
+    "navigationDidNotChangeValues": true
+  },
+  "libraryCleanup": {
+    "formalOnlyOneOwnedBookDeleted": true,
+    "tableCounts": {
+      "stored_audio_tracks": 0,
+      "stored_backup_restores": 0,
+      "stored_book_collections": 0,
+      "stored_collection_publications": 0,
+      "stored_library_sources": 1,
+      "stored_publication_assets": 0,
+      "stored_publications": 0,
+      "stored_reading_annotations": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_sessions": 0,
+      "stored_reading_statistics_states": 0
+    },
+    "managedEmpty": true,
+    "bookAndGlobalTextPreferenceKeysAbsent": true,
+    "remainingDefaultPreference": {
+      "flutter.comic-archive-file-name-encodings": "{}"
+    },
+    "firstOverstrictAllFlutterKeysAbsentAssertionRetained": true,
+    "productionCause": "LibraryPublicationRemover calls encodingRepository.delete for every format; delete saves remaining map, including empty {}.",
+    "noDeletionOrScopeToggleReplay": true
+  },
+  "deviceCleanup": {
+    "exclusivePackageUninstalled": true,
+    "originalPackageUIDSetExact": true,
+    "originalPackageUIDCount": 422,
+    "onlyOwnFixtureAndVerifiedJarsRemoved": true,
+    "ownedDevicePathsAbsent": true,
+    "allThreeOriginalSettingsExact": {
+      "stay_on_while_plugged_in": "0",
+      "accelerometer_rotation": "1",
+      "user_rotation": "1"
+    },
+    "noOwnMainProcess": true,
+    "originalOtherPrivateContainersNotRead": true
+  },
+  "baselineReuse": {
+    "report": "docs/validation/reader-assistance-formal-upstream-ios-physical-20261208.json",
+    "analyzePreviouslyPassed": true,
+    "flutterTestsPreviouslyPassed": 5522,
+    "toolchainBoundaryTestsPreviouslyPassed": 7,
+    "newProductChange": false,
+    "reason": "源码/原24宿主摘要精确；无产品/Dart或依赖改动。本轮只执行真实原生契约与离线复算，不重复全量。"
+  },
+  "limits": [
+    "仅单Android真机、原创TXT、当前1080×2400配置；原始面板物理像素/其他尺寸与真实平板不外推",
+    "组合画面只确认字体/换行/缩进和留白变化、中文/Latin可辨；未独立逐像素量测每个pt/px，裁剪不代表整屏未裁边",
+    "规范locator身份/range跨排版保持，legacy character由0变1按实际记录；新PID完整locator/比例精确",
+    "原生UiDevice输入不代替真实外部翻页器、TalkBack或人工手感",
+    "C仍7项未完成；本轮只从文字项移除八滑块真机缺口"
+  ],
+  "documentationAndSkillReview": "同步清单、路线图、当前审计与可复用量具边界经验；已有工具足够，不新增技能。",
+  "evidence": [
+    {
+      "path": "00-preparation-qualification.json",
+      "sha256": "99d03c557714df6b4b70813dcca59a9674e698da84fdbe92f41b74eaa5fff677"
+    },
+    {
+      "path": "01-preconditions.json",
+      "sha256": "2c6c13c0b9c7126810a7a9b89d5eee677701c5b80d3b60f1ca15905aa24470f5"
+    },
+    {
+      "path": "02-temporary-setting.json",
+      "sha256": "3e7465a44efa0848b1fabf025eb3f8c1a57ed196f3171533bd8b9c12319fa72c"
+    },
+    {
+      "path": "03-install.log",
+      "sha256": "7334e10fd54eb1b042b4dc6143dca924a91830d8c57b3c5828da805c8dd76566"
+    },
+    {
+      "path": "04-installed-identity.json",
+      "sha256": "c5ae62685889c3f03313ce69c1fcabc6c06e382e22da1f179c2baccbd4488b05"
+    },
+    {
+      "path": "09-search-qualification.json",
+      "sha256": "e2240c4b11ca79d7eb5fc2c341ae2482bccc7863353eca49243caa2e063cae66"
+    },
+    {
+      "path": "12-picker-ime-guard.json",
+      "sha256": "d4ca91a688f1741ee83a03b86a53bbe077d7f8fefe291521c10bec4421162092"
+    },
+    {
+      "path": "12-imported.json",
+      "sha256": "10320ba43fc026b3752fee6e7d252a962fb62e9490b398c59b8015763430f2f4"
+    },
+    {
+      "path": "13-before-settings.json",
+      "sha256": "0d5e6f39ead97995a24b48b3a665b08fa142ccc8d239abb27929149924d5ceda"
+    },
+    {
+      "path": "14-book-only.json",
+      "sha256": "96a07f8255f222dd6743e8d52a0f2d67cfbe7be8da01c594732aab85298dfd29"
+    },
+    {
+      "path": "15-navigation-qualification.json",
+      "sha256": "6238115fd885c95ff75ce9d8bf684f22649ec6c2f26d06ccffc54e7c870e90a8"
+    },
+    {
+      "path": "16-eight-slider-results.json",
+      "sha256": "01b09a004e724925ccc5a1634e068bc8a76696888218cfdeff35053160dd235f"
+    },
+    {
+      "path": "17-hot-assertions.json",
+      "sha256": "3330404c6283ab354f143834acccc3159b8f0d4b994aef93e3b0becf66fe1d07"
+    },
+    {
+      "path": "17-hot-failure.json",
+      "sha256": "c55c80c45c4130227be2af2da06c6cacefc6f10e2ecc3acdc1c1b4cad7486d17"
+    },
+    {
+      "path": "18-stopped-qualification.json",
+      "sha256": "3b87699f3e5f7aa6f26826d87db83da5eb51346ac5aee3f8a50cabaea97a620a"
+    },
+    {
+      "path": "18-old-pid.json",
+      "sha256": "e5eed0a53a9ec4d55f7a18a0bedcba89ee7f04a7cc6349c5473f75f6cf6728bc"
+    },
+    {
+      "path": "19-image-optimization.json",
+      "sha256": "e616f0d0993cd75226a3dac1c6b2e8255aa8b262b4b4f1a748939bb8f811f583"
+    },
+    {
+      "path": "19b-final-image-selection.json",
+      "sha256": "871bc6675c9db17caae0850b3682c3af696a9e60615648a4d86f302335d1a5bf"
+    },
+    {
+      "path": "19c-visual-qualification.json",
+      "sha256": "d5f6bf607ab6c836f52dd9a413574cdb0c73cdd59f88f383c7dbad8e11ae45d5"
+    },
+    {
+      "path": "20-cold-library.json",
+      "sha256": "101a2c93e0ea89bb343307fc6074012215e0b38498a9b2cf31d8794f069ed34b"
+    },
+    {
+      "path": "20-resumed.json",
+      "sha256": "235cd26e7630ed2bf91794d8b4906b33a7df1dce20f328fb17dcb13775f3e1df"
+    },
+    {
+      "path": "21-cold-assertions.json",
+      "sha256": "a4b1e8135765d8fb835e6adda6efda827eadd30b380adf5ed38c3d928addc328"
+    },
+    {
+      "path": "22-override-cleanup-assertions.json",
+      "sha256": "d9c086f00d526fde40fe863f68f6b3db39d2a06f4fc860b176091318ddc89537"
+    },
+    {
+      "path": "22-override-cleared.json",
+      "sha256": "ce041fd1ded9ec607ef3647347d3cbbbac8abdc70e689272b6e3953a3b0bb97f"
+    },
+    {
+      "path": "24-cleanup-failure.json",
+      "sha256": "69e3ee520e804a8063474c256bc2d4d1748ffebf0c5a35429ac45fb16fe6ef83"
+    },
+    {
+      "path": "24-cleanup-assertions.json",
+      "sha256": "5b8246a567a0fb58f44bcee038a2a72f5e54ead0a63670c8f330b4ae5800981f"
+    },
+    {
+      "path": "24-cleaned.json",
+      "sha256": "fc535836b9c04642332b24773f3802714fa9812479b413c88963847c0b24c38a"
+    },
+    {
+      "path": "25-final-cleanup.json",
+      "sha256": "096e6812513dd673feb04f7a870fa9eacdb30750b3600a6ce2ce6e180df7ad01"
+    },
+    {
+      "path": "26-independent-verification.json",
+      "sha256": "f01ed43ac31dababc60430bde8e89548ea2cbc5cbcab64457be8120b042d706e"
+    },
+    {
+      "path": "27-final-source-qualification.json",
+      "sha256": "fa45e4fbbf47ac4b90145e7a5a1250b3f1d06304403621f9af6b279ed81eb734"
+    },
+    {
+      "path": "28-device-properties.json",
+      "sha256": "cb47919d9a16094bd4cd21524cf928383f5acbf5a68dd99611a11eab59d5f4de"
+    },
+    {
+      "path": "native.py",
+      "sha256": "ddb1fdf2140021956a7426bc5925371ce2de5ccf2e759e1e96e4e8a9db53804f"
+    },
+    {
+      "path": "pointer.py",
+      "sha256": "aeeac3ae77305864d35a4fc9efcc224a678941fab8acc47ab119ce8ddc0b508e"
+    },
+    {
+      "path": "picker.py",
+      "sha256": "16cfa32a62faa32b85eda63b0d498cb4821e46025a2d03622ec56364dac1bcf0"
+    },
+    {
+      "path": "sliders.py",
+      "sha256": "233517876c7bf58fcf1a8fbcc6e6a75dedc63658492db7c62e0a829753771bda"
+    },
+    {
+      "path": "setup-device.py",
+      "sha256": "c2f0c9e6371b6b1d7963d502a3b903c7773fd2a1653c63dac588d51b4b13e800"
+    },
+    {
+      "path": "hot-finish.py",
+      "sha256": "1dbebaf8327d84b6e4c963a4f6404b8d5bd09a2d33558273fceeab21fd677273"
+    },
+    {
+      "path": "cold.py",
+      "sha256": "b14965b4e3202a78ada66606f38e699e497edb5a161c4e09772ff0246598522c"
+    },
+    {
+      "path": "cleanup.py",
+      "sha256": "26b4d73d9d8b34282761e74a37c5a9fa61433d2e1dc2f1f1757978ac877c931f"
+    },
+    {
+      "path": "final-cleanup.py",
+      "sha256": "47c36e1bcce685631c6de701920b90ff77dcadb48a6e360d337731eb6b5b1112"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "7850b90c24a61cc87cbe9152bbeb447b7411326dbe67048b2d8a0a74b09cf016"
+    },
+    {
+      "path": "13-before-body-original.png",
+      "sha256": "45b2aa103e0628ee9d19b2e5957de5fc7ac25abff9a0a9d166f21babe7138842"
+    },
+    {
+      "path": "17-after-body-original.png",
+      "sha256": "3c209b594105540ef6634e1690a0b489284abc7f1880ea5be52221fa38c4c496"
+    },
+    {
+      "path": "13-before-body-crop.png",
+      "sha256": "3062f5b3fc58cc0b48125dce7c239cf548d1d92937cae0f13eaead5854bd35f6"
+    },
+    {
+      "path": "17-after-body-crop.png",
+      "sha256": "a73c81ac58932241241776c406fdf13c8db0078ae3331b07e3b1c36bc95784b0"
+    },
+    {
+      "path": "16-slider-01-before-prefs.xml",
+      "sha256": "04c01659f83a2165e5c00e47ac81608268a508d1b3d7c0875e49020f091c66fb"
+    },
+    {
+      "path": "16-slider-01-after-prefs.xml",
+      "sha256": "0dc85542a91d68a6650583264cad2519b21aa63aa3ec56d6a5d9a6ef1668c169"
+    },
+    {
+      "path": "16-slider-01-native-injection.json",
+      "sha256": "3006dc6bfa0bf38dde1fba16e88b6c86ca41ad722a3f38f4233aee0ccf0e3965"
+    },
+    {
+      "path": "16-slider-02-before-prefs.xml",
+      "sha256": "0dc85542a91d68a6650583264cad2519b21aa63aa3ec56d6a5d9a6ef1668c169"
+    },
+    {
+      "path": "16-slider-02-after-prefs.xml",
+      "sha256": "e6ead7937112ad02c9b31161f65e3b6e3ea71c3df38080ee89856664f44a88cc"
+    },
+    {
+      "path": "16-slider-02-native-injection.json",
+      "sha256": "9d663266192da2191c3815105eec31acf0ea32b0cf0ddd7d95043a9003223d54"
+    },
+    {
+      "path": "16-slider-03-before-prefs.xml",
+      "sha256": "e6ead7937112ad02c9b31161f65e3b6e3ea71c3df38080ee89856664f44a88cc"
+    },
+    {
+      "path": "16-slider-03-after-prefs.xml",
+      "sha256": "2c90e3f1d5fd6934dfefbb32639159482fd58c0538cac63ba4ef3f6218da4ced"
+    },
+    {
+      "path": "16-slider-03-native-injection.json",
+      "sha256": "43a2236af1506894528065747cdced44878eac4d65941fac3c15ce430a76cf58"
+    },
+    {
+      "path": "16-slider-04-before-prefs.xml",
+      "sha256": "2c90e3f1d5fd6934dfefbb32639159482fd58c0538cac63ba4ef3f6218da4ced"
+    },
+    {
+      "path": "16-slider-04-after-prefs.xml",
+      "sha256": "f64e42e265beb1cf847cf86a6e580f8144badf2f6fb213f68c40a2050642c236"
+    },
+    {
+      "path": "16-slider-04-native-injection.json",
+      "sha256": "5bc6cf050a6d857119897a79add5be93eed310adfb69ee1350629bf8cca49366"
+    },
+    {
+      "path": "16-slider-05-before-prefs.xml",
+      "sha256": "f64e42e265beb1cf847cf86a6e580f8144badf2f6fb213f68c40a2050642c236"
+    },
+    {
+      "path": "16-slider-05-after-prefs.xml",
+      "sha256": "6928507d736fe003dac88c17d1b7232100cee54d06bee7298564e3153164b7b1"
+    },
+    {
+      "path": "16-slider-05-native-injection.json",
+      "sha256": "0b72beb599566d95a73e2e90ff18a3381e086cd3c5dbcc50451d2dd5b0cb5d47"
+    },
+    {
+      "path": "16-slider-06-before-prefs.xml",
+      "sha256": "6928507d736fe003dac88c17d1b7232100cee54d06bee7298564e3153164b7b1"
+    },
+    {
+      "path": "16-slider-06-after-prefs.xml",
+      "sha256": "af036c795727b3962150f7a08e489c0295e247ccb02cbdd6eeecf6db15134343"
+    },
+    {
+      "path": "16-slider-06-native-injection.json",
+      "sha256": "3c7c0f1b61fcb8e39ce0a335b4ea4229dd42d32335f29aa4f927284c87c471f1"
+    },
+    {
+      "path": "16-slider-07-before-prefs.xml",
+      "sha256": "af036c795727b3962150f7a08e489c0295e247ccb02cbdd6eeecf6db15134343"
+    },
+    {
+      "path": "16-slider-07-after-prefs.xml",
+      "sha256": "24c3f7e8b6002cb25ae61a540d8105bf32155ef8811385b9f0213b6d25b14c74"
+    },
+    {
+      "path": "16-slider-07-native-injection.json",
+      "sha256": "daef5537e257af4ceeea13a1ff9608ba0381ebdc30fee9b58ff67615651de037"
+    },
+    {
+      "path": "16-slider-08-before-prefs.xml",
+      "sha256": "24c3f7e8b6002cb25ae61a540d8105bf32155ef8811385b9f0213b6d25b14c74"
+    },
+    {
+      "path": "16-slider-08-after-prefs.xml",
+      "sha256": "b26c71735ba3b2c3da4b6c8a9f0c0b43d4b01f3b8e6e5e9323826b15f7fddfd1"
+    },
+    {
+      "path": "16-slider-08-native-injection.json",
+      "sha256": "e79b7dee16244745d8f0d324d4faf7b927322f7895beca9c6b0f921eac366a86"
+    }
+  ]
+}

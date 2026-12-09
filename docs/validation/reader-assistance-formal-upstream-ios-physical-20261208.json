@@ -1,0 +1,421 @@
+{
+  "date": "2026-12-08",
+  "status": "project_isolated_flutter_upstream_fix_integrated_formal_iphone_reader_and_cold_restore_passed_full_analysis_and_5522_tests_passed",
+  "scope": "将上游b304语义节点发送修复接入可复现的项目独立Flutter3.47.9；同原引擎。正式main独立Profile/原创TXT，补完整阅读辅助及冷恢复，不外推全部无障碍/格式/设备。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-reader-semantics-formal-candidate-ios-20261208",
+  "verificationPlan": {
+    "goal": "上游b304临时框架修复在完整正式main阅读页/冷恢复对照",
+    "validation": {
+      "mockUnit": "无产品改动、不新增mock；同SHA补丁已4项相关上游回归通过，复用不重跑",
+      "real": "iPhone12新隔离Profile正式main/Files原创TXT，辅助面板开尺/关闭/拖动/重开关闭，正式回库/旧PID停机/冷12表偏好资产保持，再续读面板开闭，正文像素比较",
+      "notRun": "不跑全量，不称VoiceOver/其他格式/全C通过，不升级共享SDK，不用透明builder以减少正式main扰动"
+    },
+    "failurePolicy": "原8秒guard失败先同PID留Dart/native/OS和分离容器，不重放、不先停机",
+    "cleanup": "自有书正式删除后卸自有包/驱动/USB；原应用私有数据不读"
+  },
+  "toolchainImplementation": {
+    "entry": "tool/flutter",
+    "implementation": "tool/flutter_sdk.py",
+    "manifest": {
+      "schemaVersion": 1,
+      "sdkVersion": "3.47.9",
+      "frameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+      "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+      "upstreamCommit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+      "target": "packages/flutter/lib/src/semantics/semantics.dart",
+      "originalSHA256": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b",
+      "patchedSHA256": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a",
+      "patchFile": "b304cf18b6864d141cf08e26a07898901cddb4b5.patch",
+      "patchSHA256": "42f12d5b4aced6c50f3984584984d9ab12212c22d26817a5e5a97712681ebce1"
+    },
+    "sdkDirectory": ".toolchains/flutter/3.47.9-b304cf18b686",
+    "macOSCopy": "APFS cp -cR，独立可写缓存，非共享缓存符号链接",
+    "trackedChangeScope": "精确上游补丁/清单、入口/准备与校验脚本、7个轻量文件系统边界回归、Git忽略与开发文档；业务和平台宿主源码未改。",
+    "validation": "原框架/引擎提交、原/补丁源码SHA和补丁SHA固定；源SDK须无已跟踪修改、独立.git，拒绝外部源码/缓存/Git引用；已存在SDK不覆盖，临时唯一目录完成后发布；每次运行核marker、提交、源码与补丁范围。",
+    "ordinaryFlutterBoundary": "普通共享flutter不含修复，开发/构建用tool/flutter，IDE指向独立SDK；README/AGENTS已同步。",
+    "sharedSDKChanged": false,
+    "dependencyLockChanged": false,
+    "futureRemoval": "后续稳定SDK包含修复后，经受影响原生阅读/冷恢复检查再移除本补丁。"
+  },
+  "formalArtifact": {
+    "source": {
+      "productInputsExact": 1426,
+      "formalMainCalledUnmodified": true,
+      "noNewProviderOverrides": true,
+      "noBuilderProxyOrCustomBinding": true,
+      "noSemanticsHandleForceOrFrame": true,
+      "standardFlutterViewController": true,
+      "nativePublicNotificationObserver": true,
+      "frameworkCandidateSingleUpstreamSource": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+      "sameOriginalEngine": true,
+      "sharedSDKUnmodified": true,
+      "ownedTXTBytes": 2799,
+      "ownedTXTSHA": "f7c331a6bab19e6239753a8c2b4d2c9a460d41e1dbef1fbe23f7d0d7778ed375"
+    },
+    "temporaryHostDifferences": [
+      "ios/Runner/AppDelegate.swift",
+      "ios/Shared/ShareInbox.swift",
+      "ios/Flutter/flutter_export_environment.sh",
+      "ios/Flutter/Generated.xcconfig"
+    ],
+    "buildSource": {
+      "patchedFrameworkDependencies": [
+        "project/.dart_tool/flutter_build/077196938d83990303ba777919cf61b8/kernel_snapshot_program.d"
+      ],
+      "patchedSourceSHA": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a",
+      "packageConfigStillMapped": true,
+      "lockSHAUnchanged": "82080e0fca5abdaf115bf101513b72ab56a494b979a7501654f1e5c1c0e42879",
+      "noCustomBinding": true
+    },
+    "build": {
+      "exitCode": 0
+    },
+    "analysis": "No issues found --fatal-infos",
+    "formalMainSourceUnchanged": true,
+    "customBindingOrBuilderProxy": false,
+    "newProviderOverrides": false,
+    "nativeObserver": "公开语义更新通知及分离view/AX/automation命令，Dart只读节点flags/变换/widget；未强制语义或帧。",
+    "independentSigning": "仅新bundle/自有容器，专属PID/前台/VM鉴权交叉核；未读取原应用私有容器。"
+  },
+  "hotReader": {
+    "pid": 9911,
+    "result": {
+      "oldPID": 9911,
+      "formalImportAndDrag": true,
+      "bothPanelOpenCloseNativeControlsPresent": true,
+      "stableLibraryArchivedThenStopped": true
+    },
+    "sequence": "真实Files选择唯一原创FONT-OTF.txt并正式打开确认；书卡续读，辅助面板开阅读尺，第一次关闭后原生阅读操作仍在；隐藏工具栏后一次W3C100点/600ms拖动45→58%，再次打开/关闭面板成功，正式返回书库归档并停止旧PID。",
+    "nativeOpenDartNodes": 38,
+    "nativeReaderDartNodesAfterClose": 15,
+    "rootOnlyFault": false
+  },
+  "coldReader": {
+    "pid": 9917,
+    "state": {
+      "oldPID": 9911,
+      "newPID": 9917,
+      "all12TablesPreferencesManagedExact": true,
+      "assistance": {
+        "version": 1,
+        "speed": 30.0,
+        "ruler": true,
+        "focus": false,
+        "volumeKeys": false,
+        "position": 0.5810615989515077,
+        "bandHeight": 120.0,
+        "shortcuts": {}
+      }
+    },
+    "bodyComparison": {
+      "comparedPixels": 1989000,
+      "comparison": "CoreGraphics cropped RGBA8 sRGB",
+      "crop": [
+        0,
+        330,
+        1170,
+        1700
+      ],
+      "differentPixels": 0,
+      "sourceDimensions": [
+        1170,
+        2532
+      ]
+    },
+    "result": {
+      "newPID": 9917,
+      "coldStateExact": true,
+      "coldBodyPixelsCompared": 1989000,
+      "bodyDifferentPixels": 0,
+      "coldRuler58Percent": true,
+      "coldBothOpenCloseNativeControlsPresent": true,
+      "noExtraProviderOrBindingOverride": true
+    },
+    "activation": "首次原生查询前Dart/platform false/0节点，后true/26，保留正常按需激活边界。",
+    "native": "续读58%尺，辅助面板两次打开38节点和可用原生switch/关闭设置；每次关闭后15节点且可用阅读操作，原8秒守卫未延长。",
+    "noReinstallOrReimportForCold": true,
+    "OSColdBodyActuallyInspected": true,
+    "comparisonScope": "[0,330,1170,1700]正文裁剪统一RGBA8sRGB，1989000像素零差异；不宣称截图全图或所有格式精确。"
+  },
+  "baseline": {
+    "independentSDKCommands": {
+      "commands": {
+        "analyze": 0,
+        "test": 0
+      },
+      "rootFlutterPackage": "file:///Users/von/Codes/private/fbooks/.local/flutter-sdk/3.47.9-b304cf18b686/packages/flutter",
+      "lockSHAUnchanged": "82080e0fca5abdaf115bf101513b72ab56a494b979a7501654f1e5c1c0e42879",
+      "usesProjectIndependentSDK": true
+    },
+    "flutterAnalyze": "No issues found; exit0",
+    "flutterTestsPassed": 5522,
+    "bootstrapBoundaryTestsFinal": {
+      "rulesPassed": 7,
+      "preparedSDKVersionCommandExit": 0,
+      "guardsCoverSharedGitAndNestedCacheLinks": true
+    },
+    "previousFourUpstreamRegressionTests": "同SHA补丁上一报告原框架4失败/候选4通过；复用不重复。",
+    "whyFullSuite": "接入公共Flutter语义契约和项目工具链，按公共契约/构建风险运行全项目基线；真实环境仍仅本轮最小契约场景，不遍历所有业务。",
+    "snapshotLimit": "证明当前产品测试基线，不证明所有真实平台/网络/音频场景。"
+  },
+  "retainedFailuresAndCorrections": [
+    {
+      "case": "初次独立SDK放入.local",
+      "classification": "toolchain directory placement violated project directory responsibility",
+      "action": "全量测试终态后移至Git忽略.toolchains；清原.local工具链目录，不改.local只存环境/凭据约定。原全量记录的旧路径作为当时证据保留，后续package root已更新。"
+    },
+    {
+      "case": "默认沙箱内tool/flutter --version exit255",
+      "classification": "environment denied per-user Dart telemetry-session cache write",
+      "action": "前5个边界测试已通过；版本查询失败保留，后允许正常工具缓存写入后同SDK版本查询及最终7规则通过。未改源码/timeout转绿。"
+    }
+  ],
+  "directoryCorrection": {
+    "previousLocalSDKDirectoryRemoved": true,
+    "dedicatedSDKDirectory": "/Users/von/Codes/private/fbooks/.toolchains/flutter/3.47.9-b304cf18b686",
+    "reason": "AGENTS.local only environment and credentials; toolchain separated",
+    "moveAfterFullTestsTerminal": true,
+    "sameSDKSourceAndArtifactsMovedNoPatchChange": true
+  },
+  "finalSourceAndResources": {
+    "rootProductInputsExact": 1426,
+    "sharedSDKSourceOriginalSHA": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b",
+    "projectSDKSourcePatchedSHA": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a",
+    "currentFlutterPackageRoot": "file:///Users/von/Codes/private/fbooks/.toolchains/flutter/3.47.9-b304cf18b686/packages/flutter",
+    "lockSHAUnchanged": "82080e0fca5abdaf115bf101513b72ab56a494b979a7501654f1e5c1c0e42879",
+    "directoryCorrectionVerifiedAfterMove": true,
+    "wrapperRulesTestsPassed": 4,
+    "formalOwnedBookDeletedRulerOffManagedEmpty": true,
+    "ownAppAndDriverRemovedOriginalReturnedAppRecordsExact": 3,
+    "notFullDeviceInventory": true,
+    "originalPrivateContainersNotRead": true,
+    "hostProcessesAndLoopbackPortsClosed": true,
+    "originalSessionsPolled": {
+      "driver": 75,
+      "wdaUSB": 143,
+      "vmUSB": 143,
+      "hotConsole": 1,
+      "coldConsole": 1
+    },
+    "noFullTestRepeatAfterDirectoryOnlyMove": "源码/引擎/产物字节保持，迁移后重核wrapper/version/pub和package root，复用5522全量结果"
+  },
+  "cleanup": {
+    "formal": {
+      "formalOneBookRemoved": true,
+      "tableCounts": {
+        "stored_audio_tracks": 0,
+        "stored_backup_restores": 0,
+        "stored_book_collections": 0,
+        "stored_collection_publications": 0,
+        "stored_library_sources": 1,
+        "stored_publication_assets": 0,
+        "stored_publications": 0,
+        "stored_reading_annotations": 0,
+        "stored_reading_bookmarks": 0,
+        "stored_reading_progresses": 0,
+        "stored_reading_sessions": 0,
+        "stored_reading_statistics_states": 0
+      },
+      "managedFilesEmpty": true,
+      "rulerPreferenceFalseViaFormalUI": true,
+      "originalOwnedTXTSHAExact": "f7c331a6bab19e6239753a8c2b4d2c9a460d41e1dbef1fbe23f7d0d7778ed375"
+    },
+    "packages": "自有app/driver卸除，原返回3应用完整记录保持；非全设备库存/原私有库字节验证。",
+    "resources": "四个原session均取终态，driver75/USB143/console1是主动收尾，不称XCTest suite pass；端口18278/18279与自有host进程关闭。"
+  },
+  "imageOptimization": {
+    "original": {
+      "file": "31-cold-body-original.png",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "bytes": 643271
+    },
+    "view": {
+      "file": "51-cold-body-view.jpg",
+      "pixels": [
+        647,
+        1400
+      ],
+      "bytes": 137553
+    }
+  },
+  "checklistImpact": {
+    "remainingCItems": 7,
+    "wholeItemsCompleted": 0,
+    "scopedIphoneAssistanceNativeGap": "项目独立SDK路径下正式TXT热/冷面板及原生控件缺项已补，旧未补丁失败保留。",
+    "notCovered": [
+      "真实VoiceOver手势的完整矩阵",
+      "真实平板/外设",
+      "其他未验格式/排版与其余C要求",
+      "Linux/Windows的SDK准备脚本真实执行"
+    ]
+  },
+  "nextAction": "继续剩余未延期任务。Android需先核实时锁定；既有一次解锁问题不重复。其他真实平板/社区漫画/AP网络/听辨依赖仍保留。后续验收构建统一用项目独立SDK入口。",
+  "documentationAndSkillReview": "README/AGENTS/架构/路线图/清单/当前审计同步实际构建入口和受控修复范围，经验记录独立工具链目录边界；现有静态分析技能足够，无需新增或修改技能。",
+  "evidence": [
+    {
+      "file": "protocol.json",
+      "sha256": "5db6333cbf04a3d78f134f3e970225a6da5e3703885d329b460c64f6ffb7871c"
+    },
+    {
+      "file": "01-source-qualification.json",
+      "sha256": "9b2ceb1cbd14ad91ecc89e9d540d70525e4378353cf93d3288cd5a1dd5dbd337"
+    },
+    {
+      "file": "04-analysis.log",
+      "sha256": "1afc70437392ac0636d239f434a8a77aaf2cbe65f8803dbd785a0fa3d5a4b3a0"
+    },
+    {
+      "file": "07-build-source-qualification.json",
+      "sha256": "70031a315c1ace2231e7052bc54d37c93661a46ab676e7b885f84976cb7ae7b8"
+    },
+    {
+      "file": "09-build-result.json",
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "file": "28-hot-result.json",
+      "sha256": "6cccb45b28cba0e422ab0bae1bf6047c9b130b4efd6ecbef2b5f84bba484b1c3"
+    },
+    {
+      "file": "30-cold-state-assertions.json",
+      "sha256": "0649ccd6b8d2d265292a60e0f447c52a33f9d3e0f966c16e185d842c43dbab52"
+    },
+    {
+      "file": "31-cold-body-comparison.json",
+      "sha256": "2f626fab06383822e0cc8d41fef6df8685a8b0dab96f98c44b1a4f61c5cc294a"
+    },
+    {
+      "file": "35-cold-result.json",
+      "sha256": "3a47b11646222e96cda51599adc15d1b73b2544f764c109ca2aa3ee7531b2e7e"
+    },
+    {
+      "file": "41-formal-cleanup-assertions.json",
+      "sha256": "64a550f9207b256f6c912dfa77e3c99b36bf8702ed747a6a155c7c980b5b9a94"
+    },
+    {
+      "file": "46-version.log",
+      "sha256": "4f932e05b7de25df9fd922f82c8a02656b8b68c9ad44adc7202adc6757070c93"
+    },
+    {
+      "file": "47-analyze.log",
+      "sha256": "917caa2ca3d6c411c80267ccc9b8542821b92b82e161dde8e7121e788f881fcc"
+    },
+    {
+      "file": "47-test.log",
+      "sha256": "2a9e2cbe1f25be8a6127c287f1e6ab8dbd9388f50df6970092e1cf47db8ef49f"
+    },
+    {
+      "file": "47-project-baseline-result.json",
+      "sha256": "b41932f34442ca6b4561ad10a87c886ddf8ac504b20932c7a43135f831599a1e"
+    },
+    {
+      "file": "48-sdk-directory-correction.json",
+      "sha256": "9da550482d18a38ebb3781f637b317cabbe2dfe48581df4c5bf90ca08432afad"
+    },
+    {
+      "file": "49-wrapper-tests.log",
+      "sha256": "06291dfd505e7cf256c92024fa01d7f36641d32bc67eb6292a4f21c1eb9cbba3"
+    },
+    {
+      "file": "49-version-after-move.log",
+      "sha256": "4f932e05b7de25df9fd922f82c8a02656b8b68c9ad44adc7202adc6757070c93"
+    },
+    {
+      "file": "50-final-source-cleanup-assertions.json",
+      "sha256": "073123f5523a120ad36b4734814ec26fb763e29f20d0598467819834272ae1d4"
+    },
+    {
+      "file": "51-image-qualification.json",
+      "sha256": "f5199d98739af734481e5fb91d466571ff3a08660b218bf4a4c634946ddd9937"
+    },
+    {
+      "file": "52-sandbox-version-failure.json",
+      "sha256": "af0f614703ef5347d17c14b52dd4d342ed600362e8e1b63743131fbf6c50e820"
+    },
+    {
+      "file": "53-wrapper-final-tests.log",
+      "sha256": "04fab3b9dbf6c2c39185b61e56a59aa10864528eb095d82ed02d1f4b1f542d61"
+    },
+    {
+      "file": "53-wrapper-final-version.log",
+      "sha256": "4f932e05b7de25df9fd922f82c8a02656b8b68c9ad44adc7202adc6757070c93"
+    },
+    {
+      "file": "53-wrapper-final-result.json",
+      "sha256": "63a34ec28452ea4dafd6f49bffaf9098afa4cbbfdfdae98e0a270dda05aa17ca"
+    },
+    {
+      "file": "hot-sequence.py",
+      "sha256": "8c163e61aa3bafdefe0104d576f241653c398629ca40afb3deea802aedeaebdc"
+    },
+    {
+      "file": "cold-sequence.py",
+      "sha256": "7fcc97546fa1a723056e44686550d4fb872400184c3b28fa0d51ea6672c5c289"
+    },
+    {
+      "file": "project/tool/probe_reader_semantics.dart",
+      "sha256": "50c699f8c1c016417d023d78e6c18134aa5a4e0a8b70589d748d2c774b56d962"
+    },
+    {
+      "file": "31-cold-body-original.png",
+      "sha256": "7aa973ebc89add6dbbf86b697ae6205df9d6a48cec4270fb40cbd0b4ea30abbb"
+    },
+    {
+      "file": "24-first-close-guard.json",
+      "sha256": "0c09b234905b03d2c8b02eda978e05b9f57668689fb99fb9a1d3bc342e38c2f6"
+    },
+    {
+      "file": "24-first-close-reader-dart-state.json",
+      "sha256": "57272417a4653666c1c494865b87aa65a69397d1d7df6f38b013b369c4ff8068"
+    },
+    {
+      "file": "27-second-close-guard.json",
+      "sha256": "e586c3bf533476fd33c8dff126e894e775b30fc0161d550644185e6b98ab9f5a"
+    },
+    {
+      "file": "27-second-close-reader-dart-state.json",
+      "sha256": "0252b17e457cc196f3d1837ca584b01e1c1e399f139958038af8f82c4f9538a7"
+    },
+    {
+      "file": "33-cold-close-guard.json",
+      "sha256": "58073fd84497455c59eb19c94909f25a6352fc7b4cc6f45a5a4d0137d6b90616"
+    },
+    {
+      "file": "33-cold-close-reader-dart-state.json",
+      "sha256": "5e4a0b790add626877f916480ddd36d0d38a7e6df6ad6f0f2174be809fbf4698"
+    },
+    {
+      "file": "35-cold-reclose-guard.json",
+      "sha256": "66fc8287412d6b3afc5ff58f57880c60b151fe69622214c56b4ae70f39c7af8f"
+    },
+    {
+      "file": "35-cold-reclose-reader-dart-state.json",
+      "sha256": "b51c3c3c0d0c0af0f2259bb765000ae9eeca4147dfb8e063bf014254b8b9233d"
+    }
+  ],
+  "implementationFiles": [
+    {
+      "path": "tool/flutter",
+      "sha256": "626690fdaa6b4ea77f012f57b14d9a659b3ec75be4f092ffa70d454cf5cae984"
+    },
+    {
+      "path": "tool/flutter_sdk.py",
+      "sha256": "509943e4707bfdaf53af2913b9d0031ed923237293cc7bc3ddee8acf54f658b9"
+    },
+    {
+      "path": "tool/flutter_sdk_test.py",
+      "sha256": "db86e87343371a6f3ee797bf9b9061336a11ccdd11002b61e8fde6d28ed27cb2"
+    },
+    {
+      "path": "tool/flutter_patches/manifest.json",
+      "sha256": "87ea80f486b32fe042a37526500c1f18773390a958900c62b9ebac0819d42bf9"
+    },
+    {
+      "path": "tool/flutter_patches/b304cf18b6864d141cf08e26a07898901cddb4b5.patch",
+      "sha256": "42f12d5b4aced6c50f3984584984d9ab12212c22d26817a5e5a97712681ebce1"
+    }
+  ]
+}

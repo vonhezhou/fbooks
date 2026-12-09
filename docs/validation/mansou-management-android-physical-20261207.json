@@ -1,0 +1,504 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_android_physical_mansou_management_chinese_input_real_partial_retry_cold_auth_and_formal_source_cleanup",
+  "scope": "Android23117RK66C/Android16/API36，正式main独立Debug arm64。真实拼音筛选/类型/状态/收藏、全选部分选择、两类原创源写入、真实404失败原目标重试、39行双向滚动与外部客户端刷新、冷Token/撤销401/替换恢复及正式本机移除。",
+  "authorization": "恢复目标后实际showing=false；沿用用户已授权独立安装/自动化与自有夹具范围，XR/其他模拟器未用。",
+  "qualification": {
+    "inputs": 534,
+    "allExact": true,
+    "APK_SHA256": "cd894d6b5952f3d98f6de8d8608c1e5050415360e738c9616a9f72da9c143f33",
+    "formalMain": true,
+    "providerOverrides": false
+  },
+  "verificationPlan": {
+    "logic": "无产品代码/依赖/schema修改，534输入精确；沿用既有HTTP/失败目标/凭据/Widget回归和36定向、分析/5488全量基线，不重复已覆盖分支矩阵。",
+    "realContract": "同镜像独立required服务、官方CLI初始化；手机正式入口实际触摸/软键盘及真实HTTP成功/404/401、两次进程终态和SQLite/偏好；原生管理只写原创源。",
+    "excluded": "不等同社区漫画可用性、真实平板、全部输入法、完整无障碍或帧性能；长列表39小说不外推为320行真机。B4/B5延期功能未实现。"
+  },
+  "serviceQualification": {
+    "image": "sha256:470dd6f837cb3421d1000a0658719c7b9fdd84e733f112d3023a99c23f8d843f",
+    "sameAsSharedImmutableImage": true,
+    "newContainerNewVolume": true,
+    "networkMode": "host",
+    "bind": "specific private address only",
+    "capabilitiesDropped": true,
+    "noNewPrivileges": true,
+    "healthHTTP": 200,
+    "businessWithoutCredentialHTTP": 401,
+    "sharedInternalFilesRead": false,
+    "existingContainerCount": 4
+  },
+  "configuration": {
+    "fieldPreSave": {
+      "threeFields": true,
+      "endpointExact": true,
+      "nameExact": true,
+      "tokenProtectedAndNonempty": true,
+      "configurationUsesSystemSetText": true,
+      "ChineseInputNotClaimed": true
+    },
+    "onlyOneSourceSaved": true,
+    "tokenAbsentFrom12Tables": true,
+    "configurationSystemSetTextNotClaimedAsSoftKeyboard": true
+  },
+  "chineseInput": {
+    "query": "测试",
+    "actualNames": [
+      "测试漫画 ALPHA 1207",
+      "测试漫画 BRAVO 1207",
+      "测试小说 ALPHA 1207",
+      "测试小说 BRAVO 1207"
+    ],
+    "builtinsExcluded": true,
+    "realPinyinKeys": "ceshi",
+    "realCandidateCommitted": true,
+    "keyboardHiddenAfterModeRestore": true
+  },
+  "noResultAndClear": {
+    "noResultQuery": "zzz",
+    "queryReadBackExact": true,
+    "allRowsFilteredOut": true,
+    "clearReadBackEmpty": true,
+    "method": "Android key events after verified focused field; separate from Chinese real softkeys"
+  },
+  "typeAndOwnedSelection": {
+    "comicAndNovelOriginalRowsVerified": true,
+    "firstBatchOnlyTwoOriginalComicsSelected": true
+  },
+  "partialFailure": {
+    "nativeEnableSentOnce": true,
+    "succeededAlpha": true,
+    "failedBravo404": true,
+    "writes": [
+      {
+        "requestId": "req-h",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_alpha/enabled",
+        "time": 1796624400307,
+        "status": 200
+      },
+      {
+        "requestId": "req-i",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_bravo/enabled",
+        "time": 1796624400591,
+        "status": 404
+      }
+    ],
+    "onlyFailedTargetPendingInUI": true
+  },
+  "retry": {
+    "filterChangedToNovelsWhilePending": true,
+    "allSelectionControlsDisabled": true,
+    "onlyBravoRestored": true,
+    "alphaStatePreservedDuringFixtureRestore": true,
+    "nativeRetryWrites": [
+      {
+        "requestId": "req-s",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_bravo/enabled",
+        "time": 1796624448518,
+        "status": 200
+      }
+    ],
+    "alphaNotResent": true,
+    "bothOwnedComicsEnabled": true,
+    "novelSelectionNotUsedAsRetryTarget": true
+  },
+  "novelAndFavorite": {
+    "twoOriginalNovelsEnabledThroughNativeBatch": true,
+    "favoriteAlphaFilterOnly": true,
+    "unfavoriteWhileFilteredProducesEmpty": true,
+    "favoriteRestoredFalse": true,
+    "ownedNovelStates": [
+      {
+        "key": null,
+        "id": "local:6a8ae08e88a1c324",
+        "name": "测试小说 ALPHA 1207",
+        "enabled": true,
+        "favorite": false
+      },
+      {
+        "key": null,
+        "id": "local:367e0c428ac2ffb3",
+        "name": "测试小说 BRAVO 1207",
+        "enabled": true,
+        "favorite": false
+      }
+    ]
+  },
+  "comicFavoriteAndNovelRestore": {
+    "comicFavoriteAndUnfavoriteThroughNative": true,
+    "comicFavoriteFilterOnlyAlpha": true,
+    "comicEmptyAfterUnfavoriteWhileFiltered": true,
+    "novelsRestoredDisabled": true
+  },
+  "enableStateFiltersAndRestore": {
+    "enabledFilterExcludesDisabledBuiltin": true,
+    "disabledFilterExcludesEnabledOwnComics": true,
+    "nativeBatchDisableTwoComics": true,
+    "allSixCoreStatesRestoredExact": true,
+    "builtinsNeverWritten": true
+  },
+  "coldInitialToken": {
+    "oldPID": "19410",
+    "oldPIDConfirmedAbsent": true,
+    "newPID": "22904",
+    "all12TablesExactBeforeAndAfterCold": true,
+    "flutterPreferencesExact": true,
+    "noCredentialRetyped": true,
+    "coldFormalConnectionSucceeded": true,
+    "coldSixManagedRowsLoaded": true,
+    "tokenNotPlaintextInPreColdArchiveFiles": true,
+    "requests": [
+      {
+        "requestId": "req-1n",
+        "method": "GET",
+        "path": "/api/v1/novels/downloads",
+        "time": 1796624710032,
+        "status": 200
+      },
+      {
+        "requestId": "req-1o",
+        "method": "GET",
+        "path": "/api/v1/downloads",
+        "time": 1796624710033,
+        "status": 200
+      },
+      {
+        "requestId": "req-1p",
+        "method": "GET",
+        "path": "/api/v1/sources/metadata",
+        "time": 1796624715607,
+        "status": 200
+      },
+      {
+        "requestId": "req-1q",
+        "method": "GET",
+        "path": "/api/v1/novels/sources",
+        "time": 1796624715609,
+        "status": 200
+      }
+    ]
+  },
+  "revokedToken": {
+    "tokenRevokeHTTP": 200,
+    "nativeRefreshOnce": true,
+    "nativeHTTP401ErrorVisible": true,
+    "oldVisibleRowsPreserved": [
+      "测试漫画 ALPHA 1207",
+      "测试漫画 BRAVO 1207",
+      "Z-Library",
+      "Z-Library",
+      "测试小说 ALPHA 1207",
+      "测试小说 BRAVO 1207"
+    ],
+    "all12TablesExact": true,
+    "noSourceOrManagedDataDeleted": true
+  },
+  "replacementToken": {
+    "onlyTokenFieldEdited": true,
+    "endpointAndNameReadBackExact": true,
+    "sourceWholeRowIncludingIdentityAndCreatedAtExact": true,
+    "all12TablesExact": true,
+    "flutterPreferencesExact": true,
+    "formalConnectionAndManagedListRecovered": true,
+    "bothTokensAbsentFromArchivePlaintext": true,
+    "requests": [
+      {
+        "requestId": "req-1v",
+        "method": "GET",
+        "path": "/api/v1/downloads",
+        "time": 1796624835516,
+        "status": 200
+      },
+      {
+        "requestId": "req-1w",
+        "method": "GET",
+        "path": "/api/v1/novels/downloads",
+        "time": 1796624835518,
+        "status": 200
+      },
+      {
+        "requestId": "req-1x",
+        "method": "GET",
+        "path": "/api/v1/novels/sources",
+        "time": 1796624841037,
+        "status": 200
+      },
+      {
+        "requestId": "req-1y",
+        "method": "GET",
+        "path": "/api/v1/sources/metadata",
+        "time": 1796624841040,
+        "status": 200
+      }
+    ]
+  },
+  "longListAndExternalRefresh": {
+    "originalAdditionalRules": 36,
+    "actualNovelCount": 39,
+    "externalAddAndNativeRefresh": true,
+    "lastOwnRowReached": "测试小说 LONG 035 1207",
+    "forwardEndAlreadyPresentInOriginalTrees": true,
+    "forwardTraceLostOnExceptionNotInvented": true,
+    "lastRowActuallyViewed": "84-last-row-current.jpg",
+    "reverseScrollRestoredHeaderAndAlpha": true,
+    "reverseTrace": [
+      {
+        "direction": "reverse-list",
+        "from": [
+          540,
+          650
+        ],
+        "to": [
+          540,
+          2050
+        ],
+        "durationMs": 450,
+        "at": 1796625096.9185688,
+        "result": ""
+      },
+      {
+        "direction": "reverse-list",
+        "from": [
+          540,
+          650
+        ],
+        "to": [
+          540,
+          2050
+        ],
+        "durationMs": 450,
+        "at": 1796625098.753321,
+        "result": ""
+      },
+      {
+        "direction": "reverse-list",
+        "from": [
+          540,
+          650
+        ],
+        "to": [
+          540,
+          2050
+        ],
+        "durationMs": 450,
+        "at": 1796625100.620745,
+        "result": ""
+      },
+      {
+        "direction": "reverse-list",
+        "from": [
+          540,
+          650
+        ],
+        "to": [
+          540,
+          2050
+        ],
+        "durationMs": 450,
+        "at": 1796625102.373863,
+        "result": ""
+      }
+    ],
+    "externalOwnedOnlyRemovalAndNativeRefresh": true,
+    "sixOriginalCoreStatesRestored": true,
+    "onlyOriginalThreeNovelsAfterNativeRefresh": true,
+    "not320RowPhysicalClaim": true
+  },
+  "allPartialClearSelection": {
+    "selectAllVisible": 3,
+    "partialAfterUnselectBuiltin": 2,
+    "clearAll": 0,
+    "serverRequestsDuringSelection": 0,
+    "builtinSelectedOnlyNotWritten": true
+  },
+  "coldReplacementToken": {
+    "oldPID": "22904",
+    "oldPIDConfirmedAbsent": true,
+    "newPID": "29907",
+    "all12TablesExact": true,
+    "flutterPrefsExact": true,
+    "rotatedTokenNoReentryAndFormalConnectionSucceeded": true
+  },
+  "formalSourceCleanup": {
+    "removalCancelAll12TablesExact": true,
+    "formalRemoveConfirmed": true,
+    "all12TablesReturnToOriginalEmptyBaseline": true,
+    "managedFilesEmpty": true,
+    "sourceAndCredentialRemovalUseFormalManager": true,
+    "notDirectEncryptedStoreExportClaim": true
+  },
+  "serviceCleanup": {
+    "tokenRevokeHTTP": 200,
+    "revokedTokenMetadataHTTP": 401,
+    "logoutHTTP": 200,
+    "ownedContainerStopExitCode": 0,
+    "ownedContainerAbsent": true,
+    "ownedVolumeAbsent": true,
+    "originalContainersCount": 4,
+    "originalIdentityStateAndStartTimesExact": true,
+    "nativeAndroidActions": true,
+    "finalRequestCount": 84
+  },
+  "deviceContinuation": {
+    "originalPackageUIDSetPreserved": true,
+    "onlyAddedPackage": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "ownPackageRetainedForNextAuthorizedAndroidScope": true,
+    "formalSourceRemovalAndEmpty12TablesAlreadyVerified": true,
+    "defaultInputMethodAndAccessibilityExact": true,
+    "originalEnglishModeViewed": "33-english-mode-restored.jpg",
+    "USBStayAwakeTemporaryValue": "2",
+    "originalPowerValue": "0",
+    "powerRestoreDeferredUntilContinuousDeviceAcceptanceEnds": true,
+    "all534ProductInputsStillExact": true,
+    "notFullDeviceCleanupClaim": true
+  },
+  "requestAccounting": {
+    "totalHTTPRequestsIncludingSetupHostProbesFixturesAndCleanup": 84,
+    "not84NativeRequests": true,
+    "nativeMutations": {
+      "PUT": 9,
+      "novelBatchPOST": 2,
+      "total": 11,
+      "partialFailureIncluded": true
+    },
+    "nativePUTReceipts": [
+      {
+        "requestId": "req-h",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_alpha/enabled",
+        "time": 1796624400307,
+        "status": 200
+      },
+      {
+        "requestId": "req-i",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_bravo/enabled",
+        "time": 1796624400591,
+        "status": 404
+      },
+      {
+        "requestId": "req-s",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_bravo/enabled",
+        "time": 1796624448518,
+        "status": 200
+      },
+      {
+        "requestId": "req-10",
+        "method": "PUT",
+        "path": "/api/v1/novels/sources/local%3A6a8ae08e88a1c324/favorite",
+        "time": 1796624514086,
+        "status": 200
+      },
+      {
+        "requestId": "req-13",
+        "method": "PUT",
+        "path": "/api/v1/novels/sources/local%3A6a8ae08e88a1c324/favorite",
+        "time": 1796624520376,
+        "status": 200
+      },
+      {
+        "requestId": "req-1b",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_alpha/favorite",
+        "time": 1796624578924,
+        "status": 200
+      },
+      {
+        "requestId": "req-1e",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_alpha/favorite",
+        "time": 1796624585301,
+        "status": 200
+      },
+      {
+        "requestId": "req-1h",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_alpha/enabled",
+        "time": 1796624656446,
+        "status": 200
+      },
+      {
+        "requestId": "req-1i",
+        "method": "PUT",
+        "path": "/api/v1/sources/fbooks_android_20261207_bravo/enabled",
+        "time": 1796624656482,
+        "status": 200
+      }
+    ],
+    "novelBatchEnableRequest": "req-x",
+    "novelBatchDisableRequest": "req-18",
+    "fixtureDelete36RequestNotNative": "req-23"
+  },
+  "retainedFailures": [
+    {
+      "stage": "initial launch component",
+      "classification": "量具",
+      "failure": "ownPackage/.MainActivity不存在；包安装成功",
+      "resolution": "解析准确组件后首次有效启动，未重装。"
+    },
+    {
+      "stage": "protected configuration input",
+      "classification": "量具",
+      "failure": "三个ACTION_SET_TEXT回执成功，实际仅已聚焦地址生效，Token和名称为空；保存守卫拒绝继续。",
+      "resolution": "精确字段先ACTION_CLICK并要求isFocused，再设置未生效字段，逐字段读回后首次保存。",
+      "evidence": [
+        "18-field-set-retained-failure.json",
+        "20-editor-focused-result-nodes.json",
+        "21-protected-editor-check.json"
+      ]
+    },
+    {
+      "stage": "test connection target",
+      "classification": "量具",
+      "failure": "未展开正式SourcesPage菜单，8秒无测试按钮；无输入。",
+      "resolution": "按当前实现展开管理菜单后首次测试；不沿用旧MansouSourcesSection布局。"
+    },
+    {
+      "stage": "type filter",
+      "classification": "即时过渡观察",
+      "failure": "点击漫画后首树只有关闭节点，数量断言失败。",
+      "resolution": "同场景后续只读树已显示正确三漫画；未重发该筛选。"
+    },
+    {
+      "stage": "long-list forward endpoint",
+      "classification": "量具可见区边界",
+      "failure": "末行已在第5轮既有树，但旧2358底边断言耗尽14轮；管理页实际全高2400。正向内存trace在异常前未落盘，不补造。",
+      "resolution": "原树与未再正向输入的实际局部图确认LONG035已可见，只接续反向并逐次落盘；36规则未重导入。",
+      "evidence": [
+        "84-long-down-5-nodes.json",
+        "84-long-down-13-nodes.json",
+        "84-long-forward-retained-failure.json",
+        "84-last-row-current.jpg",
+        "85-reverse-trace.json"
+      ]
+    }
+  ],
+  "storageAndPrivacy": {
+    "bothTokensCheckedAbsentFromCapturedArchivePlaintext": true,
+    "sourceIdAddressNameCreatedAtComparedWholeRowInMemory": true,
+    "controlledReportsNoPrivateAddressTokenCookiePassword": true,
+    "sharedServiceInternalFilesNotRead": true,
+    "encryptedStoreDirectExportNotClaimed": true
+  },
+  "visualEvidence": {
+    "englishBefore": "29-keyboard.jpg",
+    "chineseMode": "30-chinese-keyboard.jpg",
+    "realPinyinCandidate": "31-pinyin-candidates.jpg",
+    "englishRestoredActuallyViewed": "33-english-mode-restored.jpg",
+    "lastLongRowActuallyViewed": "84-last-row-current.jpg",
+    "optimization": "对应image-qualification记录原像素/字节、实际裁剪与选用版本；仅局部判定，无整屏像素相等声明。"
+  },
+  "evidence": {
+    "root": "/private/tmp/fbooks-mansou-android-physical-followup-20261207",
+    "filesOutsidePrivateSubdirectory": 1209,
+    "rawArchivesMayContainPrivateEndpointsRemainLocalRestricted": true,
+    "manifestSHA256": "e96ae962a34ec10a0a72bc9c5fd8ea17a8f70d6819e46980a263f25e04cbebbb"
+  },
+  "remaining": "Android本组已补；第一阶段真实平板/社区源及其他C明确范围仍保持，不自动关闭8项。已回空库的自有包保留给下一授权Android专项，USB亮屏原值已记录、连续设备验收结束统一恢复，不称整机清理完毕。",
+  "documentationAndSkillReview": "同步清单、Mansou管理说明、路线图及当前审计；补Android字段焦点/逐次回执落盘量具规则，不需新技能；产品架构事实未改变。",
+  "commitOrPush": false
+}

@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-08",
+  "status": "current_geometry_sdk_android_profile_AOT_observer_native_kit_and_original_fixture_prepared_not_installed_or_measured",
+  "rawEvidenceRoot": "/private/tmp/fbooks-current-sdk-frames-android-20261208",
+  "notRuntimeOrPerformanceAcceptance": true,
+  "previousGoalTurnClassification": "progress: 当前SDK Android平板模拟器正式工具栏和冷恢复补验通过，产品不变，真机安装弹窗仍待原问题答复。",
+  "verificationPlan": {
+    "logic": "保持原帧指标实现和6项直接回归，临时观察入口仅独立身份改变；静态分析、实际当前SDK Profile AOT及包/签名/宿主差异校验。",
+    "runtime": "本轮没有设备操作；后续只在既有系统安装弹窗配合答复后安装。原四页、单页LTR、Mesh/Shader各新进程30次正反触摸，原8秒位置守卫与刷新率分组预算保持。",
+    "notVerified": [
+      "当前SDK Android手机实际帧P95和所有长帧",
+      "硬件前台/热状态/省电及真实触摸/完整locator",
+      "当前APK的原生运行/冷恢复",
+      "网络切换、声音、长期负载和远程漫画"
+    ]
+  },
+  "artifact": {
+    "bundle": "com.github.vonhezhou.fbooks.currentFrames20261208",
+    "APK": "/private/tmp/fbooks-current-sdk-frames-android-20261208/Fbooks-current-geometry-frames-arm64-profile.apk",
+    "APK_SHA256": "7684135e07f7110a1339f8f3a2ac0d6a9d98ade465ea0fe37c39429c0f4ae688",
+    "bytes": 65120054,
+    "profileAOTArm64ELF": true,
+    "engineArchitectures": [
+      "arm64-v8a"
+    ],
+    "aotArchitectures": [
+      "arm64-v8a"
+    ],
+    "packagedLibraryArchitectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "nativeLibraries": {
+      "lib/arm64-v8a/libapp.so": {
+        "SHA256": "4ac0a2230cd5b10b3aa6bbb9b2e398abfb9578a184f9e72a0b8166e27decdd9d",
+        "bytes": 27198344,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/arm64-v8a/libapp.so"
+        ]
+      },
+      "lib/arm64-v8a/libdartjni.so": {
+        "SHA256": "5d9d3d14ee433a23b0534405b3c3d68a34b51137c01113c604a63f7aa7291d32",
+        "bytes": 97952,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/arm64-v8a/libdartjni.so"
+        ]
+      },
+      "lib/arm64-v8a/libdatastore_shared_counter.so": {
+        "SHA256": "178f89a2c6c9234ddf980dd4cd1f3616186a46b2b932aafa6707abd04c5fd76a",
+        "bytes": 7784,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/arm64-v8a/libdatastore_shared_counter.so",
+          "build/app/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/libdatastore_shared_counter.so"
+        ]
+      },
+      "lib/arm64-v8a/libflutter.so": {
+        "SHA256": "242ed42873bd3a5e107c47ef18f0bc9cdb49983cc2901c6bd9b1be2fc78756ba",
+        "bytes": 12585472,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/arm64-v8a/libflutter.so"
+        ]
+      },
+      "lib/arm64-v8a/libpdfium.so": {
+        "SHA256": "ef8c440d29e2a0820a65554487d23020bd88756ee2d6aad8f8fb59bab3b2eb14",
+        "bytes": 6386696,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/arm64-v8a/libpdfium.so",
+          "build/app/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/libpdfium.so"
+        ]
+      },
+      "lib/arm64-v8a/libsqlite3.so": {
+        "SHA256": "39d7e39ce70936ff0efcfe919cebb98b6750903a67e81e66f7d92e974b1f51aa",
+        "bytes": 1526536,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/arm64-v8a/libsqlite3.so",
+          "build/app/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/arm64-v8a/libsqlite3.so"
+        ]
+      },
+      "lib/arm64-v8a/libvmservice_snapshot.so": {
+        "SHA256": "bac908d4861c4de3c0ef84a58ab001d3523ae94632da016c6372e194a3a53ea9",
+        "bytes": 1639304,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/arm64-v8a/libvmservice_snapshot.so"
+        ]
+      },
+      "lib/armeabi-v7a/libdartjni.so": {
+        "SHA256": "02d978407dc0bf90cc009659648a7663ae83d45789580da2a1cca9a496cd41da",
+        "bytes": 57600,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/armeabi-v7a/libdartjni.so"
+        ]
+      },
+      "lib/armeabi-v7a/libdatastore_shared_counter.so": {
+        "SHA256": "b4a465c02ee3ab581128ce8fedf83b40f6868c73c74b88e98908803229947e6a",
+        "bytes": 5916,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/armeabi-v7a/libdatastore_shared_counter.so",
+          "build/app/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/armeabi-v7a/libdatastore_shared_counter.so"
+        ]
+      },
+      "lib/armeabi-v7a/libsqlite3.so": {
+        "SHA256": "8c98b90c63fcb2fe0fdc42f15761e6cbb80671cd7f76ad8c9a626e7ba3c57a29",
+        "bytes": 1524844,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/armeabi-v7a/libsqlite3.so",
+          "build/app/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/armeabi-v7a/libsqlite3.so"
+        ]
+      },
+      "lib/x86_64/libdartjni.so": {
+        "SHA256": "2fef2cced1c127e9a233b8144e447989f87b2a137bfb376617ca2db5f9f38764",
+        "bytes": 99968,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/x86_64/libdartjni.so"
+        ]
+      },
+      "lib/x86_64/libdatastore_shared_counter.so": {
+        "SHA256": "ccd1862ef8f854d2322f3ee07adebd107890ded3b7c96b8f3528ac99aab4a4f6",
+        "bytes": 7336,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/x86_64/libdatastore_shared_counter.so",
+          "build/app/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/x86_64/libdatastore_shared_counter.so"
+        ]
+      },
+      "lib/x86_64/libsqlite3.so": {
+        "SHA256": "076ad7e395553c61caa467c953da9276bb6abc8338c322dc892b80a3ef99484d",
+        "bytes": 1550040,
+        "exactStrippedBuildOutputs": [
+          "build/app/intermediates/stripped_native_libs/profile/stripProfileDebugSymbols/out/lib/x86_64/libsqlite3.so",
+          "build/app/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/out/lib/x86_64/libsqlite3.so"
+        ]
+      }
+    },
+    "kernelBlobAbsent": true,
+    "shaderAssetPresent": true,
+    "signatureVerified": true,
+    "independentManifestAndAuthority": true,
+    "applicationDebuggableManifestValue": "true",
+    "sourceInputCount": 519,
+    "trackedAndroidCount": 25,
+    "temporaryHostChanges": [
+      "android/app/build.gradle.kts",
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt"
+    ],
+    "actualCurrentSDKKernelDependencyFiles": [
+      ".dart_tool/flutter_build/4d1cd37d59c5a7cee641ffcc6ddd2048/kernel_snapshot_program.d"
+    ],
+    "actualGradleAndPackageRootCurrentSDK": true,
+    "currentSDKManifest": {
+      "schemaVersion": 1,
+      "sdkVersion": "3.47.9",
+      "frameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+      "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+      "upstreamCommit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+      "target": "packages/flutter/lib/src/semantics/semantics.dart",
+      "originalSHA256": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b",
+      "patchedSHA256": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a",
+      "patchFile": "b304cf18b6864d141cf08e26a07898901cddb4b5.patch",
+      "patchSHA256": "42f12d5b4aced6c50f3984584984d9ab12212c22d26817a5e5a97712681ebce1",
+      "additionalPatches": [
+        {
+          "target": "packages/flutter/lib/src/rendering/object.dart",
+          "patchId": "geometry-reparent-v1",
+          "origin": "project-local; semantics fragment geometry invalidation",
+          "originalSHA256": "292ef7c3a0995054054274827417820556e3afa8211977037460b30e6240aa51",
+          "patchedSHA256": "6ac6a3d682524b19e6a4e05f9bbf58224ac3faf3b35e8a893c0b2e05aa65b7f9",
+          "patchFile": "semantics-geometry-reparent-v1.patch",
+          "patchSHA256": "b8d8318c37e3d0f00ce0f64e842ccbbddd3f874faab958fc265618bb08620935"
+        }
+      ]
+    },
+    "readOnlyBridgeAndObserverIdentityOnlyDifference": true,
+    "originalSixMetricTestsPassed": true,
+    "temporaryProbeStaticAnalysisPassed": true,
+    "notInstalledOrMeasured": true
+  },
+  "build": {
+    "exitCode": 0,
+    "wallSeconds": 43.767437334,
+    "notInstalled": true
+  },
+  "sourceQualification": {
+    "coreAndDeclaredShaderInputsExact": 519,
+    "trackedAndroidHostFiles": 25,
+    "temporaryHostDifferences": [
+      "android/app/build.gradle.kts",
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt"
+    ],
+    "rootMainActivityPreservedUnderReadOnlyBridge": true,
+    "nativeBridgePurpose": "仅指定独立包的设备身份/PID/前台/温度/省电/刷新率查询；桥仅临时工程。",
+    "observerChange": "与原已验观察器相比只替换独立包标识；原样调用正式main、只读provider状态/实际painter/帧与指针，不注入业务回调/locator/Binding。",
+    "originalMetricImplementationSHA256": "14e739fcc8621ffb63685bf75b74f33b169b90074dabda10bcd3fa8f5cf5eac1",
+    "originalMetricTestsSHA256": "bf13729f44dcb524637838dca6e30f3f24f59d0ee69616ff2d5c3564c96afbc3",
+    "actualCurrentSDKPackageAndGradleAndKernelDependenciesQualified": true,
+    "lockedOfflineResolutionNoDependencyDrift": true,
+    "sharedSDKUnchanged": true
+  },
+  "verificationResults": {
+    "temporaryProbeAnalysis": "No issues found",
+    "originalMetricTestsPassed": 6,
+    "profileBuildExitCode": 0,
+    "signatureZIPManifestAndAOTELFQualified": true,
+    "nativeDriverCompiledNotExecuted": true,
+    "APKNativeLibraryOutputsExact": true,
+    "noNewFullSuiteRun": "本轮未改根产品源码，沿用5526/全局分析/14 SDK工具保护基线，未将该基线称为本轮重跑。"
+  },
+  "frozenRuntimeKit": {
+    "fixtureSHA256": "e202715e2c4f0fbbea02f80db6e4a1e539cb9f2be5126a4fa622c826c5fcacc0",
+    "fixtureBytes": 1063,
+    "pages": [
+      {
+        "name": "001.png",
+        "CRC32": 2144435949,
+        "bytes": 4132,
+        "SHA256": "2c1647900795e30023c0fff7478baaa8490ac4b422a2909da19112f5a6673b44",
+        "pixels": [
+          700,
+          980
+        ]
+      },
+      {
+        "name": "002.png",
+        "CRC32": 2895673829,
+        "bytes": 4133,
+        "SHA256": "f22bdecd3791b5e1b91035dea4ce08b142298ec4e16d66eb59a6e254f2a0985a",
+        "pixels": [
+          700,
+          980
+        ]
+      },
+      {
+        "name": "003.png",
+        "CRC32": 2945458851,
+        "bytes": 4132,
+        "SHA256": "d3591904d95feb08907b88a2844737cb391eddd9fefc666687e97b13c0288545",
+        "pixels": [
+          700,
+          980
+        ]
+      },
+      {
+        "name": "004.png",
+        "CRC32": 1599508096,
+        "bytes": 4134,
+        "SHA256": "a91384bfe02ecfd3135138c69449d0af48f94f24ddc30cc38bd0f635dbf05a3a",
+        "pixels": [
+          700,
+          980
+        ]
+      }
+    ],
+    "protocol": {
+      "inputsPerRenderer": 30,
+      "nativeDownUpPerRenderer": 30,
+      "nativeCancelPerRenderer": 0,
+      "independentProcessPerRenderer": true,
+      "coordinatesPhysical": {
+        "forward": [
+          900,
+          1100,
+          180,
+          1100
+        ],
+        "reverse": [
+          180,
+          1100,
+          900,
+          1100
+        ]
+      },
+      "swipeSteps": 130,
+      "approxSwipeMs": 650,
+      "perInputStoredLocatorReadinessSeconds": 8,
+      "allRegisteredFramesRetained": true,
+      "observedPainterMustMatch": true,
+      "hardwareGuards": "before/after nominal thermal0, foreground0, lowPowerMode=false;不声称连续热状态采样",
+      "noCallbackOrLocatorInjection": true
+    },
+    "scene": "原Android手机单页/LTR/纸张Mesh和Shader，各新进程30次正反系统拖动，1080x2400/420density与实际刷新率预算按原协议核实；截图在测量窗口外。",
+    "deadlineEnforcedBeforeAcceptingSuccess": true,
+    "originalMeasureOnlyPathAndDeadlineGuardChanged": true,
+    "nativeHardcodedPackageExact": "com.github.vonhezhou.fbooks.currentFrames20261208",
+    "allDevicePathsUniqueMarker": "fbooks-current-sdk-frames-android-20261208",
+    "noVMEndpointOrOldCredentialsCopied": true,
+    "notPushedInstalledOrExecuted": true
+  },
+  "nativeDriver": {
+    "jarSHA256": "02cd7f3271105270ea158a452e05012f616fda479b13f2ec9c857b4c1dc6b979",
+    "hardcodedCurrentPackageVerifiedInSourceAndDEX": true,
+    "oldPackageGuardsAbsent": true,
+    "uniqueDevicePathsVerified": true,
+    "nativeRuntimeNotVerified": true,
+    "originalMeasureOnlyDevicePathAndPreSuccessDeadlineGuardChanged": true
+  },
+  "retainedFailure": {
+    "classification": "environment_tool_cache_permission",
+    "failedCommand": "tool/flutter pub get --offline --enforce-lockfile",
+    "exitCode": 255,
+    "evidence": "03-offline-locked-pub.log",
+    "reason": "沙箱禁止更新用户Flutter遥测session缓存。",
+    "resolution": "保留日志，以正常工具缓存权限接续同一已准备工程；原锁/实际包根重新校验。未重克隆、改SDK源码、关闭测试或重试任何设备动作。",
+    "remainingImpact": "无当前构建影响；设备运行与性能仍未验。"
+  },
+  "authorizationBoundary": {
+    "originalAndroidInstallPopupReplyStillPending": true,
+    "noPhysicalInstallRetry": true,
+    "newBundleNotUsedToBypassSystemRefusal": true,
+    "noDeviceReadOrMutationThisTurn": true,
+    "noUserPermissionReasked": true,
+    "noProfileMeasurementClaim": true
+  },
+  "CIncompleteCount": 7,
+  "noCommitOrPush": true,
+  "documentationAndSkillReview": "使用dart-run-static-analysis既有技能检查临时入口；更新Profile准备与真机未验边界。现有量具/经验覆盖，本轮无需新增技能或长期规则。",
+  "evidence": [
+    {
+      "path": "01-profile-source-inputs.json",
+      "sha256": "5789ea5c85b1c72c8251f4813fb6a9cc6f062491ecff6b94b08895e156fd5ecb"
+    },
+    {
+      "path": "02-hardware-channel-only.kt",
+      "sha256": "52cc6bb4772d2240f9eb7b9800b6131206846068f845a26f19ce58ea01957438"
+    },
+    {
+      "path": "03-offline-locked-pub.log",
+      "sha256": "2d53b66f5dcc5eede39c8ac42a6888691a026887712c2d82c5513113fb60aeb4"
+    },
+    {
+      "path": "03b-offline-locked-pub-normal-cache-permission.log",
+      "sha256": "d8db65054ff2ef0f6afaa85213c8605343fdcb580ba7228e04ec184dc2d420dc"
+    },
+    {
+      "path": "04-probe-analysis.log",
+      "sha256": "4ef46d3e18bb551c2c53daed043c5acc7be7f0b73349242c77b82c89dab62d1b"
+    },
+    {
+      "path": "05-native-artifact.json",
+      "sha256": "cc13ee545ad9bd2bb8e386097c7dbb6d8dd7b3c63d2ce2b90bd1b09e6884b21a"
+    },
+    {
+      "path": "05-native-build.log",
+      "sha256": "5cbf94a585784f00ef31c1d10db44f2b4f94a0c5d9b018ac6189a3a3c0b2f7d0"
+    },
+    {
+      "path": "05-original-metrics-tests.log",
+      "sha256": "c9eafd3457bc1108346e6ab7f4636b0ca67c50236fd54ef3f0878a4a9149a11a"
+    },
+    {
+      "path": "06-build-complete.json",
+      "sha256": "9286b973d93286956ef044e1dc9e950b1bbb7278818ff78de5e0aa0bb08b5beb"
+    },
+    {
+      "path": "06-current-profile-build.log",
+      "sha256": "c9178814d1f19e83c6ce823da30e4ac3ed212d8edc62130a90a4f7c64bd67943"
+    },
+    {
+      "path": "07-signature.log",
+      "sha256": "b23b6914fc1c3f05bfde8e02c885ce2b62c6bfeef0fe8903af549ade1b35b25e"
+    },
+    {
+      "path": "08-manifest-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "08-manifest.xml",
+      "sha256": "d6c3c67f5ed531479ce393cf81d326430b38efba90c0de20486dd7d9e4792aa4"
+    },
+    {
+      "path": "09-qualified-profile-artifact.json",
+      "sha256": "4efb2fdead405c51f30f11804b16f1af130849489b186c2bb181f00698bf28f7"
+    },
+    {
+      "path": "10-native-kit-and-fixture.json",
+      "sha256": "a3b9d3bb0b5d2882403100ed47d95dfd47972e9565b9f2352d5ad80cdf5909d8"
+    },
+    {
+      "path": "Fbooks-current-geometry-frames-arm64-profile.apk",
+      "sha256": "7684135e07f7110a1339f8f3a2ac0d6a9d98ade465ea0fe37c39429c0f4ae688"
+    },
+    {
+      "path": "FbooksComicFrames1207.cbz",
+      "sha256": "e202715e2c4f0fbbea02f80db6e4a1e539cb9f2be5126a4fa622c826c5fcacc0"
+    },
+    {
+      "path": "build-native.py",
+      "sha256": "57174635e6ef17f40a614127823eaf1659247ff8f6f72abd4ab18ce1c212d58b"
+    },
+    {
+      "path": "config.json",
+      "sha256": "2e385f878b88d8e0c42afba1a9e95caf75f98655e4614183cad3d7539e7d159d"
+    },
+    {
+      "path": "continue-build.py",
+      "sha256": "369e6c3d2510f77871eae0bcedabf2183dfc3a295c7331bec9668273f2a71dd0"
+    },
+    {
+      "path": "measure.py",
+      "sha256": "e3c4d4371bb509fe2a148ca6ccef76c157b45959826e18cd36a6fb5059f72cf9"
+    },
+    {
+      "path": "native-tools/NativeDump.java",
+      "sha256": "553ea625b5c9d55b928665678a189eb4ddf474162e728cf02b5944b928a36e5b"
+    },
+    {
+      "path": "native-tools/OwnCoordinate.java",
+      "sha256": "e70478716cb99ee7b0e050dabdfae560c6c6d61a6c71cc469c3331d931909aba"
+    },
+    {
+      "path": "native-tools/native-tools.jar",
+      "sha256": "02cd7f3271105270ea158a452e05012f616fda479b13f2ec9c857b4c1dc6b979"
+    },
+    {
+      "path": "native.py",
+      "sha256": "2b8436c454a5891e2d84f19c2f7ca3392c4e5d99cfebaa3d185a14d50bfce7f9"
+    },
+    {
+      "path": "pointer.py",
+      "sha256": "6c91fdd78ded23b62f36fc4413d27613592aa953575e314e234a43a36a930bd4"
+    },
+    {
+      "path": "prepare-native-kit.py",
+      "sha256": "e4341069c8929cfa0f7db6fc1da3ba0dd64ab9a7fe5a272c24329f36b781cb4c"
+    },
+    {
+      "path": "qualify-profile.py",
+      "sha256": "1f04882f8ab902ec7bd88bdc361d3f46d145cda1d2c1c6df2d784cd93704e188"
+    },
+    {
+      "path": "snapshots.py",
+      "sha256": "167f47fbf7f84c398c10631e52e7a671dc206ec4778a2585ab8ff20f7e02e7ad"
+    },
+    {
+      "path": "vm.py",
+      "sha256": "4d33037bdfa998b499d7a0772212f9bb022c612320d6b198460013a0583cbc7c"
+    }
+  ],
+  "laterAuthorizedPhysicalFollowup": {
+    "profileRuntimeReport": "docs/validation/comic-current-sdk-frame-p95-android-physical-20261208.json",
+    "wifiRuntimeReport": "docs/validation/wifi-cellular-current-profile-android-physical-20261208.json",
+    "userInstallPopupAvailabilityReceived": true,
+    "sameCurrentProfilePackageInstalledOnceAndUninstalledAfterTests": true,
+    "originalHistoricalScopeAndFailurePreserved": true
+  }
+}

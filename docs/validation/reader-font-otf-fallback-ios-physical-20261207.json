@@ -1,0 +1,505 @@
+{
+  "date": "2026-12-07",
+  "status": "scoped_iphone_otf_formal_import_explicit_fallback_and_cold_resume_passed_first_scene_invalidated_by_harness_cleanup",
+  "scope": "iPhone12/iOS27.2.1，复用固定正式main独立Release；无Provider override、数据库/偏好注入或产品修改。只补两款OTTO/CFF与本书后备链，不将8项C勾完。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-font-otf-ios-resume-20261207",
+  "verificationPlan": {
+    "logic": "本轮仅原生验收与文档/量具修正，不重复已验字体纯业务分支或全量Flutter测试。",
+    "realContract": "真实Files选择器导入原创TXT与两OTF、本书主/后备字体、OS正文、正式关闭、新PID恢复、原生设置读回、正式删除及自有资源清理。",
+    "excluded": "不验证全字库、CFF2、其他格式/设备或完整读屏；首组原件删除失败后不将该组计作冷恢复。"
+  },
+  "qualification": {
+    "formalMain": true,
+    "providerOverrides": false,
+    "appBundle": "com.github.vonhezhou.fbooks.fontPhysical20261207",
+    "driverBundle": "com.github.vonhezhou.fbooks.fontDriver20261207.xctrunner",
+    "fixedSignedFiles": 160,
+    "fullSignedAppManifestExactBeforeAndAfter": true,
+    "signedDriverManifestExactBeforeStart": true,
+    "signaturesVerified": true,
+    "recordedOldProductInputs": 523,
+    "currentChangedInputs": [
+      "lib/l10n/app_localizations.dart",
+      "lib/l10n/app_localizations_zh.dart",
+      "lib/l10n/app_en.arb",
+      "lib/l10n/app_zh.arb",
+      "lib/l10n/app_localizations_en.dart",
+      "lib/app/providers.dart",
+      "lib/features/reader/presentation/reader_workspace_page.dart",
+      "lib/features/library/presentation/url_import_dialog.dart",
+      "lib/features/library/presentation/system_file_open_host.dart",
+      "lib/features/library/presentation/library_landing_page.dart",
+      "lib/features/sources/presentation/catalog_book_details_page.dart",
+      "lib/features/mansou/presentation/mansou_downloads_page.dart",
+      "lib/application/library/system_file_open.dart",
+      "lib/data/import/local_wifi_transfer.dart",
+      "lib/data/import/wifi_upload_page.dart",
+      "pubspec.yaml",
+      "pubspec.lock",
+      "ios/Podfile.lock"
+    ],
+    "fontCoreInputsChanged": [],
+    "coversCurrentAllInputs": false,
+    "frozenVsCurrentLimit": "当前传输/本地化/依赖及伴读缓存等输入不同；只称冻结包的两OTF受控原生结果，不称当前全工作区通过。"
+  },
+  "automation": {
+    "readActualUnlock": true,
+    "driverReady": true,
+    "oldTimeoutRetainedInPriorReport": true,
+    "noTimeoutIncrease": true,
+    "testSuitePassClaimed": false
+  },
+  "qualifiedFonts": [
+    {
+      "name": "NotoMain.otf",
+      "originalSystemFont": "/System/Library/Fonts/Supplemental/NotoSansTifinagh-Regular.otf",
+      "signature": "OTTO",
+      "outline": "CFF",
+      "bytes": 24956,
+      "sha256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+      "unicodeCmapFormats": [
+        4,
+        4
+      ],
+      "glyphIDs": {
+        "A": [
+          0,
+          0
+        ],
+        "Ω": [
+          0,
+          0
+        ],
+        "ⴰ": [
+          1,
+          1
+        ],
+        "中": [
+          0,
+          0
+        ],
+        "😀": [
+          0,
+          0
+        ]
+      },
+      "currentSystemBytesSHAExact": true,
+      "sfntTables": [
+        "CFF ",
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "head",
+        "hhea",
+        "hmtx",
+        "maxp",
+        "name",
+        "post"
+      ]
+    },
+    {
+      "name": "STIXFallback.otf",
+      "originalSystemFont": "/System/Library/Fonts/Supplemental/STIXGeneral.otf",
+      "signature": "OTTO",
+      "outline": "CFF",
+      "bytes": 369156,
+      "sha256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+      "unicodeCmapFormats": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "glyphIDs": {
+        "A": [
+          34,
+          34,
+          34,
+          34
+        ],
+        "Ω": [
+          616,
+          616,
+          616,
+          616
+        ],
+        "ⴰ": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "中": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "😀": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "currentSystemBytesSHAExact": true,
+      "sfntTables": [
+        "CFF ",
+        "FFTM",
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "head",
+        "hhea",
+        "hmtx",
+        "maxp",
+        "name",
+        "post"
+      ]
+    }
+  ],
+  "firstScene": {
+    "formalTextAndFontsImported": true,
+    "mainAndFallbackControlsExact": {
+      "main": "NotoMain.otf",
+      "fallback": "STIXFallback.otf",
+      "labelsExact": true
+    },
+    "visual": "拉丁/希腊/提非纳/中文/彩色emoji可见，无缺字框。",
+    "coldResumeQualified": false,
+    "reason": "devicectl copy to --remove-existing-content true实际清空独立容器；旧UI内存状态及原快照不能替代持久化。"
+  },
+  "newScene": {
+    "rebuiltByFormalImport": true,
+    "restoredOldSnapshot": false,
+    "fontAndBookBaseline": {
+      "fontHashes": {
+        "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+        "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7"
+      },
+      "bookId": "238a1b11-46e1-42f2-b5a6-78363c423305",
+      "preferences": {
+        "version": 1,
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "automatic",
+        "fontSize": 18.0,
+        "fontId": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+        "fallbackFontId": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light"
+      },
+      "globalPreferencesPresent": false,
+      "orphanFirstScenePreferenceKeys": [
+        "flutter.text-book-preferences.afa04c7a-974b-4c2e-bf6e-8ed421c277f1"
+      ],
+      "quickCheck": "ok"
+    },
+    "coldProcesses": {
+      "oldPID": 9545,
+      "newPID": 9548
+    },
+    "coldState": {
+      "allTablesExact": [
+        "stored_audio_tracks",
+        "stored_backup_restores",
+        "stored_book_collections",
+        "stored_collection_publications",
+        "stored_library_sources",
+        "stored_publication_assets",
+        "stored_publications",
+        "stored_reading_annotations",
+        "stored_reading_bookmarks",
+        "stored_reading_progresses",
+        "stored_reading_sessions",
+        "stored_reading_statistics_states"
+      ],
+      "allPreferencesExact": true,
+      "managedFilesSHA256Exact": {
+        "library/2372ccc9-6163-428b-b733-fa56c59593ca.txt": "f7c331a6bab19e6239753a8c2b4d2c9a460d41e1dbef1fbe23f7d0d7778ed375",
+        "fonts/8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052/name.json": "300892628904980207dd410331a7c5f2991192ecf6b043475c3c2920ab403203",
+        "fonts/8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052/font.bin": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+        "fonts/5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7/name.json": "a97b49a0025bcf172d6b9fa1bc1a8dcbdbfb646d4da60864e9ded6fbfa2d29fb",
+        "fonts/5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7/font.bin": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7"
+      },
+      "sourceFixturesRetained": true,
+      "quickCheckBoth": "ok"
+    },
+    "coldNativeFontControlsExact": true,
+    "coldVisual": "已实际核看OS图：拉丁/希腊/提非纳/中文及彩色emoji可见；不从单个字形外观推断所有字符的引擎字体选择。",
+    "coldPixels": {
+      "comparedPixels": 1989000,
+      "comparison": "CoreGraphics cropped RGBA8 sRGB",
+      "crop": [
+        0,
+        330,
+        1170,
+        1700
+      ],
+      "differentPixels": 0,
+      "sourceDimensions": [
+        1170,
+        2532
+      ]
+    },
+    "sourceFixturesRetained": true,
+    "sourceRemovalIndependenceNotVerified": true
+  },
+  "retainedFailures": [
+    {
+      "stage": "resumed lock read",
+      "error": "并行读取先于devicectl输出文件创建；FileNotFoundError",
+      "classification": "量具依赖顺序",
+      "resolution": "只读接续已成功完成的同次输出，确认解锁后才启动驱动。"
+    },
+    {
+      "stage": "independent signing",
+      "error": "PlatformException(share_queue, Shared storage is unavailable. Check App Group signing.)",
+      "classification": "独立包缺App Group授权的量具包装限制；不是已确认的正式签名产品问题",
+      "impact": "启动/正文带提示；本地选择器/字体/冷恢复完成，分享队列和无错误完整启动不计通过。"
+    },
+    {
+      "stage": "first-scene book card native click",
+      "error": "原生Image click未导航，稳定树仍书库",
+      "classification": "未定因",
+      "resolution": "保留失败，改用正式操作菜单打开；不追认书卡点击通过。"
+    },
+    {
+      "stage": "toolbar tap route",
+      "error": "/wda/tap/0 returned404",
+      "classification": "量具API猜测错误",
+      "resolution": "只读确认当前正文与驱动实际路由后使用/wda/tap；未重复已经生效输入。"
+    },
+    {
+      "stage": "source fixture cleanup",
+      "error": "CoreDevice7000 Failed to retrieve the file node for Documents/Fixtures",
+      "classification": "量具操作错误；删除范围超出预期",
+      "impact": "独立容器被清空，首组冷恢复作废；新组从空库正式重建，不恢复旧快照。",
+      "remaining": "原件删除后的独立性未验，不声称通过。"
+    },
+    {
+      "stage": "new-scene picker immediate snapshot",
+      "error": "位置守卫拒绝，尚未选择文件",
+      "classification": "量具时序",
+      "resolution": "只读核稳定Fixtures后仅接续未发送选择；控件就绪改为8秒内只读轮询，非重试业务动作。"
+    },
+    {
+      "stage": "baseline assertions",
+      "error": "错误要求plist仅1键、以及首次猜错publications表名",
+      "classification": "量具断言/契约错误",
+      "resolution": "复用同份只读快照，按真实stored_publications当前书ID核偏好；旧组孤立键保留，未重跑导入或冷恢复。"
+    }
+  ],
+  "cleanup": {
+    "formal": {
+      "tableCountsAfterFormalRemoval": {
+        "stored_library_sources": 1,
+        "stored_publications": 0,
+        "stored_reading_progresses": 0,
+        "stored_reading_bookmarks": 0,
+        "stored_reading_annotations": 0,
+        "stored_publication_assets": 0,
+        "stored_book_collections": 0,
+        "stored_collection_publications": 0,
+        "stored_backup_restores": 0,
+        "stored_reading_sessions": 0,
+        "stored_reading_statistics_states": 0,
+        "stored_audio_tracks": 0
+      },
+      "currentBookOverrideAbsent": true,
+      "remainingFirstSceneOrphanPreferences": [
+        "flutter.text-book-preferences.afa04c7a-974b-4c2e-bf6e-8ed421c277f1"
+      ],
+      "fontStoreRetainedUntilPackageDisposal": true
+    },
+    "ownedEnvironment": {
+      "otherAppsMetadataExact": true,
+      "otherAppCount": 3,
+      "ownedAppAndDriverAbsent": true,
+      "ownProcessesAbsent": {
+        "wrapper": true,
+        "xcodebuild": true,
+        "usb": true
+      },
+      "loopbackPortClosed": true,
+      "driverExitCode": 75,
+      "driverWasActivelyStoppedNotSuitePass": true,
+      "usbExitCode": 143,
+      "originalPrivateContainerBytesCompared": false
+    },
+    "originalPrivateContainersNotReadOrModified": true,
+    "noSystemSettingsChangedByHarness": true,
+    "homeRequested": true
+  },
+  "visualMedia": [
+    {
+      "original": "/private/tmp/fbooks-font-otf-ios-resume-20261207/27-menu-original.png",
+      "originalBytes": 480193,
+      "originalDimensions": [
+        1170,
+        2532
+      ],
+      "optimized": "/private/tmp/fbooks-font-otf-ios-resume-20261207/27-menu-view.jpg",
+      "optimizedBytes": 74536,
+      "optimizedDimensions": [
+        693,
+        1500
+      ],
+      "method": "sips long edge1500 JPEG80 before viewing; original retained"
+    },
+    {
+      "original": "/private/tmp/fbooks-font-otf-ios-resume-20261207/31-body-original.png",
+      "originalBytes": 653269,
+      "originalDimensions": [
+        1170,
+        2532
+      ],
+      "optimized": "/private/tmp/fbooks-font-otf-ios-resume-20261207/31-body-view.jpg",
+      "optimizedBytes": 142060,
+      "optimizedDimensions": [
+        693,
+        1500
+      ],
+      "method": "sips long edge1500 JPEG80 before viewing; original retained"
+    },
+    {
+      "original": "/private/tmp/fbooks-font-otf-ios-resume-20261207/53-cold-body-original.png",
+      "originalBytes": 653281,
+      "originalDimensions": [
+        1170,
+        2532
+      ],
+      "optimized": "/private/tmp/fbooks-font-otf-ios-resume-20261207/53-cold-body-view.jpg",
+      "optimizedBytes": 142060,
+      "optimizedDimensions": [
+        693,
+        1500
+      ],
+      "method": "sips long edge1500 JPEG80 before viewing; original retained"
+    }
+  ],
+  "documentationAndSkillReview": "已授权同步清单、路线图和验收索引；lessons新增CoreDevice删除范围规则。既有技能与量具能力足够，无需新增或修改技能。",
+  "commitOrPush": false,
+  "recordedAtUTC": "2026-12-07T12:13:33.132864+00:00",
+  "evidence": [
+    {
+      "file": "readiness.json",
+      "sha256": "5a6a5265cece4e011f99b657e12ea64132ad4127113402b38c0bdc4f4c460dcd"
+    },
+    {
+      "file": "preparation-manifest.json",
+      "sha256": "1f15c5c5f0d51ddd26d0fb4808729ac57e76e8c395624a6d13ad5409e0cee54b"
+    },
+    {
+      "file": "driver-status.json",
+      "sha256": "2271170767429fccf3d5ef530d7a3c55ed84c2eb56b0d4dccfd7e789b74ce267"
+    },
+    {
+      "file": "driver.log",
+      "sha256": "fa5a2018f368cb8ec1b54b01d69d2d64974715bd6b8df515c51f57842e4badde"
+    },
+    {
+      "file": "driver-exit.json",
+      "sha256": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+    },
+    {
+      "file": "app-install.json",
+      "sha256": "af1ad6a0728086cc2d91a53dcb4a6f951d8241eea708163f35ecb4c0f9b084d8"
+    },
+    {
+      "file": "31-font-choice-assertions.json",
+      "sha256": "d57ebeda1248bcc521ffe141ecc93ce4a5d954fc34e79d9437a6431d6f2fc815"
+    },
+    {
+      "file": "32-container-copy.json",
+      "sha256": "e085ae7310548f866fbf8e5f6f61446c7327e2294fc7fd29a0455f3d25a9c864"
+    },
+    {
+      "file": "33-clear-source-fixtures.json",
+      "sha256": "f31092f53c63117ad6d46a5fa36e6c2429320add74a4c1aaa5f9bd111e2f4ac5"
+    },
+    {
+      "file": "35-container-copy.json",
+      "sha256": "3211474206b9e936f7e6560d46b46bc01dca58cf0b8dd41bd46f8a88fe146956"
+    },
+    {
+      "file": "36-container-files.json",
+      "sha256": "c363fafa7b3e3e3d2fb8a1bf69475f07d57d1d810bd03807ecfae2aa8ee05d12"
+    },
+    {
+      "file": "37-clean-library.json",
+      "sha256": "f4a5860ee11a8d415c21a24d3f83dff53cd4abbca9fa6800692ff286bfe45136"
+    },
+    {
+      "file": "38-new-fixtures.json",
+      "sha256": "c490d2ff920757470267ba925e48d4ec3e0294efe12af9ec333a34237b09f5df"
+    },
+    {
+      "file": "50-baseline-assertions.json",
+      "sha256": "b636a94fb76a3e5ded925ba3422a6f212b54535f2c73a3b78f22d2f1efb45654"
+    },
+    {
+      "file": "51-cold-process-assertions.json",
+      "sha256": "e0a01755255d184830e32c745574ab14afa3f5faca8b630ab50543c00ef708ed"
+    },
+    {
+      "file": "52-cold-state-assertions.json",
+      "sha256": "990d7fbc59645aaadca01becf8292b1e9961b90207fc6577e53b638c985d0a32"
+    },
+    {
+      "file": "54-cold-pixels.json",
+      "sha256": "5787e911329ebc99b2e5dddded281f946c93434df7a11543a669e676be94b101"
+    },
+    {
+      "file": "60-formal-cleanup-assertions.json",
+      "sha256": "1cf5064259217debbd67ebe9e632229fd84cd5ba9004066013a1e7ea286a637b"
+    },
+    {
+      "file": "61-stop-requests.json",
+      "sha256": "808fd8568372971ed6faab6de8cadfb092b829c93d791cd2b501754826f46b23"
+    },
+    {
+      "file": "62-uninstall-app.json",
+      "sha256": "930f8839cb2b920f3ba5657b2b486fb9c6642df682036b6b79429dcb12bc6201"
+    },
+    {
+      "file": "62-uninstall-driver.json",
+      "sha256": "2764b7c0c61930003ee22225f8fd2ca0ad3cb64ec45b619832a75f68afe879ba"
+    },
+    {
+      "file": "64-cleanup-assertions.json",
+      "sha256": "e4b85c683cc38212f43790a03575404c07a19217ef42ded5660caf3118b43561"
+    },
+    {
+      "file": "wda-first-scene.py",
+      "sha256": "afed27e5edcf4ff4738dd94992493d3d7b577497dd6c7270d5a7c959617a486c"
+    },
+    {
+      "file": "wda.py",
+      "sha256": "d396b13f596630e87a16100c36b7a53f346e5e634b6bbc1a02fc72a85344d7ec"
+    },
+    {
+      "file": "compare-body.swift",
+      "sha256": "616bb7c1fd9f90618927d9784dfec054ebd255513b5e4b8855c1e43fa2650c04"
+    },
+    {
+      "file": "50-body-original.png",
+      "sha256": "83be7e7a548648bb2687d0583f893e423420f8ca361841c30f7af95c40fcabb0"
+    },
+    {
+      "file": "53-cold-body-original.png",
+      "sha256": "20a0aa3d366ea8473fe20e09d13247f3a7224eabc9401cced46131c3d18d15e9"
+    }
+  ]
+}

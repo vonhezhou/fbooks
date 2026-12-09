@@ -1,0 +1,460 @@
+{
+  "date": "2026-12-08",
+  "status": "short_formal_iphone_toolbar_sequence_three_layer_geometry_exact_native_close_passed_prior_overlap_not_reproduced_or_resolved",
+  "rawEvidenceRoot": "/private/tmp/fbooks-comic-geometry-ios-20261208",
+  "previousFailure": "docs/validation/comic-landscape-frame-p95-ios-physical-20261208.json",
+  "noProductChange": true,
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "bundle": "com.github.vonhezhou.fbooks.comicGeometry20261208",
+    "observedPID": 9968
+  },
+  "measurementPlan": {
+    "automated": "临时只读Profile扩展，读取IconButton RenderBox/getTransformTo、完整SemanticsNode祖先矩阵链、DPR与真实原生节点；独立离线三层比较",
+    "realContract": "正式Files原创CBZ导入、设置与方向变化、一次原生关闭点击及真实PointerDown/Up",
+    "notRepeated": "无产品改动，不重复5522全量基线、网络契约或既有两组帧P95"
+  },
+  "sequence": [
+    "正式main独立包，WDA创建会话后锁定PID9968",
+    "正式Files导入原创五页CBZ；初次隐藏工具栏横屏后首次显示",
+    "工具栏保持可见时横屏→竖屏→横屏",
+    "正式设置竖屏切换RTL/双页，再横屏",
+    "首次原生关闭并核实际落点及返回书库",
+    "恢复竖屏、正式删除唯一自有书、停止并卸载自有包/驱动"
+  ],
+  "sourceQualification": {
+    "root1426InputsExact": true,
+    "temporaryLockRestoredExact": true,
+    "initialDriftRejectedNoBuildNoDeviceInput": true,
+    "newProbeSHA256": "f0fa306a4e769d8f6cceb98e4bd851e0f218e2e75bc62d95176b005cea0bd993"
+  },
+  "geometry": {
+    "comparisons": [
+      {
+        "stage": "28-controls",
+        "viewSize": [
+          844.0,
+          390.0
+        ],
+        "dpr": 3.0,
+        "rows": [
+          {
+            "label": "关闭",
+            "renderLogicalRect": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semanticsPhysicalRect": [
+              177.0,
+              24.0,
+              144.0,
+              144.0
+            ],
+            "nativeLogicalRect": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "allThreeExactWithin1eMinus8LogicalPixels": true
+          },
+          {
+            "label": "书签",
+            "renderLogicalRect": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semanticsPhysicalRect": [
+              321.0,
+              24.0,
+              144.0,
+              144.0
+            ],
+            "nativeLogicalRect": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "allThreeExactWithin1eMinus8LogicalPixels": true
+          }
+        ]
+      },
+      {
+        "stage": "29-portrait",
+        "viewSize": [
+          390.0,
+          844.0
+        ],
+        "dpr": 3.0,
+        "rows": [
+          {
+            "label": "关闭",
+            "renderLogicalRect": [
+              12.0,
+              51.0,
+              48.0,
+              48.0
+            ],
+            "semanticsPhysicalRect": [
+              36.0,
+              153.0,
+              144.0,
+              144.0
+            ],
+            "nativeLogicalRect": [
+              12.0,
+              51.0,
+              48.0,
+              48.0
+            ],
+            "allThreeExactWithin1eMinus8LogicalPixels": true
+          }
+        ]
+      },
+      {
+        "stage": "30-landscape",
+        "viewSize": [
+          844.0,
+          390.0
+        ],
+        "dpr": 3.0,
+        "rows": [
+          {
+            "label": "关闭",
+            "renderLogicalRect": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semanticsPhysicalRect": [
+              177.0,
+              24.0,
+              144.0,
+              144.0
+            ],
+            "nativeLogicalRect": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "allThreeExactWithin1eMinus8LogicalPixels": true
+          },
+          {
+            "label": "书签",
+            "renderLogicalRect": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semanticsPhysicalRect": [
+              321.0,
+              24.0,
+              144.0,
+              144.0
+            ],
+            "nativeLogicalRect": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "allThreeExactWithin1eMinus8LogicalPixels": true
+          }
+        ]
+      },
+      {
+        "stage": "33-matched",
+        "viewSize": [
+          844.0,
+          390.0
+        ],
+        "dpr": 3.0,
+        "rows": [
+          {
+            "label": "关闭",
+            "renderLogicalRect": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semanticsPhysicalRect": [
+              177.0,
+              24.0,
+              144.0,
+              144.0
+            ],
+            "nativeLogicalRect": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "allThreeExactWithin1eMinus8LogicalPixels": true
+          },
+          {
+            "label": "书签",
+            "renderLogicalRect": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semanticsPhysicalRect": [
+              321.0,
+              24.0,
+              144.0,
+              144.0
+            ],
+            "nativeLogicalRect": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "allThreeExactWithin1eMinus8LogicalPixels": true
+          }
+        ]
+      }
+    ],
+    "noRepeatedInputForVerification": true
+  },
+  "nativeClose": {
+    "nativeCloseReturnedLibrary": true,
+    "actualNewPointerEvents": [
+      {
+        "type": "PointerDownEvent",
+        "x": 83.0,
+        "y": 32.0,
+        "sourceUs": 374309501672
+      },
+      {
+        "type": "PointerUpEvent",
+        "x": 83.0,
+        "y": 32.00000000000002,
+        "sourceUs": 374309560005
+      }
+    ],
+    "samePID": true,
+    "oldFailureNotResolved": true,
+    "offlineFloatQualification": "首次精确比较失败于32.00000000000002；保留原值，用1e-9逻辑像素容差只读复核，无重放关闭。"
+  },
+  "interpretation": "四阶段中7个可用目标三层矩形一致；横屏关闭[59,8,48,48]、书签[107,8,48,48]。仅短序列新对照未复现旧[106,8,48,48]，不称修复或否认旧故障。",
+  "failures": [
+    {
+      "case": "首次沙箱analyze遥测缓存写入拒绝",
+      "classification": "环境",
+      "resolution": "保留exit255；正常工具权限复核"
+    },
+    {
+      "case": "analyze遗漏--no-pub触发临时工程204依赖变化及一项冗余import提示",
+      "classification": "量具",
+      "resolution": "漂移锁与日志保留，未构建未操作手机；原锁恢复、原PUB源离线强锁后--no-pub定向分析无问题，移除新增probe冗余import"
+    },
+    {
+      "case": "首次console进程9965 SIGKILL",
+      "classification": "驱动启动/未定具体杀进程原因",
+      "resolution": "WDA会话建立后实际前台PID9968；首次进程不计验收，无产品崩溃归因"
+    },
+    {
+      "case": "独立包无线数据权限提示延后出现",
+      "classification": "环境提示",
+      "resolution": "守卫阻止书卡触摸；精确识别独立包后拒绝权限，接续首次点击"
+    },
+    {
+      "case": "实际PointerUp y=32.00000000000002未满足精确等号",
+      "classification": "量具",
+      "resolution": "原事件保留，1e-9逻辑像素容差只读复核，没有重放关闭"
+    },
+    {
+      "case": "清理等待错误标签“移除选中书籍”8秒失败",
+      "classification": "量具",
+      "resolution": "未发送移除；读取实际“移除所选书籍”，保持已选1项后首次正式移除"
+    }
+  ],
+  "cleanup": {
+    "tableCounts": {
+      "stored_audio_tracks": 0,
+      "stored_backup_restores": 0,
+      "stored_book_collections": 0,
+      "stored_collection_publications": 0,
+      "stored_library_sources": 1,
+      "stored_publication_assets": 0,
+      "stored_publications": 0,
+      "stored_reading_annotations": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_sessions": 0,
+      "stored_reading_statistics_states": 0
+    },
+    "managedEmpty": true,
+    "orientationRestored": "PORTRAIT",
+    "onlyOwnBookFormallyRemoved": true
+  },
+  "resources": {
+    "source1426InputsExact": true,
+    "portsConnectEx": {
+      "18278": 61,
+      "18279": 61
+    },
+    "allOwnedProcessesAbsent": true,
+    "originalInterfaceAppRecordsExact": 3,
+    "driverTestSuiteNotClaimedPassed": true
+  },
+  "terminalSessions": {
+    "driver": 241,
+    "wdaUSB": 143,
+    "vmUSB": 143,
+    "suitePassClaimed": false
+  },
+  "limits": [
+    "未重复原30次翻页/Shader冷组，不能排除持续输入、冷恢复或其他条件下的旧故障",
+    "没有产品补丁，不新增无依据兜底；旧几何仍未定因，C仍7项未完成",
+    "本轮结构化数据足以比较几何，未采集或上传新截图",
+    "没有操作用户原应用、XR、模拟器或外部网络服务"
+  ],
+  "documentationAndSkillReview": "将短序列反例与旧故障分开记录；经验补固定依赖、浮点容差、实际标签，不需新增技能。",
+  "evidence": [
+    {
+      "path": "01-analysis.log",
+      "sha256": "f75013ecd6f164ee0b5d345ceb537065cd77f5e001c65786ed9df8a96e43ba8e"
+    },
+    {
+      "path": "02-analysis.log",
+      "sha256": "051d5a3ca1693da35041a5472d09e3532c8f1bf5b7fcc4b3b2f5e90ad31ac36e"
+    },
+    {
+      "path": "03-pub-frozen.log",
+      "sha256": "fe5f16ac2cd5b451cb6e26076d160f262c985aadd5bd88e6064f38f23c234639"
+    },
+    {
+      "path": "04-analysis.log",
+      "sha256": "34479ddc28572d39e27d407d00ccef83f1affff7b15daf07ebeb12610f3f8cfd"
+    },
+    {
+      "path": "05-source-guard.json",
+      "sha256": "720c9857c13948b05de5f5b6997b6a1fbeb11da6c163d213173c36b514752e3b"
+    },
+    {
+      "path": "06-build.log",
+      "sha256": "ddde95e5ad50eff5e864e2f44b453b3a49b1e1da2482ecf074d13c02cdd3993b"
+    },
+    {
+      "path": "07-build-result.json",
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "path": "12-signed-manifest.json",
+      "sha256": "f12438c281a113a1e7af9b3173ff8885f9b6f8eb700427bd9dda7a4c7828ac9d"
+    },
+    {
+      "path": "26-read-no-system-alert.json",
+      "sha256": "50e9e4d2a2e5a87844c3fdb214a98f990f830782cd45d61e670bc1da87377bd7"
+    },
+    {
+      "path": "26-wireless-denied.json",
+      "sha256": "107deedcdc987e4d3aa7f0c22f8494791a37c68aaaf53fac1c7944c51ee86ad1"
+    },
+    {
+      "path": "27-landscape-geometry.json",
+      "sha256": "5a7e4035a77137b13b04a12d9397b595e01dcc17cf603ed298476400f5800c4a"
+    },
+    {
+      "path": "27-landscape-native-nodes.json",
+      "sha256": "67fae370ce44dd79eeef2d137f0dcc87f6fdf06144c14fb166ed05e09d45a539"
+    },
+    {
+      "path": "33-matched-state.json",
+      "sha256": "2825c1ae8037cf679412a24cc6e6a08fd4d38c9db7bacf975e753c334ca4bc65"
+    },
+    {
+      "path": "34-before-close-geometry.json",
+      "sha256": "72e939e04c345c3b36df7e84a2ddd2294ce76e5650440a5da1d5458f01c48132"
+    },
+    {
+      "path": "34-after-close-geometry.json",
+      "sha256": "0bcef695af16546214feaf28cacc60b9ca1f2acff0223541be8f54813513c707"
+    },
+    {
+      "path": "34-close-result.json",
+      "sha256": "c06e37361ca6cf052eb02e927102aeb3732885207bfb4eff4a9db249b1668211"
+    },
+    {
+      "path": "35-orientation-restored.json",
+      "sha256": "1f580b5faf3070fc7dfc7e055329628ddbf2b91fac0cc153d8891c8594ba2ff9"
+    },
+    {
+      "path": "36b-confirm-nodes.json",
+      "sha256": "13007437ddd6c07032612cde6a49366b26b701ef7aa5590812bccb4361ec8a6d"
+    },
+    {
+      "path": "38-cleanup-assertions.json",
+      "sha256": "fbcb81283d352f500c3ee48a16a693b963c2419a496ac9b1f1c046188703d930"
+    },
+    {
+      "path": "40-uninstall-own.json",
+      "sha256": "7c803876d85e16599f886e01f18570e192dd67bcf315df5785e33a3bdd56df7a"
+    },
+    {
+      "path": "40-uninstall-driver.json",
+      "sha256": "c78f41e8310618b0483559e82554640eb67d66a6956606d7ba266a8782fb2af1"
+    },
+    {
+      "path": "11-apps-before.json",
+      "sha256": "8a8afaea4c3a2715d9107fff87109ef3af332e9dea074acf6b6cb325ae6250a4"
+    },
+    {
+      "path": "41-apps-after.json",
+      "sha256": "9e53e613056250607323c91332fa9e0451e69ce6a86aeba7ea8dee87f61f6910"
+    },
+    {
+      "path": "42-final-source-resources.json",
+      "sha256": "69a95174c24c6287ae3fa1626d5be0e2b07a989b7af83dcb3bc4bcc993845505"
+    },
+    {
+      "path": "43-independent-geometry-verification.json",
+      "sha256": "a9f73107f611e8010bf420c6ed4b00e716269c1d5c927a9fd6c1fd8b2e078333"
+    },
+    {
+      "path": "28-controls-geometry.json",
+      "sha256": "8a4bf41518ffb432c8b5b2461fedf48ebd979d8a451348e16d2f3c53ac9aa440"
+    },
+    {
+      "path": "28-controls-native-nodes.json",
+      "sha256": "9b7fcc29bd46e1a7f87e8ce6fac010d124d23ebad2650ab65ef5bdc8410269a4"
+    },
+    {
+      "path": "29-portrait-geometry.json",
+      "sha256": "f8b8fb9db588b3d58e688bc13b16d47c06a1d2498fe07c87b474d4a1c40b1b8a"
+    },
+    {
+      "path": "29-portrait-native-nodes.json",
+      "sha256": "795c763171b1661b289f3f96d2c22bac81907b26341e8c2db530ec6836f69555"
+    },
+    {
+      "path": "30-landscape-geometry.json",
+      "sha256": "a52e6d1bd1d8c1b9b1edd6155439ffbfc6bd82a9869e79c0769df6259bcecbef"
+    },
+    {
+      "path": "30-landscape-native-nodes.json",
+      "sha256": "4979ad6a61d5c72c4eb3bc6df18cccde816bb8f5e839a683828f3cef239fb8fe"
+    },
+    {
+      "path": "33-matched-geometry.json",
+      "sha256": "72e939e04c345c3b36df7e84a2ddd2294ce76e5650440a5da1d5458f01c48132"
+    },
+    {
+      "path": "33-matched-native-nodes.json",
+      "sha256": "7dbb722b6244207df0586294792cbad9f181605616e028f79e2747e61fcd2684"
+    }
+  ]
+}

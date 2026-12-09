@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-07",
+  "status": "exclusive_current_source_android_edge_artifact_prepared_not_installed_device_locked",
+  "scope": "为原C漫画/双书系统边缘返回和取消准备专属独立包与量具；没有执行原生验收，不关闭任何清单项。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-comic-edge-android-physical-20261207",
+  "previousGoalTurn": "progress: iPhone字体原件删除后独立性已真实验证并归档；本轮从当前工作区与现有设备重新核前置。",
+  "verificationPlan": {
+    "logic": "无产品代码修改；不新增框架默认行为镜像测试。",
+    "realContract": "同冻结独立包正式导入双CBZ，建立非零完整locator；物理边缘取消与完整返回分别核正式UI、两书位置和退出后稳定库；冷进程续读同书及偏好/托管SHA。",
+    "excluded": "不以BACK按键、内部窗格分界或模拟器代替系统边缘；不重跑已通过单页30次帧P95。"
+  },
+  "prepared": {
+    "artifact": {
+      "package": "com.github.vonhezhou.fbooks.comicEdge20261207",
+      "APK_SHA256": "6f19bfb9f162285fc82394ac0626d088d6029a2620877c66badde6132d791309",
+      "APKBytes": 133336045,
+      "signatureVerified": true,
+      "badgingVerified": true,
+      "formalMain": true,
+      "providerOverrides": false,
+      "productInputsExact": 1362,
+      "excludedIOSInputs": 64,
+      "rootSourceAndLockExactAfterBuild": true,
+      "gradleSeconds": 3.2,
+      "androidHostOnlyDifferences": [
+        "android/app/build.gradle.kts",
+        "android/app/src/main/AndroidManifest.xml"
+      ],
+      "nativeMainActivityExact": true,
+      "installed": false
+    },
+    "nativeTools": {
+      "sha256": "86b98d2e699e282f786bb3cd78425bc8fb26fec79ccb3aaaabdcdbc190585659",
+      "exactOwnPackageGuard": true,
+      "displayAndPointBoundsGuard": true,
+      "newCancelPathCompiled": true,
+      "runtimeNotYetExecuted": true
+    },
+    "fixtures": [
+      {
+        "file": "Pair Physical Alpha 1207.cbz",
+        "sha256": "e202715e2c4f0fbbea02f80db6e4a1e539cb9f2be5126a4fa622c826c5fcacc0",
+        "bytes": 1063,
+        "zipCRCEntryOrderAndEachPageSHAExact": true
+      },
+      {
+        "file": "Pair Physical Bravo 1207.cbz",
+        "sha256": "2299baf335aa1ad731cf3aa1f30e3255905ac5f6c6e581069ef076b700c9266f",
+        "bytes": 1063,
+        "zipCRCEntryOrderAndEachPageSHAExact": true
+      }
+    ],
+    "protocol": {
+      "scope": "Android实际手势导航模式2，单书及横屏本地双书的物理屏幕边缘返回/取消；不代替真实平板/人工手感或性能。",
+      "verificationPlan": {
+        "logic": "无产品代码修改；不新增框架默认行为镜像测试。",
+        "realContract": "同冻结独立包正式导入双CBZ，建立非零完整locator；物理边缘取消与完整返回分别核正式UI、两书位置和退出后稳定库；冷进程续读同书及偏好/托管SHA。",
+        "excluded": "不以BACK按键、内部窗格分界或模拟器代替系统边缘；不重跑已通过单页30次帧P95。"
+      },
+      "installationPreconditions": [
+        "用户解锁答复或实时明确可用",
+        "实际secure keyguard未锁",
+        "精确包名缺席，否则只读核身份不覆盖",
+        "APK和源/锁/临时宿主边界摘要合格"
+      ],
+      "inputRules": [
+        "逐次核精确前台和原生稳定几何",
+        "先记录/保留原导航/旋转/亮屏设置",
+        "不修改系统导航模式",
+        "物理屏幕左右edge与内部右窗格边界分开计证",
+        "取消意图必须以实际仍在阅读器且原页保持证明，未生效不记通过",
+        "记录真实输入回执，不把驱动请求时长写作Flutter实际时长"
+      ],
+      "cleanup": [
+        "正式移除两书核默认空库",
+        "只移除本轮精确源与驱动/输出",
+        "卸载自有包并还原旋转/亮屏原值",
+        "原包UID列表精确，原私有容器不读"
+      ],
+      "currentState": "exclusive_identity_prepared_not_installed_pending_unlock",
+      "exclusivePackage": "com.github.vonhezhou.fbooks.comicEdge20261207",
+      "existingOtherPackagePreserved": "com.github.vonhezhou.fbooks.shareacceptance20261207"
+    }
+  },
+  "preconditions": {
+    "android": {
+      "connected": true,
+      "keyguardPolicyFields": {
+        "showing": [
+          "true"
+        ],
+        "mIsShowing": [
+          "true"
+        ],
+        "mInputRestricted": [
+          "true"
+        ],
+        "screenState": [
+          "SCREEN_STATE_OFF"
+        ],
+        "interactiveState": [
+          "INTERACTIVE_STATE_SLEEP"
+        ]
+      },
+      "navigationMode": "2",
+      "ownedAppPresent": true,
+      "deviceMutationPerformed": false,
+      "unlockQuestionStillPending": true
+    },
+    "exclusivePackageAbsent": {
+      "packageAbsentBeforeAnyInstall": true,
+      "privateDataNotRead": true,
+      "noDeviceMutation": true,
+      "exitCode": 1
+    },
+    "physicalTablet": "devicectl设备清单只有连接的iPhone12和不可用XR，iPad为已关闭模拟器；不作真实平板通过。",
+    "iphoneSplitBoundary": "ReaderWorkspacePage split requires maxWidth>=900; iPhone12 landscape844 cannot replace right-offset split-pane acceptance.",
+    "pendingUserQuestion": "Android解锁一次的异步请求已发出，未收到答复；不重复请求、不唤醒或绕锁。"
+  },
+  "retainedFailures": [
+    {
+      "case": "existing local installed.apk differs from later fixedAPK report",
+      "classification": "artifact qualification mismatch",
+      "evidence": {
+        "existingArtifactSHA256": "cd894d6b5952f3d98f6de8d8608c1e5050415360e738c9616a9f72da9c143f33",
+        "reportedLaterArtifactSHA256": "0d5c869f7b275b7f98a12d5706756ee06ec55a0b22904a3ae40d14d9dfc62769",
+        "existingDoesNotQualifyAsLaterCacheFixArtifact": true,
+        "newFrozenInputs": 1426,
+        "newSourceCurrentExactBeforeBuild": true,
+        "formalMain": true,
+        "providerOverrides": false,
+        "deviceNotMutatedDuringPreparation": true
+      },
+      "action": "old local APK not reused as later fixed artifact; froze current source and rebuilt."
+    },
+    {
+      "case": "initial offline pub get used terminal default mirror and drifted dependencies",
+      "classification": "temporary build environment/measurement error",
+      "action": "rejected candidate, preserved drifted lock, restored exact root lock, explicit existing hosted URL and --enforce-lockfile; shared root untouched."
+    },
+    {
+      "case": "locked-source build failed132.3s resolving exact Flutter engine/embedding version from default mirror",
+      "classification": "environment missing artifacts, not product compile failure",
+      "action": "kept source/version/lock unchanged, explicit official storage.googleapis.com artifacts build succeeded15.6s; no timeout increase, original failure log retained."
+    },
+    {
+      "case": "intended old package name already installed with a different APK hash",
+      "classification": "isolation boundary",
+      "evidence": {
+        "package": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+        "APK_SHA256": "6be2698c6b198a6b58e295215ba1ef1a5a83b33b6d91f5e5838d31d640b1a0e7",
+        "packageFields": [
+          "versionCode=1 minSdk=24 targetSdk=36",
+          "versionName=1.0.0",
+          "lastUpdateTime=2026-12-07 16:49:36",
+          "firstInstallTime=2026-12-07 14:09:04"
+        ],
+        "runningPID": null,
+        "privateAppDataNotRead": true,
+        "newArtifactNotInstalled": true
+      },
+      "action": "did not read data, overwrite, launch or uninstall it; created new exclusive identity and rebuilt3.2s."
+    }
+  ],
+  "notExecuted": [
+    "newAPK installation",
+    "driver push or native runtime test",
+    "fixture transfer/import",
+    "rotation or stay-on settings changes",
+    "system edge gestures or cold-resume acceptance",
+    "whole-product tests/static analysis; no product change in this preparation"
+  ],
+  "deviceSafety": {
+    "onlyReadOnlyADBQueries": true,
+    "existingPackagePrivateDataNotRead": true,
+    "originalAppNotChanged": true,
+    "emulator5560NotUsedOrMutated": true,
+    "XRNotUsed": true,
+    "noDeviceCleanupNecessaryBecauseNoNewDeviceResourcesCreated": true,
+    "allBuildSessionsTerminal": true
+  },
+  "nextAction": "收到解锁答复后先核实时锁定/前台及新包仍缺席，沿用安装授权安装专属包；正式导入两自制CBZ，按protocol逐次验边缘取消/返回。",
+  "checklistImpact": {
+    "completedItems": 0,
+    "remainingCItems": 7,
+    "noGesturePassClaimed": true
+  },
+  "documentationAndSkillReview": "修正清单顶部过时8项/iOS延迟待验摘要，更新当前审计设备/包隔离前置；补离线解析也须显式镜像和锁定、现存包身份不符时新隔离的经验；无需新增或修改技能。",
+  "evidence": [
+    {
+      "file": "00-artifact-preparation.json",
+      "sha256": "42796d94271c9fc1cd3de912510969d26cc909c8dff34b6f24b97ebefe1e693d"
+    },
+    {
+      "file": "source-inputs.json",
+      "sha256": "07a9c605458a9efbf87607ed6743df4e35cfd273f865d46a077fa0886e6a036e"
+    },
+    {
+      "file": "android-product-inputs.json",
+      "sha256": "1e5479e67a75f64750e5e80a8829491daa0b6e6a60a6ffee0269cd1480605ab3"
+    },
+    {
+      "file": "01-rejected-mirror-drift.json",
+      "sha256": "ec4ab1729672d91b55816076300fc023d78e9b5a76f69beb9389adb8a86024f6"
+    },
+    {
+      "file": "rejected-mirror-drift.lock",
+      "sha256": "a52c799e253ca430cc7fb65157b06fa4fea51d6264e335aba413372428dd8fb8"
+    },
+    {
+      "file": "pub-get-locked.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    {
+      "file": "02-locked-build-result.json",
+      "sha256": "231830a5e51a55646997b3c043783f69638b1526389e113fb06a842509a438ed"
+    },
+    {
+      "file": "build-locked.log",
+      "sha256": "08fc8d0f31700efd6389082cf47b994eaecbd4d2191302c87fe4287ae1c71937"
+    },
+    {
+      "file": "build-official-artifacts.log",
+      "sha256": "d5721dc1fb267236835d4c3813b08645f7c9ff5a6ed89e6a980dc3091032cf29"
+    },
+    {
+      "file": "05-current-device-preconditions.json",
+      "sha256": "0b59c6bf930382940d8958529dbe83647ea4ec151498c0bd35cdd1e13281d38a"
+    },
+    {
+      "file": "06-existing-package-identity.json",
+      "sha256": "c5587ee0f6d8014f680fcb861ec1d0b8f1ad026ea2fb3d18a7b6c5b39b1cbfee"
+    },
+    {
+      "file": "07-exclusive-native-tools-artifact.json",
+      "sha256": "beed76a9edb2d565cb6dbb464092feca434f9347770800490e811b1e3eee49b9"
+    },
+    {
+      "file": "08-exclusive-qualified-artifact.json",
+      "sha256": "2a874add1391be678d1ba215c1222861747fbd6e41a8fb635ed391a2ddd1bc62"
+    },
+    {
+      "file": "08-exclusive-apk-badging.txt",
+      "sha256": "3f985accb4a99da4bc824a4efb1214f911cc3ce269e5d12e8e513becdc0e3f6c"
+    },
+    {
+      "file": "09-exclusive-package-absent.json",
+      "sha256": "09a8c8eaff4ddb8678a1372d21d5173064c4e423160a55f07945583d1494aed4"
+    },
+    {
+      "file": "protocol.json",
+      "sha256": "d8109ec1e5020c4140b162c456a834af43fd94fdca03648c94db1d2bb8d93319"
+    },
+    {
+      "file": "build-exclusive.log",
+      "sha256": "e8fd46a8d0099312ea73cbce7b4a67f5b015c2651347d4127540d54acfc90982"
+    },
+    {
+      "file": "build-native-tools.py",
+      "sha256": "14cf451354dff2404e39e5c824a7ddb4d8310a961ddc88cdb05a3c531c4f52f9"
+    }
+  ]
+}

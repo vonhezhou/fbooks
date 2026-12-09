@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-07",
+  "status": "native_ipad_selection_button_names_and_operations_passed",
+  "scope": "正式main独立iPad模拟器，核两个Button自身名称、启用状态、完成选择和移除取消/确认；无新增产品修改。",
+  "previousGoalTurnClassification": "progress：前轮已修复按钮并通过5488基线；其后候选原生补验在环境中断前只有部分观察，没有最终结果，不计通过。",
+  "verificationPlan": {
+    "unitAndWidget": "本轮没有产品代码变化；实现SHA与已落盘36项定向/5488全量/无分析诊断报告精确一致，不重复全量或机械静态文案测试。",
+    "nativeContract": "Files真实导入原创TXT；正常关闭冻结12表/资产；原生Button自身名称及零/一选择启用态；按名称完成选择、移除确认/取消并核数据保护，最后正式删除自有书。",
+    "excluded": "没有VoiceOver/TalkBack实际朗读、人工手势、真实手机/平板/桌面多尺寸；不外推完整无障碍，不把模拟器替代剩余明确真机要求。"
+  },
+  "environment": {
+    "type": "iPad Pro11 M4",
+    "runtime": "iOS26.5",
+    "deviceName": "Fbooks Library Names Recheck 20261207",
+    "device": "F5292662-29A8-41BA-9ED8-49F077AC6CE3",
+    "bundle": "com.github.vonhezhou.fbooks",
+    "formalMain": true,
+    "buildMode": "Debug simulator",
+    "wdaSource": "cached appium-webdriveragent 16.17.6 copied to private temporary directory",
+    "inputQualification": {
+      "inputsExact": 523,
+      "builtAndInstalledFilesExact": 213,
+      "DartAndPodAndSPMLocksExact": true,
+      "sixNativeHostsExact": true,
+      "formalMain": true,
+      "noProductPatch": true
+    },
+    "declaredShaderIncluded": "tool/page_curl_lab/shaders/curl.frag",
+    "providerOrIncomingRequestInjection": false,
+    "physicalDeviceQueriedOrUsed": false,
+    "otherSimulatorInputs": false
+  },
+  "fixture": {
+    "directory": "/Users/von/Library/Developer/CoreSimulator/Devices/F5292662-29A8-41BA-9ED8-49F077AC6CE3/data/Containers/Shared/AppGroup/29BACA31-4175-41C3-9B33-716AC4F2BE36/File Provider Storage/Fbooks Library Names Recheck",
+    "file": "/Users/von/Library/Developer/CoreSimulator/Devices/F5292662-29A8-41BA-9ED8-49F077AC6CE3/data/Containers/Shared/AppGroup/29BACA31-4175-41C3-9B33-716AC4F2BE36/File Provider Storage/Fbooks Library Names Recheck/Library Names Recheck.txt",
+    "sha256": "902bed302b8257f6c75b3e87f62e9295f6b118096284f514cb046336b736b0a6",
+    "bytes": 100,
+    "source": "self generated"
+  },
+  "observations": {
+    "status": "native_names_done_and_cancel_passed",
+    "pid": 7739,
+    "publicationID": "1ff271b9-9da0-4678-a67d-d271ff2ba430",
+    "zeroSelectionButtons": [
+      {
+        "type": "XCUIElementTypeButton",
+        "name": "完成选择",
+        "label": "完成选择",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "80",
+        "y": "96",
+        "width": "48",
+        "height": "48",
+        "index": "7",
+        "traits": "Button"
+      },
+      {
+        "type": "XCUIElementTypeButton",
+        "name": "移除所选书籍",
+        "label": "移除所选书籍",
+        "enabled": "false",
+        "visible": "false",
+        "accessible": "false",
+        "x": "770",
+        "y": "96",
+        "width": "48",
+        "height": "48",
+        "index": "11",
+        "traits": "NotEnabled, Button"
+      }
+    ],
+    "selectedButtons": [
+      {
+        "type": "XCUIElementTypeButton",
+        "name": "完成选择",
+        "label": "完成选择",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "80",
+        "y": "96",
+        "width": "48",
+        "height": "48",
+        "index": "7",
+        "traits": "Button"
+      },
+      {
+        "type": "XCUIElementTypeButton",
+        "name": "移除所选书籍",
+        "label": "移除所选书籍",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "770",
+        "y": "96",
+        "width": "48",
+        "height": "48",
+        "index": "11",
+        "traits": "Button"
+      }
+    ],
+    "afterCancelButtons": [
+      {
+        "type": "XCUIElementTypeButton",
+        "name": "完成选择",
+        "label": "完成选择",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "80",
+        "y": "96",
+        "width": "48",
+        "height": "48",
+        "index": "7",
+        "traits": "Button"
+      },
+      {
+        "type": "XCUIElementTypeButton",
+        "name": "移除所选书籍",
+        "label": "移除所选书籍",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "770",
+        "y": "96",
+        "width": "48",
+        "height": "48",
+        "index": "11",
+        "traits": "Button"
+      }
+    ],
+    "doneReturnedToLibrary": true,
+    "done12TablesAndAssetsExact": true,
+    "cancel12TablesAndAssetsExact": true,
+    "managedSHAEqualsSource": true,
+    "providerOrSystemRequestInjection": false
+  },
+  "retainedFailures": [
+    {
+      "classification": "environment_interruption",
+      "case": "前轮原生候选尝试",
+      "finding": "接续时专属进程已不存在，旧临时目录也已丢失，无法恢复最终操作/取消结果。没有沿用其成功；原零选择时只见完成选择的量具断言失败保留，禁用移除节点的visible/accessible=false不能当作启用态按钮缺名。",
+      "action": "核当前所有模拟器均未启动，另建唯一独立设备和正式包，新组独立取证。"
+    },
+    {
+      "classification": "measurement_setup",
+      "case": "首次临时副本构建",
+      "finding": "App.framework缺Info.plist。清本轮复制缓存后仍复现，排除仅缓存解释；进一步核pubspec声明的curl.frag未复制，SDK先copyAssets后写framework plist。",
+      "action": "仅补原样shader并加入输入指纹，构建成功；两次失败日志保留，不改源码、不加超时、不跳过测试。"
+    }
+  ],
+  "build": {
+    "firstFailure": "build-initial-cache-failure.log",
+    "freshCacheFailure": "build-fresh-cache-failure.log",
+    "diagnosis": {
+      "failure": "copied App.framework missing Info.plist",
+      "sourceTemplateExists": true,
+      "clearedOnlyOwnGeneratedDirectories": [
+        "/private/tmp/fbooks-library-names-recheck-20261207/project/build/ios",
+        "/private/tmp/fbooks-library-names-recheck-20261207/project/.dart_tool/flutter_build"
+      ],
+      "cacheOnlyHypothesisExcludedByFreshReproduction": true,
+      "missingDeclaredShader": "tool/page_curl_lab/shaders/curl.frag",
+      "sdkOrder": "IosAssetBundle.build calls copyAssets before copying App.framework/Info.plist",
+      "correctedTemporaryInput": true
+    },
+    "qualifiedBuildExitCode": 0,
+    "driverBuildExitCode": 0
+  },
+  "cleanup": {
+    "formalRemoveByNativeName": true,
+    "elevenTablesEmpty": true,
+    "defaultSourceExact": true,
+    "managedAssetsRemoved": [
+      "d779888b-f508-4a27-9d7a-1711797f81a7"
+    ],
+    "sourceSHAKeptUntilOwnCleanup": true,
+    "ownSourceFolderRemoved": true,
+    "driverSessionDeleted": true,
+    "driverInterruptRequested": true,
+    "simulatorShutdownAndDeletion": "verified",
+    "stateBeforeFinalDisposal": "Shutdown",
+    "ownAppContainerRemovedWithOwnDevice": true,
+    "separateAppUninstall": {
+      "result": "failed",
+      "exitCode": 149,
+      "reason": "Unable to lookup in current state: Shutdown",
+      "repeated": false
+    },
+    "driverTerminalBeforeDeviceDisposal": true,
+    "driverExit": {
+      "exitCode": 73
+    },
+    "deviceDirectoryAbsent": true,
+    "otherSimulatorInputs": false,
+    "physicalDeviceQueryOrUse": false
+  },
+  "driver": {
+    "stoppedIntentionally": true,
+    "exit": {
+      "exitCode": 73
+    },
+    "xctestSuitePassedClaimed": false,
+    "xcresultSaveError": "退出73：1_Test action log在30秒截止后仍未结束，xcresult无法完整保存；业务原始节点/输入/SQLite证据另存。",
+    "note": "业务断言由真实WDA节点/输入/SQLite与资产核实；主动中断的常驻驱动结果不记套件通过。"
+  },
+  "baselineReference": {
+    "path": "docs/validation/library-selection-button-names-20261207.json",
+    "sha256": "3aa9db32793a038cd0a94c5dc9ef1b5d694380b6c49978ea8b4f3df29e8cd783",
+    "implementationSHA256": "cf62a4d5dcd91441d3c4ddc7ea7aa79b517ec2428e0dd80a386ec1fc050c6765",
+    "targetedPassed": 36,
+    "fullPassed": 5488,
+    "analysisIssues": 0,
+    "thisTurnRerun": false
+  },
+  "evidenceRoot": "/private/tmp/fbooks-library-names-recheck-20261207",
+  "evidenceManifestSHA256": "61755a2b97f3f229359f4b13b360623b06e747ec4794005a119a9b5a9a4f3c46",
+  "remaining": "C余8项保持未完成；原生名称已补，VoiceOver实际朗读及真实设备范围未验。",
+  "documentationAndSkillAssessment": "补验回链同步清单/路线图；临时工程必须核pubspec资产与shader完整性，原缓存假设被证据排除后及时更正。现有工具足够，无需新增技能。",
+  "commitOrPush": false
+}

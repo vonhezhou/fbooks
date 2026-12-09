@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-05",
+  "status": "ios_simulator_otf_cff_explicit_fallback_and_cold_restore_passed_with_original_unobserved_click_retained",
+  "scope": "iOS 26.5独立iPhone16Pro模拟器，正式main/原生Files字体选择器，两份OTTO/CFF主与显式备用字体，外部来源删除及冷恢复。",
+  "environment": {
+    "runtime": "iOS26.5",
+    "ownDeviceName": "Fbooks OTF Font 20261205",
+    "freshDeviceWithNoUserLibrary": true,
+    "bundle": "com.github.vonhezhou.fbooks",
+    "productionBundleIDConfinedToOwnNewSimulator": true,
+    "physicalDeviceQueriedOrUsed": false,
+    "otherSimulatorActions": false,
+    "newTemporaryProjectBuilt": true,
+    "buildMode": "Debug simulator",
+    "formalMain": true,
+    "ProviderOverridesOrFilePickerReturnInjection": false,
+    "productAndNativeQualification": {
+      "productInputsExact": 548,
+      "builtAndInstalledBundleFilesExact": 213,
+      "DartLockExact": true,
+      "nativeHostFilesExact": [
+        "ios/Runner/AppDelegate.swift",
+        "ios/Runner/SceneDelegate.swift",
+        "ios/Runner/Info.plist",
+        "ios/Runner/Runner.entitlements",
+        "ios/Shared/ShareInbox.swift",
+        "ios/ShareExtension/ShareViewController.swift"
+      ],
+      "podLockExactToRoot": true,
+      "noProductOrNativeCodePatch": true
+    },
+    "dependencyResolution": "原镜像离线enforce-lockfile，Dart与Pod锁精确；Flutter模拟器构建成功51.7s。"
+  },
+  "verificationPlan": {
+    "unitAndWidget": "无产品代码或原生宿主改动，548输入与已有5488分析/全量基线一致，不重复全量或新增镜像实现测试。共享字体校验和坏TTF分支沿用已有回归/专项。",
+    "realNativeContract": "独立Files本地目录真实选择TXT与两份OTF，原生字段只设本书主/备用；cmap独立资格和OS图核缺字后备；移除四份自有来源副本后新PID核托管SHA、字段可用、冷库12表/偏好字节与正文RGB。选择器过滤中TXT禁用而OTF启用。",
+    "excluded": "不代表iPhone真机、真实iPad/桌面、CFF2/字体集合/全字库、读屏或性能。旧首次滚动后点击未响应仍未定因，不用新稳定组追认通过。"
+  },
+  "fontQualification": [
+    {
+      "name": "NotoMain.otf",
+      "originalSystemFont": "/System/Library/Fonts/Supplemental/NotoSansTifinagh-Regular.otf",
+      "signature": "OTTO",
+      "outline": "CFF",
+      "bytes": 24956,
+      "sha256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+      "unicodeCmapFormats": [
+        4,
+        4
+      ],
+      "glyphIDs": {
+        "A": [
+          0,
+          0
+        ],
+        "Ω": [
+          0,
+          0
+        ],
+        "ⴰ": [
+          1,
+          1
+        ],
+        "中": [
+          0,
+          0
+        ],
+        "😀": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "STIXFallback.otf",
+      "originalSystemFont": "/System/Library/Fonts/Supplemental/STIXGeneral.otf",
+      "signature": "OTTO",
+      "outline": "CFF",
+      "bytes": 369156,
+      "sha256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+      "unicodeCmapFormats": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "glyphIDs": {
+        "A": [
+          34,
+          34,
+          34,
+          34
+        ],
+        "Ω": [
+          616,
+          616,
+          616,
+          616
+        ],
+        "ⴰ": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "中": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "😀": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "nativeFileTypeFilter": {
+    "TXTDisabledInFontPicker": true,
+    "NotoOTFEnabled": true
+  },
+  "pickerFixtureBoundary": {
+    "productionUIFileSharingEnabledWasNotSet": true,
+    "initialAppDocumentsNotExposedInFilesByDesign": true,
+    "appSharingConfigurationNotChanged": true,
+    "ownNewFilesProviderFolderUsed": true,
+    "allNativeSelectionsUsedEnabledExactFileCells": true
+  },
+  "firstUnobservedClickAndNewObservedCase": {
+    "originalClickDidNotLeavePickerPresentedOrBusyOrErrorStateWhenInspected": true,
+    "originalDownHitOrHandlerTraceNotAvailable": true,
+    "buttonRectShiftAfterScrollObservedLogicalPixels": 24,
+    "causeUnresolved": true,
+    "boundedObservedStableClick": {
+      "stableButtonRect": [
+        "24",
+        "436",
+        "154",
+        "49"
+      ],
+      "nativePickerPresentedWithin5s": true,
+      "originalDownHitMapReadNotExtraHitTest": true,
+      "originalFirstClickStillUnexplained": true,
+      "firstClickRectShift24pxObservedButNoOldPointerTrace": true,
+      "noProductCodePatchOrReload": true,
+      "pointerDownAndUpSeen": true
+    },
+    "handlerImportingTrueObservedInNewGroup": true,
+    "originalDownMapNotExtraHitTest": true,
+    "runtimeGlobalPointerObserverRemovedAfterCase": true,
+    "noProductPatchOrHotReload": true,
+    "debugAttachDetachedBeforeSelectingFonts": true,
+    "notAPerformanceOrUninstrumentedFirstClickPass": true
+  },
+  "nativeAndVisualResult": {
+    "bothActualPrimaryAndFallbackFieldSelectionsConfirmed": true,
+    "LatinGreekChangeFromSystemSansToSTIXSerifVisible": true,
+    "TifinaghChineseAndThreeEmojiReadable": true,
+    "manualOptimizedBeforeAfterAndColdImagesActuallyViewed": true,
+    "beforeAfterImageMetadata": [
+      {
+        "name": "48-system-fallback-body",
+        "originalPixels": [
+          1206,
+          2622
+        ],
+        "originalBytes": 212228,
+        "previewPixels": [
+          850,
+          1424
+        ],
+        "previewBytes": 53656,
+        "crop": [
+          0,
+          180,
+          1206,
+          2200
+        ]
+      },
+      {
+        "name": "62-custom-fallback-body",
+        "originalPixels": [
+          1206,
+          2622
+        ],
+        "originalBytes": 233388,
+        "previewPixels": [
+          850,
+          1424
+        ],
+        "previewBytes": 62578,
+        "crop": [
+          0,
+          180,
+          1206,
+          2200
+        ]
+      }
+    ],
+    "coldVisual": {
+      "originalPixels": [
+        1206,
+        2622
+      ],
+      "originalBytes": 257318,
+      "previewPixels": [
+        850,
+        1424
+      ],
+      "previewBytes": 63976,
+      "comparisonCrop": [
+        0,
+        400,
+        1206,
+        2200
+      ],
+      "customAndColdBodyCropRGBExact": true,
+      "differenceBounds": null,
+      "beforeSHA256": "751002edb046b0f8e14ed341d94c0abc3949ae2e1ab63562e774110649a5fe77",
+      "coldSHA256": "751002edb046b0f8e14ed341d94c0abc3949ae2e1ab63562e774110649a5fe77"
+    }
+  },
+  "coldRestore": {
+    "oldPID": 65618,
+    "newPID": 67062,
+    "nativeOldApplicationStateNotRunningBeforeLaunch": true,
+    "all12TablesAndPreferencesBytesExactAcrossColdLibrary": true,
+    "bothManagedOTTOFilesExact": true,
+    "sourceCopiesGoneBeforeColdStart": true,
+    "nativePrimaryAndFallbackSelectionsAvailable": true,
+    "actualColdBodyPresent": true,
+    "noProviderOverrideOrNewUpload": true
+  },
+  "cleanup": {
+    "nativeUI": {
+      "ownBookOverrideDisabledThroughNativeUI": true,
+      "globalTextPreferenceNotWritten": true,
+      "ownBookRemovedThroughNativeConfirmation": true,
+      "all11NonSourceTablesEmpty": true,
+      "defaultLocalSourceCreatedOnFirstImportRetained": true,
+      "ownFilesSourceTXTUnchangedByProductDeletionThenOwnFolderRemoved": true,
+      "systemFontOriginalsSHAUnchanged": true,
+      "fontAssetsHaveIndependentLifetime": "two imported fonts retained until isolated app uninstall; not hand-deleted to claim rollback",
+      "remainingPreferenceKeys": []
+    },
+    "final": {
+      "onlyOwnCreatedSimulatorUninstalledShutdownDeleted": true,
+      "ownDevicePlistGone": true,
+      "isolatedImportedFontsAndPickerCachesRemovedWithOwnAppAndDevice": true,
+      "ownSourceFolderPreviouslyRemoved": true,
+      "otherSimulatorOrPhysicalDeviceActions": false,
+      "nativeUIRunnerDeliberatelyStoppedExit75NotSuitePass": true,
+      "debugAttachAlreadyDetached": true,
+      "temporaryPointerHookRemoved": true
+    },
+    "retainedDefaultLocalSourceIsNotDirectlyDeletedToFakeAllTablesEmpty": true,
+    "importedFontsIndependentLifetimeCleanedByUninstallAndDeviceDeletion": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具语言假设错误",
+      "detail": "原30秒首界面等待英文Add books失败；实际第一份原生树已正常显示中文书库。无业务输入发送，按实际中文接续首次添加，不重启或扩大原截止。"
+    },
+    {
+      "classification": "量具驱动API版本",
+      "detail": "旧/wda/tap/0返回404 unknown command，未发送触摸；读取既有驱动路由确认/wda/tap后仅接续首次有效触摸。原404留存。"
+    },
+    {
+      "classification": "附加原生滚动后首点击未响应，根因未定",
+      "detail": "首导入按钮回执y460，后稳定y436；未记录原pointer/handler，不能确认惯性或产品根因。稳定几何的新观测组记录Down/Up/原始命中、importing=true及五秒内Picker，临时观察器移除后继续真实字体交接，不覆盖旧失败。"
+    }
+  ],
+  "CItemsRemainUnchecked": 9,
+  "productCodeChanges": false,
+  "documentationAssessment": "补已授权验收/backlog/roadmap/lessons；Android和iOS模拟器的这两份OTF/显式备用范围现均有证据，真机与其他C范围继续保留。既有WDA/Files/字体量具足够，无需新增或修改技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/full-product-inputs.json",
+      "sha256": "54375dadd24aa3f29e2042e80435704e6b13db5ac9cf8c51afb1be6e19c78479"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/app-manifest.json",
+      "sha256": "7375172c98a532ca0111b6bd0cfcd6ff9e48679ef1b28ef88127102e55d9225f"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/initial-readiness-retained-failure.json",
+      "sha256": "b04ad0c972c929b1aec000e48378d1a0939eb03c0b90d19465ab996279281b1b"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/22-legacy-tap-endpoint-failure.json",
+      "sha256": "6e1945aa2dda73c3f979e17915d2125ae98660aa0fb2de48892a220e5ca76d96"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/files-fixture-location.json",
+      "sha256": "be23b855ba0fed65278b5269c6134400f20f1f86ed2c11921fe4908e3aecf5bf"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/34-import-handler-before.json",
+      "sha256": "d77f629b987607ddfe9d6abbd332f6e21b18a816a147144ea032250ba31c1fef"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/36-observed-stable-import-input.json",
+      "sha256": "f3409b3813eee49d3af755066e89356684d5abab8f46e8c75d96b78ca42363a9"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/37-import-handler-after.json",
+      "sha256": "5a2724a7427faa7befc3fbbb03593cca9cff015ab1931d494ef0b9fd54d449b4"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/39-import-pointer-events.json",
+      "sha256": "86b49877d924d8202e99ce0b8becb30bded4e54602b93278e0c995169fe0454b"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/40-observed-click-contract.json",
+      "sha256": "2bb94723acdc88bd42bece24ba0698186425b57cb3b811c64e08b7e18e5adf5d"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/41-pointer-hook-removed.json",
+      "sha256": "f80ca135eb7d09bbec58255177418cf75b13a48c58739bdc030272aaa3d168c8"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/43-select-main-input.json",
+      "sha256": "58894950ec2661eaa1e1e1157912143e9c563c864509a4f1933c174b13978562"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/58-dual-font-selected-0.xml",
+      "sha256": "8cbc20633cd8fc61dc9e4418524d801257e67aed577e1c772d003ebff15ba651"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/65-font-store-and-sources.json",
+      "sha256": "8491b4414509165e3e29eab501318ab70850bbcf63a29cc384a9c148091a1d68"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/69-before-cold-tables.json",
+      "sha256": "ce69981d0a081cd47f86acb983d6ce6a0ce1b5b1b95e5976a00e7f08275a50a7"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/70-stopped-tables.json",
+      "sha256": "ce69981d0a081cd47f86acb983d6ce6a0ce1b5b1b95e5976a00e7f08275a50a7"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/72-cold-library-tables.json",
+      "sha256": "ce69981d0a081cd47f86acb983d6ce6a0ce1b5b1b95e5976a00e7f08275a50a7"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/78-cold-contract.json",
+      "sha256": "fc2e39c738412d5323a290f1140c766dc39efe83c933d84d171dadd611efb38a"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/79-cold-visual-contract.json",
+      "sha256": "5878cd4bc6c94fe02a9951da516150615f356f8fb2ecffbd6df1f823f2a5c5ca"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/48-system-fallback-body-preview.webp",
+      "sha256": "efc22c5af34369f4a902c8e83321ad67063dd12c29ea12d50ebc36a4bf5421c8"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/62-custom-fallback-body-preview.webp",
+      "sha256": "c0f6f594625e0d802cb1dd6be3701ff85c2e98acfcd1c0c8045c741aacd634c2"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/75-cold-custom-font-body-preview.webp",
+      "sha256": "71ec813a00273b038aea074c9fc309230d107baf7285d0952807933af400247c"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/96-ui-cleanup-contract.json",
+      "sha256": "425c724b3492f448d2b46bc9e1a2026d3fe9ee9d2567220f4de973126c1a3c92"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/97-final-artifact-qualification.json",
+      "sha256": "522afb03ec7f819f1c9cca15f6b2bcc3120a7762c9704e5537d51d0b029957b9"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/100-driver-stop-request.json",
+      "sha256": "e6ba61db8ded3f2b614ff64da4e13a1128a3105e900101d23edd7bf182c210c3"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/driver-exit.json",
+      "sha256": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/104-final-cleanup.json",
+      "sha256": "d49bc107a20327e84ae43f6ce4feeb58228af2e6f3f58ea6990ee8ac031ba967"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/observe_import_click.py",
+      "sha256": "efd993740aa0a15278f2b32e3adcad463b42ba9c899198016c820b1d32436283"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/font_helpers.py",
+      "sha256": "c24904d2b3538aab4d7389e943d57e11530278d7dca2e8389034b7652952ba9d"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/cold_verify.py",
+      "sha256": "5efe6de35123556950849be70bcb105e46b24f4a505f5c3709f19bd1f384c43e"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/cleanup_ui.py",
+      "sha256": "a51f7642e7ffc744c42499c56bfca2f9e9d8ee44c131613ba4c4804ee8980b53"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-simulator-20261205/finish.py",
+      "sha256": "20976c0850064d1b0ad174972a0296ab4ca3aa2d32cdb35665bb0538a7d4f9f1"
+    }
+  ]
+}

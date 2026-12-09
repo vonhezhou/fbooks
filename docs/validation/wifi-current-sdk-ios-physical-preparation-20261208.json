@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-08",
+  "status": "current_signed_iphone_LAN_package_and_native_driver_requalified_waiting_unlock_not_installed",
+  "rawEvidenceRoot": "/private/tmp/fbooks-wifi-current-sdk-ios-physical-20261208",
+  "notLANAcceptance": true,
+  "previousGoalTurnClassification": "progress_current_android_physical_frame_P95_and_wifi_cellular_roundtrip_passed_and_cleaned",
+  "prepared": {
+    "date": "2026-12-08",
+    "bundle": "com.github.vonhezhou.fbooks.comicCurrentFrames20261208",
+    "app": "/private/tmp/fbooks-comic-current-sdk-frames-ios-20261208/FbooksCurrentFrames.app",
+    "signedFilesExact": 164,
+    "signedManifestSHA256": "701e40248375e42a9ff29c065499a048844ee84d6a7b844a72882baccd6370b6",
+    "coreAndDeclaredShaderInputsExact": 519,
+    "codesignVerifyStrictDeepPassed": true,
+    "reuseQualifiedCurrentProfileNoRebuild": true,
+    "formalMainObserverDormantForLAN": true,
+    "rootProductChanges": false,
+    "ports": [
+      18410,
+      18411
+    ],
+    "driverSourceExists": true,
+    "notInstalledOrDriverStarted": true,
+    "deviceCurrentlyPasscodeRequired": true,
+    "target": "iPhone12 only; XR excluded",
+    "verificationPlan": {
+      "logic": "无产品改动，复用当前分析/5526及Android23生命周期规则；不重跑HTTP业务分支矩阵。",
+      "physical": "现有旧5秒直连超时保留；解锁后在同一当前正式main独立Profile，经实际原生传书入口选择en0并开启，Mac真实直连页面200/错码401/原创小TXT202与自动入库、冷恢复；旧等待和失败不覆盖。",
+      "notVerified": "当前锁屏未安装/驱动/HTTP请求，不称LAN恢复；不测AP隔离、不修改网络或VPN、不触碰原私有书库。"
+    }
+  },
+  "readOnlyDeviceQualification": {
+    "device": "iPhone 12",
+    "udid": "00008101-000110183612001E",
+    "lockStateJSON": "/private/tmp/fbooks-iphone-lan-resume-lockstate-20261208.json",
+    "lockStateSHA256": "b4f01f4dab9772b98650a4f4eae5fba38393dd558e17ffe4f3e4b13116911db3",
+    "passcodeRequired": true,
+    "unlockedSinceBoot": true,
+    "noXRQueryOrInput": true
+  },
+  "historicalFailurePreserved": {
+    "report": "docs/validation/wifi-direct-lan-ios-physical-20261204.json",
+    "status": "formal_start_stop_passed_direct_LAN_connect_timeout_before_HTTP",
+    "originalConnectTimeoutSeconds": 5,
+    "noFailureRequestReplayedThisTurn": true
+  },
+  "executionBoundary": {
+    "existingIndependentPackageAuthorizationContinues": true,
+    "newUnlockQuestionSentOnlyAfterConcretePreparationReady": true,
+    "driverNotStarted": true,
+    "notInstalled": true,
+    "noBusinessNetworkRequest": true,
+    "noDeviceSettingsOrInputSent": true,
+    "WDAUSBOnlyForNativeControlNotBusinessHTTP": true,
+    "businessLANMustBeDirectNoProxy": true
+  },
+  "retainedPreparationFailure": {
+    "classification": "temporary artifact path assumption",
+    "wrongPath": "project/build/ios/iphoneos/Runner.app",
+    "actualInstalledSignedCopy": "FbooksCurrentFrames.app",
+    "confirmedBy": "original sign-package.py and install.py",
+    "firstGuardFailedBeforeAnyDeviceInputInstallDriverOrNetworkRequest": true,
+    "unsignedBuildOutputDifferenceNotAnInstalledArtifactMutation": true,
+    "noRebuildOrResign": true
+  },
+  "CIncompleteCount": 7,
+  "noProductCodeChange": true,
+  "noCommitOrPush": true,
+  "documentationAndSkillReview": "本轮只核现有签名包/当前源码与原生驱动，未重新构建或重测通过场景；同步旧LAN缺口的具体接续条件。已有量具和经验足够，无需新增技能。",
+  "evidence": [
+    {
+      "path": "00-current-app-manifest-difference.json",
+      "sha256": "50a226e08b3f2a98ea3729621240658ec7b578b09a9d421a7fbbc774eb8dc8aa"
+    },
+    {
+      "path": "00-initial-prepare-rejected.py",
+      "sha256": "4eb6cb5d7c55b6674189e9f747aae95a52bbc43fd50ce5586d8e913b65a3a2eb"
+    },
+    {
+      "path": "00-preparation-path-correction.json",
+      "sha256": "d4d227107efd6e4f8ff0858b413c991fd468ef956551008e55d65eee09f74b09"
+    },
+    {
+      "path": "01-prepared-current-lan.json",
+      "sha256": "d89902643f9183d35415dfe7a4bf4bf2b2eea83c260d5548bbbfbe8e2f9625ff"
+    },
+    {
+      "path": "02-signature-verify.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "08-driver.xctestrun",
+      "sha256": "9685f0fc3feeee2bcef793a8c87f5c42ab1cb12e2966d8a16b30ca74c22e0082"
+    },
+    {
+      "path": "continue-prepare.py",
+      "sha256": "85b34d36d6daf885a6434c1c5802ae922328adfaefc7ab1c0805891d38ea118f"
+    },
+    {
+      "path": "native.py",
+      "sha256": "04b26b99f1551fa7b7651456fb544f6a8c1b72e6cf561682ed81335f34095c67"
+    },
+    {
+      "path": "start-driver.py",
+      "sha256": "d8ea7192400cf4773e5d6f815657e14aaced76f8efeb7ecda9fcc4058418cb35"
+    },
+    {
+      "path": "state.py",
+      "sha256": "413dfe17f8562886c0f68d93fae32fd9fe9203ffb574a56e0edd1c2cd32b174e"
+    },
+    {
+      "path": "ui.py",
+      "sha256": "0dd132b4187448ecb50b87f587ee8ff9d609a457365f1c3f36d1ea3463425c29"
+    },
+    {
+      "path": "usb.py",
+      "sha256": "55e6f20518dba699b095bb15080d8a4a933c3d51d862c5a0ed621f50ea7f49de"
+    },
+    {
+      "path": "wda.py",
+      "sha256": "40f57f4d29c2508def12365378f65a3bdfad85072f4395337a8dcd068f0b9fa7"
+    }
+  ],
+  "laterPhysicalFollowup": {
+    "path": "docs/validation/wifi-current-sdk-ios-physical-20261208.json",
+    "liveUnlockObservedOnGoalResume": true,
+    "samePreparedPackageInstalledAndPassedCurrentSameSubnetLAN": true,
+    "originalPreparationScopePreserved": true
+  }
+}

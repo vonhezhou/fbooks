@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-08",
+  "status": "user_supplied_local_CBZ_integrity_and_sample_geometry_qualified_not_product_runtime_acceptance",
+  "fileName": "第01卷.cbz",
+  "bytes": 5954290,
+  "SHA256": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+  "imageCount": 23,
+  "imageFormats": {
+    ".webp": 23
+  },
+  "allEntryCRCVerified": true,
+  "encryptedEntries": 0,
+  "unsafeArchivePaths": 0,
+  "samplePixels": [
+    [
+      1292,
+      993
+    ],
+    [
+      994,
+      1528
+    ],
+    [
+      1292,
+      993
+    ],
+    [
+      1292,
+      993
+    ]
+  ],
+  "sampleCoverVisuallyReviewed": true,
+  "appImportOrReadingExecuted": false,
+  "originalFileUnchanged": true,
+  "allowedEvidenceScope": [
+    "本地真实漫画的导入/图片呈现、横竖布局、缩放、翻页和续读样本。"
+  ],
+  "doesNotProve": [
+    "Mansou远程社区源搜索/详情/章节接口恢复可用。",
+    "远程漫画跨章联动。",
+    "真实平板、物理翻页器、声音和AP隔离专项。"
+  ],
+  "dependencyClarification": {
+    "physicalTablet": "仅真实平板尺寸、系统行为与双窗专项；不作为普通CBZ阅读前置。",
+    "physicalPageTurner": "仅真实外设按键/焦点/翻页链路；不阻塞触摸或鼠标阅读。",
+    "audibleListening": "仅声音内容和跳章听辨；媒体状态/静音样本不等于可听结果。",
+    "controlledAP": "仅AP隔离/切换网络等无线边界；不阻塞本地阅读。"
+  },
+  "notEntireChecklistCompletion": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-user-cbz-qualification-20261208",
+  "rawQualificationSHA256": "7fe0de39918eb42db2d7f458df6a2f4297de6b3232f99257fa4ac6ae1d8c892c",
+  "imageUploadSelection": "sips JPEG副本385626/388006字节均比原WebP267590/380194字节更大；封面选原1292×993 WebP核看，原件保留。",
+  "documentationAndSkillReview": {
+    "lessonUpdated": "tasks/lessons.md",
+    "newSkillNeeded": false,
+    "reason": "现有归档完整性和图片检查能力足够；修正将专项依赖泛化为整个项目阻塞的表达。"
+  },
+  "runtimeFollowup": {
+    "path": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+    "sha256": "2ad86188a20e083ce8e4c7e4330ae23055bdb6c64df088b85996e7b12715c3fd",
+    "recordedStatus": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed"
+  }
+}

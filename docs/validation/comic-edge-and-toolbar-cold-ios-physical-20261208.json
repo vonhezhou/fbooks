@@ -1,0 +1,984 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_iphone_left_screen_edge_cancel_commit_and_cold_locator_passed_prior_toolbar_overlap_not_reproduced_in_three_long_input_diagnostics",
+  "notEntireChecklistCompletion": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-comic-geometry-cold-ios-20261208",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "bundle": "com.github.vonhezhou.fbooks.comicGeometry20261208",
+    "PIDs": [
+      9984,
+      9990,
+      9996
+    ],
+    "excluded": "XR、模拟器与用户原应用未操作"
+  },
+  "verificationPlan": {
+    "logic": "无产品改动，不新增镜像测试或重复5522基线；独立离线核90完整locator、源ZIP CRC/revision、实际触摸与12几何目标",
+    "realContract": "正式Files原创CBZ导入、RTL双页设置、30Mesh→正式关闭→冷库→30Shader→关闭，以及30输入期间零原生树/几何查询的旧观察器组；物理左屏幕边缘取消/完整返回和新PID冷续读",
+    "notClaimed": "不增加新P95结论、不代替Android边缘/真实平板/双书屏幕边缘/人工手感或长期热负载"
+  },
+  "artifactReuse": {
+    "signedApp": "/private/tmp/fbooks-comic-geometry-ios-20261208/FbooksComicGeometry.app",
+    "manifestSHA256": "f12438c281a113a1e7af9b3173ff8885f9b6f8eb700427bd9dda7a4c7828ac9d",
+    "signedAppAllFilesExact": true,
+    "freshBuildRequired": false,
+    "purpose": "原冷续读/双renderer长输入条件下几何诊断，不采集帧P95"
+  },
+  "sourceAndResources": {
+    "sourceInputCount": 1426,
+    "allSourceHashesExact": true,
+    "portsConnectEx": {
+      "18278": 61,
+      "18279": 61
+    },
+    "ownedProcessesAbsent": [
+      67956,
+      67957,
+      67955,
+      67968
+    ],
+    "noXCTestSuitePassClaim": true
+  },
+  "controlledScene": {
+    "viewSize": [
+      844,
+      390
+    ],
+    "direction": "rightToLeft",
+    "doublePage": true,
+    "mode": "paperCurl",
+    "fixtureSHA256": "8ac42b56802dfa9d07b880ff3585889aee68f670da0daa06a6887fd6744253c1",
+    "pagesAlternatingZeroBased": [
+      1,
+      3
+    ],
+    "moveMs": 350,
+    "settleMs": 450,
+    "positionDeadlineSeconds": 4,
+    "groupDeadlineSeconds": 148,
+    "noScreenshotsInsideTouchLoops": true
+  },
+  "toolbarDiagnostics": {
+    "groups": {
+      "mesh": {
+        "pid": 9984,
+        "positions": 30,
+        "fullLocatorTypeRevisionAndZIPFingerprintExact": true,
+        "newDownUpPairs": 30,
+        "actualDownUpDurationUs": [
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          349703,
+          350000,
+          350000,
+          350000,
+          350000,
+          349632,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          349719,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000
+        ]
+      },
+      "shader": {
+        "pid": 9990,
+        "positions": 30,
+        "fullLocatorTypeRevisionAndZIPFingerprintExact": true,
+        "newDownUpPairs": 30,
+        "actualDownUpDurationUs": [
+          350000,
+          349692,
+          350000,
+          350000,
+          350000,
+          350000,
+          349203,
+          349222,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          349367,
+          349153,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000
+        ]
+      },
+      "sparse": {
+        "pid": 9990,
+        "positions": 30,
+        "fullLocatorTypeRevisionAndZIPFingerprintExact": true,
+        "newDownUpPairs": 30,
+        "actualDownUpDurationUs": [
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          349667,
+          350000,
+          349513,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          350000,
+          349047,
+          350000,
+          349520
+        ]
+      }
+    },
+    "geometry": {
+      "12-before-mesh": {
+        "samePID": 9984,
+        "targets": {
+          "关闭": {
+            "native": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          },
+          "书签": {
+            "native": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          }
+        },
+        "nativeRenderExact": true,
+        "viewSize": [
+          844.0,
+          390.0
+        ]
+      },
+      "mesh-after30": {
+        "samePID": 9984,
+        "targets": {
+          "关闭": {
+            "native": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          },
+          "书签": {
+            "native": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          }
+        },
+        "nativeRenderExact": true,
+        "viewSize": [
+          844.0,
+          390.0
+        ]
+      },
+      "15-before-shader": {
+        "samePID": 9990,
+        "targets": {
+          "关闭": {
+            "native": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          },
+          "书签": {
+            "native": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          }
+        },
+        "nativeRenderExact": true,
+        "viewSize": [
+          844.0,
+          390.0
+        ]
+      },
+      "shader-after30": {
+        "samePID": 9990,
+        "targets": {
+          "关闭": {
+            "native": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          },
+          "书签": {
+            "native": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          }
+        },
+        "nativeRenderExact": true,
+        "viewSize": [
+          844.0,
+          390.0
+        ]
+      },
+      "16b-after-sparse": {
+        "samePID": 9990,
+        "targets": {
+          "关闭": {
+            "native": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          },
+          "书签": {
+            "native": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          }
+        },
+        "nativeRenderExact": true,
+        "viewSize": [
+          844.0,
+          390.0
+        ]
+      },
+      "21-edge-cold": {
+        "samePID": 9996,
+        "targets": {
+          "关闭": {
+            "native": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              59.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          },
+          "书签": {
+            "native": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "semantics": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ],
+            "render": [
+              107.0,
+              8.0,
+              48.0,
+              48.0
+            ]
+          }
+        },
+        "nativeRenderExact": true,
+        "viewSize": [
+          844.0,
+          390.0
+        ]
+      }
+    },
+    "nativeClosePointers": {
+      "mesh-close": {
+        "events": [
+          {
+            "type": "PointerDownEvent",
+            "x": 83.0,
+            "y": 32.0,
+            "sourceUs": 375015264406
+          },
+          {
+            "type": "PointerUpEvent",
+            "x": 83.0,
+            "y": 32.00000000000002,
+            "sourceUs": 375015322740
+          }
+        ],
+        "actualDownUpDurationUs": 58334
+      },
+      "shader-close": {
+        "events": [
+          {
+            "type": "PointerDownEvent",
+            "x": 83.0,
+            "y": 32.0,
+            "sourceUs": 375116753405
+          },
+          {
+            "type": "PointerUpEvent",
+            "x": 83.0,
+            "y": 32.00000000000002,
+            "sourceUs": 375116811738
+          }
+        ],
+        "actualDownUpDurationUs": 58333
+      },
+      "sparse-close": {
+        "events": [
+          {
+            "type": "PointerDownEvent",
+            "x": 83.0,
+            "y": 32.0,
+            "sourceUs": 375327570202
+          },
+          {
+            "type": "PointerUpEvent",
+            "x": 83.0,
+            "y": 32.00000000000002,
+            "sourceUs": 375327628535
+          }
+        ],
+        "actualDownUpDurationUs": 58333
+      },
+      "21-edge-cold-close": {
+        "events": [
+          {
+            "type": "PointerDownEvent",
+            "x": 83.0,
+            "y": 32.0,
+            "sourceUs": 375460215412
+          },
+          {
+            "type": "PointerUpEvent",
+            "x": 83.0,
+            "y": 32.00000000000002,
+            "sourceUs": 375460273745
+          }
+        ],
+        "actualDownUpDurationUs": 58333
+      }
+    },
+    "nativeSourceQueryDifference": "前两组每步读原生树；第三组循环内0次source/geometry查询，沿旧帧观察器start/stop，同组30down/30up/0cancel/无错误；只保留原始stop，不升级新P95验收",
+    "oldFailure": "旧PID9944原生关闭x106/书签x107而实际关闭中心83仍未定因。新组全为关闭x59/书签x107，不能否认旧失败或宣称修复。",
+    "precedingReports": [
+      "docs/validation/comic-landscape-frame-p95-ios-physical-20261208.json",
+      "docs/validation/comic-toolbar-geometry-ios-physical-diagnostic-20261208.json"
+    ]
+  },
+  "coldBeforeShader": {
+    "oldPID": 9984,
+    "newPID": 9990,
+    "all12TablesPreferencesManagedExact": true
+  },
+  "leftPhysicalScreenEdge": {
+    "cancel": {
+      "actionInFlightAtMidRead": true,
+      "originalToolbarRenderRect": [
+        59.0,
+        8.0,
+        48.0,
+        48.0
+      ],
+      "midToolbarRenderRect": [
+        293.6666666666672,
+        8.0,
+        48.0,
+        48.0
+      ],
+      "finalToolbarRenderRect": [
+        59.0,
+        8.0,
+        48.0,
+        48.0
+      ],
+      "fullLocatorPreserved": true,
+      "pointerEvents": [
+        {
+          "type": "PointerDownEvent",
+          "x": 1.0,
+          "y": 100.0,
+          "sourceUs": 375389114672
+        },
+        {
+          "type": "PointerUpEvent",
+          "x": 1.0,
+          "y": 100.00000000000001,
+          "sourceUs": 375391514672
+        }
+      ],
+      "notchAvoidance": "left physical screen x1/y100 avoids landscape notch at central left edge",
+      "actualDownUpDurationUs": 2400000
+    },
+    "commit": {
+      "returnedToFormalLibrary": true,
+      "samePID": true,
+      "pointerEvents": [
+        {
+          "type": "PointerDownEvent",
+          "x": 1.0,
+          "y": 100.0,
+          "sourceUs": 375392606561
+        },
+        {
+          "type": "PointerUpEvent",
+          "x": 750.0,
+          "y": 100.00000000000001,
+          "sourceUs": 375393156561
+        }
+      ],
+      "actualDownUpDurationUs": 550000
+    },
+    "evidenceInterpretation": "x1/y100为物理左屏幕边缘且避开横屏中央刘海；取消请求未结束时实际工具栏由x59移到293.6666666666672，返回后精确x59且完整locator保持；完整边缘手势后阅读路由移除、正式书库可用。不是BACK按键或窗格内部边界。",
+    "coldRestore": {
+      "oldPID": 9990,
+      "newPID": 9996,
+      "all12TablesPreferencesManagedExact": true,
+      "formalResumeFullLocatorExact": true,
+      "locator": {
+        "type": "comic-fingerprint",
+        "value": {
+          "page": 1,
+          "chapter": null,
+          "revision": "46ca36de717459fce6efa86da31b7f010c1f58b251a958864be7c9a9292232c1",
+          "fingerprint": "zip-crc32-v1:2488345289:98216"
+        }
+      },
+      "RTLDoublePageShaderPreserved": true
+    },
+    "routeSettleDeadlineSeconds": 4,
+    "limits": "仅左边缘/横屏RTL双页Shader/iPhone12；不外推其他边缘、布局、Android或真实平板。"
+  },
+  "preservedFailures": [
+    {
+      "case": "默认PATH没有adb",
+      "classification": "环境",
+      "resolution": "使用已安装Android SDK绝对路径只读核设备，未发送输入"
+    },
+    {
+      "case": "Files浏览回到位置根，直接等待自有目录8秒失败",
+      "classification": "量具导航前置",
+      "resolution": "保留原树/截止；首次进入实际“我的iPhone”，再首次选择夹具，不重开选择器"
+    },
+    {
+      "case": "第三组末尾归档文件名重复",
+      "classification": "量具",
+      "resolution": "90输入中第三组30与旧观察器stop已成功；防覆盖断言在只读getVM归档时失败，后保留同进程Dart/native/OS。新stage接续首次关闭，未重放翻页或工具栏开关。",
+      "evidence": "16b-archive-collision-qualification.json"
+    }
+  ],
+  "cleanup": {
+    "formallyRemovedOnlyOneOwnedBook": true,
+    "tableCounts": {
+      "stored_audio_tracks": 0,
+      "stored_backup_restores": 0,
+      "stored_book_collections": 0,
+      "stored_collection_publications": 0,
+      "stored_library_sources": 1,
+      "stored_publication_assets": 0,
+      "stored_publications": 0,
+      "stored_reading_annotations": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_sessions": 0,
+      "stored_reading_statistics_states": 0
+    },
+    "managedEmpty": true,
+    "orientationRestored": "PORTRAIT"
+  },
+  "resourceTerminalSessions": {
+    "driver": 241,
+    "wdaUSB": 143,
+    "vmUSB": 143,
+    "XCTestSuitePassClaimed": false,
+    "originalInterfaceAppRecordsExact": 3
+  },
+  "androidCurrent": {
+    "fields": {
+      "showing": [
+        "true"
+      ],
+      "mIsShowing": [
+        "true"
+      ],
+      "mInputRestricted": [
+        "true"
+      ],
+      "screenState": [
+        "SCREEN_STATE_OFF"
+      ],
+      "mScreenOn": [
+        "false"
+      ]
+    },
+    "stillLocked": true,
+    "inputSent": false,
+    "pendingUnlockQuestionNotRepeated": true
+  },
+  "baselineReuse": {
+    "report": "docs/validation/reader-assistance-formal-upstream-ios-physical-20261208.json",
+    "flutterAnalyzePassed": true,
+    "flutterTestsPassed": 5522,
+    "toolchainBoundaryTestsPassed": 7,
+    "reason": "复用上一轮已分析构建且全字节精确的签名几何包，本轮无产品或量具Dart/宿主变更。"
+  },
+  "images": {
+    "newUploads": 0,
+    "localFailureScreenshotPreserved": "sparse-failure-os-original.png",
+    "reason": "三层结构化数据足以核几何，未提交图片到模型。"
+  },
+  "remaining": [
+    "旧关闭/书签几何根因未定；三组新对照未复现不等于已修复",
+    "Android物理边缘仍需实际解锁；真实平板、社区漫画、物理输入/听辨与真实无线专项按原清单保留",
+    "本轮受控局部完成，C仍7项未完成"
+  ],
+  "documentationAndSkillReview": "现有清单/路线图/审计同步；经验补观测查询差异、原始事件和归档唯一stage。既有工具可复用，不新增技能。",
+  "evidence": [
+    {
+      "path": "01-artifact.json",
+      "sha256": "bd8d9690c0e7c9b908bfb98e82459d758b9784a63af6abc7152365a4578821c7"
+    },
+    {
+      "path": "02-lock.json",
+      "sha256": "59dd6dd9c7d04d7b599b2754089947d1bd4b4ed1c90f7be696935e1b6c93331b"
+    },
+    {
+      "path": "03-apps-before.json",
+      "sha256": "cb766bda676663eed8149ca7fa076372432b14d18dc2ba19abfe58fa3f4b7319"
+    },
+    {
+      "path": "04-install.json",
+      "sha256": "67ea39070b222b450f25e889214aaaac8cddb4a8784fce50282853f3a48c4e4d"
+    },
+    {
+      "path": "05-fixtures.json",
+      "sha256": "dda22318938a2028bc7b7e3fe57106a3ac13f81bf000f1b15f67f3b0167f7b66"
+    },
+    {
+      "path": "10b-picker-qualification.json",
+      "sha256": "d49e69bbfcd6c6520dfe110bc9ba560c4353de978e269dcb2431d305664178ac"
+    },
+    {
+      "path": "14-cold-assertions.json",
+      "sha256": "193adc771de03ef16e058d48a1ba8dcdee17796b7afea00e0df1f956998ddb22"
+    },
+    {
+      "path": "16-original-observer-start.json",
+      "sha256": "968e9f5685f0333b0d874cb65b04079bfebf641265b0d1d30b2e2e8fdad211ef"
+    },
+    {
+      "path": "16-original-observer-stop.json",
+      "sha256": "a157353d834d4d9d7d510819e30cf82b9fc7c58d1c5ce9233ab20cf1c4160fb3"
+    },
+    {
+      "path": "16-sparse-qualification.json",
+      "sha256": "e413c468a37831f314ff2ba95d1ba6a6bbcb388669d19a2dc612d8a36bc77b43"
+    },
+    {
+      "path": "16b-archive-collision-qualification.json",
+      "sha256": "1542c92aad15f6237a30cdffa7e6aeed0db43ab44c51fc1d0c2b1fccfcd9c57d"
+    },
+    {
+      "path": "sparse-failure.json",
+      "sha256": "b7f5a799b547518bb17fb552b1042e40ee6cb446d2093baff660e80d18a6e75e"
+    },
+    {
+      "path": "sparse-failure-geometry.json",
+      "sha256": "1601c88e73dbb65b21296f5786c8545ea1c40431d8739f337a555441030c0cb2"
+    },
+    {
+      "path": "sparse-failure-native-nodes.json",
+      "sha256": "d795c3f42e9f67385ffc7fc2716cb30c45de676a29022d4c226010936f522fa0"
+    },
+    {
+      "path": "17-dense-independent-verification.json",
+      "sha256": "11d5342b892b1be55616bb8f2138eb8f0fbd84cb5142324a60c7bbdbc6494dfe"
+    },
+    {
+      "path": "18-edge-cancel-request.json",
+      "sha256": "c77c053e4ed58d17f3fd547631a4fdaea9e193b6886934f282fa48e414ddfbad"
+    },
+    {
+      "path": "18-edge-cancel-response.json",
+      "sha256": "719008ff7641dd569ad184ad0e4f683a725fada2a744090b3a592ce6eefb5163"
+    },
+    {
+      "path": "18-edge-initial-geometry.json",
+      "sha256": "48844dbaa77c4e4c9fa9aa77938c36fdaad1bd5f574a6007012e6ca655a562d2"
+    },
+    {
+      "path": "18-edge-held-geometry.json",
+      "sha256": "88c571fec96544c99cb0ee6c4e7730dfa9b050fdc5ae63b2ebda7ba404c4efaa"
+    },
+    {
+      "path": "18-edge-cancel-observation.json",
+      "sha256": "d8ba093f4b696c17f4636f7ae7a04976a13d5b4a2b197a91b6ae5d7ddca2895c"
+    },
+    {
+      "path": "19-edge-commit-request.json",
+      "sha256": "d531427d3da8ae8eb8dcb31439c934b74c29aabfa3e38b0a80668c7271e0d4cd"
+    },
+    {
+      "path": "19-edge-commit-response.json",
+      "sha256": "719008ff7641dd569ad184ad0e4f683a725fada2a744090b3a592ce6eefb5163"
+    },
+    {
+      "path": "19-edge-commit-observation.json",
+      "sha256": "e35f347565a8b0a62dc1737dc5666cc7c7b3ac4c55299a4d50e5663651100ded"
+    },
+    {
+      "path": "21-edge-cold-assertions.json",
+      "sha256": "facbfacecd96f88c480cc437e4a07be52dd36e711ebd1d7000bbbb25625b49d8"
+    },
+    {
+      "path": "22-restored-orientation.json",
+      "sha256": "b2bdcb1156bf3b6454e3c453d2121bde3aa296427feaeccdbb781a39ab30c81b"
+    },
+    {
+      "path": "23-cleanup-assertions.json",
+      "sha256": "719a43bb52a47be11e51c8ea2b3a4297873c8f922b2dd7c1424680505a3742a3"
+    },
+    {
+      "path": "25-uninstall-own.json",
+      "sha256": "0d3ff18f910147ad68aa82f8a6a69db767633deb4fd7ba2867041a6f29fb7aee"
+    },
+    {
+      "path": "25-uninstall-driver.json",
+      "sha256": "a181baede43f06045c2cb84e1d257d64718a3b1b845a1872a8df7e56f7337121"
+    },
+    {
+      "path": "26-apps-after.json",
+      "sha256": "53b9139297441edd2d2d7a74d122261f1d8f9d0029fe4be244c53f3821c07005"
+    },
+    {
+      "path": "27-final-resource-source.json",
+      "sha256": "23536fba72fb4af3f09bf0eb0ebfe3f1406136d486ef55467e09267895571b69"
+    },
+    {
+      "path": "27-android-current-fields.json",
+      "sha256": "da7e1fd51957cd096e8bda6cba45b1732ac68fe203eea0c521996d380c2bb5a6"
+    },
+    {
+      "path": "28-independent-verification.json",
+      "sha256": "8feb2c061921df6abd31adf9d82f538abcfa6daea4053114e2601f8c3b3481c2"
+    },
+    {
+      "path": "setup.py",
+      "sha256": "5e232110d849df4b79a8c016399b18c38a8a8ae0fc46d2877d067a30665316eb"
+    },
+    {
+      "path": "scenes.py",
+      "sha256": "65c84b6ad0ae1dfb2bf107c065f285018baaffa974252c166ea4adc7b129f78c"
+    },
+    {
+      "path": "mesh.py",
+      "sha256": "5e7832a7cb6a7a470945aff067400545c9c04d2f07cbbea1c6487a36650bba45"
+    },
+    {
+      "path": "cold-shader.py",
+      "sha256": "2cb98acf867401b22136d835486dbefca8dff5b500ac3f84c7c2042cb1096fe4"
+    },
+    {
+      "path": "sparse.py",
+      "sha256": "7329427b49a1b920028c685d0dd60187b8e2d78f65211a7d570bd3c15cab1a96"
+    },
+    {
+      "path": "edge.py",
+      "sha256": "351aa190f1511074d3fc75d89ac9b7a148ff2cb1720a56f8b313fc0756ffff16"
+    },
+    {
+      "path": "edge-cold-cleanup.py",
+      "sha256": "5d05ea3113b4f04ed01c1947a6cd6ceb825dc85583dd6e5d1da6fde3f40823bf"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "28c7bf4687783857c0b4d246b6eea12bfa55b3cadd5dc58638016daa2443cbfe"
+    },
+    {
+      "path": "mesh-position-proofs.json",
+      "sha256": "341fec2f94e3cf8717a5c93a359aac154723fb1d69a7d04bcfb4a8fdf857be67"
+    },
+    {
+      "path": "mesh-close-actual-pointer.json",
+      "sha256": "85cd932e618e1767fa8fa878da8f3ae9c1fb356b64e24cf19db6fc10c5fc6574"
+    },
+    {
+      "path": "shader-position-proofs.json",
+      "sha256": "b2bffd006e026508a2b85b628873492ceb257de5edd43881a47007069846324a"
+    },
+    {
+      "path": "shader-close-actual-pointer.json",
+      "sha256": "856b65924d7d37cde791b674ec3990625eb3d50319ecf9d173e2b4eb760c1828"
+    },
+    {
+      "path": "sparse-position-proofs.json",
+      "sha256": "801c9c0f60132b4fc1f0263151d83d440732dc98ba15730dd9e73a85ebe166f5"
+    },
+    {
+      "path": "sparse-close-actual-pointer.json",
+      "sha256": "1b9ebc52cb662164714047d159b5a8171e120d9270d5cdc02c93589b78891a33"
+    },
+    {
+      "path": "12-before-mesh-comparison.json",
+      "sha256": "d331acadee26463e193b95b7c837f30542e370df9119ae7bc9414a847a64911e"
+    },
+    {
+      "path": "12-before-mesh-geometry.json",
+      "sha256": "fd9c447ac633486efe7f6eaed057998f1de5acad43c598c76ddcb6bcd655c909"
+    },
+    {
+      "path": "12-before-mesh-native-nodes.json",
+      "sha256": "1710c90a54dd5a7712226afe6cd60a55bd19c7e216f4952d4134e8dcef6605f5"
+    },
+    {
+      "path": "mesh-after30-comparison.json",
+      "sha256": "d331acadee26463e193b95b7c837f30542e370df9119ae7bc9414a847a64911e"
+    },
+    {
+      "path": "mesh-after30-geometry.json",
+      "sha256": "2274468c508230d99000ca34c11212d4746974757d20b77a487c12c3f9095155"
+    },
+    {
+      "path": "mesh-after30-native-nodes.json",
+      "sha256": "3da06b1ba68eeba0e82e8009e3b733c38f48ba9f077a83b5aee6d5687927b680"
+    },
+    {
+      "path": "15-before-shader-comparison.json",
+      "sha256": "d8b9c8b9733cefac291b12b985fed8e613df0c30dc9ea4f2f5e13c95b24d299f"
+    },
+    {
+      "path": "15-before-shader-geometry.json",
+      "sha256": "3b3a6c6ac050d52a68ed43cf0f3ffc4db766ab2ffc15bb1cf9b820c6281bcffd"
+    },
+    {
+      "path": "15-before-shader-native-nodes.json",
+      "sha256": "3bcbd1bd431e2414c9656e297cec6418ad8019f36b39a387203fe0d68de1f282"
+    },
+    {
+      "path": "shader-after30-comparison.json",
+      "sha256": "d8b9c8b9733cefac291b12b985fed8e613df0c30dc9ea4f2f5e13c95b24d299f"
+    },
+    {
+      "path": "shader-after30-geometry.json",
+      "sha256": "ce02cac8000410f27bddeebaf97ea6403c3b12afdf70c51e04c9c86a28f0e75e"
+    },
+    {
+      "path": "shader-after30-native-nodes.json",
+      "sha256": "d05c5ca868f6cee801731b051d101913dfc142a27ba4fb02ec1f863815f96b3d"
+    },
+    {
+      "path": "16b-after-sparse-comparison.json",
+      "sha256": "d8b9c8b9733cefac291b12b985fed8e613df0c30dc9ea4f2f5e13c95b24d299f"
+    },
+    {
+      "path": "16b-after-sparse-geometry.json",
+      "sha256": "a26c10e9eaeb898eccd8e7dbf8f2d17805ade5738a73e3e608df40104f599c01"
+    },
+    {
+      "path": "16b-after-sparse-native-nodes.json",
+      "sha256": "30ef492851b92be42543e9eaa20cf90874a0a98829f34b0ca75c29936b9bd3ae"
+    },
+    {
+      "path": "21-edge-cold-comparison.json",
+      "sha256": "40d1f31573c08ffe5fac4c83b292fa2347c3f9976a5a8f7063069606a7680bd5"
+    },
+    {
+      "path": "21-edge-cold-geometry.json",
+      "sha256": "7a6c86bfa93fca883447f0f2b22b4db9e7f857b109354e0406ecfc4a7aa228ce"
+    },
+    {
+      "path": "21-edge-cold-native-nodes.json",
+      "sha256": "7ae2e867998a52757bef95ccd60028a9c5bd998267b95268ce1ae4bf7b0651cb"
+    }
+  ]
+}

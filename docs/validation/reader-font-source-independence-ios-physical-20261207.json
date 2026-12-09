@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_iphone_font_source_deletion_independence_cold_resume_and_cleanup",
+  "scope": "iPhone12/iOS27.2.1，两款已核OTTO/CFF通过真实Files导入；仅补自制TXT和两字体原件删除后，托管文件/主后备偏好/完整locator/正文冷恢复独立性。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-font-source-independence-ios-20261207",
+  "verificationPlan": {
+    "mockUnit": "无产品修改，不增加镜像测试或重复既有字体业务单测。",
+    "realContract": "新空库正式TXT/两OTF导入，仅本书Noto主/STIX后备，真实系统菜单与OS正文；归档后AFC先单文件探针再精确删除三个源文件，新PID正式续读。",
+    "notRepeated": "不重跑全量Flutter检查，未扩大为所有字体/格式/排版/设备或完整无障碍。原字体组已有字库覆盖检查，本轮复用同SHA两字体。"
+  },
+  "artifact": {
+    "reusedSignedArtifact": "/private/tmp/fbooks-ios-delayed-share-20261207/FbooksShareSender.app",
+    "all164SignedFileSHAExact": true,
+    "formalMain": true,
+    "fontProductModification": false,
+    "observerNotUsedForFonts": true
+  },
+  "sourceQualification": {
+    "recordedInputs": 1426,
+    "changedInputs": [],
+    "frozenPackageNotCurrentCombinedAcceptance": false
+  },
+  "nativeBoundary": "复用上一轮正式main独立Release与私有空收件队列；5个临时宿主/生成路径差异见原构建qualification。Flutter业务及资源未改，无Provider override；分享回调观察器本轮未使用。",
+  "importAndRendering": {
+    "managedFontsAndNames": 4,
+    "managedBookFiles": 1,
+    "nativePrimary": "正文字体\nNotoMain.otf",
+    "nativeFallback": "缺字后备字体\nSTIXFallback.otf",
+    "bookOnlyPreference": true,
+    "bodyVisual": "拉丁/希腊衬线、提非纳、中文及三个彩色emoji可见；本轮不声称逐字全字库覆盖。",
+    "hostSystemFonts": [
+      {
+        "path": "/System/Library/Fonts/Supplemental/NotoSansTifinagh-Regular.otf",
+        "sha256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+        "unchanged": true
+      },
+      {
+        "path": "/System/Library/Fonts/Supplemental/STIXGeneral.otf",
+        "sha256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "unchanged": true
+      }
+    ]
+  },
+  "sourceRemoval": {
+    "plan": {
+      "bundle": "com.github.vonhezhou.fbooks.shareDelaySender20261207",
+      "sources": {
+        "Documents/Fixtures/FONT-OTF.txt": "f7c331a6bab19e6239753a8c2b4d2c9a460d41e1dbef1fbe23f7d0d7778ed375",
+        "Documents/Fixtures/NotoMain.otf": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+        "Documents/Fixtures/STIXFallback.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7"
+      },
+      "protected": {
+        "Library/Application Support/fbooks/library/0c01547c-fcee-4f6b-82b9-ea922daa15fe.txt": "f7c331a6bab19e6239753a8c2b4d2c9a460d41e1dbef1fbe23f7d0d7778ed375",
+        "Library/Application Support/fbooks/fonts/8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052/name.json": "300892628904980207dd410331a7c5f2991192ecf6b043475c3c2920ab403203",
+        "Library/Application Support/fbooks/fonts/8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052/font.bin": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+        "Library/Application Support/fbooks/fonts/5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7/name.json": "a97b49a0025bcf172d6b9fa1bc1a8dcbdbfb646d4da60864e9ded6fbfa2d29fb",
+        "Library/Application Support/fbooks/fonts/5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7/font.bin": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "Documents/fbooks.sqlite": "b83df7f5d6e33ab19093c8c6c91d2e748ac6cf98f5fb324b4bb373523c345a37"
+      }
+    },
+    "singleFileProbeBounded": true,
+    "allThreeSourceFilesRemovedExactlyOnce": true,
+    "originalReceiptRetained": "36-source-removal-receipt.json",
+    "afterReadOnlyConfirmation": {
+      "sourceDirectoryEmptyIgnoringAFCStructuralDots": true,
+      "threeSourcesAbsent": true,
+      "allProtectedFileSHAExact": true,
+      "allPreferencesExact": true,
+      "singleFileProbeAndSiblingBoundaryConfirmed": true,
+      "noDeletionReplayed": true
+    },
+    "notProductDeleteFunction": "AFC仅用于准备源文件不存在的外部前置，不计产品删除源入口。"
+  },
+  "coldRecovery": {
+    "allTwelveTablesExact": true,
+    "allPreferencesExact": true,
+    "managedBookAndBothFontsAndNamesSHAExact": true,
+    "sourcesStillAbsent": true,
+    "coldProcess": {
+      "oldPID": 9728,
+      "newPID": 9734,
+      "oldStoppedState": 1
+    },
+    "pixelComparison": {
+      "comparedPixels": 1989000,
+      "comparison": "CoreGraphics cropped RGBA8 sRGB",
+      "crop": [
+        0,
+        330,
+        1170,
+        1700
+      ],
+      "differentPixels": 0,
+      "sourceDimensions": [
+        1170,
+        2532
+      ]
+    }
+  },
+  "coldNativeFontControlsVerified": true,
+  "retainedFailures": [
+    {
+      "case": "12 initial reader input blocked by own app wireless data alert",
+      "classification": "environment",
+      "action": "no tap sent; exact self-owned app prompt verified via alert API, chose 不允许; no global/original app permissions changed."
+    },
+    {
+      "case": "18 Noto prefix not ready in8s",
+      "classification": "measurement path assumption",
+      "action": "picker initially at own app root; retained failure and read-only confirmed path, entered Fixtures and selected first actual font, no timeout increase/reopened import."
+    },
+    {
+      "case": "25 main menu Noto row has visible OS text but empty native label in captured tree",
+      "classification": "observed native semantics gap, persistence/root cause not determined",
+      "action": "cropped OS screenshot inspected, exact empty-row rect and screen point qualified; chose Noto and verified resulting formal control."
+    },
+    {
+      "case": "36 post-delete directory [] assertion fails because AFC returns dot entries",
+      "classification": "measurement",
+      "action": "all3 removal receipts persisted; no deletion repeated. Read-only37 archive confirms actual directory empty and DB/managed/prefs exact."
+    },
+    {
+      "case": "41 old book card TXT label not found within8s",
+      "classification": "measurement dynamic label",
+      "action": "no read tap sent; read-only tree shows FONT-OTF/25%/FONT-OTF, only then sent first valid read."
+    },
+    {
+      "case": "41 compare-body invoked after unavailable screenshot",
+      "classification": "measurement process precondition",
+      "action": "local helper nil unwrap exits133; failed comparison not counted. Actual42 image exists,43 comparison succeeds with1989000 pixels zero diff; no restart or repeated import."
+    },
+    {
+      "case": "34 host glob searched fonts/*json rather than nested metadata",
+      "classification": "read-only measurement path",
+      "action": "no data changed, later recursive archive plan includes both name.json and font.bin files."
+    }
+  ],
+  "cleanup": {
+    "formal": {
+      "formalBookOverrideDisabled": true,
+      "formalBookDeleted": true,
+      "tableCounts": {
+        "stored_library_sources": 1,
+        "stored_publications": 0,
+        "stored_reading_progresses": 0,
+        "stored_reading_bookmarks": 0,
+        "stored_reading_annotations": 0,
+        "stored_publication_assets": 0,
+        "stored_book_collections": 0,
+        "stored_collection_publications": 0,
+        "stored_backup_restores": 0,
+        "stored_reading_sessions": 0,
+        "stored_reading_statistics_states": 0,
+        "stored_audio_tracks": 0
+      },
+      "managedBookFilesEmpty": true,
+      "fontResourceFilesRetainedUntilOwnedUninstall": {
+        "Library/Application Support/fbooks/fonts/8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052/name.json": "300892628904980207dd410331a7c5f2991192ecf6b043475c3c2920ab403203",
+        "Library/Application Support/fbooks/fonts/8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052/font.bin": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+        "Library/Application Support/fbooks/fonts/5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7/name.json": "a97b49a0025bcf172d6b9fa1bc1a8dcbdbfb646d4da60864e9ded6fbfa2d29fb",
+        "Library/Application Support/fbooks/fonts/5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7/font.bin": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7"
+      },
+      "sourcesAbsent": true,
+      "preferenceKeys": [
+        "flutter.comic-archive-file-name-encodings"
+      ]
+    },
+    "resources": {
+      "returnedThreeAppsMetadataExact": true,
+      "interfaceScopeNotFullDeviceInventory": true,
+      "ownedPackagesAbsent": true,
+      "ownedProcessesAbsent": true,
+      "port18278Closed": true,
+      "driverExit75IntentionalSIGINTNotSuitePass": true,
+      "usbExit143": true,
+      "originalPrivateContainerNotRead": true
+    },
+    "fontAssetsAndProbeRemovedByOwnedUninstall": true,
+    "originalPrivateLibraryByteRollbackNotClaimed": true
+  },
+  "imageOptimization": [
+    {
+      "original": "26-font-menu-original.png",
+      "originalBytes": 480876,
+      "cropDimensions": [
+        1170,
+        850
+      ],
+      "cropPNGBytes": 179488,
+      "selectedJPEGBytes": 68497,
+      "selected": "26-font-menu-view.jpg",
+      "visuallyInspected": true
+    },
+    {
+      "original": "32-before-source-removal-original.png",
+      "originalBytes": 622550,
+      "cropDimensions": [
+        1170,
+        1700
+      ],
+      "cropPNGBytes": 483057,
+      "selectedJPEGBytes": 225657,
+      "selected": "32-body-view.jpg",
+      "visuallyInspected": true
+    }
+  ],
+  "checklistImpact": {
+    "completedWholeItems": 0,
+    "remainingCItems": 7,
+    "removedGap": "iPhone OTF原件删除后独立性",
+    "preserved": "真实平板、外部翻页器、其余排版/输入/读屏以及其他C要求；不撤销旧无观察PDF快点失败。"
+  },
+  "documentationAndSkillReview": "同步清单/路线图/当前审计，补AFC结构点条目与图片比较前置规则；现有技能足够，不创建或修改技能。",
+  "evidence": [
+    {
+      "file": "01-artifact-qualification.json",
+      "sha256": "625bb6205d7ec2a197af8dce6706762549bb4abfc9597a22018a1faf710d8c8a"
+    },
+    {
+      "file": "sender-build-qualification.json",
+      "sha256": "0788787136362cadc22da4ae1924725c67b6d31e2ee0abce94db27369c0ac253"
+    },
+    {
+      "file": "source-inputs.json",
+      "sha256": "07a9c605458a9efbf87607ed6743df4e35cfd273f865d46a077fa0886e6a036e"
+    },
+    {
+      "file": "23-current-source-lineage.json",
+      "sha256": "faf68e65f82b62a1dca197616d158b4e4e44ae61619b3d5c30d6ca67bbee5774"
+    },
+    {
+      "file": "26-font-menu-original.png",
+      "sha256": "f4b84132e3cd4b7467b45e69cd31879d6877c8784a35218db4606aeee9623624"
+    },
+    {
+      "file": "27-noto-point-qualification.json",
+      "sha256": "91dd4665d76d5ad000f8c86098086bbc311f88060c88bf8000c721dfc8a858b0"
+    },
+    {
+      "file": "30-verified-0-nodes.json",
+      "sha256": "1d5adb52b93e6b68c44a7a89c3ea030ffd6a482152ca41296edb19a49960b37a"
+    },
+    {
+      "file": "32-before-source-removal-original.png",
+      "sha256": "5d166508e7b5983fc6f6c68d13e0bdac6a3d4d6e7351fa202235d10e8c5838ba"
+    },
+    {
+      "file": "35-removal-plan.json",
+      "sha256": "c3f77da8e931f0d101710903c86c378f8b50370f50c94f19478a5450289f4b3d"
+    },
+    {
+      "file": "36-source-removal-receipt.json",
+      "sha256": "104fa126ff580f89f583e8c3293645666a7a9e2e54651ec26dfb97c78d40a178"
+    },
+    {
+      "file": "38-after-source-removal-assertions.json",
+      "sha256": "47cce2bba7ea5b1cadfde69488420341ec882ee308376fe30f061e2d83d9cbc7"
+    },
+    {
+      "file": "39-cold-process-assertions.json",
+      "sha256": "18759a24069438bd3f37161bb20918925857deae6d083e6752de2ff520adf49c"
+    },
+    {
+      "file": "42-after-source-removal-original.png",
+      "sha256": "3515b8ea61f6b0f3b3cc091fa2dc00d797a1c184ee33c6c687d55d85d241140b"
+    },
+    {
+      "file": "43-body-comparison.json",
+      "sha256": "5787e911329ebc99b2e5dddded281f946c93434df7a11543a669e676be94b101"
+    },
+    {
+      "file": "44-cold-state-assertions.json",
+      "sha256": "64830ac6686abe504443371580ba8f452239e889f68329f851763047f927f8dd"
+    },
+    {
+      "file": "46-font-verified-0-nodes.json",
+      "sha256": "a0f676b0a8316f9b68523f5e8080cab642bc47e4fe7b48334d815acdaaec0444"
+    },
+    {
+      "file": "53-formal-cleanup-assertions.json",
+      "sha256": "eb030d88ce1389d1e60a4ae8ec6811025fcd41316e528bc8254a6b802b810c44"
+    },
+    {
+      "file": "57-resource-cleanup-assertions.json",
+      "sha256": "faaca1553d9e297e9682db7ad0f903d9ccd1e3a2b525a29813a6d9f6a2e027a0"
+    },
+    {
+      "file": "remove-sources.cjs",
+      "sha256": "0cf58d8a13dc198889de01c5d427c20076b33765bcd745c2a6ce1e103ce096dc"
+    }
+  ]
+}

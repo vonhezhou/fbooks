@@ -1,0 +1,1616 @@
+{
+  "date": "2026-12-08",
+  "status": "android_physical_same_current_profile_package_actual_wifi_cellular_wifi_default_transport_session_invalidation_original_TXT_import_and_cold_protection_passed",
+  "rawEvidenceRoot": "/private/tmp/fbooks-wifi-cellular-current-profile-20261208",
+  "notEntireChecklistCompletion": true,
+  "verificationPlan": {
+    "mock": "不改产品，复用接收生命周期23项与当前源码5526基线，不重跑既有断流全部分支。",
+    "physical": "同一正式包在原生传书面板使用wlan0，实际HTTP页面成功/错码401；关闭Wi-Fi，核实际已注册蜂窝默认/底层网络和旧监听/地址口令结束；返回Wi-Fi以新会话正确TXT202/旧码401及正式导入恢复。只用原创小TXT。",
+    "notVerified": "AP隔离、不同AP/DHCP网段、5G制式和长期厂商策略；不凭global mobile_data单值判蜂窝承载。"
+  },
+  "authorization": "沿用用户Wi-Fi↔5G可验及本次Android安装弹窗可配合；复用已装当前Profile包，不需第二次安装。未改VPN/路由器/AP/5G制式设置。",
+  "sameInstalledArtifact": {
+    "bundle": "com.github.vonhezhou.fbooks.currentFrames20261208",
+    "APK_SHA256": "7684135e07f7110a1339f8f3a2ac0d6a9d98ade465ea0fe37c39429c0f4ae688",
+    "readOnlyFrameObserverDormantDuringWifiTest": true,
+    "formalMainAndCurrentBusinessSourceExact": true,
+    "noRootProductChange": true
+  },
+  "initialLiveNetwork": {
+    "at": 1796721710.387918,
+    "activeDefaultNetworkId": "262",
+    "networkAgents": [
+      {
+        "id": "102",
+        "transports": "CELLULAR",
+        "validated": true,
+        "internet": false,
+        "underlying": "Null]}"
+      },
+      {
+        "id": "145",
+        "transports": "CELLULAR",
+        "validated": true,
+        "internet": false,
+        "underlying": "Null]}"
+      },
+      {
+        "id": "181",
+        "transports": "WIFI|VPN",
+        "validated": true,
+        "internet": true,
+        "underlying": "[262]]}"
+      },
+      {
+        "id": "262",
+        "transports": "WIFI",
+        "validated": true,
+        "internet": true,
+        "underlying": "Null]}"
+      }
+    ],
+    "wlanIPv4Present": true,
+    "settings": {
+      "wifi_on": "1",
+      "mobile_data": "0"
+    }
+  },
+  "initialRealLANContract": {
+    "pageStatus": 200,
+    "pageBytes": 11067,
+    "wrongCodeUploadStatus": 401,
+    "directActualWlanNoProxyOrUSBTransport": true,
+    "sourceEndpointAndCodePrivateOnly": true,
+    "at": 1796721972.583412
+  },
+  "actualNetworkSwitchAndRestore": {
+    "sameInstalledProfilePackage": true,
+    "oldSessionWasDirectLAN200AndWrongCode401": true,
+    "networkChangeSent": true,
+    "mobileDataTemporarilyEnabled": true,
+    "wifiDisabledAt": 1796722044.8368168,
+    "oldURLAndCodeCleared": true,
+    "stoppedUIObservedSeconds": 1.781279958,
+    "actualDefaultValidatedCellular": {
+      "at": 1796722046.91198,
+      "activeDefaultNetworkId": "263",
+      "networkAgents": [
+        {
+          "id": "102",
+          "transports": "CELLULAR",
+          "validated": true,
+          "internet": false,
+          "underlying": "Null]}"
+        },
+        {
+          "id": "145",
+          "transports": "CELLULAR",
+          "validated": true,
+          "internet": false,
+          "underlying": "Null]}"
+        },
+        {
+          "id": "181",
+          "transports": "CELLULAR|VPN",
+          "validated": true,
+          "internet": true,
+          "underlying": "[263]]}"
+        },
+        {
+          "id": "263",
+          "transports": "CELLULAR",
+          "validated": true,
+          "internet": true,
+          "underlying": "Null]}"
+        }
+      ],
+      "wlanIPv4Present": false,
+      "settings": {
+        "wifi_on": "0",
+        "mobile_data": "0"
+      }
+    },
+    "actualWlanIPv4Absent": true,
+    "cellularObservationCount": 1,
+    "oldEndpointUnavailable": {
+      "errorType": "timeout",
+      "HTTPStatus": null,
+      "requestTimeoutSeconds": 5,
+      "notRetried": true
+    },
+    "preexisting12TablesAndManagedSHAExact": true,
+    "cellularPhasePassed": true,
+    "restoredActualDefaultWiFi": {
+      "at": 1796722054.000339,
+      "activeDefaultNetworkId": "264",
+      "networkAgents": [
+        {
+          "id": "102",
+          "transports": "CELLULAR",
+          "validated": true,
+          "internet": false,
+          "underlying": "Null]}"
+        },
+        {
+          "id": "145",
+          "transports": "CELLULAR",
+          "validated": true,
+          "internet": false,
+          "underlying": "Null]}"
+        },
+        {
+          "id": "181",
+          "transports": "WIFI|VPN",
+          "validated": true,
+          "internet": true,
+          "underlying": "[264]]}"
+        },
+        {
+          "id": "263",
+          "transports": "CELLULAR",
+          "validated": true,
+          "internet": true,
+          "underlying": "Null]}"
+        },
+        {
+          "id": "264",
+          "transports": "WIFI",
+          "validated": true,
+          "internet": true,
+          "underlying": "Null]}"
+        }
+      ],
+      "wlanIPv4Present": true,
+      "settings": {
+        "wifi_on": "1",
+        "mobile_data": "0"
+      }
+    },
+    "restoredWlanAddressPresent": true,
+    "networkSettingsAfterRestore": {
+      "wifi_on": "1",
+      "mobile_data": "0"
+    },
+    "originalNetworkSettingsRestored": true
+  },
+  "networkInterpretation": {
+    "proof": "默认网络262 WIFI/INTERNET/VALIDATED→263 CELLULAR/INTERNET/VALIDATED且wlan IPv4消失→264 WIFI/INTERNET/VALIDATED；VPN自有agent181的底层同样263→264，未操作VPN。",
+    "globalMobileDataAloneNotUsed": "svc data enable已发送，但global mobile_data在观测中仍0，可能与多SIM字段口径有关，未据此猜原因；实际蜂窝承载以默认网络能力为证。",
+    "oldEndpoint5sTimeoutExpectedWhileOffWifi": true,
+    "oldURLAndCodeClearedObservedSeconds": 1.781279958,
+    "APIsolationNotProven": true,
+    "radio5GNotQualified": true
+  },
+  "recoveryImport": {
+    "singleOriginalUpload": {
+      "HTTPTasksStatus200WithEmptyListExpectedForLegacySingleUpload": true,
+      "singleUpload202CheckedBeforeArchivedPostUploadSnapshot": true,
+      "rawUploadHTTPResponseNotArchived": true,
+      "allPreexistingRowsExact": true,
+      "allPreexistingAssetSHAExact": true,
+      "oneNewBook": {
+        "id": "b24517ba-93a8-48dc-b2d0-9c54ded0cccb",
+        "source_id": "local-library",
+        "title": "WifiCellularCurrent1208",
+        "authors_json": "[]",
+        "format": "text",
+        "description": null,
+        "cover_uri": null,
+        "published_at": null,
+        "tags_json": "[]",
+        "metadata_json": "{\"publisher\":null,\"language\":null,\"identifier\":null,\"series\":null,\"seriesNumber\":null}",
+        "user_metadata_json": "{}",
+        "created_at": 1796722146,
+        "updated_at": 1796722146
+      },
+      "originalPayloadSHA256": "581e239ca4deb49cd0f71bba841de822f6bbd98c42c44e86eabfca34847b3537",
+      "payloadBytes": 67,
+      "managedOriginalSHAExact": true,
+      "legacyTaskUIToBeCheckedOnActualTransferPage": true,
+      "currentWorkerAutomaticallyImportsWhileDialogOpen": true,
+      "noUploadReplay": true
+    },
+    "nativeOneOfOneCompletedTask": {
+      "oneOfOneImported": true,
+      "uniqueLegacyFileTaskNativeCompleted": true,
+      "noExtraUploadOrTaskManifestCreated": true
+    },
+    "actualOriginalTextAndOSVisual": {
+      "currentNetworkRestoredToWiFi": true,
+      "formallyOpenedNewPublication": true,
+      "originalTextNativeVisible": true,
+      "payloadBytes": 67,
+      "notAutoOpenedByTransfer": true
+    },
+    "cold12TablesLocatorsAssetsAndPrefs": {
+      "oldPID": [
+        "26399"
+      ],
+      "newPID": [
+        "4892"
+      ],
+      "all12TablesExact": true,
+      "managedAssetSHAExact": true,
+      "FlutterPreferencesExact": true,
+      "preexistingComicPublicationAndFullProgressKept": true,
+      "twoCompleteFormatSpecificLocators": [
+        {
+          "publication_id": "dc7be465-591a-48dc-81f9-e29023fdc017",
+          "locator_type": "comic-fingerprint",
+          "locator_value": "{\"page\":0,\"chapter\":null,\"revision\":\"815ddd19088308de3f509c39f161a5bd254d77defb85cb4b0e66a493884c9c7a\",\"fingerprint\":\"zip-crc32-v1:2144435949:4132\"}",
+          "progression": 0.25,
+          "updated_at": 1796721561
+        },
+        {
+          "publication_id": "b24517ba-93a8-48dc-b2d0-9c54ded0cccb",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"59-92db0db7-529072f3\",\"start\":0,\"end\":0}",
+          "progression": 1.0,
+          "updated_at": 1796722623
+        }
+      ],
+      "noWiFiAutomaticRestart": "service intentionally stopped before restart; original network and no receiver URL/code on cold library"
+    },
+    "incomingInboxEmptyAfterSuccessfulImport": true,
+    "oldCode401AndUpload202EvidenceLimit": "原单次脚本已断言旧码401与新上传202，随后留下快照并在旧全表保护断言失败；原始两响应正文未归档。不重放POST；托管67字节SHA、唯一新书和原生1/1已入库独立补证。"
+  },
+  "retainedMeasurementFailures": [
+    {
+      "classification": "temporary harness expected stale navigation entry",
+      "atStage": "first native panel read before any start/network operation",
+      "firstReadHadNoNetworkAddressChoice": true,
+      "noStartOrNetworkMutationSent": true,
+      "next": "only read actual settled panel; do not repeat add/open actions",
+      "confirmedCause": "当前添加书籍/Wi-Fi入口先进入传输任务介绍；此页开启接收才打开网络地址弹窗。首读无地址不是加载延迟或产品丢控件。",
+      "source": "lib/features/transfers/presentation/transfer_tasks_page.dart:203"
+    },
+    {
+      "classification": "temporary harness applied historical deferred-import contract",
+      "firstUploadNotRepeated": true,
+      "singleScriptPassedOldCode401AndUpload202BeforeSnapshotAssertion": true,
+      "rawResponseBodyNotArchived": true,
+      "tableDiff": {
+        "stored_publication_assets": {
+          "beforeCount": 3,
+          "afterCount": 6,
+          "changedIDs": [
+            "3bc76880-80a7-47c7-b483-152b1b97352a",
+            "95322325-ee88-4937-bec6-55aff2232f23",
+            "shared-content-b24517ba-93a8-48dc-b2d0-9c54ded0cccb"
+          ]
+        },
+        "stored_publications": {
+          "beforeCount": 1,
+          "afterCount": 2,
+          "changedIDs": [
+            "b24517ba-93a8-48dc-b2d0-9c54ded0cccb"
+          ]
+        }
+      },
+      "next": "reuse saved snapshot and current formal importer contract; no upload/restart repetition",
+      "confirmedCause": "当前正式WifiImportWorker自动导入；已保存快照新增唯一本书和三资产。",
+      "source": "lib/application/transfers/wifi_import_worker.dart:44",
+      "firstValidUploadNotRepeated": true
+    },
+    {
+      "classification": "temporary harness used batch-scoped HTTP task list for legacy single-file upload",
+      "existingPublicationAndOriginalManagedSHAAssertionsPassed": true,
+      "GETTasksStatus200CheckedBeforeLaterAssertion": true,
+      "noNewPOSTOrStopOrCloseSent": true,
+      "next": "read official worker stage and save next read-only response before any assertion",
+      "source": "lib/data/import/local_wifi_transfer.dart:427",
+      "confirmedCause": "无taskId的单文件upload注册全局任务，但不加入只由batch清单填充的_sessionTasks；GET/tasks200空列表不是上传丢失。",
+      "readOnlyGETsOnlyNoPOSTReplay": true
+    }
+  ],
+  "contractCorrections": {
+    "navigation": "当前添加书籍/Wi-Fi先进入传输任务页，点击开启接收再选网络地址。",
+    "automaticImport": "正式WifiImportWorker不等待弹窗关闭；当前原生UI也说明收到书籍自动导入。旧“全12表不变”量具不适用于已成功上传的新书；原有全部行与原资产SHA均保持。",
+    "legacySingleUploadTaskBoundary": "GET/tasks只列先经/batch登记的会话任务；无taskId的单文件upload仍注册全局任务，可在原生任务页看到已加入书库。实际GET200 tasks[]保留，不归为上传丢失；未另造batch/重传转绿。"
+  },
+  "cleanup": {
+    "formalDeletionReport": "20-after-formal-delete.json",
+    "ownPackageUninstalledAndPIDAbsent": true,
+    "ownSourceNativeJarsAndWindowDumpAbsent": true,
+    "ownKnownForwardPorts": [
+      60890,
+      62383,
+      63823,
+      65052
+    ],
+    "remainingOwnForwardPorts": [],
+    "finalForwardPortsRemoved": [
+      65052
+    ],
+    "allFiveSettingsOriginalExact": {
+      "wifi_on": "1",
+      "mobile_data": "0",
+      "stay_on_while_plugged_in": "0",
+      "accelerometer_rotation": "1",
+      "user_rotation": "1"
+    },
+    "originalDisplaySizeAndDensityUnchanged": true,
+    "originalPackageUIDSetExact": true,
+    "originalPackageCount": 423,
+    "originalForeground": null,
+    "finalForeground": "com.miui.home",
+    "foregroundRestoredIfHome": false,
+    "noOriginalAppPrivateLibraryRead": true,
+    "noXRorOtherDeviceInput": true
+  },
+  "privacy": {
+    "networkAddressesSessionCodesVMURLsAndConnectivityRawPrivateOnly": true,
+    "publicNativeTreesMasked": true,
+    "originalAppPrivateLibraryNotRead": true,
+    "noOtherDeviceInput": true
+  },
+  "imageOptimization": {
+    "originalPNGBytes": 73444,
+    "originalPixels": [
+      1080,
+      2400
+    ],
+    "previewPixels": [
+      576,
+      1280
+    ],
+    "resizedPNGBytes": 56655,
+    "selectedJPEGBytes": 42255,
+    "quality": 82,
+    "originalRetainedNotUploaded": true,
+    "actualTextVisualChecked": true
+  },
+  "remaining": [
+    "AP隔离、不同AP/DHCP网段及iPhone旧直连超时仍保留，未自行后置或标通过。",
+    "普通社区漫画接口仍500、两条文字旧观察处理待答，声音按用户要求稍后。"
+  ],
+  "CIncompleteCount": 7,
+  "noCommitOrPush": true,
+  "documentationAndSkillReview": "补当前SDK真实默认承载切换与恢复证据；同步实际导航、自动入库及旧单文件与批次任务边界，保留量具失败。已有技能足够，无需新技能。",
+  "evidence": [
+    {
+      "path": "00-plan.json",
+      "sha256": "663cab158d2ffa09e8e08eedc4f1436ba3bfc1891daab54a47fe66dee8fc7ee3"
+    },
+    {
+      "path": "01-before-switch-summary.json",
+      "sha256": "7cb3cc0096254ed5d5fd8611411b22e2370ed071de74e63ec521f0f58407f051"
+    },
+    {
+      "path": "01-before-wifi.json",
+      "sha256": "fc417734bab5a783ec8a2128354429d17eb0f18a91e02138418d5f1ae8485f7e"
+    },
+    {
+      "path": "01-before-wifi.tar",
+      "sha256": "3629040b88e563b255276dfb677a1862846cad8ada68008318a3934e76d8ace1"
+    },
+    {
+      "path": "01-original-network-settings.json",
+      "sha256": "364f975a20b6ffcc09c8a01b2572c1fa686c3025a3a5bc5c6d38ef39994849da"
+    },
+    {
+      "path": "01-preexisting-comic-id.json",
+      "sha256": "431b4008a7e55218277b0527aed3f07cd37a53315be2433ab328f6e73f70faef"
+    },
+    {
+      "path": "02-preparation-observation-failure.json",
+      "sha256": "3f804bfa7529f027c9654661fa0b8fab76dbb6cbd8c01584ef5ba2a2c756d684"
+    },
+    {
+      "path": "02-start-wlan-add-input.json",
+      "sha256": "4b85682434c2a4749c8a04244d43b9223b769ac6d32b7806fd257aecf097e17e"
+    },
+    {
+      "path": "02-start-wlan-add-native-injection.json",
+      "sha256": "4e5b45031bf0acae12ca4a2ee8f2276e8f77261ff4bbb8ac7e1caa194a32be18"
+    },
+    {
+      "path": "02-start-wlan-add-native-injection.log",
+      "sha256": "64e1a2d01acfd48032531a4f023d5b1a97bcc46610d77617bac79dea2508cfa8"
+    },
+    {
+      "path": "02-start-wlan-add-ready-0-dump.txt",
+      "sha256": "29cfb9155cd0bd3cfb26ce0b0927036ef99fadd95582172535f1e0b814d72a53"
+    },
+    {
+      "path": "02-start-wlan-add-ready-0-nodes.json",
+      "sha256": "3dd8f70703ff87e1607f5760c0a1589b0e822c490662b62a1fca5c7cccee5bea"
+    },
+    {
+      "path": "02-start-wlan-add-ready-0.xml",
+      "sha256": "7f15f87fbe05818bb2087a6d5c40eaffe2c455d69792538b9a5b5560459c50ba"
+    },
+    {
+      "path": "02-start-wlan-add-ready-1-dump.txt",
+      "sha256": "7821a457ffb744dbae65e8b359f538443e1d7fcaeb8ee5dd60bad05df9d504bc"
+    },
+    {
+      "path": "02-start-wlan-add-ready-1-nodes.json",
+      "sha256": "eddbec868eb3d37fa21e9c287b4bf9c65a435835733c7899352ac759a4c62298"
+    },
+    {
+      "path": "02-start-wlan-add-ready-1.xml",
+      "sha256": "7f15f87fbe05818bb2087a6d5c40eaffe2c455d69792538b9a5b5560459c50ba"
+    },
+    {
+      "path": "02-start-wlan-before-dump.txt",
+      "sha256": "9760b46263093512fd3c0aac645706ad68b010ef123f8fcb71c7899d947a1dc8"
+    },
+    {
+      "path": "02-start-wlan-before-nodes.json",
+      "sha256": "c1d4f23930b6964304ef4b43fe71cd76cba50cda2946e18c7be2a1af1a0fdbbe"
+    },
+    {
+      "path": "02-start-wlan-before.xml",
+      "sha256": "6dc51b77bb7da15e61588c5f983f8bfb2cbf660fc278c4281f5f68ad58cfa193"
+    },
+    {
+      "path": "02-start-wlan-panel-input.json",
+      "sha256": "69c81a017a30e12c058d194489c720ea9b00a6b03edc5c1fe148aa1ef057c8d5"
+    },
+    {
+      "path": "02-start-wlan-panel-native-injection.json",
+      "sha256": "bf93e1607f5257e5760a6b364c9419e731257d1f2a7e5618bf4408be40baa9ce"
+    },
+    {
+      "path": "02-start-wlan-panel-native-injection.log",
+      "sha256": "08c32e4125025a13627405dc28be805ba3eaa530a07e8b2a5ebadd4c53693438"
+    },
+    {
+      "path": "02-start-wlan-panel-ready-0-dump.txt",
+      "sha256": "9760b46263093512fd3c0aac645706ad68b010ef123f8fcb71c7899d947a1dc8"
+    },
+    {
+      "path": "02-start-wlan-panel-ready-0-nodes.json",
+      "sha256": "da9cb74c6c2508478c82616c9d9894923082535b99d74de1a14012836b714ea6"
+    },
+    {
+      "path": "02-start-wlan-panel-ready-0.xml",
+      "sha256": "407fe65e1639ccffba78710d576f6fcba7181e87c8943e53b3820739e1745ac2"
+    },
+    {
+      "path": "02-start-wlan-panel-ready-1-dump.txt",
+      "sha256": "7ba025159d9ccfce97c6dd4f091d61811eb71db82faa72e4365040891d88f8ee"
+    },
+    {
+      "path": "02-start-wlan-panel-ready-1-nodes.json",
+      "sha256": "0aaed44af4d742a959d2198a90d99eb10982f2031fd6318f3231d411925b38ad"
+    },
+    {
+      "path": "02-start-wlan-panel-ready-1.xml",
+      "sha256": "407fe65e1639ccffba78710d576f6fcba7181e87c8943e53b3820739e1745ac2"
+    },
+    {
+      "path": "03-settled-wifi-panel-dump.txt",
+      "sha256": "f1f93cebd5596492cb7cf1aa1083096bc12bca4491586be43a4eaf200dad70e0"
+    },
+    {
+      "path": "03-settled-wifi-panel-nodes.json",
+      "sha256": "0a8d90dc931ded19e585ae6a057a4e56b21155839dd9675446bab1738e20d176"
+    },
+    {
+      "path": "03-settled-wifi-panel.xml",
+      "sha256": "699a24f883eacb8903b241584f90d09ec80c7bfbaf8d1132caa5c66dc6db6c2d"
+    },
+    {
+      "path": "04-open-real-receive-dialog-input.json",
+      "sha256": "2be379da2941a37b900f2805f8399a64a8ef505dc413c3dc8deb602b2f4a04d7"
+    },
+    {
+      "path": "04-open-real-receive-dialog-native-injection.json",
+      "sha256": "e601f6c91fce856aa35ad418944bc5451c0f517c7ba5c9e4a143f2c5815f40fd"
+    },
+    {
+      "path": "04-open-real-receive-dialog-native-injection.log",
+      "sha256": "a138382414271182cb28ede55f90a28239284ebb5632bbfc86b3d7a2e14e36a0"
+    },
+    {
+      "path": "04-open-real-receive-dialog-ready-0-dump.txt",
+      "sha256": "78b4e8b7bb3ff1520c4a43a656b57795673aefbc311f6cf2a906f7df8fee93f0"
+    },
+    {
+      "path": "04-open-real-receive-dialog-ready-0-nodes.json",
+      "sha256": "1d9a6b7003be1f53adf02a5301bca2b0b5b2aa409ded05a0f6051a90716f6d3d"
+    },
+    {
+      "path": "04-open-real-receive-dialog-ready-0.xml",
+      "sha256": "699a24f883eacb8903b241584f90d09ec80c7bfbaf8d1132caa5c66dc6db6c2d"
+    },
+    {
+      "path": "04-open-real-receive-dialog-ready-1-dump.txt",
+      "sha256": "14d0f3a51b4744b4b4f69033adc1b0b3168992e0b2554f936cc968f642c64fde"
+    },
+    {
+      "path": "04-open-real-receive-dialog-ready-1-nodes.json",
+      "sha256": "7da792b352f698f225c5caab92bb863a9719bba0a04d417c2bf082e3246b0599"
+    },
+    {
+      "path": "04-open-real-receive-dialog-ready-1.xml",
+      "sha256": "699a24f883eacb8903b241584f90d09ec80c7bfbaf8d1132caa5c66dc6db6c2d"
+    },
+    {
+      "path": "04-real-receive-dialog-dump.txt",
+      "sha256": "3ab94e6bb5a255f2ff546bfcd03c70a20baba4bb38e719116482f9a7a0d5fe70"
+    },
+    {
+      "path": "04-real-receive-dialog-nodes.json",
+      "sha256": "f5479c79d9ac6eea84ad023ad29b75f41656b28e280caa43bf9e2bd24387d05f"
+    },
+    {
+      "path": "04-real-receive-dialog.xml",
+      "sha256": "4f4661bad6514abd4dd2844c194c1b76e8f5aca1ed6a3a24fe069f55f70dd2f0"
+    },
+    {
+      "path": "05-initial-http-contract.json",
+      "sha256": "2eff7a01f1f5e0f7c546821ffc97814ba06acf203694a38f7e89b9bc3ec39439"
+    },
+    {
+      "path": "05-start-wlan-before-dump.txt",
+      "sha256": "b9c7d4ed99e99a83ad4bcd0ec789a78045ebaf6d6cf7e665a40c8f43bb639a28"
+    },
+    {
+      "path": "05-start-wlan-before-nodes.json",
+      "sha256": "672af2cca552544aaeda4ae5c9657676f00138d9171b32226718fc7ae3d5e97d"
+    },
+    {
+      "path": "05-start-wlan-before.xml",
+      "sha256": "6873fd5da7cee57647eb1faa232e60eba683628ce584a81df6f4644104a0370e"
+    },
+    {
+      "path": "05-start-wlan-choices-dump.txt",
+      "sha256": "4a14ceded6f1631e4deb89adb89d42ea5fddcbbde03142fc733435df812cf0eb"
+    },
+    {
+      "path": "05-start-wlan-choices-nodes.json",
+      "sha256": "7ee15673c31945f40230bda366bf87197d208aa28e077a828a172cfd901a7f43"
+    },
+    {
+      "path": "05-start-wlan-choices.xml",
+      "sha256": "5f3244e56a631aadb872f3309153a7ae72778b5de406084ffea4e0c5a2174f35"
+    },
+    {
+      "path": "05-start-wlan-choose-input.json",
+      "sha256": "d4ee9c0a18cd39b7448787595f9f9927a899b8f3019add3deea10277891fc391"
+    },
+    {
+      "path": "05-start-wlan-choose-native-injection.json",
+      "sha256": "a72882265791b001ef2564c12d622b576aa8612034dc46c465a0ba236fee33ba"
+    },
+    {
+      "path": "05-start-wlan-choose-native-injection.log",
+      "sha256": "ac90dc705feef94d8f5ca215775bc47db3ebcb41b64bc81feb9efc23541003a1"
+    },
+    {
+      "path": "05-start-wlan-choose-ready-0-dump.txt",
+      "sha256": "5e24e926c82cb5757093a1cfb3de51c03d56b99b3748da8ad8360b523206a6b5"
+    },
+    {
+      "path": "05-start-wlan-choose-ready-0-nodes.json",
+      "sha256": "264cf24245ddce3de226eff692ca8903691bc2b6749839b358d7c8312dc41e0e"
+    },
+    {
+      "path": "05-start-wlan-choose-ready-0.xml",
+      "sha256": "6873fd5da7cee57647eb1faa232e60eba683628ce584a81df6f4644104a0370e"
+    },
+    {
+      "path": "05-start-wlan-choose-ready-1-dump.txt",
+      "sha256": "3070c741e93147ac27b9111407d54925a7459790d5b9035ac02f6ded19be335c"
+    },
+    {
+      "path": "05-start-wlan-choose-ready-1-nodes.json",
+      "sha256": "c8e191ef5140ec2d032153b3caa4480dafae39bd436a9b5eebceccde0a55557c"
+    },
+    {
+      "path": "05-start-wlan-choose-ready-1.xml",
+      "sha256": "6873fd5da7cee57647eb1faa232e60eba683628ce584a81df6f4644104a0370e"
+    },
+    {
+      "path": "05-start-wlan-ready-0-dump.txt",
+      "sha256": "1d7252869688f1101c32500a3d86859059f47959de3cda24f9d03ad1f537c533"
+    },
+    {
+      "path": "05-start-wlan-ready-0-nodes.json",
+      "sha256": "ecc8786bbaa589f09880c02ebadf86a8b091792f01dc7dea5ee8219a0c69039c"
+    },
+    {
+      "path": "05-start-wlan-ready-0.xml",
+      "sha256": "b3303b136890350c9d9b78887a826d2fae344ae0f588113420db2e3c22190759"
+    },
+    {
+      "path": "05-start-wlan-ready-1-dump.txt",
+      "sha256": "a769813b91bf7737af0d12ebec94000fb2d725885f013784ec843328859b0809"
+    },
+    {
+      "path": "05-start-wlan-ready-1-nodes.json",
+      "sha256": "1be49a2214063084f313a22c717e0e8dea9d08be7823fd22da833acc373a9e7e"
+    },
+    {
+      "path": "05-start-wlan-ready-1.xml",
+      "sha256": "b3303b136890350c9d9b78887a826d2fae344ae0f588113420db2e3c22190759"
+    },
+    {
+      "path": "05-start-wlan-start-input.json",
+      "sha256": "caa50eda3e3669283da3ac23fd6b402b9562795e61034ca6c05b94078e9c1c0e"
+    },
+    {
+      "path": "05-start-wlan-start-native-injection.json",
+      "sha256": "d465e65946a81a444a49259bb652b4dc4ba7f9a9072996b369bcd37ee24c6836"
+    },
+    {
+      "path": "05-start-wlan-start-native-injection.log",
+      "sha256": "56b40e19dc8afe285df2876158e280418cc37cebdac42093e309304c214e88ba"
+    },
+    {
+      "path": "05-start-wlan-start-ready-0-dump.txt",
+      "sha256": "15a85356b78294d3cd505acdc6eb6f818fa62102e6ccb4abaa9d0f49a4224f10"
+    },
+    {
+      "path": "05-start-wlan-start-ready-0-nodes.json",
+      "sha256": "8f33407ec7dd8763761bec9e795a9edad13f3428099bcf5edd788508facb5804"
+    },
+    {
+      "path": "05-start-wlan-start-ready-0.xml",
+      "sha256": "25948a9f0adf6507f64d06b618285fc8bfafb7539d1c3ebc03854745dda899f5"
+    },
+    {
+      "path": "05-start-wlan-start-ready-1-dump.txt",
+      "sha256": "49d740fcd4b3a4f92abfc107de9ba3b844b3468ff55deb9d1501716b0e5f2592"
+    },
+    {
+      "path": "05-start-wlan-start-ready-1-nodes.json",
+      "sha256": "5fc08cb0b4ea14c57be3477480147d5032d4358b583576c5047f571c2745a420"
+    },
+    {
+      "path": "05-start-wlan-start-ready-1.xml",
+      "sha256": "25948a9f0adf6507f64d06b618285fc8bfafb7539d1c3ebc03854745dda899f5"
+    },
+    {
+      "path": "05-start-wlan-state-dump.txt",
+      "sha256": "5e24e926c82cb5757093a1cfb3de51c03d56b99b3748da8ad8360b523206a6b5"
+    },
+    {
+      "path": "05-start-wlan-state-nodes.json",
+      "sha256": "b2c094b41ee622a9be0c27b26e76dc7229bc452c9d592612c3b1814017b78854"
+    },
+    {
+      "path": "05-start-wlan-state.xml",
+      "sha256": "b3303b136890350c9d9b78887a826d2fae344ae0f588113420db2e3c22190759"
+    },
+    {
+      "path": "05-start-wlan-wlan-input.json",
+      "sha256": "5da94f2ebeb9b893e6d1cf7236d4a6f6f3b5a6c4a06e8e623ab377921ffeae5f"
+    },
+    {
+      "path": "05-start-wlan-wlan-native-injection.json",
+      "sha256": "131328555ae628f8f3329e9dd46a75dca7d7c84b618904002fc0f119ebb653fb"
+    },
+    {
+      "path": "05-start-wlan-wlan-native-injection.log",
+      "sha256": "209810bf0b62b4a91a443ab5c71997912899345d3c888fab0391dd0bff59f528"
+    },
+    {
+      "path": "05-start-wlan-wlan-ready-0-dump.txt",
+      "sha256": "931e10306b3f7bb4f394e0dd2cb20eb914b892273dacbafb78fdbd679c180283"
+    },
+    {
+      "path": "05-start-wlan-wlan-ready-0-nodes.json",
+      "sha256": "1886a3e630daa2d85a3185b063f7552794e2025872cfaff12d4913647d6d4a5f"
+    },
+    {
+      "path": "05-start-wlan-wlan-ready-0.xml",
+      "sha256": "5f3244e56a631aadb872f3309153a7ae72778b5de406084ffea4e0c5a2174f35"
+    },
+    {
+      "path": "05-start-wlan-wlan-ready-1-dump.txt",
+      "sha256": "758763cd8e8002998191e39d6fc30458308a6e1513f370a0dbdd49e6cb7f94be"
+    },
+    {
+      "path": "05-start-wlan-wlan-ready-1-nodes.json",
+      "sha256": "8b357b6c7389e25e1b57d82b92ade331347b07be169e81a4af3b5ae9e4f32069"
+    },
+    {
+      "path": "05-start-wlan-wlan-ready-1.xml",
+      "sha256": "5f3244e56a631aadb872f3309153a7ae72778b5de406084ffea4e0c5a2174f35"
+    },
+    {
+      "path": "06-after-cellular.json",
+      "sha256": "f915a60812a906e98ddd7f321943bedc239c6c78ecf2e4e4cde3f7b4269e3588"
+    },
+    {
+      "path": "06-after-cellular.tar",
+      "sha256": "3629040b88e563b255276dfb677a1862846cad8ada68008318a3934e76d8ace1"
+    },
+    {
+      "path": "06-cellular-0-summary.json",
+      "sha256": "7de0cebb4ec92044b37881043e62a197c7725d69076e22e00c3eeefe35849685"
+    },
+    {
+      "path": "06-old-session-cleared-dump.txt",
+      "sha256": "a8c606272b91d99b4f80799edfc743bf213cd5c68c07c8183c2a150f3d21c63c"
+    },
+    {
+      "path": "06-old-session-cleared-nodes.json",
+      "sha256": "1051ceeaf8bf166fc21cc5b97b342b1563e587c436240b712b3b91b64c4257be"
+    },
+    {
+      "path": "06-old-session-cleared.xml",
+      "sha256": "61305912beaf727937c7148dd1eb767a5a58c9dd73bbd65086a3cd0cf863f597"
+    },
+    {
+      "path": "06-session-stopped-after-wifi-loss-0-dump.txt",
+      "sha256": "07b029597b235798b42f038845d62f920d729f33da9b5718f6a05ad024c29ea6"
+    },
+    {
+      "path": "06-session-stopped-after-wifi-loss-0-nodes.json",
+      "sha256": "75bca5fa6df9dbd584003384e2404f3083b788a53604b459eabec2ae43d6946a"
+    },
+    {
+      "path": "06-session-stopped-after-wifi-loss-0.xml",
+      "sha256": "61305912beaf727937c7148dd1eb767a5a58c9dd73bbd65086a3cd0cf863f597"
+    },
+    {
+      "path": "06-session-stopped-after-wifi-loss-1-dump.txt",
+      "sha256": "65a2e83a5219b15eee00d905077a5a81a1359ef9ab631e8ef7776b272dee0909"
+    },
+    {
+      "path": "06-session-stopped-after-wifi-loss-1-nodes.json",
+      "sha256": "7914f1d78c74bbb4dd36412067c1f281218f55539a7cf6948064228c33e93e25"
+    },
+    {
+      "path": "06-session-stopped-after-wifi-loss-1.xml",
+      "sha256": "61305912beaf727937c7148dd1eb767a5a58c9dd73bbd65086a3cd0cf863f597"
+    },
+    {
+      "path": "07-restored-wifi-0-summary.json",
+      "sha256": "d8574121dfe62e4ab9fead7629632cbca984470d65b64daf4cc03614621420ae"
+    },
+    {
+      "path": "07-restored-wifi-1-summary.json",
+      "sha256": "1f58b7e4cd81bdf816871462f265215eb92136fc3932147663c8cf5410b06e6f"
+    },
+    {
+      "path": "07-restored-wifi-2-summary.json",
+      "sha256": "013faeaa22b78807b196964ebe3b06aaabab525fce98282fa98ac1085279a1b7"
+    },
+    {
+      "path": "07-restored-wifi-3-summary.json",
+      "sha256": "4591a62b337f282e047a4b550ea7a2662656ae941bd05d665134d465e23d84b4"
+    },
+    {
+      "path": "07-switch-and-restore-result.json",
+      "sha256": "d2ed2dda6a0141f3a749346c371f7123f9d5f3c5e0e5aafead86daea23d77bca"
+    },
+    {
+      "path": "08-after-upload-modal.json",
+      "sha256": "69a24ebbdc6a8e12708942f06afd02d1cf03a6c07bba6beb6841e89efd86b72d"
+    },
+    {
+      "path": "08-after-upload-modal.tar",
+      "sha256": "31d3d6e45a43f2fb22fd73dc88fdc5df94977328004dfeb57d6a80801571c843"
+    },
+    {
+      "path": "08-first-postupload-guard-failure.json",
+      "sha256": "3b1a0699716dbcb0dd5b5bee1082772c8c298938b0b56fcdb9c9d9fa6106ea91"
+    },
+    {
+      "path": "08-reopen-wlan-before-dump.txt",
+      "sha256": "ed8baa42841b19899f3d096c12aa7a06d235067b91e3eb69160b01b65fd1b4e7"
+    },
+    {
+      "path": "08-reopen-wlan-before-nodes.json",
+      "sha256": "dc5ccd9adcc43d1a197c8b3048fcc516298e90a12b86fe8b20ec861e107a434f"
+    },
+    {
+      "path": "08-reopen-wlan-before.xml",
+      "sha256": "61305912beaf727937c7148dd1eb767a5a58c9dd73bbd65086a3cd0cf863f597"
+    },
+    {
+      "path": "08-reopen-wlan-ready-0-dump.txt",
+      "sha256": "751a263cbdf63631398a7ec3865d491af5e39b85a8b6f4c78978fd4647866dd6"
+    },
+    {
+      "path": "08-reopen-wlan-ready-0-nodes.json",
+      "sha256": "97a8cd0092a2c15aa90ecd2b47f56455bb7d898f2708b8e649c459d31eae2c4d"
+    },
+    {
+      "path": "08-reopen-wlan-ready-0.xml",
+      "sha256": "65c85e86a402bc2624846d93a2354a74c308d0db6ad0876739ec36b6ddb1780c"
+    },
+    {
+      "path": "08-reopen-wlan-ready-1-dump.txt",
+      "sha256": "edaa9e8127c556763e5dffc36aa035a969cba4395aab0b24c396226037f7f293"
+    },
+    {
+      "path": "08-reopen-wlan-ready-1-nodes.json",
+      "sha256": "c6c0ea554ab3eb126c3bc684388e070680c90017507e51618909eccc8da71c43"
+    },
+    {
+      "path": "08-reopen-wlan-ready-1.xml",
+      "sha256": "65c85e86a402bc2624846d93a2354a74c308d0db6ad0876739ec36b6ddb1780c"
+    },
+    {
+      "path": "08-reopen-wlan-start-input.json",
+      "sha256": "91e37491a97ea3e6c849202b10f9ddbef79e34faba4a893f873854e72363b030"
+    },
+    {
+      "path": "08-reopen-wlan-start-native-injection.json",
+      "sha256": "bcf1371ebe78d577e97e58e5a795ade0f71b0df7b9ef8a2aaff8f707d908086a"
+    },
+    {
+      "path": "08-reopen-wlan-start-native-injection.log",
+      "sha256": "1934d18b306064a55824539a79a78a45a12e780f25b7c38936fc099a4e18c054"
+    },
+    {
+      "path": "08-reopen-wlan-start-ready-0-dump.txt",
+      "sha256": "a0bfeeef8da99fa7e07e777dd742be07bae518deee983c0430b368789e7c4487"
+    },
+    {
+      "path": "08-reopen-wlan-start-ready-0-nodes.json",
+      "sha256": "2671891ab7cb58daa8eae1192aa2cdd7898c63ab2f8fd28dd0cf0c35be9995cd"
+    },
+    {
+      "path": "08-reopen-wlan-start-ready-0.xml",
+      "sha256": "61305912beaf727937c7148dd1eb767a5a58c9dd73bbd65086a3cd0cf863f597"
+    },
+    {
+      "path": "08-reopen-wlan-start-ready-1-dump.txt",
+      "sha256": "7ba025159d9ccfce97c6dd4f091d61811eb71db82faa72e4365040891d88f8ee"
+    },
+    {
+      "path": "08-reopen-wlan-start-ready-1-nodes.json",
+      "sha256": "ed13dc117cd8b1706bfca7f3db07dc2c36cefc867a3bf030954c294c595a94d0"
+    },
+    {
+      "path": "08-reopen-wlan-start-ready-1.xml",
+      "sha256": "61305912beaf727937c7148dd1eb767a5a58c9dd73bbd65086a3cd0cf863f597"
+    },
+    {
+      "path": "08-reopen-wlan-state-dump.txt",
+      "sha256": "6911fe7919c731f853b2c6fb1b9a80365b5a4205b570d5a90107edb91cc76560"
+    },
+    {
+      "path": "08-reopen-wlan-state-nodes.json",
+      "sha256": "223000a56b291c0095945aaf6482cf0f62d1a5aa1dd3e2c587ba6b0397451373"
+    },
+    {
+      "path": "08-reopen-wlan-state.xml",
+      "sha256": "65c85e86a402bc2624846d93a2354a74c308d0db6ad0876739ec36b6ddb1780c"
+    },
+    {
+      "path": "10-current-after-single-upload-dump.txt",
+      "sha256": "4192373eb95ab54186b60ca90c4a4e1cf332003d2422bccb1a62116ed4e898f0"
+    },
+    {
+      "path": "10-current-after-single-upload-nodes.json",
+      "sha256": "4dbc1820c2241f5996d804fdc754796eefed4d48f34965f11d985d083a592b52"
+    },
+    {
+      "path": "10-current-after-single-upload.xml",
+      "sha256": "28bcac226c31d4f7df8ab93cfd3fc563d8bef23160018b088610e04796ef4842"
+    },
+    {
+      "path": "11-server-task-and-import.json",
+      "sha256": "8d0eca08f36330e27379b5f8707abe5fcec397d093d1b93bcc2706fd8f480635"
+    },
+    {
+      "path": "11-task-assertion-failure.json",
+      "sha256": "5bdbd20e4bd42d721ac057c883b576e87955b0414b04cdb152d9c0494ed19183"
+    },
+    {
+      "path": "11-tasks-readonly-response.json",
+      "sha256": "cdbb0a454c77f20094acb2eee945ee4b887b25af4a616a35a66e70ac9eab5940"
+    },
+    {
+      "path": "12-before-stop-current-dump.txt",
+      "sha256": "ed669132b32e68a6cbd64bc7856174e2d934884e1e9ed76e7a22a2c8d1108da0"
+    },
+    {
+      "path": "12-before-stop-current-nodes.json",
+      "sha256": "57a3bcb9db49ffe00c2cb9ecf90f448c4416d62ddc12504c6a67f5339598d535"
+    },
+    {
+      "path": "12-before-stop-current.xml",
+      "sha256": "28bcac226c31d4f7df8ab93cfd3fc563d8bef23160018b088610e04796ef4842"
+    },
+    {
+      "path": "12-close-dialog-before-dump.txt",
+      "sha256": "1d483b9d233a42004b707a736cbbda1f31149d7022e18c8aaba4e3031190829a"
+    },
+    {
+      "path": "12-close-dialog-before-nodes.json",
+      "sha256": "d1ab2f884b68296f37dd1f8974fa846dc07f218b5db7afd2e71d77abfc4ac09e"
+    },
+    {
+      "path": "12-close-dialog-before.xml",
+      "sha256": "25948a9f0adf6507f64d06b618285fc8bfafb7539d1c3ebc03854745dda899f5"
+    },
+    {
+      "path": "12-close-dialog-header-native-injection.json",
+      "sha256": "31c05820ad3c183a8a3d9977be331cc1cb2dda74f3be985559d1e8e410ad3844"
+    },
+    {
+      "path": "12-close-dialog-header-native-injection.log",
+      "sha256": "64e1a2d01acfd48032531a4f023d5b1a97bcc46610d77617bac79dea2508cfa8"
+    },
+    {
+      "path": "12-close-dialog-stable-dump.txt",
+      "sha256": "b507b56adf9543131f14185ad46353a69f4f924b441c3a51e0776af2e839737e"
+    },
+    {
+      "path": "12-close-dialog-stable-nodes.json",
+      "sha256": "451abf54405916088f9cda6e89e78ae68588e930d7ba0a2c9b43a011207e56fc"
+    },
+    {
+      "path": "12-close-dialog-stable.xml",
+      "sha256": "25948a9f0adf6507f64d06b618285fc8bfafb7539d1c3ebc03854745dda899f5"
+    },
+    {
+      "path": "12-native-task-confirmation.json",
+      "sha256": "0e553ae659227475c3fbabcde8df9c9ec203011975970f409c7c5ddda327a0f7"
+    },
+    {
+      "path": "12-receiver-stopped-0-dump.txt",
+      "sha256": "de2e3c70390192fa27b12a7a90a98cf433446fc2b9a07db1be74b34152fe2767"
+    },
+    {
+      "path": "12-receiver-stopped-0-nodes.json",
+      "sha256": "b7f50958d351e058724da0c05b4fd5648699e43645c15fa9cf029405a601fcbf"
+    },
+    {
+      "path": "12-receiver-stopped-0.xml",
+      "sha256": "25948a9f0adf6507f64d06b618285fc8bfafb7539d1c3ebc03854745dda899f5"
+    },
+    {
+      "path": "12-receiver-stopped-1-dump.txt",
+      "sha256": "883abc042390f7086c073016e6e1c809166dd4fa069944c0b77900b5defa828a"
+    },
+    {
+      "path": "12-receiver-stopped-1-nodes.json",
+      "sha256": "92f0228b8a6a20d253a75de0eac191dade2cf1550433b509dd54566c5f12fa2c"
+    },
+    {
+      "path": "12-receiver-stopped-1.xml",
+      "sha256": "25948a9f0adf6507f64d06b618285fc8bfafb7539d1c3ebc03854745dda899f5"
+    },
+    {
+      "path": "12-stop-receiver-input.json",
+      "sha256": "c077038f98c357268f764a0f82dcac2a466ff524dbdc045ef7c07dca9b6f1ea8"
+    },
+    {
+      "path": "12-stop-receiver-native-injection.json",
+      "sha256": "c02efeb20e7a79c664f0e44ec271bb18f342f80400504a2fde5082409408df21"
+    },
+    {
+      "path": "12-stop-receiver-native-injection.log",
+      "sha256": "0888f165242a1bea43528abf8c99ab2999e31fec2b3a89b0c2ce6a962cb6eee3"
+    },
+    {
+      "path": "12-stop-receiver-ready-0-dump.txt",
+      "sha256": "f386534f518f818d24469a585197d94c1b41402efbf72e25aeb004ef534a866a"
+    },
+    {
+      "path": "12-stop-receiver-ready-0-nodes.json",
+      "sha256": "fb223e29acecc390c74723158c48d8a143285622b308d13cfd68ad7fc1184ce1"
+    },
+    {
+      "path": "12-stop-receiver-ready-0.xml",
+      "sha256": "28bcac226c31d4f7df8ab93cfd3fc563d8bef23160018b088610e04796ef4842"
+    },
+    {
+      "path": "12-stop-receiver-ready-1-dump.txt",
+      "sha256": "ed8baa42841b19899f3d096c12aa7a06d235067b91e3eb69160b01b65fd1b4e7"
+    },
+    {
+      "path": "12-stop-receiver-ready-1-nodes.json",
+      "sha256": "46fdcaf6da76ae6ce0823f12bf95ff9284b5fa91de8e3e668ba8a20d90ace72d"
+    },
+    {
+      "path": "12-stop-receiver-ready-1.xml",
+      "sha256": "28bcac226c31d4f7df8ab93cfd3fc563d8bef23160018b088610e04796ef4842"
+    },
+    {
+      "path": "12-transfer-page-return-0-dump.txt",
+      "sha256": "b7c49667021c918fb22ca0cb5ad5138be689e4a7fdb5b4e0687125966e779473"
+    },
+    {
+      "path": "12-transfer-page-return-0-nodes.json",
+      "sha256": "8e4b8bc6a0e7301f1c586b3322eb92b6c0e2eb4b4a775eb61ffbaa28a829d5b0"
+    },
+    {
+      "path": "12-transfer-page-return-0.xml",
+      "sha256": "19d5d0527a8a33dabdf5bcacb03d9e78de8e89cd1b20ae9fffc4236fe3980afb"
+    },
+    {
+      "path": "12-transfer-page-return-1-dump.txt",
+      "sha256": "1459cea429d4c72aedee1aa80c62d4d8f209aceadfee6d53e825512e56339bee"
+    },
+    {
+      "path": "12-transfer-page-return-1-nodes.json",
+      "sha256": "a5023e5c5e2c8002721da5ef71661f82c96d3f57c580d9be8270a71c2543b878"
+    },
+    {
+      "path": "12-transfer-page-return-1.xml",
+      "sha256": "19d5d0527a8a33dabdf5bcacb03d9e78de8e89cd1b20ae9fffc4236fe3980afb"
+    },
+    {
+      "path": "12-transfer-page-task-state-dump.txt",
+      "sha256": "5e24e926c82cb5757093a1cfb3de51c03d56b99b3748da8ad8360b523206a6b5"
+    },
+    {
+      "path": "12-transfer-page-task-state-nodes.json",
+      "sha256": "7ab2c1bf0c25bab2bd452393d5630a988c5100505f2afd7619e63cef7bbff16d"
+    },
+    {
+      "path": "12-transfer-page-task-state.xml",
+      "sha256": "19d5d0527a8a33dabdf5bcacb03d9e78de8e89cd1b20ae9fffc4236fe3980afb"
+    },
+    {
+      "path": "13-library-0-dump.txt",
+      "sha256": "edaa9e8127c556763e5dffc36aa035a969cba4395aab0b24c396226037f7f293"
+    },
+    {
+      "path": "13-library-0-nodes.json",
+      "sha256": "c26f2f0fb03826a72c08f60b6d6aedc0789bab7d8d9bbb305e9bd4b79af38f99"
+    },
+    {
+      "path": "13-library-0.xml",
+      "sha256": "d7bb34b9136a8ffe5fe5c5e0bfa9122e1b84aa96f64c323b84298c5b1d4e51f5"
+    },
+    {
+      "path": "13-library-1-dump.txt",
+      "sha256": "3ab94e6bb5a255f2ff546bfcd03c70a20baba4bb38e719116482f9a7a0d5fe70"
+    },
+    {
+      "path": "13-library-1-nodes.json",
+      "sha256": "92d84fe29852af0ee8a0c60f262f272c44b7b5479fc0ce69920f548cd9adf18e"
+    },
+    {
+      "path": "13-library-1.xml",
+      "sha256": "d7bb34b9136a8ffe5fe5c5e0bfa9122e1b84aa96f64c323b84298c5b1d4e51f5"
+    },
+    {
+      "path": "13-library-two-books-dump.txt",
+      "sha256": "08f4cd83815fe2d7193896503e5a18da0fe8ac41c2fa8e85fc327db8326965f8"
+    },
+    {
+      "path": "13-library-two-books-nodes.json",
+      "sha256": "e19d2785da46d421908c89c5ae06865f7cdc881d903951a116ed4275bb38c3f0"
+    },
+    {
+      "path": "13-library-two-books.xml",
+      "sha256": "d7bb34b9136a8ffe5fe5c5e0bfa9122e1b84aa96f64c323b84298c5b1d4e51f5"
+    },
+    {
+      "path": "13-transfer-back-to-library-input.json",
+      "sha256": "fc0fd3e9aff13e393f01f8bb4d0001a4406d7484ee8bd590b86db43f69d3c41d"
+    },
+    {
+      "path": "13-transfer-back-to-library-native-injection.json",
+      "sha256": "ab0954332c01eaa7a05e56c80ace5c29dbb5405a29ab8d140a52b9d46ebf7bf3"
+    },
+    {
+      "path": "13-transfer-back-to-library-native-injection.log",
+      "sha256": "df0b855895c9daff202f2330749ba45ca46ebc3d5338f6a7e7343d54d63cde32"
+    },
+    {
+      "path": "13-transfer-back-to-library-ready-0-dump.txt",
+      "sha256": "02e87ac6021e5b2eae4cc3c187b0f85e0cac978bdc90a0e7bb97a015563d23db"
+    },
+    {
+      "path": "13-transfer-back-to-library-ready-0-nodes.json",
+      "sha256": "fdd76bf45e7b53c9cba8aa75658f6621812bc28596d9fb5fec76412f29dc90a6"
+    },
+    {
+      "path": "13-transfer-back-to-library-ready-0.xml",
+      "sha256": "19d5d0527a8a33dabdf5bcacb03d9e78de8e89cd1b20ae9fffc4236fe3980afb"
+    },
+    {
+      "path": "13-transfer-back-to-library-ready-1-dump.txt",
+      "sha256": "e5886fcd71a62f24ad49ec3f21005df4e3677656f4cab006cec26abbbe360792"
+    },
+    {
+      "path": "13-transfer-back-to-library-ready-1-nodes.json",
+      "sha256": "892ca2956c9b4ac9065a0bad1f2aedc821ae3062924b36e59bda69810752c0c6"
+    },
+    {
+      "path": "13-transfer-back-to-library-ready-1.xml",
+      "sha256": "19d5d0527a8a33dabdf5bcacb03d9e78de8e89cd1b20ae9fffc4236fe3980afb"
+    },
+    {
+      "path": "14-open-recovered-text-input.json",
+      "sha256": "1264cb95ac61ce64439f160285505de4c2663cd1e70219ee52b1b305b724fc0e"
+    },
+    {
+      "path": "14-open-recovered-text-native-injection.json",
+      "sha256": "801946238425d3e7f68360367f5892723d6d8d681d1a0482e6f6d9b4a8e51b63"
+    },
+    {
+      "path": "14-open-recovered-text-native-injection.log",
+      "sha256": "209810bf0b62b4a91a443ab5c71997912899345d3c888fab0391dd0bff59f528"
+    },
+    {
+      "path": "14-open-recovered-text-ready-0-dump.txt",
+      "sha256": "4f3013435732df5ec237bf6fbc0e05a7726517ec70f1704f9e8b62efca3b3217"
+    },
+    {
+      "path": "14-open-recovered-text-ready-0-nodes.json",
+      "sha256": "45def93c61bb0562de97a3e64f3db9cbd08bb69d59894f6397d74e3fe6b6e2ee"
+    },
+    {
+      "path": "14-open-recovered-text-ready-0.xml",
+      "sha256": "d7bb34b9136a8ffe5fe5c5e0bfa9122e1b84aa96f64c323b84298c5b1d4e51f5"
+    },
+    {
+      "path": "14-open-recovered-text-ready-1-dump.txt",
+      "sha256": "ca13bb37e0fe0f10ed0cf12b03b2f9ee3a53b9662349ac14511f86cee5a4f921"
+    },
+    {
+      "path": "14-open-recovered-text-ready-1-nodes.json",
+      "sha256": "f7835ecf47fdf7f8369bc8cb0db2a1498900845485c9ee7acd6ce1ca217a4e41"
+    },
+    {
+      "path": "14-open-recovered-text-ready-1.xml",
+      "sha256": "d7bb34b9136a8ffe5fe5c5e0bfa9122e1b84aa96f64c323b84298c5b1d4e51f5"
+    },
+    {
+      "path": "14-original-text-native-result.json",
+      "sha256": "7e44871003023b3a45dfbd9c3528ca48f4fdeeb73f56becf16fb2600fbc6975d"
+    },
+    {
+      "path": "14-recovered-text-0-dump.txt",
+      "sha256": "f386534f518f818d24469a585197d94c1b41402efbf72e25aeb004ef534a866a"
+    },
+    {
+      "path": "14-recovered-text-0-nodes.json",
+      "sha256": "ccc5ee6f5494fe4f95c36e8f64b006861a80aae8565982e5d7d866c2fd0d44ee"
+    },
+    {
+      "path": "14-recovered-text-0.xml",
+      "sha256": "14826a3da3c88fd269de14794ca277753af7d9005720988e201cef537ab3b4a0"
+    },
+    {
+      "path": "14-recovered-text-original.png",
+      "sha256": "0bb9ea88cb492b02bd7a72f75ebfa75e2473b44603617357d191e7a3fb5580cc"
+    },
+    {
+      "path": "14-recovered-text-preview.jpg",
+      "sha256": "08b6b79e1b8d90c0d21d0a150417c849847df5fcd7eb5f817151039dd7c19495"
+    },
+    {
+      "path": "14-recovered-text-preview.png",
+      "sha256": "a5eda001f9bfcdc4632dc5eacedf7bddf53b02fbb1405a62d7e1692994b71c4d"
+    },
+    {
+      "path": "15-show-text-reader-toolbar-native-injection.json",
+      "sha256": "0c40d19c4db6513ac08ba3cdc8839bd100a2a5f9866c561a6cfa3b9197e36c90"
+    },
+    {
+      "path": "15-show-text-reader-toolbar-native-injection.log",
+      "sha256": "d581a1b6c9c56ccb2d2d051aa78cba02f6ef70e3229319a3755d4368371fc8a7"
+    },
+    {
+      "path": "15-text-toolbar-dump.txt",
+      "sha256": "b878ab4436cd9e1f41d543cd51834a9bc4fc1cdabcb9d384a38171b0e52b9c88"
+    },
+    {
+      "path": "15-text-toolbar-nodes.json",
+      "sha256": "655f4bc6866a46a05378e8ca05eddbc96bf9de2f0171f06258eab4422773f232"
+    },
+    {
+      "path": "15-text-toolbar.xml",
+      "sha256": "51b17dd1cc94d3c0006a3d441ad9bedf215f382a89bd26e2f2909466c0b80eb1"
+    },
+    {
+      "path": "16-close-recovered-text-input.json",
+      "sha256": "a98fb0958957a91172603450b16ee755656c878fe9ebbe88cf850d4a14c512aa"
+    },
+    {
+      "path": "16-close-recovered-text-native-injection.json",
+      "sha256": "2a79de10f4e666f830e5082106dc415a9010c2a3b600b3d2942fc5555760acee"
+    },
+    {
+      "path": "16-close-recovered-text-native-injection.log",
+      "sha256": "b47a5dd80efc7b6d94453e2a45349554dcdb6fa77e84ede1acfd05dbd77cd922"
+    },
+    {
+      "path": "16-close-recovered-text-ready-0-dump.txt",
+      "sha256": "92930377746d4f009dcac15554b821f0f8d6dad166e3a997724a85e3ae9d7fed"
+    },
+    {
+      "path": "16-close-recovered-text-ready-0-nodes.json",
+      "sha256": "ba8b362e30cb465b8d36f3f015b960552206bfe312e237e63431e5a4882da55d"
+    },
+    {
+      "path": "16-close-recovered-text-ready-0.xml",
+      "sha256": "dc31b47e4d4cb86c093057852f8aaab5c531ecbb64e60a3f89220c49a19873d9"
+    },
+    {
+      "path": "16-close-recovered-text-ready-1-dump.txt",
+      "sha256": "df8d9abb90506a61e1e5e30a1ff8b44bf641dfc54e69f4b8e9117e504cce04e8"
+    },
+    {
+      "path": "16-close-recovered-text-ready-1-nodes.json",
+      "sha256": "17c280231095938588040079d951876c6baef7adc60cecdd76ad3e7496448a6c"
+    },
+    {
+      "path": "16-close-recovered-text-ready-1.xml",
+      "sha256": "c612e62594a1fa6d1be000d3f128cfeee3f83765d40cf4b9ae7f28ff3b4cfa8c"
+    },
+    {
+      "path": "16-library-0-dump.txt",
+      "sha256": "5124687a5004b2cdb5a2e3783c63565e5537fd14d186689afe39e43842240fef"
+    },
+    {
+      "path": "16-library-0-nodes.json",
+      "sha256": "8e159402a009982970a51bed018a6b03f6c0af96de4b03ede449e8fca367087b"
+    },
+    {
+      "path": "16-library-0.xml",
+      "sha256": "790e512aa493167a25367b71e4632a4f86fd27fc4110868b50e7e1ef6f1d3f6a"
+    },
+    {
+      "path": "16-library-1-dump.txt",
+      "sha256": "650b7c30a35fda10b1e7285620f67d9c565b5fd17b40dc91f7fe2fd43c9a431e"
+    },
+    {
+      "path": "16-library-1-nodes.json",
+      "sha256": "f9fa0128f127b5971d7327d500f16d5d5a39179383edfb27aa6eba8cfcb1bad4"
+    },
+    {
+      "path": "16-library-1.xml",
+      "sha256": "790e512aa493167a25367b71e4632a4f86fd27fc4110868b50e7e1ef6f1d3f6a"
+    },
+    {
+      "path": "16-two-books-before-cold.json",
+      "sha256": "d6b2d6f67f1900e984cdc9bec2af8f80f51853cd86c8f34cc7744729654168d7"
+    },
+    {
+      "path": "16-two-books-before-cold.tar",
+      "sha256": "c04d06fd8ba5ace43064c9a9eff1659be9370f1858684d19680fe298338ba7b8"
+    },
+    {
+      "path": "17-cold-library-0-dump.txt",
+      "sha256": "f953de9cad1afedfd79d96c43c9d1167ad79f95c2fadf6595730a6e47a0c02b5"
+    },
+    {
+      "path": "17-cold-library-0-nodes.json",
+      "sha256": "dd4dc964fc2828f2ba92b3d10717c9b1427f53f31ddf780c2365f5a40e80ac75"
+    },
+    {
+      "path": "17-cold-library-0.xml",
+      "sha256": "790e512aa493167a25367b71e4632a4f86fd27fc4110868b50e7e1ef6f1d3f6a"
+    },
+    {
+      "path": "17-cold-library-1-dump.txt",
+      "sha256": "0dfb86d40bd429a522374e4e030380c9768c6880f1baa9db62cded85d4aee951"
+    },
+    {
+      "path": "17-cold-library-1-nodes.json",
+      "sha256": "aff433667960a510c21d3206f8785c3c3c6cb6f2a767322337154212b74d59bf"
+    },
+    {
+      "path": "17-cold-library-1.xml",
+      "sha256": "790e512aa493167a25367b71e4632a4f86fd27fc4110868b50e7e1ef6f1d3f6a"
+    },
+    {
+      "path": "17-cold-library-ui-dump.txt",
+      "sha256": "096e45425e39b9f9093c53e6836a49078cf4227b16b52a13274df4b284ef9ee5"
+    },
+    {
+      "path": "17-cold-library-ui-nodes.json",
+      "sha256": "6ba0714237d360531c234cf06e7dcd816a7755f99b77e3e83d246208314c7218"
+    },
+    {
+      "path": "17-cold-library-ui.xml",
+      "sha256": "790e512aa493167a25367b71e4632a4f86fd27fc4110868b50e7e1ef6f1d3f6a"
+    },
+    {
+      "path": "17-cold-result.json",
+      "sha256": "83735bc8b470764ab5ab855ede617405006f6eb400f3e6d3ef0b4f31a3550388"
+    },
+    {
+      "path": "17-two-books-after-cold.json",
+      "sha256": "9172614c4bf6d03968d8a4aa83b66b44572d13419af0a52c4ad576024fdf139f"
+    },
+    {
+      "path": "17-two-books-after-cold.tar",
+      "sha256": "307aadcd636eeae0b7d42bd0daa1df52f92395eba62dadc1fe519004601e10b7"
+    },
+    {
+      "path": "17-wifi-cold-launch-foreground.json",
+      "sha256": "ce4364fd7a5bf4114e564ad0a7793849b00f482409400bb15e8f19c6654548f5"
+    },
+    {
+      "path": "18-cleanup-selection-ui-dump.txt",
+      "sha256": "9760b46263093512fd3c0aac645706ad68b010ef123f8fcb71c7899d947a1dc8"
+    },
+    {
+      "path": "18-cleanup-selection-ui-nodes.json",
+      "sha256": "9fc524596bf7ada43f64fa76d42d1700e84b714a0f5dca1358c011da8004476a"
+    },
+    {
+      "path": "18-cleanup-selection-ui.xml",
+      "sha256": "961b6b745ad8e15e6bc8c5ba6630786d8d2672103a8dc46dbede8945f426a217"
+    },
+    {
+      "path": "18-select-cleanup-books-input.json",
+      "sha256": "e1278af0ac54acf9f4fcf2c95caf4edfc20cfac62b112dec1c17e3223becd89f"
+    },
+    {
+      "path": "18-select-cleanup-books-native-injection.json",
+      "sha256": "4384ed16779da8a66be56b84b56e0130b59f5884f8862dff74e3e4cc9e2907ef"
+    },
+    {
+      "path": "18-select-cleanup-books-native-injection.log",
+      "sha256": "6fc3d8e80d105ebe78f16521ad547fec43899a0dc04290258c1dcdc830922e05"
+    },
+    {
+      "path": "18-select-cleanup-books-ready-0-dump.txt",
+      "sha256": "159f53177dee8251def8149ab8becffa506f66daf9824137a33b5795b8e6615b"
+    },
+    {
+      "path": "18-select-cleanup-books-ready-0-nodes.json",
+      "sha256": "1e7051ec55be19f72239455587063571a31670fd8290beb2fef823208c88e9b1"
+    },
+    {
+      "path": "18-select-cleanup-books-ready-0.xml",
+      "sha256": "790e512aa493167a25367b71e4632a4f86fd27fc4110868b50e7e1ef6f1d3f6a"
+    },
+    {
+      "path": "18-select-cleanup-books-ready-1-dump.txt",
+      "sha256": "b588442333ca0ac0e4974fff71a02eb3d687f0d3e78459e2838560d5f0bf9efc"
+    },
+    {
+      "path": "18-select-cleanup-books-ready-1-nodes.json",
+      "sha256": "2fca338e967c66299b982db6e8b39246e062097a8bf051463f4096a289d3e261"
+    },
+    {
+      "path": "18-select-cleanup-books-ready-1.xml",
+      "sha256": "790e512aa493167a25367b71e4632a4f86fd27fc4110868b50e7e1ef6f1d3f6a"
+    },
+    {
+      "path": "19-confirm-two-only-0-dump.txt",
+      "sha256": "ce83d187e1b1778e63b34d3b4b94b5f0881c298f3fc63d930b59b909d926c5d9"
+    },
+    {
+      "path": "19-confirm-two-only-0-nodes.json",
+      "sha256": "4430e7b89751158ff29fd2c81e86847c78a54b3399626bcf8ab290b0bd4474ee"
+    },
+    {
+      "path": "19-confirm-two-only-0.xml",
+      "sha256": "5048d5770d2f373e49161e667757e7d7e2f243d41f4013c4224f54add608f466"
+    },
+    {
+      "path": "19-confirm-two-only-1-dump.txt",
+      "sha256": "d05b48374a3d48e95fe80bcd0c115b703eb58b9d4c7c8443fa2014c0b23c9017"
+    },
+    {
+      "path": "19-confirm-two-only-1-nodes.json",
+      "sha256": "6c483845b951ff023279bab79385e346bde9bbb24a60c34d9322810b0bae4ac9"
+    },
+    {
+      "path": "19-confirm-two-only-1.xml",
+      "sha256": "5048d5770d2f373e49161e667757e7d7e2f243d41f4013c4224f54add608f466"
+    },
+    {
+      "path": "19-remove-confirmation-dump.txt",
+      "sha256": "e1bc47014d0ea9a2b5819768badda5f32470da62214fb7fc7bbd7389226a01e0"
+    },
+    {
+      "path": "19-remove-confirmation-nodes.json",
+      "sha256": "0320209622016bf25d934f4f4c5a39c64eb4595e4bbcb7da1cf02dfa86f1608b"
+    },
+    {
+      "path": "19-remove-confirmation.xml",
+      "sha256": "ea09c264e8614974fb412d3c597035c3311ec83c5bbd703a25b56b15b83a0683"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-input.json",
+      "sha256": "60ece7dbe67a746369760a0371a31811ab0492b062d6fb3cb18446827c466a13"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-native-injection.json",
+      "sha256": "c5ce41ed73d41c381f3cb4eaf2d9414fcc50d4401f57c4ffaaa62fd116d63c33"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-native-injection.log",
+      "sha256": "cc6cbca1b164990d6cd71586740c3936619dd0154999300e80eb76911319e207"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-ready-0-dump.txt",
+      "sha256": "5e57146a3e07c59117191ee28e3c49f00ce14c12199b5dff9fa449e88f72b817"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-ready-0-nodes.json",
+      "sha256": "4715b1219a930a99c0d3f2db9e3ffe099e14fdfbd7c674641281cfc670151799"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-ready-0.xml",
+      "sha256": "5048d5770d2f373e49161e667757e7d7e2f243d41f4013c4224f54add608f466"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-ready-1-dump.txt",
+      "sha256": "40905ad2d573f157378839913f66494150be3a6ed8093d2a4c4dfc0efae27820"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-ready-1-nodes.json",
+      "sha256": "7ec14c13b612d28e64bdde6e2a6562a291ae786d127efb0e11a1ccd1ef242410"
+    },
+    {
+      "path": "19-remove-owned-books-dialog-ready-1.xml",
+      "sha256": "5048d5770d2f373e49161e667757e7d7e2f243d41f4013c4224f54add608f466"
+    },
+    {
+      "path": "19-select-two-owned-books-input.json",
+      "sha256": "58c3e8e69f8eb075c26e81a52105d58c915297c3e752805303d8648692373c2b"
+    },
+    {
+      "path": "19-select-two-owned-books-native-injection.json",
+      "sha256": "895cfe5c62c645296356cc39109601b4aac6760aa65415bc864dbfa261e22d68"
+    },
+    {
+      "path": "19-select-two-owned-books-native-injection.log",
+      "sha256": "1934d18b306064a55824539a79a78a45a12e780f25b7c38936fc099a4e18c054"
+    },
+    {
+      "path": "19-select-two-owned-books-ready-0-dump.txt",
+      "sha256": "c50eabceb77979067e5225990e4337ace70cc1e497acdaa1e4bc47bc3b78906a"
+    },
+    {
+      "path": "19-select-two-owned-books-ready-0-nodes.json",
+      "sha256": "be454eb1a7ae2ad2debab8662a01615646c7a6217f12c451d211d7070cb8889a"
+    },
+    {
+      "path": "19-select-two-owned-books-ready-0.xml",
+      "sha256": "961b6b745ad8e15e6bc8c5ba6630786d8d2672103a8dc46dbede8945f426a217"
+    },
+    {
+      "path": "19-select-two-owned-books-ready-1-dump.txt",
+      "sha256": "cce543f9ac2deedc2eb157703270253ab34bf51928c33257fd0bc77391852b32"
+    },
+    {
+      "path": "19-select-two-owned-books-ready-1-nodes.json",
+      "sha256": "9aaa9f410ba7c4facbc187456aae9eebe314826ee64f0322e0bf2c93f94bc042"
+    },
+    {
+      "path": "19-select-two-owned-books-ready-1.xml",
+      "sha256": "961b6b745ad8e15e6bc8c5ba6630786d8d2672103a8dc46dbede8945f426a217"
+    },
+    {
+      "path": "20-after-formal-delete.json",
+      "sha256": "a0e4e144cfb8525bfea6ed7477bc54ea026a85ef405f5318d8f05f2ac47fa4c8"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-input.json",
+      "sha256": "51eaef678c104318fea2fc9c9b52f86850fa71c30e2eeb30ddc5360c8888c32e"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-native-injection.json",
+      "sha256": "440d918493844b927a1a89790eb7df2ac1db6958c9c96f5d7a7fbf63b2fcf0fd"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-native-injection.log",
+      "sha256": "0f91c579881ee7ac1e5d0068a6185daadeb5076801fdca7a81ef06c76bb833da"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-ready-0-dump.txt",
+      "sha256": "3a5247f39afb833878525b1e5f9d3bfcbedea16474800a29b28e890380604351"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-ready-0-nodes.json",
+      "sha256": "11ee0e2a817dbe89b2f1789d8c28aa1a11291bcc21872fe9cea327139f84a944"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-ready-0.xml",
+      "sha256": "ea09c264e8614974fb412d3c597035c3311ec83c5bbd703a25b56b15b83a0683"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-ready-1-dump.txt",
+      "sha256": "a513f499a85d9ce1b9bbfbf9daeacf6b44b76065ff2044202de9e96578e9c27a"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-ready-1-nodes.json",
+      "sha256": "0853a20e38ef82bfd47e3158f0d01724f50887cdda6bcdb9899da3bdfe9690eb"
+    },
+    {
+      "path": "20-confirm-delete-two-owned-ready-1.xml",
+      "sha256": "ea09c264e8614974fb412d3c597035c3311ec83c5bbd703a25b56b15b83a0683"
+    },
+    {
+      "path": "20-empty-library-0-dump.txt",
+      "sha256": "8af7783eeea94082bafd82f18e53844c195b1ba35628431359cdcd0197520be4"
+    },
+    {
+      "path": "20-empty-library-0-nodes.json",
+      "sha256": "cc235cfa07af05cfa33faebc83d37c84eb9a7552001410e36c7ad6e64d9979d5"
+    },
+    {
+      "path": "20-empty-library-0.xml",
+      "sha256": "795ee64237addc6a4a6dcf6c7db35f0d891899f14bb09e05bd005c641bdd64ca"
+    },
+    {
+      "path": "20-empty-library-1-dump.txt",
+      "sha256": "f386534f518f818d24469a585197d94c1b41402efbf72e25aeb004ef534a866a"
+    },
+    {
+      "path": "20-empty-library-1-nodes.json",
+      "sha256": "9a2b9a5aa8dd015252160118e503a67bad7b91917b0cf2a02820f93659fcb357"
+    },
+    {
+      "path": "20-empty-library-1.xml",
+      "sha256": "795ee64237addc6a4a6dcf6c7db35f0d891899f14bb09e05bd005c641bdd64ca"
+    },
+    {
+      "path": "20-formal-empty-library.json",
+      "sha256": "3d8bdaec4c65d4a9ac0145674b6a13353b1d6ee61b1aebece12856b59d407c03"
+    },
+    {
+      "path": "20-formal-empty-library.tar",
+      "sha256": "6bd72179371649ee3c15a3e44b7dde644c8f5529bc8f26ffa2f80177a344fd8b"
+    },
+    {
+      "path": "21-after-packages.txt",
+      "sha256": "90f509ddb0aba18a893da48e2cfeb9f63641ca00f19dbc1eef358a1247874311"
+    },
+    {
+      "path": "21-final-cleanup.json",
+      "sha256": "50a008045b316498500f62d617f4f2d432d2ac985850137ff312d667ac578974"
+    },
+    {
+      "path": "21-uninstall.log",
+      "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+    },
+    {
+      "path": "archive-import-then-close.py",
+      "sha256": "06f33ed31a005076f13c45b149faae3b24a5d810a42f4f51e03faac6cd065f9f"
+    },
+    {
+      "path": "cleanup-all.py",
+      "sha256": "ace3508892a25bd387c7376ea2b2a386300c0bba8fbdd3ed6e58d01d5c8f393b"
+    },
+    {
+      "path": "context.py",
+      "sha256": "220f859a9b81c127bea5ed92a63013deba666231782962067a50dfc8a0723189"
+    },
+    {
+      "path": "final-cold.py",
+      "sha256": "749bedd00f3b1b0ba7217685523e1dea07f9843e67019562b45595834c674ad7"
+    },
+    {
+      "path": "network_state.py",
+      "sha256": "9e875f225c11221d64eba3a38c75d2b9e13a0067b92c2a44f948f565bd68db77"
+    },
+    {
+      "path": "original-upload-payload.txt",
+      "sha256": "581e239ca4deb49cd0f71bba841de822f6bbd98c42c44e86eabfca34847b3537"
+    },
+    {
+      "path": "qualify-upload-and-close.py",
+      "sha256": "7abf3af7b3998591d2b10a281cfe9799cd9820ec7a6c3f8f089bdf67ade10461"
+    },
+    {
+      "path": "qualify-upload-initial-rejected.py",
+      "sha256": "481c659b647f1f703bf2ebd3e936b00617eac7f25bbe3e638d84f857cec962d8"
+    },
+    {
+      "path": "read-imported-text.py",
+      "sha256": "a72802e01d99e0a017d777f1d7d6fe44db5077742cfcfc2e6ec39534bac65a4d"
+    },
+    {
+      "path": "receiver.py",
+      "sha256": "8ff1c4fab54081ba0c8dd3ab51b4f199c3299d27a4e5de8548c453fbd8811aea"
+    },
+    {
+      "path": "reopen-upload.py",
+      "sha256": "aae63630630a9b1240edaa1a272d9d3749fa27ed15ee6d0f7c650331b239d12a"
+    },
+    {
+      "path": "start-initial-contract.py",
+      "sha256": "6bb2a48aa72e5579894da5f2998d7ac7f33a099cc4ef81903a05de3a3b297867"
+    },
+    {
+      "path": "switch-and-restore.py",
+      "sha256": "0217a73d14c551c3d8c1431d396dceddabc5a29239404ccae6cf3ebb15942f54"
+    }
+  ]
+}

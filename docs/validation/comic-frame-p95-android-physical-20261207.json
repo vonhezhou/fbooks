@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-07",
+  "status": "android_physical_mesh_and_shader_profile_frame_p95_scoped_acceptance_passed",
+  "scope": "Android 23117RK66C/API36，1080x2400覆盖/420density，单页/LTR/纸张翻页，原创四页CBZ第1/2页交替。Mesh/Shader各新进程30次UiDevice系统触摸，120Hz下build/raster P95均达标；长帧完整保留。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-comic-frames-android-physical-20261207",
+  "artifact": {
+    "sha256": "cc78306e42b9b0ce07e7461150efa788a9ae8a1aa43e3395ef7c10ec869e0739",
+    "bytes": 92046103,
+    "rootInputManifestCount": 534,
+    "unchangedProductInputsExceptApprovedFix": true,
+    "changedSinceOriginal": [
+      "lib/features/reader/presentation/reader_workspace_page.dart"
+    ],
+    "intentionalTemporaryHostDifferences": [
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt"
+    ],
+    "profile": true,
+    "installed": true,
+    "measurementNotStarted": true,
+    "qualificationFailureRetained": "first guard wrongly included intentional host differences; installation happened before guard was resolved, no launch or measurement before corrected qualification",
+    "package": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+    "intentionalHostPurpose": "独立包名/名称及只读硬件状态通道；观察Dart入口原样调用正式main",
+    "aotArm64Qualified": true
+  },
+  "verificationPlan": {
+    "rules": "复用既有epub_reading_performance_metrics.dart与漫画观察器，不改量具Dart；原生只读身份/热状态/前台/省电。帧号对应和nearest-rank P95用Python独立复算。",
+    "native": "正式系统选择器导入原创CBZ，正式书卡/设置，UiDevice坐标正反拖动，逐次8秒只读位置守卫；每renderer新进程，记录首次实际拖动。书库state拒绝路径实际执行。",
+    "notRepeated": "本轮产品无新增改动，沿用伴读缓存修复后的20项模块、分析及全量5489；不穷举外部接口业务分支。"
+  },
+  "protocol": {
+    "inputsPerRenderer": 30,
+    "nativeDownUpPerRenderer": 30,
+    "nativeCancelPerRenderer": 0,
+    "independentProcessPerRenderer": true,
+    "coordinatesPhysical": {
+      "forward": [
+        900,
+        1100,
+        180,
+        1100
+      ],
+      "reverse": [
+        180,
+        1100,
+        900,
+        1100
+      ]
+    },
+    "swipeSteps": 130,
+    "approxSwipeMs": 650,
+    "perInputStoredLocatorReadinessSeconds": 8,
+    "allRegisteredFramesRetained": true,
+    "observedPainterMustMatch": true,
+    "hardwareGuards": "before/after nominal thermal0, foreground0, lowPowerMode=false;不声称连续热状态采样",
+    "noCallbackOrLocatorInjection": true
+  },
+  "scenes": [
+    {
+      "renderer": "mesh",
+      "pid": 25876,
+      "sceneValid": true,
+      "pointerDownCount": 30,
+      "pointerUpCount": 30,
+      "pointerCancelCount": 0,
+      "errors": [],
+      "metrics": {
+        "frameCount": 6528,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 120.00000762939453,
+            "frameBudgetUs": 8333.332803514302,
+            "frameCount": 6528,
+            "buildP95Us": 5617,
+            "rasterP95Us": 2066,
+            "buildMaxUs": 12520,
+            "rasterMaxUs": 6697,
+            "buildOverBudgetCount": 26,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.003982843137254902,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "hardwareBefore": {
+        "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+        "pid": 25876,
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "applicationState": 0,
+        "maximumFramesPerSecond": 120,
+        "platform": "android",
+        "thermalScale": "Android PowerManager THERMAL_STATUS_NONE=0"
+      },
+      "hardwareAfter": {
+        "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+        "pid": 25876,
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "applicationState": 0,
+        "maximumFramesPerSecond": 120,
+        "platform": "android",
+        "thermalScale": "Android PowerManager THERMAL_STATUS_NONE=0"
+      },
+      "raw": "27-mesh-complete.json",
+      "independentAudit": {
+        "uniqueOrderedRegistrations": true,
+        "everyRegisteredFrameHasTiming": true,
+        "nearestRankP95Recalculated": true,
+        "frameCount": 6528,
+        "passes": true
+      },
+      "sceneUs": 145082559,
+      "observerUs": 49314
+    },
+    {
+      "renderer": "shader",
+      "pid": 6027,
+      "sceneValid": true,
+      "pointerDownCount": 30,
+      "pointerUpCount": 30,
+      "pointerCancelCount": 0,
+      "errors": [],
+      "metrics": {
+        "frameCount": 6102,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 120.00000762939453,
+            "frameBudgetUs": 8333.332803514302,
+            "frameCount": 6102,
+            "buildP95Us": 796,
+            "rasterP95Us": 4499,
+            "buildMaxUs": 5609,
+            "rasterMaxUs": 16902,
+            "buildOverBudgetCount": 0,
+            "rasterOverBudgetCount": 170,
+            "buildOverBudgetFraction": 0.0,
+            "rasterOverBudgetFraction": 0.027859718125204852,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "hardwareBefore": {
+        "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+        "pid": 6027,
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "applicationState": 0,
+        "maximumFramesPerSecond": 120,
+        "platform": "android",
+        "thermalScale": "Android PowerManager THERMAL_STATUS_NONE=0"
+      },
+      "hardwareAfter": {
+        "bundle": "com.github.vonhezhou.fbooks.comicPhysicalAcceptance20261201",
+        "pid": 6027,
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "applicationState": 0,
+        "maximumFramesPerSecond": 120,
+        "platform": "android",
+        "thermalScale": "Android PowerManager THERMAL_STATUS_NONE=0"
+      },
+      "raw": "31-shader-complete.json",
+      "independentAudit": {
+        "uniqueOrderedRegistrations": true,
+        "everyRegisteredFrameHasTiming": true,
+        "nearestRankP95Recalculated": true,
+        "frameCount": 6102,
+        "passes": true
+      },
+      "sceneUs": 144922746,
+      "observerUs": 43452
+    }
+  ],
+  "retainedFailures": [
+    {
+      "case": "首轮重建镜像缺profile依赖",
+      "classification": "环境配置错误",
+      "resolution": "恢复此前成功构建使用的FLUTTER_STORAGE_BASE_URL官方地址；48秒失败日志和后续2.583秒成功日志分别保留。"
+    },
+    {
+      "case": "产物资格首守卫将临时host差异当产品不一致",
+      "classification": "量具审计条件错误/接续顺序错误",
+      "resolution": "安装在首守卫失败后发生，未开始测量；随后逐项核实manifest/Activity为已准备的隔离名和只读通道，其他输入精确、仅工作区文件相对原版改变，资格通过后才启动。"
+    },
+    {
+      "case": "文件选择器两种确认触摸未返回",
+      "classification": "量具被IME剪贴板覆盖",
+      "resolution": "原树暴露被覆盖按钮；OS图确认遮挡，Back隐藏输入法且mInputShown=false后完成交付。旧失败保留。录音权限弹窗在尝试拒绝前已消失，无拒绝或允许输入发出，不推断其最终授权状态。"
+    },
+    {
+      "case": "首Mesh组在一次拖动后过早检查保存位置",
+      "classification": "量具即时断言错误",
+      "resolution": "后只读locator已page1，1down/1up/0cancel无error；整组sceneValid=false保留。正式还原第1页并新进程重测完整30次，使用既定8秒就绪守卫，不合并残组。"
+    },
+    {
+      "case": "pidof无进程/启动瞬时返回1",
+      "classification": "量具将正常终态/未就绪视为命令故障",
+      "resolution": "只读核实际进程并接续，无重复终止/启动。"
+    }
+  ],
+  "limitations": [
+    "仅单物理Android/合成四页/单页LTR/当前分辨率；不代表双页、RTL、双书、远程跨章、超大图和真实平板。",
+    "P95达标不等于无卡顿：Mesh26个build超预算帧，Shader170个raster超预算帧；未定位全部长帧根因。",
+    "Profile带只读观察器，不推导Release性能或无观察器扰动基线、全冷开书/内存/长期热负载。",
+    "没有真实人手手感或外设/无障碍完整结论；C仍8项未完成。"
+  ],
+  "cleanup": {
+    "formalDeleteReturnedTwelveTablesToDefaultLibrary": true,
+    "managedAssetsRemoved": true,
+    "externalFixtureRemoved": true,
+    "ownProfilePackageUninstalled": true,
+    "temporaryVMForwardRemoved": true,
+    "temporaryCoordinateJarRemoved": true,
+    "stayOnRestored": 0,
+    "accelerometerRotation": "1",
+    "userRotation": "1",
+    "wmSize": "Physical size: 1440x3200\nOverride size: 1080x2400\n",
+    "wmDensity": "Physical density: 560\nOverride density: 420\n",
+    "foreground": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "emptySenderPackageRetainedStoppedForFutureScope": true,
+    "foregroundAfterFinalCleanup": "com.miui.home"
+  },
+  "evidence": [
+    {
+      "file": "current-apk-qualification.json",
+      "sha256": "638286bcafa34d6372c76d993626f165b3610ef92082ccac754b2b1dcd99a73e"
+    },
+    {
+      "file": "current-apk-members.json",
+      "sha256": "1520f1d1dc163657200df1669b2ac5406db9070962be1d50205900e26d5fb5bb"
+    },
+    {
+      "file": "current-root-inputs.json",
+      "sha256": "f5dd5526d88d5036f9f15e218a273ae515ea1ea46a34c04763adebd963741475"
+    },
+    {
+      "file": "04-library-probe-rejected.json",
+      "sha256": "f27a9ed1d29c6106986b2aaf86024ba3d1ed9181bbdbc62cc7fc97b11700115a"
+    },
+    {
+      "file": "21-mesh-incomplete-stop.json",
+      "sha256": "dfbd45868cf3a8a211a713e8a789da900fc74bef6c94dff4245774dab17e85f4"
+    },
+    {
+      "file": "27-mesh-complete.json",
+      "sha256": "d2134bd2bbaead5b6854176a4ef3a229f6758506bd8a1fdce4e9362d37323579"
+    },
+    {
+      "file": "27-mesh-independent-audit.json",
+      "sha256": "7aa6c8f1b0c30f7160d6517a71d73f09d176f331cb649143861209ea952efcdf"
+    },
+    {
+      "file": "31-shader-complete.json",
+      "sha256": "6ff95f521ab6e2c8ab9edff3203fbd36bc527fc1cd9735ad6377f34132df6e25"
+    },
+    {
+      "file": "31-shader-independent-audit.json",
+      "sha256": "4f297323c9a64481a30645eb61ad3bc605702cfff9e8c899395fde87c87e890b"
+    },
+    {
+      "file": "34-cleanup-assertions.json",
+      "sha256": "f4005c47804ebd5b36e9a7be6ce8b8146d8192c668b1dcdefafc9b230479bf9d"
+    }
+  ],
+  "documentationAndSkillReview": "同步清单/路线图/当前审计及输入法遮挡和异步落盘经验；复用现有量具与测试/分析技能，不需新增或修改技能。"
+}

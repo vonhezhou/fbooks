@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-07",
+  "status": "known_general_audience_comic_candidate_still_unavailable",
+  "verificationPlan": {
+    "mockAndUnit": "无产品代码改动，548个已验输入当前全部匹配；不重复5488分析/全量基线。",
+    "realContract": "今日仅只读直连元数据及准确普通漫画jiqimao详情一次，15秒预算，失败后停止；前后源核心精确。",
+    "excluded": "未启动设备、未查询或操作真机、未取其他候选/章节/图片、未修改源/插件/任务或读取容器内部。"
+  },
+  "result": {
+    "status": "candidate_details_unavailable",
+    "metadataStatus": 200,
+    "candidateID": "jiqimao",
+    "details": {
+      "method": "GET",
+      "relativePath": "comics/copy_manga/jiqimao",
+      "proxyUsed": false,
+      "endpointRedacted": true,
+      "timeoutSeconds": 15,
+      "status": 500,
+      "elapsedMs": 2704,
+      "bodySHA256": "3bceb341527c0c39c3b7a7794ebd1cf6761fe9d2826291e485fd54fc34da9a31",
+      "bodyBytes": 144,
+      "errorCode": "PLUGIN_SOURCE_ERROR",
+      "requestId": "req-lnp",
+      "publicErrorMessageWithURLsRedacted": "漫画源执行失败，请稍后重试、更新或更换漫画源。"
+    },
+    "chapterGroupCount": 0,
+    "sourceCoreBeforeAfterExact": true,
+    "sourceCount": 3,
+    "sourceCoreSHA256": "7cf56811b084161f4063b853546043554f1b69537e02059f2703937cf20ebb98",
+    "detailsRequested": true,
+    "noDeviceUsed": true,
+    "noSourcePluginTaskOrConfigurationWrites": true,
+    "noOtherCandidateOrImageRequestAfterFailure": true
+  },
+  "currentProductInputsMatchLastQualified548": true,
+  "sourceCoreMatchesDecember5": true,
+  "serviceStateInterpretation": "元数据200而本候选详情500/PLUGIN_SOURCE_ERROR；不推断所有源不可用，不把外部详情失败当Fbooks产品故障。",
+  "nextRequiredConditions": [
+    "可用社区漫画详情/章节，才能继续远程跨章验收。",
+    "原C清单真机/真实无线/听辨范围保留；不以重复模拟器路径代替。"
+  ],
+  "documentationAssessment": "本轮仅文档/验收记录修改；已按明确答复应用两个最小补丁，补当前状态以免历史待答被误作阻塞。核对实际代码、JSON/证据/链接与diff；不运行无关Flutter测试，既有技能足够，无需新技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-mansou-preflight-20261207/01-metadata-before.json",
+      "sha256": "b7b5c88182aef2b8e59ae18364a70dbcad5142ef8f422c17fc5c4368a887692d"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-preflight-20261207/02-candidate-details.json",
+      "sha256": "658bee9f543819eff6c9822fb9f5984c4875486ac79f3a8252a9d8d4b77312e2"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-preflight-20261207/03-metadata-after.json",
+      "sha256": "4dabcf85801e6d9d335281cc96dd1b115f51636badc39acaf39073d3ac610716"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-preflight-20261207/04-result.json",
+      "sha256": "d9ec040c78fafbaa301cbdd29a68dce9eaf5fad6b44920e975675b651eb8f7ec"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-preflight-20261207/check.py",
+      "sha256": "4668fcf63cd64cb787104ada07ba2073b60337a3a271b467f93c42a60ea66b40"
+    }
+  ],
+  "priorPendingDecisionState": "iOS直接多选平台边界决定及额外架构说明更新仍待答，当前补丁已准备而未应用。",
+  "appliedApprovedProposals": {
+    "iosDirectMultiBoundary": "/private/tmp/fbooks-review-decisions-20261207/ios-direct-multi-boundary.patch",
+    "architectureSharingAndBackup": "/private/tmp/fbooks-review-decisions-20261207/architecture-share-backup.patch"
+  },
+  "userDecisionsResolved": {
+    "iosTestedComboLimitationAccepted": true,
+    "architectureSharingAndBackupUpdateApprovedAndApplied": true,
+    "wholeChecklistItemAutomaticallyMarkedComplete": false
+  }
+}

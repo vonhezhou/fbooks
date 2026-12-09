@@ -1,0 +1,1055 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_current_geometry_patch_formal_iphone_profile_native_close_companion_and_cold_recovery_passed",
+  "rawEvidenceRoot": "/private/tmp/fbooks-comic-geometry-fixed-iphone-20261208",
+  "notEntireChecklistCompletion": true,
+  "device": {
+    "model": "iPhone 12",
+    "udid": "00008101-000110183612001E",
+    "bundle": "com.github.vonhezhou.fbooks.geometryFixed20261208",
+    "PIDs": [
+      10308,
+      10311,
+      10314
+    ],
+    "XRNotUsed": true
+  },
+  "authorization": "沿用独立包验收授权，用户本轮确认已解锁后实时核passcodeRequired=false才安装；不使用原应用容器。",
+  "verificationPlan": {
+    "logic": "复用上一轮最小语义几何先红后绿与5526完整基线，当前Dart/资源/第三方/锁与实际包518项精确；本轮仅SDK工具URI解析改动，14项Python边界回归，不重复Flutter全量。",
+    "native": "正式main独立Profile，经真实Files选择器导入23页用户漫画。原生下一页/关闭、冷库、RTL双页与Shader设置、30次交替原生拖动派发后首次原生关闭、第二冷进程伴读/关闭及完整locator。原5秒导航守卫不变。",
+    "notVerified": [
+      "没有逐次采样30次手势的locator，不将派发数量宣称为30次业务翻页全部通过",
+      "无新帧P95、实际Flutter接触时长、长期手感、声音或远程Mansou通过",
+      "不回溯追认旧iPhone矩形重叠的确切内部原因"
+    ]
+  },
+  "artifact": {
+    "formalMainAndProductInputsExact": 518,
+    "inputAndKernelQualificationFile": "03-source-and-signing-qualification.json",
+    "inputQualificationSHA256": "2403af8db6c93391c50a263bd4293b8cb281f821ddccfe01802f459db30b191a",
+    "profileBuildSeconds": 53.7,
+    "signedFileCount": 164,
+    "signedAppManifestSHA256": "6b47cca3458cc3b068f1ce45bb4fb678e030a51b6ca7a8e8dc0fd422d7ed0420",
+    "actualGeometrySDKKernelDeps": [
+      ".dart_tool/flutter_build/a58c6e031aaa62cb238509f3c1f7265e/kernel_snapshot_program.d",
+      ".dart_tool/flutter_build/10019e83ccc8504e61dda26d2844d0f2/kernel_snapshot_program.d"
+    ],
+    "frameworkPatchManifest": {
+      "schemaVersion": 1,
+      "sdkVersion": "3.47.9",
+      "frameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+      "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+      "upstreamCommit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+      "target": "packages/flutter/lib/src/semantics/semantics.dart",
+      "originalSHA256": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b",
+      "patchedSHA256": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a",
+      "patchFile": "b304cf18b6864d141cf08e26a07898901cddb4b5.patch",
+      "patchSHA256": "42f12d5b4aced6c50f3984584984d9ab12212c22d26817a5e5a97712681ebce1",
+      "additionalPatches": [
+        {
+          "target": "packages/flutter/lib/src/rendering/object.dart",
+          "patchId": "geometry-reparent-v1",
+          "origin": "project-local; semantics fragment geometry invalidation",
+          "originalSHA256": "292ef7c3a0995054054274827417820556e3afa8211977037460b30e6240aa51",
+          "patchedSHA256": "6ac6a3d682524b19e6a4e05f9bbf58224ac3faf3b35e8a893c0b2e05aa65b7f9",
+          "patchFile": "semantics-geometry-reparent-v1.patch",
+          "patchSHA256": "b8d8318c37e3d0f00ce0f64e842ccbbddd3f874faab958fc265618bb08620935"
+        }
+      ]
+    },
+    "noNewProviderOverridesBindingOrVMProbe": true,
+    "standardRootAppDelegateAndScene": true,
+    "independentKeychainNoSharedAppGroup": true,
+    "acceptanceShareExtensionRemoved": true
+  },
+  "sample": {
+    "file": "/private/tmp/fbooks-comic-geometry-fixed-iphone-20261208/Fixtures/Geometry User Comic.cbz",
+    "bytes": 5954290,
+    "SHA256": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+    "hostOriginalUnchanged": true
+  },
+  "portraitHot": {
+    "PID": 10308,
+    "nativeCloseRect": {
+      "y": 51,
+      "x": 12,
+      "width": 48,
+      "height": 48
+    },
+    "returnedWithinOriginalFiveSeconds": true,
+    "completeLocator": {
+      "publication_id": "654b90d1-ea4b-439d-84dc-78f0e6c66f71",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:1826442804:380194\"}",
+      "progression": 0.08695652173913043,
+      "updated_at": 1796712545
+    },
+    "managedSHA": {
+      "Library/Application Support/fbooks/library/ef357a3f-350f-4d9c-b7ba-de3464cc3cc1.cbz": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+      "Library/Application Support/fbooks/library/212b1aaa-ca95-4854-a48a-37d2f22a183a.webp": "ee492aa75993ea17a1311354083b9ce4e3bc4e71b2971bc18ae6e828d190ba18"
+    },
+    "oldExpectedLabelPageGuardFailedPreserved": true
+  },
+  "portraitCold": {
+    "oldPID": 10308,
+    "newPID": 10311,
+    "all12TablesPreferencesAndManagedSHAExact": true,
+    "completeLocator": {
+      "publication_id": "654b90d1-ea4b-439d-84dc-78f0e6c66f71",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:1826442804:380194\"}",
+      "progression": 0.08695652173913043,
+      "updated_at": 1796712545
+    }
+  },
+  "landscapeLongInput": {
+    "PID": 10311,
+    "dispatchCount": 30,
+    "finalCompleteLocatorEqualsBefore": true,
+    "managedSHAExact": true,
+    "nativeCloseRect": {
+      "y": 8,
+      "x": 59,
+      "width": 48,
+      "height": 48
+    },
+    "libraryWithinOriginalFiveSeconds": true,
+    "noCompensatingCoordinatesOrRepeatedClose": true,
+    "notFramePerformanceOrEachTurnLocatorAcceptance": true
+  },
+  "landscapeCold": {
+    "oldPID": 10311,
+    "newPID": 10314,
+    "all12TablesPreferencesManagedSHAExactAcrossCold": true,
+    "fullLocatorAndProgressionExactAfterFormalResume": true,
+    "RTLDoublePageShaderSavedAndNativeSelected": true,
+    "nativeCompanionRect": {
+      "y": 8,
+      "x": 251,
+      "width": 48,
+      "height": 48
+    },
+    "companionDialogWithinOriginalFiveSeconds": true,
+    "nativeCloseRect": {
+      "y": 8,
+      "x": 59,
+      "width": 48,
+      "height": 48
+    },
+    "libraryWithinOriginalFiveSeconds": true,
+    "noCoordinateCompensation": true,
+    "priorDirectionQueryFailedBecauseBelowFold": true,
+    "noRepeatedOpenOrSettingsToggle": true,
+    "completeLocator": {
+      "publication_id": "654b90d1-ea4b-439d-84dc-78f0e6c66f71",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:1826442804:380194\"}",
+      "progression": 0.08695652173913043,
+      "updated_at": 1796712820
+    }
+  },
+  "nativeCloseAndBookmarkGeometry": [
+    {
+      "type": "XCUIElementTypeButton",
+      "name": "关闭",
+      "label": "关闭",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "59",
+      "y": "8",
+      "width": "48",
+      "height": "48",
+      "index": "1",
+      "traits": "Button"
+    },
+    {
+      "type": "XCUIElementTypeButton",
+      "name": "书签",
+      "label": "书签",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "107",
+      "y": "8",
+      "width": "48",
+      "height": "48",
+      "index": "2",
+      "traits": "Button"
+    }
+  ],
+  "visualQualification": {
+    "portrait": "保留1170×2532原图；CoreGraphics明确顶端1170×360裁剪46544字节，实际关闭图标中心约108,225像素，对应原生[12,51,48,48]中心36,75逻辑点。仅人工核图近似，不声称逐像素几何测量。",
+    "landscape": "2532×1170原图3898742字节，1280宽JPEG177020字节；实际横屏RTL双页与工具栏可见，关闭中心约83,32与原生[59,8,48,48]相符。",
+    "persistentDiagnostic": "独立wildcard签名无共享App Group，正式main显示share_queue诊断条，覆盖部分底部正文；不计完整无遮挡布局、App Group/分享或无线验收。工具栏点击区域不被该条遮挡。",
+    "sipsCropFailurePreserved": "两次sips裁剪实际为中部，未作工具栏通过证据；改用原图CoreGraphics裁剪并核内容，保留失败副本。"
+  },
+  "failuresRetained": [
+    {
+      "case": "准备驱动时沙箱禁止本机端口bind",
+      "classification": "环境",
+      "resolution": "尚无设备输入或驱动启动；允许权限下准备独占配置"
+    },
+    {
+      "case": "首次开书前独立包本地网络/无线提示",
+      "classification": "系统提示与独立签名条件",
+      "resolution": "本地网络按准确包名拒绝；无线提示在准备处理前404消失，未发送dismiss且不推断实际权限。只读核无alert后接续首次开书。"
+    },
+    {
+      "case": "下一页后原5秒查2 / 23未命中",
+      "classification": "量具沿用iPad标签，iPhone此原生树未提供该标签；原守卫失败保留",
+      "resolution": "未重复下一页。首次正式关闭后真实完整locator为page1；不倒推该页码在原5秒内被守卫观察到。"
+    },
+    {
+      "case": "冷设置查询RTL失败",
+      "classification": "横屏ScrollView下方不可见，源节点value1但visible=false",
+      "resolution": "保留原失败；仅实际滚动一次后可见且仍选中，未重开面板或重拨偏好。"
+    },
+    {
+      "case": "sips裁剪返回0但实际区域错误",
+      "classification": "图像量具",
+      "resolution": "保留原图与错误副本；CoreGraphics按明确矩形输出并核图内容。"
+    }
+  ],
+  "cleanup": {
+    "originalApplicationInterfaceRecordsExact": 3,
+    "originalPrivateLibraryBytesNotReadOrCompared": true,
+    "ownAppAndOwnDriverAbsent": true,
+    "ownUSBStopRequested": true,
+    "originalPortraitRestored": true,
+    "hostOriginalComicSHAUnchanged": true,
+    "driverTerminal": {
+      "exitCode": 75
+    },
+    "suitePassNotClaimed": true,
+    "XRAndOtherDevicesNotOperated": true,
+    "ownUSBTerminal": 143,
+    "ownLoopbackPortAbsent": true
+  },
+  "baseline": {
+    "flutterTestsPassed": 5526,
+    "analysis": "No issues found",
+    "reference": "docs/validation/comic-toolbar-semantics-geometry-ipad-20261208.json",
+    "currentDartProductInputsUnchanged": true,
+    "currentSDKGuardTestsPassed": 14,
+    "URIChangeOnlyPythonNoNeedRepeatFlutterSuite": true
+  },
+  "remaining": {
+    "CIncompleteCount": 7,
+    "noWholeCItemMarkedComplete": true,
+    "textInputOldObservationsDecisionPending": true,
+    "remoteComicChapterStillPending": true,
+    "androidInstallPopupAnswerPendingNoRetry": true,
+    "soundListeningLater": true
+  },
+  "documentationAndSkillReview": {
+    "updated": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/roadmap.md",
+      "tasks/reader-feature-backlog.md",
+      "docs/validation/remaining-checklist-audit-20261207.json",
+      "tasks/lessons.md"
+    ],
+    "newSkillNeeded": false,
+    "reason": "继续使用既有独立包、原生守卫、完整快照和SDK边界模式；本轮不新增技能。"
+  },
+  "evidence": [
+    {
+      "path": "01-start-nodes.json",
+      "bytes": 6015,
+      "SHA256": "d489ab18ec9048978344a8458d68a109c866cde4b6d78d91fb934ec740b45d22"
+    },
+    {
+      "path": "01-start.json",
+      "bytes": 10087,
+      "SHA256": "fa1a7e9d3858030a067bdb4dad1f1e172c4768ebb469f025e1f3c4589dff3762"
+    },
+    {
+      "path": "01-unsigned-source-manifest.json",
+      "bytes": 24051,
+      "SHA256": "1322ae38a24db771fd48cf4076c56cdd5b5b9b8adf2060821b940586ac466158"
+    },
+    {
+      "path": "02-signed-app-manifest.json",
+      "bytes": 24149,
+      "SHA256": "6b47cca3458cc3b068f1ce45bb4fb678e030a51b6ca7a8e8dc0fd422d7ed0420"
+    },
+    {
+      "path": "03-source-and-signing-qualification.json",
+      "bytes": 68086,
+      "SHA256": "2403af8db6c93391c50a263bd4293b8cb281f821ddccfe01802f459db30b191a"
+    },
+    {
+      "path": "04-live-lock-before-install.json",
+      "bytes": 619,
+      "SHA256": "62119699a1dbcc48ac92a6f365e3415ae75c606433db143b1657eaa3797eab8b"
+    },
+    {
+      "path": "05-original-apps.json",
+      "bytes": 2292,
+      "SHA256": "6e32bb5b7cf8d5202eeda43cfc4d77a038a29419087cad3ebb791239f3d0d5a0"
+    },
+    {
+      "path": "06-install.json",
+      "bytes": 1081,
+      "SHA256": "e1b973486e42791999b08d34379d3a1b79f31c3580a30e04b492e7d612e0fbc6"
+    },
+    {
+      "path": "08-fixture.json",
+      "bytes": 238,
+      "SHA256": "91dc2e3cfcc9d6129177f69d132ab798add687b0fe939a67982e46ce7d031f60"
+    },
+    {
+      "path": "09-own-fixture-copy.json",
+      "bytes": 2073,
+      "SHA256": "83d38464c10fd166f9b89caa97456c964baa0ae3545241565db961432eaa12a2"
+    },
+    {
+      "path": "09-own-fixture-copy.log",
+      "bytes": 308,
+      "SHA256": "8c2bb5abe965169d6451977d2f9233bc702167d3e0c51ebb49000863481c5f96"
+    },
+    {
+      "path": "10-driver-status.json",
+      "bytes": 505,
+      "SHA256": "2271170767429fccf3d5ef530d7a3c55ed84c2eb56b0d4dccfd7e789b74ce267"
+    },
+    {
+      "path": "12-own-local-network-alert.json",
+      "bytes": 280,
+      "SHA256": "3590460abdc0d7e5a88463e5b3380a789673bd2ae4c1700b440a8b1cd2faf708"
+    },
+    {
+      "path": "12-own-local-network-denied.json",
+      "bytes": 140,
+      "SHA256": "7b919c53acaf9a0a9dbd2512534e94dd82825e0336d9da13b3549edbd81dad6b"
+    },
+    {
+      "path": "13-driver-settings.json",
+      "bytes": 2623,
+      "SHA256": "191684003d36db312ee8322fa7cdacea6ff17442204d4a4229e5d0bb99b7c0d3"
+    },
+    {
+      "path": "14-add-input.json",
+      "bytes": 313,
+      "SHA256": "5366e5b4ec8aabd816363af4bb4c593dc0b4b9a7519bb2be29f2561d4d91e724"
+    },
+    {
+      "path": "14-add-menu-nodes.json",
+      "bytes": 2744,
+      "SHA256": "b6d6f45e4e11671c55a8ccf76b0147512cf3d5fa904194554a0851d3e0a447b3"
+    },
+    {
+      "path": "14-add-menu.json",
+      "bytes": 7192,
+      "SHA256": "4988c08eb1a3be19a3a96b16113b83d04fcbc7625160e5d0f3bf5141a2bdd29e"
+    },
+    {
+      "path": "15-local-input.json",
+      "bytes": 312,
+      "SHA256": "b84711d992b48b5a0417df32bd2bec78d45db125fd9743a63c7a6d7f1988f020"
+    },
+    {
+      "path": "15-picker-nodes.json",
+      "bytes": 4934,
+      "SHA256": "0fec22c7280adfb25299b06dc570ba18b45fc365e977c88de42988423bd93529"
+    },
+    {
+      "path": "15-picker.json",
+      "bytes": 9620,
+      "SHA256": "ae57eee2e1d2de9016888da8551d31cfe5aabdd044b03e0ea6c09511cb2bb809"
+    },
+    {
+      "path": "16-picker-stable-nodes.json",
+      "bytes": 9565,
+      "SHA256": "ce04a8b651618c839973dd216b212ad1b2a175f1dfe73a4ee8954178341901c9"
+    },
+    {
+      "path": "16-picker-stable.json",
+      "bytes": 44106,
+      "SHA256": "13a680c556a5c63a112ce50dd151f73f06381e97e7b2d507350d6246f9bf51f7"
+    },
+    {
+      "path": "17-browse-input.json",
+      "bytes": 306,
+      "SHA256": "f8c28d46b270ed229081488dab535b741822331c8a272249706840c023f92779"
+    },
+    {
+      "path": "17-locations-nodes.json",
+      "bytes": 10414,
+      "SHA256": "b5bcf027dc0f18056055bc62dd14210c12b31c27fff851628e6bfd0b3fdf35fe"
+    },
+    {
+      "path": "17-locations.json",
+      "bytes": 52137,
+      "SHA256": "7685aeac1c1ea4b73722166276d454bde2f32f71197eb9a525f8f05d5ce03581"
+    },
+    {
+      "path": "18-own-files-nodes.json",
+      "bytes": 11355,
+      "SHA256": "19e28969343427e92570d6d2e240e68da6acea65de6b1655e0361728d7c6a499"
+    },
+    {
+      "path": "18-own-files.json",
+      "bytes": 66421,
+      "SHA256": "2b29d7d8b1a20ce53dbe4ff2435b024723de55de447ea4ac7a4823134915148b"
+    },
+    {
+      "path": "18-own-folder-input.json",
+      "bytes": 330,
+      "SHA256": "7fc9469c8fb8bade6bd0834fdeb803c7e36d948b12c89e77d6926aee01593bf5"
+    },
+    {
+      "path": "19-choose-comic-input.json",
+      "bytes": 342,
+      "SHA256": "6f5828293d01ee2f14ff8844d947ab6a9845e16b8b3ad205d23089a9589719fb"
+    },
+    {
+      "path": "19-selected-nodes.json",
+      "bytes": 9389,
+      "SHA256": "8bd030694fa8d2207894c7c59da2c2a98c3dc2685a9ab75e535595e245dc9e2f"
+    },
+    {
+      "path": "19-selected.json",
+      "bytes": 45359,
+      "SHA256": "dec2b20754429f2d2c06a1708761c419efe6e9a72cf188f41c049d132dbd9fe2"
+    },
+    {
+      "path": "20-import-card-ready.json",
+      "bytes": 206,
+      "SHA256": "45df9d3f4d517f3e1f7ba978f76cc2780be69722dcae6cccb102e7619a63e16d"
+    },
+    {
+      "path": "20-open-file-input.json",
+      "bytes": 305,
+      "SHA256": "b8663f43f78608750951e903914d83f8a495f20d739dcbd30b60e3a1dbd71be7"
+    },
+    {
+      "path": "21-wireless-followup-no-action.json",
+      "bytes": 130,
+      "SHA256": "00e8be0c775c432f4bcf1d5fc833a2b2b8cd4669d729fb8d2655566b2e0a4c16"
+    },
+    {
+      "path": "22-current-no-alert-nodes.json",
+      "bytes": 5835,
+      "SHA256": "975a42cd2c5439eb326f8c1582b2a37c1511384ce7bb07d45582219b9e87aa1e"
+    },
+    {
+      "path": "22-current-no-alert.json",
+      "bytes": 11695,
+      "SHA256": "0e17a4daa518143ed450ce7d87a99f228a6e7133e9e1034d39a5985bf939d553"
+    },
+    {
+      "path": "23-open-reader-input.json",
+      "bytes": 345,
+      "SHA256": "4a800cce8b7a6eb12c266e6a05ba5cab568f9d1a604b656c086d3bb6e6b70307"
+    },
+    {
+      "path": "23-reader-nodes.json",
+      "bytes": 1202,
+      "SHA256": "420b83efd289672c93debf73b2525be6e39044d1bf643d8ed09bc2c15997ca5b"
+    },
+    {
+      "path": "23-reader.json",
+      "bytes": 5246,
+      "SHA256": "5446e61691117bb8e07765b85b9a66d12e48df4654c0d9f0787cd255812b4129"
+    },
+    {
+      "path": "24-reveal-input.json",
+      "bytes": 129,
+      "SHA256": "74ef8bd416142a0cf97aefaf8da6e475ea369befa1adc1b9772ce6b236e19af6"
+    },
+    {
+      "path": "24-toolbar-ready-nodes.json",
+      "bytes": 3469,
+      "SHA256": "1b8213f0bd1f45e9cec96ca363d5f83251b221640707fa195ff20dd5eb9567c5"
+    },
+    {
+      "path": "24-toolbar-ready.json",
+      "bytes": 10082,
+      "SHA256": "ad83a31540889e6794964d3ccd9169ae00fcefe7e182ce1e92e949e0dd34db68"
+    },
+    {
+      "path": "25-portrait-original.png",
+      "bytes": 2462495,
+      "SHA256": "bf50aa64d408a01fff6a2c7b7be08602a61d8b39ac4414b30a06a324759209a9"
+    },
+    {
+      "path": "25-portrait-toolbar-top.jpg",
+      "bytes": 175296,
+      "SHA256": "5b6c781b99de245c640fb9cf44416e5a1da9dc1264778e3570c08bba68c29eac"
+    },
+    {
+      "path": "25-portrait-toolbar.jpg",
+      "bytes": 175296,
+      "SHA256": "5b6c781b99de245c640fb9cf44416e5a1da9dc1264778e3570c08bba68c29eac"
+    },
+    {
+      "path": "25-toolbar-qualified.jpg",
+      "bytes": 46544,
+      "SHA256": "f1c3bb97dff010aebd1fdc451e0a4afb5e86428949c6014501b74edca8e012c3"
+    },
+    {
+      "path": "26-native-next-input.json",
+      "bytes": 301,
+      "SHA256": "34ea4f7e6b0f989a50404f3a8423e0bd4e2f270c669c90255190e79feedc068d"
+    },
+    {
+      "path": "26-page2-ready.json",
+      "bytes": 565,
+      "SHA256": "89c867ac21ad0b1d48dc4bfc4ff1b06074b434457894508e7a52310ff95f9059"
+    },
+    {
+      "path": "27-after-next-deadline-nodes.json",
+      "bytes": 3455,
+      "SHA256": "d8b0fd3f2a31aff000aa4578d3c876f8b65cb3822dcae5ba9252845093c0e707"
+    },
+    {
+      "path": "27-after-next-deadline.json",
+      "bytes": 10068,
+      "SHA256": "edce65642de8f7033dac70e6a350acdfdeee40b27cd036b8fb75df9d59830f6f"
+    },
+    {
+      "path": "28-first-native-close-input.json",
+      "bytes": 304,
+      "SHA256": "a8985797a60f82c8dfda4df04c13fb3d0bc440ac945d1b8fbc81eb8772318b1d"
+    },
+    {
+      "path": "28-hot-library-copy.json",
+      "bytes": 1062,
+      "SHA256": "f3a34c9580b75a6fdf1cacaa185c981d2c8e74461b551bece4c147230dac4989"
+    },
+    {
+      "path": "28-hot-result.json",
+      "bytes": 931,
+      "SHA256": "91471b66452e0ea94c7b4e55ca8fa85c53d6c5cb97816b10c9dbe4a772daf18d"
+    },
+    {
+      "path": "28-library-ready.json",
+      "bytes": 177,
+      "SHA256": "5850567efc87282032961f4de19178965d06ec68e11e44f8d5f179e0057ffd98"
+    },
+    {
+      "path": "29-cold-library-copy.json",
+      "bytes": 1065,
+      "SHA256": "bff962131a6386d2d3350f6bb1cc4d6e99cf69a77a35b2b9479975ad613d001e"
+    },
+    {
+      "path": "29-cold-library-nodes-nodes.json",
+      "bytes": 5833,
+      "SHA256": "f012cebe00d78d947b23c005f661f641224b6ae78dfbeebe6e7d195fa4a895a2"
+    },
+    {
+      "path": "29-cold-library-nodes.json",
+      "bytes": 11084,
+      "SHA256": "5160cd354a6b9c656113e4fa8a1e89857d2ed22c49a2c42c3abb085177f23c83"
+    },
+    {
+      "path": "29-cold-library-ready.json",
+      "bytes": 177,
+      "SHA256": "c98e8546ee218fa7916805517308795e56693bce54e848415dea96ac915e1287"
+    },
+    {
+      "path": "29-cold-library-result.json",
+      "bytes": 479,
+      "SHA256": "fe60f72c37706d4b151a1fda855b50ff2a37d742984e1c7879db8bf40cbe73a8"
+    },
+    {
+      "path": "29-original-orientation.json",
+      "bytes": 27,
+      "SHA256": "75205053cee62b5cf0f22f2c243679a871c0e7d1788861633d812890f0bd6dcd"
+    },
+    {
+      "path": "30-cold-open-input.json",
+      "bytes": 346,
+      "SHA256": "ea21b12dd1849f04014c0097f94c5b8c807f25fbb997765084484e780e53abc5"
+    },
+    {
+      "path": "30-cold-reader-nodes.json",
+      "bytes": 1202,
+      "SHA256": "55433c73d5c639733da64f145a6da5eb8506ca4d829cf92d583391790833ddec"
+    },
+    {
+      "path": "30-cold-reader.json",
+      "bytes": 4637,
+      "SHA256": "e9c58c673dbaad64c57081d5a4c1f10448ed431bcffc73a40b9eeb2408cf05c4"
+    },
+    {
+      "path": "30-open-settings-input.json",
+      "bytes": 311,
+      "SHA256": "8d92479bf5a028c6dcbe1904ba13d9195622008c5805988ed74b4cbe16bd0d71"
+    },
+    {
+      "path": "30-settings-nodes.json",
+      "bytes": 7770,
+      "SHA256": "07f9a59ba9578abe80ebb795c8b8b6b992392c4b07a8a2c351bce7b66c44aec0"
+    },
+    {
+      "path": "30-settings.json",
+      "bytes": 12052,
+      "SHA256": "99db4c8860bcac4c9d7c2016fd5ba575fc45bf96b8fb97761c171e13e8748d41"
+    },
+    {
+      "path": "30-show-toolbar-ready.json",
+      "bytes": 174,
+      "SHA256": "70aec355a1d44dbf5f4d9fd275f8552b4712852db561b924297191f052eac2bd"
+    },
+    {
+      "path": "31-close-settings-input.json",
+      "bytes": 312,
+      "SHA256": "0065cfcbec300edf632e7e6f853bec17fa5335f624ee0c642c217397c604f877"
+    },
+    {
+      "path": "31-landscape-original.png",
+      "bytes": 3898742,
+      "SHA256": "3dedc09bf050cc4656acc2a890c4ede5ed7bd78807b4958f1a25f427c0665501"
+    },
+    {
+      "path": "31-landscape-ready-nodes.json",
+      "bytes": 4937,
+      "SHA256": "dec2ae823ac9a3f1315715d6754af440682215492d2e494fe31d3112d846cb72"
+    },
+    {
+      "path": "31-landscape-ready.json",
+      "bytes": 10935,
+      "SHA256": "4fb60dade2fd17245aaca6c44ff171a1d6bc1c44f756ea26c45a5c60d07263fd"
+    },
+    {
+      "path": "31-landscape-review.jpg",
+      "bytes": 177020,
+      "SHA256": "b34504c44622389318b6597d4f219f83f13e5ab6bbd68e27a13f1ba1c0ab398c"
+    },
+    {
+      "path": "31-pre-long-input-copy.json",
+      "bytes": 1071,
+      "SHA256": "f79a00181dd1e540447e183e6d51edb9838afc63688b13a208eecc7667241287"
+    },
+    {
+      "path": "31-pre-long-input-qualification.json",
+      "bytes": 842,
+      "SHA256": "32b3ba22625def9c9167ab461d046cca616d68c258f7d080e5c995670b5f864f"
+    },
+    {
+      "path": "31-reader-ready-ready.json",
+      "bytes": 174,
+      "SHA256": "f1a571b1d6909cc7aa0912ed5ee7d7dd82056052adc3b8f0e4d0dd0744005eac"
+    },
+    {
+      "path": "31-select-double-input.json",
+      "bytes": 308,
+      "SHA256": "e5f8207a618ab60008faa7ec956949f3668f4cae0cdc271207a1bd0a1c16f757"
+    },
+    {
+      "path": "31-select-rtl-input.json",
+      "bytes": 314,
+      "SHA256": "6172e1b8379bf85da4a49913e0cb477c01fc9dd2ced771db79040befd2a79439"
+    },
+    {
+      "path": "31-select-shader-input.json",
+      "bytes": 307,
+      "SHA256": "90a18277aa203dc6f03a138565199590a9149189db300dbef75d51150ddf1be2"
+    },
+    {
+      "path": "32-long-input-receipts.json",
+      "bytes": 7958,
+      "SHA256": "078e94ce9698514b8442921a9649aa7d3a18a7a9c7d00e61a7494856ed9fe0d3"
+    },
+    {
+      "path": "33-after-long-input-nodes.json",
+      "bytes": 4920,
+      "SHA256": "358657bc0912ba571929135eb41069d21e7d53d21270a10768f17311b5012bff"
+    },
+    {
+      "path": "33-after-long-input.json",
+      "bytes": 10918,
+      "SHA256": "e2c837ac44d8de20208bdb4d02f81665b78b92dd8f3319714db69ac2b586ea17"
+    },
+    {
+      "path": "33-after-long-library-copy.json",
+      "bytes": 1083,
+      "SHA256": "d14aa35e081e8435f4bc47aed51f1b7c7c07c8a88c5760c903833632efc7e885"
+    },
+    {
+      "path": "33-after-long-original.png",
+      "bytes": 3898201,
+      "SHA256": "a7c6283afddbc42f19ecc387bf988cc4f18a0eba26530916e0bf119b43d11bd5"
+    },
+    {
+      "path": "33-before-native-close-nodes.json",
+      "bytes": 4919,
+      "SHA256": "be2ededccca8102c18644f8b9a124a9ba92cfff06e5fe11fbdffa479b71c655e"
+    },
+    {
+      "path": "33-before-native-close.json",
+      "bytes": 10917,
+      "SHA256": "bf2b1393dfd6da321eb78c2699ba825479680ac1aed772b2fad7015fa9604684"
+    },
+    {
+      "path": "33-library-ready.json",
+      "bytes": 177,
+      "SHA256": "99c11a1759c05967d80d465d3db84f080b83c15592e6e1220fe015d3fdbcf235"
+    },
+    {
+      "path": "33-long-input-result.json",
+      "bytes": 353,
+      "SHA256": "d7c4f7b1c7618a2215397cb87e4802d2ad4a7a75251bf165e1dd06cf56464df7"
+    },
+    {
+      "path": "33-long-native-close-input.json",
+      "bytes": 302,
+      "SHA256": "ccb56497fa30ee1a7d066ddb605090cc095480bcd9234b2f06c3a42146358108"
+    },
+    {
+      "path": "33-native-close-bookmark-rects.json",
+      "bytes": 547,
+      "SHA256": "ae6dfe9425345d48ea1c57d613cb4272f21c4371cda4360b7df135c7c7e9eb68"
+    },
+    {
+      "path": "34-cold-library-copy.json",
+      "bytes": 1065,
+      "SHA256": "1238191479468c4f757b8836f45f96a0cfd1a452f8f4639525fb4a34978bec07"
+    },
+    {
+      "path": "34-cold-library-nodes-nodes.json",
+      "bytes": 6888,
+      "SHA256": "618a10586ef860aa01816692fa8f29c30ad56948596d9966832a49e8b0d3bc8e"
+    },
+    {
+      "path": "34-cold-library-nodes.json",
+      "bytes": 13639,
+      "SHA256": "99d88a570e657345d531e298d95f35033b967068a0473b238cf9a4dcba3b03f7"
+    },
+    {
+      "path": "34-cold-library-ready.json",
+      "bytes": 170,
+      "SHA256": "10b975363b28aa51dc8e653103b0132f5183f990767d7ad20f31f8e391144d43"
+    },
+    {
+      "path": "35-check-settings-input.json",
+      "bytes": 310,
+      "SHA256": "a49a9565dec392acfe55d7abab90b16007c3c9d9f5bd022fba7e22ddd676fea5"
+    },
+    {
+      "path": "35-cold-open-input.json",
+      "bytes": 344,
+      "SHA256": "3f20846c21fb42715deed93376359a6432565514aa0f1c647f775f739295a9ae"
+    },
+    {
+      "path": "35-cold-reader-nodes.json",
+      "bytes": 1202,
+      "SHA256": "35389300508c4a37cbaa01b80480c956921c6ac7dd802ac15398f60227031339"
+    },
+    {
+      "path": "35-cold-reader.json",
+      "bytes": 5296,
+      "SHA256": "901530a2e10a5986d763c8cdecb7b233f5636bc2b3dcf9f43a62cbc046fa5e55"
+    },
+    {
+      "path": "35-dialog-ready.json",
+      "bytes": 177,
+      "SHA256": "61640d1e640a647140ba7fcf8786c9e21cdc224a5c31d43893f41f44d6d363fd"
+    },
+    {
+      "path": "35-dismiss-dialog-input.json",
+      "bytes": 305,
+      "SHA256": "c9fa46e8667fa9f094506ddb134b4eb52fbb8d07e8bf0877eff6f2414358cb5c"
+    },
+    {
+      "path": "35-native-companion-input.json",
+      "bytes": 315,
+      "SHA256": "754dc347748dda81d07eb5ad8328610dcaf08c12de5e3a064c0a11b63366c3f4"
+    },
+    {
+      "path": "35-return-reader-ready.json",
+      "bytes": 173,
+      "SHA256": "fe965f1c0da2ccd4acaed521e144fe7c724733a036d0b14d68da80342e652f33"
+    },
+    {
+      "path": "35-show-toolbar-ready.json",
+      "bytes": 179,
+      "SHA256": "b8838f63d0f907347a21724006bd3d65b97008b2e1d43fb8429caf2a31633951"
+    },
+    {
+      "path": "36-cold-settings-current-nodes.json",
+      "bytes": 4362,
+      "SHA256": "e425a37cefac81a753d2e2f099b5f762462356e162df5c6f11c020d2905c5952"
+    },
+    {
+      "path": "36-cold-settings-current.json",
+      "bytes": 11070,
+      "SHA256": "532d4ed8a4923fdf8594737fd3881a5edd04a21f1235bba8bf049ffbd29e2ddb"
+    },
+    {
+      "path": "36-rtl-selected-nodes.json",
+      "bytes": 3802,
+      "SHA256": "827d4eaf1de0bfaa1389ddf3e50a55bf5261f846e30194fd351ab7ebf97a384a"
+    },
+    {
+      "path": "36-rtl-selected.json",
+      "bytes": 11066,
+      "SHA256": "76db0e2078ce91855f352145df3b4aec9f8eaf920ec96c38adacb33e62f70b2c"
+    },
+    {
+      "path": "36-rtl-visible-ready.json",
+      "bytes": 174,
+      "SHA256": "f9427863c58eb0bebed76de4673f2b7c00c5f5c94b4adccc6405371d125575e0"
+    },
+    {
+      "path": "36-settings-scroll-input.json",
+      "bytes": 197,
+      "SHA256": "d8617c172b999787a65f9aca4f5ef1ff6290bfa827ac93f42d884ec5cea34318"
+    },
+    {
+      "path": "37-close-settings-input.json",
+      "bytes": 311,
+      "SHA256": "5726f25ca3af99e2286d32d9a3c469c1bb8377326ce258de8ff38bbd857fa2f4"
+    },
+    {
+      "path": "37-cold-landscape-result.json",
+      "bytes": 1004,
+      "SHA256": "d1a68838858c590df36cbc52375693d5401704696c159c95babec455284477ef"
+    },
+    {
+      "path": "37-cold-native-close-input.json",
+      "bytes": 303,
+      "SHA256": "24d0d24acefee4251291ec4d10e850902914b7e9638ed6c15f7b33b764abd623"
+    },
+    {
+      "path": "37-controls-ready.json",
+      "bytes": 168,
+      "SHA256": "8c260d597d387d653de0fd3b042198d0d95df3b718184248d6556015cd631135"
+    },
+    {
+      "path": "37-final-library-copy.json",
+      "bytes": 1068,
+      "SHA256": "7b9db06d5ddbc979367673e1de3b5c8835506586a2e5d010575ce05aa7f8525e"
+    },
+    {
+      "path": "37-final-library-ready.json",
+      "bytes": 177,
+      "SHA256": "e3a2d9cdadd005ebe617b0b36de8e16dbc2f4d3340b30ba9c1355570dda1cdc3"
+    },
+    {
+      "path": "38-all-input.json",
+      "bytes": 306,
+      "SHA256": "7178f81dbfc22595bf37c4b68403053a6174d7bbe0047ca8d6cab0bab2023aad"
+    },
+    {
+      "path": "38-library-portrait-ready.json",
+      "bytes": 167,
+      "SHA256": "dbc99bdef3d7656e735e5b20cc9528988f18214585ad4d3acfdef58212d871c7"
+    },
+    {
+      "path": "38-orientation-restored.json",
+      "bytes": 105,
+      "SHA256": "c77f5138bace405836d210493c3224dd9d395b79cd18fe9e47f46879dd6aeb3f"
+    },
+    {
+      "path": "38-select-input.json",
+      "bytes": 312,
+      "SHA256": "fde14422d37c29f704024ca3c1e7ddcdb010e9ee96be8cc911ca2e89b23c4c05"
+    },
+    {
+      "path": "38-select-mode-ready.json",
+      "bytes": 168,
+      "SHA256": "cc42ba8d2e23a5ca50c01913abf9957bf5875fb653c398e52f30f61012e1b2a6"
+    },
+    {
+      "path": "38-selected-current-nodes.json",
+      "bytes": 5933,
+      "SHA256": "899d88fb68bc1978b171cb86eebd8ed87ac4a7deb524b173d909e40d1012cb32"
+    },
+    {
+      "path": "38-selected-current.json",
+      "bytes": 10732,
+      "SHA256": "804d372ba2a1820947da3c49163a790021fcca4e12e51a8f50e9a1ee5b0def67"
+    },
+    {
+      "path": "39-confirm-dialog-nodes.json",
+      "bytes": 2213,
+      "SHA256": "c3baaee9f17676779670169485a70982e4828a1a90e6be4075be8f64349ea7eb"
+    },
+    {
+      "path": "39-confirm-dialog.json",
+      "bytes": 6707,
+      "SHA256": "3bd261e47fa86e0fb080a18d7ab6ef2b915697653986b3f68462f3a4821ca430"
+    },
+    {
+      "path": "39-remove-selected-input.json",
+      "bytes": 318,
+      "SHA256": "9d6bc5850dacd8ca7001f45c42c785fadd55135de2a8b6ae9934176577bde445"
+    },
+    {
+      "path": "40-cleaned-library-copy.json",
+      "bytes": 1074,
+      "SHA256": "a467230664cade7bb0a49e89cd78601a24d272bdba68c3a4a1abbbc738ce8598"
+    },
+    {
+      "path": "40-cleanup-ui-result.json",
+      "bytes": 645,
+      "SHA256": "dd787609f94e847ec5e00294640c8b8bc4ec0d9f31e2809143ec424482fbb2f7"
+    },
+    {
+      "path": "40-confirm-one-ready.json",
+      "bytes": 189,
+      "SHA256": "3eedf57a6a6ce2cb7724bafb9a0ae40e1d613341894cb738f11902b0ad057ddc"
+    },
+    {
+      "path": "40-confirm-remove-input.json",
+      "bytes": 307,
+      "SHA256": "c2507d8ad68afcd12a5e3e9b1cc062cc0066353aa1d04b070f62c4b8cd25685b"
+    },
+    {
+      "path": "40-empty-ready.json",
+      "bytes": 192,
+      "SHA256": "8d78d26959adad40ef3b9e09ed9cc27de60c310e78365df110054a3dcbd00190"
+    },
+    {
+      "path": "41-delete-session.json",
+      "bytes": 40,
+      "SHA256": "ec681a288ce6edc9c0101541a05aeee3570687acf1fb9ca4b1da42ed15067710"
+    },
+    {
+      "path": "41-driver-stop.json",
+      "bytes": 77,
+      "SHA256": "31921c658fac44b1af441c7fa18006aff08bea824899ef8d5a7a3783392fe16f"
+    },
+    {
+      "path": "42-uninstall-own-app.json",
+      "bytes": 735,
+      "SHA256": "e21952abbccab5890ba7f63badc36230843390f72a9bf97b9abf7e09870ffa58"
+    },
+    {
+      "path": "42-uninstall-own-driver.json",
+      "bytes": 752,
+      "SHA256": "b55a28bf65cd25655c7b89a02b1743d7c7e47f147988e94201abef9fdd1e4ed5"
+    },
+    {
+      "path": "43-apps-after.json",
+      "bytes": 2289,
+      "SHA256": "02dc242a464618cfd5a8660412be3d5632ffec371b3796d6e244f5570a2d1f4c"
+    },
+    {
+      "path": "43-cleanup-result.json",
+      "bytes": 426,
+      "SHA256": "6c697fa788d76f56fe64d08af93b8a203c76e367c36566aaf1bb7a442422b451"
+    },
+    {
+      "path": "cleanup-ui.py",
+      "bytes": 925,
+      "SHA256": "9deecb171f66e9041b0d71cc7536edab839d1b18d34fde389e13d689e7a24981"
+    },
+    {
+      "path": "cold-landscape.py",
+      "bytes": 2599,
+      "SHA256": "e6fe49c6a2efa02579548a1b457da289e52d8b9b7126a6e427e0bed4bc90822d"
+    },
+    {
+      "path": "cold-portrait.py",
+      "bytes": 1527,
+      "SHA256": "49bbb7abd075c6746876d68c16b31d82bb7c76dfcaae09a20010845149ea4436"
+    },
+    {
+      "path": "continue-cold-landscape.py",
+      "bytes": 2210,
+      "SHA256": "911c44ca1cfd8ad54795d751e39342c8ee0909d7e64b95a19e3f80536ea674f8"
+    },
+    {
+      "path": "crop.swift",
+      "bytes": 908,
+      "SHA256": "4b66e370cf232f73323b44d371ec0802b0b29bcd14f96816079c750053ebe481"
+    },
+    {
+      "path": "current-alert-guard.json",
+      "bytes": 214,
+      "SHA256": "5d2fce82f4d1baeb46ec721f45539f46657017223e8d669ba700eb947bf0c98a"
+    },
+    {
+      "path": "driver-exit.json",
+      "bytes": 16,
+      "SHA256": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+    },
+    {
+      "path": "driver-process.json",
+      "bytes": 110,
+      "SHA256": "be95a5a886ae37c6fbd54709fd4ae69ae1f8453cc7d0d697a6024fc435fea3c1"
+    },
+    {
+      "path": "driver.log",
+      "bytes": 656799,
+      "SHA256": "7ec03069513c0a74464828bfbc74e7ef66b72c46060636225ec32da568b511a4"
+    },
+    {
+      "path": "finish-cleanup.py",
+      "bytes": 1901,
+      "SHA256": "8770c69439f924dd2a5c91338621abe533966663b949d69c295eee37ee9dc1ae"
+    },
+    {
+      "path": "install.py",
+      "bytes": 1247,
+      "SHA256": "99a8824a7b70413e18e67f6d655ea394f01a4ee09924a0c486c39890afab50f1"
+    },
+    {
+      "path": "long-input.py",
+      "bytes": 3805,
+      "SHA256": "67f221f601d23493c69a80512fd68e438d8ac4d3335c6719bc44ddbc4d0ab03f"
+    },
+    {
+      "path": "native.py",
+      "bytes": 1795,
+      "SHA256": "04b26b99f1551fa7b7651456fb544f6a8c1b72e6cf561682ed81335f34095c67"
+    },
+    {
+      "path": "prepare-driver.py",
+      "bytes": 1718,
+      "SHA256": "c7149035c4f784974cb3ad4374a819880d0552f44e78b88cd118623e34d3342c"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 3319,
+      "SHA256": "56d8a066ec6c90343dfd893bbecdf61efb149320bba37e7cc9e952b2458a8d79"
+    },
+    {
+      "path": "record.py",
+      "bytes": 7633,
+      "SHA256": "6f55d7d7b8a092bcbe65968a5f92229989efe120067513ed23fa705be586301f"
+    },
+    {
+      "path": "session.json",
+      "bytes": 215,
+      "SHA256": "3961079d62cbd4e65f1d38ec24d81a3006f2047ce9a3713309ad86aec91e50e4"
+    },
+    {
+      "path": "start-driver.py",
+      "bytes": 858,
+      "SHA256": "3badb42746866836d6e4dee273d0a33d358b6c6ecc0522fc138f269cabcee5a5"
+    },
+    {
+      "path": "state.py",
+      "bytes": 1928,
+      "SHA256": "413dfe17f8562886c0f68d93fae32fd9fe9203ffb574a56e0edd1c2cd32b174e"
+    },
+    {
+      "path": "ui.py",
+      "bytes": 2036,
+      "SHA256": "5847bd2535c94203372c03b46e0eeb3ab53319419cef6cd6def34949635c1f53"
+    },
+    {
+      "path": "usb-process.json",
+      "bytes": 102,
+      "SHA256": "3e49817a382013898f68a46832f709069a93ef96f1d595808cfc83c532becc86"
+    },
+    {
+      "path": "usb.py",
+      "bytes": 1804,
+      "SHA256": "183aa814d033c6f620636422ae24f52a8270a479055b7db53f28bc79cff02e7c"
+    },
+    {
+      "path": "wda.py",
+      "bytes": 4304,
+      "SHA256": "27dfd576e0fabe8740710af4c6a010a394f16b989e7126a61fa2d62f3a27b48f"
+    }
+  ]
+}

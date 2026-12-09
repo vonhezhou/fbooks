@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-07",
+  "status": "scoped_android_physical_pair_contracts_passed_companion_card_cache_fixed_remaining_input_failures_retained",
+  "scope": "Android 23117RK66C/API36 正式main独立包、本地原创四页双CBZ、默认单页Mesh/LTR；横屏左右窗格与竖屏标签；不替代远程跨章或帧性能。",
+  "verificationPlan": {
+    "widget": "书库已缓存两张卡，经正式伴读入口分页/保存/返回后，两张卡各显示已保存百分比；仅替换I/O仓储。",
+    "native": "独立/联动正反触摸、活动计时和手动暂停、冷进程完整数据恢复；修复包原位更新后正式双书分别改页返回。",
+    "excluded": "不穷举外部服务分支；本轮无远程源、帧采样、真实平板或外设手感结论。"
+  },
+  "environment": {
+    "serial": "c7a3d160",
+    "package": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "formalMain": true,
+    "providerOverrides": false,
+    "fixedAPK_SHA256": "0d5c869f7b275b7f98a12d5706756ee06ec55a0b22904a3ae40d14d9dfc62769",
+    "sourceLineage": {
+      "previousFormalMainInputs": 534,
+      "onlyProductInputChanged": [
+        "lib/features/reader/presentation/reader_workspace_page.dart"
+      ],
+      "newProductInputCount": 534,
+      "packageIdentitySameAsInstalled": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+      "lockExact": true,
+      "noSchemaOrDependencyChange": true,
+      "oldFrozenAPKPreserved": "/private/tmp/fbooks-share-android-physical-20261207/installed-sender.apk",
+      "nativeHostSameAsPreviousNoObserverAdded": true
+    }
+  },
+  "passed": [
+    "OEM真实多选一次导入两原创CBZ；托管资产可脱离已删除外部源读取",
+    "横屏真实左右窗格：左右各独立正反，另一书完整位置保持；联动正反双方落盘与sRGB页色匹配",
+    "仅活动Bravo会话增长；暂停后联动改页仍保存位置但duration/pages_read冻结；显式继续后同会话增长",
+    "正式退出/进程终态后原位更新，同签名/UID，12表、托管SHA和偏好精确；新进程双方非零完整locator保持",
+    "修复包竖屏显式重建双书；Bravo正式下一页只改变Bravo，标签切换Alpha后改页；返回两卡均75%，双方comic-fingerprint page2",
+    "正式批量移除两样本后12表回默认空库，托管资产移除；原power0/accel1/userRotation1和显示覆盖1080x2400/420保持"
+  ],
+  "productFix": {
+    "problem": "双书退出后只invalidate最初书籍，伴读卡仍显示CBZ而SQLite已50%。",
+    "change": "路由结束后invalidate readingProgressProvider family，刷新工作区先后打开过的书籍。",
+    "source": "lib/features/reader/presentation/reader_workspace_page.dart",
+    "regression": "refreshes both library cards after closing a paired workspace",
+    "red": "旧实现第二书卡缺24%；原失败日志保留。",
+    "nativeAfter": "已缓存两卡50%后正式改页到75%，返回两卡75%并核持久locator；未用冷库显示代替返回刷新证明。"
+  },
+  "validation": {
+    "directTestsPassed": 20,
+    "flutterAnalyze": "No issues found",
+    "fullTestsPassed": 5489,
+    "formatCheck": "passed",
+    "logEvidence": [
+      {
+        "file": "stale-card-red.log",
+        "sha256": "0f10b1c844a97df5834cdd33f8ffcbdeaac9e4b131a8ea97a688eafad437df00"
+      },
+      {
+        "file": "stale-card-direct.log",
+        "sha256": "4fbaf8cb2c827fc61101122ba307aba0fcb735bbc8abda4929935774a81d4c86"
+      },
+      {
+        "file": "stale-card-analysis.log",
+        "sha256": "896496fd0688dde11aa579ab2b8d004aa52d6a113a5c847031b4b7e31092520a"
+      },
+      {
+        "file": "stale-card-full.log",
+        "sha256": "f9cf6bf11e61039c6b6585a733fb0fb771e020120d206f8fc661513040ce6f1c"
+      }
+    ]
+  },
+  "retainedFailures": [
+    {
+      "case": "43继续后拖动/45坐标返回未生效",
+      "classification": "未定因输入/产品交互缺口",
+      "investigation": "保留原8秒失败、当前树/前台/完整位置；新UiDevice坐标模态成功单列，不能倒推旧根因；VM attach/端口发现未成功。",
+      "impact": "旧ADB输入不计通过，缓存修复不宣称修复该问题。"
+    },
+    {
+      "case": "像素encoded RGB不等源sRGB",
+      "classification": "量具色彩空间错误",
+      "investigation": "原PNG带Display P3 Gamut with sRGB Transfer；同批原图转sRGB后原容差2内精确，不重发已生效手势。"
+    },
+    {
+      "case": "59伴读等待“切换”超时",
+      "classification": "量具错误标签",
+      "investigation": "同次只读确认真实双书及两书名Button，无重复打开；后续用真实标签。"
+    },
+    {
+      "case": "cold后51/52旧坐标未打开与无控件树守卫",
+      "classification": "量具视口/输入模态问题；旧手势仍未定因",
+      "investigation": "核实时1080x2400，越界landscape坐标不计；UiDevice实际视口守卫和当前bounds点击后新会话证明打开。"
+    }
+  ],
+  "limitations": [
+    "单设备、本地四页、默认Mesh/LTR；远程跨章与其他renderer/帧耗时未测。",
+    "显式重建双书不等于自动工作区恢复；冷恢复发生于page1/50%，后续page2/75%为热返回验证。",
+    "C仍8项未勾，局部通过不勾整项。"
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-comic-pair-android-physical-20261207",
+  "evidence": [
+    {
+      "file": "26-right-independent-assertions.json",
+      "sha256": "eb6ff76e4bb5176ef1c3640d193184d15a6d7ca019932ad8416ed5257d9bda24"
+    },
+    {
+      "file": "29-left-independent-assertions.json",
+      "sha256": "45b45bb4b12b844f2fa0b613c4175b253c13ed9f6db4294fc6b5c7b2f70e3e59"
+    },
+    {
+      "file": "32-active-timer-assertions.json",
+      "sha256": "58a2a353b90b70da16824fbde074281cd181a29bf89170f76da99399176dae4c"
+    },
+    {
+      "file": "35-linked-assertions.json",
+      "sha256": "f921fd4e5d7d13bb3682173ee5ee37792d5ac5fa393385d0a106331eee1b9152"
+    },
+    {
+      "file": "40-manual-pause-assertions.json",
+      "sha256": "03b172b615001c9ec09b0f7cc624ce79570b5e28333979255ea4d8f8859834aa"
+    },
+    {
+      "file": "43-resume-proof-retained-drag-failure.json",
+      "sha256": "8cde8f4eee73db59aa1eae9f3cdf2ea51c3563cbb31b72ac3349e4a61edc924e"
+    },
+    {
+      "file": "45c-back-modality-assertions.json",
+      "sha256": "c1fddf51a778cf749d8232fbe878ef934aa52e41da3f2d9295b20a8eb06642c6"
+    },
+    {
+      "file": "45d-stale-companion-card-confirmed.json",
+      "sha256": "ea32ddc461c99b4d2336633fe83838638d9b3641a7d43648cc0196c927dd491a"
+    },
+    {
+      "file": "49-fixed-cold-assertions.json",
+      "sha256": "938635411964a91496d966310e7f4b040f44ebf5384db55ae97ba9cf9b9d4235"
+    },
+    {
+      "file": "53-new-input-modality.json",
+      "sha256": "a87ad52ff67e26e2727cfc7bf8781b517a98c8779634ec36cda8c63961176f2b"
+    },
+    {
+      "file": "64-cache-fix-native-assertions.json",
+      "sha256": "c7a33db4e431ee8acff221af9f46492590567536020aee8d039500e60e01a553"
+    },
+    {
+      "file": "67-cleanup-assertions.json",
+      "sha256": "0ec343d87caad5dc7f796768eac1794d26175635e8de16ee8072745adf99616f"
+    }
+  ],
+  "documentationAndSkillReview": "同步清单/路线图/当前审计及量具经验；现有Widget和静态分析技能足够，无需新增或修改技能。"
+}

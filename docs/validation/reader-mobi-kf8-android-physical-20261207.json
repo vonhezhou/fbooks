@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_android_physical_mobi_kf8_import_rejection_images_search_cold_resume_and_cleanup",
+  "scope": "Android23117RK66C/Android16/API36，正式main独立Debug arm64：OEM多选有效MOBI6及完整公开KF8、加密原创MOBI拒绝保护、目录/搜索及原始插图、两书冷库/书卡续读。",
+  "authorization": "用户已恢复真机；本轮检测锁屏后用户再次确认已解锁，沿用独立包与USB安装许可；XR未使用。",
+  "qualification": {
+    "inputs": 534,
+    "allExact": true,
+    "APK_SHA256": "cd894d6b5952f3d98f6de8d8608c1e5050415360e738c9616a9f72da9c143f33",
+    "formalMain": true,
+    "providerOverrides": false
+  },
+  "fixtures": {
+    "MOBI": "原创未压缩MOBI6，依据test/support/mobi_fixture.dart容器布局；24段，目标仅1处",
+    "encrypted": "同原创MOBI仅PalmDOC encryptionType=1，无第三方加密内容",
+    "KF8": {
+      "url": "https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/mobi/alice-kf8.azw3",
+      "gitBlobSHA": "23547b121b1e5df5ed5b12331b41e7d584ebe629",
+      "bytes": 969042,
+      "SHA256": "7a97102cea9f1dab5f8372857a4e699f455725cddea5e66d23bfcee2ce64f2fc",
+      "all96RecordsComparedWithRepositoryNavigationFixture": true,
+      "only28ResourceRecordsDiffer": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "notUsingStrippedFixtureForImageAcceptance": true
+    },
+    "files": {
+      "MOBI Physical 1207.mobi": {
+        "bytes": 3328,
+        "SHA256": "9818f97636647c1db1509e9e4de4cdd22ef1a8e937ef4f8a9d1aa721e8ec6a53"
+      },
+      "Encrypted Physical 1207.mobi": {
+        "bytes": 3328,
+        "SHA256": "7c2dc71d06f0a74fea4136ad1c6e322168a2a1b20f038f00e7ac84852c884c9a"
+      },
+      "Alice Full KF8.azw3": {
+        "bytes": 969042,
+        "SHA256": "7a97102cea9f1dab5f8372857a4e699f455725cddea5e66d23bfcee2ce64f2fc"
+      }
+    }
+  },
+  "verificationPlan": {
+    "logicBaseline": "无产品代码/依赖/schema变化，沿用既有MOBI/搜索/导入业务回归及36定向/分析/5488全量，不重复逻辑矩阵。",
+    "hostContract": "正式MobiFlowBook解析当前三样本，搜索/阅读正文一致、所有12目录目标可解析、26资源按字节解码；加密拒绝限定DrmProtectedException。临时CLI进程覆盖help/缺参64/实际输入成功，原始文件SHA保持。",
+    "physicalContract": "真实OEM多选一次导入2书，实际搜索点击保存完整范围；独立加密输入明确拒绝保持12表、全部托管库文件及偏好；KF8标题插图/白兔/第二正文章插图实际OS图，目录与跨章搜索，真实旧进程终态/冷库12表及两书正式书卡续读完整位置。",
+    "excluded": "仅主机26图解码与手机抽样视觉；不称全书逐图/逐页、所有MOBI变体、硬件输入法/外设/读屏听辨、真实性能或整项C通过。"
+  },
+  "hostContract": {
+    "MOBIChapters": 1,
+    "MOBITargetOccurrences": 1,
+    "encrypted": {
+      "rejected": true,
+      "type": "DrmProtectedException",
+      "message": "DrmProtectedException: MOBI Physical 1207"
+    },
+    "KF8Chapters": 14,
+    "KF8TOC": 12,
+    "KF8DecodedImages": 26,
+    "imageTypes": {
+      "gif": 24,
+      "jpg": 2
+    },
+    "CLIProcessTests": {
+      "cases": [
+        {
+          "case": "help",
+          "exitCode": 0
+        },
+        {
+          "case": "missing-required-options",
+          "exitCode": 64
+        },
+        {
+          "case": "actual-files",
+          "exitCode": 0
+        }
+      ],
+      "actualFixtureReportExact": true,
+      "allSourceBytesUnchanged": true
+    }
+  },
+  "nativeImport": {
+    "validSelectedFiles": 2,
+    "singleConfirmation": true,
+    "visibleResult": "已添加 2 项，0 项已在书库中，0 项不受支持。"
+  },
+  "mobiSearch": {
+    "uniqueQuery": "MobiTargetPhysical1207",
+    "realHitTap": true,
+    "nativePage": "3 / 4",
+    "fullLocator": {
+      "publication_id": "5cc63d75-3bbd-4d2f-893c-d06348933b39",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":1647,\"paragraph\":17,\"character\":83,\"chapter\":\"mobi:index.html\",\"version\":1,\"key\":\"mobi:index.html\",\"revision\":\"1816-eac38ba0-3471653c\",\"start\":1130,\"end\":1152}",
+      "progression": 0.9752846098914207,
+      "updated_at": 1796616477
+    },
+    "independentCanonicalUTF16Length": 1816,
+    "independentCanonicalUTF16SourceSlice": "MobiTargetPhysical1207",
+    "retainedFailures": [
+      "immediate saved progress start0; later readonly same-process start1130/end1152; whole-chapter semantic match is not current-page/persistence proof",
+      "Python codepoint indexing was one short because preceding emoji uses two UTF16 units; corrected comparison before any additional UI input"
+    ]
+  },
+  "encryptedRejection": {
+    "systemPickerSelectedEncryptedOriginalFixture": true,
+    "rejectionLogged": "DrmProtectedException",
+    "all12TablesIncludingNonzeroMobiProgressExact": true,
+    "managedAssetSHAExact": true,
+    "flutterPrefsExact": true,
+    "failureOrUnsupportedNativeLabels": [],
+    "allManagedLibraryFilesExact": true
+  },
+  "kf8": {
+    "fullOriginalTitleIllustration": "38-kf8-title-page-1600.jpg",
+    "firstChapterWhiteRabbit": "43-kf8-first-chapter-1600.jpg",
+    "TOCRealTapIndex": 1,
+    "searchQuery": "Curiouser",
+    "matchingCountMatchesOriginal": 2,
+    "realFirstHitTap": true,
+    "searchDestinationIndex": 2,
+    "fullLocator": {
+      "publication_id": "a7067da7-f4b5-4402-b036-4a4f9e0633d2",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":2,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"mobi:part0002.html\",\"version\":1,\"key\":\"mobi:part0002.html\",\"revision\":\"8766-e65599d9-c79773c7\",\"start\":24,\"end\":33}",
+      "progression": 0.0834741318632746,
+      "updated_at": 1796616875
+    },
+    "independentCanonicalUTF16SourceSlice": "Curiouser",
+    "revisionMatchesOriginalParsedChapter": true,
+    "notAll26ImagesVisuallyInspected": true
+  },
+  "cold": {
+    "oldPID": "9868",
+    "newPID": "14240",
+    "oldProcessConfirmedAbsent": true,
+    "all12TablesIncludingBothFullLocatorsExact": true,
+    "allManagedAndAssetSHAExact": true,
+    "flutterPrefsExact": true
+  },
+  "twoNativeCardResumes": [
+    {
+      "title": "Alice's Adventures in Wonderland",
+      "fullLocatorAndProgressionExactAfterNativeCardResume": true,
+      "managedSHAAndPrefsExact": true,
+      "bodyImage": "/private/tmp/fbooks-mobi-kf8-android-physical-20261207/55-cold-body-1600.jpg",
+      "locator": {
+        "publication_id": "a7067da7-f4b5-4402-b036-4a4f9e0633d2",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":2,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"mobi:part0002.html\",\"version\":1,\"key\":\"mobi:part0002.html\",\"revision\":\"8766-e65599d9-c79773c7\",\"start\":24,\"end\":33}",
+        "progression": 0.0834741318632746,
+        "updated_at": 1796616924
+      }
+    },
+    {
+      "title": "MOBI Physical 1207",
+      "fullLocatorAndProgressionExactAfterNativeCardResume": true,
+      "managedSHAAndPrefsExact": true,
+      "bodyImage": "/private/tmp/fbooks-mobi-kf8-android-physical-20261207/59-cold-body-1600.jpg",
+      "locator": {
+        "publication_id": "5cc63d75-3bbd-4d2f-893c-d06348933b39",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":1647,\"paragraph\":17,\"character\":83,\"chapter\":\"mobi:index.html\",\"version\":1,\"key\":\"mobi:index.html\",\"revision\":\"1816-eac38ba0-3471653c\",\"start\":1130,\"end\":1152}",
+        "progression": 0.9752846098914207,
+        "updated_at": 1796616932
+      }
+    }
+  ],
+  "visualEvidence": {
+    "MOBITarget": "24c-mobi-target.png",
+    "KF8TitleIllustration": "38-kf8-title-page-1600.jpg",
+    "KF8WhiteRabbit": "43-kf8-first-chapter-1600.jpg",
+    "coldKF8ChapterAndIllustration": "69-cold-kf8-top.jpg",
+    "coldMOBITarget": "69-cold-mobi-top.png",
+    "qualification": "各*-image-qualification.json保留原图尺寸/字节、裁剪区域、候选字节和选用尺寸；保留原图，不声明RGB精确或全26图视觉通过。"
+  },
+  "cleanup": {
+    "formalBookCleanup": {
+      "onlyTwoTestBooksRemovedUsingNativeUI": true,
+      "elevenNonSourceTablesEmpty": true,
+      "defaultSourceExact": true,
+      "allManagedFilesRemoved": true
+    },
+    "allThreeDeviceSourceFilesSHAExactBeforeOwnedRemoval": true,
+    "onlyOwnPackageUninstalled": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "ownProcessAbsent": true,
+    "packagesAndUIDSetExact": true,
+    "defaultInputMethodAndAccessibilityExact": true,
+    "ownFilesAbsent": {
+      "/data/local/tmp/fbooks-mobi-kf8-physical-20261207-dump.jar": true,
+      "/data/local/tmp/fbooks-mobi-kf8-physical-20261207-install.jar": true,
+      "/data/local/tmp/fbooks-share-install-ready-20261207": true,
+      "/data/local/tmp/fbooks-share-physical-20261207-window.xml": true,
+      "/sdcard/Download/FbooksMobiKF8Physical20261207": true
+    },
+    "foreground": "com.miui.home",
+    "originalPrivateLibraryBytesNotReadOrCompared": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "设备前置",
+      "failure": "首次prepare检测policy非showing=false，在写设备夹具/安装前退出；用户随后明确解锁。",
+      "resolution": "重新核当前状态后沿用已授权安装，未改锁屏或安全设置。"
+    },
+    {
+      "classification": "本机Flutter包装器沙箱环境",
+      "failure": "dart format及probe经FVM wrapper尝试写SDK engine.stamp.tmp/engine.realm，被沙箱拒绝。",
+      "resolution": "使用同SDK现有cache/dart-sdk/bin/dart直接运行；未修改SDK/锁文件或依赖。"
+    },
+    {
+      "classification": "主机量具资源类型假设",
+      "failure": "将MobiFlowBook资源type gif/jpg/otf当作image/* MIME筛选，两次诊断得0图；正式解析实际14章/12目录。",
+      "evidence": [
+        "parser-qualification.json.failed",
+        "bin/qualify-v1.dart.txt",
+        "bin/qualify-v2.dart.txt"
+      ],
+      "resolution": "核实际资源类型后排除otf字体，对其余实际字节逐一解码并核26图（24gif/2jpg）。未改产品适配器。"
+    },
+    {
+      "classification": "临时量具实现错误",
+      "failure": "给原单语句if补诊断写文件时漏括号，throw变为无条件；满足14/12/26仍退出1。",
+      "evidence": "bin/qualify-v3.dart.txt",
+      "resolution": "补齐条件块，格式化后3项CLI进程契约通过，旧错误保留。"
+    },
+    {
+      "classification": "即时落盘观察资格",
+      "failure": "命中MOBI后整章语义已含目标，但即时SQLite仍start0；非零断言失败。",
+      "evidence": [
+        "24-mobi-hit-data.json",
+        "24b-readonly-data.json"
+      ],
+      "resolution": "只读同进程后续原生3/4页和保存范围1130..1152，实际OS目标图；正式关闭后稳定基线与冷续读均保持。未重发搜索/命中。整章语义不等于当前视口或落盘完成。"
+    },
+    {
+      "classification": "跨语言坐标量具",
+      "failure": "Python按Unicode codepoint切MOBI规范串，前置emoji使目标偏移一单位；第一次独立比对失败，尚未发送新UI动作。",
+      "resolution": "依ReadingLocator契约按UTF16LE单位比较，规范长度1816、范围1130..1152精确为MobiTargetPhysical1207。"
+    }
+  ],
+  "sourceFetch": {
+    "method": "GitHub connector fetch_file base64 at immutable ref; outside-repository local file",
+    "blobSHA": "23547b121b1e5df5ed5b12331b41e7d584ebe629",
+    "bytes": 969042,
+    "SHA256": "7a97102cea9f1dab5f8372857a4e699f455725cddea5e66d23bfcee2ce64f2fc",
+    "savedBase64DecodesToExactSource": true,
+    "retainedToolFailures": [
+      "fetch_file initially passed url instead of repository_full_name/path; schema rejected",
+      "default UTF8 fetch could not decode binary; explicit base64 succeeded",
+      "single node code request rejected by 64000-byte strict auto-review limit; 27 sequential <=48000-character writes then SHA verification succeeded"
+    ]
+  },
+  "evidence": {
+    "root": "/private/tmp/fbooks-mobi-kf8-android-physical-20261207",
+    "files": 590,
+    "manifestSHA256": "2f9925dd088bbdb0e89b4683765817865d56993950a8ec4a479d3143204e57c5"
+  },
+  "sourceImplementationSHA256": "cf62a4d5dcd91441d3c4ddc7ea7aa79b517ec2428e0dd80a386ec1fc050c6765",
+  "remaining": "其余文字格式/输入/布局、完整无障碍/物理外设与其他C范围继续保留；C余8项未自动完成。",
+  "documentationAndSkillAssessment": "同步清单/路线图及资源类型、UTF16、整章语义/落盘资格教训；使用既有dart-build-cli-app技能准备仓库外量具，无需新增技能或架构变更。",
+  "commitOrPush": false
+}

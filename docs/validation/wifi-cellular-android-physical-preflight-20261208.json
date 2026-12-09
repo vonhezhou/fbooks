@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-08",
+  "status": "physical_android_cellular_switch_prepared_install_rejected_no_network_or_setting_change",
+  "rawEvidenceRoot": "/private/tmp/fbooks-wifi-cellular-android-physical-20261208",
+  "scope": "用户允许Android Wi-Fi与蜂窝切换；现有蜂窝INTERNET/VALIDATED网络和Wi-Fi存在，不以global mobile_data单值推断实际默认传输。尚未进行任何切网。",
+  "artifactSHA256": "467114edbc34675b2ff3b25f39f73cbecdac4f10a3c76d9d0c24de9e26139772",
+  "install": {
+    "status": "installation_rejected_before_any_setting_change",
+    "failureClass": "environment_system_install_confirmation",
+    "error": "INSTALL_FAILED_USER_RESTRICTED: Install canceled by user",
+    "packageInstalled": false,
+    "toolsPushed": false,
+    "settingsChanged": false,
+    "networkChanged": false,
+    "phoneHelpExit255WithUsageNotTreatedAsConnectivityFailure": true,
+    "phoneNetworkDetailsPrivateOnly": true,
+    "waitingForThisInstallPopupResponse": true
+  },
+  "preservation": {
+    "exclusivePackageAbsent": true,
+    "toolsNotPushed": true,
+    "settingsBefore": {
+      "wifi_on": "1",
+      "mobile_data": "0",
+      "stay_on_while_plugged_in": "0",
+      "accelerometer_rotation": "1",
+      "user_rotation": "1"
+    },
+    "settingsAfter": {
+      "wifi_on": "1",
+      "mobile_data": "0",
+      "stay_on_while_plugged_in": "0",
+      "accelerometer_rotation": "1",
+      "user_rotation": "1"
+    },
+    "allFiveSettingsStillExact": true,
+    "noSettingsOrNetworkMutationSent": true,
+    "noRetryWithoutUserReply": true
+  },
+  "deviceAtReadOnlyPreflight": {
+    "serial": "c7a3d160",
+    "keyguardShowing": false,
+    "inputRestricted": false,
+    "awake": true,
+    "wifiSetting": "1",
+    "globalMobileDataSetting": "0",
+    "wifiAndCellularInternetNetworksRegistered": true,
+    "defaultTransportAtPreflight": "WIFI",
+    "VPNNetworkAlsoRegistered": true,
+    "radio5GNotQualified": true
+  },
+  "verificationPlan": {
+    "mock": "复用既有接收生命周期23直接/当前5524基线；无产品代码改动不重复所有断流分支。",
+    "physical": "只待一次本轮系统安装允许；后续以实际NetworkCapabilities/默认传输验证Wi-Fi离开/蜂窝接管、会话地址口令失效与重开。恢复原网络/亮屏设置，只用原创小TXT。",
+    "notVerified": "当前没有安装/接收器启动/切网/上传/恢复；不证明AP隔离、不同AP/DHCP网段、5G制式或声音。"
+  },
+  "pendingUserRequest": "本次系统安装弹窗配合；既有USB安装授权不重复询问。未收到答复前不重试。",
+  "permissionReviewRejected": false,
+  "documentationAndSkillReview": {
+    "newSkillNeeded": false,
+    "reason": "当前为系统安装交互阻塞，已有量具和生命周期测试足够。"
+  },
+  "laterAuthorizedPhysicalFollowup": {
+    "profileRuntimeReport": "docs/validation/comic-current-sdk-frame-p95-android-physical-20261208.json",
+    "wifiRuntimeReport": "docs/validation/wifi-cellular-current-profile-android-physical-20261208.json",
+    "userInstallPopupAvailabilityReceived": true,
+    "sameCurrentProfilePackageInstalledOnceAndUninstalledAfterTests": true,
+    "originalHistoricalScopeAndFailurePreserved": true
+  }
+}

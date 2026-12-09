@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_iphone_TXT_vertical_auto_scroll_real_motion_one_body_touch_pause_and_cold_restore_passed_first_cleanup_preference_snapshot_stale_retained",
+  "notEntireChecklistCompletion": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-txt-autoscroll-ios-physical-20261208",
+  "device": {
+    "model": "iPhone12",
+    "udid": "00008101-000110183612001E",
+    "bundle": "com.github.vonhezhou.fbooks.txtAutoscroll20261208",
+    "PIDs": [
+      10011,
+      10015
+    ],
+    "viewSize": [
+      390,
+      844
+    ]
+  },
+  "scope": "正式main独立Profile，原创80段TXT；通过正式本书设置切纵向滚动，默认30px/s，启动/实际正文移动/一次正文触摸暂停/冷续读仍暂停。补Flow文字滚动实现，不重跑已有PDF后台契约。",
+  "verificationPlan": {
+    "mockUnit": "无产品逻辑改动，不新增mock或框架镜像测试，复用分析/5522全量/7工具链边界基线",
+    "realContract": "正式Files导入与设置，公开只读ScrollPosition/ReaderAssistanceState和真实OS图，WDA触摸事件，新PID12表/偏好/托管文件和完整文字locator；关闭覆盖/正式删唯一样本",
+    "notRun": "Home后台契约已有PDF证据，本组不重复；不验其他速度、长时间运行、更多格式、横屏/真实平板、物理外设或全VoiceOver"
+  },
+  "source": {
+    "rootInputs": 1426,
+    "allExact": true,
+    "temporaryLockExact": true,
+    "formalMainUnmodified": true,
+    "newProviderOverrides": false,
+    "readOnlyNoBusinessCallbacks": true,
+    "newProbeSHA256": "f5635a735bc5b146e6934421d4e53cf5cc61e44eef3c2f39169474b252215d42",
+    "temporaryHostReused": "ComicFrameHost only public UIKit process/device state",
+    "frameworkSemanticsSHA256": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a"
+  },
+  "buildAndFinalSource": {
+    "sourceInputs": 1426,
+    "rootAllExact": true,
+    "temporaryDifferences": [
+      "ios/Runner/AppDelegate.swift",
+      "ios/Shared/ShareInbox.swift",
+      "ios/Flutter/flutter_export_environment.sh",
+      "ios/Flutter/Generated.xcconfig",
+      "tool/probe_comic_reading_frames.dart"
+    ],
+    "oldComicFrameProbeNotReferencedByNewEntrypoint": true,
+    "newEntrypointCompileDependencyRecords": [
+      ".dart_tool/flutter_build/58a9be0282fa2501431ee6f952dc3506/kernel_snapshot_program.d"
+    ],
+    "probeSHAExact": true,
+    "lockExact": true,
+    "portsConnectEx": {
+      "18278": 61,
+      "18279": 61
+    },
+    "allOwnedHostProcessesAbsent": [
+      69151,
+      69152,
+      69153,
+      69164
+    ],
+    "XCTestSuitePassNotClaimed": true
+  },
+  "fixture": {
+    "file": "TXT Autoscroll 1208.txt",
+    "bytes": 13300,
+    "sha256": "8bc645d558b3be4d92dc0e9a24ebb67c9b8436d4228c566ae7d2174cb44199a3",
+    "paragraphs": 80,
+    "originalSynthetic": true
+  },
+  "observed": {
+    "actualRunningScrollDelta": 100.37495999999966,
+    "actualRunningSampleDeltaUs": 3341867,
+    "actualBodyPointerEvents": [
+      {
+        "type": "PointerDownEvent",
+        "x": 195.0,
+        "y": 500.0,
+        "sourceUs": 376398152046
+      },
+      {
+        "type": "PointerUpEvent",
+        "x": 195.0,
+        "y": 500.0,
+        "sourceUs": 376398210379
+      }
+    ],
+    "actualBodyDownUpUs": 58333,
+    "pausedPixels": 212.39999389648438,
+    "pauseStationaryDeltaUs": 2475069,
+    "coldPixelsExactToPaused": 212.39999389648438,
+    "coldStationaryDeltaUs": 2443320,
+    "fullLocator": {
+      "type": "text-range",
+      "value": {
+        "index": 0,
+        "offset": 212,
+        "paragraph": 1,
+        "character": 124,
+        "chapter": "text:body",
+        "version": 1,
+        "key": "text:body",
+        "revision": "10017-acfd5b32-6f6f20fc",
+        "start": 106,
+        "end": 106
+      }
+    },
+    "cold12TablesPreferencesManagedExact": true,
+    "onlyManagedTXTBytesSHAExact": true,
+    "firstOldPreferenceAndLaterEmptyWithoutNewInputBothRetained": true,
+    "formalCleanupDefaultEmptyLibrary": true,
+    "noClaimForParagraphRenderCoordinates": true
+  },
+  "cold": {
+    "oldPID": 10011,
+    "newPID": 10015,
+    "all12TablesPreferencesManagedExact": true,
+    "fullTextLocatorExact": true,
+    "locator": {
+      "type": "text-range",
+      "value": {
+        "index": 0,
+        "offset": 212,
+        "paragraph": 1,
+        "character": 124,
+        "chapter": "text:body",
+        "version": 1,
+        "key": "text:body",
+        "revision": "10017-acfd5b32-6f6f20fc",
+        "start": 106,
+        "end": 106
+      }
+    },
+    "scrollModeAndDefault30SpeedPreserved": true,
+    "coldDoesNotAutoStart": true,
+    "coldFirstPixels": 212.39999389648438,
+    "coldLaterPixels": 212.39999389648438,
+    "coldStillWallDeltaUs": 2443320
+  },
+  "nativeStartAvailableAfterCold": true,
+  "visual": {
+    "images": [
+      {
+        "original": {
+          "file": "15-running-first-os-original.png",
+          "bytes": 667855,
+          "pixels": [
+            1170,
+            2532
+          ]
+        },
+        "selected": {
+          "file": "15-running-first-os-view.jpg",
+          "bytes": 269463,
+          "pixels": [
+            1026,
+            1500
+          ]
+        }
+      },
+      {
+        "original": {
+          "file": "15-running-second-os-original.png",
+          "bytes": 621958,
+          "pixels": [
+            1170,
+            2532
+          ]
+        },
+        "selected": {
+          "file": "15-running-second-os-view.jpg",
+          "bytes": 286455,
+          "pixels": [
+            1026,
+            1500
+          ]
+        }
+      }
+    ],
+    "bothOptimizedCropsActuallyInspected": true,
+    "visualObservation": "Paragraph 002/003在同一裁剪坐标中上移，后一图出现Paragraph 004；中文与英文可辨。",
+    "notClaimed": "截图采集时刻不同于ScrollPosition采样，不将图片位移数值等同100.37496点；不声称段落RenderParagraph坐标已验证。"
+  },
+  "imageOptimization": [
+    {
+      "original": "15-running-first-os-original.png",
+      "originalBytes": 667855,
+      "crop": "15-running-first-os-crop.png",
+      "cropBytes": 386950,
+      "jpeg": "15-running-first-os-view.jpg",
+      "jpegBytes": 269463,
+      "selected": "15-running-first-os-view.jpg",
+      "cropPixels": [
+        1026,
+        1500
+      ],
+      "cropOriginalOffset": [
+        72,
+        450
+      ]
+    },
+    {
+      "original": "15-running-second-os-original.png",
+      "originalBytes": 621958,
+      "crop": "15-running-second-os-crop.png",
+      "cropBytes": 415127,
+      "jpeg": "15-running-second-os-view.jpg",
+      "jpegBytes": 286455,
+      "selected": "15-running-second-os-view.jpg",
+      "cropPixels": [
+        1026,
+        1500
+      ],
+      "cropOriginalOffset": [
+        72,
+        450
+      ]
+    }
+  ],
+  "paragraphProbeQualification": {
+    "filteredCount": 0,
+    "notPaintFailure": true,
+    "resolution": "原计划段落RenderParagraph前缀过滤未匹配；不据此推断正文未绘制。不改产品、不重建转绿，用实际ScrollPosition与已优化并实际核看的两个OS正文裁剪确认移动。",
+    "notClaimed": "结构化逐段几何验证未完成；截图时刻与ScrollPosition时刻不同，不等同位移数值。"
+  },
+  "preservedFailures": [
+    {
+      "case": "Files TXT标签省略.txt",
+      "classification": "量具标签前置",
+      "effect": "原8秒等待未发选择，读实际唯一“TXT Autoscroll 1208, txt, …”首次导入，不重开选择器"
+    },
+    {
+      "case": "UI关闭本书覆盖/模式恢复paged后首次归档仍含旧键",
+      "classification": "持久化观测时序，延迟边界未定",
+      "effect": "原快照/断言失败/同PID状态/native/OS保留；无新增UI输入的后续归档键清空，只接续未发送的正式删除。不能将首次失败抹去或推断延迟必在某一层。"
+    }
+  ],
+  "overrideCleanup": {
+    "firstArchiveOldKeyRetainedAsFailure": true,
+    "laterArchiveWithoutNewUIInputHasNoKeys": true,
+    "bookOverrideKeyRemoved": true,
+    "globalTextPreferenceKeyNotWritten": true,
+    "formalModeRestoredToPaged": true,
+    "remainingPreferenceKeys": []
+  },
+  "cleanup": {
+    "formallyRemovedOnlyOneOwnedBook": true,
+    "tableCounts": {
+      "stored_audio_tracks": 0,
+      "stored_backup_restores": 0,
+      "stored_book_collections": 0,
+      "stored_collection_publications": 0,
+      "stored_library_sources": 1,
+      "stored_publication_assets": 0,
+      "stored_publications": 0,
+      "stored_reading_annotations": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_sessions": 0,
+      "stored_reading_statistics_states": 0
+    },
+    "managedEmpty": true,
+    "originalFixtureSHAExact": true,
+    "orientationUnchanged": "PORTRAIT"
+  },
+  "resourceCleanup": {
+    "ownAppAndDriverUninstalled": true,
+    "originalInterfaceAppRecordsExact": 3,
+    "driverSessionExit": 241,
+    "wdaUSBExit": 143,
+    "vmUSBExit": 143,
+    "XCTestSuitePassNotClaimed": true,
+    "hostPortsAndProcessesFinalGuard": "28-final-source-resources.json"
+  },
+  "baselineReuse": {
+    "report": "docs/validation/reader-assistance-formal-upstream-ios-physical-20261208.json",
+    "flutterAnalyzePassed": true,
+    "flutterTestsPassed": 5522,
+    "toolchainBoundaryTestsPassed": 7,
+    "reason": "本轮仅临时只读量具和文档，产品/依赖/项目工具链未修改；新增Dart入口定向分析和Profile构建通过。"
+  },
+  "relatedPriorPDFContract": "docs/validation/reader-autoscroll-ios-physical-20261203.json",
+  "limits": [
+    "仅原创TXT/iPhone12/竖屏默认30px/s；不能外推所有Flow格式、速度、长负载或平台",
+    "本轮未执行Home后台暂停；保留已有PDF真实后台结果而非将其写作TXT通过",
+    "冷位置212.39999389648438点和完整locator保持是本样本实测，不泛化所有排版恢复精度",
+    "原生按钮几何旧观察、PDF快点旧失败与C其他缺口未在本轮解决"
+  ],
+  "documentationAndSkillReview": "同步已有清单、路线图、审计与经验；既有只读量具可复用，未新增技能。",
+  "evidence": [
+    {
+      "path": "01-fixture.json",
+      "sha256": "1af4a996fc1f1ce1703ba76f8dc39dcd8b2e959b6d84ad2b4aead031b37f6cfc"
+    },
+    {
+      "path": "02-analysis.log",
+      "sha256": "d281e4cfe66c756859a777ce05e3122d0cd212031e063e3a653e037a1b646983"
+    },
+    {
+      "path": "03-build.log",
+      "sha256": "d59407941cd4c0345accde1bf8e157d8de64c0544bd82b6eb6a7c1ac9c062fd0"
+    },
+    {
+      "path": "04-build-result.json",
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "path": "05-source-qualification.json",
+      "sha256": "48ab063f8273aab36092ec1999043843d780cf6de778cebca9fd9a361a065a87"
+    },
+    {
+      "path": "12-signed-manifest.json",
+      "sha256": "667f7f7979106b764513c1d3dbac020bc5a03c5d7dd1147e955a1c78a99a7d97"
+    },
+    {
+      "path": "10b-picker-label-qualification.json",
+      "sha256": "d6e488289626dfd62617ae8bad056e2f6bd0c8036a33587f4ce5c92811a6736e"
+    },
+    {
+      "path": "13-scroll-ready-0.json",
+      "sha256": "0d2a56ad0f242604c153944546a50ef3bee0261c7e970987da4be8839d17d0ca"
+    },
+    {
+      "path": "14-panel-state.json",
+      "sha256": "cff773a56fb695224325f4967c4d8c913d7b03dc20bc07b14ff5dfb827673897"
+    },
+    {
+      "path": "15-before-start.json",
+      "sha256": "87b766b9b3a983bcfa102a454e040dd809151360e9e79d5112008595a3f2d068"
+    },
+    {
+      "path": "15-running-second.json",
+      "sha256": "88798be30016d391df10fe7c5e536f9142b345b5acb46cba00a73ae23b04a202"
+    },
+    {
+      "path": "16-before-body-touch.json",
+      "sha256": "c3e4c2567139e9f293098b62ebd4a89db68568c27245e9c988cc2e1b1cc27699"
+    },
+    {
+      "path": "16-paused-later.json",
+      "sha256": "d549482d557bef31d09c7387d00a3c00e19e5b2e11692bafd825f9cf3113250e"
+    },
+    {
+      "path": "16-scroll-touch-assertions.json",
+      "sha256": "8f7ff5b2ee7a8ef113b14143728ffaf3a24176b7fb0dfb3cb665d0823fc725a5"
+    },
+    {
+      "path": "18-image-optimization.json",
+      "sha256": "79cb51321b32876d6b0cd8b70a1a3e4ce0eeac66a09ba2c0d6e9f3d56d736ee4"
+    },
+    {
+      "path": "18b-image-visual-qualification.json",
+      "sha256": "1b89eb68a699576388f56826596c22552c9e5c05bf6dec5662cadd8c62b95767"
+    },
+    {
+      "path": "19-active.json",
+      "sha256": "d1aef65807ec5254be86503126aae68d72f2dd9d345b15eab2b7d6fdc9fc5ad3"
+    },
+    {
+      "path": "20-cold-assertions.json",
+      "sha256": "2b838b566588a59ca46fc6424778de1f571f326e505e529e9bc2d5c06ba96ee3"
+    },
+    {
+      "path": "20-still-first.json",
+      "sha256": "fd568b26d99a0ea16cfa6a803f41ab12925a8de795f5372580bc1750f82eaefd"
+    },
+    {
+      "path": "20-still-later.json",
+      "sha256": "7d96dece32fbddb1ba4179466d855062043a4a2a62fad19867e391f677c9d0d6"
+    },
+    {
+      "path": "21-start-present-0-nodes.json",
+      "sha256": "a89eefb893e7e33172dc9cb76f232dfde833d1b2ddccd0b714b1a8dd81a4625c"
+    },
+    {
+      "path": "cleanup-failure.json",
+      "sha256": "5ecb9fa53f9c5a0b154c36841f8df7190a95e923f6bff3f4807c0a612319e83a"
+    },
+    {
+      "path": "cleanup-failure-state.json",
+      "sha256": "6f4d400d2e92bfad9952a497c8505652a987fe68ebdb3b33dc53ae61a3e32841"
+    },
+    {
+      "path": "cleanup-failure-native-nodes.json",
+      "sha256": "44ec2a03b0a79382919cf62e4a978cbe4b152f78b20b822c09f2a80ee2e28b2b"
+    },
+    {
+      "path": "22b-override-observation.json",
+      "sha256": "4b546ec911bc7d7e4e4df3c533f2f9f25534bc0b84abe646641f51f9077b770d"
+    },
+    {
+      "path": "22-override-cleanup-assertions.json",
+      "sha256": "a9c9ef4482aeac2938906197882b33ff16ea6aed4269da534517c26d37fdbbe8"
+    },
+    {
+      "path": "24-cleanup-assertions.json",
+      "sha256": "ad1a2c7b03ebf86611cd8b9f8adac3ac2e558eb5e512bcde729fb3a716ba5469"
+    },
+    {
+      "path": "24-orientation.json",
+      "sha256": "a1ecacbdc1d4cea8497b62c639d0ccaaf9a92ded7a09822c84a4f88c6a1893e3"
+    },
+    {
+      "path": "11-apps-before.json",
+      "sha256": "4a9f1405cca7ea186fc71ca5ed56980a8a5377edfc2f84ec0f67ff1209bfd6fa"
+    },
+    {
+      "path": "27-apps-after.json",
+      "sha256": "507f57a260760c0f8179cf1c9308cf84a8f3c1034249c43bb8b2c1b2c4ca7b41"
+    },
+    {
+      "path": "28-final-source-resources.json",
+      "sha256": "b4a43ef7d05fd06d892deee880273b489404e59ae450bfc3022df037cc175b9f"
+    },
+    {
+      "path": "29-independent-verification.json",
+      "sha256": "eddf64df470e1e3c18130cfd2bfddf8b3a2953c0113a355e267f59ea24c1360c"
+    },
+    {
+      "path": "probe_txt_autoscroll.dart",
+      "sha256": "f5635a735bc5b146e6934421d4e53cf5cc61e44eef3c2f39169474b252215d42"
+    },
+    {
+      "path": "setup.py",
+      "sha256": "c265c7a70b386a354933866d64427d3397a476fef360f3c98492ee89eff82987"
+    },
+    {
+      "path": "flow.py",
+      "sha256": "95dcec7aac8ddac2ae88a401d7548679cf03129c1e1d6659dbbd81c2e35769e8"
+    },
+    {
+      "path": "scroll-touch.py",
+      "sha256": "2799895825a6ab95a9f6e3d585ef7d3e87c512230b9294f0c8e49f1cac6dc54f"
+    },
+    {
+      "path": "cold.py",
+      "sha256": "92d08ef5ef079d915ef8073e6a34b989dc2aa73f5613aa089dd7b5175bb077a9"
+    },
+    {
+      "path": "cleanup.py",
+      "sha256": "bbc1d535dccd763c1148471b6d6e4292aa3a8f2d68fd1d7551c18788638e9bb6"
+    },
+    {
+      "path": "cleanup-continue.py",
+      "sha256": "5f1e031fc8ded65d451f8df2c6dbfa5523e97f9af10eb337b1c10157a8929c43"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "b04b89f0e38bf8958b4d2853a4f8c1d0dc044705af54a041686b2e0198045536"
+    },
+    {
+      "path": "15-running-first-os-original.png",
+      "sha256": "ce271f3ff88c25fb57d80f51d79f46438bcb9b1c0648397e933085eb1f71b368"
+    },
+    {
+      "path": "15-running-second-os-original.png",
+      "sha256": "38f13f7d6793c4cb70fb2aba5e5fc95813f6498d9664faad59c7ead93b8ad285"
+    },
+    {
+      "path": "15-running-first-os-view.jpg",
+      "sha256": "e7f3041d0c78bc5d02f69b7074ed1ac99dd55fc2d4abb0c674707e31d461f939"
+    },
+    {
+      "path": "15-running-second-os-view.jpg",
+      "sha256": "d348f005be0fd1c9cf448d9ec5319897abbe7ac29be56210714a4313a833a54d"
+    },
+    {
+      "path": "15-running-first-0.json",
+      "sha256": "2779d92237ad4dfe32a77dbbc389205bfe611489a52ced839e55a9fb021038f5"
+    },
+    {
+      "path": "16-paused-0.json",
+      "sha256": "79b1987d6cd8c902b192a5124a528eca92bb335ea351062320e625965f318907"
+    }
+  ]
+}

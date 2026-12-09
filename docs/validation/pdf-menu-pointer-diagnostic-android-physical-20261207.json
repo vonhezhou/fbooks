@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-07",
+  "status": "two_observed_physical_fast_menu_taps_saved_original_failure_not_reproduced_or_resolved",
+  "notAProductFixOrCCompletion": true,
+  "scope": "Android23117RK66C/API36，独立Debug只读指针观察包调用正式main。两本先后正式导入的同字节公开PDF、第1页默认纵向/适合页面、FINGER形成176..3651选区；不同驱动各一次请求50ms菜单点击。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-pdf-pointer-diagnostic-android-20261207",
+  "verificationPlan": {
+    "mockOrUnit": "无本轮产品修改，未增加框架默认行为镜像测试；冻结产品沿用此前5497基线。本轮仅新临时观察器分析及最小真实身份/拒绝/事件契约。",
+    "realContract": "身份通道只读bundle/pid/foreground，书库start拒绝、单PDF捕获成功；一次新回执驱动与一次原驱动实现对照，记录实际Flutter事件及精确范围，引文和正式清理。",
+    "excluded": "没有反复尝试原失败转绿、业务回调或选区字段注入；观察包不替代原无观察器失败或完整手感。未验证后续传输任务/导入管线变化。"
+  },
+  "artifact": {
+    "sha256": "06c01d8ee98d5c6383ec7204c5d4441e4aad245de7b19491e6a4cf7d39daf411",
+    "bytes": 133269513,
+    "entry": "tool/probe_pdf_pointer_trace.dart",
+    "entryCallsFormalMain": true,
+    "globalPointerRouteReadOnly": true,
+    "diagnosticNotAcceptanceOrPerformance": true
+  },
+  "sourceQualification": {
+    "frozenManifestCount": 534,
+    "afterLegacySceneAllRootInputsExactWasObserved": true,
+    "lateChangedRootInputs": [
+      "lib/app/providers.dart",
+      "lib/features/library/presentation/system_file_open_host.dart",
+      "lib/application/library/system_file_open.dart",
+      "lib/data/import/local_wifi_transfer.dart",
+      "lib/data/import/wifi_upload_page.dart"
+    ],
+    "newInputsSince5497Baseline": [
+      "lib/application/transfers/tracked_downloads.dart",
+      "lib/application/transfers/wifi_import_worker.dart",
+      "lib/application/transfers/transfer_tasks.dart",
+      "test/application/transfers/tracked_downloads_test.dart",
+      "test/application/transfers/transfer_tasks_test.dart"
+    ],
+    "headAtAudit": "a72697b308c4ff8b635e6b95efa6f30b8cf8b394",
+    "pdfImplementationStillMatches": true,
+    "temporaryHostDifferencesFromFrozenRoot": [
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt"
+    ],
+    "lateMeaning": "shared workspace transfer-task tracking/worker/provider/file-open pipeline; not part of these loaded diagnostic scenes",
+    "doNotClaimCurrentCombinedBaselineOrCurrentImportPipelinePassed": true,
+    "snapshotObservedAtUTC": "2026-12-07T10:16:49.215098+00:00",
+    "ongoingWorkspaceEditsMayContinueAfterSnapshot": true
+  },
+  "observer": {
+    "newBundle": "com.github.vonhezhou.fbooks.pdfPointer20261207",
+    "source": "project/tool/probe_pdf_pointer_trace.dart",
+    "callsFormalMain": true,
+    "guard": "Debug flag + exact native bundle + foreground + exactly1PDF reader",
+    "changesBusinessState": false,
+    "providerOverrides": false,
+    "nativeHostChanges": "temporary own identity/label and read-only state MethodChannel only",
+    "globalPointerEvents": "actual Flutter PointerAdded/Down/Up/Removed with pointer/kind/buttons/position/timeStamp",
+    "postDispatchHitTestQuery": "explicitly named extra current query, not original dispatch proof; possible timing perturbation is not excluded",
+    "captureBound": 512,
+    "actualEventCountsPerScene": 4,
+    "normalAPKRootInputsMatchedAfterSecondScene": true
+  },
+  "cases": [
+    {
+      "driver": "explicit FINGER with post-UP timing receipt",
+      "requestedMs": 50,
+      "actualFlutterContactMs": 108.0,
+      "nativeCompletionElapsedMs": 122,
+      "sequence": "one touch Down(buttons1), one matching Up(buttons0), zeroCancel, noFlutterError",
+      "savedRange": [
+        176,
+        3651
+      ],
+      "canonicalQuoteAndRevisionExact": true,
+      "quoteSHA256": "945cb414d1d6a2f452dff99a7238c6ee4d3526e121c20f8525eb8e89893c4dab",
+      "failureReproduced": false
+    },
+    {
+      "driver": "original failing-scope OwnFinger implementation except own-bundle guard",
+      "requestedMs": 50,
+      "actualFlutterContactMs": 100.0,
+      "sequence": "one touch Down(buttons1), one matching Up(buttons0), zeroCancel, noFlutterError",
+      "savedRange": [
+        176,
+        3651
+      ],
+      "canonicalQuoteAndRevisionExact": true,
+      "quoteSHA256": "945cb414d1d6a2f452dff99a7238c6ee4d3526e121c20f8525eb8e89893c4dab",
+      "freshFixturePreparedByFormalDeleteAndReimport": true,
+      "failureReproduced": false
+    }
+  ],
+  "timingCorrection": {
+    "previousRawReceipt317MsPreserved": true,
+    "previousActualFlutterContactNotCaptured": true,
+    "nativeReceiptIncludesInjectionCompletionWaiting": true,
+    "newObservedTimings": [
+      {
+        "driver": "with post-UP timing receipt",
+        "requestedMs": 50,
+        "FlutterContactMs": 108,
+        "nativeCompletionElapsedMs": 122
+      },
+      {
+        "driver": "original implementation except bundle",
+        "requestedMs": 50,
+        "FlutterContactMs": 100
+      }
+    ],
+    "cannotClaimUnobservedNativeReceiptEqualsFlutterTime": true
+  },
+  "retainedFailures": [
+    {
+      "case": "initial device precondition locked",
+      "classification": "environment prerequisite",
+      "action": "no package installed or settings changed before user unlocked; exact precondition retained."
+    },
+    {
+      "case": "first install rejected INSTALL_FAILED_USER_RESTRICTED: Install canceled by user",
+      "classification": "Android installer permission, not automatic tool approval review",
+      "action": "no bypass or identity switch; user explicitly requested retry and allowed phone prompt, sameAPK installed successfully. Who caused original cancellation was not established."
+    },
+    {
+      "case": "old no-observer fast menu save failures",
+      "classification": "still undetermined",
+      "action": "both new observed samples succeeded at100/108ms, no repeated scene; observer and fresh-state/timing differences retained, no speculative product patch."
+    },
+    {
+      "case": "cleanup plain stable snapshot filename missing",
+      "classification": "measurement reference error after formal delete already completed",
+      "action": "read actual numeric-suffixed stable snapshot and continued resource cleanup, no repeated delete."
+    },
+    {
+      "case": "final root source equality guard failed",
+      "classification": "concurrent workspace development",
+      "action": "qualified transfer-task/worker/provider/file-open/upload-page changes and new inputs; retained all changes, no claim current incoming-transfer pipeline/baseline passed."
+    }
+  ],
+  "validation": {
+    "observerAnalyze": "No issues found (3.8s)",
+    "nativeObserverBuildSeconds": 66.4,
+    "frozenProductBaselineFullTests": 5497,
+    "notARevalidationOfLatestTransferChanges": true,
+    "identityAndLibraryRejectionActuallyVerified": true,
+    "noNewProductTestsOrProductPatch": true
+  },
+  "cleanup": {
+    "formalDeleteCompletedBeforeOldReferenceFailure": true,
+    "cleanupReferenceFailure": "stable snapshots carry numeric suffix, no plain09-after-fixture-reset.json; deletion was not repeated",
+    "all12TablesReturnToOwnedDefaultLibrary": true,
+    "managedAndPendingFilesEmpty": true,
+    "observerUninstalled": true,
+    "originalFbooksPackageUIDInventoryExact": true,
+    "twoInputJarsAndVMForwardRemoved": true,
+    "originalStayOnWifiAndInputMethodRestored": true,
+    "foregroundBeforeUninstall": "com.github.vonhezhou.fbooks.pdfPointer20261207",
+    "foregroundAfter": "com.miui.home",
+    "noEmulatorStartedOrMutated": true
+  },
+  "limitations": [
+    "两组实际Flutter时长为108/100ms，并非请求参数50ms；未覆盖原场景缺失的真实时长/事件链。",
+    "观察器额外查询、独立新实例、输入历史与调度可能影响时序，不能由成功负例撤销旧失败。",
+    "两场景正向范围176..3651，未扩大为所有模式/布局/设备/物理人手。",
+    "同期5个既有清单输入变化和5个新增代码输入不在本轮验收；这些数量为15-final-source-lineage采样时状态。",
+    "C仍8项未完成，不添加推测产品兜底或自动勾选。"
+  ],
+  "documentationAndSkillReview": "同步计时标签更正、清单/路线图/当前审计及稳定快照引用经验；现有PDF/原生诊断规则足够，不需创建或修改技能。",
+  "evidence": [
+    {
+      "file": "artifact.json",
+      "sha256": "56dc92550c5c6dabf8ef458ea17129872b621652440dfebda3bc87cfd299f3cd"
+    },
+    {
+      "file": "host-qualification.json",
+      "sha256": "fc108ea519a5c87d263f8665530c0d7913ca60630bdd30dde4a9793355f8c6ca"
+    },
+    {
+      "file": "current-inputs.json",
+      "sha256": "ecf526f1880818cefe59dc59e05872d5204028c66ed1427196f805ba13e096ef"
+    },
+    {
+      "file": "04-library-start-rejected.json",
+      "sha256": "eae09a95d106470b116db0cd2a3ce350675c368882138f6454bd1e6077e87d83"
+    },
+    {
+      "file": "06-cross-column-read-only-selection.json",
+      "sha256": "66d3acbe61b06566fbf1cecfacede3429782df234781af737a9834879f9627e5"
+    },
+    {
+      "file": "07-capture-start.json",
+      "sha256": "ed374818e0bccc5bae60dddde5e564d4fa06acd3e0cb09acada623abb4cd372b"
+    },
+    {
+      "file": "07-fast-target.json",
+      "sha256": "f3f9e9006c29d6ba2f9d1fb40ce45b5e41387c668d520b5cf2077c86c4eee267"
+    },
+    {
+      "file": "07-fast-pointer-trace.json",
+      "sha256": "9804c8dc0799becf78cb0ded6a868d210d3a0c7d192237c3dfd9ea2a11477b6c"
+    },
+    {
+      "file": "08-first-observed-assertions.json",
+      "sha256": "49ef0b5c601bb032d74b46dbf60be71e41bea2250dcfa47408a943ecc2998abb"
+    },
+    {
+      "file": "09-fixture-reset.json",
+      "sha256": "9c1e4ef19ee819224b869d2aa3c9a23a35a84453dc2e27faede36714b0b0dd57"
+    },
+    {
+      "file": "11-new-exact-selection-read-only-selection.json",
+      "sha256": "66d3acbe61b06566fbf1cecfacede3429782df234781af737a9834879f9627e5"
+    },
+    {
+      "file": "11-legacy-click-target.json",
+      "sha256": "b2c74b6bdbc8df95b1b5e1955bafa850eec820486ceddfb62a98eb966138cd96"
+    },
+    {
+      "file": "11-legacy-pointer-trace.json",
+      "sha256": "13ea242e905346222453a29c6d9a117d52ea52c8340b059e5b1ae839565d9a92"
+    },
+    {
+      "file": "12-legacy-observed-assertions.json",
+      "sha256": "681e0bd98693fc6689df2ebbe77a13d0b4cf54e4f3b50ec9ad7b307e42cf818b"
+    },
+    {
+      "file": "12-timing-qualification.json",
+      "sha256": "5fc1bee438384405199421f712e4d210c094205997ed74293165db901925bf99"
+    },
+    {
+      "file": "14-cleanup-assertions.json",
+      "sha256": "3e4c83df3bac1207b0978bb3e72f08335f3650119288f31c4ebff916139fb98e"
+    },
+    {
+      "file": "15-final-source-lineage.json",
+      "sha256": "1b408f452acd54bd844c4f4e3d51f5fb78bfe8bdf95c1c9e77f943b93dc05b69"
+    },
+    {
+      "file": "observer-analysis.log",
+      "sha256": "e100f1b42a8629b597a04498a244fc007145c102b590f686f91795945b684b60"
+    },
+    {
+      "file": "project/tool/probe_pdf_pointer_trace.dart",
+      "sha256": "2c22b56d1db7108d44a991c29f894d74f95b896e9b3ad14e88e33f389bf81a41"
+    },
+    {
+      "file": "MainActivity-observer.kt",
+      "sha256": "f9b891f1532c7381f169d1eaf53236ad3abcd0fb98c611e854e9e292d1eb3a63"
+    },
+    {
+      "file": "finger-events/OwnFingerTrace.java",
+      "sha256": "002fd3505c1d6ca957f1d4a62ec17ac6c5948172973b311eecd3e5a4a184c328"
+    },
+    {
+      "file": "finger-legacy/OwnFinger.java",
+      "sha256": "d55fb9ed1cb08cc743fe19c3ddad1815e63e8986b3698c222cd5b873909dccd7"
+    }
+  ]
+}

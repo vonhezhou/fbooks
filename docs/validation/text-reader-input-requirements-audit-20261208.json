@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-08",
+  "status": "original_text_input_requirements_mapped_focus_band_gap_completed_two_historical_input_observations_pending_decision",
+  "sourceChecklist": "tasks/reader-feature-backlog.md",
+  "sourceRequirement": "Android常用格式、搜索、脚注、书签、长按拖选、笔记软键盘、字体/缺字后备、两端排版偏好、阅读辅助输入与外部翻页器。",
+  "userScopeOverrides": "平板模拟器及模拟器系统键事件可用于当前功能验收；真实外设兼容性单列，声音稍后。",
+  "covered": [
+    {
+      "requirement": "Android常用文字格式适配：TXT/EPUB/PDF/未加密MOBI-KF8/FB2/Markdown及受限HTML",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-text-sliders-android-physical-20261208.json",
+          "sha256": "84cf2f584e28889e3e20e2395610691d7f1c41afd87a12bf0d13d5c27f300654",
+          "recordedStatus": "scoped_android_physical_eight_text_sliders_book_override_ui_storage_cold_resume_and_cleanup_passed_measurement_failures_retained"
+        },
+        {
+          "path": "docs/validation/epub-android-device-20261123.json",
+          "sha256": "7f70580e75d41c5efe04a09f8855ddd3f584c6b3dd9fdcbd9d76a3156c9d8472",
+          "recordedStatus": null
+        },
+        {
+          "path": "docs/validation/reader-pdf-input-autoscroll-android-physical-20261207.json",
+          "sha256": "1a044c85a2cf12de2c18aa8e228910433245eee5502cc03e6571eb8a1c326a58",
+          "recordedStatus": "passed_scoped_android_physical_pdf_numeric_jump_autoscroll_pause_cold_resume_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-mobi-kf8-android-physical-20261207.json",
+          "sha256": "b8b1a6481cdce31e6a7f3e00271ed69d993f37b5e21f5472b44084d8aabaf457",
+          "recordedStatus": "passed_scoped_android_physical_mobi_kf8_import_rejection_images_search_cold_resume_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-fb2-android-physical-20261207.json",
+          "sha256": "ec5601a7189c1bcbfef96229b824801a3ae5661841d19ef98c6600b2d046190e",
+          "recordedStatus": "passed_scoped_android_physical_fb2_picker_footnote_toc_cold_resume_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-markdown-and-layout-android-physical-20261208.json",
+          "sha256": "c7044152f2d80fe341661d7cd1103d4bab8e9d070eb998b3bf784c7b7cd07311",
+          "recordedStatus": "scoped_android_physical_current_library_safearea_and_markdown_SAF_managed_resources_relative_chapter_cold_resume_source_independence_passed"
+        },
+        {
+          "path": "docs/validation/html-folder-android-physical-20261204.json",
+          "sha256": "7a1a18820b59e94159f0d8ae67a0d974973ddf9f8d9278cdd8b4bbcadab4f1d5",
+          "recordedStatus": "passed_scoped_HTML_SAF_physical_acceptance"
+        }
+      ],
+      "facts": "分别有实际Android适配/解析/正文和持久化契约；EPUB条目是物理Profile转换/实际Reader布局与跨进程缓存，不称正式main触摸导入。其余报告按各自正式UI范围保留；共享交互由以下独立用例覆盖，不要求每格式全流程重测。"
+    },
+    {
+      "requirement": "搜索无结果/命中并跳转",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-fb2-input-android-physical-20261207.json",
+          "sha256": "142a4c6260c436b46b42402ff01e4c1bf46c194c62dbab33a0a953bfd9efe2c7",
+          "recordedStatus": "passed_scoped_android_physical_fb2_search_bookmark_selection_chinese_note_cold_restore_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-mobi-kf8-android-physical-20261207.json",
+          "sha256": "b8b1a6481cdce31e6a7f3e00271ed69d993f37b5e21f5472b44084d8aabaf457",
+          "recordedStatus": "passed_scoped_android_physical_mobi_kf8_import_rejection_images_search_cold_resume_and_cleanup"
+        }
+      ],
+      "facts": "FB2实际唯一Stable命中/第二章；KF8实际Curiouser两命中与目录跳转，完整规范locator核对。"
+    },
+    {
+      "requirement": "脚注与链接",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-fb2-android-physical-20261207.json",
+          "sha256": "ec5601a7189c1bcbfef96229b824801a3ae5661841d19ef98c6600b2d046190e",
+          "recordedStatus": "passed_scoped_android_physical_fb2_picker_footnote_toc_cold_resume_and_cleanup"
+        },
+        {
+          "path": "docs/validation/html-folder-android-physical-20261204.json",
+          "sha256": "7a1a18820b59e94159f0d8ae67a0d974973ddf9f8d9278cdd8b4bbcadab4f1d5",
+          "recordedStatus": "passed_scoped_HTML_SAF_physical_acceptance"
+        },
+        {
+          "path": "docs/validation/reader-markdown-and-layout-android-physical-20261208.json",
+          "sha256": "c7044152f2d80fe341661d7cd1103d4bab8e9d070eb998b3bf784c7b7cd07311",
+          "recordedStatus": "scoped_android_physical_current_library_safearea_and_markdown_SAF_managed_resources_relative_chapter_cold_resume_source_independence_passed"
+        }
+      ],
+      "facts": "FB2脚注弹窗正文/关闭，HTML和Markdown实际相对章节链接/托管资源与源删除后冷恢复。"
+    },
+    {
+      "requirement": "书签保存/取消与冷跳转",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-fb2-input-android-physical-20261207.json",
+          "sha256": "142a4c6260c436b46b42402ff01e4c1bf46c194c62dbab33a0a953bfd9efe2c7",
+          "recordedStatus": "passed_scoped_android_physical_fb2_search_bookmark_selection_chinese_note_cold_restore_and_cleanup"
+        }
+      ],
+      "facts": "草稿取消无记录，保存唯一书签；新进程正式从首章点击书签到第二章，完整位置匹配。"
+    },
+    {
+      "requirement": "长按手柄拖选与规范引文保护",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-fb2-input-android-physical-20261207.json",
+          "sha256": "142a4c6260c436b46b42402ff01e4c1bf46c194c62dbab33a0a953bfd9efe2c7",
+          "recordedStatus": "passed_scoped_android_physical_fb2_search_bookmark_selection_chinese_note_cold_restore_and_cleanup"
+        },
+        {
+          "path": "docs/validation/pdf-column-selection-android-physical-20261207.json",
+          "sha256": "7928fb4ce92cd323f57c75633f0c3529596f1c05ce606c7610c8caf8fab39ac3",
+          "recordedStatus": "scoped_physical_pdf_bidirectional_column_selection_reverse_native_save_and_cold_highlights_passed_fast_save_failures_unresolved"
+        }
+      ],
+      "facts": "FB2真正长按/结束柄拖选Physical secon，独立UTF16范围[13,26)匹配；PDF双向跨栏范围176..3651/规范引文和冷高亮。旧快速保存观察独立保留。"
+    },
+    {
+      "requirement": "笔记真实软键盘与取消/恢复",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-fb2-input-android-physical-20261207.json",
+          "sha256": "142a4c6260c436b46b42402ff01e4c1bf46c194c62dbab33a0a953bfd9efe2c7",
+          "recordedStatus": "passed_scoped_android_physical_fb2_search_bookmark_selection_chinese_note_cold_restore_and_cleanup"
+        }
+      ],
+      "facts": "英文草稿取消；真实拼音biji与候选笔记保存，单条批注/书签及12表冷精确保持，未注入Unicode。"
+    },
+    {
+      "requirement": "字体导入、坏字体拒绝和缺字后备",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-font-otf-fallback-android-physical-20261207.json",
+          "sha256": "618d7f52a2f35ac332b84e8fc9a8fc6f67b8be7e8b76e1e6d8062f03595e4ac7",
+          "recordedStatus": "passed_scoped_android_physical_otf_primary_explicit_fallback_rejection_cold_restore_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-font-otf-fallback-ios-physical-20261207.json",
+          "sha256": "9709ec6edef4fabf720aa153d4c330a209cbabb5a81812118663328b2ed64b0f",
+          "recordedStatus": "scoped_iphone_otf_formal_import_explicit_fallback_and_cold_resume_passed_first_scene_invalidated_by_harness_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-font-source-independence-ios-physical-20261207.json",
+          "sha256": "0e319bbc6bb0dfb5162dce223c8d190f5e80d4072917e43b9f5334965c23a2e1",
+          "recordedStatus": "passed_scoped_iphone_font_source_deletion_independence_cold_resume_and_cleanup"
+        }
+      ],
+      "facts": "实际OTTO/CFF主/后备、坏TTF拒绝保护；Android/iPhone源移除后托管SHA及冷正文/偏好保持；各组失败与样本限制保留。"
+    },
+    {
+      "requirement": "两端八项排版偏好及平板模拟器输入",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-text-sliders-android-physical-20261208.json",
+          "sha256": "84cf2f584e28889e3e20e2395610691d7f1c41afd87a12bf0d13d5c27f300654",
+          "recordedStatus": "scoped_android_physical_eight_text_sliders_book_override_ui_storage_cold_resume_and_cleanup_passed_measurement_failures_retained"
+        },
+        {
+          "path": "docs/validation/reader-text-sliders-ios-physical-20261201.json",
+          "sha256": "ea350fbbb2ee74348f3a13775cd12a93ca13aeb42fcf9872522e2799050466b1",
+          "recordedStatus": "physical_slider_functional_sample_passed_native_semantics_unresolved"
+        },
+        {
+          "path": "docs/validation/reader-text-sliders-ipad-native-20261127.json",
+          "sha256": "8668bd8eda39a088ebd75ca727fe359a68fa53e097e09680b4cc6898e4d6a6d8",
+          "recordedStatus": "受控范围通过，量具失败保留"
+        }
+      ],
+      "facts": "Android八项实际拖动及冷UI值/本书覆盖；iPhone八项屏幕与落盘一致/冷完整字典与正文，目标24实际23失败保留；iPad八项滑块与冷字典/正文已过。不把每档位穷举当新增门槛。"
+    },
+    {
+      "requirement": "阅读尺与辅助面板原生关闭/再开",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-assistance-formal-upstream-ios-physical-20261208.json",
+          "sha256": "6f13020d378d5847ae4a11b9da8cda6bda439bb095676c911ed3ae8cd8cff03d",
+          "recordedStatus": "project_isolated_flutter_upstream_fix_integrated_formal_iphone_reader_and_cold_restore_passed_full_analysis_and_5522_tests_passed"
+        },
+        {
+          "path": "docs/validation/reader-ruler-ipad-native-20261128.json",
+          "sha256": "2f177617093fdedc057e499de8317f77b7707e19a42e29d19bb6823b3b3c1630",
+          "recordedStatus": null
+        },
+        {
+          "path": "docs/validation/reader-key-repeat-ruler-android-native-20261128.json",
+          "sha256": "56bd96a7c8fdb0e3d4c235a7efb96d5c99eb4f05f4afeb35f4b5147f1da6c521",
+          "recordedStatus": "受控重复键和原生阅读尺边界通过，物理翻页器/真机与其他速率仍未验"
+        }
+      ],
+      "facts": "上游语义修复正式main iPhone热/冷阅读尺58%、面板双开闭与正文裁剪；iPad拖动/冷恢复、Android语义值/边界与重复键门控。"
+    },
+    {
+      "requirement": "自动滚动实际移动、后台/正文暂停与冷不自启",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-pdf-input-autoscroll-android-physical-20261207.json",
+          "sha256": "1a044c85a2cf12de2c18aa8e228910433245eee5502cc03e6571eb8a1c326a58",
+          "recordedStatus": "passed_scoped_android_physical_pdf_numeric_jump_autoscroll_pause_cold_resume_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-autoscroll-ios-physical-20261203.json",
+          "sha256": "252d3259562e32eab2ee722bda19bc05206a0bb3aac042b358451cbb12739d03",
+          "recordedStatus": "iphone_pdf_autoscroll_background_pause_restart_touch_stop_and_cold_restore_verified"
+        },
+        {
+          "path": "docs/validation/reader-txt-autoscroll-ios-physical-20261208.json",
+          "sha256": "4742668f7c74603578bb2b680fb80605185d2dd96f64b0a6fd26385e242e87aa",
+          "recordedStatus": "scoped_iphone_TXT_vertical_auto_scroll_real_motion_one_body_touch_pause_and_cold_restore_passed_first_cleanup_preference_snapshot_stale_retained"
+        },
+        {
+          "path": "docs/validation/reader-autoscroll-ipad-native-20261129.json",
+          "sha256": "b4776cf73754726d07661856e1efafa4a6b27eeb954c84187863ca39a1a4e298",
+          "recordedStatus": null
+        }
+      ],
+      "facts": "Android/iPhone真实PDF或TXT移动/暂停/显式恢复；新进程停止状态、完整格式定位与偏好保持；不扩不同速度/长期后台，原延期继续。"
+    },
+    {
+      "requirement": "按用户接受的模拟器键事件验证翻页器功能",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-key-native-focus-android-20261128.json",
+          "sha256": "636240fd2e0399a72a9c249d9a9fdcebe2eef433ce225e1c2d35672dc7c21915",
+          "recordedStatus": "本轮已复现缺陷修复；历史首次失败无法回溯定因；整项真机验收未完成"
+        },
+        {
+          "path": "docs/validation/reader-key-repeat-ruler-android-native-20261128.json",
+          "sha256": "56bd96a7c8fdb0e3d4c235a7efb96d5c99eb4f05f4afeb35f4b5147f1da6c521",
+          "recordedStatus": "受控重复键和原生阅读尺边界通过，物理翻页器/真机与其他速率仍未验"
+        },
+        {
+          "path": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+          "sha256": "2ad86188a20e083ce8e4c7e4330ae23055bdb6c64df088b85996e7b12715c3fd",
+          "recordedStatus": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed"
+        }
+      ],
+      "facts": "实际PageUp/PageDown/重绑N/冲突/reset/受控重复/编辑接管；当前包原生音量开关及首键焦点对照通过。真实蓝牙/USB兼容性单列未测，不作为功能验收共同前置。"
+    },
+    {
+      "requirement": "焦点带实际开启、位置/高度调整、遮罩与冷恢复",
+      "finding": "covered_within_stated_supported_contract",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-focus-band-tablet-emulator-20261208.json",
+          "sha256": "6fc9d4c34084a02c2e9fd8d8686ac8f118c4f02a365d789d6217b64a3d0c79df",
+          "recordedStatus": "scoped_tablet_native_focus_band_position_height_visual_mask_cold_resume_and_disable_passed"
+        }
+      ],
+      "facts": "本轮正式main Android平板模拟器，focus=true且ruler/volume=false；两次滑柄输入、三个空白采样42%外罩/带内不变，3362→6320新PID源移除后恢复及正式关闭还原。"
+    }
+  ],
+  "notAFullFormatInteractionMatrix": true,
+  "notEntireCItemCompletionYet": true,
+  "remainingSpecificObservations": [
+    {
+      "name": "旧PDF快速保存点击无记录",
+      "originalEvidence": "docs/validation/pdf-column-selection-android-physical-20261207.json",
+      "controlledFollowup": "docs/validation/pdf-menu-pointer-diagnostic-android-physical-20261207.json",
+      "facts": "原两次快速点击未保存；后续独立场景实际Flutter100/108ms触摸均保存同规范范围，单个Down/Up/0Cancel。旧原组缺真实事件/接触时长，观察器/输入历史可能改变条件，无法追认原根因或称修复。",
+      "finding": "original_failure_retained_successful_controlled_cases_do_not_retroactively_resolve_it"
+    },
+    {
+      "name": "即时缩小窗口后计时按钮首次未打开面板",
+      "originalEvidence": "/private/tmp/fbooks-timer-accessibility-android-emulator-20261204/43a-immediate-tablet-panel-failure.json",
+      "controlledFollowup": "docs/validation/reader-timer-resize-diagnostic-android-emulator-20261204.json",
+      "facts": "后续相同旧矩形首触捕获Down/Up/派发命中，原五秒内真实Dialog出现；旧现场缺输入/路由轨迹，未复现/未定因。此处是窗口缩放，不是PDF页缩放。",
+      "finding": "original_failure_retained_single_successful_control_does_not_establish_root_cause"
+    }
+  ],
+  "proposal": {
+    "status": "not_applied_pending_user_decision",
+    "action": "若用户接受以现有受控成功对照作为这两场景当前验收，可将文字与输入项标为受控完成，同时永久保留两条未回溯定因观察；不改代码、不抹旧失败、不称已修复。否则该项继续未完成，不反复重放已通过矩阵。",
+    "proposedPatch": "/private/tmp/fbooks-focus-band-tablet-20261208/proposed-text-input-scope-close.patch"
+  },
+  "baseline": "当前精确5524/分析基线保持，无产品修改；本轮只增原生焦点带证据及要求映射。",
+  "documentationAndSkillReview": {
+    "newSkillNeeded": false,
+    "reason": "未出现可复用的新实现模式；继续沿用原生输入与精确快照规则。"
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_android_physical_pdf_numeric_jump_autoscroll_pause_cold_resume_and_cleanup",
+  "scope": "Android23117RK66C/Android16/API36，正式main独立Debug arm64，公开九页双栏PDF的OEM导入、真实数字软键跳9、两次冷库/续读以及默认30px/s自动滚动Home/正文暂停。",
+  "qualification": {
+    "inputs": 534,
+    "allExact": true,
+    "APK_SHA256": "cd894d6b5952f3d98f6de8d8608c1e5050415360e738c9616a9f72da9c143f33",
+    "formalMain": true,
+    "providerOverrides": false
+  },
+  "measurementQualification": {
+    "initialLabeledDumpJarSHA256": "adec28a9be62750b53a49b19b778c1dd32a8afa58b56299d54f45aedb3d79f85",
+    "pureVisualRootSnapshotJarSHA256": "36abc23e99826b78daa24dbab30f792632819380bfb635b5d964a30d03d9298a",
+    "pureVisualRootSnapshotSource": "dump/NativeDump.java",
+    "rootPolicy": "原2秒期限，允许没有具名内容的纯画面快照。仅证明当前前台有树；业务输入仍按实际名称/角色/启用态和稳定几何守卫，不把空树视为业务就绪。",
+    "productAPKOrSourcesUnmodified": true,
+    "screenshotPixelComparison": "compare.swift/compare，统一RGBA8 sRGB解码，原图/裁剪保留；PNG文件散列不代替像素比较。"
+  },
+  "fixture": {
+    "provenance": {
+      "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+      "finalUrl": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+      "landingUrl": "https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": [
+        "Kaiming He",
+        "Xiangyu Zhang",
+        "Shaoqing Ren",
+        "Jian Sun"
+      ],
+      "conference": "CVPR 2016",
+      "pagesInProceedings": "770-778",
+      "retrievedUnix": 1795871725.437957,
+      "bytes": 603123,
+      "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+      "headers": {
+        "Date": "Sat, 28 Nov 2026 13:15:24 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Last-Modified": "Tue, 04 Apr 2017 00:07:36 GMT",
+        "ETag": "\"933f3-54c4c10317b28\"",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "603123",
+        "Connection": "close",
+        "Content-Type": "application/pdf"
+      }
+    },
+    "pdfPages": 9,
+    "features": [
+      "双栏",
+      "公式",
+      "图表",
+      "脚注",
+      "参考文献"
+    ],
+    "independentExtraction": "pdfplumber与pypdfium2；pdfrx_engine规范提取单独保存",
+    "textLayerBoundary": "保留PDF文本层软连字符控制值和隐藏页码；规范引文匹配不等于去连字符语义或全部可视阅读顺序完善",
+    "currentRetrievedBytesExact": true,
+    "currentIndependentPDFInfo": {
+      "pages": 9,
+      "encrypted": false,
+      "pageSizePoints": [
+        612,
+        792
+      ],
+      "version": "1.3"
+    }
+  },
+  "verificationPlan": {
+    "existingLogic": "产品代码/依赖/schema未变，沿用既有PDF键盘重排52项模块、阅读辅助19项及当前36定向/分析/5488全量基线，不重复业务矩阵。",
+    "realContract": "真实OEM选择、实际数字软键backspace/9/IME Enter、原生Page9/References/DB9；正式关闭/真实进程终态/冷库12表及书卡9恢复。真实软键返回1，正式30px/s面板开始，锚点上移、Home同PID暂停、显式重启/正文触摸暂停、再冷恢复与正式清理。",
+    "excluded": "不做全量真实矩阵；单手机/单PDF/默认速度/短观察窗，不推导长期省电、其他速度/格式/方向、双书、物理外设、TalkBack听辨或复杂跨栏拖选。"
+  },
+  "numericPageJump": {
+    "startNativePage": 1,
+    "typedByRealNumericKeys": 9,
+    "softEnterTapped": true,
+    "actualNativePDFPage": "Page 9",
+    "pageInputReadback": "9",
+    "referencesVisible": true,
+    "fullLocator": {
+      "publication_id": "55d5d0ff-db4e-4468-afc0-e8d2117d8c31",
+      "locator_type": "pdf-page",
+      "locator_value": "9",
+      "progression": 1.0,
+      "updated_at": 1796617570
+    },
+    "retainedFailure": "after successful native/DB capture, helper assumed decoded PDF locator was object with page; actual stable pdf-page serialization is integer9. Corrected saved snapshot assertion, no repeated jump."
+  },
+  "page9ColdLibrary": {
+    "oldPID": "338",
+    "oldConfirmedAbsent": true,
+    "newPID": "6870",
+    "all12TablesExact": true,
+    "managedAssetSHAExact": true,
+    "flutterPrefsExact": true,
+    "fullPdfLocator": {
+      "publication_id": "55d5d0ff-db4e-4468-afc0-e8d2117d8c31",
+      "locator_type": "pdf-page",
+      "locator_value": "9",
+      "progression": 1.0,
+      "updated_at": 1796617570
+    }
+  },
+  "page9NativeResume": {
+    "nativeCardResume": true,
+    "actualPdfPage9": true,
+    "referencesVisible": true,
+    "pageInput9": true,
+    "retainedFailure": "loading-only toolbar initially present then hidden when pageCount ready;8s page9 input readiness failed. Saved/native PDF page and storage remained9; later only showed controls, no repeated open/jump."
+  },
+  "returnToPage1": "36-return-soft-key-trace.json /37-first-page-data.json",
+  "firstAutoScrollMovement": {
+    "realStartButton": true,
+    "defaultDisplayedSpeed": "30 px/s",
+    "physicalUpPixels": 205,
+    "timingNotPerformanceBenchmark": true
+  },
+  "backgroundPause": {
+    "homeForegroundConfirmed": true,
+    "samePID": "6870",
+    "pauseControlAbsentInReturnTree": true,
+    "originalTwoCropsRGBA8sRGBExact": true,
+    "originalPairIDATBytesExact": true,
+    "PNGContainerHashMismatchRetained": true,
+    "difference": "iCCP metadata only; no repeated Home or scroll cycle",
+    "shortObservationSeconds": 1.2,
+    "cropRect": [
+      80,
+      450,
+      920,
+      1100
+    ],
+    "managedAssetSHAExact": true,
+    "flutterPrefsExact": true
+  },
+  "originalHashFailureDiagnosis": {
+    "PNGChunksDifferOnly": [
+      "iCCP"
+    ],
+    "allIDATPayloadsByteExact": true,
+    "ICCDecompressedDifferentOffsets": [
+      35
+    ],
+    "ICCOnlyHeaderCreationDateDiffers": true,
+    "originalPairRGBA8sRGBComparison": {
+      "bbox": [
+        920,
+        1100,
+        -1,
+        -1
+      ],
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "pixels": [
+        920,
+        1100
+      ],
+      "RGBA8sRGBExact": true,
+      "totalPixels": 1012000
+    }
+  },
+  "bodyTouchPause": {
+    "explicitNativeRestartMovedPhysicalPixels": 200,
+    "ordinaryBodyTouch": true,
+    "pauseControlAbsent": true,
+    "twoCropsRGBA8sRGBExact": true,
+    "observationSeconds": 1.2,
+    "managedSHAAndPrefsExact": true
+  },
+  "pausedColdLibrary": {
+    "oldPID": "6870",
+    "oldConfirmedAbsent": true,
+    "newPID": "6877",
+    "all12TablesExact": true,
+    "fullPdfLocator": {
+      "publication_id": "55d5d0ff-db4e-4468-afc0-e8d2117d8c31",
+      "locator_type": "pdf-page",
+      "locator_value": "2",
+      "progression": 0.2222222222222222,
+      "updated_at": 1796618059
+    },
+    "managedAssetSHAExact": true,
+    "flutterPrefsExact": true
+  },
+  "pausedColdNativeResume": {
+    "nativeCardResumeFullPage": 2,
+    "pauseControlAbsent": true,
+    "shortWindowRGBA8sRGBExact": true,
+    "observationSeconds": 1.2,
+    "defaultSpeed": "30 px/s",
+    "manualStartEnabledNotClicked": true
+  },
+  "pixelComparisons": {
+    "46-pixel-comparison.json": {
+      "bbox": [
+        920,
+        1100,
+        -1,
+        -1
+      ],
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "pixels": [
+        920,
+        1100
+      ],
+      "RGBA8sRGBExact": true,
+      "totalPixels": 1012000
+    },
+    "54-body-pixel-comparison.json": {
+      "bbox": [
+        920,
+        1100,
+        -1,
+        -1
+      ],
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "pixels": [
+        920,
+        1100
+      ],
+      "RGBA8sRGBExact": true,
+      "totalPixels": 1012000
+    },
+    "62-cold-pixel-comparison.json": {
+      "bbox": [
+        920,
+        1100,
+        -1,
+        -1
+      ],
+      "changedPixels": 0,
+      "maxChannelDelta": 0,
+      "pixels": [
+        920,
+        1100
+      ],
+      "RGBA8sRGBExact": true,
+      "totalPixels": 1012000
+    }
+  },
+  "visual": {
+    "sourcePage9References": "reference-page9-top.jpg",
+    "actualNumericKeyboard": "22-numeric-keyboard.jpg",
+    "actualPage9": "27-page9-screen-1600.jpg",
+    "page9Boundary": "默认连续滚动同视口可见第8页尾与第9页References，不称整视口仅第9页或精确冷恢复滚动偏移。",
+    "imageOptimization": "各image-qualification保留原图尺寸/字节、裁剪及选用大小，图像数据/像素与文件容器摘要分别核对。"
+  },
+  "cleanup": {
+    "formalBookCleanup": {
+      "onlyOnePDFRemovedViaNativeUI": true,
+      "elevenNonSourceTablesEmpty": true,
+      "defaultSourceExact": true,
+      "allManagedFilesRemoved": true
+    },
+    "originalPDFSHAExactBeforeOwnedSourceRemoval": true,
+    "onlyOwnPackageUninstalled": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "ownProcessAbsent": true,
+    "packageAndUIDSetExact": true,
+    "defaultInputMethodAndAccessibilityExact": true,
+    "ownFilesAbsent": {
+      "/data/local/tmp/fbooks-pdf-physical-20261207-dump.jar": true,
+      "/data/local/tmp/fbooks-pdf-physical-20261207-window.xml": true,
+      "/data/local/tmp/fbooks-share-physical-20261207-window.xml": true,
+      "/data/local/tmp/fbooks-pdf-physical-20261207-install.jar": true,
+      "/data/local/tmp/fbooks-share-install-ready-20261207": true,
+      "/sdcard/Download/FbooksPDFPhysical20261207": true
+    },
+    "initialForeground": "com.miui.home",
+    "finalForeground": "com.miui.home",
+    "originalPrivateLibraryBytesNotReadOrCompared": true
+  },
+  "retainedFailuresAndWarnings": [
+    {
+      "classification": "主机环境警告，非产品失败",
+      "event": "bundled pdftoppm输出大量Fontconfig No writable cache directories，原命令仍退出0并生成532441B/1082x1400的第9页；未改缓存权限或系统字体。",
+      "evidence": "reference-page9-render.json",
+      "qualification": "References左1/右28双栏已查看；不声称无环境警告。"
+    },
+    {
+      "classification": "PDF locator量具类型假设",
+      "event": "真实软键9与IME Enter已成功，Page9/References/9原生节点与DB均已采；脚本把json.loads(pdf-page)整数9当{page:9}，TypeError。",
+      "evidence": "26-page9-data.json",
+      "resolution": "核领域/reading_locator_codec实际契约，仅修正同次数据断言，未重复输入或跳页。"
+    },
+    {
+      "classification": "加载期控件资格",
+      "event": "冷书卡后首次树有加载期工具栏，脚本误以为持续显示；文档就绪后默认隐藏，8s页码9输入框检查失败。",
+      "evidence": [
+        "33-resumed-tree-nodes.json",
+        "33-page-input-6-nodes.json",
+        "33b-readonly-data.json"
+      ],
+      "resolution": "只读确认Page9/References与DB9仍在，随后仅显示工具栏。读到实际9框，再准备返回1，不重开或重跳。"
+    },
+    {
+      "classification": "即时原生快照过渡",
+      "event": "返回1分支删除9已生效，但即时树没有EditText，断言失败。后续只读框为空且键盘几何与原图相同。",
+      "evidence": [
+        "35-return-input-backspace-nodes.json",
+        "35b-readonly-return-field-nodes.json"
+      ],
+      "resolution": "未重复删除，只接续未发软键1及回车，正式Page1/title/DB1确认。"
+    },
+    {
+      "classification": "临时脚本编码",
+      "event": "一次含中文的heredoc未声明编码，SyntaxError在任何语句执行前中止。",
+      "resolution": "加coding:utf-8后接续；无设备动作重复。"
+    },
+    {
+      "classification": "PNG容器散列量具",
+      "event": "Home返回后同组正文PNG字节不相同，初始hash断言失败；未重放Home/滚动。",
+      "evidence": [
+        "46-pixel-comparison.json",
+        "46-png-metadata-diagnosis.json"
+      ],
+      "resolution": "同一对原图IDAT全部相同，唯一差异iCCP，解压后仅ICC创建日期头offset35不同。RGBA8 sRGB逐像素0差异；当前Introduction坐标保持440，证据支持原观察窗口后台暂停。原文件hash失败保留。"
+    }
+  ],
+  "evidence": {
+    "root": "/private/tmp/fbooks-pdf-android-physical-20261207",
+    "files": 705,
+    "manifestSHA256": "5e041fa15104817fa6385ea2bfa0347b5bec15f4fb9e2e1b25712df772201e31"
+  },
+  "sourceImplementationSHA256": "cf62a4d5dcd91441d3c4ddc7ea7aa79b517ec2428e0dd80a386ec1fc050c6765",
+  "remaining": "复杂PDF跨栏/跨页拖选、更多输入/布局/真平板、物理外设/声音及C其他范围保留；不自动勾完C余8项。",
+  "documentationAndSkillAssessment": "同步清单/路线图及locator类型、加载期控件和PNG元数据教训；复用现有PDF技能，无新产品修改、架构变动或技能。",
+  "commitOrPush": false
+}

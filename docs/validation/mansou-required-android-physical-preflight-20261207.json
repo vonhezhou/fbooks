@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_owned_required_service_contract_native_android_pending_locked",
+  "scope": "同当前不可变镜像、新容器/新卷的required真实HTTP契约；Android真机尚未安装或发送UI输入，不计移动原生通过。",
+  "verificationPlan": {
+    "logic": "无产品修改，沿用既有HTTP/批量失败目标/凭据隔离回归及5488基线，不重复业务分支。",
+    "realContract": "官方CLI初始化，登录/Token/无凭据401/有效200；原创漫画启用与还原，缺失key404，撤销Token后401。",
+    "excluded": "不访问上游社区源，不读取共享容器内部，不代表Android中文输入、管理UI、原目标重试或冷认证恢复。"
+  },
+  "service": {
+    "image": "sha256:470dd6f837cb3421d1000a0658719c7b9fdd84e733f112d3023a99c23f8d843f",
+    "sameAsSharedImmutableImage": true,
+    "newContainerNewVolume": true,
+    "networkMode": "host",
+    "bind": "specific private address only",
+    "capabilitiesDropped": true,
+    "noNewPrivileges": true,
+    "healthHTTP": 200,
+    "businessWithoutCredentialHTTP": 401,
+    "sharedInternalFilesRead": false,
+    "existingContainerCount": 4
+  },
+  "resumeContract": {
+    "health": {
+      "status": 200,
+      "responseKind": "dict"
+    },
+    "anonymousMetadata": {
+      "status": 401,
+      "responseKind": "dict"
+    },
+    "authenticatedMetadata": {
+      "status": 200,
+      "responseKind": "list",
+      "keys": [
+        "builtin:zlibrary",
+        "fbooks_android_20261207_alpha",
+        "fbooks_android_20261207_bravo"
+      ]
+    },
+    "authenticatedNovels": {
+      "status": 200,
+      "responseKind": "dict"
+    },
+    "initialContainersExact": true,
+    "initialCount": 4,
+    "ownedContainerPresent": true
+  },
+  "fixtureContract": {
+    "enableHTTP": 200,
+    "responseKeys": [
+      "key",
+      "name",
+      "version",
+      "enabled",
+      "script_path",
+      "script_url",
+      "hash",
+      "installed_at",
+      "updated_at",
+      "favorite"
+    ],
+    "restoreDisabledHTTP": 200,
+    "absentHTTP": 404,
+    "absentCode": "SOURCE_NOT_FOUND",
+    "managedCoreStatesExact": true
+  },
+  "fixtureScope": {
+    "comicOwnedKeys": [
+      "fbooks_android_20261207_alpha",
+      "fbooks_android_20261207_bravo"
+    ],
+    "comicOnlyAlphaEnableAndRestoreExecuted": true,
+    "novelOriginalRulesImported": 2,
+    "noUpstreamSearchOrImages": true
+  },
+  "retainedFailures": [
+    {
+      "revokeHTTP": 400,
+      "cause": "cleanup helper sent application/json without JSON body; actual Fastify rejects before revoke",
+      "readOnlyTokenListHTTP": 200,
+      "oldTokenStillUsableHTTP": 200,
+      "correction": "send empty JSON body on DELETE",
+      "businessReplay": false
+    }
+  ],
+  "cleanup": {
+    "tokenRevokeHTTP": 200,
+    "revokedTokenMetadataHTTP": 401,
+    "logoutHTTP": 200,
+    "ownedContainerStopExitCode": 0,
+    "ownedContainerAbsent": true,
+    "ownedVolumeAbsent": true,
+    "originalContainersCount": 4,
+    "originalIdentityStateAndStartTimesExact": true,
+    "nativeAndroidActions": false,
+    "finalRequestCount": 24
+  },
+  "remaining": "Android解锁后重新准备独立required实例，接续正式UI中文软键盘、受控管理/部分失败目标重试及冷凭据恢复；C1不勾完。",
+  "documentationAndSkillReview": "同步清单、Mansou管理说明及路线图；执行位/无正文JSON Content-Type规则已在lessons中，无需重复或新增技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/01-owned-volume.json",
+      "sha256": "d300fe9f727d0ef909efb7dee8a7ce35b22e3e04edac81b7af6758b61b7019aa"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/02-official-admin-init.json",
+      "sha256": "a96053ebadc84cbdf47a9905316b74ee626a17efe324ec20bb2667bd1ed943cf"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/03-seed-receipt.json",
+      "sha256": "745e9485ef6d1b7040fdb5cf45622baead86e34543b74a871469907fe23c2bac"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/04-required-service.json",
+      "sha256": "cf0f96cf1431493545f0c9f46c2d2e0fb05061ab432ae2711bb29a73fb319888"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/05-auth-contract.json",
+      "sha256": "d4a03dee01ff90a22a51e0036146a72d8b9f94b0042177aac539962cca0b378b"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/06-fixture-import.json",
+      "sha256": "e9dc7e7742dd1d43d2d1eacc0c56e3f90ab0867093ef794c4d13facfe188f59a"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/07-resume-contract.json",
+      "sha256": "da78f77fd8cad23bee32a1d0669b3dc1aef1efe582e9f7cefe608b359859f7b1"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/08-source-enable-contract.json",
+      "sha256": "fcd8f886a0be6a28f1c3e4cec9a087d132d1de35b3891f7fd48e6b5040664038"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/08-before-source-contract-state.json",
+      "sha256": "a81339358cb41aa8ec9b9169bd4ef31a6a75d13fae34b8147b683e9128a5b013"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/08-after-source-contract-state.json",
+      "sha256": "a81339358cb41aa8ec9b9169bd4ef31a6a75d13fae34b8147b683e9128a5b013"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/09-cleanup-initial-failure.json",
+      "sha256": "ae86587ba5e7ec493ba41f0c9b5196e95f202f2577a2358bcaff77aadf7ca79b"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/09-final-service-requests.json",
+      "sha256": "f59e521ac4d5b022315e49f272042dc9b063dd2a0a1ae9fad055e18d911fa749"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/10-cleanup-service.json",
+      "sha256": "d63fb51648144f8fc5303aa0ec920ee844adf0bae23b1c31da1f406bf21affac"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/service_common.py",
+      "sha256": "274eb6155cd4dc9734f93f3fc9bd3d8a2b1d86395a569ba9a69e8e753781afd8"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/service_evidence.py",
+      "sha256": "701e44041b8131fe5587dec07eaadd1310e5aa8d6314f0c2cd655a682e3b63e2"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-android-physical-20261207/cleanup_service.py",
+      "sha256": "106ed792dac05b5680a21c157770f610b3302f632bea93c7f2139476e93a00d7"
+    }
+  ]
+}

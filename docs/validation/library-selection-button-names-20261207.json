@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-07",
+  "status": "two_library_selection_button_names_fixed_existing_tests_and_baseline_passed",
+  "problem": "独立iPad的真实原生树中，书库批量栏退出选择与移除图标为Button但无label；OS裁剪图和源码对应唯一图标。",
+  "evidence": {
+    "report": "docs/validation/system-open-current-contract-and-C6-audit-20261207.json",
+    "root": "/private/tmp/fbooks-system-open-current-ios-20261207",
+    "nativeTree": "28-select-own-after-nodes.json",
+    "osImageCrop": "29-selection-toolbar.png",
+    "emptyLabelBounds": [
+      [
+        80,
+        96,
+        48,
+        48
+      ],
+      [
+        770,
+        96,
+        48,
+        48
+      ]
+    ]
+  },
+  "change": {
+    "path": "lib/features/library/presentation/library_landing_page.dart",
+    "intent": "两IconButton自身tooltip复用doneSelecting/removeSelectedBooks，沿用现有中英文；未改确认/删除/选择规则和布局。",
+    "localizedNames": {
+      "zh": [
+        "完成选择",
+        "移除所选书籍"
+      ],
+      "en": [
+        "Done selecting",
+        "Remove selected books"
+      ]
+    }
+  },
+  "verificationPlan": {
+    "mockUnit": "纯语义文案接线，不新增机械getter/文案测试；复用既有Provider隔离的应用与书单Widget流程。",
+    "realContract": "缺陷发现与删除清理来自真实iPad模拟器原生树和OS图；这两行候选未重建原生包，不记修复后的原生朗读通过。",
+    "baseline": "按项目交付要求flutter analyze与flutter test。",
+    "excluded": "无新服务接口，不跑网络/硬件契约；候选手机/平板/桌面人工交互及VoiceOver/TalkBack均未验证。"
+  },
+  "validation": {
+    "targeted": {
+      "command": "flutter test test/app/fbooks_app_test.dart test/features/collections/presentation/collections_page_test.dart --reporter expanded",
+      "passed": 36,
+      "exitCode": 0
+    },
+    "analysis": {
+      "command": "flutter analyze",
+      "issues": 0,
+      "exitCode": 0
+    },
+    "full": {
+      "command": "flutter test --reporter expanded",
+      "passed": 5488,
+      "exitCode": 0
+    },
+    "format": "dart format --output=none --set-exit-if-changed: 0 changed",
+    "gitDiffCheck": "passed"
+  },
+  "logs": {
+    "/private/tmp/fbooks-library-selection-a11y-20261207/analyze.log": "e9146ab8e05f428d1ccfe936ae5a5055ecff2f459ba4620b3df7e48a4d53648c",
+    "/private/tmp/fbooks-library-selection-a11y-20261207/full.log": "7c2b681aea269674f4f59914bd2d2d192ebc7c69fb7befb0d12784f4e78dd141",
+    "/private/tmp/fbooks-library-selection-a11y-20261207/targeted.log": "951a599f2bdecdd04e50b5c62ffe52df9ad9e84e53f3d44a20d375fd95d99fe4"
+  },
+  "implementationSHA256": "cf62a4d5dcd91441d3c4ddc7ea7aa79b517ec2428e0dd80a386ec1fc050c6765",
+  "retainedFailures": "原契约冒烟的即时树/错误清理就绪假设及驱动主动中断73结果包保存失败保持；没有产品测试失败、skip、延长超时或重试转绿。",
+  "remaining": "C余8项保持未完成；两按钮候选原生读屏不计通过。",
+  "documentationAndSkillAssessment": "同步当前清单与路线图，原生发现保留独立来源；两处最小接线无需抽取新组件、长期规则或新技能。",
+  "commitOrPush": false,
+  "nativeFollowUp": {
+    "report": "docs/validation/library-selection-native-ipad-20261207.json",
+    "scope": "仅独立iPad/iOS26.5候选正式main，两个Button自身名称及完成选择/移除取消/正式清理；不计VoiceOver朗读或其他平台通过。"
+  }
+}

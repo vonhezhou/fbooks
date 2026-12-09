@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-09",
+  "status": "all_authorized_nondeferred_scope_complete",
+  "goalAchieved": true,
+  "priorGoalTurnClassification": "progress: new real-page regressions and bounded cold boot/system input evidence",
+  "scope": "按tasks/reader-feature-backlog.md推进已授权且未延期工作，保留原工作区，不提交或推送。",
+  "A": [
+    {
+      "requirement": "A1",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/internal-document-profile.md",
+      "SHA256": "47e1aa076d4ad8c33ca6ea2a154eb4ef8c75b01e049a31dacfa3099834ab3388"
+    },
+    {
+      "requirement": "A2",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/calibre-conversion-evaluation.md",
+      "SHA256": "6977fc54e626802e36f911479d3de0960a0d9dde6ed807dd6e1bed4d8e6a29fa"
+    },
+    {
+      "requirement": "A3",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/epub-conversion-pipeline.md",
+      "SHA256": "d1af3b6dfd1b3b9d6a9e32f1545b30214eb9cee4f666c65323744b72b78d879b"
+    },
+    {
+      "requirement": "A4",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/flow-conversion-artifacts.md",
+      "SHA256": "931651bede347fdf538b9f77d746af3e27bc064bc257a3e24aae28acc4e44945"
+    },
+    {
+      "requirement": "A5",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/flow-reading-compatibility.md",
+      "SHA256": "f8e9b6c3cf9a97ce6e2e542a9869fd9079a78516330ff1ae4c3661ee431c4f66"
+    },
+    {
+      "requirement": "A6",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/flow-conversion-reading.md",
+      "SHA256": "3a20fef24d74860242ea11c20ee2a9d6963e384fd268b366b088cd26971ea85a"
+    },
+    {
+      "requirement": "A6-S1",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/epub-incremental-conversion.md",
+      "SHA256": "3a6c2f54cd87f6f45d6d9b23eac91a7ae49909ec773fa3882ccb580f06d42412"
+    },
+    {
+      "requirement": "A6-S2",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/epub-chapter-storage.md",
+      "SHA256": "dc6fcc2ba4f71cb279e11814e647167825ba3aba554149fc5e9bf3ae77295eb4"
+    },
+    {
+      "requirement": "A6-S3",
+      "scope": "以当前清单表格的明确交付层级及既有受控首期范围为准，不把规范条款或后续协议视为全部功能均已实现。",
+      "document": "docs/epub-incremental-conversion.md",
+      "SHA256": "3a6c2f54cd87f6f45d6d9b23eac91a7ae49909ec773fa3882ccb580f06d42412"
+    }
+  ],
+  "B": [
+    {
+      "requirement": "B1",
+      "finding": "existing_controlled_scope_complete",
+      "evidence": [
+        {
+          "path": "docs/validation/mansou-live-administration-20261127.json",
+          "SHA256": "63dc72b516ac87af51b9e26434b3158c2e2a20651ba7b899e4c249dae4973cae",
+          "recordedStatus": null
+        },
+        {
+          "path": "docs/validation/mansou-required-auth-local-android-native-20261203.json",
+          "SHA256": "ccb9296c69837775d02fcbafa5471069a6b2848eb3de3fe9611b1012aa0e29b9",
+          "recordedStatus": "controlled_required_auth_backend_and_android_native_passed"
+        },
+        {
+          "path": "docs/validation/mansou-current-image-required-contract-20261204.json",
+          "SHA256": "33d5b49b0edfdac40b42aa881d3bc9ebf7d19b05786cbe36619f9a7a16ac379e",
+          "recordedStatus": "passed_scoped_current_nuc_immutable_image_required_auth_contracts_with_transport_limit"
+        },
+        {
+          "path": "docs/validation/mansou-required-auth-ios-physical-20261204.json",
+          "SHA256": "4e85d2f50e7f644ac159b32db52aa5520d69a66cefd00f67658ce1ab869e6939",
+          "recordedStatus": "controlled_iphone_required_auth_and_owned_comic_management_passed_with_preserved_measurement_failures"
+        }
+      ]
+    },
+    {
+      "requirement": "B2",
+      "finding": "existing_controlled_scope_complete",
+      "evidence": [
+        {
+          "path": "docs/validation/desktop-files-native-20261127.json",
+          "SHA256": "07ca5eac662b01461539fcad8b4228b56e5960c4be18357e9f454af65ea4ded4",
+          "recordedStatus": "受控范围通过"
+        }
+      ]
+    },
+    {
+      "requirement": "B3",
+      "finding": "existing_controlled_scope_complete",
+      "evidence": [
+        {
+          "path": "docs/validation/audio-chapter-edit-fragment-20261127.json",
+          "SHA256": "45e1fba10e9b1bdccffd7e2d33d41cb881d3c99d71ed6f9ccc279c337102062f",
+          "recordedStatus": null
+        }
+      ]
+    }
+  ],
+  "C": [
+    {
+      "requirement": "Mansou 日常管理移动原生验收",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/mansou-management-original-scope-closure-20261208.json",
+          "SHA256AtFinalAudit": "6f926ece8ff063f8073e5e2a6662cbd79861920a9490154bbe244a75370431b1",
+          "recordedStatus": "complete_original_C1_management_scope_after_requirement_by_requirement_audit"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "macOS 正常退出的 SQLite FFI 崩溃",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/macos-startup-database-lifetime-20261203.json",
+          "SHA256AtFinalAudit": "8e99d997ba9e7ff3747e3b652fdca4be6642bce38d00710896660fb87439cee9",
+          "recordedStatus": "passed-with-scope-limits"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "真实 OPDS／Mansou 与手机、平板验收",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/source-and-pair-original-scope-closure-20261208.json",
+          "SHA256AtFinalAudit": "7adace9862cb84c22696fc7d25aa46ea1fbb64e37018b3ca161dd4cb9922d615",
+          "recordedStatus": "complete_original_C2_source_and_C5_backup_statistics_pair_scopes_four_other_C_items_remain"
+        },
+        {
+          "path": "docs/validation/opds-secure-current-android-physical-20261208.json",
+          "SHA256AtFinalAudit": "fcb367c1315020f99696207309c69125399d59a13756bb13b129af136070f66a",
+          "recordedStatus": "passed_scoped_physical_secure_OPDS_download_and_exclusive_real_system_offline_cold_resume_prior_failures_retained"
+        },
+        {
+          "path": "docs/validation/mansou-remote-pair-android-physical-20261208.json",
+          "SHA256AtFinalAudit": "73111ca8421289bf886812e3852d4a2097ae9dd275c5dd5a10fdff9458cf2f80",
+          "recordedStatus": "passed_scoped_physical_remote_comic_cross_chapter_pair_and_complete_locator_cold_resume_with_retained_measurement_failures"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "真实 Audiobookshelf 实例",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/audiobookshelf-official-android-native-20261203.json",
+          "SHA256AtFinalAudit": "0f0592dec29d2fc470cd12b10870a128607cdf8cc7a88648498730d8f0e16987",
+          "recordedStatus": "passed_official_audiobookshelf_native_download_and_offline_cold_resume_with_scoped_limits"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "漫画布局与仿真翻页真机专项",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/comic-handfeel-and-audible-manual-20261209.json",
+          "SHA256AtFinalAudit": "087eac8947b9284e497afdbf7ee1c3c9c17a361bc1bb3a03fd2f71dbad417d1e",
+          "recordedStatus": "comic_and_supported_audio_chapter_original_scopes_complete_user_manual_acceptance_passed"
+        },
+        {
+          "path": "docs/validation/comic-current-sdk-frame-p95-android-physical-20261208.json",
+          "SHA256AtFinalAudit": "9edb6a1b0f4e79a71e4d0b3ee2ae2b208b5a6e9a12264f62f17c711a37395975",
+          "recordedStatus": "current_geometry_sdk_android_physical_original_mesh_shader_profile_P95_and_sixty_complete_locators_cold_recovery_passed"
+        },
+        {
+          "path": "docs/validation/comic-current-sdk-frame-p95-ios-physical-20261208.json",
+          "SHA256AtFinalAudit": "9e666dd213ef630d6f29641c020556510c08009736dec6bba28f811671a0f654",
+          "recordedStatus": "current_geometry_sdk_iphone_landscape_RTL_double_page_matched_frame_budget_passed_overlay_variant_retained"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "剩余文字阅读与输入验收",
+      "checklistChecked": true,
+      "finding": "complete_with_explicit_user_accepted_boundary",
+      "evidence": [
+        {
+          "path": "docs/validation/text-reader-input-requirements-audit-20261208.json",
+          "SHA256AtFinalAudit": "e3f3e1090bf3de2cb3e7d271ee89e1a1ea5c7de977740f36492df4db3328dcbe",
+          "recordedStatus": "original_text_input_requirements_mapped_focus_band_gap_completed_two_historical_input_observations_pending_decision"
+        },
+        {
+          "path": "docs/validation/pdf-short-highlight-cold-android-physical-20261209.json",
+          "SHA256AtFinalAudit": "702164d59f1548230a5f7886731a7df4acee9483e7d12356aed3c60b328b0ab5",
+          "recordedStatus": "passed_current_android_cross_column_short_tap_save_and_cold_persistence"
+        },
+        {
+          "path": "docs/validation/reader-timer-cold-boot-and-flow-regression-20261209.json",
+          "SHA256AtFinalAudit": "84f3ede13ef03f107d1b9ac27686d42994cb894a947b318ddc77bc86c7bb96e8",
+          "recordedStatus": "current_text_contracts_complete_user_accepted_original_failures_retained"
+        },
+        {
+          "path": "docs/validation/text-input-user-accepted-closure-20261209.json",
+          "SHA256AtFinalAudit": "b0f423908641560a4bb7f6e36fca56f399787f218550d0b394f09c2b2a94de28",
+          "recordedStatus": "text_input_current_scope_complete_with_explicit_user_acceptance"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "元数据与书单移动交互",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/library-mobile-contract-completion-audit-20261204.json",
+          "SHA256AtFinalAudit": "75cff72238942d928962dcfea3469d29199b7c943ad60733fe1de2c9ed62371e",
+          "recordedStatus": "original_metadata_and_collection_mobile_interaction_contract_completed"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "真机备份、导出与统计／双书专项",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/source-and-pair-original-scope-closure-20261208.json",
+          "SHA256AtFinalAudit": "7adace9862cb84c22696fc7d25aa46ea1fbb64e37018b3ca161dd4cb9922d615",
+          "recordedStatus": "complete_original_C2_source_and_C5_backup_statistics_pair_scopes_four_other_C_items_remain"
+        },
+        {
+          "path": "docs/validation/backup-share-restore-android-physical-20261207.json",
+          "SHA256AtFinalAudit": "7b055b3cbfd3f765a89ffb014f49911fd81845e638d4332ac7d9ad8ae82fe476",
+          "recordedStatus": "passed_scoped_android_physical_consecutive_backup_handoff_rejection_restore_and_cold_resume"
+        },
+        {
+          "path": "docs/validation/mansou-remote-pair-android-physical-20261208.json",
+          "SHA256AtFinalAudit": "73111ca8421289bf886812e3852d4a2097ae9dd275c5dd5a10fdff9458cf2f80",
+          "recordedStatus": "passed_scoped_physical_remote_comic_cross_chapter_pair_and_complete_locator_cold_resume_with_retained_measurement_failures"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "系统打开剩余类型与多文件",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/system-open-current-contract-and-C6-audit-20261207.json",
+          "SHA256AtFinalAudit": "275d365895978d79fee8f8c9719469d5cb09838a2f363b966779498117cd99b6",
+          "recordedStatus": "original_C6_requirements_audited_complete_with_user_accepted_specific_system_boundary"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "本地目录与文件分享真机专项（受控范围）",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/accepted-boundaries-and-sharing-architecture-20261207.json",
+          "SHA256AtFinalAudit": "01d5d142de656e27cd3894dd23e692bfc23a0376bc9a7d82b6413c4012364a82",
+          "recordedStatus": "user_approved_specific_ios_boundary_and_architecture_fact_update_applied"
+        },
+        {
+          "path": "docs/validation/image-folder-repair-ios-physical-20261207.json",
+          "SHA256AtFinalAudit": "46a5d8034c802f97ca003923cf416bec5418d33f98b63206d063ab5485cb51d8",
+          "recordedStatus": "scoped_physical_iphone_image_folder_repair_cancel_new_directory_and_cold_resume_passed"
+        },
+        {
+          "path": "docs/validation/publication-file-share-ios-delayed-physical-20261207.json",
+          "SHA256AtFinalAudit": "87635b147ff090e3a413bf370c9c56d24c78745cbe17477717ff1c561cbeca4e",
+          "recordedStatus": "passed_scoped_iphone_real_bycopy_delayed_explicit_read_after_callback_release_and_sender_exit"
+        },
+        {
+          "path": "docs/validation/publication-file-share-android-physical-20261207.json",
+          "SHA256AtFinalAudit": "a27870352304e7e62885fdbcd4d2220e3918f2310f38d7e5f53ed25ce3039939",
+          "recordedStatus": "passed_scoped_android_physical_share_contract_and_owned_environment_cleanup"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "macOS 原生文件操作收尾（受控范围）",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/desktop-files-native-20261127.json",
+          "SHA256AtFinalAudit": "07ca5eac662b01461539fcad8b4228b56e5960c4be18357e9f454af65ea4ded4",
+          "recordedStatus": "受控范围通过"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "M4A／M4B 章节边界",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/audio-chapter-edit-fragment-20261127.json",
+          "SHA256AtFinalAudit": "45e1fba10e9b1bdccffd7e2d33d41cb881d3c99d71ed6f9ccc279c337102062f",
+          "recordedStatus": null
+        },
+        {
+          "path": "docs/validation/comic-handfeel-and-audible-manual-20261209.json",
+          "SHA256AtFinalAudit": "087eac8947b9284e497afdbf7ee1c3c9c17a361bc1bb3a03fd2f71dbad417d1e",
+          "recordedStatus": "comic_and_supported_audio_chapter_original_scopes_complete_user_manual_acceptance_passed"
+        },
+        {
+          "path": "docs/validation/audio-paused-chapter-label-20261209.json",
+          "SHA256AtFinalAudit": "89c0c0229d6e619f31954fb6e8cda818ee3093c31b0b6572135477a95fa11130",
+          "recordedStatus": "paused_chapter_label_precision_fixed_and_android_native_forward_reverse_verified"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "iOS 系统媒体按钮",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/tts-lockscreen-ios-physical-20261204.json",
+          "SHA256AtFinalAudit": "82b8b1ac7ec7cf3fc3f601c64c0ad1e5f8b911848cd879f93e5dd9c38d724d9b",
+          "recordedStatus": "passed_scoped_tts_lockscreen_four_required_behaviors"
+        },
+        {
+          "path": "docs/validation/audio-lockscreen-ios-physical-20261203.json",
+          "SHA256AtFinalAudit": "902324c4450cb29eb14aa9bded2a383fdf494e4e3de7e7fb7f12094dc24b590d",
+          "recordedStatus": "passed_scoped_standalone_audiobook_lockscreen_native_buttons"
+        },
+        {
+          "path": "docs/epub-mobile-media-validation.md",
+          "SHA256AtFinalAudit": "843cccb18d327b0f9a7ebe535cd48ef3a4d22fe8e90c1ff2d75e5c3680a33a94",
+          "qualification": "TTS/EPUB配音控制中心及配音锁屏历史证据；与TTS锁屏和独立有声书按钮记录合并按原三引擎范围审计，不外推物理中断。"
+        },
+        {
+          "path": "docs/validation/epub-mobile-media-20261123.json",
+          "SHA256AtFinalAudit": "f96ed140ade0103aba53834b27b50f19c50f8e80eae233429667ccd07e806ad6",
+          "qualification": "TTS/EPUB配音控制中心及配音锁屏历史证据；与TTS锁屏和独立有声书按钮记录合并按原三引擎范围审计，不外推物理中断。",
+          "recordedStatus": null
+        },
+        {
+          "path": "docs/validation/media-controls-ios-physical-20261201.json",
+          "SHA256AtFinalAudit": "f971eec556ab13c365acc74f3616ec226b26c8b81f09bbbe367a4411e0106fef",
+          "qualification": "TTS/EPUB配音控制中心及配音锁屏历史证据；与TTS锁屏和独立有声书按钮记录合并按原三引擎范围审计，不外推物理中断。",
+          "recordedStatus": "standalone_audio_control_center_physical_acceptance_passed"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    },
+    {
+      "requirement": "Wi-Fi 网络异常与剩余环境验收",
+      "checklistChecked": true,
+      "finding": "complete_within_existing_accepted_scope",
+      "evidence": [
+        {
+          "path": "docs/validation/wifi-original-scope-closure-20261209.json",
+          "SHA256AtFinalAudit": "e1e8c787099b14322d9fa5e8dd3e4803310293d9a8d3c58ad5ec2c2f2c9a73a7",
+          "recordedStatus": "wifi_transfer_original_scope_complete_with_user_network_configuration_boundary"
+        }
+      ],
+      "qualification": "复核已保存的逐项原要求与受控报告；本轮不冒称重跑历史真机或原始临时目录仍存在。"
+    }
+  ],
+  "excludedByExistingUserDecisions": {
+    "A7": "新输入格式入口及执行位置后移",
+    "B4_B5": "Mansou后续阶段沿原P3延期",
+    "D": "当前仅规划、已延期、待环境或先讨论，不自动启动。书籍版本管理/Kavita明确仅纳入清单不启动实现。",
+    "DUncheckedRequirementTitles": [
+      "统一批注安全校验",
+      "书籍版本与原始锚点保护",
+      "新旧内容映射与批量迁移",
+      "EPUB CFI 互通",
+      "验收与数据恢复",
+      "连接与书库浏览",
+      "下载与在线阅读",
+      "双向阅读进度同步",
+      "OPDS-PS 适配",
+      "分层验收",
+      "第二阶段：安装、更新与订阅维护",
+      "第三阶段：源账号与动态设置",
+      "外部书源插件",
+      "Samba／SMB 浏览",
+      "Audiobookshelf 扩展",
+      "第三方云盘／文档提供方",
+      "物理耳机与真实来电",
+      "长期省电策略",
+      "Windows／Linux 原生运行",
+      "查词与翻译",
+      "跨设备同步",
+      "AI 内容问答（当前里程碑之外）",
+      "高级字体与受限 SVG／MathML 扩展",
+      "完整固定版式 EPUB",
+      "CJK 竖排文字排版（先讨论，再接入）"
+    ]
+  },
+  "baseline": {
+    "analysis": "No issues found",
+    "testsPassed": 5554,
+    "analysisLog": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/final-workspace-analysis.log",
+      "SHA256": "3cf0a71c2fee1e23975607b90c6312a767320a3ea1f790f37f411f17f2d7b026"
+    },
+    "testLog": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/final-workspace-tests.log",
+      "SHA256": "cea2848ca5e8a3c72597d00e788cb19e74d7ddf890e454b0f31d37ed18d1c391"
+    },
+    "inputManifest": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/verified-workspace-inputs.json",
+      "files": 1521,
+      "SHA256": "d66b1565f4ecbabcac5b9014475d30b5db918a365e85f126455950e39cdd3a89"
+    },
+    "newRegressionCasesSince5550": 4,
+    "all519ProductInputsStillMatchVerifiedFormalAPK": true
+  },
+  "remaining": {
+    "activeRequirements": [],
+    "retainedKnownObservation": "两条计时首击未定因记录经用户接受保留，今后复发时接续。"
+  },
+  "sourceChecklist": {
+    "path": "tasks/reader-feature-backlog.md",
+    "SHA256": "8a365e967b7c242be51e0ae4c89da2de4c28cc77b71d98ee48a2b3c6ba0e9e19"
+  },
+  "linkCheck": {
+    "localTargetFilesExist": true,
+    "anchorsOrExternalURLsNotRevalidated": true
+  },
+  "workspace": {
+    "gitHEAD": "4aed90553f8bd7d6834f95b6c8e6675e087842d5",
+    "commitOrPushExecuted": false,
+    "existingChangesPreserved": true,
+    "untrackedValidationReportsNotDiscarded": true
+  },
+  "documentationAndSkillAssessment": "仅同步授权的验收清单、路线图和证据；无新的系统架构事实或可复用新实现模式，不新增技能。",
+  "resumedWorkspaceFollowup": {
+    "path": "docs/validation/reader-workspace-timer-resize-20261209.json",
+    "newTests": 2,
+    "relatedTestsPassed": 32,
+    "targetAnalysis": "passed",
+    "runtimeProductChanges": false,
+    "historical5552FullBaselinePredatesTheseTwoCases": true,
+    "acceptanceDecisionStillPending": true,
+    "finalFullTestsPassed": 5554,
+    "latestEvidenceSHA256": "2dbaf59c8530761653987adaea8e55a82ff6e6a9e11b6805c8577f4a3d596376"
+  },
+  "previousBaselineBeforeWorkspaceRegression": {
+    "analysis": "No issues found",
+    "testsPassed": 5552,
+    "newRegressionCases": 2,
+    "analysisLog": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/final-analysis.log",
+      "SHA256": "44b473ebe3071201c0c1b182b6ee3b87837f82a6076c31b3029c531c5fea3e55"
+    },
+    "testLog": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/final-full-tests.log",
+      "SHA256": "2ef34fea93fab7480c1f0aa9287b3e12b5e60740a4635e5ad1af752e65af513f"
+    },
+    "all519ProductInputsStillMatchVerifiedFormalAPK": true
+  },
+  "userAcceptedTextClosure": "docs/validation/text-input-user-accepted-closure-20261209.json",
+  "completionGate": {
+    "AAndBOriginalScopeUnchanged": true,
+    "DOriginalTextUnchanged": true,
+    "CCompleted": 14,
+    "CTotal": 14,
+    "userBoundaryExplicitlyApproved": true,
+    "sourceInputsUnchangedSince5554Tests": true,
+    "noCommitOrPush": true
+  }
+}

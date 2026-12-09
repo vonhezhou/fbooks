@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_android_physical_fb2_picker_footnote_toc_cold_resume_and_cleanup",
+  "scope": "Android23117RK66C/Android16/API36，正式main独立Debug arm64，仅原创FB2的系统导入、脚注关闭、目录跳转及冷续读。",
+  "authorization": "用户已恢复真机验收；XR排除，不操作其他书库。",
+  "verificationPlan": {
+    "mockUnit": "产品未变，沿用既有FB2逻辑回归及36项定向/静态分析/5488全量基线，不重复分支矩阵。",
+    "realContract": "OEM系统选择器导入成功；Footnote真实点击/弹窗/关闭；三项目录/第二章跳转；正式关闭后实际进程重建、12表与资产/偏好核对及正式书卡续读。",
+    "excluded": "无新增外部接口或逻辑变更，不重复已有模拟器损坏输入矩阵。本组未验证中文输入法、长按拖选/搜索/书签/笔记、图片、逐字字形视觉、声音或完整无障碍；不扩大为C整项完成。"
+  },
+  "qualification": {
+    "inputs": 534,
+    "allExact": true,
+    "APK_SHA256": "cd894d6b5952f3d98f6de8d8608c1e5050415360e738c9616a9f72da9c143f33",
+    "formalMain": true,
+    "providerOverrides": false
+  },
+  "fixture": {
+    "source": "original synthetic XML; no external service or asset",
+    "filename": "FB2 Physical 1207.fb2",
+    "bytes": 883,
+    "SHA256": "f81ea4278a0e382faa60913035c41b09e5a24c6566d258746ccf09d2c7961101"
+  },
+  "nativeContract": {
+    "importedPublications": 1,
+    "format": "fb2",
+    "firstChapterBodyAndFootnoteLink": true,
+    "footnoteDialogExactText": "Note one\nPhysical footnote content 中文脚注. Back",
+    "closedUsingButtonRole": true,
+    "toc": [
+      "First chapter",
+      "Second chapter",
+      "Note one"
+    ],
+    "secondChapterBody": "Physical second chapter 中文第二章. Stable cold resume target."
+  },
+  "positiveProgress": {
+    "publication_id": "ab4e3f49-bcd1-42eb-95de-f54c8c385b43",
+    "locator_type": "text-range",
+    "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-c2Vjb25k.html\",\"version\":1,\"key\":\"fb2:id-c2Vjb25k.html\",\"revision\":\"63-9168f9e1-6a4dad3b\",\"start\":0,\"end\":0}",
+    "progression": 0.7049180327868853,
+    "updated_at": 1796614044
+  },
+  "cold": {
+    "oldPID": "24573",
+    "newPID": "24959",
+    "all12TablesExact": true,
+    "managedAssetSHAExact": true,
+    "flutterPrefsExact": true
+  },
+  "resume": {
+    "nativeSecondChapterBody": true,
+    "fullLocatorAndProgressionExact": true,
+    "priorSessionsExact": true,
+    "managedSHAAndPrefsExact": true,
+    "noVisualOrAudioClaim": true,
+    "retainedFailure": "Immediate source after book-card tap contained toolbar without loaded body; assertion failed before data snapshot. Later read-only source confirmed second chapter; no repeated open."
+  },
+  "cleanup": {
+    "formalBookCleanup": {
+      "elevenTablesEmpty": true,
+      "defaultSourceExact": true,
+      "managedFilesRemoved": true
+    },
+    "sourceSHAIntactBeforeRemoval": "f81ea4278a0e382faa60913035c41b09e5a24c6566d258746ccf09d2c7961101",
+    "removedOnlyOwnPackage": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "packagesAndUIDSetExact": true,
+    "defaultInputMethodAndAccessibilityExact": true,
+    "ownFilesAbsent": {
+      "/sdcard/Download/FbooksFB2Physical20261207": "absent",
+      "/data/local/tmp/fbooks-fb2-physical-20261207-dump.jar": "absent",
+      "/data/local/tmp/fbooks-fb2-physical-20261207-install.jar": "absent",
+      "/data/local/tmp/fbooks-share-install-ready-20261207": "absent",
+      "/data/local/tmp/fbooks-share-physical-20261207-window.xml": "absent"
+    },
+    "foreground": "com.miui.home",
+    "originalPrivateLibraryBytesNotReadOrCompared": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具/采集时机问题，未确认产品缺陷",
+      "failure": "首次书卡续读后即时原生树只有工具栏，无已加载正文，AssertionError；尚未采数据快照，未执行清理。",
+      "diagnosis": "保存同次树，后续只读原生树显示完整第二章；未重复打开或延长等待。稳定数据快照证明完整locator/比例/托管SHA/偏好及旧session保持。",
+      "remaining": "不追认即时正文通过；不从该过渡帧推导完整无障碍或布局缺陷。"
+    },
+    {
+      "classification": "只读命令输出资格",
+      "failure": "组合锁屏/前台筛选命令末尾grep无匹配导致exit1，锁屏子结果showing=false仍存在。",
+      "diagnosis": "后续独立native前台守卫及控件核对通过，未按退出码推断设备不可用。"
+    }
+  ],
+  "evidence": {
+    "root": "/private/tmp/fbooks-fb2-android-physical-20261207",
+    "files": 265,
+    "manifestSHA256": "ed22e0a93c6598fb83ad597fa8d8c050506f8365c0d5218a66e01b40d04ca1bf"
+  },
+  "sourceImplementationSHA256": "cf62a4d5dcd91441d3c4ddc7ea7aa79b517ec2428e0dd80a386ec1fc050c6765",
+  "documentationAndSkillAssessment": "补齐清单/路线图及过渡帧采集教训；既有架构说明足够，无新产品修改或技能。",
+  "commitOrPush": false
+}

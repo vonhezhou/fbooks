@@ -1,0 +1,373 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_android_physical_current_library_safearea_and_markdown_SAF_managed_resources_relative_chapter_cold_resume_source_independence_passed",
+  "notEntireChecklistCompletion": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-markdown-layout-android-physical-20261208",
+  "previousGoalTurn": "progress: Android横屏系统边缘和双书冷恢复，紧凑SafeArea/短空库修复及最终5524基线。",
+  "currentGoalTurn": "progress: 当前修复在Android真机复验，并补最小Markdown文档夹适配及源移除后的新进程恢复。",
+  "verificationPlan": {
+    "mockUnit": "本轮无产品代码改动；1362根输入/24宿主和依赖锁与上一轮5524/分析基线保持，不重复全量。临时1项直接契约对真机实际托管包使用正式适配器，未mock格式规则。",
+    "realContract": "独立包SHA/签名/main/实际补丁依赖；真实横屏空库SafeArea、展开/收起/添加；DocumentsUI目录授权/入口选择、资源字节和实际图片、相对章节链接；新PID12表/偏好/托管/完整locator；源移除后图片；正式删唯一书与精确还原。",
+    "excluded": "不扩所有格式与共享搜索/笔记/手柄的组合矩阵，不新增远程服务或帧P95验证；无真实平板/物理翻页器/声音听辨/AP环境。"
+  },
+  "device": {
+    "model": "23117RK66C",
+    "serial": "c7a3d160",
+    "Android": 16,
+    "API": 36,
+    "configuredPortraitPixels": [
+      1080,
+      2400
+    ],
+    "configuredLandscapePixels": [
+      2400,
+      1080
+    ],
+    "landscapeLogicalWidth": 914,
+    "XRAndEmulatorsNotUsed": true
+  },
+  "artifact": {
+    "package": "com.github.vonhezhou.fbooks.markdownLayout20261208",
+    "APKBytes": 133353001,
+    "APK_SHA256": "abeb496939e5ad95f8a297082492d980cfb35e863d4cef1b1b364267d146a7ca",
+    "signatureVerified": true,
+    "arm64Only": true,
+    "isolatedDisplayLabelVerified": true,
+    "formalMain": true,
+    "providerOverrides": false,
+    "productInputsExact": 1362,
+    "androidHostInputCount": 24,
+    "onlyAndroidHostDifferences": [
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/build.gradle.kts"
+    ],
+    "nativeMainActivityExact": true,
+    "actualPatchedFrameworkAndMainDepRecords": [
+      ".dart_tool/flutter_build/5d1daa50de5a5931dd8067a5dd71fb45/kernel_snapshot_program.d"
+    ],
+    "notInstalled": false,
+    "runtimeNotVerified": false,
+    "buildSeconds": 69.5,
+    "installedIdentity": {
+      "APK_SHA256": "abeb496939e5ad95f8a297082492d980cfb35e863d4cef1b1b364267d146a7ca",
+      "bytes": 133353001,
+      "UID": "package:com.github.vonhezhou.fbooks.markdownLayout20261208 uid:10308"
+    },
+    "sourceQualification": {
+      "root1362InputsExact": true,
+      "root24HostInputsExact": true,
+      "sameQualifiedAPK": true,
+      "completeSecondChapterLocatorAndProgressionExactOnColdResume": true,
+      "oldNavigationEntryBounds": [
+        125,
+        115,
+        144,
+        246
+      ],
+      "newNavigationEntryBounds": [
+        125,
+        115,
+        248,
+        246
+      ],
+      "oldWidthPixels": 19,
+      "newWidthPixels": 123,
+      "ownedXMLPathCleanupQualified": true
+    },
+    "baselineReport": "docs/validation/library-compact-safearea-20261208.json",
+    "baselineFullTests": 5524,
+    "onlyTemporaryHostAppIDAndDisplayLabelChanged": true
+  },
+  "libraryLayout": {
+    "nativeEmptyCollapsedAndExpandedScreenshotsReviewed": true,
+    "realExpandAndCollapseAndAddMenuPassed": true,
+    "oldNavigationEntryBounds": [
+      125,
+      115,
+      144,
+      246
+    ],
+    "newNavigationEntryBounds": [
+      125,
+      115,
+      248,
+      246
+    ],
+    "oldWidthPixels": 19,
+    "newWidthPixels": 123,
+    "comparisonScope": "同一配置2400×1080、相同物理手机、折叠书库入口；旧坐标读取自前一轮原始书库树。",
+    "emptyMessageVisibleAndNoRenderFlexOverflowInBothOwnPIDLogs": true,
+    "backgroundMatchedActualOSImage": true,
+    "doesNotClaimPhysicalTabletOrDesktopHostRevalidation": true
+  },
+  "markdown": {
+    "fixtures": {
+      "originalOwnedOnly": true,
+      "files": {
+        "entry.md": {
+          "bytes": 2228,
+          "SHA256": "b8ccec3eefc2ffdb194e050d984735a8ecab98f32fa63659fa8fe47c6d187cad"
+        },
+        "tile.png": {
+          "bytes": 451,
+          "SHA256": "014101df12fe18622d135b2a08f43f18aa56ddba9619de3aa2f14ded59400f02"
+        },
+        "second.md": {
+          "bytes": 1671,
+          "SHA256": "a31f89a96d37249a9538ff886021757e874a7717dfe1e94193f9a1c4cbfb6bfd"
+        }
+      },
+      "PNG": [
+        320,
+        160
+      ],
+      "expectedBandRGB": [
+        [
+          220,
+          35,
+          45
+        ],
+        [
+          25,
+          160,
+          75
+        ],
+        [
+          35,
+          80,
+          220
+        ]
+      ],
+      "noExternalLinks": true
+    },
+    "directoryProvider": "com.google.android.documentsui / com.android.externalstorage.documents",
+    "twoStageSelection": true,
+    "formalEntry": "entry.md",
+    "libraryFormat": "markdown",
+    "libraryTitle": "Markdown Physical 1208",
+    "onlyOneOwnedPublication": true,
+    "managedBundle": {
+      "managedFile": "/private/tmp/fbooks-markdown-layout-android-physical-20261208/18-imported-unpacked/files/fbooks/library/8c811aea-7cda-4c02-9799-21df8144583c.md",
+      "SHA256": "bd8160a8cd6b987dda6343a4dcb7eb4a280d6a5026336fb3a35974c38583f39d",
+      "ZIP_CRC_OK": true,
+      "allThreeResourcesExact": true,
+      "entries": [
+        "fbooks-document.json",
+        "content/entry.md",
+        "content/tile.png",
+        "content/second.md"
+      ]
+    },
+    "canonicalChapters": [
+      {
+        "index": 0,
+        "sourceKey": "markdown:entry.md",
+        "revision": "1820-b597c94a-dce2ce32",
+        "utf16Length": 1820,
+        "images": [
+          {
+            "bytes": 451,
+            "SHA256": "014101df12fe18622d135b2a08f43f18aa56ddba9619de3aa2f14ded59400f02"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "sourceKey": "markdown:second.md",
+        "revision": "1399-81ab4a9-cfac7c39",
+        "utf16Length": 1399,
+        "images": []
+      }
+    ],
+    "canonicalContractPassed": true,
+    "firstChapterActualTextBoldEmphasisAndLocalThreeBandImageReviewed": true,
+    "realRelativeLink": "Read second chapter → Second Chapter, UI 5 / 6",
+    "savedLocator": {
+      "index": 1,
+      "offset": 0,
+      "paragraph": null,
+      "character": null,
+      "chapter": "markdown:second.md",
+      "version": 1,
+      "key": "markdown:second.md",
+      "revision": "1399-81ab4a9-cfac7c39",
+      "start": 0,
+      "end": 0
+    },
+    "savedProgression": 0.835693515101376,
+    "sourceDirectoryAndAllThreeOriginalOwnedFilesRemovedBeforeCold": true,
+    "cold": {
+      "oldPID": [
+        "1624"
+      ],
+      "newPID": [
+        "9425"
+      ],
+      "sourceDirectoryAbsentBeforeCold": true,
+      "tablesExact": 12,
+      "prefsAndManagedAssetsExact": true,
+      "ownedProcessLogHadNoRenderFlexOverflow": true
+    },
+    "formalNewPIDResumeSameCompleteLocatorAndProgression": true,
+    "coldActualSecondChapterBodyVerified": true,
+    "sourceRemovedColdFirstChapterImageActuallyVisible": true,
+    "firstChapterAfterColdThroughFormalTOC": "Markdown Physical 1208 / 1"
+  },
+  "validation": {
+    "directManagedBundleContractPassed": 1,
+    "currentSourceAndNativeHostHashesExact": true,
+    "baselineAnalysisAnd5524ReusedWithoutRerun": true,
+    "temporaryContractInIsolatedProjectOnly": true,
+    "noRootProductChanges": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "本机依赖源配置",
+      "detail": "首轮临时解析误设pub.dev，xml6.6.1缓存不匹配失败；随后先核原锁实际pub.flutter-io.cn，离线强制锁成功，原锁SHA不变。无安装漂移候选。"
+    },
+    {
+      "classification": "系统安装环境",
+      "detail": "首次独立包安装被INSTALL_FAILED_USER_RESTRICTED拒绝，核包仍缺席、未推源/工具；用户明确现在重试并处理允许弹窗后安装成功。原USB授权沿用。"
+    },
+    {
+      "classification": "量具原生标签",
+      "detail": "展开后静态Tooltip收起侧栏未作为原生标签暴露，8秒等待失败且无输入；实际树为fBooks，按其稳定原生几何首次收起，未重放展开。"
+    },
+    {
+      "classification": "系统过渡与观察",
+      "detail": "14捕获目录授权提示，15等待允许时系统已转入同一提供方的入口选择阶段；该等待未发送允许输入，过渡具体触发来源未定。保存同进程树，只接续首次entry.md，不重发授权。"
+    },
+    {
+      "classification": "临时契约编译",
+      "detail": "验证器误读ReadingLocator基类textRange导致编译失败；按正式TextOffsetLocator类型修正，重验同一已有托管包1项通过，无重放设备操作。"
+    },
+    {
+      "classification": "本机只读权限",
+      "detail": "默认沙箱ps进程查询被拒，未据此认定Flutter契约终态；继续轮询同一session并取得实际编译失败/随后独立验证终态。"
+    },
+    {
+      "classification": "量具清理路径",
+      "detail": "复用NativeDump Java常量仍写旧自有comic-edge XML，清理新路径不存在时停止；两JAR已删、包已停，未重复前段。按Java实际常量读取旧XML并核与本轮最终空库树及包名精确一致后移除，只接续未完成卸包/还原。"
+    },
+    {
+      "classification": "离线验证器边界",
+      "detail": "首版最终验证器误要求临时Android宿主24文件全部与根仓库相同，遇预期appID/label两文件差异失败；已改为根24项摘要精确、临时宿主仅这两文件不同，验证通过，无产品/设备动作。"
+    }
+  ],
+  "cleanup": {
+    "formalOneOwnedBookRemoved": true,
+    "defaultSourceOneOtherElevenTablesEmpty": true,
+    "managedEmpty": true,
+    "onlyEncodingEmptyMapBeforeUninstall": true,
+    "exclusivePackageAndToolsAbsent": true,
+    "allThreeSettingsExact": {
+      "stay_on_while_plugged_in": "0",
+      "accelerometer_rotation": "1",
+      "user_rotation": "1"
+    },
+    "stayOnActuallyFalse": true,
+    "originalPackageUIDSetExact": true,
+    "originalPackageCount": 422,
+    "otherPrivateContainersNotRead": true,
+    "newPIDOwnLogNoRenderFlexOverflow": true
+  },
+  "legacyDumpPathCleanup": {
+    "newWindowAlreadyAbsent": true,
+    "legacyWindowPath": "/data/local/tmp/fbooks-comic-edge-current-20261208-window.xml",
+    "legacyXMLExactToFinalOwnedNativeDump": true,
+    "initialCleanupStoppedAtMissingNewWindow": true,
+    "ownTwoJarsAlreadyRemoved": true,
+    "legacyPathRemovedOnlyAfterIdentityCheck": true
+  },
+  "remaining": [
+    "C仍7项；真实平板、社区漫画可用性、物理翻页器、声音听辨与可控AP等原要求条件保留。",
+    "既有PDF快点/iOS旧关闭几何观察未在本组诊断，不以新成功撤销历史失败。",
+    "本组仅最小Markdown适配，不建立所有格式乘全部交互的新增门槛。"
+  ],
+  "documentationAndSkillReview": {
+    "updated": [
+      "docs/validation/library-compact-safearea-20261208.json",
+      "docs/validation/remaining-checklist-audit-20261207.json",
+      "tasks/reader-feature-backlog.md",
+      "docs/roadmap.md",
+      "tasks/lessons.md"
+    ],
+    "newSkillNeeded": false,
+    "reason": "沿用现有隔离验收工具与格式契约；需沉淀实际PUB源、原生实际标签和跨语言路径常量同步防呆。"
+  },
+  "noCommitOrPush": true,
+  "rawEvidenceSHA256": {
+    "06-qualified-artifact.json": "1bddcc179edc454dbdd4fff3d82af73ab182935216cbb08f116af140003405c0",
+    "08-installed-identity.json": "656a44adb17e77aaa9b1c26d5ab51314feb48841de699cbe0da44d9b585ea18b",
+    "09-landscape-empty-nodes.json": "3498b9d7c61cb90a977273c91dff3d067f297a1e9b8f483276b983a723865e10",
+    "10-expanded-nodes.json": "bcd4ba2c5dfa83401c18c9cf3094a98fd74c827ad10840c21be96d058d2a9afa",
+    "11-collapsed-nodes.json": "66fa4f7ab6a1127a269d266203fef35fc86f410abe32fa45020fc92b1a45b8b9",
+    "18-imported.json": "6d02eb9c9c23b321cdf651d1bc3b2d07231323e1ffd329246524fe022b6d1d96",
+    "20-managed-qualified.json": "db053c443be032a78f01108ca3aae7fc3269bfadba43b50e994be41aabc1f11a",
+    "20-markdown-original.png": "9ed63b04ea77820cba54329a18427d691e22e0e138cf1a9b82ed7667be68c147",
+    "21-library-saved-nodes.json": "b730a3c8a5dfe3d1c544892a5ee02a3e45f209ec2c9f5131bbfa90b01b19d142",
+    "22-canonical-contract.json": "91499ecce2e23ddcdbd9266e4e26fd857f9ac110efa121d0f44b0ef3154d94e2",
+    "26-canonical-contract-final.log": "a06135c94ce98d6280b1ef3bc5e21998a9e3278baa2ebb9fe825e78cd43025ac",
+    "23-cold-result.json": "fab610907a265088a05c03d899ed481b08211787f971c2b323442298b71a9ea1",
+    "25-cold-resumed.json": "657e10c63fddbbd1d5816e4ff556499301cd7395212685904a8fee11d64e6642",
+    "28-cold-image-original.png": "84f654275795dae3217ed0018992062365fb2300063ddd5363a006ff1b50f339",
+    "29-cleaned.json": "8d6c2e5196e48f9bea0e2f67d466c6310cf457bfa015bd0f165ec716f9f0ca83",
+    "30-cleanup-result.json": "000d0599cffa3c21bc463895d73d32f6f72dba55f74d4c95c5422fa75ec319aa",
+    "30-legacy-dump-path-qualification.json": "fe4f83399815476d212676fd5a4d8fd55ecc32da7ee632dda2c88dbeb7f57ae2",
+    "31-final-qualification.json": "07664d6464bde8fc16eee44df0e44f43e8d4ab46bf754e4c4c69758b676de3ed"
+  },
+  "reviewedImages": {
+    "09-landscape-empty": {
+      "originalPixels": [
+        2400,
+        1080
+      ],
+      "originalBytes": 106810,
+      "reviewBytes": 50184,
+      "reviewPixels": [
+        1280,
+        576
+      ],
+      "reviewSelectedByActualSmallerBytes": true
+    },
+    "10-expanded": {
+      "originalPixels": [
+        2400,
+        1080
+      ],
+      "originalBytes": 129693,
+      "reviewBytes": 56972,
+      "reviewPixels": [
+        1280,
+        576
+      ],
+      "reviewSelectedByActualSmallerBytes": true
+    },
+    "20-markdown": {
+      "originalPixels": [
+        1080,
+        2400
+      ],
+      "originalBytes": 235832,
+      "reviewBytes": 172067,
+      "reviewPixels": [
+        648,
+        1440
+      ],
+      "reviewSelectedByActualSmallerBytes": true
+    },
+    "28-cold-image": {
+      "originalPixels": [
+        1080,
+        2400
+      ],
+      "originalBytes": 231091,
+      "reviewBytes": 169544,
+      "reviewPixels": [
+        648,
+        1440
+      ],
+      "reviewSelectedByActualSmallerBytes": true
+    }
+  }
+}

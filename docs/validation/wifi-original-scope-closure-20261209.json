@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-09",
+  "status": "wifi_transfer_original_scope_complete_with_user_network_configuration_boundary",
+  "originalChecklist": "git3455a059 tasks/reader-feature-backlog.md:106-107，首次授权/拒绝适用性、AP隔离、切网及大文件/并发。",
+  "userScopeDecision": "用户明确网络客户端隔离无法可靠识别，跨子网由额外网络配置决定；参考LocalSend在不可互访网络无法发现/发送，不要求突破隔离或跨网保证。不再将AP/跨子网专项作为交付阻塞。",
+  "implementationBoundary": "当前Fbooks是本地HTTP接收地址+口令+浏览器上传，没有广播发现；本轮没有宣称实现LocalSend发现协议。监听成功仅证明服务开启，不证明另一设备可达。",
+  "requirementAudit": [
+    {
+      "requirement": "iOS首次授权/拒绝",
+      "result": "现有只监听入站TCP不触发LocalNetwork权限门槛，Apple TN3179及独立新身份观察已核适用性；主动局域网访问与Bonjour不外推。"
+    },
+    {
+      "requirement": "可互通局域网的页面/鉴权/上传/导入/离线恢复",
+      "result": "当前SDK Android与iPhone实际LAN页面200/错码401/原创TXT202，正式书卡正文和新进程数据保护均有证据。"
+    },
+    {
+      "requirement": "大文件/并发/中断",
+      "result": "真实2GiB边界SHA、超限413、chunked实际超限、慢流/互斥与断连清理已有契约；真实Android中断后清URL/码及残片，重新开会话正常导入。"
+    },
+    {
+      "requirement": "网络切换",
+      "result": "当前Profile Android实际WIFI→CELLULAR→WIFI，旧会话失效、口令轮换、新上传及冷恢复已补。"
+    },
+    {
+      "requirement": "AP隔离与跨子网",
+      "result": "按用户明确的能力边界排除强制专项；未测环境保留为未测，未把旧iPhone跨子网超时解释为修复或权限拒绝。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/validation/wifi-maximum-early-rejection-20261129.json",
+      "sha256": "3a0945bc7d81356d959da46624cac0cbc2f878c1437745e8f15e4d83017d608d"
+    },
+    {
+      "path": "docs/validation/wifi-chunked-overflow-contract-20261129.json",
+      "sha256": "7166e0190df23d8c39557e7384ce4a7acc916e589c17d2f573c3d852be162be2"
+    },
+    {
+      "path": "docs/validation/wifi-streaming-concurrency-contract-20261129.json",
+      "sha256": "0291ae4b5a1ac1b704fe62b7dcc2c13a6605cbeaacba4647504f00a303321cfa"
+    },
+    {
+      "path": "docs/validation/wifi-ios-inbound-privacy-applicability-20261201.json",
+      "sha256": "3ecc0a08881ccc5626ad3d223d0a3507d9aa7ae177d167c3f1dc7c7ca090f371"
+    },
+    {
+      "path": "docs/validation/wifi-lifecycle-android-emulator-20261205.json",
+      "sha256": "ef7e1662b89183c39baf1557d5054e6f6fcaef1abb397496a8caccab6b3dd764"
+    },
+    {
+      "path": "docs/validation/wifi-queue-cold-start-android-emulator-20261205.json",
+      "sha256": "2ff90096c940a866b9ee233d6b536269ca77c051f9c71d3a7009fe55ab1c4bb9"
+    },
+    {
+      "path": "docs/validation/wifi-network-loss-android-physical-20261207.json",
+      "sha256": "2c8197f2bd281b1aaea0bfca2eb22ee30481a81c3b351fb26db57ee4a2acb478"
+    },
+    {
+      "path": "docs/validation/wifi-cellular-current-profile-android-physical-20261208.json",
+      "sha256": "48fc838963a8d09a78acac9bfc066bf69bb903a381bed4e21c74c80002a8481e"
+    },
+    {
+      "path": "docs/validation/wifi-current-sdk-ios-physical-20261208.json",
+      "sha256": "f0dff3d672f831b486b17d0e2d9071c8bd7e69183cd7712338a809498d4f33ee"
+    }
+  ],
+  "sourceQualification": {
+    "reference": "/private/tmp/fbooks-current-sdk-frames-android-20261208/01-profile-source-inputs.json",
+    "all519Compared": true,
+    "onlyChangedCorePaths": [
+      "lib/features/reader/presentation/comic_reader_page.dart",
+      "lib/features/reader/presentation/pdf_reader_page.dart",
+      "lib/features/reader/presentation/page_curl/curl_drag.dart",
+      "lib/features/reader/presentation/page_curl/page_curl_viewport.dart",
+      "lib/features/audio/presentation/audio_player.dart"
+    ],
+    "networkLogicUnchangedSinceCurrentPhysicalEvidence": true
+  },
+  "verificationPlan": {
+    "thisTurn": "只读审计原要求、用户范围决定、既有真实契约与当前源码摘要，核引用和diff。无新代码，不重复网络矩阵或Flutter基线。",
+    "notClaimed": "未部署或修改AP、VPN、路由、5G制式；未测跨子网、客户端隔离；未覆盖旧超时根因。"
+  },
+  "originalScopeComplete": true,
+  "oldFailuresRetained": true,
+  "documentationAndSkillAssessment": "同步清单/路线图与最新审计，现有技能足够，无需新技能；不改架构或网络能力。"
+}

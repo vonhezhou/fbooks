@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-09",
+  "status": "comic_and_supported_audio_chapter_original_scopes_complete_user_manual_acceptance_passed",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-manual-comic-audio-20261209",
+  "userFeedback": {
+    "positive": "跟手、卷页自然，无卡住或误翻。",
+    "defect": "竖屏时上下留白起手与从画面内拖出均异常；画面内从左半侧向左拖动想翻下一页，会瞬间翻开大半。",
+    "manualComicComplete": false
+  },
+  "baseline": {
+    "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+    "profileAPK_SHA256": "7684135e07f7110a1339f8f3a2ac0d6a9d98ade465ea0fe37c39429c0f4ae688",
+    "originalCBZ_SHA256": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+    "imageCount": 23,
+    "paperMode": "paperCurl / Mesh / single / LTR",
+    "manualStartPage": 1,
+    "observedAfterFeedbackPage": 4,
+    "manualActionsNotInferredFromFinalPage": true
+  },
+  "rootCause": {
+    "horizontal": "解析器按纸张控制点的绝对横坐标反求曲面。视口直接传入任意起手坐标，导致起点到自由边的距离被当作既有卷曲；同25像素短拖，原125起手0.393188842、350起手0.108246833。",
+    "vertical": "纸面裁剪为contain实际图像后，留白输入的origin/point仍在纸面外；解析器仅夹取anchor，产生本来不存在的纵向差值；水平拖动的tilt达到±2。",
+    "fix": "视口统一将纵向点投影到纸面上下界；单页新拖动从对应自由边施加真实相对位移，保留双页处理、动画接管、RTL和滑动模式分支。",
+    "source": "lib/features/reader/presentation/page_curl/page_curl_viewport.dart"
+  },
+  "verificationPlan": {
+    "widget": "真实PageCurlViewport/触摸识别器/原始指针输入；左右半页同短拖、RTL、上下留白水平拖动、拖出纸面再返回；仅页面图像采用内存资源。",
+    "related": "漫画/PDF贴图、双页、拖动几何与释放运动共78项。",
+    "native": "保留本次独立库/同一漫画，构建Profile原位更新后再做真实手感复验；未完成前不声称原生修复验收通过。",
+    "audio": "原创两章43秒M4B，正式系统选择器批量导入，当前面板暂停0秒、目录第一章；用户自行播放/暂停/续播/选第二章，等待真实反馈。"
+  },
+  "checks": {
+    "newRegressions": 7,
+    "relatedTestsPassed": 78,
+    "fullTestsPassed": 5538,
+    "analysis": "No issues found",
+    "diffCheck": "passed",
+    "fixedProfileBuild": "passed with official storage environment after retained missing-mirror failure",
+    "sourceSHA256": {
+      "lib/features/reader/presentation/page_curl/page_curl_viewport.dart": "336c688a84a185621cadfe30762879b9a9d4b663fd28c8bfebc56462a20fb093",
+      "test/features/reader/presentation/page_curl_viewport_test.dart": "9d2bda9bc122fb7424374d8ad88e68114b0577de986de0436fc70fc0adc61a65"
+    }
+  },
+  "audio": {
+    "fixtureSHA256": "a194099543691b0700d88806929925230d579bd40301a72f940533755757d843",
+    "durationSeconds": 43.221995,
+    "chapters": 2,
+    "chapterOpenings": [
+      "第一章，清晨的书房。",
+      "第二章，傍晚的车站。"
+    ],
+    "manualStatus": "passed_user_confirmed_android_physical",
+    "applicationTTSNotVerifiedByThisFile": true,
+    "notPlayedByAgent": true,
+    "readyEvidence": "audible-resume-stable-paused-nodes.json",
+    "readyFacts": "当前独立包正式音频界面暂停0:00/0:43，目录显示第一章清晨的书房；未发播放输入，等待用户手动听辨。",
+    "manualFeedback": {
+      "statement": "都正常。",
+      "contentCorrect": true,
+      "pauseSilenceAndResumeCorrect": true,
+      "jumpToSecondChapterCorrect": true,
+      "platform": "Android 23117RK66C",
+      "macOSListeningPerformed": false,
+      "agentDidNotSubstituteLogsForListening": true
+    },
+    "nativeFinalObservation": {
+      "evidence": "audible-user-confirmed-final-nodes.json",
+      "status": "已暂停",
+      "position": "0:00:23 / 0:00:43",
+      "chapter": "第二章 傍晚的车站",
+      "matchesManualReport": true
+    },
+    "stopAndSettingsRestoration": {
+      "formalStop": "audible-final-stop-state-nodes.json",
+      "floatingPlayerAndPlaybackControlsGone": true,
+      "originalKeepAwakeValue": "0",
+      "restoredKeepAwakeValue": "0",
+      "source": "manual-keepawake-restored.json",
+      "packageAndSamplesRetained": true,
+      "noUninstallOrClearData": true
+    }
+  },
+  "retainedFailures": [
+    "ADB沙箱无法监听，正常工具权限只读/安装通过。",
+    "音频合成沙箱返回0但零音频帧，原AIFF保留；正常权限输出有效语音后再编码。",
+    "漫画正文隐藏工具栏时空节点量具断言失败，显示正式工具栏后核第1/23页。",
+    "PIL缺失，未上传原截图；改sips预处理后查看720×1600 JPEG188200字节，原1080×2400 PNG1443258字节保留。",
+    "底部留白回归最初使用默认600高视图导致节点不存在；显式视图和DPR并完成启动帧后测真实输入。",
+    "系统安全中心短暂前台，输入守卫中断且没有点击；只读确认恢复后接续未发动作。",
+    "首次修复Profile构建引擎镜像缺少Maven依赖，失败保留；按既有成功构建的官方storage环境生成中，不靠修改源码或超时转绿。",
+    "曾在尚未收取构建终态时误报构建完成，已即时更正为构建失败并说明依赖原因。",
+    "更新前UiDevice关闭点击返回injectionReturned=false，界面仍为暂停0秒；保留回执，未重发关闭。确认无播放后停止独立包并保存冷基线，原位安装成功，12表/资源/偏好精确。打开漫画使用带前台守卫的adb shell input tap，仅准备界面不作为手感验收。"
+  ],
+  "documentationAndSkillAssessment": "同步两项人工验收、清单和路线图；本轮仅记录反馈/正式停止和设置恢复，不改产品代码、不重复Flutter基线；现有流程足够，无需新增技能。",
+  "completionBoundary": "漫画原范围人工手感与当前支持契约内音频章节专项均已由既有技术证据和用户人工确认收尾；文字输入旧观察与网络边界文档仍独立处理，不外推Mac/iOS声音、TTS听辨或未支持编码。正式结束播放并恢复临时亮屏0，保留隔离包/样本，不commit/push。",
+  "fixedArtifact": {
+    "APK": "/private/tmp/fbooks-manual-comic-audio-20261209/Fbooks-Curl-Fixed-1209-arm64-profile.apk",
+    "SHA256": "4071cd4c10e84f05ed2a8e8c193830a85ebd1a307a28b5b6294cabaf2e9ddcd2",
+    "bytes": 92324631,
+    "sameSignerAsInstalled": true,
+    "ZIPCRC": "ok",
+    "arm64AOT": true,
+    "engineSHA256": "242ed42873bd3a5e107c47ef18f0bc9cdb49983cc2901c6bd9b1be2fc78756ba",
+    "installed": true,
+    "manualAudioInProgressDoNotMutateDevice": false,
+    "protection": {
+      "APK_SHA256": "4071cd4c10e84f05ed2a8e8c193830a85ebd1a307a28b5b6294cabaf2e9ddcd2",
+      "onDeviceAPKExact": true,
+      "all12TablesExact": true,
+      "managedAssetsExact": true,
+      "flutterPreferencesExact": true,
+      "inPlaceUpdate": true,
+      "notOriginalApp": true
+    }
+  },
+  "manualReacceptance": {
+    "userRequestedPrioritizeComicInstall": true,
+    "comicOpenedAtPreservedLocation": true,
+    "onDeviceAPKHashExact": true,
+    "noAutomatedPageTurnAfterInstall": true,
+    "deviceInputStoppedForUser": true,
+    "manualResult": "pending",
+    "screenshot": "fixed-comic-handoff-preview.jpg",
+    "screenshotPixels": [
+      720,
+      1600
+    ],
+    "screenshotBytes": 174410,
+    "originalPixels": [
+      1080,
+      2400
+    ],
+    "originalBytes": 1373596
+  },
+  "diagonalGestureAssessment": {
+    "feedback": "用户确认修复后好多了；竖屏右上向左下斜拖，横移不足时完全没有卷页效果，要求评估是否优化。",
+    "confirmedCodeFact": "curlDragHasHorizontalIntent要求abs(dx)>=abs(dy)；_update在总位移过slop后若不满足，立即将_dragging=false，本次指针后续横移也不再重评估。漫画rawDrag=true使用该路径。",
+    "releaseRuleIndependent": "起卷后是否提交仍按实际横移/释放速度判定；不能因想改善反馈就降低误翻保护。",
+    "recommendation": "值得优化页角斜拖的起卷意图识别：横移尚不足时保留待判定，达到明确横移后允许起卷；保持纯竖向不翻、保留释放提交条件和系统边缘。具体角落区域和识别阈值需交互回归验证，不全局任意放宽角度。",
+    "implementationChangedForThisAssessment": false,
+    "newRuntimeValidation": false,
+    "manualAcceptanceStillIncomplete": true
+  },
+  "diagonalOptimization": {
+    "authorization": "用户要求优化斜拖并安装到手机体验",
+    "behavior": "漫画纸张翻页可继续等待起手意图；纵移占优时，横移至少达到触摸阈值且按视口宽高归一化后有明确横向分量才起卷。文字/PDF默认门槛、滑动模式、系统边缘与松手提交规则不变。",
+    "changedFiles": [
+      "lib/features/reader/presentation/comic_reader_page.dart",
+      "lib/features/reader/presentation/page_curl/page_curl_viewport.dart",
+      "test/features/reader/presentation/page_curl_viewport_test.dart"
+    ],
+    "beforeFix": "LTR/RTL两条回归找不到卷页，旧实现在首次12横24纵后永久取消；原日志diagonal-before-tests.log保留。",
+    "newRegressions": 7,
+    "covered": "先纵后横起卷、LTR/RTL、短横移停驻松手回弹、纯竖向与小横向漂移无起卷、正反翻足够横移才提交。",
+    "relatedTestsPassed": 134,
+    "fullTestsPassed": 5545,
+    "analysis": "No issues found",
+    "artifact": {
+      "APK": "/private/tmp/fbooks-manual-comic-audio-20261209/Fbooks-Diagonal-1209-arm64-profile.apk",
+      "SHA256": "23743be9b142b74c513bb44348fe52bfa6b752176918a29d25d780280e950a6e",
+      "bytes": 92324631,
+      "sameSignerAsInstalled": true,
+      "allCurrent519InputsExact": true,
+      "ZIPCRC": "ok",
+      "arm64Profile": true,
+      "installed": true,
+      "protection": {
+        "APK_SHA256": "23743be9b142b74c513bb44348fe52bfa6b752176918a29d25d780280e950a6e",
+        "onDeviceAPKExact": true,
+        "all12TablesExact": true,
+        "managedAssetsExact": true,
+        "flutterPreferencesExact": true,
+        "inPlaceUpdate": true,
+        "notOriginalApp": true
+      }
+    },
+    "handoff": "原书卡正式恢复漫画，未发翻页；真实OS画面确认，停止设备输入，无倒计时，等待用户体验反馈。",
+    "manualResult": "pending",
+    "applicationTTSAndAudibleFeedback": "本轮不播放、不标声音通过。",
+    "documentationAndSkillAssessment": "同步现有诊断记录与清单，现有Widget技能足够，无需新技能；架构与外部契约未变，不扩写架构文档。"
+  },
+  "heldDiagonalFlicker": {
+    "feedback": "用户报告斜着上下快速滑动时页面闪烁，并明确按住不松上下往返时发生。",
+    "status": "source_fix_verified_on_geometry_trajectory_native_reacceptance_pending",
+    "primaryFinding": "390×300实际纸面、固定横移60、起点y150，y69至70只差1像素时原曲面页角跳52.605像素；同一活动手势每帧从多初值独立选最小误差解，倾斜约束饱和后会切换到远处分支。",
+    "fix": "漫画活动拖动给前后翻求解传入上一姿态，只沿当前局部分支继续；到倾斜边界时，进度步按边界切向重求，避免截断二维Newton步。默认无previous调用仍保留多初值。",
+    "validatedTrajectory": "同一纸面y150→40→150，每1像素纵移逐角断言<页宽3%，往返终点与原角点距离<1像素；诊断最大跳变约5.178像素。此为几何轨迹，不是原生帧性能预算。",
+    "additionalFinding": "已松手而贴图准备未完成时，旧代码仍在准备完成后显示卷页回弹，并阻塞下一次准备。此是另一路径，未当作用户按住闪烁的根因。",
+    "additionalFix": "松手时立即reset失效准备令牌；迟到结果只释放，新手势可独立准备。",
+    "verificationPlan": {
+      "geometry": "真实曲面正向穿越倾斜饱和区并反向回原位；检查四角连续与恢复，不靠更大timeout或逐帧滤波。",
+      "widget": "延迟贴图松手后首帧不得出现；旧准备结果不得替换下一手势图像；按住斜向往返表面/纹理身份保持。",
+      "native": "修复包原位更新后用户人工复验；此前声音听辨继续后置，不冒称通过。"
+    },
+    "rejectedDiagnostics": [
+      "只加上一帧初值仍跳约38像素，未交付。",
+      "单独做全局边界搜索或只修边界步仍跳约49像素，未保留搜索方案。"
+    ],
+    "retainedFailures": [
+      "第一版非raw加载回归起手纵移占优，未开始准备；修正为共同横向意图前置后继续验证，原日志保留。",
+      "本次新增边界步缺花括号lint，已修正；无运行语义变化。",
+      "上一帧初值+边界优化仍跳变的诊断均保留在临时目录，未作为修复包交付。最终采用活动分支局部延续加边界切向步，不保留全局边界扫描方案。",
+      "安装前非自有前台守卫中断，确认是系统天气预警后仅后台更新；没有点预警返回或覆盖其前台。"
+    ],
+    "newTests": 5,
+    "completedChecks": {
+      "geometryAndViewportTests": 68,
+      "fullTests": 5550,
+      "analysis": "No issues found",
+      "sourceTimingQualification": "全量运行期间仅补齐新增if分支的花括号，无语义变化；最终独立包从同字节519项产品源码重新构建。",
+      "diffCheck": "passed",
+      "sourceSHA256": {
+        "lib/features/reader/presentation/page_curl/curl_drag.dart": "f66dda1db267c51fd2ee67434416e795f81495af29f99047347f66d1152bb492",
+        "lib/features/reader/presentation/page_curl/page_curl_viewport.dart": "179965bcfe03c159428de16ad1bbd2d8dd55d62b5a7740749a2131bc63662bfb",
+        "test/features/reader/presentation/page_curl_viewport_test.dart": "97174f4f72bbda0fd8930daaf0fe89b03bf36be11b138dd54ad8f2b913ff573a",
+        "test/tool/page_curl_lab/curl_drag_test.dart": "c1c14df4a91e1c62b674ff76b9a5d2cc301cc484489e22873573081e88885bc6"
+      }
+    },
+    "documentationAndSkillAssessment": "补齐本记录、清单与用户反馈经验；现有Widget/几何验证入口足够，无需新技能或架构文档扩展。",
+    "artifact": {
+      "APK": "/private/tmp/fbooks-manual-comic-audio-20261209/Fbooks-Held-Flicker-Fixed-1209-arm64-profile.apk",
+      "SHA256": "7de712a6828d3f86bb88e3e56f7b30366fe17990b3f5605d75ed3c63aa936cdb",
+      "bytes": 92324631,
+      "sameSignerAsInstalled": true,
+      "allCurrent519InputsExact": true,
+      "ZIPCRC": "ok",
+      "arm64Profile": true,
+      "installed": true,
+      "protection": {
+        "APK_SHA256": "7de712a6828d3f86bb88e3e56f7b30366fe17990b3f5605d75ed3c63aa936cdb",
+        "onDeviceAPKExact": true,
+        "all12TablesExact": true,
+        "managedAssetsExact": true,
+        "flutterPreferencesExact": true,
+        "inPlaceUpdate": true,
+        "notOriginalApp": true
+      }
+    },
+    "handoff": {
+      "backgroundInPlaceInstallSucceeded": true,
+      "deviceAPKHashExact": true,
+      "systemWeatherWarningKeptForeground": true,
+      "systemWarningNotDismissedOrCovered": true,
+      "ownAppNotAutoLaunched": "保留系统预警前台，用户返回独立验收包打开原漫画后复验。",
+      "manualResult": "passed_user_confirmed",
+      "noFurtherDeviceInput": true
+    }
+  },
+  "manualFinalAcceptance": {
+    "userStatement": "可以，已经修复了。",
+    "date": "2026-12-09",
+    "appliesTo": "重新覆盖安装并核设备摘要后的按住斜向上下往返闪烁修复；连同此前跟手自然、无误翻反馈和已修复起手/留白边界，完成当前漫画人工手感要求。",
+    "APK_SHA256": "7de712a6828d3f86bb88e3e56f7b30366fe17990b3f5605d75ed3c63aa936cdb",
+    "reinstallEvidence": "flicker-user-reinstall-result.json",
+    "technicalBaseline": 5550,
+    "originalC3Complete": true,
+    "notNewP95OrAllPlatformManualFeedback": true
+  },
+  "audioOriginalScopeClosure": {
+    "firstChecklistReference": "git 3455a059:tasks/reader-feature-backlog.md lines102-103",
+    "originalRequirement": "复杂编辑／碎片化章节样本；移动真机验证章节跳转、时钟与播放状态保留；既有两端模拟器/macOS基础章节与冷启动保持。",
+    "coverage": [
+      "docs/validation/audio-chapter-edit-fragment-20261127.json",
+      "docs/validation/audio-start-only-android-physical-20261204.json",
+      "docs/validation/audio-chapter-ios-physical-20261201.json",
+      "本报告原创两章真实声音人工内容/暂停续播/跳章确认"
+    ],
+    "supportedContractOnly": true,
+    "unsupportedBoundariesRetained": "非正常速率、其他编码和依赖其他轨的隐式基址仍按B3已记录边界；不要求新实现或无明确定义的更广物理矩阵。",
+    "CItemComplete": true,
+    "applicationTTSAudibleNotImplied": true
+  }
+}

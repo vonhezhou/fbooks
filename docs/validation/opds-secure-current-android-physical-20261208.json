@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-08",
+  "rawEvidenceRoot": "/private/tmp/fbooks-mansou-remote-pair-android-20261208",
+  "productCodeChangedThisRound": false,
+  "currentRoot519InputsMatchedFrozenAPK": true,
+  "APK_SHA256": "d028d44e4e36c469162559d556055e68dc857d0d144fb9b10e09d58aa2a853d3",
+  "formalMainIndependentDebugAPK": true,
+  "physicalDevice": "Android 23117RK66C / c7a3d160 / API36",
+  "newBuildNeeded": false,
+  "notEntireGoalCompletion": true,
+  "baseline": "无产品代码修改，复用既有5526测试/分析及SDK14项保护基线；本轮只补原要求真实契约，不重跑全量或创建镜像测试。",
+  "cleanup": {
+    "formalThreeBookRemoval": true,
+    "all11NonSourceTablesEmptyBeforeUninstall": true,
+    "onlyAutomaticallyCreatedLocalSourceRowBeforeUninstall": true,
+    "OPDSAndMansouSourcesFormallyRemoved": true,
+    "remoteDownloadRetainedByDocumentedBulkPolicyThenUninstallRemovedOwnAppData": true,
+    "ownPackageAbsent": true,
+    "ownFiveToolPathsAbsent": true,
+    "ownDownloadSourceDirectoryAbsent": true,
+    "originalPackageUIDSetExact": true,
+    "originalRotationAndStayOnSettingsExact": true,
+    "originalFourNetworkSettingsExact": true,
+    "activeDefaultRestored": true,
+    "originalMacCBZSHAUnchanged": true,
+    "remainingUnattributedForwardCount": 1,
+    "unattributedForwardNotRemovedWithoutOwnershipEvidence": true,
+    "originalPrivateAppDataNotReadOrByteCompared": true,
+    "XRAndOtherDevicesNotUsed": true,
+    "initialAllForwardEmptyAssertionFailedRetained": true,
+    "uninstallAndDeletionNotRepeatedAfterSuccess": true
+  },
+  "documentationAndSkillReview": "现有原生输入、SQLite快照和HTTP工具足够；经验补入tasks/lessons.md，无需创建或修改技能。",
+  "status": "passed_scoped_physical_secure_OPDS_download_and_exclusive_real_system_offline_cold_resume_prior_failures_retained",
+  "scope": "Android真机含路径密钥OPDS正式配置/安全落库、真实目录导航、单次EPUB下载及独占条件下真实系统断网冷续读。与远程双书共用同一包，结束统一清理。",
+  "plan": {
+    "mock": "安全URL标识/凭据、取消/清理/失败恢复业务分支复用既有回归；不扩大每手机逐分支矩阵。",
+    "real": "真实根目录/Recent Added 200、无效密钥401；手机正式配置/导航/唯一下载/原双书保护。新独占条件先两次稳定基线，实际无默认网络的新PID正式续读，保存完整locator与实际画面。",
+    "excluded": "不改用户密钥/服务配置，不做AP隔离或听辨。没有独立重跑该服务中文IME、全部表格列/图片、所有格式或每平台取消组合。"
+  },
+  "currentRealHTTPContracts": [
+    {
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 26,
+      "bytes": 3147,
+      "SHA256": "712eef30b2b91db7d81956e18799be7daaa4295aa050216024cd4baa5a806e04",
+      "method": "GET",
+      "privateURLNotPrinted": true,
+      "rootTag": "{http://www.w3.org/2005/Atom}feed",
+      "entryCount": 7,
+      "entryTitles": [
+        "On Deck",
+        "Recently Updated",
+        "Recently Added",
+        "Reading Lists",
+        "Want to Read",
+        "All Libraries",
+        "All Collections"
+      ]
+    },
+    {
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 18,
+      "bytes": 1719,
+      "SHA256": "39c98d74e7657b35592da8225a27e59c210613362d64a88d04acd2831545dd7b",
+      "method": "GET",
+      "navigationCategory": "Recently Added",
+      "samePrivateOriginVerified": true,
+      "URLNotPrinted": true,
+      "entryCount": 1,
+      "targetSampleEntries": [
+        "Complex reading"
+      ]
+    },
+    {
+      "method": "GET",
+      "status": 401,
+      "failureType": null,
+      "elapsedMs": 8,
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "invalidPrivatePathKeyOnlyNoOriginalKeyRevoked": true,
+      "URLNotPrinted": true
+    }
+  ],
+  "configuration": {
+    "rawURLReadbackExact": true,
+    "optionalUsernamePasswordEmpty": true,
+    "nameReadbackExact": true,
+    "nativeFocusedSetText": true,
+    "credentialScreenshotNotTaken": true
+  },
+  "storage": {
+    "onlyOneNewOPDSSource": true,
+    "existingMansouAndAutomaticallyCreatedLocalSourceRowsExact": true,
+    "rawURLAndQueryKeyAbsentFromAllArchivedAppFiles": true,
+    "priorTwoPublicationsAndFullProgressRowsExact": true,
+    "originalWrongTotalSourceCountAssertionRetained": true
+  },
+  "pathKeyPrivacy": {
+    "pathKeyRecognized": true,
+    "rawURLAndPathOrQueryKeysAbsentFromAllArchivedFiles": true,
+    "archiveFilesScanned": 10
+  },
+  "nativeNavigation": [
+    "根目录7分类",
+    "Recently Added",
+    "Complex reading",
+    "⭘ Complex reading - Complex reading详情"
+  ],
+  "download": {
+    "newEPUBBookId": "42bebe62-9b62-476f-938b-c64c7bb587bb",
+    "title": "⭘ Complex reading - Complex reading",
+    "singleManagedEPUB": true,
+    "managedSHA256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+    "oldTwoPublicationAndFullProgressRowsExact": true,
+    "oldManagedAssetsExact": true,
+    "rawURLAndPathKeyAbsentAllArchivedFiles": true,
+    "onlyOneDownloadClick": true
+  },
+  "managedEPUBBytes": 275456,
+  "onlineBodyActuallyReviewed": true,
+  "actualDocumentChapterCount": 1,
+  "firstNonzeroQualifiedPage": {
+    "nativeNextPageInputs": 1,
+    "page": 2,
+    "locatorStart": 702,
+    "locatorEnd": 702,
+    "offset": 834,
+    "wrongVerticalGestureNotCountedAsPageTurn": true
+  },
+  "priorStrictColdFailure": {
+    "all12StrictAssertionFailedRetained": true,
+    "changedFields": {
+      "stored_reading_progresses": [
+        {
+          "updated_at": [
+            1796733843,
+            1796733845
+          ]
+        }
+      ],
+      "stored_reading_sessions": [
+        {
+          "updated_at": [
+            1796733842,
+            1796733845
+          ],
+          "duration_ms": [
+            79545,
+            83158
+          ]
+        }
+      ]
+    },
+    "allCompleteLocatorsAndProgressionExactIgnoringTimestamp": true,
+    "other10TablesExact": true,
+    "managedAndPreferencesExact": true,
+    "originalNetworkRestoredOnFailure": true,
+    "coldNotRepeated": true,
+    "snapshotOriginalAt": 1796733992.7273989,
+    "closeInputAt": 1796733845.290326,
+    "firstOfflineObservationAt": 1796733898.302788,
+    "baselineOriginalTarMtime": 1796733846.5017996,
+    "coldOriginalTarMtime": 1796733902.5367985,
+    "jsonAtWasRegeneratedByReadFolderNotOriginalSnapshotTime": true,
+    "updatedFieldsAttributedToCloseSecondBeforeOffline": true
+  },
+  "uncontrolledStage": {
+    "unexpectedPageAndProgressChangesBeforeExclusiveConfirmation": true,
+    "notAttributedToUserOrProductWithoutProof": true,
+    "noInputReceiptForRejectedExpectedBookCard": true,
+    "firstStageBodyOpenAndContinuousOfflineNotClaimedPassed": true,
+    "networkRestoredOnEachAbortedPath": true,
+    "userLaterConfirmedExclusiveUse": true
+  },
+  "exclusiveBaseline": {
+    "userConfirmedExclusiveUse": true,
+    "previousUncontrolledChangesRetainedNotAttributedToUserOrProduct": true,
+    "all12TablesStableAcrossTwoArchives": true,
+    "preferencesAndManagedStable": true,
+    "libraryEPUBCardCurrentLabel": "⭘ Complex reading - Complex reading\n4% · 已下载",
+    "newBaselineUsesCurrentProgressNotOldAssumedPage2": true,
+    "networkOriginalBeforeNewStage": true
+  },
+  "exclusiveProcessIdentity": {
+    "oldPID": [
+      "7251"
+    ],
+    "newPID": [
+      "11011"
+    ],
+    "absentInBetween": true
+  },
+  "exclusiveRealOfflineCold": {
+    "userConfirmedExclusive": true,
+    "coldLibraryAll12TablesExact": true,
+    "oldPID": [
+      "7251"
+    ],
+    "newPID": [
+      "11011"
+    ],
+    "fullEPUBLocatorAndProgressionExactIgnoringTimestamp": true,
+    "locator": {
+      "index": 0,
+      "offset": 6615,
+      "paragraph": 25,
+      "character": 142,
+      "chapter": "epub:chapter.xhtml#",
+      "version": 1,
+      "key": "epub:chapter.xhtml#",
+      "revision": "182148-a710746f-7e9bafa5",
+      "start": 6474,
+      "end": 6474
+    },
+    "other10TablesExact": true,
+    "oldTwoComicProgressRowsExact": true,
+    "preferencesAndManagedSHAExact": true,
+    "actualDefaultNetworkNoneThroughoutColdAndBody": true,
+    "nativeActualBodyPresent": true,
+    "singleFirstBookOpenInThisExclusiveColdProcess": true,
+    "priorStrictColdFailureAndUncontrolledStageRetained": true
+  },
+  "exclusiveNetworkRestoration": {
+    "original": {
+      "airplane_mode_on": "0",
+      "wifi_on": "1",
+      "bluetooth_on": "1",
+      "mobile_data": "0"
+    },
+    "observations": [
+      {
+        "settings": {
+          "airplane_mode_on": "0",
+          "wifi_on": "1",
+          "bluetooth_on": "1",
+          "mobile_data": "0"
+        },
+        "defaultNetwork": "none",
+        "at": 1796734403.663759
+      },
+      {
+        "settings": {
+          "airplane_mode_on": "0",
+          "wifi_on": "1",
+          "bluetooth_on": "1",
+          "mobile_data": "0"
+        },
+        "defaultNetwork": "none",
+        "at": 1796734404.243073
+      },
+      {
+        "settings": {
+          "airplane_mode_on": "0",
+          "wifi_on": "1",
+          "bluetooth_on": "1",
+          "mobile_data": "0"
+        },
+        "defaultNetwork": "none",
+        "at": 1796734404.8713331
+      },
+      {
+        "settings": {
+          "airplane_mode_on": "0",
+          "wifi_on": "1",
+          "bluetooth_on": "1",
+          "mobile_data": "0"
+        },
+        "defaultNetwork": "none",
+        "at": 1796734405.4559438
+      },
+      {
+        "settings": {
+          "airplane_mode_on": "0",
+          "wifi_on": "1",
+          "bluetooth_on": "1",
+          "mobile_data": "0"
+        },
+        "defaultNetwork": "272",
+        "at": 1796734405.9803252
+      }
+    ],
+    "settingsExact": true,
+    "activeDefaultRestored": true,
+    "restoreUsedNoDirectMobileDataOrBluetoothMutation": true
+  },
+  "actualOfflineBodyImageReviewed": true,
+  "retainedFailures": [
+    "新建OPDS实际按钮是连接而非保存，原8秒标签失败未输入；准确字段不重复填写。",
+    "原来源总数假设2错误，既有CBZ导入自动创建Local library；复用同次原始快照核唯一OPDS新增及原行保护。",
+    "竖向手势在横向分页中未翻页，保留原回执/第1页；实际下一页按钮才形成第2页非零定位。",
+    "第一次冷库严格12表断言失败，变化仅EPUB进度updated_at和会话updated_at/duration。值归属于关闭秒且早于断网，原失败不改成通过。",
+    "read_folder重读会重新生成JSON at字段，时序只按未改写的tar时间和原生输入时间核，不拿重生成at当原采集时刻。",
+    "独占确认前查书卡时树已在正文，且进度在无对应原生输入时变化，原因未定。保留旧阶段，不归责用户；新独占组以两次稳定归档和当前非零位置为独立条件，不追认旧阶段。",
+    "首次合成报告读取缺.json后缀、中文stdin编码错误均在写报告/设备输入前失败；最终按现有文件生成报告。",
+    "读取cmd phone help退出255，未用于变更网络；实际断网仅用已验证connectivity airplane-mode和svc wifi，未直接改mobile data/蓝牙。",
+    "批量移除deleteManagedFiles:false按既有策略保留远程副本，原“托管应空”断言失败保留；最终卸载独立包清自有副本。",
+    "全设备转发应为空的断言过宽；一条转发与自有最终PID的VM日志未匹配，缺归属证据故保留，不重复卸载或删其他转发。"
+  ],
+  "privacyAtDelivery": "真实入口与路径/查询密钥只在0600私有文件。正式应用归档无原始URL/路径密钥；共享报告不含入口和凭据。",
+  "limits": [
+    "独占前严格冷库失败和未归属页变仍保留，成功只属于用户确认独占后的新组。",
+    "当前真实无默认网络离线不证明AP隔离、跨子网或蜂窝制式；四项原网络设置及实际默认网络已恢复。",
+    "离线正文画面确认表格和文字存在，不冒称每列、所有图片或完整无障碍/听辨验收。"
+  ],
+  "evidenceSHA256": {
+    "38-OPDS-fields-qualified.json": "fffc29f3aee6bf6cdfd2bd75da52723288f495c59cb76bebfc92ddf41ab7097b",
+    "42-OPDS-storage-assertions.json": "02bee31b610368db45df8f46879ba6ca74b1f472bc2b753b3eb72e292ec460e1",
+    "43-OPDS-path-key-scan.json": "55147926b745779a65eb70e39201789617e85bd695b32c402ac0a15a21d25b99",
+    "48-download-assertions.json": "4fd779cfd2139ef165fcf6d911040cd5365c2ace5d874ff4d6d61640529708d4",
+    "60-retained-cold-difference-qualified.json": "8ac9837b7929b28ea04b6ec57b9ef75e25e85483a3c08c9dce0bc87fb8e136a8",
+    "61-offline-body-start.json": "e46cc9bf5a7dc413f073bf9004c976d732a7d3287f498e717819371cd242c060",
+    "64-exclusive-baseline-qualified.json": "bd14310245510ce278363921d07ff1b09c3ebc8507e9da18c8e49648f23e3b29",
+    "65-exclusive-processes.json": "a06a1447d25e9f1446fda33cbeea52a11ba3291392f9bde2467ed8a5ffb42240",
+    "65-exclusive-network-offline.json": "358a1c3116bed64c2827cb574765759de39c0940b13984471cf68ba5ec7c9b6b",
+    "65-exclusive-offline-assertions.json": "5e47388d525b306ec3126f0b8c9ab80ea6cb9c6096f63ae82e5136826676da80",
+    "65-exclusive-network-restored.json": "3bd82f415a2164c4b820ec16da7085440e24b8514689b28c2e046eda38e5723a",
+    "70-batch-removal-policy.json": "6807303a782ee1ebd9b7537b035647162c422efe8739a473f37e2dddfaac023c",
+    "74-forward-qualification.json": "5ea8d33b4e820afdc7cfdd012868223282ae9a0527e6225ec256173d29d09d13",
+    "75-final-cleanup-result.json": "4a7d8bf3128c1d7526eb2329f6be684af5ae960154fab83613b0cd37f58ac725"
+  }
+}

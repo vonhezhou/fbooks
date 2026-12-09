@@ -1,0 +1,865 @@
+{
+  "date": "2026-12-08",
+  "status": "current_geometry_sdk_iphone_physical_same_subnet_direct_LAN_page_auth_original_upload_auto_import_formal_text_cold_recovery_and_cleanup_passed",
+  "rawEvidenceRoot": "/private/tmp/fbooks-wifi-current-sdk-ios-physical-20261208",
+  "notEntireChecklistCompletion": true,
+  "authorization": "用户恢复目标后实时passcodeRequired=false；沿用独立包与iPhone12原生验收授权。此前解锁问题由实时状态满足，未再次要求确认，XR不使用。",
+  "verificationPlan": {
+    "logic": "无根产品源码修改，复用当前分析/5526测试及23接收生命周期边界；本轮只做现有签名包/当前源校验和iPhone真实LAN成功+错码失败契约，不重跑业务矩阵。",
+    "physical": "当前正式main独立Profile，原生任务入口/en0选择；Mac真实LAN页面200、错误口令401、单次原创TXT202；当前WifiImportWorker自动入库、任务1/1、真实书卡正文及新进程12表/偏好/托管/完整定位。原5秒连接与5秒原生就绪守卫保持。",
+    "notVerified": [
+      "AP隔离、不同AP/DHCP网段、旧跨子网超时根因或在旧环境修复",
+      "独立签名无AppGroup引起的分享诊断仍在，不算分享或无遮挡验收",
+      "未操作系统网络、VPN、旋转、VoiceOver或其他设备；无新性能结论"
+    ]
+  },
+  "artifact": {
+    "bundle": "com.github.vonhezhou.fbooks.comicCurrentFrames20261208",
+    "app": "/private/tmp/fbooks-comic-current-sdk-frames-ios-20261208/FbooksCurrentFrames.app",
+    "signedFilesExact": 164,
+    "signatureDeepStrictPassed": true,
+    "currentCoreAndDeclaredShaderInputsExact": 519,
+    "noRebuildOrResign": true,
+    "formalMainCalledWithReadOnlyFrameObserverDormant": true,
+    "independentNoSharedAppGroup": true,
+    "sourcePreparationReport": "docs/validation/wifi-current-sdk-ios-physical-preparation-20261208.json",
+    "initialInstallation": {
+      "at": 1796723722.5984168,
+      "liveUnlocked": true,
+      "explicitIndependentBundleWasAbsent": true,
+      "driverBundleWasAbsent": true,
+      "signedFilesExact": 164,
+      "originalAppRecordCount": 3,
+      "notLaunchedOrLANRequestedYet": true,
+      "targetOnlyIphone12": true
+    }
+  },
+  "networkRequalification": {
+    "currentEn0AddressFromActualNativeDropdown": true,
+    "currentPhoneInMacInterfaceSubnet": true,
+    "matchingMacInterfaceNames": [
+      "en1"
+    ],
+    "historicalPhoneInMacInterfaceSubnet": false,
+    "privateHistoricalIPAddressFileUnavailable": true,
+    "currentSameSubnetIsNewEvidenceComparedWithOldReportedFalse": true,
+    "currentSignedSDKAndMainDifferFromOldReleaseScope": true,
+    "noBusinessHTTPRequestYet": true
+  },
+  "historicalFailure": {
+    "report": "docs/validation/wifi-direct-lan-ios-physical-20261204.json",
+    "oldFirstConnectFiveSecondTimeoutRetained": true,
+    "oldReportedPhoneNotInMacInterfaceSubnet": true,
+    "newActualSameSubnetDifferentConditions": true,
+    "oldPrivateRouteDirectoryNoLongerPresent": true,
+    "doesNotEstablishCauseOrFixOfOldFailure": true
+  },
+  "realHTTPContracts": {
+    "firstFreshDirectLANPage": {
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "bytes": 11067,
+      "SHA256": "d3453cf7bc8a9c245a6beedc868a7d201ef12638892d7a15df31ae15aaaeeeb1",
+      "elapsedMs": 35,
+      "timeoutSeconds": 5,
+      "directLANNoProxyNoUSB": true
+    },
+    "wrongCode": {
+      "method": "POST",
+      "route": "/upload",
+      "status": 401,
+      "body": "{\"error\":\"code\"}",
+      "elapsedMs": 17,
+      "timeoutSeconds": 5,
+      "noRetry": true
+    },
+    "oneOriginalTXTUpload": {
+      "method": "POST",
+      "route": "/upload",
+      "status": 202,
+      "body": "{\"queued\":true}",
+      "elapsedMs": 1119,
+      "timeoutSeconds": 5,
+      "payloadBytes": 64,
+      "payloadSHA256": "ab0f7f4e251bfc1066ee5240d99df283be4aabb4d58c59483b6a40182e51caa1",
+      "filename": "WifiIphoneCurrent1208.txt",
+      "oneUploadNoRetry": true,
+      "directLANNoUSB": true
+    },
+    "originalConnectTimeoutSeconds": 5,
+    "responseBodiesArchivedBeforeDownstreamAssertions": true,
+    "noHTTPRetryOrUSBTransportOrProxy": true
+  },
+  "automaticImportAndActualContent": {
+    "qualifiedManagedAndSQLite": {
+      "book": {
+        "id": "cba43422-d1db-4168-9859-691bdc957604",
+        "source_id": "local-library",
+        "title": "WifiIphoneCurrent1208",
+        "authors_json": "[]",
+        "format": "text",
+        "description": null,
+        "cover_uri": null,
+        "published_at": null,
+        "tags_json": "[]",
+        "metadata_json": "{\"publisher\":null,\"language\":null,\"identifier\":null,\"series\":null,\"seriesNumber\":null}",
+        "user_metadata_json": "{}",
+        "created_at": 1796724402,
+        "updated_at": 1796724402
+      },
+      "payloadSHA256": "ab0f7f4e251bfc1066ee5240d99df283be4aabb4d58c59483b6a40182e51caa1",
+      "managedOriginalByteExact": true,
+      "SQLiteQuickCheck": "ok",
+      "onlyExpectedBookAssetAndLocalSourceTablesChanged": true,
+      "nativeTaskOneOfOneImported": true,
+      "singleOriginalUpload202ResponseArchived": true,
+      "independentSigningShareQueueDiagnosticRetainedNotSharingAcceptance": true
+    },
+    "nativeActualOriginalText": {
+      "bookId": "cba43422-d1db-4168-9859-691bdc957604",
+      "originalTextObserved": true,
+      "onlyOpenedByActualLibraryCard": true,
+      "fiveSecondObservationDeadline": true
+    },
+    "taskOneOfOneNativeEvidence": "16-transfer-page-after-upload-nodes.json",
+    "payloadBytes": 64,
+    "payloadSHA256": "ab0f7f4e251bfc1066ee5240d99df283be4aabb4d58c59483b6a40182e51caa1",
+    "oldSignedShareQueueDiagnostic": "持续可见Shared storage is unavailable / App Group signing独立签名诊断。未点重试、未伪造清空，不影响独立WifiImportWorker此次真实入库；不称整个页面无遮挡。"
+  },
+  "coldRecovery": {
+    "exactState": {
+      "oldPID": 10533,
+      "newPID": 10541,
+      "all12TablesExact": true,
+      "preferencesExact": true,
+      "managedFileHashesExact": true,
+      "completeTextProgress": {
+        "publication_id": "cba43422-d1db-4168-9859-691bdc957604",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"55-846de488-c900fa32\",\"start\":0,\"end\":0}",
+        "progression": 1.0,
+        "updated_at": 1796724597
+      },
+      "wifiInboxNoFiles": true,
+      "serviceStoppedBeforeColdNoRestartClaim": true
+    },
+    "formalResumeAndClose": {
+      "nativeOriginalTextVisibleInNewProcess": true,
+      "nativeCloseReturnedLibrary": true,
+      "coldPID": 10541,
+      "fullLocatorAndSourceManagedSHAKept": true,
+      "noBusinessCallbackOrFilePayloadInjection": true
+    },
+    "beforePID": 10533,
+    "afterPID": 10541,
+    "sourceInboxNoFiles": true,
+    "sharedOriginalAppsPrivateLibrariesNotRead": true
+  },
+  "retainedMeasurementIssues": {
+    "preparationArtifactPath": {
+      "classification": "temporary artifact path assumption",
+      "wrongPath": "project/build/ios/iphoneos/Runner.app",
+      "actualInstalledSignedCopy": "FbooksCurrentFrames.app",
+      "confirmedBy": "original sign-package.py and install.py",
+      "firstGuardFailedBeforeAnyDeviceInputInstallDriverOrNetworkRequest": true,
+      "unsignedBuildOutputDifferenceNotAnInstalledArtifactMutation": true,
+      "noRebuildOrResign": true
+    },
+    "initialMaskRegex": {
+      "initialMaskHadDoubledBackslashRegex": true,
+      "initialLANAddressWasNotMaskedButNoSessionCodeGeneratedThen": true,
+      "initialMaskSourceRetained": true,
+      "correctedIPv4NumericCodeAndEmbeddedCodeExamplesPassed": true,
+      "publicControlRecordsRewrittenMasked": true,
+      "originalRawPrivateRecordsPreserved": true,
+      "missingPathImportAfterOnlyLocalIfconfigReadRetained": true
+    },
+    "temporarySessionCodeToolOutputIncident": {
+      "classification": "temporary output sanitizer missed tuples",
+      "firstEphemeralSessionCodeWasPrintedInToolOutput": true,
+      "noBusinessHTTPOrUploadBeforeRotation": true,
+      "firstSessionFormallyStoppedAndCodeInvalidated": true,
+      "maskCorrectedToHandleListDictAndTuple": true,
+      "nestedTupleAddressAndCodeExamplePassed": true,
+      "rawOriginalsRemainPrivateOnly": true
+    },
+    "freshPrivateSessionAfterFormalRetirement": {
+      "firstCodeRetired": true,
+      "freshCodeDiffers": true,
+      "actualEn0HostMatchesSelectedInterface": true,
+      "noBusinessHTTPRequestYet": true,
+      "freshValuesPrivateOnly": true
+    },
+    "statement": "临时掩码最初双反斜线及后续遗漏tuple的两个问题均保留。首个临时口令曾进入工具输出，已在任何业务HTTP前正式停会话使失效；修正后新会话code/URL仅私有文件。不能追称原输出没有泄漏。"
+  },
+  "cleanup": {
+    "uniqueOwnedBookFormallyDeletedBeforeUninstall": true,
+    "ownMainAndDriverUninstalled": true,
+    "originalApplicationInterfaceRecordsExact": 3,
+    "originalAppPrivateLibraryNotReadOrCompared": true,
+    "signed164FilesUnchanged": true,
+    "driverTerminal": {
+      "exitCode": 75
+    },
+    "driverInterruptedIntentionallyNotSuitePass": true,
+    "onlyOwnUSBStopRequested": 18410,
+    "noBusinessNetworkOrSystemOrientationSettingsChanged": true,
+    "WDASettingsRestoredBeforeTermination": true,
+    "XRAndOtherDevicesUntouched": true,
+    "cleanupUSBTerminalPending": false,
+    "USBTerminalExitCode": 143,
+    "ownHostPortsClosed": {
+      "18410": {
+        "connectEx": 61,
+        "connectionRefused": true
+      },
+      "18411": {
+        "connectEx": 61,
+        "connectionRefused": true
+      }
+    },
+    "noLiveCommandHandlesRemain": true
+  },
+  "formalDelete": {
+    "exactlyOneOwnedTXTFormallyDeleted": true,
+    "publicationAssetsAndReadingProgressEmpty": true,
+    "managedFilesEmpty": true,
+    "rowCounts": {
+      "stored_audio_tracks": 0,
+      "stored_backup_restores": 0,
+      "stored_book_collections": 0,
+      "stored_collection_publications": 0,
+      "stored_library_sources": 1,
+      "stored_publication_assets": 0,
+      "stored_publications": 0,
+      "stored_reading_annotations": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_sessions": 0,
+      "stored_reading_statistics_states": 0
+    },
+    "noDirectSQLiteOrPreferencesWrite": true,
+    "noOriginalAppPrivateLibraryRead": true
+  },
+  "images": {
+    "originalPixels": [
+      1170,
+      2532
+    ],
+    "originalPNGBytes": 409804,
+    "resizedPNGBytes": 197658,
+    "selectedJPEGBytes": 51817,
+    "selectedLongEdge": 1280,
+    "JPEGQuality": 82,
+    "actualOriginalTextViewed": true,
+    "originalRetainedNotUploaded": true,
+    "coldOriginalAlsoCaptured": true
+  },
+  "noRootProductChange": true,
+  "CIncompleteCount": 7,
+  "noCommitOrPush": true,
+  "documentationAndSkillReview": "补原iPhone旧LAN缺口的当前同子网真实直连契约；保留旧失败/环境变化和实际隐私量具事故。已有原生量具可复用，更新脱敏链路教训，无需新增技能。",
+  "evidence": [
+    {
+      "path": "00-current-app-manifest-difference.json",
+      "sha256": "50a226e08b3f2a98ea3729621240658ec7b578b09a9d421a7fbbc774eb8dc8aa"
+    },
+    {
+      "path": "00-initial-prepare-rejected.py",
+      "sha256": "4eb6cb5d7c55b6674189e9f747aae95a52bbc43fd50ce5586d8e913b65a3a2eb"
+    },
+    {
+      "path": "00-preparation-path-correction.json",
+      "sha256": "d4d227107efd6e4f8ff0858b413c991fd468ef956551008e55d65eee09f74b09"
+    },
+    {
+      "path": "01-prepared-current-lan.json",
+      "sha256": "d89902643f9183d35415dfe7a4bf4bf2b2eea83c260d5548bbbfbe8e2f9625ff"
+    },
+    {
+      "path": "02-signature-verify.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "03-live-lock-before-install.json",
+      "sha256": "d848dbc614413873eaab9232c724ac2db64b875a38e08bbad5931041dacfbd3c"
+    },
+    {
+      "path": "04-original-apps.json",
+      "sha256": "635d48b0a16dbbe6d6e96bfa5ee0bfda256529bf2e21f348032c70e92c1e55e4"
+    },
+    {
+      "path": "05-install-current-lan.json",
+      "sha256": "703d54dc74392721fffdf2d7d68f01236816bb03706b520a7963926078824fbc"
+    },
+    {
+      "path": "05-install-qualification.json",
+      "sha256": "3bb4626355b3f25bf15abbee75401065cb7a4474bf066576599c835fd1d93015"
+    },
+    {
+      "path": "06-driver-readiness.json",
+      "sha256": "b3076a9d91c5431f5a6b6721952dd5b16d03f8ea0f59ac84f570504fbec15c1b"
+    },
+    {
+      "path": "06-driver-status.json",
+      "sha256": "b3d1b7727668e62732a46c8abd66f431a55ab3b2d2197f02d82cfcdb79c689c4"
+    },
+    {
+      "path": "07-active.json",
+      "sha256": "42eb7fb3eaf2dcfe2988d6d978dc191b77b1b419e0daaf0b11b65241ccc3d739"
+    },
+    {
+      "path": "07-driver-settings-write.json",
+      "sha256": "fc4b6c11c69d83e0dc0adfb00948701404a062a4017ccbfc9ea39a1e79441444"
+    },
+    {
+      "path": "07-initial-library-nodes.json",
+      "sha256": "fffb0802de7f19bb1e66af658eb23364b3fdb55ab56925def1641c30a62d44ed"
+    },
+    {
+      "path": "07-initial-library.json",
+      "sha256": "1e00be4483f2c40d3cda0781a3c02da5eda3b837a9364669b2dac6615190963b"
+    },
+    {
+      "path": "07-original-driver-settings.json",
+      "sha256": "931f1c3f1bac708c5de38b6662d16f375478100848486e6337f4b72bb6c0d5e2"
+    },
+    {
+      "path": "08-driver.xctestrun",
+      "sha256": "9685f0fc3feeee2bcef793a8c87f5c42ab1cb12e2966d8a16b30ca74c22e0082"
+    },
+    {
+      "path": "09-initial-empty-library-copy.json",
+      "sha256": "1ac7e0be85e31198b250d29616dd670ee30f5a9a99ef717c5e34f000a7373c6e"
+    },
+    {
+      "path": "09-initial-library-ready.json",
+      "sha256": "e18564b7f0a79749746d9ea5154d66c8cea1218acf38f788087abeb53d6aab74"
+    },
+    {
+      "path": "09-open-transfer-tasks-input.json",
+      "sha256": "079b58ff85881025c986459fc2cdce914c77836d683ebb97ab4eef1e63861aa0"
+    },
+    {
+      "path": "09-transfer-page-nodes.json",
+      "sha256": "21577f7cfe319683cdfb340c8ec4f05e37f84143ab3782ba5eebbcb8e8f884c7"
+    },
+    {
+      "path": "09-transfer-page.json",
+      "sha256": "1d855a7f53a130579ca7d483ddb5f5ea8dcc75128357640f1a9176475a496aa0"
+    },
+    {
+      "path": "10-network-address-dialog-nodes.json",
+      "sha256": "9aa7d9c706a4ddc861b3c45917be3952a6f3ed96e83b73f6eb67126b2d172281"
+    },
+    {
+      "path": "10-network-address-dialog.json",
+      "sha256": "aa7a3992c8eb19502aff7b63c8b23f5a1ed822d0a6f33ac077f4af109d52c330"
+    },
+    {
+      "path": "10-network-condition-requalification.json",
+      "sha256": "fa5f1968c4b524c9e4966224047e37b8d386845f566bcf3da0428e4013879f18"
+    },
+    {
+      "path": "10-open-network-dialog-input.json",
+      "sha256": "c27162457c3df741a371e76b75c6a5585dcec909ecb62aca16c3a32c0c97e30a"
+    },
+    {
+      "path": "10-privacy-mask-qualification.json",
+      "sha256": "e82d272a1f27347c506a38e7b419d8250a9222135e2c5126eac917b48350f196"
+    },
+    {
+      "path": "11-after-start-native-nodes.json",
+      "sha256": "0f4ed2b96baa9c5ad997273710b50707a8f3019b636e32a9222994f105d22270"
+    },
+    {
+      "path": "11-after-start-native.json",
+      "sha256": "973bddb01b4d223f738efd7c8b9f4d4442859335ccdc98a46d61dbb84545f951"
+    },
+    {
+      "path": "11-start-en0-input.json",
+      "sha256": "71fcbc635d3c53cbfc1345280347f1bfe2da2a8a27595bb7cc05de04b6a5adc9"
+    },
+    {
+      "path": "11-start-request.json",
+      "sha256": "1266d85676476e4ecedb28b68bcbce7c54128dcb0e1b50d6b96624aa6b58f521"
+    },
+    {
+      "path": "12-first-session-stopped-ready.json",
+      "sha256": "8dd60eebf6a7795a97da04a6e4ee46c2dbe0d8aa0fdf210e264cf4b59e3dc0c8"
+    },
+    {
+      "path": "12-initial-session-before-retire-nodes.json",
+      "sha256": "0f4ed2b96baa9c5ad997273710b50707a8f3019b636e32a9222994f105d22270"
+    },
+    {
+      "path": "12-initial-session-before-retire.json",
+      "sha256": "973bddb01b4d223f738efd7c8b9f4d4442859335ccdc98a46d61dbb84545f951"
+    },
+    {
+      "path": "12-privacy-output-incident.json",
+      "sha256": "a8a52a4d5bf112d51554088b6fa367b061d494396dc9923c030582c0c29f8497"
+    },
+    {
+      "path": "12-retire-output-exposed-session-input.json",
+      "sha256": "3eae073c360374497f7722a8e76d1507a99fc4d23695324f55894a4807bc8323"
+    },
+    {
+      "path": "13-fresh-session-nodes.json",
+      "sha256": "3a6329410942717e8c12b202b566c4415f59e530a312d2fe005947ef45349ed4"
+    },
+    {
+      "path": "13-fresh-session-qualified.json",
+      "sha256": "047f0d89ac8263798a7a0099ff7207c288f2a26c39d2958d2ac5366630da58df"
+    },
+    {
+      "path": "13-fresh-session-running-ready.json",
+      "sha256": "6e1328932ebc02cf1b692cfe04bd48bd0a4031c29874538823f10e93d2c5416f"
+    },
+    {
+      "path": "13-fresh-session.json",
+      "sha256": "b23f66c90f8c3061d7c4f6056bcd48f4a91dfadbc8d9cf9ebe86ec0f8e04e3b6"
+    },
+    {
+      "path": "13-open-fresh-private-session-input.json",
+      "sha256": "9fad71c4e6c0ac4984d36d98d04727f7badbf5139813823ed7d1d07268e0a52e"
+    },
+    {
+      "path": "14-first-direct-page.json",
+      "sha256": "df5b565116e3d2acbb23620203504f6717cf45fbf41cbddc61769fbc502c4443"
+    },
+    {
+      "path": "14-public-upload-page.html",
+      "sha256": "d3453cf7bc8a9c245a6beedc868a7d201ef12638892d7a15df31ae15aaaeeeb1"
+    },
+    {
+      "path": "14-wrong-code.json",
+      "sha256": "ed9df4d837a73ab464a7b7c39992ccf0ea84c9b2fa76d37c3d2e9f8be18f7345"
+    },
+    {
+      "path": "15-after-upload-copy.json",
+      "sha256": "fa72eeb1016196d614fe37eb85bfad3bafe2c3508061c3e2d950606bc8f2d4e5"
+    },
+    {
+      "path": "15-before-formal-stop-ready.json",
+      "sha256": "70b76cbb1f4f96f14e8fdf44e0ca72d7140e13e8391724fd7d3804979d102eb9"
+    },
+    {
+      "path": "15-first-import-observation.json",
+      "sha256": "120ed2fc0f0dc253821b45432f60416e84f58e356bebdad69a2c101919daa62b"
+    },
+    {
+      "path": "15-original-upload-response.json",
+      "sha256": "16d3d748c277c77af8f9d55eee04bfd3561cd7abbe474c2cb94e45af511d150b"
+    },
+    {
+      "path": "16-close-dialog-header.json",
+      "sha256": "276884fad9f7bb8d75eaa57e25ecb0a33861deeb4b58fd00afb5f7e2deaed126"
+    },
+    {
+      "path": "16-formal-stop-after-upload-input.json",
+      "sha256": "ff54cf5de32b5a0028c091c5d9b4c11f95e73d49956a06db19211c9f66a10395"
+    },
+    {
+      "path": "16-receiver-stopped-ready.json",
+      "sha256": "9c934dc5a075c86a2b4f480f1bbdba12607d35df4a7013df7314393482ab7487"
+    },
+    {
+      "path": "16-transfer-page-after-upload-nodes.json",
+      "sha256": "0eb585a00f32a84d2cbfea2c61fe18fbad480d5960f9e14bca6007d854b7dd71"
+    },
+    {
+      "path": "16-transfer-page-after-upload.json",
+      "sha256": "485934ca1a027c736365970ba0b1bef55d4b2a8b9ef23ad520d5b63fea7dfb42"
+    },
+    {
+      "path": "17-import-qualified.json",
+      "sha256": "3fc752068ff0fb1be2e1e62986f83fd258ff48bce2e146d93b949d3bf35db636"
+    },
+    {
+      "path": "17-library-card-nodes.json",
+      "sha256": "ea1e730509ee8532cfac3039f1b91a9692043253cf22b836a1c893d692d2d5a5"
+    },
+    {
+      "path": "17-library-card.json",
+      "sha256": "03982c983c1e8373d3ca529edd8c2af1ee9e151cd6f2adf4c0c202e8ec1c092d"
+    },
+    {
+      "path": "17-library-navigation-ready.json",
+      "sha256": "9981a39294b128af95ecc0ea321c66cd2638f541c8133997bac98e0ef970dc6a"
+    },
+    {
+      "path": "17-return-library-input.json",
+      "sha256": "74aee59a497a13fa0a1f36493c651b9c66a84d62bd26c339053ee9b4ba03ea33"
+    },
+    {
+      "path": "18-actual-text-0-nodes.json",
+      "sha256": "2280638d2b7771b02b8929b137cf881db1f8e61173ca9eb9cd4206b8e4f92ba2"
+    },
+    {
+      "path": "18-actual-text-0.json",
+      "sha256": "bf05b5a167a71bdc7b7fd93651dbfa0e5c9f8e482e31d5b18e9e005a0c221a6b"
+    },
+    {
+      "path": "18-open-imported-card-input.json",
+      "sha256": "245a5ce77181cbe94859ac107adf3d11fcf7717eaa6648bea9a0649f87148b73"
+    },
+    {
+      "path": "18-original-text-no-alert.json",
+      "sha256": "ad2d863898585cfb446085cdfb995d6105ea6b9918f6268014adb55547655b7d"
+    },
+    {
+      "path": "18-original-text-original.png",
+      "sha256": "0af593f9761e1ef9221eb015e6afee34a32556807dcf733af83f64614fe1119b"
+    },
+    {
+      "path": "18-original-text-preview.jpg",
+      "sha256": "d59dfc22b3eb9a41ad4b1a85d1bb08671e2d4eb9068b90af5098f34250bfb4aa"
+    },
+    {
+      "path": "18-original-text-preview.png",
+      "sha256": "b2da5470204db403e8f64b18ee901f2227b06d042ace8c9b7bd3f1e85bb30600"
+    },
+    {
+      "path": "18-text-native-proof.json",
+      "sha256": "f86a1f5809f5059df4add75186b18ac246bb777eefff95e915b01473da1ac07c"
+    },
+    {
+      "path": "19-before-cold-copy.json",
+      "sha256": "63503400c247d14b4585de51f89582a629269dc1e867b8272b47b4349716a578"
+    },
+    {
+      "path": "19-controls-qualified-ready.json",
+      "sha256": "5c1c36371165cf9733e409105179dd8b7cff9b9e385fcd01ed72194a5e9d4966"
+    },
+    {
+      "path": "19-formal-close-text-input.json",
+      "sha256": "ce5323606358b243d79937bd6fcec64b815d06442642cc6da7cfb91a61359a62"
+    },
+    {
+      "path": "19-library-ready.json",
+      "sha256": "111eb6314391662b348c22e41cd4fcec44b7091e183194d7c2e6d84cbd5a2c31"
+    },
+    {
+      "path": "19-reader-controls-before-nodes.json",
+      "sha256": "8431fd0ea499dff88adb3e10812be40b691f0331c22d16b6527174d871da267b"
+    },
+    {
+      "path": "19-reader-controls-before.json",
+      "sha256": "8c32f7a754fc601953959ab24ca16ae5d14d57a1d47bbd450bd6b012b392e821"
+    },
+    {
+      "path": "19-reader-controls-controls-0-nodes.json",
+      "sha256": "8431fd0ea499dff88adb3e10812be40b691f0331c22d16b6527174d871da267b"
+    },
+    {
+      "path": "19-reader-controls-controls-0.json",
+      "sha256": "8c32f7a754fc601953959ab24ca16ae5d14d57a1d47bbd450bd6b012b392e821"
+    },
+    {
+      "path": "19-reader-controls-controls-1-nodes.json",
+      "sha256": "e04e2c116e929166cc4706c5bfdf2af0d56f59011e7a3bae5d74b2db9c91915f"
+    },
+    {
+      "path": "19-reader-controls-controls-1.json",
+      "sha256": "ec7a241673d05fba427a90e41f0630404bc19185dbeb20bbc70a252a0761d3eb"
+    },
+    {
+      "path": "19-reader-controls-no-alert.json",
+      "sha256": "ad2d863898585cfb446085cdfb995d6105ea6b9918f6268014adb55547655b7d"
+    },
+    {
+      "path": "19-reader-controls-show-controls.json",
+      "sha256": "436bdaa1ea2d72f96445933e8aaa9e4f941583f7aad6f13e7a2628f2ffde573b"
+    },
+    {
+      "path": "20-after-cold-copy.json",
+      "sha256": "39015291053e1178810dc9ee45e386825ccd2eddad38c3d09de7e3003f4507ac"
+    },
+    {
+      "path": "20-cold-exact.json",
+      "sha256": "9e77bbe6697b5dd670a09b07a05abd050c0d4d82d1086aada1d10aa04aa72257"
+    },
+    {
+      "path": "20-cold-library-cards-nodes.json",
+      "sha256": "b460f78df2ce4b35fb56e5e45b5a6e0e6ff43c6297022c39d0ea2c529afae88f"
+    },
+    {
+      "path": "20-cold-library-cards.json",
+      "sha256": "67ee08474e9eaec0a980a7e55ad328c60fdc6ea5e1cd8e0b28a5e581c57f4b95"
+    },
+    {
+      "path": "20-cold-library-ready.json",
+      "sha256": "5c8a8bc40c08c09483da653ef792d9c94c1d62d4d130b631204babb42fd7d1bf"
+    },
+    {
+      "path": "21-cold-formal-resume-input.json",
+      "sha256": "99b27ec3f28b283a2c6fef8bf0b73fea6f861a7c4eea1df8bb9676da0453e9b6"
+    },
+    {
+      "path": "21-cold-formal-resume-result.json",
+      "sha256": "f941b2824990b8093b14db4d6dd5041c17381474dbe57b2d818983cb6132914f"
+    },
+    {
+      "path": "21-cold-native-close-input.json",
+      "sha256": "60a87685ca0419f809695e31f3a6df7f8d061eebb38bb61d8493d8cb46b6da25"
+    },
+    {
+      "path": "21-cold-original-text-no-alert.json",
+      "sha256": "ad2d863898585cfb446085cdfb995d6105ea6b9918f6268014adb55547655b7d"
+    },
+    {
+      "path": "21-cold-original-text-original.png",
+      "sha256": "d22c211a2e6d6d514f057f4bee8adb26564ca6260c8f3a9652aec1e43fdb9480"
+    },
+    {
+      "path": "21-cold-reader-controls-before-nodes.json",
+      "sha256": "e445f087d195b03dd464c616a27bb15688e0bfae706efad9844bdc88b262358a"
+    },
+    {
+      "path": "21-cold-reader-controls-before.json",
+      "sha256": "68cbe21a457f5f9f8c2b8d7c47d4ab7a5c565077546f8bbbb564c03d68d9bf00"
+    },
+    {
+      "path": "21-cold-reader-controls-controls-0-nodes.json",
+      "sha256": "e445f087d195b03dd464c616a27bb15688e0bfae706efad9844bdc88b262358a"
+    },
+    {
+      "path": "21-cold-reader-controls-controls-0.json",
+      "sha256": "68cbe21a457f5f9f8c2b8d7c47d4ab7a5c565077546f8bbbb564c03d68d9bf00"
+    },
+    {
+      "path": "21-cold-reader-controls-controls-1-nodes.json",
+      "sha256": "8d9e9f6f93ff4fc2a8efe3d428eb829ebe2495948e7559c3e59e72b505071afa"
+    },
+    {
+      "path": "21-cold-reader-controls-controls-1.json",
+      "sha256": "f6f34d5ebc4411c415a2729bc3b0911c2cb636dc211b75e2eb6d4542bcc89bd3"
+    },
+    {
+      "path": "21-cold-reader-controls-no-alert.json",
+      "sha256": "ad2d863898585cfb446085cdfb995d6105ea6b9918f6268014adb55547655b7d"
+    },
+    {
+      "path": "21-cold-reader-controls-show-controls.json",
+      "sha256": "436bdaa1ea2d72f96445933e8aaa9e4f941583f7aad6f13e7a2628f2ffde573b"
+    },
+    {
+      "path": "21-cold-return-library-ready.json",
+      "sha256": "a8dbbc1924721424fc3ae73b79284de1bf7382df47807a5da7ad53caa7228eb0"
+    },
+    {
+      "path": "21-cold-text-0-nodes.json",
+      "sha256": "fb572a75d3f50904c8ae3784c5f07f14b7fada2c200f8294ba34c52cfe2d4b86"
+    },
+    {
+      "path": "21-cold-text-0.json",
+      "sha256": "6090b6ef42f74fe3faecc25802d6b203563125d52ac91e217a159b990de34301"
+    },
+    {
+      "path": "22-all-ready-ready.json",
+      "sha256": "03b8af8794ed9fff9bfceb22676c1a6c13251a1a680fdcf7f8f16885a86b3049"
+    },
+    {
+      "path": "22-enter-owned-book-selection-input.json",
+      "sha256": "a13283065fa3f43a83f61fa07464c0e33f38bd21187dfb88b8b0d5d6f77016e4"
+    },
+    {
+      "path": "22-select-unique-test-book-input.json",
+      "sha256": "4480c4eaea024bc0dea1c12218a6d3db1519eb0a720e84ef908bb38161713fcb"
+    },
+    {
+      "path": "22-selection-controls-nodes.json",
+      "sha256": "f2dd23db436e5f95f3a2827b857b1ac983392e641ecb17a1e6578e121842ecdb"
+    },
+    {
+      "path": "22-selection-controls.json",
+      "sha256": "a6ac7ac66c5084186389c28b305d5e3715d878167f6d99de9aa83832962e1c26"
+    },
+    {
+      "path": "23-cleaned-library-copy.json",
+      "sha256": "ff32b766c4c72188fafef70a9d1a4ee35f451caa740efc4742fac68c25a40fe8"
+    },
+    {
+      "path": "23-confirm-exactly-one-ready.json",
+      "sha256": "7c298d88fdf4677495bf283a5b3b012cc6d33d79101935db486ebe7df0ba04a2"
+    },
+    {
+      "path": "23-formal-delete-input.json",
+      "sha256": "1809979966deb6528c3a03979b570e4dacf560c03ae41bbf7ae071ea53d9ebb3"
+    },
+    {
+      "path": "23-formal-delete-result.json",
+      "sha256": "4b170851c5dc61f5e5bcedb58ad2e0217d5b7112bb7e994c7af34118e5833a94"
+    },
+    {
+      "path": "23-library-empty-ready.json",
+      "sha256": "29b8bf6b288bf7941fe991fa517e1986a79dbaa818615eb9ae84b6c106b0b8ae"
+    },
+    {
+      "path": "23-remove-owned-book-input.json",
+      "sha256": "79e973887c3c08f99fafaf5056acd52289d55d4e4ec49290772a500d51d848a1"
+    },
+    {
+      "path": "24-delete-session.json",
+      "sha256": "ec681a288ce6edc9c0101541a05aeee3570687acf1fb9ca4b1da42ed15067710"
+    },
+    {
+      "path": "24-original-driver-settings-restored.json",
+      "sha256": "61f9c0acf4afa8c9cc4c7e34ca6f888297642f7b546a74bed28763bcdb95f8a5"
+    },
+    {
+      "path": "24-stop-own-driver.json",
+      "sha256": "f7ec16e7b73c938d8b3368e0ad9f9ddf268f8f351dd4cafa8d202d22ac908be9"
+    },
+    {
+      "path": "25-uninstall-own-driver.json",
+      "sha256": "abc534c918405f4c38b76c26690ced62bdddf78f7f2c06a3b7f5a04000df11bb"
+    },
+    {
+      "path": "25-uninstall-own-main.json",
+      "sha256": "8bfa145aa69801895399c9a851d6450db052c1c2bad5de3a7f73d3cfd00922f1"
+    },
+    {
+      "path": "26-apps-after.json",
+      "sha256": "b2c529c7e57ce78554238677dd3e8dadb470a48081da175039479db0cf8c07a4"
+    },
+    {
+      "path": "26-cleanup-result.json",
+      "sha256": "5e9a2ecf384d624d325c4f77513ca1f6e51ee6dc39a69ff13db36cc4189aff93"
+    },
+    {
+      "path": "27-final-cleanup-audit.json",
+      "sha256": "517d006d02ee3c50a8ddb3312ceccf39f92dfc0b52f837a3a899b45c7c3ae9dc"
+    },
+    {
+      "path": "cleanup-ui-current-lan.py",
+      "sha256": "2bf32a8901dd218e8e0a1bd7c5cbf396c8693b17857f6b5daadad0a95b85ebe6"
+    },
+    {
+      "path": "cold-recovery-current-lan.py",
+      "sha256": "5fd051231f62b4f9e5709b0b999738ae453e917503e6b2c69ee5b393fa5d862d"
+    },
+    {
+      "path": "continue-prepare.py",
+      "sha256": "85b34d36d6daf885a6434c1c5802ae922328adfaefc7ab1c0805891d38ea118f"
+    },
+    {
+      "path": "current-alert-guard.json",
+      "sha256": "ad2d863898585cfb446085cdfb995d6105ea6b9918f6268014adb55547655b7d"
+    },
+    {
+      "path": "direct-lan-contract.py",
+      "sha256": "2650d2774b90bf8769f9a3af078e02476833e4c16a4396c33c10453cdb2a7c47"
+    },
+    {
+      "path": "driver-exit.json",
+      "sha256": "c88a7bd8b02078a325fe4c8d743c8a99224c5233024f1e20c33997988b254d91"
+    },
+    {
+      "path": "driver-process.json",
+      "sha256": "18859e374c93046d1fd06ebd559287cb26dcb7e2cfc22c71a64bc45d1d218fa5"
+    },
+    {
+      "path": "driver.log",
+      "sha256": "3c42a3fb6fb3847af7e0d4cbff03e3e3bf21f129a7641c3ca5b386f4c1c10e04"
+    },
+    {
+      "path": "finish-current-lan-cleanup.py",
+      "sha256": "b0575e48008eff7da94b4cc835cf53ca067dc1e951b7cd5850bc697d684f8c3a"
+    },
+    {
+      "path": "install-current-lan.py",
+      "sha256": "7f0c30d7c21eb1d02ea2995dd89857e0b87239ff162e565788ab2c500841c318"
+    },
+    {
+      "path": "lan_context-initial-mask-rejected.py",
+      "sha256": "fcef51ae93ce43ee3e145bda281362e56d34208c1d85160783bc88e8591484c0"
+    },
+    {
+      "path": "lan_context-tuple-mask-initial-rejected.py",
+      "sha256": "0bb4559d7b7f3e0f650c85b37aece6ad770e35ae90ff44e9a7302bf3d8a6b4ce"
+    },
+    {
+      "path": "lan_context.py",
+      "sha256": "e37badb1fbd57a8b52b487bb58aa2e3b01d69cf1de9d268b103abc5c6d4ccab6"
+    },
+    {
+      "path": "lock-check-continuation-1.json",
+      "sha256": "6580e75e18a754c0c43975d8ed1d94cd995389c7246adc0b4258c3f011d2879f"
+    },
+    {
+      "path": "lock-check-continuation-2.json",
+      "sha256": "ed26b5f2f5f21f4fbd16bb9b7faa12ea0102c33d05254aeaddffcddbfbf0c094"
+    },
+    {
+      "path": "lock-check-continuation-3.json",
+      "sha256": "234831322022f5fdf46a5387c28663d49eff5cec7ba0901a04cfa4395d847821"
+    },
+    {
+      "path": "lock-check-resumed-run-2.json",
+      "sha256": "0c5f04976f03bdefe246fad4487e61580cdf625f9455758fc2bea6d0d268853b"
+    },
+    {
+      "path": "native.py",
+      "sha256": "04b26b99f1551fa7b7651456fb544f6a8c1b72e6cf561682ed81335f34095c67"
+    },
+    {
+      "path": "original-upload-payload.txt",
+      "sha256": "ab0f7f4e251bfc1066ee5240d99df283be4aabb4d58c59483b6a40182e51caa1"
+    },
+    {
+      "path": "rotate-before-http.py",
+      "sha256": "e629b5729b5e2acfe7ff843464c90a38bf64a911efbb7209881fc8709ec5ef07"
+    },
+    {
+      "path": "session.json",
+      "sha256": "c3f72e8037c4ab0d928c922dfaa0a925dd5f25dd4848c41bc9efeda5d72be9a9"
+    },
+    {
+      "path": "start-current-lan.py",
+      "sha256": "568804aabea78f216815b2a00b07f23cf3bbe8f3c147920f287f80ea5c668340"
+    },
+    {
+      "path": "start-driver.py",
+      "sha256": "d8ea7192400cf4773e5d6f815657e14aaced76f8efeb7ecda9fcc4058418cb35"
+    },
+    {
+      "path": "state.py",
+      "sha256": "413dfe17f8562886c0f68d93fae32fd9fe9203ffb574a56e0edd1c2cd32b174e"
+    },
+    {
+      "path": "ui.py",
+      "sha256": "0dd132b4187448ecb50b87f587ee8ff9d609a457365f1c3f36d1ea3463425c29"
+    },
+    {
+      "path": "upload-original-text.py",
+      "sha256": "a86f09ec4ff4a657cf0528204662735096eb423a8bc05d1410f885ecfcdc25b9"
+    },
+    {
+      "path": "usb-process.json",
+      "sha256": "559b86bf7b031517a32e8ea8fcbf68f10c07fd3428356ed245f4750289e4e820"
+    },
+    {
+      "path": "usb.py",
+      "sha256": "55e6f20518dba699b095bb15080d8a4a933c3d51d862c5a0ed621f50ea7f49de"
+    },
+    {
+      "path": "verify-import-and-open.py",
+      "sha256": "c580972fd981678c885f1edbe6629e60a183f6ec277921bfb1a26abeaf735783"
+    },
+    {
+      "path": "wait-driver-and-session.py",
+      "sha256": "431b6f3bc53bb376e972d66d3dfa13cb7e894e9e62b29c86b2dc6ea102ae99fd"
+    },
+    {
+      "path": "wda.py",
+      "sha256": "40f57f4d29c2508def12365378f65a3bdfad85072f4395337a8dcd068f0b9fa7"
+    },
+    {
+      "path": "write-preparation-report.py",
+      "sha256": "9823f7477968b42047191925515a25b75fd375ab65a74d20c2ac29c07a13792a"
+    }
+  ]
+}

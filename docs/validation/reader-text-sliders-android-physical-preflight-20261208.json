@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-08",
+  "status": "patched_SDK_formal_main_exclusive_android_slider_artifact_and_native_tools_prepared_not_installed_device_locked",
+  "notRuntimeAcceptance": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-text-sliders-android-physical-20261208",
+  "scope": "针对原C两端排版偏好中的Android真机八滑块缺口准备，不重复已通过字体、FB2搜索/笔记或PDF输入。",
+  "prepared": {
+    "package": "com.github.vonhezhou.fbooks.textSliders20261208",
+    "APKBytes": 133353121,
+    "APK_SHA256": "7b4acc9589f43479602eac6d7d96578e2400e6f8e3e2de03e32755583bb96ace",
+    "signatureVerified": true,
+    "arm64Only": true,
+    "isolatedDisplayLabelVerified": true,
+    "formalMain": true,
+    "providerOverrides": false,
+    "productInputsExact": 1362,
+    "androidHostInputCount": 24,
+    "onlyAndroidHostDifferences": [
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/build.gradle.kts"
+    ],
+    "nativeMainActivityExact": true,
+    "actualPatchedFrameworkAndMainDepRecords": [
+      ".dart_tool/flutter_build/a998d2cb4638c59a802e3a603a1f4b42/kernel_snapshot_program.d"
+    ],
+    "notInstalled": true,
+    "runtimeNotVerified": true,
+    "gradleSeconds": 36.7
+  },
+  "toolchain": {
+    "packageConfigFlutterRoot": "file:///Users/von/Codes/private/fbooks/.toolchains/flutter/3.47.9-b304cf18b686/packages/flutter",
+    "lockSHA256": "82080e0fca5abdaf115bf101513b72ab56a494b979a7501654f1e5c1c0e42879",
+    "rootLockExact": true,
+    "upstreamPatchedSemanticsSHA256": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a"
+  },
+  "fixture": {
+    "file": "Text Sliders Physical 1208.txt",
+    "bytes": 2407,
+    "sha256": "d3b1912e71737c5a91e8182acb01e17464dd45cb16b2ee1718eca10205995936"
+  },
+  "nativeTools": {
+    "jarSHA256": "88c65d20ba834537d86ece5adc7d4486382cbc7e1163e48fc815e7e5355bcbb9",
+    "sourceSHA256": {
+      "OwnCoordinate.java": "7706e2336892df5ab8c42b4ac7ef92f37f8c7bf402c3f295910c540cd74043fd",
+      "NativeDump.java": "594916e8ea79f23c7605be5b5663984c83c7feeed771f8d4f6fe2d251826d927"
+    },
+    "exactOwnPackageGuard": true,
+    "displayAndCoordinateBoundsGuard": true,
+    "notPushedOrExecutedOnDevice": true
+  },
+  "device": {
+    "serial": "c7a3d160",
+    "policyFields": {
+      "showing": [
+        "true"
+      ],
+      "mIsShowing": [
+        "true"
+      ],
+      "mInputRestricted": [
+        "true"
+      ],
+      "screenState": [
+        "SCREEN_STATE_OFF"
+      ]
+    },
+    "exclusivePackageAbsent": true,
+    "pmPathExitCode": 1,
+    "noInstallPushInputOrSettingWrites": true
+  },
+  "protocol": {
+    "scope": "Android真机八项文字排版滑块；不关闭C整项。",
+    "package": "com.github.vonhezhou.fbooks.textSliders20261208",
+    "preconditions": [
+      "当前secure keyguard未锁且设备可用；原USB安装授权沿用",
+      "同SHA APK/JAR与源码、SDK及锁合格",
+      "包名仍缺席；已存在时只读核身份，不覆盖未知包",
+      "记录原亮屏/实际供电类别、旋转、显示和包UID；临时设置核生效后结束还原"
+    ],
+    "formalFlow": [
+      "OEM选择器只导入原创TXT，正文/托管SHA核对",
+      "原生设置开启仅为本书设置",
+      "字号、行高、段距、首行缩进、字距、上/下/左右页边距分别按实际SeekBar/安全区求坐标；核真实回执、实际值与偏好，不以请求值冒充实际值",
+      "规范章节/revision/start/end保持；legacy排版提示允许按实际记录，不误判锚点改写",
+      "正式回库后新PID12表/偏好/托管精确，正式续读/8值恢复",
+      "关闭覆盖核全局键未写与覆盖键清空；首次旧值留证，只读稳定核对，不重拨开关",
+      "正式删除唯一TXT、默认空库/托管空；清自有包/量具并还原设置"
+    ],
+    "failurePolicy": [
+      "前台、就绪、视口、系统警告守卫失败停止，保留原生/日志/OS",
+      "不重复拖动、扩大截止或重试转绿",
+      "动作已生效后断言失败时，只读后置并接续未发步骤"
+    ],
+    "validationPlan": {
+      "mockUnit": "无产品变更，不新增镜像测试，复用5522及7工具链基线",
+      "preparedNow": "正式main arm64构建、签名/包名/架构、1362核心与24宿主边界、实际补丁编译依赖及专属guard原生量具编译",
+      "realNative": "等待解锁后正式单样本UI契约，不扩大逐格式完整矩阵",
+      "notVerifiedNow": "安装、拖动、视觉、冷恢复均未执行，真平板/外设/C余项保持"
+    },
+    "installed": false,
+    "deviceInputSent": false
+  },
+  "warnings": {
+    "buildPassedDespiteWarnings": true,
+    "classes": [
+      "Gradle/native-platform未来native-access限制",
+      "已有插件使用KGP的未来兼容警告",
+      "SDK XML schema版本3/4提示"
+    ],
+    "dependencyVersionsChanged": false,
+    "sourceOfTruth": "04-build.log"
+  },
+  "baselineReuse": {
+    "report": "docs/validation/reader-assistance-formal-upstream-ios-physical-20261208.json",
+    "flutterAnalyzePassed": true,
+    "flutterTestsPassed": 5522,
+    "toolchainBoundaryTestsPassed": 7,
+    "reason": "无产品/Dart代码改动；APK仅临时包名与显示名隔离，原生量具仅独占包guard/路径变化，编译成功不代替实际输入。"
+  },
+  "preservedMeasurementFailure": {
+    "case": "含中文的stdin协议写入未声明编码，在执行前SyntaxError",
+    "classification": "量具脚本解析",
+    "effect": "无文件或设备动作；改为显式UTF-8文件并内存compile后首次有效写入。"
+  },
+  "limits": [
+    "新包确认缺席，未安装、未启动、未推送夹具/JAR、未改系统设置、未发输入",
+    "拖动数值、视觉、安全区、冷恢复与清理流程均待设备解锁后执行",
+    "原一次解锁请求待答；USB安装许可继续沿用，不重复确认",
+    "原comicEdge20261207专属包准备保留，本包不覆盖它或现存其他独立包"
+  ],
+  "documentationAndSkillReview": "补清单/路线图/审计的具体缺口和安装前材料；不新增技能。",
+  "evidence": [
+    {
+      "path": "01-preparation.json",
+      "sha256": "b194e7f054390f7474a7640bc20e9a8d473676564d7ba161b499a432ca0e998a"
+    },
+    {
+      "path": "02-pub-locked.log",
+      "sha256": "fe5f16ac2cd5b451cb6e26076d160f262c985aadd5bd88e6064f38f23c234639"
+    },
+    {
+      "path": "03-sdk-lock-qualification.json",
+      "sha256": "d68cd1c4a966759a2f13642ceb7e9d2b3b9537de1c9991d732eaf1b8f9cdc6b8"
+    },
+    {
+      "path": "04-build.log",
+      "sha256": "cd2428522905eac03ea64df3582ae6f084574000ab9e4e37a07dce0794d6cc5c"
+    },
+    {
+      "path": "05-native-build.log",
+      "sha256": "5cbf94a585784f00ef31c1d10db44f2b4f94a0c5d9b018ac6189a3a3c0b2f7d0"
+    },
+    {
+      "path": "05-native-artifact.json",
+      "sha256": "fdb55e19138be268f4a90627fff3e323c5e473224ca32a5f5420da293a246b10"
+    },
+    {
+      "path": "06-signature.txt",
+      "sha256": "b23b6914fc1c3f05bfde8e02c885ce2b62c6bfeef0fe8903af549ade1b35b25e"
+    },
+    {
+      "path": "06-badging.txt",
+      "sha256": "9165fb3d6c5a393e42e975953306779bbf6eb81735ebcd22342b13ad2f045f24"
+    },
+    {
+      "path": "06-qualified-artifact.json",
+      "sha256": "1562eeca2b9d91ca7f07ccf2d6670957026d8a3ea6be48bef174b119f1016d58"
+    },
+    {
+      "path": "07-device-preconditions.json",
+      "sha256": "936bd319ef43dd670d1f2d54431d3589191f30c857a582ab5a7fe7b60a45008a"
+    },
+    {
+      "path": "08-protocol.json",
+      "sha256": "ae580338af5b24961f32e06ae2e56c0848624b2db5b326ef7646e482df922907"
+    },
+    {
+      "path": "source-inputs.json",
+      "sha256": "1e5479e67a75f64750e5e80a8829491daa0b6e6a60a6ffee0269cd1480605ab3"
+    },
+    {
+      "path": "android-host-inputs.json",
+      "sha256": "eef6289f7697f8887a7aad1d6bf07a048d7dc54e09b4539d166fd2db11bcbf30"
+    },
+    {
+      "path": "config.json",
+      "sha256": "82b0cb9f5f83a297a905a8982ed23abfdaca97aaea152c7822f00630f85935f7"
+    },
+    {
+      "path": "native.py",
+      "sha256": "de4f51918466fa1e56c82b023f0ef6c6e715eeb467f329689fbb712d57362652"
+    },
+    {
+      "path": "pointer.py",
+      "sha256": "aeeac3ae77305864d35a4fc9efcc224a678941fab8acc47ab119ce8ddc0b508e"
+    },
+    {
+      "path": "build-native.py",
+      "sha256": "57174635e6ef17f40a614127823eaf1659247ff8f6f72abd4ab18ce1c212d58b"
+    },
+    {
+      "path": "qualify.py",
+      "sha256": "49955a35f7c9b9ce64a6293b498665cec30424a1b17796dab5b9a7bbc62271e7"
+    },
+    {
+      "path": "write-protocol.py",
+      "sha256": "f66510617a78db88ae0fd58cbb269948bad58432de3bb6d54214a54cc44ea353"
+    },
+    {
+      "path": "native-tools/OwnCoordinate.java",
+      "sha256": "7706e2336892df5ab8c42b4ac7ef92f37f8c7bf402c3f295910c540cd74043fd"
+    },
+    {
+      "path": "native-tools/NativeDump.java",
+      "sha256": "594916e8ea79f23c7605be5b5663984c83c7feeed771f8d4f6fe2d251826d927"
+    },
+    {
+      "path": "native-tools/native-tools.jar",
+      "sha256": "88c65d20ba834537d86ece5adc7d4486382cbc7e1163e48fc815e7e5355bcbb9"
+    },
+    {
+      "path": "qualified-text-sliders-debug.apk",
+      "sha256": "7b4acc9589f43479602eac6d7d96578e2400e6f8e3e2de03e32755583bb96ace"
+    }
+  ]
+}

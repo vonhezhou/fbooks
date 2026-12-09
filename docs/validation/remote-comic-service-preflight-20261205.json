@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-05",
+  "status": "original_entry_unavailable_direct_same_service_verified_candidate_source_failure",
+  "scope": "不使用设备的公开服务前置检查，保持既有授权边界。",
+  "firstMetadataRequest": {
+    "method": "GET",
+    "relativePath": "sources/metadata",
+    "timeoutSeconds": 15,
+    "endpointRedacted": true,
+    "status": 502,
+    "elapsedMs": 582,
+    "bodyBytes": 0,
+    "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "HTTPResponseReceived": true
+  },
+  "transportQualification": {
+    "endpointKind": "hostname",
+    "systemHTTPProxyConfigured": true,
+    "proxyBypassForHost": false,
+    "directTCPBudgetSeconds": 3,
+    "directTCPConnected": false,
+    "exceptionClass": "gaierror",
+    "elapsedMs": 2
+  },
+  "detailsOrImagesRequested": {
+    "initialEntry": false,
+    "qualifiedDirectDetails": true,
+    "images": false
+  },
+  "sourceOrPluginOrTaskWritten": false,
+  "internalContainerFilesRead": false,
+  "deviceUsedOrQueried": false,
+  "diagnosis": "原入口经代理502且本机DNS解析失败，不代表服务本体宕机。只读管理面显示既有容器healthy；实际发布端口直连metadata200、源核心精确。该候选详情仍500/PLUGIN_SOURCE_ERROR、req-hab/5633ms，无章节，不据一候选泛化全部来源。",
+  "nextAction": "远程跨章继续等待该来源可用样本/外部变化；不得反复重试该候选、擅自改共享源/插件或读取容器内部。其他不依赖该来源的已授权事项继续。",
+  "productChanges": false,
+  "newTestsRun": false,
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-comic-service-preflight-20261205/01-metadata-before.json",
+      "sha256": "6e573045f4e82f17eecba352d3a7ece9dadd7d20f95706c2522e4370b985bdd2"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-service-preflight-20261205/04-result.json",
+      "sha256": "f7986b1b39e7776e83860cf773b666d1288d2910f6c84918454b727f964485ea"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-service-preflight-20261205/05-transport-qualification.json",
+      "sha256": "bcee584440fbb503b343c54450b642bcf2af364136a3034dbfddd5227184d2f2"
+    },
+    {
+      "path": "/private/tmp/fbooks-comic-service-preflight-20261205/check.py",
+      "sha256": "416a8d394ebf32822a3eaef06c5462aedc9f4a8661fa0b21fe6fa7112da73676"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-host-status-20261205/01-status-summary.json",
+      "sha256": "725de3b12a837af13672610bcf57ce6fcee0ce74d60836b6b39015c8b48d7d05"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-host-status-20261205/02-direct-service-metadata.json",
+      "sha256": "d08289fe843551de3f0f9d7a48905539667582481b7ee11087b8a3ed6aed2023"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-host-status-20261205/03-direct-candidate-details.json",
+      "sha256": "80d4829adb9c86d6bcb29bbef2d64fd9f39be4630a5d240e9539d381d03f7702"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-host-status-20261205/04-direct-metadata-after.json",
+      "sha256": "06f5a4dee3815de21e1c8e995b98bb7296c1954252c92bb29f06cae001fbb863"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-host-status-20261205/05-direct-result.json",
+      "sha256": "6569a2bfb5a7f76e89fdc39bb979eb4bc3b8bd91266abce9ea9a0b533c0953a6"
+    },
+    {
+      "path": "/private/tmp/fbooks-mansou-host-status-20261205/direct_details.py",
+      "sha256": "7a5dafe96029a21321a2c25c820c86a6a3b0fde82485260947897690420ce257"
+    }
+  ],
+  "initialStatus": "metadata_entry_unavailable_details_not_executed",
+  "initialDetailsOrImagesRequested": false,
+  "followup": {
+    "hostReadOnlyStatus": {
+      "sshExitCode": 0,
+      "readOnlyContainerManagerStatus": true,
+      "containerFilesOrLogsRead": false,
+      "configurationOrServiceChanged": false,
+      "deviceUsedOrQueried": false,
+      "results": [
+        {
+          "name": "venera_web-mansou-1",
+          "status": "Up 7 days (healthy)",
+          "publishedPortMappingsCount": 1
+        }
+      ]
+    },
+    "directMetadata": {
+      "method": "GET",
+      "relativePath": "sources/metadata",
+      "qualification": "read-only actual published port of the healthy existing test container",
+      "proxyUsed": false,
+      "timeoutSeconds": 5,
+      "endpointRedacted": true,
+      "status": 200,
+      "sourceCount": 3,
+      "coreSHA256": "7cf56811b084161f4063b853546043554f1b69537e02059f2703937cf20ebb98",
+      "matchesPriorServiceSourceCore": true,
+      "elapsedMs": 9
+    },
+    "directDetails": {
+      "candidateID": "jiqimao",
+      "details": {
+        "method": "GET",
+        "relativePath": "comics/copy_manga/jiqimao",
+        "proxyUsed": false,
+        "endpointRedacted": true,
+        "timeoutSeconds": 15,
+        "status": 500,
+        "elapsedMs": 5633,
+        "bodySHA256": "2553d22a1fb07343c38ae0bd467ffa9663d0aaf5f63e8e506b28cd78761282b9",
+        "bodyBytes": 144,
+        "errorCode": "PLUGIN_SOURCE_ERROR",
+        "requestId": "req-hab",
+        "publicErrorMessageWithURLsRedacted": "漫画源执行失败，请稍后重试、更新或更换漫画源。"
+      },
+      "chapterGroupCount": 0,
+      "sourceCorePreserved": true,
+      "configurationOrPluginOrTasksWritten": false,
+      "noDeviceUsed": true,
+      "noOtherCandidateOrImagesRequested": true
+    },
+    "serviceIdentityQualification": "运行中同一Mansou容器的实际已发布端口，直连返回3源，去动态字段核心SHA与此前精确一致。",
+    "noAppSourceReconfigured": true,
+    "noProxyDNSOrServerConfigurationChanged": true,
+    "noServiceRestartOrContainerInternalFileRead": true,
+    "privateDirectEndpointDiscoveryFile": "/private/tmp/fbooks-mansou-host-status-20261205/direct-endpoint-private.json",
+    "rawEndpointCopiedIntoControlledFiles": false
+  },
+  "verificationPlan": {
+    "mock": "无产品修改，不增加无业务规则收益测试或重复5488基线。",
+    "realContract": "只读管理面资格核验、准确同服务metadata200与单一候选详情500，前后源核心精确；不重复所有候选/业务分支。",
+    "excluded": "未使用设备、未加载图片或启动阅读器；不作真实无线或全来源可用性结论。"
+  },
+  "documentationAssessment": "补已授权验收/backlog/roadmap及lessons，原始入口失败保留；现有技能足够，无需新增或修改技能。"
+}

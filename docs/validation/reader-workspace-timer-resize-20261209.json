@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-09",
+  "status": "workspace_outer_layout_hypothesis_not_reproduced_original_failure_unresolved",
+  "resumedGoal": "用户仅恢复active，未提供收尾边界批准；按原范围继续定位，不应用勾选补丁。",
+  "verificationPlan": {
+    "widget": "正式Fbooks主题、Overlay.wrap、SpeechPlaybackHost、ReaderWorkspacePage、ReaderPaneScope/FocusScope及FlowReaderPage展示链；外部内容加载/仓储/时间/播放流用现有夹具。DPR1.5、1920x1200缩到1280x1200，物理安全区top36/bottom42，仅pump首帧，0/50ms首击，按住期间允许重排。",
+    "native": "本轮无新设备操作；与既有Android原生目标中心1154,84逐例断言对应，Widget不冒称新增原生输入。",
+    "notRepeated": "无新产品源码、设备或服务矩阵验证；本轮仅补齐新增工作区回归后的仓库最终完整基线。"
+  },
+  "sourceReview": {
+    "app": "lib/app/fbooks_app.dart: MaterialApp builder固定Overlay与SpeechPlaybackHost，无基于宽度替换Navigator。",
+    "workspace": "lib/features/reader/presentation/reader_workspace_page.dart: 单书Positioned使用书籍ValueKey；宽度变化更新pane MediaQuery，外层FocusScope保持。",
+    "hypothesis": "此前单独FlowReaderPage回归未包括正式窗格MediaQuery重提供/焦点层和全局播放宿主；本轮补齐该展示接线。"
+  },
+  "regression": {
+    "file": "test/features/reader/presentation/reader_workspace_page_test.dart",
+    "newCases": 2,
+    "sourceSHA256": "498e1b02551b8cc3503cace6605a46fc0f4ca15347c362363f66fa6d3c802de0",
+    "pointerTimeDifferencesMs": [
+      0,
+      50
+    ],
+    "physicalButtonCenter": [
+      1154,
+      84
+    ],
+    "compactAfterFirstResizeFrame": true,
+    "dialogOpened": true,
+    "sameStatisticsStateAndSession": true,
+    "contentSessionOpenedOnce": true,
+    "relatedTestsPassed": 32,
+    "analysis": "No issues found"
+  },
+  "fixtureAdjustment": {
+    "problem": "既有工作区夹具未隔离三种播放流，部分用例意外触发真实默认持久化/TTS依赖并输出Drift/Riverpod调试警告。",
+    "change": "默认给speech/audio/mediaOverlay播放流提供空状态；工作区内的分页/焦点/计时核心保持真实。新两例可选接入实际主题与全局播放宿主，既有用例默认布局不变。",
+    "finalRelatedLogNoStorageControllerWarning": true,
+    "notAProductRootCause": "夹具隔离只解决测试I/O边界，不解释原生旧失败。"
+  },
+  "baselineQualification": "新增工作区两例及其夹具隔离之后，当前完整分析和全量5554项已通过；之前5552项为上一快照。",
+  "completion": "用户已确认按当前正常验证收尾，文字项完成；原两条失败未定因记录继续保留。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/workspace-first-timer-tap.log",
+      "SHA256": "5b04ca2fc17c75a21e019c6a30d37d0c3b4c922b5a87e1350cd5c6794d52082c"
+    },
+    {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/workspace-host-first-timer-tap.log",
+      "SHA256": "e6aadc1a0354c35d8463e66ec96bb8499a6ed0956a1df1de18eee1e4b12dada5"
+    },
+    {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/workspace-timer-related.log",
+      "SHA256": "5a45b670ae4ad1c383693dc07f3c2fe3355b775e43c35360ee2ff4b62e0d5ab7"
+    },
+    {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/workspace-timer-isolated-related.log",
+      "SHA256": "23dd7bc26a143158ffab9b2f6a3b2186b7db9a604db8225eb999ee6e31e86897"
+    },
+    {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/workspace-timer-isolated-analysis.log",
+      "SHA256": "5fc26b7472366b15ecc80853676331fa11e2719212359fd8985f56351645aa34"
+    }
+  ],
+  "documentationAndSkillAssessment": "更新授权的验收记录及清单，未改变产品架构，无需新增技能。",
+  "all519FrozenProductInputsRecheckedExact": true,
+  "finalProjectBaseline": {
+    "analysis": "No issues found",
+    "testsPassed": 5554,
+    "analysisLog": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/final-workspace-analysis.log",
+      "SHA256": "3cf0a71c2fee1e23975607b90c6312a767320a3ea1f790f37f411f17f2d7b026"
+    },
+    "testLog": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/final-workspace-tests.log",
+      "SHA256": "cea2848ca5e8a3c72597d00e788cb19e74d7ddf890e454b0f31d37ed18d1c391"
+    },
+    "inputManifest": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/verified-workspace-inputs.json",
+      "files": 1521,
+      "SHA256": "d66b1565f4ecbabcac5b9014475d30b5db918a365e85f126455950e39cdd3a89"
+    },
+    "newRegressionCasesSince5550": 4,
+    "all519ProductInputsStillMatchVerifiedFormalAPK": true
+  },
+  "userAcceptedClosure": {
+    "date": "2026-12-09",
+    "report": "docs/validation/text-input-user-accepted-closure-20261209.json",
+    "originalFailureRootCauseStillUnknown": true
+  }
+}

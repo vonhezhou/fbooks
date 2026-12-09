@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-08",
+  "status": "current_geometry_sdk_formal_android_debug_artifact_offline_qualified_not_installed",
+  "rawEvidenceRoot": "/private/tmp/fbooks-current-android-acceptance-20261208",
+  "notRuntimeAcceptance": true,
+  "verificationPlan": {
+    "offline": "签名/manifest/核心与宿主源码/实际包根及kernel依赖/ZIP完整性/逐库构建输出SHA。",
+    "realContract": "本轮不安装、不输入、不改变设备设置；沿用既有系统安装弹窗配合待答请求。",
+    "notVerified": [
+      "当前SDK Android运行时与原生几何",
+      "真机Wi-Fi蜂窝切换",
+      "性能帧预算；本包为debug，不能用作Profile性能验收"
+    ]
+  },
+  "artifact": {
+    "bundle": "com.github.vonhezhou.fbooks.currentAcceptance20261208",
+    "path": "/private/tmp/fbooks-current-android-acceptance-20261208/Fbooks-current-acceptance-arm64-debug.apk",
+    "SHA256": "d028d44e4e36c469162559d556055e68dc857d0d144fb9b10e09d58aa2a853d3",
+    "bytes": 133352093,
+    "buildSeconds": 106.9,
+    "formalMain": "lib/main.dart",
+    "debug": true,
+    "engineArchitectures": [
+      "arm64-v8a"
+    ],
+    "packagedLibraryArchitectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "pureArm64Package": false,
+    "nativeLibraries": {
+      "lib/arm64-v8a/libVkLayer_khronos_validation.so": {
+        "SHA256": "ae445f7e74d402e3a367adb230b1edd9841899fcb3310166e5cc96a09ad37a3f",
+        "bytes": 15240080,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/arm64-v8a/libdartjni.so": {
+        "SHA256": "a1ca87efe1822b9f6b666cb42ca1c6aab9f37c3a9320a3db2d1920facf15b3f8",
+        "bytes": 97952,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/arm64-v8a/libdatastore_shared_counter.so": {
+        "SHA256": "178f89a2c6c9234ddf980dd4cd1f3616186a46b2b932aafa6707abd04c5fd76a",
+        "bytes": 7784,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/arm64-v8a/libflutter.so": {
+        "SHA256": "5b368215d1ee0dff3ef83f830477185f32d05705663fd028e50e840487617a2f",
+        "bytes": 38846424,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/arm64-v8a/libpdfium.so": {
+        "SHA256": "ef8c440d29e2a0820a65554487d23020bd88756ee2d6aad8f8fb59bab3b2eb14",
+        "bytes": 6386696,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/arm64-v8a/libsqlite3.so": {
+        "SHA256": "39d7e39ce70936ff0efcfe919cebb98b6750903a67e81e66f7d92e974b1f51aa",
+        "bytes": 1526536,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/armeabi-v7a/libdartjni.so": {
+        "SHA256": "bf86b48e0ed784af4621de7663931532aff8aea2612561942dee48dba89b2476",
+        "bytes": 57600,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/armeabi-v7a/libdatastore_shared_counter.so": {
+        "SHA256": "b4a465c02ee3ab581128ce8fedf83b40f6868c73c74b88e98908803229947e6a",
+        "bytes": 5916,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/armeabi-v7a/libsqlite3.so": {
+        "SHA256": "8c98b90c63fcb2fe0fdc42f15761e6cbb80671cd7f76ad8c9a626e7ba3c57a29",
+        "bytes": 1524844,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/x86_64/libdartjni.so": {
+        "SHA256": "bf1d5f56720879b4484c8fd0507f8c1c285c63e2b4ad7c9bfd44f516062cec31",
+        "bytes": 99968,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/x86_64/libdatastore_shared_counter.so": {
+        "SHA256": "ccd1862ef8f854d2322f3ee07adebd107890ded3b7c96b8f3528ac99aab4a4f6",
+        "bytes": 7336,
+        "matchesStrippedBuildOutput": true
+      },
+      "lib/x86_64/libsqlite3.so": {
+        "SHA256": "076ad7e395553c61caa467c953da9276bb6abc8338c322dc892b80a3ef99484d",
+        "bytes": 1550040,
+        "matchesStrippedBuildOutput": true
+      }
+    }
+  },
+  "qualification": {
+    "signatureVerified": true,
+    "sourceInputsExact": 519,
+    "trackedAndroidHostFiles": 25,
+    "onlyIdentityHostChanges": [
+      "android/app/build.gradle.kts",
+      "android/app/src/main/AndroidManifest.xml"
+    ],
+    "MainActivitySourceExact": "358b604b5c1e82f207ff160315ecaab6a9fefa9e65da99cdbab35c98e02a5dc8",
+    "actualCurrentGeometrySDKKernelDeps": [
+      ".dart_tool/flutter_build/1530d2172215d0209de3814eadc9d2c6/kernel_snapshot_program.d"
+    ],
+    "packageConfigAndGradleSDKActuallyCurrent": true,
+    "noSharedUserId": true,
+    "shareAuthorityIndependent": true,
+    "noBusinessBindingOrProviderOverride": true,
+    "ZIPIntegrityPassed": true
+  },
+  "preservedPreparationFailures": [
+    {
+      "classification": "临时工程准备",
+      "detail": "旧隔离工程没有Android目录；label实际大小写与预想不同；Gradle wrapper四项不在tracked宿主列表。均在各自后续步骤前核实接续，未导致设备操作。"
+    },
+    {
+      "classification": "量具断言错误",
+      "detail": "量具误把引擎目标arm64视为包内所有依赖只有arm64；原脚本保留，未重建或重打包。",
+      "diagnosis": "实际libflutter.so仅arm64；dartjni/datastore/sqlite依赖附带armeabi-v7a与x86_64。12库均与stripped构建输出SHA一致，未删除库或重打包。",
+      "initialVerifierRetained": "qualify-initial-rejected.py",
+      "originalBuildRetained": true
+    }
+  ],
+  "pending": "等待既有Android本次系统安装弹窗配合回复；不是重新申请USB安装，不借新包名绕过既有拒绝。",
+  "deviceOperationsThisPreparation": {
+    "install": false,
+    "push": false,
+    "input": false,
+    "networkOrSettingsMutation": false
+  },
+  "baseline": "无本轮产品源码变更，沿用当前5526 Flutter tests、全局分析及14项工具保护回归，不重复全量。",
+  "evidence": [
+    {
+      "path": "01-source-inputs.json",
+      "sha256": "cb411d2f5287e35b037191aa30306dd704a8082157ca604b3d2cd2ef434ee796"
+    },
+    {
+      "path": "02-locked-pub.log",
+      "sha256": "d8db65054ff2ef0f6afaa85213c8605343fdcb580ba7228e04ec184dc2d420dc"
+    },
+    {
+      "path": "03-gradle-wrapper-inputs.json",
+      "sha256": "7508ad5eb04aca12851ad9bed7e65bc7b1769921736f7a0dc1098573b75965f6"
+    },
+    {
+      "path": "04-build-current-apk.log",
+      "sha256": "73418f0f6b0f11f12385688e5be2c7ed3f18442b63f140c893e8379ed58640ff"
+    },
+    {
+      "path": "05-apksigner.log",
+      "sha256": "b23b6914fc1c3f05bfde8e02c885ce2b62c6bfeef0fe8903af549ade1b35b25e"
+    },
+    {
+      "path": "06-built-manifest.xml",
+      "sha256": "742bc4c91e70ef5fe316258961358d5b91887e631067676fc19a8c6bf9d23be0"
+    },
+    {
+      "path": "06-native-library-origins.json",
+      "sha256": "379b67a423e35ee97b84bd8830867a695c28d2684050ae091b629ee824c5170b"
+    },
+    {
+      "path": "07-built-artifact-qualification.json",
+      "sha256": "41e5b3b179b2523d501ce1d3a4a296981fca4978df297645c7c602218af9850b"
+    },
+    {
+      "path": "qualify-initial-rejected.py",
+      "sha256": "159d9b9e887fb87a781f936a4198a87d90c1a0c3ca76e1cfbeb65fa8aa0e05c1"
+    },
+    {
+      "path": "qualify.py",
+      "sha256": "a9cd46bdde606115333b40bae89a2349894b28f826fbd0424df11eea9d2b46e6"
+    }
+  ],
+  "documentationAndSkillReview": "同步产物准备与运行时未验边界；ABI目标与包内依赖分别核对，复用已有工具，无需新增技能。",
+  "laterEmulatorRuntimeFollowup": {
+    "path": "docs/validation/comic-current-sdk-toolbar-android-tablet-emulator-20261208.json",
+    "status": "same_APK_installed_on_dedicated_emulator_scoped_toolbar_and_cold_resume_passed",
+    "physicalInstallStillPending": true,
+    "originalPreparationNoDeviceOperationScopePreserved": true
+  }
+}

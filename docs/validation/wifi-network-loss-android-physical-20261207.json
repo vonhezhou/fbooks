@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-07",
+  "status": "physical_android_real_wifi_loss_recovery_passed_listener_lifecycle_fixed",
+  "scope": "Android 23117RK66C/API36真实wlan0，Mac跨局域网直连，无adb forward。正式main独立包；有效/错码HTTP、部分上传真实无线断开、恢复新开会话/口令轮换/正式导入阅读和清理。AP隔离仍未测。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-wifi-android-physical-20261207",
+  "verificationPlan": {
+    "mockUnit": "只替换HttpServer.bind外部I/O边界，测监听done/error清除地址/口令及旧会话晚到事件不能关新会话；不mock被测领域规则。",
+    "realContract": "旧包复现监听消失而UI仍running；修复包实际断开wlan0后回到开启接收，残片清理；真实无线恢复后新会话有效TXT202/旧码401、队列精确和正式正文。",
+    "notRepeated": "不穷举所有格式/业务失败，不重跑模拟器分支；既有故障由单测覆盖。",
+    "baseline": "异步取消/并发边界变更，23项直接通过后分析和全量5492通过。"
+  },
+  "artifact": {
+    "sha256": "6be2698c6b198a6b58e295215ba1ef1a5a83b33b6d91f5e5838d31d640b1a0e7",
+    "bytes": 133255477,
+    "mode": "Debug arm64 formal main",
+    "observer": false,
+    "installed": true,
+    "installedSha256Verified": "6be2698c6b198a6b58e295215ba1ef1a5a83b33b6d91f5e5838d31d640b1a0e7"
+  },
+  "sourceLineage": {
+    "relativeToLastFixedAPK": "0d5c869f7b275b7f98a12d5706756ee06ec55a0b22904a3ae40d14d9dfc62769",
+    "changedRootInputs": [
+      "lib/data/import/local_wifi_transfer.dart"
+    ],
+    "inputManifestCount": 534,
+    "sameOwnHostIdentity": true
+  },
+  "productFix": {
+    "observedProblem": "旧版无线接口恢复原地址后，UI仍显示已开启接收，但旧端口ss无监听，首次有效POST连接被拒，12表精确不变。",
+    "rootCause": "HttpServer监听只在onError发布错误，没有在onError/onDone终止会话和清理旧URL/code。",
+    "change": "统一监听结束处理，经现有_operation串行调用_stop并发布错误；用server实例身份保护新会话。默认bind仍为HttpServer.bind，新增注入点只供外部边界测试。",
+    "source": "lib/data/import/local_wifi_transfer.dart",
+    "regression": "test/data/import/local_wifi_transfer_lifecycle_test.dart",
+    "newBusinessBehavior": "系统结束监听后显示停止并清除失效地址/口令；由用户显式重新开启新会话，不自动监听新网络。",
+    "noSchemaDependencyOrPlatformHostChanges": true
+  },
+  "before": {
+    "directGet200Seconds": 0.3020077910000012,
+    "wrongCode401AndAll12TablesExact": true,
+    "partialDeclaredBytes": 4194304,
+    "partialReceivedBytes": 262144,
+    "actualWifiInterfaceRemoved": true,
+    "partialEventuallyCleanedAndNoCommittedBatch": true,
+    "old35SecondCleanupDeadlineNotProved": true,
+    "oldClientResponse": "40秒客户端超时，无HTTP结果；不能当远端及时关闭通过。",
+    "sameSessionRecoveryRefusedBeforeHTTP": true,
+    "nativeRunningWhileSocketAbsent": true
+  },
+  "after": {
+    "declaredBytes": 4194304,
+    "sentBytes": 262144,
+    "sentAt": 1796633481.288505,
+    "realWifiNoUsbForward": true,
+    "partialBytesOnDevice": 262144,
+    "wifiDisabledAt": 1796633482.0909922,
+    "actualWlanIPv4Disappeared": true,
+    "uiStoppedAndClearedAddressAndCode": true,
+    "uiStoppedSecondsSinceDisable": 3.1180777549743652,
+    "cleanupChecks": [
+      {
+        "at": 1796633485.2090712,
+        "partialOrBatchExists": false
+      }
+    ],
+    "cleanupObservedSecondsSinceSent": 4.014337778091431,
+    "all12TablesExact": true,
+    "passed": true,
+    "wifiEnabledSettingRestored": true
+  },
+  "recovery": {
+    "newSessionCodeRotated": true,
+    "sameWlanAddress": true,
+    "status": 202,
+    "exactPendingSha256": "e84b531c8cf4f29a0be7bcabe3067cd78b1b8c8efcab532256bc34360dfb9bfc",
+    "all12TablesUnchangedWhileDialogOpen": true
+  },
+  "importAndReading": {
+    "oldCode401": true,
+    "stopAndCloseImportsExactlyOne": true,
+    "queueEmpty": true,
+    "expectedNativeBody": "Network lost, restored, imported once.",
+    "managedTextSHA256": "e84b531c8cf4f29a0be7bcabe3067cd78b1b8c8efcab532256bc34360dfb9bfc"
+  },
+  "verification": {
+    "red": "两项在旧实现running仍true失败；late completion保护随修复验证。",
+    "directTestsPassed": 23,
+    "analysis": "No issues found (4.4s)",
+    "fullTestsPassed": 5492,
+    "fullTestSeconds": 95,
+    "nativeBuildSeconds": 119.9,
+    "inPlaceUpdate": "12表/托管/Flutter偏好/UID保持；已安装APK直接SHA与冻结产物一致。"
+  },
+  "retainedFailures": [
+    {
+      "case": "旧版恢复原会话有效上传连接被拒",
+      "classification": "已有产品缺陷，本轮修复",
+      "evidence": "12-recovery-refused-retained.json",
+      "resolvedBy": "监听done/error收尾及新会话真机导入成功。旧失败仍保留。"
+    },
+    {
+      "case": "旧组清理观测在40.576秒才采样",
+      "classification": "量具观测截止错误",
+      "resolution": "09-observation-qualification.json明确不判35秒通过；修复组单独核先验截止，4.014秒时已无残片，不用新结果撤销旧观测缺口。"
+    },
+    {
+      "case": "首次Dart格式化被SDK缓存沙箱阻止",
+      "classification": "环境权限",
+      "resolution": "授权环境接续同两文件格式化，无源码绕过。"
+    },
+    {
+      "case": "安装前UID守卫使用旧userId字段未命中",
+      "classification": "量具平台字段错误，尚未安装",
+      "resolution": "只读确认Android16 appId/官方cmd package UID，首次安装接续成功，未重放。"
+    }
+  ],
+  "cleanup": {
+    "formalDeleteCompleted": true,
+    "all12TablesExactToOriginalDefaultLibrary": true,
+    "managedAndPreferencesExact": true,
+    "queueAndPartialsEmpty": true,
+    "wifiOriginalEnabledStateRestored": true,
+    "stayOnOriginalZeroRestored": true,
+    "ownEmptyPackageRetainedStopped": true,
+    "foreground": "com.miui.home"
+  },
+  "limitations": [
+    "AP隔离、切换到不同AP/不同DHCP网段、路由权限策略未测；本轮为同一Wi-Fi关闭/重连原地址。",
+    "物理单Android/单TXT，iPhone真实无线当前失败记录不被本结果代替。",
+    "未测长期网络抖动、超大文件性能或完整浏览器矩阵；C仍8项未完成。",
+    "初次面板默认为VPN tun0，已显式选择wlan0；未修改默认地址选择产品策略。"
+  ],
+  "documentationAndSkillReview": "同步架构监听生命周期、清单/路线图/当前审计及观测截止经验；现有Dart单测和静态分析技能足够，无需新增或修改技能。",
+  "evidence": [
+    {
+      "file": "00-artifact.json",
+      "sha256": "51c7f006db6aa765d49baeaa1dcc1392c77472f6c527535552b7ae55be36714d"
+    },
+    {
+      "file": "05-first-direct-LAN.json",
+      "sha256": "0acbc57b1a30fa6c8152ba5bf4ab1df6e58d5e3c6f4355921a66f69da5813f92"
+    },
+    {
+      "file": "06-invalid-code-assertions.json",
+      "sha256": "4a189fc12f08ac9ded291df7606d52a76697fa07569cf14a938c32311b3b2a8a"
+    },
+    {
+      "file": "08-network-baseline.json",
+      "sha256": "1912decc059c3dd9b5234bdac10c8b380c5fe5f5b764d1fd3d2663ac4f5a893d"
+    },
+    {
+      "file": "08-wifi-disabled.json",
+      "sha256": "f5ef7faa2e2dfefe14a311e2b72810b51a00aee4e3983cd87d618f727f2d2711"
+    },
+    {
+      "file": "09-network-loss-cleanup-observation.json",
+      "sha256": "8880de05d4305fd01b629fe57a09630cd1582605abe801c7db36ce5b8d3ae328"
+    },
+    {
+      "file": "09-observation-qualification.json",
+      "sha256": "51aaeaac6ca4c72fb34e9b019bb3ee38e91ce7865894b6a76471da7c996ad2a2"
+    },
+    {
+      "file": "10-network-restored.json",
+      "sha256": "a93986d31abe1686a0da1129d71edc093355f1a55a8ed53da87263d01619eaa7"
+    },
+    {
+      "file": "12-recovery-refused-retained.json",
+      "sha256": "cde3d4fc73b803aa2472681de2965d21240580daac555530f51d1e7d18bd0a13"
+    },
+    {
+      "file": "13-stop-assertions.json",
+      "sha256": "3a1b16b7f4a8f5a552590296257843556a5badb487bd5985bbca41e4ad277cba"
+    },
+    {
+      "file": "artifact.json",
+      "sha256": "ff0cee61c1ebad45c1d44205b3f2555e28f956cdb8f72c851b0834f2041f96e0"
+    },
+    {
+      "file": "source-lineage.json",
+      "sha256": "6299f2041249608effb60fe521d5d5217a97819f5ebbc53f7f4cd2c13163b283"
+    },
+    {
+      "file": "product-inputs.json",
+      "sha256": "7b2dd88e0c8d95be9e955d752d19a7f534b65c00d5ec079cf097dd2deea513cd"
+    },
+    {
+      "file": "15-install-assertions.json",
+      "sha256": "9000d328175efdca7c4529557a8c81d3b2ae3f798800f98acb9dfe28744dd535"
+    },
+    {
+      "file": "18-fixed-network-loss-assertions.json",
+      "sha256": "309a9e1c00a74ab9650ed9a2ebb3eba6061bb062991fc82b4f7178c099432c57"
+    },
+    {
+      "file": "19-recovery-upload-assertions.json",
+      "sha256": "e43c0925ae36b28573654f3902047f5bd7e25300e4a18a67db9cee198a3feb04"
+    },
+    {
+      "file": "20-import-once-assertions.json",
+      "sha256": "14937770b2162133088fed6d17462a05541e44b44548824cee47697ee96a6da8"
+    },
+    {
+      "file": "22-readable-asset-assertions.json",
+      "sha256": "7ab1bd0dabdd45edee54befb9852dd28758c93655d3542f0b9931e0bad818bee"
+    },
+    {
+      "file": "23-cleanup-assertions.json",
+      "sha256": "ef433417fffbc0b0138de3fa6759969cf315e27399040571b7e55d18a2befff9"
+    },
+    {
+      "file": "listener-red.log",
+      "sha256": "2cabbcb3a68b239e2d4e2708c6f6a0cd5af5448d7aa5309ea552d3ebf9b99644"
+    },
+    {
+      "file": "listener-direct.log",
+      "sha256": "3c961820683e417d1ac58a6b1ab8ecc9ce362b135eb785eb227c1b25cde43748"
+    },
+    {
+      "file": "listener-analysis.log",
+      "sha256": "e9146ab8e05f428d1ccfe936ae5a5055ecff2f459ba4620b3df7e48a4d53648c"
+    },
+    {
+      "file": "listener-full.log",
+      "sha256": "14cf0dac655c842d7b077f53effe897f230718011195968136e06cb517284a8a"
+    }
+  ]
+}

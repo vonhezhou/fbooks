@@ -1,0 +1,688 @@
+{
+  "date": "2026-12-08",
+  "status": "minimal_production_assistance_panel_reproduces_native_empty_chain_without_publication_workload_root_cause_unresolved_cleanup_complete",
+  "scope": "iPhone12/iOS27.2.1独立Profile最小页面，复用正式ReaderAssistance及showReaderPanel；不是正式main或完整阅读验收。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-reader-semantics-minimal-ios-20261208",
+  "verificationPlan": {
+    "goal": "缩小真实辅助面板原生语义空链的业务依赖",
+    "scope": "minimal UI, production ReaderAssistance and showReaderPanel, default providers; no formal main or reader workload",
+    "validation": {
+      "mockTests": "无产品逻辑变更，不新增mock测试",
+      "realContract": "iPhone独立Profile最小阅读路由，辅助面板开尺关闭及重开关闭；冷启动同序列一次，原8秒guard保留",
+      "notRun": "不加载/导入书籍，不改原应用数据，不测性能/全格式，不重复全量"
+    },
+    "nativeHost": "移除旧分享观察子类，还原FlutterViewController；仅读公开FlutterSemanticsUpdateNotification元数据，不调用AX getter或修改树；getter命令仍分离",
+    "notAProductFix": true
+  },
+  "source": {
+    "productInputsExact": [
+      "lib/features/reader/presentation/reader_assistance.dart",
+      "lib/features/reader/presentation/reader_settings_surface.dart",
+      "pubspec.yaml",
+      "pubspec.lock"
+    ],
+    "hashes": {
+      "lib/features/reader/presentation/reader_assistance.dart": "e2563aabb90f4800c3eb9816c4d8121cb7759071767d64194a00c304176de815",
+      "lib/features/reader/presentation/reader_settings_surface.dart": "199f5e8a8684f03f5cf43e74105fe5af80ed04c8deede93d926255c248ef2fd2",
+      "pubspec.yaml": "dd8d5b9ad0682384ccac27a2b92cabf9ef944cda0c5f22c0e62b4bad2c2f49fc",
+      "pubspec.lock": "82080e0fca5abdaf115bf101513b72ab56a494b979a7501654f1e5c1c0e42879"
+    },
+    "notFormalMain": true,
+    "actualProductionReaderAssistanceAndPanel": true,
+    "defaultProvidersNoOverrides": true,
+    "noPublicationIDOrDatabaseOrImport": true,
+    "minimalRouteControlsAndTextFieldDifferFromReader": true,
+    "standardFlutterViewControllerStoryboardExactToRoot": true,
+    "noAXGettersInNativeNotificationObserver": true,
+    "noSDKPatchOrForcedSemantics": true
+  },
+  "sourceAtEnd": {
+    "frozenInputs": 1426,
+    "changedRootInputs": [],
+    "noProductChangesByThisDiagnostic": true
+  },
+  "implementation": "临时最小MaterialApp/阅读路由/文本/页码框，默认ProviderScope无override，实际ReaderAssistance的偏好与原生硬件桥保持；没有publicationId，不加载数据库/导入/书库/正式阅读器；标准FlutterViewController storyboard与当前仓库精确，旧AcceptanceShareController移除。",
+  "engineSourceReference": {
+    "frameworkVersion": "3.47.9",
+    "frameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+    "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+    "readOnlyNoSDKModification": true,
+    "files": [
+      {
+        "path": "engine/src/flutter/shell/platform/darwin/ios/framework/Source/accessibility_bridge.mm",
+        "sha256": "1af19e3036f7a2705a92b94fe94d4327e428a71e8c38dcc3d7a56f3870e87c00",
+        "exactEngineCommitBlob": true
+      },
+      {
+        "path": "engine/src/flutter/shell/platform/darwin/ios/framework/Source/SemanticsObject.mm",
+        "sha256": "cb22193f7eb63feb5c86cd9738c5602fcf6937823c42a878084ad1b116fd498a",
+        "exactEngineCommitBlob": true
+      },
+      {
+        "path": "engine/src/flutter/shell/platform/darwin/ios/platform_view_ios.mm",
+        "sha256": "52f1136861c5258204557575e861b155b420970376094f3611e894d019703553",
+        "exactEngineCommitBlob": true
+      },
+      {
+        "path": "engine/src/flutter/shell/platform/darwin/ios/framework/Headers/FlutterViewController.h",
+        "sha256": "e2336e4d76c2899c2aa71d253a64dd292183b3ebaba237681a95ce2bac09a9a5",
+        "exactEngineCommitBlob": true
+      },
+      {
+        "path": "engine/src/flutter/shell/platform/darwin/ios/framework/Source/FlutterView.mm",
+        "sha256": "d3ee45d97b725bb22f11c161693cd77a4c6bf05dbc46cbcb73615854162b092d",
+        "exactEngineCommitBlob": true
+      },
+      {
+        "path": "engine/src/flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+        "sha256": "b4cffc0c1397143ab3eaeb84d764abf0e08a473e9eb7d1fe41b4745c2546cecf",
+        "exactEngineCommitBlob": true
+      }
+    ],
+    "codeFacts": [
+      "SemanticsObjectContainer.accessibilityElementCount=children.count+1",
+      "FlutterSemanticsUpdateNotification在原生bridge UpdateSemantics之后发布",
+      "语义对象frame为0可由bridge失效或node rect导致，仅公开读不能区分",
+      "UpdateSemantics只在view.accessibilityElements为nil时设置root container，非nil并不每次替换"
+    ],
+    "notRootCauseProof": true
+  },
+  "instrumentation": {
+    "Dart": "沿用只读state flags/transform/widget tree扩展，无语义句柄、flush、scheduleFrame或强制开启。",
+    "native": "只监听公开FlutterSemanticsUpdateNotification，记录uptime/controller及view身份/loaded，不在通知回调读取AX树；最多256事件，本轮66未截断。nativeViews/AX/automation仍分开并前后核。",
+    "discovery": "仅读自有tmp VM元数据，鉴权保留，USB仅127.0.0.1；unique main及精确前台bundle/pid守卫；私有URI未复制到仓库。",
+    "permissions": "仅拒绝自有包明确的本地网络/无线数据提示，原应用权限未动。"
+  },
+  "buildAndAnalysis": {
+    "initialAnalysis": "unnecessary_import 1 info, exit1; guard blocked build",
+    "correctedAnalysis": "No issues found, --fatal-infos",
+    "firstBuild": "temporary host API name failed: FlutterSemanticsUpdateNotification renamed to NSNotification.Name.FlutterSemanticsUpdate; exit1",
+    "secondBuild": {
+      "exitCode": 0
+    },
+    "lock": "offline --enforce-lockfile; original PUB source; lock SHA unchanged",
+    "signedFiles": 164,
+    "noRootProductChanges": true,
+    "noRepeatedFullSuite": "无产品逻辑或仓库测试修改，使用定向分析/构建及本轮原生故障定位，不重复旧全量。"
+  },
+  "reproduction": {
+    "sequence": [
+      "native initial query activates semantics",
+      "打开最小阅读页",
+      "打开正式辅助面板，开阅读尺至1，阅读带位置出现",
+      "首次关闭设置，Dart38→11节点且原生控件正常",
+      "第二次打开辅助面板，等待阅读尺8秒失败；Dart38节点/1515 Widget元素仍存在",
+      "保持同PID9857，先Dart/native/OS，再分开nativeViews/nativeAX/nativeAutomation，每步前后核，无新UI输入"
+    ],
+    "assertions": {
+      "pid": 9857,
+      "firstClosureNodes": 11,
+      "firstClosureNativeControlsPresent": true,
+      "secondOpenDartNodes": 38,
+      "visibleWidgetElements": 1515,
+      "nativeUpdateNotificationsBeforeSecondOpen": 50,
+      "nativeUpdateNotificationsAtFault": 66,
+      "sameControllerAndViewIdentityAcrossAll66": true,
+      "nativeUpdateNotificationsDuringSecondOpening": 16,
+      "notificationMeaning": "引擎在bridge UpdateSemantics之后发出，证明该序列收到原生更新回执；不含delta载荷或bridge对象身份，不能说明更新正确。",
+      "publicAXAndAutomationEach3Rows": true,
+      "rootObjectZeroFrameAndNoLabels": true,
+      "original8SecondOpenGuardFailed": true,
+      "additionalPassiveObservationGuard": {
+        "frames": [
+          {
+            "index": 0,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 0.14697916700000047
+          },
+          {
+            "index": 1,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 0.5049366250000009
+          },
+          {
+            "index": 2,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 0.8735414580000009
+          },
+          {
+            "index": 3,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 1.235266000000001
+          },
+          {
+            "index": 4,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 1.602317000000001
+          },
+          {
+            "index": 5,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 1.9672645420000006
+          },
+          {
+            "index": 6,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 2.3246466250000006
+          },
+          {
+            "index": 7,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 2.6966202920000004
+          },
+          {
+            "index": 8,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 3.0678986250000007
+          },
+          {
+            "index": 9,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 3.4367120830000006
+          },
+          {
+            "index": 10,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 3.8087901250000007
+          },
+          {
+            "index": 11,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 4.174163292
+          },
+          {
+            "index": 12,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 4.539575625
+          },
+          {
+            "index": 13,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 4.909022458000001
+          },
+          {
+            "index": 14,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 5.279566542
+          },
+          {
+            "index": 15,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 5.649863208000001
+          },
+          {
+            "index": 16,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 6.010997542000001
+          },
+          {
+            "index": 17,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 6.381724333000001
+          },
+          {
+            "index": 18,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 6.752590625000001
+          },
+          {
+            "index": 19,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 7.106389625
+          },
+          {
+            "index": 20,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 7.4739956670000005
+          },
+          {
+            "index": 21,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 7.841159417
+          },
+          {
+            "index": 22,
+            "namedVisible": 1,
+            "accessibleControls": 0,
+            "elapsedSeconds": 8.210572500000001
+          }
+        ],
+        "rootOnlyAtEnd": true,
+        "deadlineSeconds": 8,
+        "trigger": "second open panel; no close action at this stage",
+        "noAdditionalUIInputAfterSecondOpen": true,
+        "helperFieldCorrection": "original reused closure helper metadata retained separately; no close was sent"
+      },
+      "faultFoundWithoutBookDBImportFormalMainShareSubclass": true,
+      "productionReaderAssistanceAndProviderPersistenceRemain": true,
+      "OSPanelActuallyInspected": true,
+      "notAProductFix": true,
+      "plannedColdSequenceNotRun": "已在更短初始序列复现，无需为该最小复现重复冷启动；不称冷路径通过。"
+    },
+    "nativeAX": {
+      "mode": "accessibilityElements/dynamicCount",
+      "rows": [
+        {
+          "axModal": false,
+          "isAXElement": false,
+          "parent": null,
+          "depth": 0,
+          "index": 0,
+          "axHidden": false,
+          "arrayCount": 1,
+          "arrayWasNil": false,
+          "traitsRaw": "0",
+          "value": "",
+          "label": "",
+          "axFrame": {
+            "finite": true,
+            "description": "{{0, 0}, {390, 844}}",
+            "values": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ]
+          },
+          "class": "FlutterView"
+        },
+        {
+          "axModal": false,
+          "value": "",
+          "parent": 0,
+          "traitsRaw": "0",
+          "isAXElement": false,
+          "depth": 1,
+          "axHidden": false,
+          "label": "",
+          "arrayWasNil": true,
+          "dynamicCount": "1",
+          "index": 1,
+          "axFrame": {
+            "finite": true,
+            "description": "{{0, 0}, {390, 844}}",
+            "values": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ]
+          },
+          "class": "SemanticsObjectContainer",
+          "arrayCount": 0
+        },
+        {
+          "isAXElement": false,
+          "label": "",
+          "class": "FlutterSemanticsObject",
+          "value": "",
+          "arrayCount": 0,
+          "index": 2,
+          "axModal": false,
+          "depth": 2,
+          "dynamicCount": "NSNotFound",
+          "traitsRaw": "0",
+          "axHidden": false,
+          "parent": 1,
+          "arrayWasNil": true,
+          "axFrame": {
+            "description": "{{0, 0}, {0, 0}}",
+            "finite": true,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "truncated": false,
+      "possibleLazyGetterMaterialization": true
+    },
+    "nativeAutomation": {
+      "mode": "automationElements",
+      "rows": [
+        {
+          "axModal": false,
+          "isAXElement": false,
+          "parent": null,
+          "depth": 0,
+          "index": 0,
+          "axHidden": false,
+          "arrayCount": 1,
+          "arrayWasNil": false,
+          "traitsRaw": "0",
+          "value": "",
+          "label": "",
+          "axFrame": {
+            "description": "{{0, 0}, {390, 844}}",
+            "finite": true,
+            "values": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ]
+          },
+          "class": "FlutterView"
+        },
+        {
+          "axModal": false,
+          "value": "",
+          "parent": 0,
+          "traitsRaw": "0",
+          "isAXElement": false,
+          "depth": 1,
+          "axHidden": false,
+          "label": "",
+          "arrayWasNil": false,
+          "index": 1,
+          "axFrame": {
+            "finite": true,
+            "description": "{{0, 0}, {390, 844}}",
+            "values": [
+              0.0,
+              0.0,
+              390.0,
+              844.0
+            ]
+          },
+          "class": "SemanticsObjectContainer",
+          "arrayCount": 1
+        },
+        {
+          "isAXElement": false,
+          "label": "",
+          "class": "FlutterSemanticsObject",
+          "value": "",
+          "arrayCount": 0,
+          "index": 2,
+          "axModal": false,
+          "depth": 2,
+          "traitsRaw": "0",
+          "axHidden": false,
+          "parent": 1,
+          "arrayWasNil": false,
+          "axFrame": {
+            "finite": true,
+            "description": "{{0, 0}, {0, 0}}",
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "truncated": false,
+      "possibleLazyGetterMaterialization": true
+    },
+    "nativeView": "FlutterViewController标准宿主；FlutterView附窗、390×844、alpha1、hidden/AXHidden/AXModal均false；没有presented UIViewController。",
+    "OS": "优化图实际核看，正式辅助面板/阅读尺开启/位置45%正常绘制；不能据此声称VoiceOver或原生无障碍通过。",
+    "notificationInterpretation": "首次关闭后50回执，第二次打开后66，原生UpdateSemantics之后的公开通知新增16次，所有回执同controller/view身份；说明收到更新，但通知不含delta和bridge内部身份，不能证明接收到的节点/树正确。",
+    "coldSequence": "原计划初始组后冷组，已在更短序列复现；未执行冷组，不称冷路径通过，不再为复现追加开关。"
+  },
+  "conclusions": {
+    "confirmed": "同类原生空链不依赖书籍数据库、导入、完整阅读器业务或旧分享观察子类；正式ReaderAssistance及其默认偏好/硬件桥仍在，尚未缩成纯Flutter无Fbooks组件。",
+    "rootCauseUnresolved": true,
+    "noProductWorkaround": true,
+    "notProven": [
+      "不能归因具体Flutter引擎方法、iOS版本或单一应用Widget。",
+      "通知元数据不含每次更新的node id/child lists，尚不能区分框架delta缺节点、原生桥重建/替换或其他容器生命周期。",
+      "不是原Release内部状态、所有面板、真实VoiceOver/外设/平板或性能通过。"
+    ]
+  },
+  "retainedMeasurementDetails": {
+    "expectedFailure": "第二次打开原8秒控件guard失败即本轮正向故障证据，不延长/重试转绿。",
+    "helperMetadataCorrection": "复用collect帮助函数原写noUIInputAfterClose，但本次是第二次打开后被动读取；原文件单独保留，最终guard明确afterSecondOpen，整个阶段未发送关闭动作。",
+    "earlierInactiveResumed": "初始安装/权限阶段有短暂inactive/resumed；故障前后全resumed，语义只记录一次false→true，无后续关闭事件。",
+    "buildFailures": "Dart重复import与Swift通知名称属于临时量具，均保留，不归产品失败。"
+  },
+  "cleanup": {
+    "ownPackagesRemoved": true,
+    "originalReturnedAppRecordsExact": 3,
+    "notFullDeviceInventory": true,
+    "originalPrivateDataNotRead": true,
+    "publicationDatabaseOrManagedFilesNeverCreated": true,
+    "remainingOwnPreferencesRemovedByUninstall": true,
+    "hostChildProcessesTerminated": true,
+    "portsClosed": [
+      18278,
+      18279
+    ],
+    "originalSessionsPolled": {
+      "driver": 75,
+      "wdaUSB": 143,
+      "vmUSB": 143,
+      "consoleAfterIntentionalAppStop": 1
+    },
+    "notXCTestSuitePass": true
+  },
+  "containerQualification": {
+    "sqliteFiles": [],
+    "managedFiles": [],
+    "neverImportedPublication": true,
+    "preferencesClearedByOwnUninstallNotUIToggle": true
+  },
+  "imageOptimization": {
+    "original": {
+      "file": "24-open-panel-fault-os-original.png",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "bytes": 570873
+    },
+    "view": {
+      "file": "25-panel-view.jpg",
+      "pixels": [
+        647,
+        1400
+      ],
+      "bytes": 106569
+    }
+  },
+  "androidCurrentReadOnly": {
+    "device": "c7a3d160",
+    "policyRows": [
+      "mKeyguardOccluded=false mKeyguardOccludedChanged=false mPendingKeyguardOccluded=false",
+      "showing=true",
+      "interactiveState=INTERACTIVE_STATE_SLEEP",
+      "mScreenOn = false"
+    ],
+    "noUIOrSettingsChanged": true
+  },
+  "nextAction": "在新隔离入口透明代理公开SemanticsUpdateBuilder，逐字段原样转发并记录真实delta节点ID/两类child列表及所有flag，按平台保留/剪枝契约复算可达图；不人为生成或修补语义。以此判断空链前是否出现缺失子节点引用；这是待验证方向，不能写成已证根因。",
+  "checklistImpact": {
+    "wholeItemsCompleted": 0,
+    "remainingCItems": 7,
+    "priorFailuresRetained": true
+  },
+  "documentationAndSkillReview": "同步清单/路线图/当前审计，补充复用量具阶段字段必须匹配实际输入；现有静态分析与公开API工具足够，无需新增或修改技能。",
+  "evidence": [
+    {
+      "file": "protocol.json",
+      "sha256": "4ec7c54f9e7b95acbb27934b0e364b8780e2410397c737426e4188f306f0b169"
+    },
+    {
+      "file": "03-analysis.log",
+      "sha256": "0c23f811108340316b48e536d8c452d33d859cd8d830d1d9db54d88a72039199"
+    },
+    {
+      "file": "03b-analysis.log",
+      "sha256": "1afc70437392ac0636d239f434a8a77aaf2cbe65f8803dbd785a0fa3d5a4b3a0"
+    },
+    {
+      "file": "04-build.log",
+      "sha256": "817cff264808841b0a263ac7ea55934f8f8fc6abe6bd130e03c8cb504bbec85d"
+    },
+    {
+      "file": "04-build-result.json",
+      "sha256": "f468f8bf84d59a390a40e5d5ac0291111e0e6eeb79821864810ae628cbd3507e"
+    },
+    {
+      "file": "09-build-second.log",
+      "sha256": "524e1643bfd493c6579ba670503b181c81d92bea7e777512ff171aaf34733a26"
+    },
+    {
+      "file": "09-build-result.json",
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "file": "05-engine-source-reference.json",
+      "sha256": "eb97baeca56eb87554629006bcb04e8b45722d754a5e3533fb8e847dec8cddd9"
+    },
+    {
+      "file": "07-android-lock-readonly.json",
+      "sha256": "410c1984e654409183133ca03e65181f2099c416d50c161a6dc5cd6f59fcfcf3"
+    },
+    {
+      "file": "08-source-qualification.json",
+      "sha256": "92e2536aeb78278abcdf9af3098ba704d604cf7b31b22a7a2ef5f49b0b397f14"
+    },
+    {
+      "file": "12-signed-manifest.json",
+      "sha256": "519974eaad3bdb43d254aa805e859af9299bc7ee08a2e36739e6f6a186267559"
+    },
+    {
+      "file": "first-sequence.py",
+      "sha256": "e7a05e02a0c81bc6d01a2bcd3fe60127b7a1d5da68776a2194371757b079ad86"
+    },
+    {
+      "file": "project/tool/probe_reader_semantics.dart",
+      "sha256": "90d34b8cc4e592fa4c99b611328168fd951627accd0733946712a738a8ebedbd"
+    },
+    {
+      "file": "project/ios/Runner/AppDelegate.swift",
+      "sha256": "f424dfbaabaf6c760771d0448d6d46debd972dd37c1ae6ae498a86fb21c33dee"
+    },
+    {
+      "file": "19-reader-dart-state.json",
+      "sha256": "584edd0cd4db50e2d96bc104eff351210390612338c8da9d617ed603caa44d08"
+    },
+    {
+      "file": "21-first-closure-guard.json",
+      "sha256": "ed7d9fb87f2ad1e5c6b744668ed19387003048ed8d83b2f5919ef0a6835c6b0e"
+    },
+    {
+      "file": "21-first-closure-after-screenshot-state.json",
+      "sha256": "d1c5d1925fddd4050817dade697add4e56f0bfcd094d2ed1a8228ecd79bd31c9"
+    },
+    {
+      "file": "23-sequence-error.json",
+      "sha256": "7c3b9fd54dca5136a7a0b77c13ad9efe5f611bbde3172fcef984ab4cbe289fc6"
+    },
+    {
+      "file": "23-error-dart-state.json",
+      "sha256": "a6b3c7b2efe6937e1f3e41cf6030def9fcc7e2b129f74958f2e0859c97ca6110"
+    },
+    {
+      "file": "24-open-panel-fault-guard-original-helper.json",
+      "sha256": "5f7f8af779149be5bd5e0ac276de05e2880d5d28e584cdcdbbf60522f2576d04"
+    },
+    {
+      "file": "24-open-panel-fault-guard.json",
+      "sha256": "4845d627747ed1662e009e17f6a866496ac3846d3180106d5adc890892e2a03e"
+    },
+    {
+      "file": "24-open-panel-fault-before-native-state.json",
+      "sha256": "1ba7238c3cf43e4d41b977415d414cc0bc137366403a391635032156ccd939c0"
+    },
+    {
+      "file": "24-open-panel-fault-os-original.png",
+      "sha256": "b51b6484b7e38c307c4a862ffbe3ad39a37e70247f52b7690ca99abce001e100"
+    },
+    {
+      "file": "25-image-qualification.json",
+      "sha256": "9578d792531c3550fa08e5d4e05dbd64a00c5dd910c2c03ce568e7df3748ac61"
+    },
+    {
+      "file": "26-diagnostic-assertions.json",
+      "sha256": "2fbcfe1aa3b40c112befdd612ce25ccd2cf20ce45980439d677259f994755059"
+    },
+    {
+      "file": "27-no-publication-data.json",
+      "sha256": "a74e5e76221261326f093bb27b382a637a0b1ac8f88ca55304da384ddc0eca59"
+    },
+    {
+      "file": "31-cleanup-assertions.json",
+      "sha256": "5a53c8c744f653f2165d399bb29cc64681a46fd0548f64d54ad0df2250e10090"
+    },
+    {
+      "file": "32-root-source-lineage.json",
+      "sha256": "b360aeb0bbf630fca22bd111e668fa7fc2613540868bfb108ded18b21b923c3a"
+    },
+    {
+      "file": "24-open-panel-fault-nativeViews-before-state.json",
+      "sha256": "54ee5e55f5c74f15bc0dc7c7725bfe6dd5f77a286e459e221fdca62eacac17a4"
+    },
+    {
+      "file": "24-open-panel-fault-nativeViews-native.json",
+      "sha256": "28ef0622a2afac6be7b79087c561e23ce03d119b91390ff0bdf9e0387e78d8f9"
+    },
+    {
+      "file": "24-open-panel-fault-nativeViews-source-nodes.json",
+      "sha256": "8b6483ca2c8fd7ec2a006b0f3f6dae1cb26fd8cceee4b80f2b526f67449863a9"
+    },
+    {
+      "file": "24-open-panel-fault-nativeViews-after-state.json",
+      "sha256": "8b6c3ac88a8dbb327174bb245b90ce2dfe85b3e3abc3ace8375dbc46520f786c"
+    },
+    {
+      "file": "24-open-panel-fault-nativeAX-before-state.json",
+      "sha256": "12a27756c3aacf8a591e804e4c7e47d14c5a9fbd3952b25336e668ad8a7236e8"
+    },
+    {
+      "file": "24-open-panel-fault-nativeAX-native.json",
+      "sha256": "2f4c5d2734514b93f153403c4762a1a8214979d9eddad46c9b4ce41dd69c9883"
+    },
+    {
+      "file": "24-open-panel-fault-nativeAX-source-nodes.json",
+      "sha256": "8b6483ca2c8fd7ec2a006b0f3f6dae1cb26fd8cceee4b80f2b526f67449863a9"
+    },
+    {
+      "file": "24-open-panel-fault-nativeAX-after-state.json",
+      "sha256": "23ecc343b1a05c5a5a41f708a4e3aa16200ca46aba1b34fde7828c8d6fa454d5"
+    },
+    {
+      "file": "24-open-panel-fault-nativeAutomation-before-state.json",
+      "sha256": "69230578b3ce765bb1af018118d57926ed780f724453f7f2f9ac81be2f805938"
+    },
+    {
+      "file": "24-open-panel-fault-nativeAutomation-native.json",
+      "sha256": "daa9aa582134479f3cc20b2d6d532320cd1cbcab11d805cb8354e20725221a2f"
+    },
+    {
+      "file": "24-open-panel-fault-nativeAutomation-source-nodes.json",
+      "sha256": "8b6483ca2c8fd7ec2a006b0f3f6dae1cb26fd8cceee4b80f2b526f67449863a9"
+    },
+    {
+      "file": "24-open-panel-fault-nativeAutomation-after-state.json",
+      "sha256": "bd80309c5548adf680bf6a5af1e2f6628d8d2cc4984f2ea573a774a93a79179d"
+    }
+  ]
+}

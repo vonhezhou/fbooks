@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-05",
+  "status": "otf_cff_import_explicit_custom_fallback_and_cold_restore_passed",
+  "scope": "Android正式主入口，本书主字体Noto Tifinagh OTF与显式备用STIX General OTF，缺字链路、外部原件删除后冷恢复。",
+  "environment": {
+    "serial": "emulator-5562",
+    "AVD": "FbooksWifiQueueAcceptance20261205",
+    "headlessOwnIsolatedInstance": true,
+    "physicalDeviceQueriedOrUsed": false,
+    "otherAVDForegroundSwitched": false,
+    "API": 36,
+    "APK_SHA256": "618dff84377c793f63cedb3d0de6e50b18226c7d8d473f06e8e0e71f5fb536cd",
+    "frozen548ProductAnd18NativeInputsMatch": true,
+    "productRebuildOrCodeChange": false,
+    "formalMainAndSystemPicker": true,
+    "providerOverridesOrCallbackInjection": false
+  },
+  "verificationPlan": {
+    "unitAndWidget": "无产品变更，沿用字体目录/校验/加载与选择器回归、5488分析/全量基线；不新增镜像实现用例或重复全量。旧TTF坏文件错误路径/缺失字体恢复证据保留，不重复整个矩阵。",
+    "realNativeContract": "两份真实OTTO/CFF字体经Android选择器导入；独立Unicode cmap4/12证明主字体缺A/Ω而备用覆盖，主字体含Tifinagh而备用缺失。只在本书设置，比较系统备用与自定义备用实际OS字形，检查托管SHA/偏好。仅删自有外部副本后新PID核双选择可用、正文裁剪一致，正式关闭覆盖/删书并卸载自有包清字体资产。",
+    "excluded": "不验证CFF2/可变OTF、字体集合、全字库、iOS或其他真实平台/设备、性能或全部阅读格式。"
+  },
+  "qualifiedFonts": [
+    {
+      "name": "NotoMain.otf",
+      "originalSystemFont": "/System/Library/Fonts/Supplemental/NotoSansTifinagh-Regular.otf",
+      "signature": "OTTO",
+      "outline": "CFF",
+      "bytes": 24956,
+      "sha256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+      "unicodeCmapFormats": [
+        4,
+        4
+      ],
+      "glyphIDs": {
+        "A": [
+          0,
+          0
+        ],
+        "Ω": [
+          0,
+          0
+        ],
+        "ⴰ": [
+          1,
+          1
+        ],
+        "中": [
+          0,
+          0
+        ],
+        "😀": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "STIXFallback.otf",
+      "originalSystemFont": "/System/Library/Fonts/Supplemental/STIXGeneral.otf",
+      "signature": "OTTO",
+      "outline": "CFF",
+      "bytes": 369156,
+      "sha256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+      "unicodeCmapFormats": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "glyphIDs": {
+        "A": [
+          34,
+          34,
+          34,
+          34
+        ],
+        "Ω": [
+          616,
+          616,
+          616,
+          616
+        ],
+        "ⴰ": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "中": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "😀": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "nativeObservations": {
+    "bothOTFFilesEnabledInActualSystemPicker": true,
+    "primaryNotoSelectedAfterSTIXImport": true,
+    "fallbackSTIXSelectedInActualDropdown": true,
+    "LatinAndGreekChangedFromSansToSTIXSerif": true,
+    "TifinaghChineseAndThreeColorEmojiReadable": true,
+    "noGlobalTextPreferenceWritten": true,
+    "managedOTTOBytesAndSHAExact": {
+      "exactBookPreferenceKey": "flutter.text-book-preferences.be25e87f-ff73-429b-ab64-2b82ffb1e424",
+      "mainID": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+      "fallbackID": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+      "globalTextPreferenceNotWritten": true,
+      "bothManagedOTTOFilesExact": [
+        {
+          "path": "files/fbooks/fonts/8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052/font.bin",
+          "SHA256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+          "bytes": 24956
+        },
+        {
+          "path": "files/fbooks/fonts/5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7/font.bin",
+          "SHA256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+          "bytes": 369156
+        }
+      ]
+    }
+  },
+  "coldRestore": {
+    "oldPID": "1650",
+    "newPID": "5364",
+    "all12TablesAndPreferencesExactBeforeColdReopen": true,
+    "externalFontCopiesDeletedBeforeColdStart": true,
+    "bothActualColdFontSelectionsAvailable": true,
+    "bothOTFManagedCopiesSHAExact": true,
+    "globalTextPreferenceUnchanged": true,
+    "actualColdBodyPresent": true,
+    "systemFontOriginalsUntouched": true
+  },
+  "visualEvidence": {
+    "systemAndExplicitFallbackAndColdOptimizedImagesActuallyViewed": true,
+    "beforeAndAfterMetadata": [
+      {
+        "name": "24-system-fallback-body",
+        "originalPixels": [
+          1080,
+          2400
+        ],
+        "originalBytes": 214839,
+        "previewPixels": [
+          1080,
+          1460
+        ],
+        "previewBytes": 53554,
+        "crop": [
+          0,
+          140,
+          1080,
+          1600
+        ]
+      },
+      {
+        "name": "38-custom-fallback-body",
+        "originalPixels": [
+          1080,
+          2400
+        ],
+        "originalBytes": 235692,
+        "previewPixels": [
+          1080,
+          1460
+        ],
+        "previewBytes": 60218,
+        "crop": [
+          0,
+          140,
+          1080,
+          1600
+        ]
+      }
+    ],
+    "coldRGBComparison": {
+      "coldOriginalPixels": [
+        1080,
+        2400
+      ],
+      "coldOriginalBytes": 251056,
+      "previewPixels": [
+        1080,
+        1460
+      ],
+      "previewBytes": 61476,
+      "previewCrop": [
+        0,
+        140,
+        1080,
+        1600
+      ],
+      "comparisonCrop": [
+        0,
+        300,
+        1080,
+        1540
+      ],
+      "customFallbackAndColdBodyCropRGBExact": true,
+      "differenceBounds": null,
+      "beforeCropRGB_SHA256": "9e8bddb42bc988739ac815e13fb1724e4bc514742515d5d51d0d6d16ab71099a",
+      "coldCropRGB_SHA256": "9e8bddb42bc988739ac815e13fb1724e4bc514742515d5d51d0d6d16ab71099a"
+    },
+    "wholeScreenPixelEqualityClaimed": false
+  },
+  "cleanup": {
+    "beforeUninstall": {
+      "all12TablesAndPreferencesExactlyBaselineBeforeUninstall": true,
+      "bookOverrideDisabledThroughFormalUI": true,
+      "globalTextPreferenceNotWritten": true,
+      "onlyOwnedTXTDeletedThroughFormalUI": true,
+      "externalCopiesRemoved": true,
+      "systemFontOriginalsSHAUnchanged": true,
+      "twoImportedFontsHaveIndependentLifetime": "retained in own isolated font store until whole acceptance package uninstall; no direct file/db deletion to fake rollback",
+      "isolatedPackageContainsNoUserLibrary": true
+    },
+    "isolatedPackageUninstalled": {
+      "ownPackageUninstallSuccess": true,
+      "packageAbsentVerified": true,
+      "ownImportedFontsAndPickerCachesRemovedWithIsolatedPackage": true,
+      "otherAVDsOrPackagesUntouched": true
+    },
+    "ownedAVDStopped": {
+      "execSessionID": 37164,
+      "authoritativeExecExitCode": 0,
+      "ownedAVDStoppedAfterOwnPackageUninstall": true
+    },
+    "hostFontCopiesAndRawImagesKeptOutsideRepositoryAsEvidence": true,
+    "systemFontOriginalsNotModified": true,
+    "doesNotUsePackageUninstallToClaimBaselineRollback": "12表/偏好已在卸载前通过正式关闭覆盖及删书精确回基线；独立生命周期字体仅随自有包卸载清理。"
+  },
+  "retainedFailures": [],
+  "CItemsRemainUnchecked": 9,
+  "documentationAssessment": "更新已授权验收/backlog/roadmap及现有lessons，Android这两份OTF/显式备用范围补齐；iOS、全字库及其他C范围仍待验，现有技能足够，无需新建或修改技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/font-qualification.json",
+      "sha256": "0bdef003d0cbd567b5c83c515582fb9d4af1191cc0df3eebbc1cfc62cc74fdba"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/18-font-picker.xml",
+      "sha256": "d30c75ccf9ce38da4e0493a9f5998f7a7d0437c183da21fc9d5749635dc92880"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/21-main-prefs.xml",
+      "sha256": "26382f6edf98336f0ecff08a1218c2e18a19808bc21a6bf0520a2696fb2887bb"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/34-dual-font-selected-0.xml",
+      "sha256": "3ee5c1c0324ad36132fc6b46dd702a622505ec244455bdd1ed0533e9272a0a3b"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/40-font-store-contract.json",
+      "sha256": "b824d30aad4fb6436ad797c51a598f567b3a8b2232265ff48d8cc372443be3e3"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/44-before-cold-tables.json",
+      "sha256": "6d5e5aa1dcadd14a1cbd21df22ed469a92c2e76452cc37a36e83df1c3d9382bd"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/45-stopped-tables.json",
+      "sha256": "6d5e5aa1dcadd14a1cbd21df22ed469a92c2e76452cc37a36e83df1c3d9382bd"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/47-cold-library-tables.json",
+      "sha256": "6d5e5aa1dcadd14a1cbd21df22ed469a92c2e76452cc37a36e83df1c3d9382bd"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/52-cold-dual-selection.xml",
+      "sha256": "d1f009746767203310157cdd5775b59b911742d6e1418f3990d6793e04279ff5"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/53-cold-font-contract.json",
+      "sha256": "4fdf37e74d2621880a3dc7e7dcde1b3167db6d5a67167b62aedfa03a0aab0fa9"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/54-cold-visual-contract.json",
+      "sha256": "cd4099b1f31918e71eacc55ad9b061a9eb4f592549ebb63b8fabc689cb92054f"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/24-system-fallback-body-preview.webp",
+      "sha256": "d77e5a7109107b21c63b04bf10ae513a80bb4a78dc8d2e4ed52fe85be647e32f"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/38-custom-fallback-body-preview.webp",
+      "sha256": "088049fb843a59ebaacb7c3414100e8042ac7bfa8e7199b21a59db622fd4edb0"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/50-cold-otf-body-preview.webp",
+      "sha256": "ca00c25a934da95a86524caa25c2bbce6f2ec6bca9bcc3a56b03929ab3b1d026"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/73-cleanup-pre-uninstall.json",
+      "sha256": "00477db0833949a54c3f2dae928e68ece40b979c220beef24f90a161b1a369db"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/74-isolated-package-uninstalled.json",
+      "sha256": "d00fd42592bbe1c577515a2b80551d9c907d9376069091c582dbf4250d202228"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/76-emulator-terminal.json",
+      "sha256": "514c34166a3b968cbc425307ac56d722fd7ebe10d10d18095bab3f7f8bd63298"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/qualify_fonts.py",
+      "sha256": "8badac5e52ef927e9618614c1ad282896b4c8a425ff2c5eb757da4aaae48fc30"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/font_helpers.py",
+      "sha256": "67471efb1ebc9d5ab5226204379c7307f597995aec12a92198c28ea0ad2708e2"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/cold_verify.py",
+      "sha256": "7774ef26ba0fd4dc5ffa125cacd9fcc74716b6c206b290ae53974dfab7091500"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-android-emulator-20261205/cleanup.py",
+      "sha256": "eca2b43de04964c22d8225ff095ae713b10b16ae0d02d90cc39d2b04d911adc0"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-07",
+  "status": "pending_physical_font_ui_driver_automation_initialization_timeout_environment",
+  "scope": "iPhone12/iOS27.2.1；正式main独立Release构建、签名、安装和夹具准备完成，原生驱动未建UI会话，OTF导入/字形/冷恢复均未执行。",
+  "verificationPlan": {
+    "existingLogic": "无产品代码/依赖/schema变化，沿用5488基线及既有字体/设置逻辑回归。",
+    "realContractPlanned": "系统选择器导入两OTF、本书Noto主/STIX备用、实际缺字字形、删除外部源后冷恢复和正式清理。",
+    "excluded": "不推导全字库/CFF2/其他格式/完整无障碍；准备与安装成功不等同字体功能通过。"
+  },
+  "qualification": {
+    "currentRecordedProductInputsExact": 523,
+    "formalMain": true,
+    "providerOverrides": false,
+    "releaseBuildSeconds": 49.5,
+    "localSignedAppFiles": 160,
+    "installedBytesDirectlyCompared": false,
+    "ownBundle": "com.github.vonhezhou.fbooks.fontPhysical20261207",
+    "ownedDriverBundle": "com.github.vonhezhou.fbooks.fontDriver20261207.xctrunner",
+    "existingWildcardProfileMatchesIdentityAndDevice": true,
+    "temporaryInfoChanges": [
+      "unique bundle/display name",
+      "UIFileSharingEnabled",
+      "LSSupportsOpeningDocumentsInPlace"
+    ],
+    "temporaryPackagingChanges": [
+      "remove sharing extension for isolated font scope"
+    ],
+    "repositoryNativeHostsModified": false,
+    "deviceOSVersion": "27.2.1",
+    "deviceOSBuild": "24B156",
+    "developerModeStatus": "enabled"
+  },
+  "fixtures": [
+    {
+      "name": "NotoMain.otf",
+      "bytes": 24956,
+      "sha256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+      "signature": "OTTO",
+      "originalSHAExact": true
+    },
+    {
+      "name": "STIXFallback.otf",
+      "bytes": 369156,
+      "sha256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+      "signature": "OTTO",
+      "originalSHAExact": true
+    }
+  ],
+  "retainedFailures": [
+    {
+      "stage": "shutil.copy2 metadata",
+      "error": "PermissionError chflags Operation not permitted",
+      "dataHadCopiedExact": true,
+      "correction": "copy original bytes without system flags",
+      "deviceMutation": false,
+      "classification": "量具准备/系统文件元数据"
+    },
+    {
+      "failedBuildExit": 65,
+      "cause": "copyfile did not retain executable script permissions",
+      "restoredOriginalModes": [
+        "Scripts/build.sh",
+        "Scripts/embed-runner-icon.sh"
+      ],
+      "classification": "量具准备/执行位丢失"
+    },
+    {
+      "stage": "WDA UI testing initialization",
+      "exitCode": 65,
+      "elapsedSeconds": 64.226,
+      "error": "Timed out while enabling automation mode.",
+      "classification": "设备驱动前置环境问题；具体原因未确定，不推定用户关闭设置",
+      "testSuitePassed": false,
+      "noBusinessInputReplayed": true
+    },
+    {
+      "stage": "initial WDA status over own USB tunnel",
+      "error": "ConnectionResetError54; usbmux Connect Result Number3",
+      "classification": "驱动未启动监听时的观测失败，不是字体功能失败"
+    },
+    {
+      "stage": "cleanup process check",
+      "error": "sandbox denied ps",
+      "classification": "量具环境；仅以授权权限接续同一只读清理核对"
+    }
+  ],
+  "cleanup": {
+    "originalAppsCount": 3,
+    "originalAppsMetadataExact": true,
+    "ownedAppAndDriverAbsent": true,
+    "usbProcessAbsent": true,
+    "usbListenerAbsent": true,
+    "driverExitCode": 65,
+    "usbExitCode": 143,
+    "inputsStillExact": 523,
+    "fontUIExecuted": false,
+    "cleanupPSInitiallySandboxDenied": true
+  },
+  "privacy": "Xcode失败自动生成的诊断包仅留本机受限原始证据目录；未上传或引用其私密正文。",
+  "remaining": "用户核对UI自动化并保持解锁后再建立新驱动会话；字体导入、实际字形及冷恢复仍未验证，C项保持未完成。",
+  "documentationAndSkillReview": "同步清单和路线图；复用现有量具规则，不新增技能或重复lessons。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/product-inputs.json",
+      "sha256": "eda2c88d73b24150a6c0b0352ec0231731fa181fb766f50df564565d43811f67"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/build-source.json",
+      "sha256": "adcddee7a910e6ef88925defed47971655d989cafd8c050581e9733b2152effb"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/build.log",
+      "sha256": "37203de0edf2df13da7fec5c34becd20ee08e5e6098b1aa81e44e59dee9d286a"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/fixture-qualification.json",
+      "sha256": "d78023cf924275e0686c6a44710afc748ce9bcadbbb1bc468052e0f6b8089a91"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/fixture-copy-failure.json",
+      "sha256": "0e6fa8fbce6943d79af4f547d07281ff71d29555a7a6f6bf6e2c80015116ce74"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/app-manifest.json",
+      "sha256": "dd75d6367dc512267fd8bb7b41beb27b33595594a003cf8d4448b9aab264cceb"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/app-install.json",
+      "sha256": "6fa6a8844757fd8ad5ae40d6bb8d8dd5c60cc2490119ec5b365b73ec604c3514"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/fixture-copy.json",
+      "sha256": "91d9a0cd844e858c44f4f960228dc19be418333d9ecadf952155af059558a7b7"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/wda-build.log",
+      "sha256": "c61fd1000d03292734e9cb82b0e7c84e24794697817f81dc7ccdf34632cb07ad"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/wda-copy-mode-correction.json",
+      "sha256": "b36735e2bbd9964862ad961b3634911836e236975fecd39038b51cd3cd548dc7"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/wda-build-corrected.log",
+      "sha256": "94b45e40d29411171c25d20ea6e7285cb924a037060f5a0e9e7025ec949303fc"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/driver-process.json",
+      "sha256": "de1ced14c78820548eac991331c04b254533fab580dea6b4636670a6e2394bab"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/driver-exit.json",
+      "sha256": "1737ec804488fc748b83570260f647b72b611b1594727d101ab184900beeddd7"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/driver.log",
+      "sha256": "7037b1004f84a19b75e18857fa8e2bfe928639ec7cf0e9f4d1963947b107b894"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/driver-status-error.json",
+      "sha256": "8cbc257e53c4974d0363e271704a94c8f69269c28190a66a85e340ac54c8dce0"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/usb-process.json",
+      "sha256": "75e9c98e97f3013ec46df7ab78c731f7f0fed2b94fbaccf9d53f098ea4517d12"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/usb-errors.log",
+      "sha256": "2f8125c1afa721b94dbd12c6441e1258bf35431257277af8f61407d80d827691"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/usb-stop-request.json",
+      "sha256": "5c504cc00c5ae64be945cb6ff7a70c23844b370088a2eb1428616e64744bfadd"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/app-uninstall.json",
+      "sha256": "3af0192466d8f9d87c8ec0722ea8b2efb60d5dbace8c9f47fe24250093cf71f8"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/driver-uninstall.json",
+      "sha256": "407d5b73b301da9511f42c5cd0bab0177940ae0e4ac2a3cf721866f1c64e199e"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/00-apps-before.json",
+      "sha256": "a4538db66fd27d62768d61f30093acd2df7cde892a4f7e6e853d1b80e88861db"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/99-apps-after.json",
+      "sha256": "29706f03b69a6854c93ead133599c783d2e425fa2b78a9cd03e881b870cec7ae"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/99-cleanup.json",
+      "sha256": "aa4b63d3082a7893914be958919757bfe0fb21f3ce6b2f4f0f545987003c5777"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/sign.py",
+      "sha256": "7dcd181e605dbf156000804208b602f027862d884f3638583579292d7fa5cde3"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/start-driver.py",
+      "sha256": "822fa28e48d9c95679302e32e3c2ae0807015ba606eeea01dde2710b5cb86abf"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/usb.py",
+      "sha256": "4dc522c51239929194a7038680a35469307d6916192804a42c414d626c9d1bd8"
+    },
+    {
+      "path": "/private/tmp/fbooks-font-otf-ios-physical-20261207/device-details.json",
+      "sha256": "abdc82793c13ebad3335b49439651a822ab1997564c8862b5bd7cf9f7f3f55af"
+    }
+  ]
+}

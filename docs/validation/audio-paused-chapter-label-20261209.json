@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-09",
+  "status": "paused_chapter_label_precision_fixed_and_android_native_forward_reverse_verified",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-manual-comic-audio-20261209",
+  "userFeedback": "暂停播放后切换章节时目录按钮不切换，播放中才切换。",
+  "cause": "MP4章节解析保留微秒，播放器seek/存储/状态使用毫秒；真实第二章22364988微秒，暂停seek落到22364毫秒。原UI以微秒起点比较，仍判上一章，播放推进后才变更。",
+  "change": "AudioChapterNavigation仅将归属比较统一为chapter.start.inMilliseconds <= value.position.inMilliseconds；实际跳转值、媒体状态、数据库schema及解析精度不变。",
+  "fixture": {
+    "file": "Fbooks-Audible-1209.m4b",
+    "SHA256": "a194099543691b0700d88806929925230d579bd40301a72f940533755757d843",
+    "secondChapterMicroseconds": 22364988,
+    "seekAndStoredMilliseconds": 22364
+  },
+  "verificationPlan": {
+    "widget": "实际AudioController及章节导航UI，外部engine/仓储/章节reader替身；三尺寸用12秒+750微秒起点，暂停切章后按钮和重开选中行立即一致，同时保留旧目录防串轨用例。",
+    "realContract": "实际Mp4AudioChapterReader读取同一原创M4B；旧/新独立Profile以正式目录实际触摸跳章，SQLite和Android语义核对暂停/位置/按钮/选中行。",
+    "excluded": "未重测真实声音，保留用户既有三项通过；不新增编解码/真平板/来电等矩阵。"
+  },
+  "regression": {
+    "red": "audio-paused-chapter-red-corrected.log，三尺寸均目录第二章标签缺席。",
+    "greenRelatedPassed": 57,
+    "fullTestsPassed": 5550,
+    "analysis": "No issues found",
+    "fullLog": "audio-paused-chapter-full-resumed.log"
+  },
+  "nativeBeforeFix": {
+    "file": "chapter-ui-red-storage.json",
+    "pausedSecondChapterSelectedButLabelStillFirst": true,
+    "storedPositionMs": 22364
+  },
+  "artifact": {
+    "APK": "/private/tmp/fbooks-manual-comic-audio-20261209/Fbooks-Paused-Chapter-UI-Fixed-1209-arm64-profile.apk",
+    "SHA256": "a2185f730327f1526b777b3cdb4a261e2209fd3c15a0ac0b6be72b33e74071d2",
+    "bytes": 92324631,
+    "sameSignerAsInstalled": true,
+    "allCurrent519InputsExact": true,
+    "ZIPCRC": "ok",
+    "arm64Profile": true,
+    "installed": true,
+    "protection": {
+      "APK_SHA256": "a2185f730327f1526b777b3cdb4a261e2209fd3c15a0ac0b6be72b33e74071d2",
+      "onDeviceAPKExact": true,
+      "all12TablesExact": true,
+      "managedAssetsExact": true,
+      "flutterPreferencesExact": true,
+      "inPlaceUpdate": true,
+      "notOriginalApp": true
+    }
+  },
+  "nativeAfterFix": {
+    "pausedForwardToSecondUpdatesLabel": true,
+    "pausedReverseToFirstUpdatesLabel": true,
+    "reopenedSecondRowSelected": true,
+    "keptPausedAtAllCorrectedCheckpoints": true,
+    "correctedSceneNoPlayInput": true,
+    "priorAccidentalTrackTapPreserved": true,
+    "finalPosition": "first chapter / paused"
+  },
+  "retainedFailures": [
+    "首标签断言错用中文，测试实际为英文，按AppLocalizations修正后才复现产品问题。",
+    "初轮全量/构建随会话中断停止，进程只读核无残留后以新日志完成；原中断日志保留。",
+    "系统章节行包含标题和时间的合并标签，8秒守卫失败；只读核实际树后接续未发选择，不加超时。",
+    "量具误将覆盖整页的合并语义当书卡，中心点击命中音轨行而触发一次播放；已向用户说明并核回暂停。该场景不计静音/暂停验证；修正为Button类型及小范围边界守卫后，新组正反跳章均核暂停。"
+  ],
+  "acceptanceBoundary": "目录按钮和选中行真机正反暂停跳章技术复验通过；原听辨通过保持。包和样本保留，当前暂停第一章；未请求或推定用户另一次人工验收。",
+  "documentationAndSkillAssessment": "同步验收记录/清单/路线图与量具教训。无新架构或外部协议变化，不扩写架构；现有Widget技能足够，无需新技能。"
+}

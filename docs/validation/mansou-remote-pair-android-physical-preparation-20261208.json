@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-08",
+  "status": "prepared_current_APK_and_public_remote_pair_sample_physical_locked_not_installed",
+  "rawEvidenceRoot": "/private/tmp/fbooks-mansou-remote-pair-android-20261208",
+  "originalRequirement": "C真机备份、导出与统计／双书专项：特别是远程漫画跨章节联动；保留活动窗格驱动与计时、手动暂停规则。",
+  "lastGoalTurnClassification": "progress_CCC_real_contract_and_tablet_online_two_chapters_cold_resume_completed",
+  "validationPlan": {
+    "mock": "无产品修改，既有联动焦点切换/过期跟随取消与位置映射回归保留；本轮不重复框架默认行为或全量分支。",
+    "nativeRealContract": "当前同一正式main独立APK，在Android真机正式导入用户23页CBZ并配对CCC40章远程书。仅在前两公开章内核联动跨章/反向、关闭联动独立、完整格式定位和冷恢复；原生输入回执不足以证明业务页变，实际画面与完整locator分别核。",
+    "excluded": "不创建共享服务下载任务、不进入付费章、不修改源/插件/账户，不重做已过单书或全性能矩阵，不提前声音与AP专项。"
+  },
+  "prepared": {
+    "status": "prepared_not_installed_locked",
+    "APK": "/private/tmp/fbooks-current-android-acceptance-20261208/Fbooks-current-acceptance-arm64-debug.apk",
+    "APK_SHA256": "d028d44e4e36c469162559d556055e68dc857d0d144fb9b10e09d58aa2a853d3",
+    "currentRoot519InputsExact": true,
+    "reuseExistingAPKNoBuild": true,
+    "localCBZ_SHA256": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+    "localImageCount": 23,
+    "remoteBook": "CCC 異人茶跡 / 161",
+    "remoteChapters": 40,
+    "pairPlan": "本地23页CBZ与远程40章CCC配对；本地0→1的全书比例使远程跟随跨到第2章，反向回第1章，关闭联动验证独立，再核两书完整定位/冷恢复。仅使用前两公开章，不进入付费章。",
+    "expectedForwardChapterIndex": 1,
+    "testScope": "原真机远程跨章联动要求；不是重复平板单书，也不假设两本远程才满足。",
+    "driverJARSHA256": {
+      "coordinate-dump.jar": "7551f259f07138eea5b21d203b4ade3fa7baa2fdd2121af3642441e54379d9f2",
+      "query-focused.jar": "e9f2a0bd323982982c65d6726b6edc2327958881658ddc938f57780ff3f3146a"
+    },
+    "notPushedInstalledOrInputSent": true
+  },
+  "device": {
+    "connectedPhysicalSerial": "c7a3d160",
+    "model": "23117RK66C",
+    "locked": true,
+    "ownPackageAbsent": true,
+    "originalSettings": {
+      "stay_on_while_plugged_in": "0",
+      "accelerometer_rotation": "1",
+      "user_rotation": "1"
+    },
+    "noInstallationPushInputOrSettingsMutation": true
+  },
+  "extraCandidateReadOnly": {
+    "source": "default:ccc",
+    "comicId": "296",
+    "title": "帶我去球場",
+    "detailHTTP": 200,
+    "chapterCount": 8,
+    "onlyFirstChapterListedAsPublicAmongFirstThree": true,
+    "decision": "不选作跨章目标，不请求付费章。采用已验证CCC161公开前两章与本地CBZ配对，未要求两个远程源才能构成远程跨章联动。",
+    "evidenceRoot": "/private/tmp/fbooks-mansou-alternative-sources-20261208/pair-preparation",
+    "notReadingPassed": true
+  },
+  "boundary": "准备完成后才请求一次解锁及可能的本次安装弹窗配合；沿用USB安装授权。实时锁屏时没有安装/推送/设备输入/设置修改。",
+  "notEntireChecklistCompletion": true,
+  "documentationAndSkillReview": {
+    "newSkillNeeded": false,
+    "reason": "复用上一轮已修正脱敏的原生守卫、快照和输入量具；无需技能修改。"
+  },
+  "evidenceSHA256": {
+    "01-prepared.json": "4cd267700d34b1a068f3674fb3c10b19f07f7910b6941aab577f4aac254632f7",
+    "02-device-readonly-baseline.json": "3d7168e817c20aef435e7138d5c9543768056add135a3f29ab9bb046bd51d95d",
+    "02-original-packages.txt": "8cafa13c2ddc462cd7c9c97e9054793c08663c2573500d45e8004505f8dea4f2",
+    "coordinate-dump.jar": "7551f259f07138eea5b21d203b4ade3fa7baa2fdd2121af3642441e54379d9f2",
+    "query-focused.jar": "e9f2a0bd323982982c65d6726b6edc2327958881658ddc938f57780ff3f3146a"
+  }
+}

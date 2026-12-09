@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_tablet_emulator_formal_mansou_readonly_management_keyboard_filters_selection_scroll_landscape_and_cold_configuration_passed",
+  "rawEvidenceRoot": "/private/tmp/fbooks-tablet-mansou-20261208",
+  "notEntireChecklistCompletion": true,
+  "scope": "按用户接受的平板模拟器条件，复用现有NUC Mansou的只读源元数据；验证正式设置配置、原生软键、类型/状态/收藏筛选、全/部分选择、实际320源列表双向滚动、稳定横屏和冷来源配置。没有服务器启停/收藏写操作，不把管理元数据成功等同社区漫画取章成功。",
+  "host": {
+    "serial": "emulator-5566",
+    "dedicatedAVD": "FbooksTabletComic20261208",
+    "API": 36,
+    "portraitPixels": [
+      1600,
+      2560
+    ],
+    "landscapePixels": [
+      2560,
+      1600
+    ],
+    "density": 240,
+    "GPU": "SwiftShader",
+    "previousProcessTerminalVerifiedBeforeReuse": true,
+    "sharedAVDsUntouched": true
+  },
+  "artifact": {
+    "formalMain": true,
+    "APK_SHA256": "467114edbc34675b2ff3b25f39f73cbecdac4f10a3c76d9d0c24de9e26139772",
+    "providerOverrides": false,
+    "unchangedRootProductInputs": 1362,
+    "androidHostInputs": 24,
+    "qualificationReference": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+    "currentMainActivitySHA256": "358b604b5c1e82f207ff160315ecaab6a9fefa9e65da99cdbab35c98e02a5dc8"
+  },
+  "plan": {
+    "mockAndRegression": "无产品代码、依赖、schema变更；复用当前精确输入的analyze无问题/5524全量和前轮管理逻辑/HTTP契约回归，不机械重跑或新增重复分支测试。",
+    "nativeRealContract": "正式main独立包，真实系统输入与软键、原生控件和OS画面；只读NUC实际3漫画源/320小说源，保存前后核心及所有既有任务JSON。只验平板差异，不重复两端手机写入/401/部分失败矩阵。",
+    "excluded": "真实社区漫画详情/章节/跨章、认证部署、真实平板硬件、人工手感/性能、声音和无线切网均不由本组证明。"
+  },
+  "configuration": {
+    "entry": "Settings → Manage source → Add source → Mansou",
+    "nativeTypedOnceAndAllThreeFieldsReadBackBeforeSave": true,
+    "name": "TabletMansou1208",
+    "tokenBlankForExistingNoAuthDeployment": true,
+    "onlyOneLocalSourceRowCreated": true,
+    "endpointNotPublished": true
+  },
+  "softKeyboard": {
+    "realOSKeyboardShown": true,
+    "realNativeZKeyTaps": 4,
+    "queryReadback": "zzzz",
+    "noMatchingSourceVerified": true,
+    "clearedWithFourOSDeleteKeys": true,
+    "clearReadbackEmpty": true,
+    "ChineseIMEClaim": false,
+    "keyCoordsFromReviewedOSImage": [
+      244,
+      2330
+    ]
+  },
+  "filtersAndSelection": {
+    "comicTypeExact3Names": true,
+    "selectionCounts": [
+      0,
+      3,
+      2,
+      3,
+      0
+    ],
+    "noApplyOrServerWriteClicked": true,
+    "favoriteFilterEmptyExpected0": true,
+    "disabledFilterEmptyExpected0": true,
+    "enabledFilterExact3": true,
+    "stateResetAllExact3": true,
+    "all12LocalRawTablesExact": true,
+    "serverSharedScopeNoticeVisible": true,
+    "rawVsRedactedSnapshotMismatchRetainedAndCorrectedOffline": true,
+    "noFiltersReplayed": true
+  },
+  "listScrolling": {
+    "actualServerNovelCount": 320,
+    "forwardSwipes": 3,
+    "reverseSwipesToTop": 3,
+    "trace": [
+      {
+        "stage": "top",
+        "names": [
+          "格格党小说 ",
+          "非凡看书",
+          "顶点小说",
+          "小说精华阁",
+          "骑士小说",
+          "耽美小说网",
+          "ryw笔趣阁78",
+          "第一版主网",
+          "霹雳书坊",
+          "新笔趣阁",
+          "八一.mu",
+          "83中文S",
+          "风行.MU",
+          "千凡小说",
+          "18mh",
+          "平板电子书网",
+          "52书库1",
+          "森林ᵐᵘ -"
+        ]
+      },
+      {
+        "stage": "forward0",
+        "names": [
+          "83中文S",
+          "风行.MU",
+          "千凡小说",
+          "18mh",
+          "平板电子书网",
+          "52书库1",
+          "森林ᵐᵘ -",
+          "笔趣阁",
+          "爱爱中文网",
+          "哎呦文学",
+          "22笔趣阁",
+          "酷酷看书网",
+          "明智屋",
+          "笔趣阁biquge365",
+          "同人小说（自制）",
+          "爱搬文屋",
+          "zhsxs",
+          "无奈书库",
+          "抖音小说",
+          "潇湘书院"
+        ]
+      },
+      {
+        "stage": "forward1",
+        "names": [
+          "同人小说（自制）",
+          "爱搬文屋",
+          "zhsxs",
+          "无奈书库",
+          "抖音小说",
+          "潇湘书院",
+          "手机看书",
+          "爱随心看",
+          "人文书库",
+          "📗阅友小说",
+          "就爱言情",
+          "神话之后",
+          "万层中文",
+          "天堂深圳",
+          "望书阁网",
+          "话本小说",
+          "同创文学",
+          "手机看书",
+          "📖 靠谱小说",
+          "奇书网网",
+          "阅友小说"
+        ]
+      },
+      {
+        "stage": "forward2",
+        "names": [
+          "话本小说",
+          "同创文学",
+          "手机看书",
+          "📖 靠谱小说",
+          "奇书网网",
+          "阅友小说",
+          "刺猬猫备用",
+          "甜梦耽美",
+          "天堂深圳",
+          "望书阁网",
+          "果露小说",
+          "阅友小说",
+          "随心看吧",
+          "爱搬文屋",
+          "望书阁网",
+          "宠耳小说",
+          "奇书网包",
+          "风扇枕说（日语）",
+          "万层中文",
+          "全本同人"
+        ]
+      },
+      {
+        "stage": "reverse0",
+        "names": [
+          "zhsxs",
+          "无奈书库",
+          "抖音小说",
+          "潇湘书院",
+          "手机看书",
+          "爱随心看",
+          "人文书库",
+          "📗阅友小说",
+          "就爱言情",
+          "神话之后",
+          "万层中文",
+          "天堂深圳",
+          "望书阁网",
+          "话本小说",
+          "同创文学",
+          "手机看书",
+          "📖 靠谱小说",
+          "奇书网网",
+          "阅友小说"
+        ]
+      },
+      {
+        "stage": "reverse1",
+        "names": [
+          "83中文S",
+          "风行.MU",
+          "千凡小说",
+          "18mh",
+          "平板电子书网",
+          "52书库1",
+          "森林ᵐᵘ -",
+          "笔趣阁",
+          "爱爱中文网",
+          "哎呦文学",
+          "22笔趣阁",
+          "酷酷看书网",
+          "明智屋",
+          "笔趣阁biquge365",
+          "同人小说（自制）",
+          "爱搬文屋",
+          "zhsxs",
+          "无奈书库",
+          "抖音小说",
+          "潇湘书院"
+        ]
+      },
+      {
+        "stage": "reverse2",
+        "names": [
+          "格格党小说 ",
+          "非凡看书",
+          "顶点小说",
+          "小说精华阁",
+          "骑士小说",
+          "耽美小说网",
+          "ryw笔趣阁78",
+          "第一版主网",
+          "霹雳书坊",
+          "新笔趣阁",
+          "八一.mu",
+          "83中文S",
+          "风行.MU",
+          "千凡小说",
+          "18mh",
+          "平板电子书网",
+          "52书库1",
+          "森林ᵐᵘ -"
+        ]
+      }
+    ],
+    "bothDirectionsChangedVisibleSourceNames": true,
+    "firstNovelAndSelectionHeaderRestored": true,
+    "landscapeTypeAndZeroSelectionRetained": false,
+    "all12LocalTablesExact": true,
+    "notFull320RowTraversalClaim": true,
+    "landscapeQualification": "18图实际竖屏，命令不等于旋转；后续21组核实际横屏几何/OS图/树，原错误边界保留"
+  },
+  "landscape": {
+    "actualPixels": [
+      2560,
+      1600
+    ],
+    "rotation": 1,
+    "formalManagementOpenedAlreadyLandscape": true,
+    "zeroSelectionAndAllType": true,
+    "all12RawTablesExact": true,
+    "earlier18PortraitAnd21RotationAnimationImagesNotAcceptedAsStableLayout": true
+  },
+  "coldConfiguration": {
+    "oldPID": [
+      "3364"
+    ],
+    "newPID": [
+      "8929"
+    ],
+    "all12RawTablesExact": true,
+    "FlutterPreferencesExact": true,
+    "formalSettingsSourceManagementReopened": true,
+    "metadataLoadedWithoutReenteringEndpoint": true,
+    "allTypeAndZeroSelectionOnNewRoute": true,
+    "noClaimOfFilterPersistence": true,
+    "noTokenAuthClaimForNoAuthDeployment": true
+  },
+  "serverPreservation": {
+    "comicCoreExact": true,
+    "comicCount": 3,
+    "novelCoreExact": true,
+    "novelCount": 320,
+    "coreExcludedOnlyDynamicHealthAndQuality": true,
+    "allExistingComicDownloadsFullJSONExact": true,
+    "allExistingNovelDownloadsFullJSONExact": true,
+    "coreSHA256": {
+      "comics": "120fd9e6af605c6128cae4783c276b8880ab5f0dac3a9a0982f3ca12bf9c900a",
+      "novels": "7bb376b60bb4948e0e6c8dfc1f5b717286dd50b2e69071ad5aae083c55333200"
+    },
+    "onlyReadRequestsSentByAcceptanceScripts": true,
+    "noSharedSourcePluginAuthOrTaskWrites": true
+  },
+  "images": {
+    "originalsRetained": true,
+    "portraitKeyboard": {
+      "originalPixels": [
+        1600,
+        2560
+      ],
+      "originalBytes": 333679,
+      "reviewPixels": [
+        800,
+        1280
+      ],
+      "reviewJPEGBytes": 124210,
+      "file": "13-keyboard-review.jpg",
+      "visuallyReviewed": true
+    },
+    "stableLandscape": {
+      "originalPixels": [
+        2560,
+        1600
+      ],
+      "originalBytes": 231491,
+      "reviewPixels": [
+        1280,
+        800
+      ],
+      "reviewJPEGBytes": 80290,
+      "file": "24-stable-landscape-review.jpg",
+      "visuallyReviewed": true
+    },
+    "rejectedSamples": [
+      "18-landscape-original.png实际竖屏",
+      "21-qualified-landscape-original.png为旋转过渡帧"
+    ]
+  },
+  "preservedFailures": [
+    {
+      "class": "measurement",
+      "evidence": "08-source-saved-*、09-source-saved-readonly",
+      "detail": "来源卡合并名称/主机标签，精确纯名称等待超时；只读同次保存已生效且仅一来源行，没有重复保存。"
+    },
+    {
+      "class": "measurement_privacy_boundary",
+      "evidence": "17-post-filters、17-filters-result.json",
+      "detail": "将snapshot返回的原始表与已脱敏共享JSON混比，保护断言失败；复用09/17已存原始SQLite按全部字段精确比较通过，不重放筛选。"
+    },
+    {
+      "class": "measurement",
+      "evidence": "18-scroll-result.json、21-rotation-qualification.json、24-landscape-result.json",
+      "detail": "user_rotation请求不证明实际横屏：18图仍1600×2560，21图捕获旋转动画。两者不计稳定横屏。24组已处于实际横屏，正式重开管理页核2560×1600/原生树/OS图；21组dump前后accelerometer_rotation均0，不能据先前值1归因UiAutomator。"
+    },
+    {
+      "class": "measurement",
+      "evidence": "temporary native.py preview",
+      "detail": "便捷预览曾直接打印来源主机字段；落盘已脱敏。临时控制台打印统一经过相同sanitize，私有服务入口纳入Git忽略本机发现文件，不进入共享验收记录。"
+    }
+  ],
+  "cleanup": {
+    "sourceRemovedViaFormalConfirmation": true,
+    "all12RawTablesRestoredExactEmpty": true,
+    "managedFilesEmpty": true,
+    "exclusivePackageAndToolsAbsent": true,
+    "noOwnForwarding": true,
+    "ownColdProcessNoRenderFlexOverflow": true,
+    "physicalDevicesNotUsedByThisTabletStage": true,
+    "emulatorShutdownPending": false,
+    "emulatorProcessTerminalExitCode": 0
+  },
+  "remaining": [
+    "普通社区漫画详情/章节可用性与手机/平板跨章，仍由真实来源专项跟踪。",
+    "认证和服务器写入复用此前手机/真实HTTP证据，本组只读不外推平板逐分支写入矩阵。",
+    "声音听辨按用户要求稍后；Android切网单独准备，当前系统安装拒绝待本次弹窗配合；AP隔离仍独立未验。"
+  ],
+  "documentationAndSkillReview": {
+    "updated": [
+      "tasks/reader-feature-backlog.md",
+      "tasks/mansou-source-management.md",
+      "docs/roadmap.md",
+      "docs/validation/remaining-checklist-audit-20261207.json",
+      "tasks/lessons.md"
+    ],
+    "newSkillNeeded": false,
+    "reason": "现有系统输入、快照及原生量具已足够；精确比较脱敏边界与实际旋转资格写入现有经验。"
+  }
+}

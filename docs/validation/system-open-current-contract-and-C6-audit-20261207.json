@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-07",
+  "status": "original_C6_requirements_audited_complete_with_user_accepted_specific_system_boundary",
+  "scope": "仅审计原C6三条要求；当前正式入口独立iPad模拟器Files有效MOBI成功与加密MOBI拒绝契约冒烟。",
+  "originalRequirement": {
+    "introducedByCommit": "3455a05",
+    "text": "iOS 已通过 TXT／PDF／EPUB／CBZ 单文件打开，补齐其余支持格式与多文件直接打开；macOS Finder 实际拖放继续待验。"
+  },
+  "verificationPlan": {
+    "unitAndWidget": "无产品修改，548产品输入与既有5488基线精确；不新增重复实现测试、不重跑全量。",
+    "nativeContract": "从真实Files长按→打开方式→fBooks交接一个有效MOBI和一个加密标记MOBI；正常关闭后冻结12表/资产基线，核拒绝保护。",
+    "excluded": "不重跑八格式矩阵，不计真机/真实声音/完整读屏通过；不把系统分享写作直接多选成功。"
+  },
+  "environment": {
+    "deviceName": "Fbooks Open Smoke 20261207",
+    "device": "EEFCFC22-3DE1-482F-914B-C13FD6B61FCE",
+    "type": "iPad Pro11 M4",
+    "runtime": "iOS26.5",
+    "bundle": "com.github.vonhezhou.fbooks",
+    "formalMain": true,
+    "debugSimulator": true,
+    "noProviderOrIncomingRequestInjection": true,
+    "noProductOrNativePatch": true,
+    "inputVerification": {
+      "count": 548,
+      "different": []
+    },
+    "physicalDeviceQueriedOrUsed": false,
+    "otherSimulatorInputs": false
+  },
+  "fixtures": [
+    {
+      "name": "01-current-valid.mobi",
+      "bytes": 551,
+      "sha256": "bcfd2acb6424cf4460651385feb85b5964bbbf3df72578b382f48a886aa015b4"
+    },
+    {
+      "name": "02-current-protected.mobi",
+      "bytes": 551,
+      "sha256": "e6573220a9d5d9c4d9fb24a3e8e798de344b7e43ca900a4b3c2822be1b5b62cc"
+    }
+  ],
+  "success": {
+    "method": "Files真实菜单打开",
+    "pid": 64485,
+    "publicationID": "dc9e0644-51b7-4582-bd1b-3d7c2e5fc83d",
+    "format": "mobi",
+    "visibleBody": "System open contract\nCurrent direct-open valid MOBI body.\nStable source and protected import boundary.",
+    "managedSHAEqualsSource": true,
+    "locator": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": 1,
+      "character": 0,
+      "chapter": "mobi:index.html",
+      "version": 1,
+      "key": "mobi:index.html",
+      "revision": "89-413f851c-23de9fe0",
+      "start": 0,
+      "end": 0
+    }
+  },
+  "rejection": {
+    "visibleText": "无法添加出版物：DrmProtectedException: MOBI Fixture",
+    "tablesExact": 12,
+    "allThreeAssetsExact": true,
+    "publicationCount": 1,
+    "locatorExact": true,
+    "samePID": true
+  },
+  "requirementAudit": [
+    {
+      "requirement": "iOS其余支持格式",
+      "evidence": [
+        "system-open-ios-native-20261127.json",
+        "system-open-formats-ios-physical-20261201.json",
+        "kf8-full-images-ios-physical-20261201.json"
+      ],
+      "finding": "MOBI6/KF8/FB2/Markdown/HTML/MP3/M4A/M4B正式单文件交接、文字重复去重、目录确认与加密拒绝已有证据；当前正式入口成功/拒绝冒烟补足。音频仅交接与时长，不声称听辨。",
+      "satisfied": true
+    },
+    {
+      "requirement": "直接多文件打开",
+      "evidence": [
+        "system-open-ios-multi-native-boundary-20261128.json",
+        "system-open-ios-multi-physical-boundary-20261201.json",
+        "accepted-boundaries-and-sharing-architecture-20261207.json"
+      ],
+      "finding": "用户接受仅iPhone12/iOS27.2.1与iPad/iOS26.5 Files只交一个URL的系统限制；对应批量走既有系统分享。旧直接打开失败不改写；其他OS/提供方未外推，不新增原清单之外门槛。",
+      "satisfiedWithinAcceptedBoundary": true
+    },
+    {
+      "requirement": "macOS Finder实际拖放",
+      "evidence": [
+        "finder-drop-native-20261127.json",
+        "macos-batch-drop-open-native-20261127.json"
+      ],
+      "finding": "Finder真实单/双文件、重复及新旧混合、目录入口、拒绝后恢复、别名去重、新进程身份/资产保持；LaunchServices双URL与重复亦有证据。",
+      "satisfied": true
+    }
+  ],
+  "retainedFailures": [
+    {
+      "kind": "environment",
+      "event": "首sandbox simctl无法访问CoreSimulator；获自动审批后访问成功，不归因产品。"
+    },
+    {
+      "kind": "measurement",
+      "event": "正文控件即时树与关闭动画即时树未稳；Files首次长按前守卫无节点，未发送；只读稳态后接续。关闭后首次reading_sessions尚在保存，保留原快照，以后续两次12表精确作为拒绝基线。"
+    },
+    {
+      "kind": "measurement",
+      "event": "清理后错误等待全选5秒失败；正式移除已回普通空库，未发全选；改只读核11表空与默认来源保持。"
+    },
+    {
+      "kind": "measurement",
+      "event": "系统python缺PIL，图处理未生成；后使用sips真实裁剪确认，保留原图；第一次rg使用不存在文件路径不归因产品。"
+    },
+    {
+      "kind": "knownAccessibilityGap",
+      "event": "批量栏退出选择/删除两个图标原生Button无label；OS图和代码确认删除几何后完成清理。此轮未修，不能称完整无障碍通过。"
+    }
+  ],
+  "cleanup": {
+    "elevenTablesEmpty": true,
+    "defaultSourcePreserved": true,
+    "managedAssetsRemoved": [
+      "b762a1f5-8e92-42bc-81ea-91dbb0cbfc55",
+      "cd5f3804-bdf3-43c4-8d31-4d3521970ad6"
+    ],
+    "sourceDirectoryRemoved": true,
+    "sessionDeleted": true,
+    "ownPackageUninstalled": true,
+    "ownSimulatorShutdownAndDeleted": true,
+    "otherSimulatorsOrPhysicalDevicesOperated": false
+  },
+  "driver": {
+    "stoppedIntentionally": true,
+    "exitCode": 73,
+    "xctestSuitePassedClaimed": false,
+    "interruptedResultBundleFailure": "主动停止后xcodebuild退出73，xcresult的1_Test日志未结束导致结果包保存失败；原始WDA请求/节点/SQLite证据独立保留，不声称XCTest套件通过。"
+  },
+  "imageProcessing": {
+    "original": {
+      "pixels": [
+        1668,
+        2420
+      ],
+      "format": "PNG",
+      "bytes": 129369
+    },
+    "uploadedCrop": {
+      "pixels": [
+        1540,
+        260
+      ],
+      "format": "PNG",
+      "bytes": 17916
+    },
+    "cropVerifiedVisually": true
+  },
+  "evidenceRoot": "/private/tmp/fbooks-system-open-current-ios-20261207",
+  "references": {
+    "docs/validation/system-open-ios-native-20261127.json": "d326621e6f9ca712e1e62b4c8f9fbfae72bcc2a0e2833c5dc9166f5e47c40982",
+    "docs/validation/system-open-formats-ios-physical-20261201.json": "96e0aec6fe89f778c2ec0de689966b844a1af5e32c9d230a8fc7a28498a9d9ef",
+    "docs/validation/kf8-full-images-ios-physical-20261201.json": "9324a9463ad95e8b898829fa53ee99a809d6213403c830e10128cfc6e09b75a9",
+    "docs/validation/finder-drop-native-20261127.json": "ed8be74cbdd0b9a0e3866792e8c557e524c1bf6b43d532cce738f6154ff11a5b",
+    "docs/validation/macos-batch-drop-open-native-20261127.json": "9e16a53740ae73e9f1234f54e53ac5e6d8967684c4d070ab50a25b6fbf2b9ee7",
+    "docs/validation/system-open-ios-multi-native-boundary-20261128.json": "90b30b60cc554fa9574018593c30ccaad34de3f6bfe7ef30f706e3acf992c7a5",
+    "docs/validation/system-open-ios-multi-physical-boundary-20261201.json": "b48c6721049d9e9c027bcf00b58064e8e1f52c4ddc81a2893e2c2aa832772d7e",
+    "docs/validation/accepted-boundaries-and-sharing-architecture-20261207.json": "01d5d142de656e27cd3894dd23e692bfc23a0376bc9a7d82b6413c4012364a82"
+  },
+  "documentationAndSkillAssessment": "补足C6逐条审计、更新当前清单/路线图和已接受系统边界描述；现有技能足够，无需新增技能。历史报告的未完状态保留为当时事实。",
+  "evidenceManifestSHA256": "2d93b477adfbb81d8e95978e650b28516f445bfed101adf5639153832fd1642a"
+}

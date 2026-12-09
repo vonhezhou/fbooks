@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_iphone_real_bycopy_delayed_explicit_read_after_callback_release_and_sender_exit",
+  "scope": "iPhone12/iOS27.2.1，正式main独立Release发送包，真实系统分享面板交给独立原生接收应用；书籍和元数据首次显式读取、取消及冷恢复。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-ios-delayed-share-20261207",
+  "verificationPlan": {
+    "unit": "无产品修改；沿用并实际执行分享平台动作、导出器及菜单13项定向测试，全部通过。",
+    "realContract": "书籍与元数据各一次完整系统ByCopy交接，45秒配置延迟、回调/业务释放/退出先于读取；真实取消和同请求清理。",
+    "excluded": "不重复全量测试或分析；无新增产品代码。第三方提供方按D延期，不把系统复制时机、七天实等、正式发布AppGroup或所有格式视为本次已验。"
+  },
+  "artifact": {
+    "frozenInputs": 1426,
+    "nonNativeInputChanges": [],
+    "nativeInputChanges": [
+      "ios/Runner/AppDelegate.swift",
+      "ios/Runner/Base.lproj/Main.storyboard",
+      "ios/Shared/ShareInbox.swift",
+      "ios/Flutter/flutter_export_environment.sh",
+      "ios/Flutter/Generated.xcconfig"
+    ],
+    "signedFiles": 164,
+    "formalMain": true,
+    "providerOverrides": false,
+    "nativeObserverOnly": true
+  },
+  "build": {
+    "releaseSeconds": 53.6,
+    "sharePlusVersion": "12.0.2",
+    "providerOverrides": false
+  },
+  "observationBoundary": {
+    "callback": "UIActivity completion旁观器调用原handler且参数原样传递；记录原插件FlutterResult返回，不直接记录Dart continuation。",
+    "release": "真实书籍文件操作按钮重新启用，OS图无spinner且alert API无系统提示，确认菜单finally的await release结束。",
+    "receiver": "RemoteOpenInApplication-ByCopy；首次Data(contentsOf:)在回调和发送退出后。系统可能在交接时已复制文件，不能称系统首次读源或原文件租约读取发生在回调后。",
+    "marker": "接收进程本地uptime标记host已核发送UI恢复及state1，纯观测不改timer。",
+    "nativeChanges": "独立签名私有空收件队列隔离原AppGroup；临时宿主controller旁观器/Storyboard及两个生成构建路径文件。Dart/资源/锁文件冻结不变。"
+  },
+  "protocol": {
+    "minimumDelaySeconds": 45,
+    "nativeMaximumSeconds": 75,
+    "hostObservationSeconds": 90,
+    "deadlinesNeverIncreased": true
+  },
+  "cases": [
+    {
+      "status": "passed_scoped_real_bycopy_book_handoff_callback_release_process_exit_and_delayed_explicit_read",
+      "senderPID": 9627,
+      "receiverPID": 9651,
+      "activityID": "514E8E65-89D2-419E-9244-409007B26C49",
+      "receiptID": "A756BD1D-BF53-4A9A-95CA-04D6712CAA80",
+      "nativeReadDelaySeconds": 47.20198362501105,
+      "afterCallbackSeconds": 46.63943058333825,
+      "afterSenderReadyStoppedSeconds": 41.51517208333826,
+      "senderStoppedState": 1,
+      "sameReceiverPIDAfterObservation": true,
+      "payloadValidation": {
+        "nativeAndHostSHA256Exact": true,
+        "bytes": 1063,
+        "zipCRCExact": true,
+        "entryOrder": [
+          "001.png",
+          "002.png",
+          "003.png",
+          "004.png"
+        ],
+        "eachImageBytesExact": true
+      }
+    },
+    {
+      "status": "passed_scoped_real_bycopy_metadata_handoff_callback_release_process_exit_and_delayed_explicit_read",
+      "senderPID": 9680,
+      "receiverPID": 9651,
+      "activityID": "BDB6B413-BE29-4895-88F5-B5D10096FB97",
+      "receiptID": "E1C195D7-3E49-4733-A023-472105C21DC6",
+      "nativeReadDelaySeconds": 47.19410187500762,
+      "afterCallbackSeconds": 46.607217166689225,
+      "afterSenderReadyStoppedSeconds": 41.616465875005815,
+      "senderStoppedState": 1,
+      "sameReceiverPIDAfterObservation": true,
+      "payloadValidation": {
+        "nativeAndHostSHA256Exact": true,
+        "bytes": 277,
+        "exactThirteenFields": [
+          "version",
+          "title",
+          "authors",
+          "format",
+          "description",
+          "publishedAt",
+          "tags",
+          "publisher",
+          "language",
+          "identifier",
+          "series",
+          "seriesNumber",
+          "rating"
+        ],
+        "valuesExact": true,
+        "noInternalIdsPathsOrCredentialsFields": true
+      }
+    }
+  ],
+  "coldAndCancellation": {
+    "bookColdPIDs": [
+      9627,
+      9680
+    ],
+    "metadataColdPIDs": [
+      9680,
+      9710
+    ],
+    "bookColdAllTwelveTablesPreferencesManagedAndSnapshotsExact": true,
+    "metadataStoppedAllTwelveTablesPreferencesManagedAndFourSnapshotsExact": true,
+    "cancel": {
+      "allTwelveTablesExact": true,
+      "allPreferencesExact": true,
+      "managedFileSHAExact": true,
+      "fourOldRequestsPayloadAndMarkersExact": true,
+      "beforeRequestCount": 5,
+      "afterRequestCount": 4,
+      "onlyCancelledRequestRemoved": [
+        "Library/Caches/fbooks-publication-share/request-2nKKwm/book-Share Audit 1207.cbz",
+        "Library/Caches/fbooks-publication-share/request-2nKKwm/created.txt"
+      ]
+    },
+    "noRecipientReceipt": {
+      "receiverObservationSetExactAfterCancel": true,
+      "noNewReceivedURLOrRead": true
+    }
+  },
+  "retainedFailures": [
+    {
+      "case": "receiver v2 startup SIGTRAP/EXC_BREAKPOINT at no Scene lifecycle adoption",
+      "classification": "fixture",
+      "resolution": "v3 explicit UISceneDelegate; private ips retained only locally."
+    },
+    {
+      "case": "28 handoff rejects actual book- prefix; source foreground guard also failed",
+      "classification": "fixture/export filename assumption plus system alert",
+      "resolution": "read exporter _safeName and v4 exact prefix; original failed group retained."
+    },
+    {
+      "case": "39 complete protocol foreground guard failed under receiver system wireless prompt",
+      "classification": "environment",
+      "resolution": "kept failed. Actual later read47.279s and payload exact is partial evidence only; distinct45 group completed full protocol."
+    },
+    {
+      "case": "wireless alerts absent from application source tree",
+      "classification": "measurement boundary",
+      "resolution": "OS image plus WDA alert API, explicitly chose 不允许 only for two offline owned bundles; no global/original permission changes."
+    },
+    {
+      "case": "popover AX coordinates local, collection/swipe guard ineffective; menu and guessed label guards",
+      "classification": "measurement",
+      "resolution": "OS image/qualified global W3C coordinates; read state before continuing, no selection of other recipient."
+    },
+    {
+      "case": "cleanup state helper import name mismatch",
+      "classification": "measurement",
+      "resolution": "runpy reads existing hyphenated helper, no repeated deletion."
+    }
+  ],
+  "cleanup": {
+    "library": {
+      "formalDelete": true,
+      "tableCounts": {
+        "stored_library_sources": 1,
+        "stored_publications": 0,
+        "stored_reading_progresses": 0,
+        "stored_reading_bookmarks": 0,
+        "stored_reading_annotations": 0,
+        "stored_publication_assets": 0,
+        "stored_book_collections": 0,
+        "stored_collection_publications": 0,
+        "stored_backup_restores": 0,
+        "stored_reading_sessions": 0,
+        "stored_reading_statistics_states": 0,
+        "stored_audio_tracks": 0
+      },
+      "managedFilesEmpty": true,
+      "fixtureSHAExact": true,
+      "initialMeasurementImportError": "hyphenated script cannot import as underscore module; reused runpy, no repeated deletion"
+    },
+    "resources": {
+      "ownedThreePackagesAbsent": true,
+      "returnedBundleSetSameAsBaseline": true,
+      "returnedCount": 3,
+      "changedMetadataBundles": [],
+      "scope": "device info apps returned set only; not full device inventory",
+      "ownedPIDsAbsent": true,
+      "port18278Closed": true,
+      "driverExitCode": 75,
+      "driverExitReason": "intentional SIGINT; not suite pass",
+      "usbExitCode": 143,
+      "originalAppContainerNotRead": true
+    },
+    "selectedCachesAndFixturesRemovedWithOwnedUninstall": true,
+    "noOriginalPrivateContainerReadOrByteRollbackClaim": true
+  },
+  "images": {
+    "policy": "原图保留本地，仅需局部时裁剪并比较实际字节；重用仍有效图。",
+    "metadataTargetCrop": [
+      0,
+      1500,
+      1170,
+      900
+    ],
+    "cropPNGBytes": 440278,
+    "selectedJPEGBytes": 124539,
+    "guardComparison": "1989000 pixels RGBA8 sRGB; zero differences before selection"
+  },
+  "documentationAndSkillReview": "更新清单、路线图、当前逐项审计和Scene/ByCopy/系统alert/活动ID经验；现有技能足够，无需创建或修改技能。",
+  "evidence": [
+    {
+      "file": "source-inputs.json",
+      "sha256": "07a9c605458a9efbf87607ed6743df4e35cfd273f865d46a077fa0886e6a036e"
+    },
+    {
+      "file": "sender-build-qualification.json",
+      "sha256": "0788787136362cadc22da4ae1924725c67b6d31e2ee0abce94db27369c0ac253"
+    },
+    {
+      "file": "sender-app-manifest.json",
+      "sha256": "f7527675bcb145307adc317e3eebfe4fd2baef5a142e1365aeb5f5179cdec4af"
+    },
+    {
+      "file": "receiver-app-manifest.json",
+      "sha256": "0aaff3c016b9f8d5431e3f0fc9b6273ba67b0bccd432c16b036ab57139fc4c29"
+    },
+    {
+      "file": "observer-boundary.json",
+      "sha256": "e96b31913c313b80075b2d98fce80233411204255e61ab4fe3369f8c776bbbae"
+    },
+    {
+      "file": "protocol.json",
+      "sha256": "738393cb1189cb68cfec4a13cec2e61468d810d158fd999d36d477305bf021b5"
+    },
+    {
+      "file": "45-book-exit-delay/phases.json",
+      "sha256": "b00871b90d1277b98cd3d8142b1aa3cee8e4575ff4a83e9a6151bdd1328bd8c1"
+    },
+    {
+      "file": "45-book-exit-delay/received-payload.bin",
+      "sha256": "e202715e2c4f0fbbea02f80db6e4a1e539cb9f2be5126a4fa622c826c5fcacc0"
+    },
+    {
+      "file": "48-cold-source-assertions.json",
+      "sha256": "f08ad369014d903aea0ea27636a4f9e203f3550a02fb68dbba8413f4a703224e"
+    },
+    {
+      "file": "50-metadata-exit-delay/phases.json",
+      "sha256": "16611569bee18ed53979269cc297c4782a6e13245dbb1f14f19b2046c789c769"
+    },
+    {
+      "file": "50-metadata-exit-delay/received-payload.json",
+      "sha256": "825f07949cc6ca239e8f930777ab92d0758c0a9202a77b015acbbcc2592bc881"
+    },
+    {
+      "file": "52-metadata-stopped-state-assertions.json",
+      "sha256": "0345804db1d174e3544fea4cca4c072bf1c90d00e37696be34b712f365259d1b"
+    },
+    {
+      "file": "55-cancel-native-assertions.json",
+      "sha256": "7c4d373bd705c1a086f26f8d953f984217198fc5689ba092e55dce1be8a2bdde"
+    },
+    {
+      "file": "57-cancel-state-assertions.json",
+      "sha256": "23b9f97c697b42b5a238b62c257a1c36c7badc58b1517e83a6beec51c388e83a"
+    },
+    {
+      "file": "58-final-receiver-observations.json",
+      "sha256": "3b5981b2317edf93fb70323f28f1c22aab3e33a6f154ad68c7086774aecfd417"
+    },
+    {
+      "file": "62-library-cleanup-assertions.json",
+      "sha256": "d07ca48c4c7e97355ad1d1647c182b1bc44c47cfcb4e4ea9aba63c4df06e8bd8"
+    },
+    {
+      "file": "66-resource-cleanup-assertions.json",
+      "sha256": "993b0b696e5a5b9084a965b0f4d333762eb5cb4e7337886069cea8a4cc082fe4"
+    },
+    {
+      "file": "67-no-cancel-receipt-assertions.json",
+      "sha256": "7cf95ec5f16d4fe06f62c3ab33b91571cef9875d174618241815e4e6844ef74a"
+    },
+    {
+      "file": "share-direct-tests.log",
+      "sha256": "768af3fd8ed22add2798ecb87cf8dd825a0a4f53b09aec09318d19804e0d57c7"
+    },
+    {
+      "file": "39-book-delay/phases.json",
+      "sha256": "e7fed3c418d682c12646f97c39c5fa30672467a835f75c1e762145b084d06699"
+    },
+    {
+      "file": "42-partial-book-after-callback-assertions.json",
+      "sha256": "233db69f5d9d13429473d63231ce4bb0a1ff72f6409b97a8643e5fca0d6a96d9"
+    }
+  ]
+}

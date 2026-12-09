@@ -1,0 +1,832 @@
+{
+  "date": "2026-12-09",
+  "status": "original_unobserved_first_failure_preserved_buffered_native_and_system_dispatch_controls_passed_cold_emulator_startup_next",
+  "environment": {
+    "serial": "emulator-5572",
+    "dedicatedEmptyAVDUnderTemporaryDirectory": true,
+    "APK": "Fbooks-Paused-Chapter-UI-Fixed-1209-arm64-profile.apk",
+    "APK_SHA256": "a2185f730327f1526b777b3cdb4a261e2209fd3c15a0ac0b6be72b33e74071d2",
+    "virtualSizes": [
+      [
+        1920,
+        1200
+      ],
+      [
+        1280,
+        1200
+      ]
+    ],
+    "density": 240,
+    "DPR": 1.5,
+    "physicalDeviceUsedForThisCase": false
+  },
+  "verificationPlan": {
+    "widget": "正式ReaderToolbar缩放首帧50ms既有回归通过",
+    "native": "原创TXT正式picker导入；缩放后首次原生目标单击，原5秒窗口；稳定尺寸显式FINGER/ADB分别作输入对照",
+    "excluded": "不撤销旧失败、不以控制组成功替换首次失败；后续观察包只作定位"
+  },
+  "firstResize": {
+    "target": {
+      "index": "9",
+      "text": "",
+      "resource-id": "",
+      "class": "android.widget.Button",
+      "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+      "content-desc": "Timing 00:50",
+      "checkable": "false",
+      "checked": "false",
+      "clickable": "true",
+      "enabled": "true",
+      "focusable": "true",
+      "focused": "false",
+      "scrollable": "false",
+      "long-clickable": "false",
+      "password": "false",
+      "selected": "false",
+      "bounds": "[1118,48][1190,120]",
+      "drawing-order": "0",
+      "hint": ""
+    },
+    "singleTap": true,
+    "resizeToInputSeconds": 0.28915287500000003,
+    "withinOriginalFiveSeconds": false,
+    "observations": [
+      {
+        "seconds": 0.16592220799999996,
+        "labels": []
+      },
+      {
+        "seconds": 0.442518833,
+        "labels": []
+      },
+      {
+        "seconds": 0.7154598330000002,
+        "labels": []
+      },
+      {
+        "seconds": 0.9887429160000001,
+        "labels": []
+      },
+      {
+        "seconds": 1.2693435,
+        "labels": []
+      },
+      {
+        "seconds": 1.5529327910000001,
+        "labels": []
+      },
+      {
+        "seconds": 1.8373560000000002,
+        "labels": []
+      },
+      {
+        "seconds": 2.116091708,
+        "labels": []
+      },
+      {
+        "seconds": 2.400771916,
+        "labels": []
+      },
+      {
+        "seconds": 2.668073666,
+        "labels": []
+      },
+      {
+        "seconds": 2.934054625,
+        "labels": []
+      },
+      {
+        "seconds": 3.216181666,
+        "labels": []
+      },
+      {
+        "seconds": 3.486404291,
+        "labels": []
+      },
+      {
+        "seconds": 3.7669129999999997,
+        "labels": []
+      },
+      {
+        "seconds": 4.038103708,
+        "labels": []
+      },
+      {
+        "seconds": 4.321777958,
+        "labels": []
+      },
+      {
+        "seconds": 4.5899425,
+        "labels": []
+      },
+      {
+        "seconds": 4.851810708,
+        "labels": []
+      },
+      {
+        "seconds": 5.122749333,
+        "labels": []
+      }
+    ],
+    "viewSize": "Physical size: 1080x2400\nOverride size: 1280x1200\n",
+    "density": "Physical density: 420\nOverride density: 240\n",
+    "noVMObserver": true
+  },
+  "stableControls": {
+    "fingerRequestedMs": 50,
+    "fingerAllAccepted": true,
+    "fingerDialogAppeared": true,
+    "adb": [
+      {
+        "seconds": 0.16948504099999995,
+        "dialog": true
+      }
+    ]
+  },
+  "classification": "未定；当前首次缩放失败已复现，待原始派发/handler观察，禁止据组件通过或稳定点击通过关闭。",
+  "retainedPreparationFailures": [
+    "monkey因模拟器无物理SYS_KEYS拒绝启动，改为已解析正式Activity。",
+    "临时工程默认pub.dev源与锁定pub.flutter-io.cn不符，enforce-lockfile拒绝；按原源离线锁定成功，不更新依赖。"
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-timer-current-20261209",
+  "observerProductRepositoryUnmodified": true,
+  "completionChanged": false,
+  "documentationAssessment": "同步已授权诊断清单；正式仓库无新产品代码，沿用5550项/静态检查既有基线，不重复全量。仅临时量具有新增观察代码；无需新增技能或架构文档。",
+  "observer": {
+    "build": "Profile; same current product inputs except main binding dispatch log and _show entry print",
+    "noHotReload": true,
+    "originalDownAndUpHitPathCaptured": true,
+    "handlerEntered": true,
+    "dialogSeconds": 0.1705995,
+    "originalFailureNotReclassified": true,
+    "instrumentationTimingLimitation": "观察开销和新进程条件可能影响时序，成功不能证明旧失败根因。",
+    "setupFailure": "正文加载期中心点击未显示工具栏，原8秒守卫失败；确认稳定正文后新前置，缩放尚未发送，不重放已发生缩放。",
+    "buildFailure": "继承的镜像缺固定profile引擎Maven产物；改用官方产物仓库后10.8秒构建成功，不更改依赖。"
+  },
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/resize-contract.json",
+      "sha256": "dfa1627b5920673212afaf5d350530f3be24c909861db922f2b5d23d7a60fbeb"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/observer-resize-contract.json",
+      "sha256": "c0f1e0244b86a890d57c7159a09bc2bb6fccec4c7de836d4e11474e7b96f69dc"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/observer-pointer-log.txt",
+      "sha256": "313d7ac881e22c5468c6a63107b168b789812d36ddf8bd12d81f52ccf53de29a"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/stable-adb-control.json",
+      "sha256": "06cf83fa53e436081eb6a7ff9f9dcf83626a96403efb2f20b67c336d73ae9ff4"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/observer-source.json",
+      "sha256": "b2f591b10d1bb40bd5a24291fcee208ce7babae0468a8fa349d54993b8039317"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/buffered-resize-recovered.json",
+      "sha256": "2cb0b38a4da29a5b3b864c5f8c619b057b13322ec669a4b3d581f174d9b0463a"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/buffered-source-sha256.json",
+      "sha256": "dba3d2b696aa65ffa4e7dc1ba84aa9d70fcfd3656b2b4c1608b42f95d948c486"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/aged-buffered-resize-contract.json",
+      "sha256": "993590f97504b6b152d9577868a59e99eee57f58fd365eba15e7aa9cb7d0e8ae"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/aged-buffered-pointer-log.txt",
+      "sha256": "9622f78b5ce0d48258697a03646849eda02d70effdbf26b1b1e7e8263f04d116"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/native-only-resize-contract.json",
+      "sha256": "fc7dc7350e7df13661824509de846acf3f59e0a5d47299c0be3a6b9734157f14"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/native-only-source-sha.json",
+      "sha256": "af5ab7b1932a9ca4c2b91cee753460842b2351e2477869279df2c1e4e4d49e52"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/native-fresh-contract.json",
+      "sha256": "86ce7b2520f0553accaa7950e45c9a1c870a3bf07ca02dbf8cecad28ac1c7e05"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/native-fresh-pointer-log.txt",
+      "sha256": "e430ddd4e17ef2e3e592a4c5933a65a693965b13b34ffa6d35474b474d1ecea0"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/input-config.pbtxt",
+      "sha256": "7416447b25ce068da2126510985a06cf26154835fc499990a3a430e04821ddaf"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/input-qualification.perfetto-trace",
+      "sha256": "30e270115525a71388621d491a3482a7ce26a64bd1158258e176e2411e1537bc"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/system-stock.perfetto-trace",
+      "sha256": "606b1d8ef880a64c117595dca639e1fe6d55ae75bf62631338931b944f0b97d4"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/system-stock.textproto",
+      "sha256": "8cff83b05a74a208f8923cc94ecf41ebd9f317e2416c5f769f43dc47471edfa6"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/system-stock-input-window-map.txt",
+      "sha256": "f8affa8c5d0e5c5a276f098fa70f3d58e28465ac4d2bbd370057f21fd66a9cf5"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/system-stock-decoded.json",
+      "sha256": "d69e8bdd9640f759a06fccbf0eae86557df2677d58527b612788cee6dc2056e4"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/system-series.perfetto-trace",
+      "sha256": "70bd87144d84205bbb1bf1e5f7a7e93e02f6dac7a6bf1757609a828403fcec7c"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/system-series.textproto",
+      "sha256": "6b7841af29b01448ae7452a30630324af5ee108e8046519a3b3655e85f46999a"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/system-series-decoded.json",
+      "sha256": "11cde3fa374121231f9014decd47df607ece64a3a708c86a3b5bcee2d51f498c"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/system-series-results.json",
+      "sha256": "4763c891ec9b3814a514a684b6fbda47e8317f0183969bf5a4a23f708380b25f"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-current-20261209/native-only-source.kt",
+      "sha256": "553958884d0cea12b08cddc2c7709d7d454834c7abf42cfb8fe83da4c5c791c0"
+    }
+  ],
+  "nextStep": "核首个模拟器系统启动阶段差异；复用已校准的系统输入追踪与完全未改正式APK，不重发初次失败输入。原文字C项保持未完成。",
+  "bufferedObserver": {
+    "intent": "原始派发只写内存，2秒后输出，减少同步日志影响；原生五秒结果与日志收集分开。",
+    "shortSession": {
+      "dialogInFirstSample": true,
+      "firstTreeToPanelUpperBoundSeconds": 0.253964900970459,
+      "samePointerDownUpAndHandler": true,
+      "metricsBeforeInput": true
+    },
+    "approximately50SecondSession": {
+      "actualDownAtObserverMicroseconds": 51668877,
+      "resizeToInputSeconds": 0.29272891699999803,
+      "dialogSeconds": 0.17571887500000116,
+      "samePointerDownUpAndHandler": true
+    },
+    "remaining": "两组正常不能撤销无观察包失败；下一步Flutter源码不变的Android Activity边界观察。",
+    "retainedMeasurementFailures": [
+      "Android日志单行约1KiB截断完整命中路径，JSON解析失败；同次原日志恢复事件元数据和路径前缀，不重放。",
+      "临时脚本缩进使中间报告遗漏最后handler，按已保存原日志补齐，不重放业务。"
+    ],
+    "fullHitPathQualification": "原始派发事件和已完整输出的路径前缀可用，不声称完整路径未截断。"
+  },
+  "nativeOnlyObserver": {
+    "allRepositoryDartSourcesUnmodified": true,
+    "instrumentation": "Android Activity dispatchTouchEvent只缓存action/time/x/y/windowSize，2秒后输出。",
+    "normalColdProcess": {
+      "target": {
+        "index": "9",
+        "text": "",
+        "resource-id": "",
+        "class": "android.widget.Button",
+        "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+        "content-desc": "Timing 00:49",
+        "checkable": "false",
+        "checked": "false",
+        "clickable": "true",
+        "enabled": "true",
+        "focusable": "true",
+        "focused": "false",
+        "scrollable": "false",
+        "long-clickable": "false",
+        "password": "false",
+        "selected": "false",
+        "bounds": "[1118,48][1190,120]",
+        "drawing-order": "0",
+        "hint": ""
+      },
+      "singleTap": true,
+      "resizeToInputSeconds": 0.2852470409999981,
+      "observations": [
+        {
+          "seconds": 0.177599917000002,
+          "dialog": true
+        }
+      ],
+      "PID": [
+        "8813"
+      ],
+      "allRepositoryDartSourcesUnmodified": true,
+      "nativeLines": [
+        "I/FbooksTimerInput( 8813): action=0 time=1316106 x=1154.0 y=84.0 width=1280 height=1200",
+        "I/FbooksTimerInput( 8813): action=1 time=1316106 x=1154.0 y=84.0 width=1280 height=1200"
+      ]
+    },
+    "freshInstallImportOpen": {
+      "target": {
+        "index": "9",
+        "text": "",
+        "resource-id": "",
+        "class": "android.widget.Button",
+        "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+        "content-desc": "Timing 01:11",
+        "checkable": "false",
+        "checked": "false",
+        "clickable": "true",
+        "enabled": "true",
+        "focusable": "true",
+        "focused": "false",
+        "scrollable": "false",
+        "long-clickable": "false",
+        "password": "false",
+        "selected": "false",
+        "bounds": "[1118,48][1190,120]",
+        "drawing-order": "0",
+        "hint": ""
+      },
+      "resizeToInputSeconds": 0.2920803749999976,
+      "observations": [
+        {
+          "seconds": 0.17862791700000002,
+          "dialog": true
+        }
+      ],
+      "firstInstallFirstImportFirstOpen": true,
+      "singleTap": true,
+      "PID": [
+        "9386"
+      ],
+      "nativeLines": [
+        "I/FbooksTimerInput( 9386): action=0 time=1456923 x=1154.0 y=84.0 width=1280 height=1200",
+        "I/FbooksTimerInput( 9386): action=1 time=1456923 x=1154.0 y=84.0 width=1280 height=1200"
+      ]
+    },
+    "qualification": "两组只说明实际当前场景可点；原失败仍保留，下一步系统输入追踪配无观察包。"
+  },
+  "systemTracePreparation": {
+    "deviceUserdebug": true,
+    "perfetto": "v49.0",
+    "sourceAvailable": "android.input.inputevent",
+    "configVersionChecked": "Official v49.0 proto",
+    "qualificationRawBytes": 1972,
+    "sourceStartupAcknowledged": true,
+    "qualificationNotYetDecoded": false,
+    "retainedFailures": [
+      "Perfetto SELinux无法读/data/local/tmp配置，改stdin后成功；第一次拒绝时未发送校准点击。",
+      "官方commondatastorage域名TCP连接超时；同一官方存储桶storage域名正在下载已固定SHA解析器，不执行未完整产物。"
+    ],
+    "decoder": {
+      "version": "v59.1 official release",
+      "SHA256": "8488edbefadfc4be152cda1d42d9bfcede8b47638295eb85eb3bad8cd148fdf4",
+      "bytes": 14376168,
+      "installedOnlyUnderOwnedTemporaryDirectory": true,
+      "officialV49InputSchemaChecked": true
+    }
+  },
+  "systemFormalAPK": {
+    "APK_SHA256": "a2185f730327f1526b777b3cdb4a261e2209fd3c15a0ac0b6be72b33e74071d2",
+    "sameUnmodifiedFormalAPKAsOriginalFailedCurrentCase": true,
+    "noDartOrNativeObserver": true,
+    "singleFirstResize": {
+      "target": {
+        "index": "9",
+        "text": "",
+        "resource-id": "",
+        "class": "android.widget.Button",
+        "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+        "content-desc": "Timing 00:49",
+        "checkable": "false",
+        "checked": "false",
+        "clickable": "true",
+        "enabled": "true",
+        "focusable": "true",
+        "focused": "false",
+        "scrollable": "false",
+        "long-clickable": "false",
+        "password": "false",
+        "selected": "false",
+        "bounds": "[1118,48][1190,120]",
+        "drawing-order": "0",
+        "hint": ""
+      },
+      "singleTap": true,
+      "resizeToInputSeconds": 0.26850629199999787,
+      "observations": [
+        {
+          "seconds": 0.17634912500000155,
+          "dialog": true
+        }
+      ],
+      "PID": [
+        "10550"
+      ],
+      "unmodifiedFormalAPK": true,
+      "APK_SHA256": "a2185f730327f1526b777b3cdb4a261e2209fd3c15a0ac0b6be72b33e74071d2",
+      "tracePID": "10934",
+      "traceBytes": 1970
+    },
+    "fixedFourSceneResults": [
+      {
+        "index": 0,
+        "target": {
+          "index": "9",
+          "text": "",
+          "resource-id": "",
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+          "content-desc": "Waiting for activity 00:49",
+          "checkable": "false",
+          "checked": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focusable": "true",
+          "focused": "false",
+          "scrollable": "false",
+          "long-clickable": "false",
+          "password": "false",
+          "selected": "false",
+          "bounds": "[1118,48][1190,120]",
+          "drawing-order": "0",
+          "hint": ""
+        },
+        "singleTap": true,
+        "observations": [
+          {
+            "seconds": 0.17050070900000014,
+            "dialog": true
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "target": {
+          "index": "9",
+          "text": "",
+          "resource-id": "",
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+          "content-desc": "Waiting for activity 00:49",
+          "checkable": "false",
+          "checked": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focusable": "true",
+          "focused": "false",
+          "scrollable": "false",
+          "long-clickable": "false",
+          "password": "false",
+          "selected": "false",
+          "bounds": "[1118,48][1190,120]",
+          "drawing-order": "0",
+          "hint": ""
+        },
+        "singleTap": true,
+        "observations": [
+          {
+            "seconds": 0.18215816699999987,
+            "dialog": true
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "target": {
+          "index": "9",
+          "text": "",
+          "resource-id": "",
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+          "content-desc": "Waiting for activity 00:49",
+          "checkable": "false",
+          "checked": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focusable": "true",
+          "focused": "false",
+          "scrollable": "false",
+          "long-clickable": "false",
+          "password": "false",
+          "selected": "false",
+          "bounds": "[1118,48][1190,120]",
+          "drawing-order": "0",
+          "hint": ""
+        },
+        "singleTap": true,
+        "observations": [
+          {
+            "seconds": 0.15927091700000062,
+            "dialog": true
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "target": {
+          "index": "9",
+          "text": "",
+          "resource-id": "",
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+          "content-desc": "Waiting for activity 00:49",
+          "checkable": "false",
+          "checked": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focusable": "true",
+          "focused": "false",
+          "scrollable": "false",
+          "long-clickable": "false",
+          "password": "false",
+          "selected": "false",
+          "bounds": "[1118,48][1190,120]",
+          "drawing-order": "0",
+          "hint": ""
+        },
+        "singleTap": true,
+        "observations": [
+          {
+            "seconds": 0.16811704200000044,
+            "dialog": true
+          }
+        ]
+      }
+    ],
+    "scope": "四次固定采样，每次缩放后只点击一次；成功不替换初次失败。等待阅读活动状态单列，与首组Timing状态不同。",
+    "windowMap": "同一PID10550，MainActivity输入windowId530，原生映射已保存。",
+    "singleSceneDispatch": {
+      "source": "system-stock",
+      "windowId": 530,
+      "motionDispatches": [
+        {
+          "eventId": 3590648738,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 3590648738,
+            "action": 0,
+            "eventTimeNanos": 1879941000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        },
+        {
+          "eventId": 4096591278,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 4096591278,
+            "action": 1,
+            "eventTimeNanos": 1879941000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        }
+      ],
+      "actionCounts": {
+        "0": 1,
+        "1": 1,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    "fourSceneDispatch": {
+      "source": "system-series",
+      "windowId": 530,
+      "motionDispatches": [
+        {
+          "eventId": 4126837931,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 4126837931,
+            "action": 0,
+            "eventTimeNanos": 2123008000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        },
+        {
+          "eventId": 3527070130,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 3527070130,
+            "action": 1,
+            "eventTimeNanos": 2123008000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        },
+        {
+          "eventId": 3444960154,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 3444960154,
+            "action": 0,
+            "eventTimeNanos": 2125060000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        },
+        {
+          "eventId": 3494512824,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 3494512824,
+            "action": 1,
+            "eventTimeNanos": 2125060000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        },
+        {
+          "eventId": 3548002764,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 3548002764,
+            "action": 0,
+            "eventTimeNanos": 2127153000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        },
+        {
+          "eventId": 3633052136,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 3633052136,
+            "action": 1,
+            "eventTimeNanos": 2127153000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        },
+        {
+          "eventId": 4143927756,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 4143927756,
+            "action": 0,
+            "eventTimeNanos": 2129242000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        },
+        {
+          "eventId": 3706206891,
+          "windowId": 530,
+          "xInDisplay": 1154.0,
+          "yInDisplay": 84.0,
+          "windowAxes": [
+            [
+              0,
+              1154.0
+            ],
+            [
+              1,
+              84.0
+            ]
+          ],
+          "motion": {
+            "eventId": 3706206891,
+            "action": 1,
+            "eventTimeNanos": 2129242000000,
+            "source": 4098,
+            "displayId": 0
+          }
+        }
+      ],
+      "actionCounts": {
+        "0": 4,
+        "1": 4,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    "widePreconditionsConfirmed": [
+      "[1830,48][1902,120]",
+      "[1830,48][1902,120]",
+      "[1830,48][1902,120]",
+      "[1830,48][1902,120]"
+    ],
+    "allCompactTargets": "[1118,48][1190,120]",
+    "interpretation": "当前五个正式包组输入正确派发且打开面板，无取消；不推断原未追踪失败的派发或根因。"
+  },
+  "activeEnvironment": {
+    "ownedSerial": "emulator-5572",
+    "sameOwnedAVD": true,
+    "foreground": "formal TXT reader; dialog closed after fixed series",
+    "fixtureKeptForNextDiagnostic": true,
+    "physicalDevicesNotUsedInThisGoalTurn": true,
+    "systemTraceProcessesStopped": true
+  }
+}

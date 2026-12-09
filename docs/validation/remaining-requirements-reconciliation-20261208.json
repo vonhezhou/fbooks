@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-08",
+  "status": "original_requirements_reconciled_specific_android_formatting_gap_prepared_external_conditions_still_required",
+  "goalComplete": false,
+  "previousGoalTurn": "progress: iPhone TXT自动滚动/暂停/精确冷恢复通过并正式清理。",
+  "currentGoalTurn": "progress: 识别Android八滑块真机缺口并准备当前补丁SDK专属APK/原生量具；已知社区漫画详情及真实平板条件当天复核。",
+  "rawEvidenceRoot": "/private/tmp/fbooks-remaining-requirements-audit-20261208",
+  "sourceChecklistAtInspection": {
+    "path": "tasks/reader-feature-backlog.md",
+    "snapshot": "08-checklist-at-inspection.md",
+    "sha256": "e1d4cb2b693b22e2d2e45201110482aa193b86723028fe7b94b63b8910252bf7"
+  },
+  "scopeRules": [
+    "不把历史单份报告notVerified自动变成新要求。",
+    "常用格式适配与共享搜索/批注流程分别核覆盖，不要求格式乘以全部交互的笛卡尔矩阵。",
+    "原C手机/真实平板/物理外设/声音和真实无线条件保留；D及B既有延期不提前。",
+    "未复现旧观察保留，不通过反复无条件重跑、新兜底或新增大量矩阵冒充根因修复。"
+  ],
+  "textCoverage": {
+    "required": "Android常用文字格式、搜索/脚注/书签/选择/笔记/字体与两端排版偏好、辅助输入和外部翻页器。",
+    "recordedPhysical": "TXT中文/元数据、EPUB转换阅读/书签恢复、HTML目录、FB2脚注/搜索/书签/选择/中文笔记、MOBI/KF8、字体及PDF输入均有真机记录；iPhone排版与TXT/PDF辅助已有对应记录。",
+    "specificUnverified": "Android八滑块现有记录明确是emulator-5556，未见对应真机结果；本轮准备完毕但设备锁屏。Markdown等格式的既有模拟器契约按其范围保留，尚未被独立物理记录证明的适配可在同一次解锁时按原要求最小补验，不扩大所有格式全交互矩阵。",
+    "physicalInputAndTablet": "真实外部翻页器与真实平板仍缺条件，不能用注入键或模拟器替代。",
+    "historicalEvidencePolicy": "按报告当时范围保留；本轮审查范围/宿主/状态并核报告文件SHA，不宣称重新执行全部历史运行或找回已清临时原始数据。",
+    "reports": [
+      {
+        "role": "androidTextFormattingSimulator",
+        "path": "docs/validation/reader-text-sliders-android-native-20261127.json",
+        "sha256": "0e19c0e158c1d11c603013aa44cb72635138b7c2655e99a41a3ebaa5f24349e5"
+      },
+      {
+        "role": "androidCommonSearchSimulator",
+        "path": "docs/validation/reader-format-search-android-native-20261127.json",
+        "sha256": "ab59d73b3454c5dca3a8d79b2c5751b0ec7e3063896b8463f54b306ebff78ba9"
+      },
+      {
+        "role": "androidTextChinesePhysical",
+        "path": "docs/validation/library-android-physical-chinese-20261204.json",
+        "sha256": "fb69f59e9638dcfcd17e383bb586c268aa14c174399284fe2656950f0f9dbe63"
+      },
+      {
+        "role": "androidEpubPhysical",
+        "path": "docs/validation/epub-android-device-20261123.json",
+        "sha256": "7f70580e75d41c5efe04a09f8855ddd3f584c6b3dd9fdcbd9d76a3156c9d8472"
+      },
+      {
+        "role": "androidHtmlFolderPhysical",
+        "path": "docs/validation/html-folder-android-physical-20261204.json",
+        "sha256": "7a1a18820b59e94159f0d8ae67a0d974973ddf9f8d9278cdd8b4bbcadab4f1d5"
+      },
+      {
+        "role": "androidFb2SearchNotePhysical",
+        "path": "docs/validation/reader-fb2-input-android-physical-20261207.json",
+        "sha256": "142a4c6260c436b46b42402ff01e4c1bf46c194c62dbab33a0a953bfd9efe2c7"
+      },
+      {
+        "role": "androidMobiPhysical",
+        "path": "docs/validation/reader-mobi-kf8-android-physical-20261207.json",
+        "sha256": "b8b1a6481cdce31e6a7f3e00271ed69d993f37b5e21f5472b44084d8aabaf457"
+      },
+      {
+        "role": "androidFontPhysical",
+        "path": "docs/validation/reader-font-otf-fallback-android-physical-20261207.json",
+        "sha256": "618d7f52a2f35ac332b84e8fc9a8fc6f67b8be7e8b76e1e6d8062f03595e4ac7"
+      },
+      {
+        "role": "androidPdfPhysical",
+        "path": "docs/validation/reader-pdf-input-autoscroll-android-physical-20261207.json",
+        "sha256": "1a044c85a2cf12de2c18aa8e228910433245eee5502cc03e6571eb8a1c326a58"
+      },
+      {
+        "role": "iosFormattingPhysical",
+        "path": "docs/validation/reader-text-sliders-ios-physical-20261201.json",
+        "sha256": "ea350fbbb2ee74348f3a13775cd12a93ca13aeb42fcf9872522e2799050466b1"
+      },
+      {
+        "role": "iosTxtAutoScrollPhysical",
+        "path": "docs/validation/reader-txt-autoscroll-ios-physical-20261208.json",
+        "sha256": "4742668f7c74603578bb2b680fb80605185d2dd96f64b0a6fd26385e242e87aa"
+      }
+    ]
+  },
+  "remainingCDependencies": [
+    {
+      "item": "Mansou日常管理",
+      "remaining": "真实平板及可用社区漫画；手机管理既有通过不重跑。"
+    },
+    {
+      "item": "真实来源与移动端",
+      "remaining": "可用社区漫画详情/章节和真实平板；今天已知普通候选仍500。"
+    },
+    {
+      "item": "漫画布局与仿真翻页",
+      "remaining": "Android系统边缘/双书物理边缘需解锁，真实平板及原手感要求；既有帧P95与iPhone左边缘保持。"
+    },
+    {
+      "item": "剩余文字与输入",
+      "remaining": "Android八滑块等明确尚缺的物理契约、真实外部翻页器与平板；不扩展逐格式矩阵。"
+    },
+    {
+      "item": "备份统计/双书",
+      "remaining": "真实平板与可用远程漫画跨章；Android本地双书/备份恢复范围已补。"
+    },
+    {
+      "item": "M4A/M4B章节",
+      "remaining": "真实声音听辨及原更广物理取样；B3不支持的编码/速率不自动纳入实现。"
+    },
+    {
+      "item": "Wi-Fi环境",
+      "remaining": "可控AP隔离/不同AP和DHCP网段，iPhone旧直连超时保留；不以本机代理/同网断开替代。"
+    }
+  ],
+  "appleDeviceQualification": {
+    "devices": [
+      {
+        "productType": "iPad16,4",
+        "visibilityClass": "simulators",
+        "physical": false,
+        "XRExcluded": false
+      },
+      {
+        "productType": "iPhone13,2",
+        "visibilityClass": "default",
+        "physical": true,
+        "XRExcluded": false
+      },
+      {
+        "productType": "iPhone18,3",
+        "visibilityClass": "simulators",
+        "physical": false,
+        "XRExcluded": false
+      },
+      {
+        "productType": "iPhone18,4",
+        "visibilityClass": "simulators",
+        "physical": false,
+        "XRExcluded": false
+      },
+      {
+        "productType": "iPhone19,4",
+        "visibilityClass": "simulators",
+        "physical": false,
+        "XRExcluded": false
+      },
+      {
+        "productType": "iPhone11,8",
+        "visibilityClass": "default",
+        "physical": true,
+        "XRExcluded": true
+      }
+    ],
+    "noPhysicalTabletListed": true,
+    "noDeviceInputSent": true
+  },
+  "communityComicToday": {
+    "metadataStatus": 200,
+    "candidate": {
+      "method": "GET",
+      "relativePath": "comics/copy_manga/jiqimao",
+      "timeoutSeconds": 15,
+      "status": 500,
+      "elapsedMs": 3961,
+      "bodyBytes": 144,
+      "bodySHA256": "cfac6381a8a687c04611b0941b09c4dd0be385cfa8e1877bb4ac5ada282818e0",
+      "failureType": null,
+      "endpointRedacted": true,
+      "proxyUsed": false
+    },
+    "publicErrorFields": {
+      "code": "PLUGIN_SOURCE_ERROR",
+      "requestId": "req-nf0"
+    },
+    "sourceCount": 3,
+    "sourceCoreBeforeAfterExact": true,
+    "sourceCoreSHA256": "5b9c06d4227c29bd7e0e2b3d41075b824adb8e1e22c791053f509580fa39334c",
+    "noSourcePluginTaskOrConfigWrites": true,
+    "noOtherCandidateChapterOrImageRequest": true,
+    "candidateAvailable": false
+  },
+  "serviceMeasurementQualification": {
+    "initialFailure": "元数据字段key，量具误用id排序导致TypeError，发生在漫画详情请求之前。",
+    "sourceOfCorrection": "正式HTTP客户端及收到的实际元数据字段",
+    "savedInitialMetadataReused": true,
+    "metadataGETCount": 2,
+    "knownCandidateDetailGETCount": 1,
+    "sourceCoreComparison": "完整插件标识/版本/脚本摘要、配置与管理状态，排除health/quality动态观测",
+    "noOtherCandidateChapterImageOrWrite": true,
+    "oldTemporaryCheckerMissing": "12月7日临时checker已不存在，不称今日重验该历史原始文件。",
+    "protocolWriterFailure": "首次含中文stdin缺编码声明，解析前SyntaxError；无文件/设备操作。改为带UTF-8声明文件并内存compile。"
+  },
+  "androidCurrent": {
+    "serial": "c7a3d160",
+    "policyFields": {
+      "showing": [
+        "true"
+      ],
+      "mIsShowing": [
+        "true"
+      ],
+      "mInputRestricted": [
+        "true"
+      ],
+      "screenState": [
+        "SCREEN_STATE_OFF"
+      ]
+    },
+    "exclusivePackageAbsent": true,
+    "pmPathExitCode": 1,
+    "noInstallPushInputOrSettingWrites": true
+  },
+  "preparedNextAction": {
+    "report": "docs/validation/reader-text-sliders-android-physical-preflight-20261208.json",
+    "sha256": "686f44705b2a378d777cfc38c4bc280f5991da4e6722c122e86f8fab1afd9921",
+    "runtimeAccepted": false
+  },
+  "nextAction": "Android原解锁请求有答复或实时明确可用后，先同SHA核包身份，再执行已准备的八滑块真实契约；其余需要真实平板/外设、可用社区漫画、声音听辨及可控AP条件。无新条件时不反复重跑已通过场景。",
+  "CIncompleteCount": 7,
+  "noSourcePluginTaskOrConfigWrites": true,
+  "noDeviceInputThisTurn": true,
+  "noCommitOrPush": true,
+  "documentationAndSkillReview": "本轮将泛化缺口收敛到原要求和已证宿主，新增独立包准备记录。现有量具/经验足够，不新增技能。",
+  "evidence": [
+    {
+      "path": "02-metadata-before.json",
+      "sha256": "3af6bed34553b0076475f793242dbec4f6538bc315bfd84b56f0ffac27523502"
+    },
+    {
+      "path": "03-known-candidate.json",
+      "sha256": "87e3cee0aa4b1ebf12bbeeeef858979ca4fd0843badc99d30e5fd5b1143e45e2"
+    },
+    {
+      "path": "04-metadata-after.json",
+      "sha256": "9980937916217e54500fb19bd6429dc9b3eb000991fcf3ffa6fc494ffbd028d8"
+    },
+    {
+      "path": "05-service-result.json",
+      "sha256": "08e4d8c99d23192ee431fd1c3089c0d9b2c68f845082379790102d2154230726"
+    },
+    {
+      "path": "06-apple-device-qualification.json",
+      "sha256": "76534a6a6c680f5481d657510f9db0fb87e188598ea5d937b6e8617ef24dd26f"
+    },
+    {
+      "path": "07-service-measurement-qualification.json",
+      "sha256": "9449611539386afc53a0efc8e64652d32148ca24a92750f65d19a5de35cf3e61"
+    },
+    {
+      "path": "08-checklist-at-inspection.md",
+      "sha256": "e1d4cb2b693b22e2d2e45201110482aa193b86723028fe7b94b63b8910252bf7"
+    },
+    {
+      "path": "service-check.py",
+      "sha256": "841fad364ea0c091cc70e806c172502c9ff13bf36a951020463ed74e2de0f46c"
+    },
+    {
+      "path": "service-check-rejected.py",
+      "sha256": "e9dab2954a1c5394461f2170336d9c4dd072a987aa6c1663b3e342a8252ed741"
+    }
+  ]
+}

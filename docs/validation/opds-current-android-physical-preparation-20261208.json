@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-08",
+  "status": "current_real_OPDS_root_and_sample_navigation_passed_physical_prepared_not_installed_locked",
+  "rawEvidenceRoot": "/private/tmp/fbooks-opds-current-android-physical-20261208",
+  "originalRequirement": "C2手机/平板来源配置、浏览、搜索、在线/下载、取消与失败恢复；Android含密钥OPDS的现有完整路径报告为模拟器，不能当真机。",
+  "newlyIdentifiedGap": {
+    "priorReport": "docs/validation/opds-secure-android-system-offline-20261203.json",
+    "priorHost": "dedicated API36 emulator, not physical",
+    "physicalRemaining": "Android正式来源配置/安全URL存储、真实目录或搜索导航、唯一既有EPUB下载/正文、冷恢复；下载后的离线续读与完整locator保护。业务取消/失败分支已有mock与模拟器/真实HTTP契约，不机械扩成每手机逐分支矩阵。"
+  },
+  "currentReadOnlyAvailability": [
+    {
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 26,
+      "bytes": 3147,
+      "SHA256": "712eef30b2b91db7d81956e18799be7daaa4295aa050216024cd4baa5a806e04",
+      "method": "GET",
+      "privateURLNotPrinted": true,
+      "rootTag": "{http://www.w3.org/2005/Atom}feed",
+      "entryCount": 7,
+      "entryTitles": [
+        "On Deck",
+        "Recently Updated",
+        "Recently Added",
+        "Reading Lists",
+        "Want to Read",
+        "All Libraries",
+        "All Collections"
+      ]
+    },
+    {
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 18,
+      "bytes": 1719,
+      "SHA256": "39c98d74e7657b35592da8225a27e59c210613362d64a88d04acd2831545dd7b",
+      "method": "GET",
+      "navigationCategory": "Recently Added",
+      "samePrivateOriginVerified": true,
+      "URLNotPrinted": true,
+      "entryCount": 1,
+      "targetSampleEntries": [
+        "Complex reading"
+      ]
+    }
+  ],
+  "prepared": {
+    "APK": "/private/tmp/fbooks-current-android-acceptance-20261208/Fbooks-current-acceptance-arm64-debug.apk",
+    "APK_SHA256": "d028d44e4e36c469162559d556055e68dc857d0d144fb9b10e09d58aa2a853d3",
+    "root519InputsExactRechecked": true,
+    "sameAPKAsRemotePairNoBuildNeeded": true,
+    "sampleTitle": "Complex reading",
+    "expectedEPUBBytes": 275456,
+    "expectedEPUBSHA256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+    "privateURLSavedMode0600": true,
+    "URLOrKeyNotInSharedReport": true
+  },
+  "verificationPlan": {
+    "mock": "产品代码无变化；沿用安全URL/身份迁移、认证错误、取消与清理的已有回归，不新增重复测试或重跑全量。",
+    "real": "解锁后与远程漫画真机联动共用同一独立包，最小成功/错误契约及正式下载/冷续读；定位与源身份逐字段保护，数据库与偏好不得出现原密钥。",
+    "excluded": "当前仅Mac只读root/category GET200；没有Android安装/推送/输入/下载，不称手机HTTP、正文/离线/冷恢复已通过。不改服务密钥、不撤销用户凭据，不重复已通过iPhone/平板分支。"
+  },
+  "waiting": "沿用上一轮唯一Android解锁/可能的本次安装弹窗问题，不新增同类问题。",
+  "documentationAndSkillReview": {
+    "newSkillNeeded": false,
+    "reason": "现有安全URL存储、原生输入及快照量具足够；此次只识别准确宿主缺口并准备。"
+  },
+  "notEntireChecklistCompletion": true,
+  "evidenceSHA256": {
+    "01-current-feed-contract.json": "33cd9b48a492129b85a77a39c4f8f5c62bb5276ce7ad3de74ec63328777487dd",
+    "02-current-navigation-contract.json": "d9a8dabb671b95d831acd97762e7125115bea3da35630d786fb7755e9f3801a7"
+  }
+}

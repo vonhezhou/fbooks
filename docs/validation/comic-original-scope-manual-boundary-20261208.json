@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-08",
+  "status": "original_C3_technical_coverage_mapped_manual_subjective_experience_pending_user_timing",
+  "C3Complete": false,
+  "originalRequirement": "手机/用户接受的平板模拟器/桌面漫画布局及RTL双页；横向整页contain、纵向适宽不裁剪；Android/iOS真机实际帧耗时、系统边缘返回与双书偏移窗格；完整手感与性能。",
+  "requirementMapping": [
+    {
+      "requirement": "手机/平板/桌面布局和RTL双页，contain与纵向适宽",
+      "evidence": "桌面模式恢复、iPhone纵横几何与RTL双页、用户23页真实漫画的平板横竖/双书/冷恢复专项",
+      "result": "existing_scoped_technical_evidence"
+    },
+    {
+      "requirement": "两端真机实际帧耗时",
+      "evidence": "当前几何SDK两端Mesh/Shader原P95预算、逐次完整定位及真实painter已补，长帧与带诊断条变体保留",
+      "result": "passed_original_budget_not_zero_jank_claim"
+    },
+    {
+      "requirement": "两端系统边缘返回及双书偏移手势",
+      "evidence": "iPhone屏幕左边缘取消/完整返回与偏移双书既有真机记录，Android横屏单书取消/双书两侧取消及完整返回；当前原生工具栏几何/冷恢复已另补",
+      "result": "existing_scoped_technical_evidence_no_new_cartesian_matrix"
+    },
+    {
+      "requirement": "人工主观手感",
+      "evidence": "原生输入派发、P95与实际页变不能单独证明主观体验；未收到人工体验反馈",
+      "result": "not_verified_pending_manual_feedback"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/validation/comic-layout-mode-recovery-macos-native-20261130.json",
+      "sha256": "f2edbc0570522b90c6c80b2970de5fefa34a22ceff911b59a01b7aa3a29677db",
+      "recordedStatus": "发现并修复切换纵向模式后被异步图片布局覆盖进度；自动化及受控桌面复验通过，C真机整项未完成"
+    },
+    {
+      "path": "docs/validation/comic-layout-ios-physical-20261201.json",
+      "sha256": "88077ba5d4d8a551131412269db78275689fc1dee2fef76c27cdac359d382e96",
+      "recordedStatus": "受控功能范围通过；无产品代码修改，C整项继续未完成"
+    },
+    {
+      "path": "docs/validation/comic-landscape-ios-physical-20261201.json",
+      "sha256": "1ecb590e1d1609f7950c23382421b2523874b29c55b4feccfa888624789b1976",
+      "recordedStatus": "comic_phone_landscape_rtl_spread_controlled_acceptance_passed"
+    },
+    {
+      "path": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+      "sha256": "2ad86188a20e083ce8e4c7e4330ae23055bdb6c64df088b85996e7b12715c3fd",
+      "recordedStatus": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed"
+    },
+    {
+      "path": "docs/validation/comic-current-sdk-toolbar-android-tablet-emulator-20261208.json",
+      "sha256": "6b9582733db512216bb0e55cc3c7d0ce6301d0dbe033ec94ef2cda3d611dda1f",
+      "recordedStatus": "scoped_current_geometry_sdk_same_formal_android_APK_tablet_native_toolbar_hot_rotation_companion_and_cold_nonzero_resume_passed"
+    },
+    {
+      "path": "docs/validation/comic-system-edge-android-physical-20261208.json",
+      "sha256": "9fb426d2a1eb79a2d5d92de4be8c857b7d6f2322c85c0c01705e48e15e2b960e",
+      "recordedStatus": "scoped_android_system_edge_single_landscape_left_cancel_dual_both_cancel_right_commit_and_cold_locators_passed_sidebar_inset_defect_retained"
+    },
+    {
+      "path": "docs/validation/comic-edge-and-toolbar-cold-ios-physical-20261208.json",
+      "sha256": "5e3adb16f41619d8c5cc688cb66692bfd43e050019a1b78f0a1474b3d4373549",
+      "recordedStatus": "scoped_iphone_left_screen_edge_cancel_commit_and_cold_locator_passed_prior_toolbar_overlap_not_reproduced_in_three_long_input_diagnostics"
+    },
+    {
+      "path": "docs/validation/comic-current-sdk-frame-p95-android-physical-20261208.json",
+      "sha256": "9edb6a1b0f4e79a71e4d0b3ee2ae2b208b5a6e9a12264f62f17c711a37395975",
+      "recordedStatus": "current_geometry_sdk_android_physical_original_mesh_shader_profile_P95_and_sixty_complete_locators_cold_recovery_passed"
+    },
+    {
+      "path": "docs/validation/comic-current-sdk-frame-p95-ios-physical-20261208.json",
+      "sha256": "9e666dd213ef630d6f29641c020556510c08009736dec6bba28f811671a0f654",
+      "recordedStatus": "current_geometry_sdk_iphone_landscape_RTL_double_page_matched_frame_budget_passed_overlay_variant_retained"
+    },
+    {
+      "path": "docs/validation/comic-pair-ios-physical-20261201.json",
+      "sha256": "650098760359344f6b94f1df73b1fb9eecf64a564e9ad665394c156c1280f9b1",
+      "recordedStatus": "local_comic_pair_phone_tabs_physical_acceptance_passed"
+    },
+    {
+      "path": "docs/validation/comic-pair-android-physical-20261207.json",
+      "sha256": "9d029d1c096878c0759512cc534834814391a616b7ff239d5e48c9229c26ddf2",
+      "recordedStatus": "scoped_android_physical_pair_contracts_passed_companion_card_cache_fixed_remaining_input_failures_retained"
+    }
+  ],
+  "scopeCorrections": [
+    "单份报告的其他布局未测不自动升级成模式×方向×设备全矩阵。",
+    "长期热负载不是此原C3单独量化门槛；保留各报告长期边界，不以它无限扩展当前验收。",
+    "用户已允许平板模拟器，不再要求实体平板或外设；人工手感不以模拟器或自动手势替代。"
+  ],
+  "manualPreparation": {
+    "status": "ready_for_user_timing_not_installed",
+    "bundle": "com.github.vonhezhou.fbooks.currentFrames20261208",
+    "APK": "/private/tmp/fbooks-current-sdk-frames-android-20261208/Fbooks-current-geometry-frames-arm64-profile.apk",
+    "APK_SHA256": "7684135e07f7110a1339f8f3a2ac0d6a9d98ade465ea0fe37c39429c0f4ae688",
+    "profileAOTArm64": true,
+    "notDebugManualPerformanceSample": true,
+    "userCBZOriginalSHA256": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+    "manualSteps": [
+      "准备独立包并导入原23页漫画副本，核实际读者和布局后才通知已就绪。",
+      "用户单指前翻3页、反翻1页，观察拖动是否跟手、卷页是否自然、有没有明显卡住或误触。",
+      "用户一次回复体验及是否异常；不要求连续盯屏，不设180秒或自动倒计时。",
+      "读取同次定位并正式清理独立包/副本及本轮设置。"
+    ],
+    "scope": "仅原C3主观手感，既有P95/系统边缘/布局不重复；人工体验不冒称新的逐帧预算。",
+    "noDeviceMutationYet": true,
+    "doesNotCloseC3WithoutActualFeedbackOrExplicitScopeDecision": true
+  },
+  "privatePreparationSHA256": "59bd05e106a0f9be172dcdd2281b193ced6699e77280e09ad9f2f0c09e0c1a2e",
+  "interactionPlan": "准备完成并通知后才请用户前翻3页/反翻1页并一次反馈；不设180秒或自动倒计时，不让用户持续盯屏等待。",
+  "userQuestion": "已发一次是否现在方便约1分钟人工体验的时间选择；无答复不推定同意或实际体验通过。",
+  "verificationPlan": "本轮只审计原要求/既有报告与冻结Profile/原CBZ摘要，无产品代码修改或设备操作；不重跑P95/全量。",
+  "documentationAndSkillReview": "原清单边界已明确，现有包和原生工具可复用，无需新技能。"
+}

@@ -1,0 +1,402 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_android_physical_otf_primary_explicit_fallback_rejection_cold_restore_and_cleanup",
+  "scope": "Android23117RK66C/Android16/API36，正式main独立Debug arm64；两份真实OTTO/CFF主/显式后备字体、坏TTF拒绝保护、仅本书设置、真实字形、删除外部源后冷恢复及覆盖关闭。",
+  "qualification": {
+    "inputs": 534,
+    "allExact": true,
+    "APK_SHA256": "cd894d6b5952f3d98f6de8d8608c1e5050415360e738c9616a9f72da9c143f33",
+    "formalMain": true,
+    "providerOverrides": false
+  },
+  "verificationPlan": {
+    "existingLogic": "无产品代码/依赖/schema变化，沿用既有字体校验/导入/本书覆盖与Widget逻辑回归，以及36项定向/分析/5488全量基线，不重复分支矩阵。",
+    "hostContract": "两份系统原件SHA与固定资格精确，解析sfnt目录含CFF；同字节CGFont/CoreText独立查A/Ω/ⴰ/中文/emoji直接glyph，区分字体自身覆盖与系统fallback。",
+    "realContract": "OEM实际导入原创TXT、坏TTF及两OTF；错误可见和书库/位置/偏好保护，实际下拉选Noto主/STIX后备，主字体缺字时Latin/Greek由系统无衬线变STIX衬线，Tifinagh/中文/彩色emoji可读；删除四源、旧进程终态/冷库12表/正式设置/书卡正文像素；正式关本书覆盖不写全局，删书及自有清理。",
+    "excluded": "不外推CFF2、字体集合、全字库、所有脚本/字号、Android所有厂商、真平板、完整读屏或其他C要求；不测试已无改动的完整字体业务分支矩阵。"
+  },
+  "qualifiedFonts": [
+    {
+      "name": "NotoMain.otf",
+      "originalSystemFont": "/System/Library/Fonts/Supplemental/NotoSansTifinagh-Regular.otf",
+      "signature": "OTTO",
+      "outline": "CFF",
+      "bytes": 24956,
+      "sha256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+      "unicodeCmapFormats": [
+        4,
+        4
+      ],
+      "glyphIDs": {
+        "A": [
+          0,
+          0
+        ],
+        "Ω": [
+          0,
+          0
+        ],
+        "ⴰ": [
+          1,
+          1
+        ],
+        "中": [
+          0,
+          0
+        ],
+        "😀": [
+          0,
+          0
+        ]
+      },
+      "currentSystemBytesSHAExact": true,
+      "sfntTables": [
+        "CFF ",
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "head",
+        "hhea",
+        "hmtx",
+        "maxp",
+        "name",
+        "post"
+      ]
+    },
+    {
+      "name": "STIXFallback.otf",
+      "originalSystemFont": "/System/Library/Fonts/Supplemental/STIXGeneral.otf",
+      "signature": "OTTO",
+      "outline": "CFF",
+      "bytes": 369156,
+      "sha256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+      "unicodeCmapFormats": [
+        4,
+        12,
+        4,
+        12
+      ],
+      "glyphIDs": {
+        "A": [
+          34,
+          34,
+          34,
+          34
+        ],
+        "Ω": [
+          616,
+          616,
+          616,
+          616
+        ],
+        "ⴰ": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "中": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "😀": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "currentSystemBytesSHAExact": true,
+      "sfntTables": [
+        "CFF ",
+        "FFTM",
+        "GDEF",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "cmap",
+        "head",
+        "hhea",
+        "hmtx",
+        "maxp",
+        "name",
+        "post"
+      ]
+    }
+  ],
+  "independentDirectGlyphs": [
+    {
+      "directFontGlyphs": {
+        "😀": [
+          0,
+          0
+        ],
+        "A": [
+          0
+        ],
+        "Ω": [
+          0
+        ],
+        "ⴰ": [
+          1
+        ],
+        "中": [
+          0
+        ]
+      },
+      "file": "NotoMain.otf",
+      "postScriptName": "NotoSansTifinagh-Regular"
+    },
+    {
+      "directFontGlyphs": {
+        "😀": [
+          0,
+          0
+        ],
+        "A": [
+          34
+        ],
+        "Ω": [
+          616
+        ],
+        "ⴰ": [
+          0
+        ],
+        "中": [
+          0
+        ]
+      },
+      "file": "STIXFallback.otf",
+      "postScriptName": "STIXGeneral-Regular"
+    }
+  ],
+  "sources": {
+    "Font Physical 1207.txt": {
+      "bytes": 112,
+      "SHA256": "6717b7fd0243b03e3ff8720083fefe2e0069ff96f36b623ed9f622487cae911a"
+    },
+    "BrokenFont.ttf": {
+      "bytes": 41,
+      "SHA256": "4f3e7bc63afa61e8780334db439515b63995072806c967e0e183b7b855f42b22"
+    },
+    "NotoMain.otf": {
+      "bytes": 24956,
+      "SHA256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052"
+    },
+    "STIXFallback.otf": {
+      "bytes": 369156,
+      "SHA256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7"
+    }
+  },
+  "badImport": {
+    "formalImportRejected": true,
+    "publicationAssetsSourceAndSixNonClockTablesExact": true,
+    "fullLocatorAndProgressionExact": true,
+    "managedAllLibraryAssetsAndPrefsExact": true,
+    "noManagedFontOrPartFiles": true,
+    "observedTableChanges": {
+      "stored_reading_progresses": {
+        "before": [
+          {
+            "publication_id": "4eafd12a-8a3d-488d-9cf3-51f41e757c9b",
+            "locator_type": "text-range",
+            "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"69-13768757-6e228899\",\"start\":0,\"end\":0}",
+            "progression": 1.0,
+            "updated_at": 1796618982
+          }
+        ],
+        "after": [
+          {
+            "publication_id": "4eafd12a-8a3d-488d-9cf3-51f41e757c9b",
+            "locator_type": "text-range",
+            "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":1,\"character\":0,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"69-13768757-6e228899\",\"start\":0,\"end\":0}",
+            "progression": 1.0,
+            "updated_at": 1796618985
+          }
+        ]
+      }
+    },
+    "nativeErrorImmediatelyVisible": false,
+    "nativeErrorVisibleAfterSettingsScroll": true,
+    "nativeErrorText": "字体导入失败，请选择 40 MiB 以内的有效 TTF 或 OTF 文件后重试。",
+    "invalidFixtureBytes": 41,
+    "elevenOtherTablesExact": true,
+    "progressOnlyNormalUpdatedAtChanged": true
+  },
+  "primaryWithSystemFallback": {
+    "exactBookKey": "flutter.text-book-preferences.4eafd12a-8a3d-488d-9cf3-51f41e757c9b",
+    "fontId": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+    "fallbackFontId": "",
+    "managedFontSHAExact": true,
+    "noGlobalFontPreferenceWritten": true
+  },
+  "explicitPair": {
+    "exactBookKey": "flutter.text-book-preferences.4eafd12a-8a3d-488d-9cf3-51f41e757c9b",
+    "mainID": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+    "fallbackID": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+    "fullBookPreference": {
+      "version": 1,
+      "mode": "paged",
+      "doublePage": false,
+      "direction": "automatic",
+      "fontSize": 18.0,
+      "fontId": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+      "fallbackFontId": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+      "lineHeight": 1.7,
+      "horizontalPadding": 24.0,
+      "topPadding": 16.0,
+      "bottomPadding": 8.0,
+      "paragraphSpacing": 0.0,
+      "firstLineIndent": 0,
+      "letterSpacing": 0.0,
+      "alignment": "inherit",
+      "appearance": "light"
+    },
+    "bothManagedFontSHAExact": true,
+    "noFontPartFiles": true,
+    "noGlobalFontPreferenceWritten": true
+  },
+  "sourceRemoval": {
+    "allFourOwnFilesSHAExactBeforeRemoval": {
+      "Font Physical 1207.txt": {
+        "bytes": 112,
+        "SHA256": "6717b7fd0243b03e3ff8720083fefe2e0069ff96f36b623ed9f622487cae911a"
+      },
+      "BrokenFont.ttf": {
+        "bytes": 41,
+        "SHA256": "4f3e7bc63afa61e8780334db439515b63995072806c967e0e183b7b855f42b22"
+      },
+      "NotoMain.otf": {
+        "bytes": 24956,
+        "SHA256": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052"
+      },
+      "STIXFallback.otf": {
+        "bytes": 369156,
+        "SHA256": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7"
+      }
+    },
+    "onlyOwnUniqueDirectoryRemoved": "/sdcard/Download/FbooksFontPhysical20261207",
+    "directoryAbsent": true,
+    "managedFontAndBookFilesUntouched": true
+  },
+  "coldLibrary": {
+    "oldPID": "8492",
+    "oldConfirmedAbsent": true,
+    "newPID": "13628",
+    "externalFourSourceFilesGone": true,
+    "all12TablesExact": true,
+    "bookManagedAndBothFontStoreSHAExact": true,
+    "flutterPrefsExact": true
+  },
+  "coldNativeResume": {
+    "nativeMainAndFallbackAvailable": true,
+    "bookOverrideSwitchChecked": true,
+    "fullBookPreferenceExact": true,
+    "fullLocatorAndProgressionExactExceptNormalUpdatedAt": true,
+    "publicationAndBothManagedFontBytesExact": true,
+    "bodyCropRGBA8sRGBExact": true,
+    "cropRect": [
+      0,
+      300,
+      1080,
+      500
+    ]
+  },
+  "coldPixels": {
+    "bbox": [
+      1080,
+      500,
+      -1,
+      -1
+    ],
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "pixels": [
+      1080,
+      500
+    ],
+    "RGBA8sRGBExact": true,
+    "totalPixels": 540000
+  },
+  "overrideClear": {
+    "bookKeyRemoved": "flutter.text-book-preferences.4eafd12a-8a3d-488d-9cf3-51f41e757c9b",
+    "bookSwitchFalse": true,
+    "nativeMainAndFallbackDefault": true,
+    "globalTextFontKeysNotWritten": true,
+    "fontStoreRetainedByDesignUntilOwnPackageDisposal": true
+  },
+  "visualEvidence": {
+    "primaryNotoWithSystemFallbackActuallyViewed": "35-noto-system-fallback-body.jpg",
+    "primaryNotoWithSTIXExplicitFallbackActuallyViewed": "48-explicit-pair-body.jpg",
+    "observedDifference": "Latin/Greek变衬线；ⴰⴱⴳ、中文缺字回退、😀😄🎉三彩色emoji仍可读。",
+    "coldBody": "58-cold-pair-body.jpg",
+    "coldNotReuploadedBecauseCorrespondingPixelsExact": true,
+    "comparisonCrop": [
+      0,
+      300,
+      1080,
+      500
+    ],
+    "pixelPipeline": "RGBA8 sRGB,540000 pixels,0 changed; not whole-screen equality",
+    "optimization": "相应image-qualification记录原图/裁剪/候选字节/选用尺寸；原图保留，不对有损图二次处理。"
+  },
+  "observationsAndLimits": [
+    {
+      "observation": "坏字体导入错误最初位于设置可视区下方，立即树未见；一次滚动后正式错误可见。",
+      "notClaimed": "不把最初缺节点认定未拒绝；未重复坏文件导入。"
+    },
+    {
+      "observation": "坏导入前后只有进度updated_at刷新，完整locator/比例不变，其他11表精确。",
+      "notClaimed": "不称全部12表逐字段相同。"
+    },
+    {
+      "observation": "工具说明一次将坏字体写作39字节，实际源/设备SHA收据均41字节；报告依据实际41字节。",
+      "notClaimed": "未改样本迁就文字。"
+    },
+    {
+      "observation": "正式删书只清托管书籍，字体库按既有全应用资源设计保留，直到自有包卸载。",
+      "notClaimed": "不把删书说成已删除字体库。"
+    }
+  ],
+  "cleanup": {
+    "formalBookCleanup": {
+      "oneSyntheticBookRemovedViaNativeUI": true,
+      "elevenNonSourceTablesEmpty": true,
+      "defaultSourceExact": true,
+      "bookManagedFilesRemoved": true,
+      "fontStoreSHAExactAndRetainedUntilOwnPackageDisposal": true
+    },
+    "ownFontStoreDisposedWithPackage": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "ownPackageAndProcessAbsent": true,
+    "packageUIDSetExact": true,
+    "defaultInputMethodAndAccessibilityExact": true,
+    "ownSourceAndToolsAbsent": {
+      "/data/local/tmp/fbooks-font-physical-20261207-dump.jar": true,
+      "/data/local/tmp/fbooks-font-physical-20261207-install.jar": true,
+      "/data/local/tmp/fbooks-font-physical-20261207-window.xml": true,
+      "/data/local/tmp/fbooks-share-physical-20261207-window.xml": true,
+      "/data/local/tmp/fbooks-share-install-ready-20261207": true,
+      "/sdcard/Download/FbooksFontPhysical20261207": true
+    },
+    "systemOriginalFontSHAExact": {
+      "/System/Library/Fonts/Supplemental/NotoSansTifinagh-Regular.otf": "8396ced3cf679a82b5ac2f18639b8a5676b8cd25cfaa833adea8dacbd5a97052",
+      "/System/Library/Fonts/Supplemental/STIXGeneral.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7"
+    },
+    "initialForeground": "com.miui.home",
+    "finalForeground": "com.miui.home",
+    "originalUserPrivateLibraryBytesNotReadOrCompared": true
+  },
+  "evidence": {
+    "root": "/private/tmp/fbooks-font-android-physical-20261207",
+    "files": 692,
+    "manifestSHA256": "0c92603eee440574b7cc6de85e17094b29af5b41f34a9d47f3a9b7ee74a37955"
+  },
+  "sourceImplementationSHA256": "cf62a4d5dcd91441d3c4ddc7ea7aa79b517ec2428e0dd80a386ec1fc050c6765",
+  "remaining": "Android本组字体真机已补；其余文字输入/布局/复杂选区、全读屏/外设/真平板及其他C范围保持，C余8项不自动勾完。",
+  "documentationAndSkillAssessment": "同步清单与路线图；现有lessons已覆盖样本资格、实际像素、可视区和精确契约，无需重复规则或新技能，架构事实未变。无新产品修改。",
+  "commitOrPush": false
+}

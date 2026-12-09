@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_android_physical_fb2_search_bookmark_selection_chinese_note_cold_restore_and_cleanup",
+  "scope": "Android23117RK66C/Android16/API36，正式main独立Debug arm64；FB2真实系统导入、搜索无结果/命中、书签取消/保存/冷跳转、长按结束手柄拖选、笔记取消/真实拼音输入保存及冷恢复。",
+  "authorization": "用户已恢复真机验收，沿用独立包安装/自动化许可；XR排除。",
+  "qualification": {
+    "inputs": 534,
+    "allExact": true,
+    "APK_SHA256": "cd894d6b5952f3d98f6de8d8608c1e5050415360e738c9616a9f72da9c143f33",
+    "formalMain": true,
+    "providerOverrides": false
+  },
+  "fixture": {
+    "name": "FB2 Physical 1207.fb2",
+    "source": "原创合成XML，沿用上一组原创样本；无远程服务",
+    "bytes": 883,
+    "SHA256": "f81ea4278a0e382faa60913035c41b09e5a24c6566d258746ccf09d2c7961101"
+  },
+  "verificationPlan": {
+    "mockUnit": "无产品逻辑、依赖或schema变化，沿用既有FB2/搜索/书签/批注业务回归及36项定向、分析、5488全量基线，不重复分支矩阵。",
+    "realContract": "真实OEM picker、UI点击和触摸，搜索无结果/唯一命中恢复；书签及笔记草稿取消不落库，保存后原生列表/SQLite一致；真实IME逐键biji与候选汉字读回，旧进程终态/冷库12表精确及首章→书签→第二章，最后正式删书和自有清理。",
+    "excluded": "物理外设、TalkBack/听辨、更多格式/屏幕/复杂双向跨窗、所有字形及省电长期行为不在本组；无新增服务接口，不重复远程全分支矩阵。"
+  },
+  "search": {
+    "noMatch": "zzAbsentPhysical1207",
+    "noMatchVisible": true,
+    "matchQuery": "Stable",
+    "exactlyOneMatch": true,
+    "actualResultTap": true,
+    "chapterIndex": 1,
+    "progress": {
+      "publication_id": "d5693a19-b13a-44db-940d-545a915d98eb",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-c2Vjb25k.html\",\"version\":1,\"key\":\"fb2:id-c2Vjb25k.html\",\"revision\":\"63-9168f9e1-6a4dad3b\",\"start\":40,\"end\":46}",
+      "progression": 0.7049180327868853,
+      "updated_at": 1796614654
+    }
+  },
+  "bookmark": {
+    "softKeyChangedDraft": true,
+    "draft": "第 2 / 3 章x",
+    "cancelCreatedNoBookmarkOrAnnotation": true,
+    "publicationAndAssetSHAExactOnCancel": true,
+    "oneSavedBookmark": {
+      "id": "3fb2ccf4-baae-49fd-92e9-7eed641a82f0",
+      "publication_id": "d5693a19-b13a-44db-940d-545a915d98eb",
+      "name": "第 2 / 3 章",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-c2Vjb25k.html\",\"version\":1,\"key\":\"fb2:id-c2Vjb25k.html\",\"revision\":\"63-9168f9e1-6a4dad3b\",\"start\":40,\"end\":46}",
+      "created_at": 1796614793
+    }
+  },
+  "noteCancellation": {
+    "draft": "x",
+    "noAnnotationWritten": true,
+    "bookmarksAndPublicationAndAssetSHAExact": true,
+    "observedQuote": "Physical secon"
+  },
+  "noteSave": {
+    "singleAnnotation": {
+      "id": "56f9347d-6ad5-487a-8e4d-7022397bf8c6",
+      "publication_id": "d5693a19-b13a-44db-940d-545a915d98eb",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-c2Vjb25k.html\",\"version\":1,\"key\":\"fb2:id-c2Vjb25k.html\",\"revision\":\"63-9168f9e1-6a4dad3b\",\"start\":13,\"end\":26}",
+      "quote": "Physical secon",
+      "color": "yellow",
+      "note": "笔记",
+      "created_at": 1796615079,
+      "updated_at": 1796615193
+    },
+    "realPinyinSoftKeys": "biji",
+    "candidateCommitted": "笔记",
+    "noUnicodeOrControllerInjectionForNote": true,
+    "originalEnglishModeRestored": "60-restored-keyboard-mode.png",
+    "canonicalRange": [
+      13,
+      26
+    ],
+    "actualQuote": "Physical secon",
+    "rangeNotWholeWordClaim": true
+  },
+  "independentSourceRangeAndRevision": {
+    "originalSectionId": "second",
+    "originalText": "Second chapterPhysical second chapter 中文第二章. Stable cold resume target.",
+    "canonicalLength": 63,
+    "canonicalRange": [
+      13,
+      26
+    ],
+    "sourceSubstring": "Physicalsecon",
+    "normalizedQuote": "Physicalsecon",
+    "exact": true,
+    "independentRevision": "63-9168f9e1-6a4dad3b",
+    "revisionEqualsStored": true
+  },
+  "cold": {
+    "oldPID": "30019",
+    "newPID": "5618",
+    "oldPIDConfirmedAbsent": true,
+    "all12TablesExactIncludingBookmarkAndChineseNote": true,
+    "managedAssetSHAExact": true,
+    "flutterPrefsExact": true
+  },
+  "coldNativeUI": {
+    "coldBookCardSecondChapterBody": true,
+    "actualPreviousPageReachedChapterIndex": 0,
+    "savedBookmarkNativeTapReturnedChapterIndex": 1,
+    "progressFullLocatorEqualsBookmark": true,
+    "bookmarkAndAnnotationWholeRowsExact": true,
+    "coldNativeAnnotation": "Physical secon\n笔记",
+    "managedSHAExact": true
+  },
+  "cleanup": {
+    "formalBookCleanup": {
+      "elevenTablesEmptyIncludingBookmarkNoteAndProgress": true,
+      "defaultSourceExact": true,
+      "managedFilesRemoved": true
+    },
+    "sourceSHAIntactBeforeRemoval": "f81ea4278a0e382faa60913035c41b09e5a24c6566d258746ccf09d2c7961101",
+    "removedOnlyOwnPackage": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "packagesAndUIDSetExact": true,
+    "defaultInputMethodAndAccessibilityExact": true,
+    "ownFilesAbsent": {
+      "/sdcard/Download/FbooksFB2InputPhysical20261207": "absent",
+      "/data/local/tmp/fbooks-fb2-input-physical-20261207-dump.jar": "absent",
+      "/data/local/tmp/fbooks-fb2-input-query-20261207.jar": "absent",
+      "/data/local/tmp/fbooks-fb2-input-physical-20261207-install.jar": "absent",
+      "/data/local/tmp/fbooks-share-install-ready-20261207": "absent",
+      "/data/local/tmp/fbooks-share-physical-20261207-window.xml": "absent"
+    },
+    "foreground": "com.miui.home",
+    "originalPrivateLibraryBytesNotReadOrCompared": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具前置/系统选择器过渡",
+      "failure": "进入浏览后首次swipe未将Download滚到可见范围，8s稳定节点检查失败；尚未选择/导入文件。",
+      "evidence": "09-download-ready-9-nodes.json",
+      "resolution": "保存稳定顶部Alarms至DCIM列表，接续明确记录的09b滚动后Download可见；只执行未发出的选择/确认。未重复安装或导入。"
+    },
+    {
+      "classification": "原生ASCII输入量具",
+      "failure": "MOVE_END加逐个DEL的批量键事件后残留zzA，Ctrl+A/DEL后仍zz；断言均失败，Stable尚未输入或提交。",
+      "evidence": [
+        "24-cleared-nodes.json",
+        "24b-readonly-query-nodes.json",
+        "24c-cleared-selection-nodes.json"
+      ],
+      "resolution": "仅对当前自有EditText及精确zz前置执行系统AccessibilityNodeInfo.ACTION_SET_TEXT设置Stable，读回后才提交。该回退不算逐键搜索输入通过；中文笔记另用真实IME触摸。"
+    },
+    {
+      "classification": "脚本工具栏状态假设",
+      "failure": "搜索跳转后的两份29-second-body树中阅读操作已可见；脚本无条件tap将其隐藏，原8s节点检查失败。",
+      "evidence": [
+        "29-second-body-0-nodes.json",
+        "29-second-body-1-nodes.json",
+        "30-actions-ready-0-nodes.json",
+        "30b-current-nodes.json"
+      ],
+      "resolution": "只读核正文与缺失工具栏后接续显示；后续action helper依据当前树决定是否显示。未重发搜索或命中跳转，无产品修改。"
+    },
+    {
+      "classification": "图片处理量具",
+      "failure": "sips加cropOffset返回0却仍1080x2400；首次所谓crop为原图相同PNG153175B，JPEG更大。另首次聚焦IME截图仍在过渡位置。",
+      "evidence": [
+        "33-image-qualification.json",
+        "48-image-qualification.json",
+        "49-image-qualification.json"
+      ],
+      "resolution": "据实际像素纠正记录，未宣称首次裁剪成功；改用本地CoreGraphics裁剪并比较PNG/JPEG大小，后续均上传足够判定的较小局部图。未据过渡IME图发送按键。"
+    },
+    {
+      "classification": "本机沙箱环境",
+      "failure": "python3 -m py_compile尝试在用户缓存目录写pyc，PermissionError。",
+      "resolution": "未扩大权限或把它计通过；同一followup.py随后真实执行至终态0，业务断言另有正式证据。"
+    }
+  ],
+  "visualEvidence": {
+    "readerText": "40-reader-text.png",
+    "initialSelectionAndHandles": "43-selection-handles.png",
+    "englishKeyboardBefore": "49-stable-keyboard.jpg",
+    "chineseKeyboard": "57-chinese-keyboard.jpg",
+    "realCompositionAndCandidates": "58-candidates.jpg",
+    "englishKeyboardRestored": "60-restored-keyboard-mode.png",
+    "qualification": "相应*-image-qualification.json记录原图、裁剪区域和各版本实际字节；图33失败单列。不声明全页RGB精确。"
+  },
+  "remaining": "本组补FB2真机交互，不外推其他格式、全部输入法/布局、真实平板或完整无障碍，C余8项继续保留。",
+  "evidence": {
+    "root": "/private/tmp/fbooks-fb2-input-android-physical-20261207",
+    "files": 728,
+    "manifestSHA256": "1aaf84fc308904fd4763a8163e1c449c46c117139eabf827c4ee538546d54fdd"
+  },
+  "sourceImplementationSHA256": "cf62a4d5dcd91441d3c4ddc7ea7aa79b517ec2428e0dd80a386ec1fc050c6765",
+  "documentationAndSkillAssessment": "同步清单、路线图和原生输入/图像量具教训；现有架构与技能足够，无新产品代码或技能。",
+  "commitOrPush": false
+}

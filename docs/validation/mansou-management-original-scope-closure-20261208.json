@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-08",
+  "status": "complete_original_C1_management_scope_after_requirement_by_requirement_audit",
+  "scope": "仅C1 Mansou日常管理移动原生验收；不表示C2来源下载/在线/真机双书跨章或整项目完成。",
+  "originalRequirementLocation": "tasks/reader-feature-backlog.md 的 Mansou日常管理标题与长列表/共享修改提示/失败重试续行；原文明确与B1部署/测试源写入分别验收。",
+  "requirements": [
+    {
+      "requirement": "实际触摸与正式设置导航",
+      "evidence": [
+        "Android日常管理configuration/formalSourceCleanup",
+        "iPhone日常管理localConfig",
+        "平板configuration/coldConfiguration"
+      ],
+      "result": "proved_by_existing_recorded_native_and_regression_evidence"
+    },
+    {
+      "requirement": "软键盘、中文筛选、空结果及清空",
+      "evidence": [
+        "Android chineseInput/noResultAndClear",
+        "iPhone chineseInput实际feifan候选非凡，原Latin失败保留",
+        "平板softKeyboard四次OS z及清空"
+      ],
+      "result": "proved_by_existing_recorded_native_and_regression_evidence"
+    },
+    {
+      "requirement": "类型、启用与收藏筛选、全选/部分选择",
+      "evidence": [
+        "Android allPartialClearSelection/enableStateFiltersAndRestore",
+        "iPhone filtersAndScroll",
+        "平板filtersAndSelection"
+      ],
+      "result": "proved_by_existing_recorded_native_and_regression_evidence"
+    },
+    {
+      "requirement": "长列表双向滚动与共享修改提示",
+      "evidence": [
+        "Android39行longListAndExternalRefresh，不冒称320行真机",
+        "iPhone320行集合真实双向滚动与sharedScope",
+        "平板320行双向滚动与稳定横屏"
+      ],
+      "result": "proved_by_existing_recorded_native_and_regression_evidence"
+    },
+    {
+      "requirement": "失败重试保留原目标及多个客户端刷新",
+      "evidence": [
+        "Android真实ALPHA200/BRAVO404与只重试BRAVO200，切筛选不改变目标",
+        "Android外部新增/删除后nativeRefresh",
+        "既有三尺寸Widget的失败/长列表回归"
+      ],
+      "result": "proved_by_existing_recorded_native_and_regression_evidence"
+    },
+    {
+      "requirement": "认证失效、冷配置和删除保护",
+      "evidence": [
+        "Android两次冷Token/撤销401/换Token/取消及正式移除",
+        "iPhone required冷Token/撤销401/换Token恢复",
+        "平板冷12表/偏好/配置保持与正式清理"
+      ],
+      "result": "proved_by_existing_recorded_native_and_regression_evidence"
+    }
+  ],
+  "whyCheckboxCanClose": "此前把社区漫画抓取与C2远程阅读混作C1前置。C1原管理交互逐项已有两端真机及用户接受的平板模拟器证据；社区CCC也已另行通过，不需重跑全部平台分支或等待copy_manga。",
+  "evidenceReports": {
+    "mansou-management-android-physical-20261207": {
+      "path": "docs/validation/mansou-management-android-physical-20261207.json",
+      "sha256": "a563d88e93d41b50765e00b9bd7d38aeb85f83955f4da82ffebf43d2b975ff3a",
+      "recordedStatus": "passed_scoped_android_physical_mansou_management_chinese_input_real_partial_retry_cold_auth_and_formal_source_cleanup"
+    },
+    "mansou-management-ios-physical-20261201": {
+      "path": "docs/validation/mansou-management-ios-physical-20261201.json",
+      "sha256": "b58ad393b1bb1e1aba75a22958edbb2ef1c0eb7d4ff0bbc10fa3f607a7ef090f",
+      "recordedStatus": "passed_scoped_physical_readonly_management_with_retained_keyboard_mode_error"
+    },
+    "mansou-required-auth-ios-physical-20261204": {
+      "path": "docs/validation/mansou-required-auth-ios-physical-20261204.json",
+      "sha256": "4e85d2f50e7f644ac159b32db52aa5520d69a66cefd00f67658ce1ab869e6939",
+      "recordedStatus": "controlled_iphone_required_auth_and_owned_comic_management_passed_with_preserved_measurement_failures"
+    },
+    "mansou-management-tablet-emulator-20261208": {
+      "path": "docs/validation/mansou-management-tablet-emulator-20261208.json",
+      "sha256": "279829ca5d39d84da825a16d670bbc971e12c88d33184547130d083c884cb5c8",
+      "recordedStatus": "scoped_tablet_emulator_formal_mansou_readonly_management_keyboard_filters_selection_scroll_landscape_and_cold_configuration_passed"
+    },
+    "mansou-ccc-community-tablet-online-20261208": {
+      "path": "docs/validation/mansou-ccc-community-tablet-online-20261208.json",
+      "sha256": "40b4cd9c8d2aa8b0599031e90ae63bd1758eba72242b4be6d695acffb51d1620",
+      "recordedStatus": "passed_CCC_real_community_contract_and_android_tablet_online_two_chapters_complete_locator_cold_resume"
+    }
+  },
+  "rawReverification": {
+    "androidManagementManifestFileCount": 1209,
+    "all1209CurrentFilesSHA256Exact": true,
+    "androidManifestSHA256": "e96ae962a34ec10a0a72bc9c5fd8ea17a8f70d6819e46980a263f25e04cbebbb",
+    "ios20261201And20261204TmpRootsCurrentlyAbsent": true,
+    "iosBasis": "使用仓库内持久化的详细真机报告与原生字段/HTTP/冷PID结果；本轮没有重新访问其已不存在的临时原始目录，不宣称重验原始文件。",
+    "tabletRawRootCurrentlyPresent": true
+  },
+  "verificationPlan": {
+    "mock": "原管理Widget/HTTP/应用回归已有覆盖，本轮只核对用例职责；无产品改动，不重跑全量或新增镜像测试。",
+    "real": "本轮只读复核现存Android原始1209份证据摘要；iOS依持久化报告，不重新安装或请求真实服务。",
+    "excluded": "不把单书CCC当远程双书联动、不将模拟器当真机或帧性能；B4/B5延期不改变。"
+  },
+  "retainedLimitations": "报告保留各自原错误及宿主/版本边界，旧中文首轮Latin、401短语探针、列表轨迹未落盘等不抹去；不同平台使用业务分支自动回归+最小真实契约，不新增每平台逐分支矩阵。",
+  "documentationAndSkillReview": {
+    "updated": [
+      "tasks/reader-feature-backlog.md",
+      "tasks/mansou-source-management.md",
+      "docs/roadmap.md",
+      "docs/validation/remaining-checklist-audit-20261207.json"
+    ],
+    "newSkillNeeded": false,
+    "reason": "按原要求拆分C1管理与C2阅读边界，现有报告与快照工具足够。"
+  }
+}

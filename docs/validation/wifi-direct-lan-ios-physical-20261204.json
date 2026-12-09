@@ -194,5 +194,11 @@
       "bytes": 497,
       "sha256": "45a79efc9f15802b27eaf88349a832fadc47477ff5487364dc8194fe2ddb15f9"
     }
-  ]
+  ],
+  "laterCurrentSameSubnetFollowup": {
+    "path": "docs/validation/wifi-current-sdk-ios-physical-20261208.json",
+    "currentPhoneInMacInterfaceSubnet": true,
+    "originalHistoricalTimeoutAndUnknownCauseRetained": true,
+    "notClaimingCrossSubnetRepair": true
+  }
 }

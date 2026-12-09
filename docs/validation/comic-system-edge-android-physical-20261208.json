@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_android_system_edge_single_landscape_left_cancel_dual_both_cancel_right_commit_and_cold_locators_passed_sidebar_inset_defect_retained",
+  "notEntireChecklistCompletion": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-comic-edge-current-android-20261208",
+  "scope": "正式main独立Debug arm64；原创四页双CBZ；真实系统返回画面、取消/完整返回与冷恢复。",
+  "verificationPlan": {
+    "mockUnit": "边缘验收无产品修改，沿用5522及工具链7项基线；随后发现的书库布局另组Widget/分析/全量验证，不追认旧包已修复。",
+    "realContract": "OEM多选导入、包/文件身份、物理屏幕边缘系统箭头和路由过渡、完整定位、新PID12表/偏好/资产、正式删书与精确还原。",
+    "excluded": "不扩远程跨章、真实平板/外设手感、长期热负载、完整无障碍或新帧P95。无外部服务器调用。"
+  },
+  "device": {
+    "model": "23117RK66C",
+    "serial": "c7a3d160",
+    "android": 16,
+    "api": 36,
+    "configuredPortraitPixels": [
+      1080,
+      2400
+    ],
+    "configuredLandscapePixels": [
+      2400,
+      1080
+    ],
+    "landscapeLogicalWidth": 914,
+    "navigationMode": 2,
+    "navigationModeNotChanged": true
+  },
+  "artifact": {
+    "package": "com.github.vonhezhou.fbooks.textSliders20261208",
+    "APK_SHA256": "7b4acc9589f43479602eac6d7d96578e2400e6f8e3e2de03e32755583bb96ace",
+    "installedIdentity": {
+      "package": "com.github.vonhezhou.fbooks.textSliders20261208",
+      "installedAPK_SHA256": "7b4acc9589f43479602eac6d7d96578e2400e6f8e3e2de03e32755583bb96ace",
+      "bytes": 133353121,
+      "UID": "package:com.github.vonhezhou.fbooks.textSliders20261208 uid:10307"
+    },
+    "formalMain": true,
+    "providerOverrides": false,
+    "patchedFlutter": "3.47.9 + b304cf18b686",
+    "sourceManifest": "/private/tmp/fbooks-text-sliders-android-physical-20261208/source-inputs.json",
+    "subsequentSourceDrift": [
+      "test/app/fbooks_app_test.dart",
+      "lib/features/library/presentation/library_landing_page.dart"
+    ],
+    "qualification": "真机操作使用后续侧栏修复前的已核APK；修复后当前源码不可冒称已在该包验过。"
+  },
+  "import": {
+    "formalOEMPreview": "预览(2/100)",
+    "onlyTwoOwnedPublications": true,
+    "IMEHiddenBeforeConfirmation": true,
+    "fixtureSHA256": {
+      "Pair Physical Bravo 1207.cbz": "2299baf335aa1ad731cf3aa1f30e3255905ac5f6c6e581069ef076b700c9266f",
+      "Pair Physical Alpha 1207.cbz": "e202715e2c4f0fbbea02f80db6e4a1e539cb9f2be5126a4fa622c826c5fcacc0"
+    }
+  },
+  "results": {
+    "singlePortraitUiDeviceLeftCancel": "22组为漫画卷曲回撤，完整locator保持；没有系统返回正证据，不计系统取消。",
+    "singleLandscapeLeftCancel": {
+      "stage": "34-qualified-left-cancel",
+      "explicitFingerTouchscreen": true,
+      "OSArrowAndReaderTranslation": true,
+      "formalReaderRemained": true,
+      "nonzeroPageIndex": 1
+    },
+    "dualLandscapeLeftCancel": {
+      "stage": "35-dual-left-cancel",
+      "OSArrowAndWorkspaceTranslation": true,
+      "dualWorkspaceRemained": true
+    },
+    "dualLandscapeRightCancel": {
+      "stage": "36-dual-right-cancel",
+      "physicalRightX": 2399,
+      "notPaneDivider": true,
+      "OSArrowAndWorkspaceTranslation": true,
+      "dualWorkspaceRemained": true
+    },
+    "dualLandscapeRightCommit": {
+      "stages": [
+        "29-adb-right-full",
+        "37-return"
+      ],
+      "adbTouchscreenSwipe": true,
+      "OSArrowObservedAt29": true,
+      "formalLibraryReached": true,
+      "bothCards": "50%"
+    },
+    "completeLocatorAndAssetChecks": {
+      "31-after-system-back": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      },
+      "34-pre-cancel-baseline": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      },
+      "34-after-cancel": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      },
+      "35-dual-baseline": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      },
+      "35-after-left": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      },
+      "36-after-right": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      },
+      "38-pre-stop": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      },
+      "40-resumed": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      },
+      "42-final-position": {
+        "completeComicLocatorsAndProgressionsExact": true,
+        "fourManagedBookAndCoverAssetsExact": true
+      }
+    },
+    "cold": {
+      "oldPID": [
+        "13561"
+      ],
+      "twelveTablesExact": true,
+      "prefsExact": true,
+      "managedExact": true,
+      "newPID": [
+        "17721"
+      ],
+      "formalNativeResumeBoth": "2 / 4",
+      "completeCanonicalLocatorsAndProgressionsExact": true,
+      "automaticDualWorkspacePersistenceNotClaimed": true
+    }
+  },
+  "measurementLimits": [
+    "UiDevice steps、MotionEvent请求时长与命令存活不冒充Flutter实际接触时长。",
+    "手势中截图仅用系统screencap，不另启动UiAutomation查询。",
+    "没有系统返回画面的UiDevice组不计系统边缘通过。"
+  ],
+  "retainedFailures": [
+    {
+      "classification": "量具适用条件",
+      "detail": "18/19/31/40漫画隐藏工具栏的具名守卫失败；原始树仍有匿名View/ImageView、OS漫画正常，不称原生全树为空。"
+    },
+    {
+      "classification": "量具模态",
+      "detail": "22仅见漫画卷曲，不计系统取消；显式FINGER组单独固定源码/包名/视口与起点回执。"
+    },
+    {
+      "classification": "量具坐标/基线",
+      "detail": "31续读后误用单书左侧600坐标试图开工具栏，随后Alpha为page0。32OS有返回箭头但旧page1断言失败；缺31输入后即时快照，具体页变时点不作因果断言，32不计合格非零定位组。34先正式下一页并保存新基线后独立验收，原失败保留。"
+    },
+    {
+      "classification": "量具标签",
+      "detail": "37正式返回实际有两个书库节点，唯一性守卫失败；只读确认书卡后接续冷归档，不重发返回。39错误拼CBZ标签等待失败、未发送输入；40使用实际50%标签首次续读。"
+    },
+    {
+      "classification": "本机工具环境",
+      "detail": "系统Python无PIL，改用sips并比较实际字节；第一版报告stdin未声明UTF8在解析前失败，零文件/设备动作，改为显式UTF8文件。"
+    },
+    {
+      "classification": "已有产品布局",
+      "detail": "系统返回过渡下层书库侧栏出现OVERFLOWED BY 17 PIXELS、原生控件宽度被左侧cutout压缩；后续紧凑安全区修复另组计证，旧包未修。"
+    },
+    {
+      "classification": "环境",
+      "detail": "Context7 Android查询fetch failed，在线文档未核；依据本机帮助、既有SDK和已编译驱动契约继续。"
+    },
+    {
+      "classification": "离线报告量具",
+      "detail": "第一版托管比较未按kind筛选，遇缓存来源提示URI而KeyError；零设备动作，改复用现有managed_asset_hashes并完成9阶段精确比较。"
+    }
+  ],
+  "cleanup": {
+    "exclusivePackageUninstalled": true,
+    "originalPackageUIDSetExact": true,
+    "originalPackageUIDCount": 422,
+    "onlyOwnFixtureAndVerifiedJarsRemoved": true,
+    "ownedDevicePathsAbsent": true,
+    "allThreeOriginalSettingsExact": {
+      "stay_on_while_plugged_in": "0",
+      "accelerometer_rotation": "1",
+      "user_rotation": "1"
+    },
+    "noOwnMainProcess": true,
+    "originalOtherPrivateContainersNotRead": true
+  },
+  "remaining": [
+    "本组未覆盖竖屏单书真实系统取消/完整返回及单书完整返回，属于本组排除项，不自动新增原清单的组合门槛；已覆盖横屏单书左取消、双书两侧取消/右完整返回。",
+    "真实平板、其余原要求未覆盖布局、人工手感、长期热负载、Shader长尾及旧iOS原生几何问题保持。",
+    "侧栏修复与另发现空库低高度溢出另组记录。"
+  ],
+  "documentationAndSkillReview": {
+    "documentsUpdated": true,
+    "newSkillNeeded": false,
+    "reason": "沿用既有验收体系，补充物理边缘模态及当前窗格坐标防呆。"
+  },
+  "rawEvidenceSHA256": {
+    "12-installed-identity.json": "5ac5a92c3ca0cd2d5e12eed24bf3f1dd84964ee4cf5e06613e17be1fc682ad76",
+    "18-imported.json": "085370046c0809f357bc0d512b4a7a7cd25600a7848924197e5d698503ecbf3f",
+    "22-left-cancel-receipt.json": "6a9efbc95288df6fb86faa5b8dc0c495e774e4b7f89a427ed588acb378cf83dc",
+    "29-adb-right-full-receipt.json": "e001ea83d0c5e54114cd385b7b9dd6015e2740e62feaddad80d9a66956bdf3b4",
+    "34-qualified-left-cancel-mid-os-original.png": "33ef176192aae7b49b1ab25ea2e320a2ad65f148c8168554efc5ae7483d95ac7",
+    "35-dual-left-cancel-mid-os-original.png": "c42955a4c9fd55ef34a26485f5edfe7ea24132f8a19c45cca43f4a7b6944943d",
+    "36-dual-right-cancel-mid-os-original.png": "62cad69e2b8ba090727616e7e4b30d3338916743601e35c9df00798a2ef345aa",
+    "38-cold-result.json": "ed153557398f8ff1873a706428ec30a675032832b5347963658e828d733910d1",
+    "41-resumed-alpha-nodes.json": "859d6728c3252f9e2d67e6f7fff6bf9a8f709eb1269d6fb7fe1c01c08343e391",
+    "41-resumed-bravo-nodes.json": "a90d5a538da8c4fdae1da139cffc0ebaa4e2ac60879f155cd7b98ff0e23f812e",
+    "44-removed.json": "524e1618a4fe3c0cfcb84caa5720ddf290dace35abed5e15debdf0944ded8e74",
+    "45-final-cleanup.json": "096e6812513dd673feb04f7a870fa9eacdb30750b3600a6ce2ce6e180df7ad01"
+  }
+}

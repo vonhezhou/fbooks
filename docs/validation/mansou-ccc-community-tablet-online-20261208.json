@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-08",
+  "status": "passed_CCC_real_community_contract_and_android_tablet_online_two_chapters_complete_locator_cold_resume",
+  "notEntireChecklistCompletion": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-mansou-alternative-sources-20261208",
+  "authorization": "用户要求copy_manga可能失效，改用聚合或其他源；不再要求该单一源恢复。",
+  "plan": {
+    "mock": "本轮无产品代码修改，复用既有Mansou契约回归及当前5526测试/分析基线，不新增重复测试。",
+    "realContract": "只读现有普通源搜索、精确作品详情、前两公开章节与图片；正式main独立平板模拟器包内仅选CCC，在线跨章、页内定位及冷恢复。",
+    "excluded": "不新建服务器下载、不改源/插件/账户/认证部署，不访问成人源；不证明真机硬件、帧性能、中文IME或声音。"
+  },
+  "sourceSelection": {
+    "existingSourceCount": 13,
+    "changeTo13AlreadyPresentBeforeReads": true,
+    "selectedKey": "default:ccc",
+    "title": "異人茶跡",
+    "comicId": "161",
+    "chapterCount": 40,
+    "copyMangaFailureHistoryPreserved": true,
+    "copyMangaNotRequestedThisRound": true,
+    "otherResults": [
+      {
+        "sourceKey": "default:ManHuaGui",
+        "keyword": "火影忍者",
+        "event": {
+          "stage": "07-search-ManHuaGui",
+          "method": "GET",
+          "status": 500,
+          "failureType": null,
+          "elapsedMs": 2889,
+          "bytes": 170,
+          "SHA256": "1ed425f1e003af62cfd31c3a37e2771f9f23d9f1e8d67a5932c257ec9acaf3da",
+          "endpointAndEpisodeNotPrinted": true
+        },
+        "responseFields": [
+          "error"
+        ],
+        "comics": [],
+        "totalResults": 0,
+        "publicError": {
+          "code": "IMAGE_REJECTED",
+          "message": "漫画源拒绝了请求，或内容不可用。请检查 Cookie、稍后重试或更换漫画源。",
+          "requestId": "req-oui"
+        }
+      },
+      {
+        "sourceKey": "default:goda",
+        "keyword": "海贼王",
+        "event": {
+          "stage": "07-search-goda",
+          "method": "GET",
+          "status": 200,
+          "failureType": null,
+          "elapsedMs": 2846,
+          "bytes": 4875,
+          "SHA256": "6783fd72cffb7a98db68130e8595edd971b1951755008cea9641cb02e32d7daa",
+          "endpointAndEpisodeNotPrinted": true
+        },
+        "responseFields": [
+          "comics",
+          "maxPage"
+        ],
+        "comics": [
+          {
+            "id": "/manga/haizeiwangyellow-weitianrongyilang",
+            "title": "海贼王yellow",
+            "author": null
+          },
+          {
+            "id": "/manga/haizeiwangaisi-boichi",
+            "title": "海贼王 艾斯",
+            "author": null
+          },
+          {
+            "id": "/manga/haizeiwangtanlianai-yiyuandagui",
+            "title": "海贼王谈恋爱",
+            "author": null
+          },
+          {
+            "id": "/manga/bantianyinshisihuxiangchengweihaizeiwangdeyangzi-acc198600",
+            "title": "坂田银时似乎想成为海贼王的样子",
+            "author": null
+          },
+          {
+            "id": "/manga/haishuihasier-yiyiyamato",
+            "title": "海水哈斯尔",
+            "author": null
+          },
+          {
+            "id": "/manga/qinghanhiba-yigongsifan",
+            "title": "请喊HI吧",
+            "author": null
+          },
+          {
+            "id": "/manga/peacecorps-buxiang",
+            "title": "Peace Corps",
+            "author": null
+          },
+          {
+            "id": "/manga/aidemengsihuzaidahaizeishidaichengweiliaofuchouzhedeyangzi-2srgubbo9j2n",
+            "title": "爱德蒙似乎在大海贼时代成为了复仇者的样子",
+            "author": null
+          }
+        ],
+        "totalResults": 18
+      },
+      {
+        "sourceKey": "default:ccc",
+        "keyword": "異人茶跡",
+        "event": {
+          "stage": "07-search-ccc",
+          "method": "GET",
+          "status": 200,
+          "failureType": null,
+          "elapsedMs": 2798,
+          "bytes": 1409,
+          "SHA256": "0f16019478a14a4feac44d93667a888ee0ee96770327da51a3efb5dfbc31da40",
+          "endpointAndEpisodeNotPrinted": true
+        },
+        "responseFields": [
+          "comics",
+          "maxPage"
+        ],
+        "comics": [
+          {
+            "id": "161",
+            "title": "異人茶跡",
+            "author": null
+          },
+          {
+            "id": "296",
+            "title": "帶我去球場",
+            "author": null
+          }
+        ],
+        "totalResults": 2
+      }
+    ],
+    "initialSearches": [
+      {
+        "sourceKey": "default:baozi",
+        "keyword": "海贼王",
+        "event": {
+          "stage": "04-search-baozi",
+          "method": "GET",
+          "status": 500,
+          "failureType": null,
+          "elapsedMs": 5285,
+          "bytes": 170,
+          "SHA256": "4ec5b92450ae7085e07c32b2aba1dade3ea0d4589ce860f48147c1b04a1d22d8",
+          "endpointAndEpisodeNotPrinted": true
+        },
+        "responseFields": [
+          "error"
+        ],
+        "comics": [],
+        "error": {
+          "code": "IMAGE_REJECTED",
+          "requestId": "req-oub",
+          "message": "漫画源拒绝了请求，或内容不可用。请检查 Cookie、稍后重试或更换漫画源。"
+        }
+      },
+      {
+        "sourceKey": "default:ccc",
+        "keyword": "用九柑仔店",
+        "event": {
+          "stage": "04-search-ccc",
+          "method": "GET",
+          "status": 200,
+          "failureType": null,
+          "elapsedMs": 3110,
+          "bytes": 25,
+          "SHA256": "fd2f9b565241691c7bf5c00ab2b576ca9dd9f73e261577846a41baa469b2fd40",
+          "endpointAndEpisodeNotPrinted": true
+        },
+        "responseFields": [
+          "comics",
+          "maxPage"
+        ],
+        "comics": []
+      }
+    ]
+  },
+  "realContract": {
+    "detail": {
+      "sourceKey": "default:ccc",
+      "title": "異人茶跡",
+      "comicId": "161",
+      "event": {
+        "stage": "09-ccc-exact-current-detail",
+        "method": "GET",
+        "status": 200,
+        "failureType": null,
+        "elapsedMs": 5495,
+        "bytes": 2461,
+        "SHA256": "76cebb82e3c658841424f9a5c911fd4b51c6529bad784eebd0a49701ff58ea24",
+        "endpointAndEpisodeNotPrinted": true
+      },
+      "responseFields": [
+        "title",
+        "subtitle",
+        "cover",
+        "description",
+        "likesCount",
+        "chapters",
+        "tags",
+        "isFavorite",
+        "updateTime",
+        "recommend",
+        "sourceKey",
+        "comicId"
+      ]
+    },
+    "chapters": {
+      "sourceKey": "default:ccc",
+      "comicId": "161",
+      "title": "異人茶跡",
+      "actualCatalogChapterCount": 40,
+      "selectedFirstTwoAsListedNotNaturalOrderClaim": true,
+      "noDefaultPlaceholder": true,
+      "chapters": [
+        {
+          "chapterTitle": "第 1 話-淡水1865",
+          "chapterIdentitySHA256": "118a91dd9d8f92a02d5ddc7881e260ba24ee44736859fb44262d942da0e0cb03",
+          "event": {
+            "stage": "11-ccc-chapter-1-pages",
+            "method": "GET",
+            "status": 200,
+            "failureType": null,
+            "elapsedMs": 2121,
+            "bytes": 148,
+            "SHA256": "6083e9c27aca6f68a6062bba0445672953f7e97674d9174320964ad652a318d1",
+            "endpointAndEpisodeNotPrinted": true
+          },
+          "pageCount": 17,
+          "firstPageIdentitySHA256": "8a8b675fd7b2d31b95845dc28d46c72142c196d7973ce3ac4500f7b2f4a33870"
+        },
+        {
+          "chapterTitle": "第 2 話-洋商與買辦",
+          "chapterIdentitySHA256": "77523aa0395b6ee089984c28fd543755244df3ba6adba24be6b5b20f4fe5c6b3",
+          "event": {
+            "stage": "11-ccc-chapter-2-pages",
+            "method": "GET",
+            "status": 200,
+            "failureType": null,
+            "elapsedMs": 754,
+            "bytes": 284,
+            "SHA256": "5f7930276c37fa3ac03740a66b780753ae4d404f7e627618b1ff9faa73b8c3da",
+            "endpointAndEpisodeNotPrinted": true
+          },
+          "pageCount": 34,
+          "firstPageIdentitySHA256": "a65c25b81802fbba3fee371d936fcafc04f6bb0889f9efe201d51a1ae585927e"
+        }
+      ]
+    },
+    "images": [
+      {
+        "chapterTitle": "第 1 話-淡水1865",
+        "event": {
+          "stage": "13-ccc-chapter-1-first-image",
+          "method": "GET",
+          "status": 200,
+          "failureType": null,
+          "elapsedMs": 11855,
+          "bytes": 393243,
+          "SHA256": "9cb037eee000d89eeff95590773a0dacd2ae0bfd08bd9fbed89e7b03036d76f1",
+          "endpointAndEpisodeNotPrinted": true
+        },
+        "downloadedImageOnlyForContractValidation": true,
+        "nativeDecoderExitCode": 0,
+        "nativeDecoderFields": [
+          "pixelWidth: 1200",
+          "pixelHeight: 1704",
+          "format: jpeg"
+        ]
+      },
+      {
+        "chapterTitle": "第 2 話-洋商與買辦",
+        "event": {
+          "stage": "13-ccc-chapter-2-first-image",
+          "method": "GET",
+          "status": 200,
+          "failureType": null,
+          "elapsedMs": 3003,
+          "bytes": 41730,
+          "SHA256": "dfe22549a86c6119428523ec7fff6018d3b0a110b25457721478c8e4d4a0a6e6",
+          "endpointAndEpisodeNotPrinted": true
+        },
+        "downloadedImageOnlyForContractValidation": true,
+        "nativeDecoderExitCode": 0,
+        "nativeDecoderFields": [
+          "pixelWidth: 1200",
+          "pixelHeight: 1640",
+          "format: jpeg"
+        ]
+      }
+    ],
+    "actualStory": {
+      "chapterTitle": "第 2 話-洋商與買辦",
+      "pageIndex": 2,
+      "event": {
+        "stage": "16-ccc-chapter2-page3",
+        "method": "GET",
+        "status": 200,
+        "failureType": null,
+        "elapsedMs": 8036,
+        "bytes": 544641,
+        "SHA256": "b8c52fb76d0a6816aa3b464df039ec966ad4b4d6c80c3430b35c6d453dca0c6d",
+        "endpointAndEpisodeNotPrinted": true
+      },
+      "decoderExitCode": 0,
+      "decoderFields": [
+        "pixelWidth: 1200",
+        "pixelHeight: 1703",
+        "format: jpeg"
+      ],
+      "originalBytes": 544641,
+      "previewBytes": 399096,
+      "selectedViewPath": "/private/tmp/fbooks-mansou-alternative-sources-20261208/private/16-ccc-chapter2-page3-preview.jpg"
+    },
+    "imagesReviewedAsRealCoverBrandAndStoryNotCaptcha": true
+  },
+  "native": {
+    "host": "dedicated Android API36 arm64 tablet emulator-5568 / FbooksCurrentGeometryTablet1208",
+    "portraitPixels": [
+      1600,
+      2560
+    ],
+    "density": 240,
+    "GPU": "SwiftShader",
+    "formalMain": true,
+    "debugAPK_SHA256": "d028d44e4e36c469162559d556055e68dc857d0d144fb9b10e09d58aa2a853d3",
+    "coreAndDeclaredShaderInputs": 519,
+    "APKReusedNotRebuilt": true,
+    "installedAPKExact": true,
+    "uniqueSearchScopeCheckedBeforeSubmit": [
+      "CCC追漫台"
+    ],
+    "realSearchResults": [
+      "異人茶跡",
+      "帶我去球場"
+    ],
+    "firstChapterPages": 17,
+    "secondChapterPages": 34,
+    "actualCoverAndStoryScreenshotsReviewed": true,
+    "cold": {
+      "completeLocatorExact": true,
+      "type": "comic-chapter",
+      "value": {
+        "chapter": "1160",
+        "page": 2
+      },
+      "realStoryScreenshotReviewedBeforeAndAfterCold": true,
+      "publicationAndAssetsExact": true,
+      "newProcessVerified": true,
+      "notPhysicalHardwareOrPerformanceClaim": true
+    },
+    "ChineseInput": "聚焦后AccessibilityNodeInfo.ACTION_SET_TEXT，准确读回后提交；不是中文IME逐键测试。",
+    "noServerDownloadButtonClicked": true,
+    "root519InputSHA256RecheckedAtDeliveryExact": true
+  },
+  "serverProtectionAfterNative": {
+    "sourceCount": 13,
+    "allSourceCoreExact": true,
+    "existingComicTasksFullJSONExact": true,
+    "noNewServerTask": true,
+    "onlyReadGETsByValidationHelpers": true
+  },
+  "preservedFailuresAndLimits": [
+    {
+      "kind": "measurement",
+      "detail": "初始两个GET事件被helper进程重置覆盖，原始响应及200断言保留；修为追加journal，不重发伪造计时。"
+    },
+    {
+      "kind": "measurement",
+      "detail": "本地来源保存成功但预期单独名称标签8秒内缺席；只读合并标签及SQLite确认唯一来源，不重复保存。"
+    },
+    {
+      "kind": "measurement",
+      "detail": "默认Browse不列Mansou，且返回后侧栏原生标签缺席；实际系统画面有搜索按钮，使用同次画面坐标守卫进入。非请求失败。"
+    },
+    {
+      "kind": "measurement",
+      "detail": "同名Manage source和作品文本匹配歧义时守卫拒绝，改用实际控件类型，仅发送未发生的点击。"
+    },
+    {
+      "kind": "measurement",
+      "detail": "未聚焦ACTION_SET_TEXT返回true而读回为空，初次空搜索无效；新编译目录冲突前置失败后误推旧JAR，读回守卫再次拒绝提交。保留全部日志，独立聚焦量具编译成功后才执行有效输入。"
+    },
+    {
+      "kind": "measurement",
+      "detail": "阅读器自动隐藏工具栏后Fresh labeled hierarchy unavailable within2s；保留原失败，用实际封面/SQLite核阅读，正式中心点击再显示工具栏。"
+    },
+    {
+      "kind": "observation",
+      "detail": "快速两次Next page最终仅从1到2，未冒称两次页变；稳定第2页后新的单次输入到第3页，不覆盖原输入。"
+    },
+    {
+      "kind": "privacy",
+      "detail": "便捷view初版未经过sanitize，输出过私有服务主机；无凭据。已修正view并解析hostname统一掩码；共享报告不含入口。"
+    },
+    {
+      "kind": "measurement",
+      "detail": "临时常亮原值未独立归档，清理明确设置0并核实；不宣称逐值恢复原设置。"
+    },
+    {
+      "kind": "tooling",
+      "detail": "一份含中文stdin脚本缺编码声明、一次apply_patch上下文不匹配均在写入前失败，修正后文档写入。"
+    }
+  ],
+  "cleanup": {
+    "formalBookAndSourceRemoval": true,
+    "all12RawTablesExactEmptyBaseline": true,
+    "noManagedFiles": true,
+    "ownPackageAndFiveToolPathsAbsent": true,
+    "originalPackageUIDSetExact": true,
+    "emulatorShutdownPending": false,
+    "temporaryStayOnDisabled": true,
+    "originalStayOnValueNotSeparatelyArchived": true,
+    "noOwnForwarding": true,
+    "emulatorProcess69407Exited0": true
+  },
+  "skillAssessment": "现有原生守卫、快照与HTTP契约量具可复用；本轮只补具体经验，无需创建或修改技能。",
+  "evidenceSHA256": {
+    "00-event-journal-qualification.json": "445e71732d3d54e1407ba6f1de4330fcc16593d1e27f76d7b3d4401f06823b95",
+    "01-request-events.json": "0fc27b5da51ee0645ce8b4ff62d7156f9bc004e1ac2d45f8ff70966ab95319fd",
+    "19-protection-result.json": "ecd65bfa763699421df56b1574dfd2e5900fc149cb953b15c313a972ace3b01a",
+    "22-native-service-protection.json": "4fc8575f31f3e588b010c46166a653e638d2c07a0acbd02b9b7f462d5b561d9f",
+    "native/20-scope-before-save-nodes.json": "adf87fac7907b7792531f02d0699a4f68d32294e4cb164c90a1f0c19f89617c7",
+    "native/23-search-settled-nodes.json": "59edc79f64ab09464395a98aedcd5de3eaf9e546d89bc16a59c0bbf952a45d7d",
+    "native/29-toc-nodes.json": "aeee31507edbccb3853a4bdb20d8eea22b95f70cf322d377af80ba9d908390db",
+    "native/35-page3-settled-nodes.json": "e5cda220e92b55bfabe1acf3d497af6b4860c3fdf77842a145d25e443c4439eb",
+    "native/36-closed-before-cold.json": "69570437902e06ad0b4caa75b7247846347bb9786db340a9b1eb52f59a9c5951",
+    "native/36-cold-process.json": "7004b425dcda851cf68aa86faa4cd8953acad4ec3cefce4f8739950c89b59905",
+    "native/38-cold-loaded.json": "caaf5c357f70362d89d8084f45775e5c6a59a3fb7e47f01786b448a938d3a979",
+    "native/39-cold-result.json": "81ca7cfd134313dca400fcf8bf2115ce92a64d3cec50c96a188d1911900a38d9",
+    "native/43-cleanup-result.json": "830dcad9169e4913599ecc7c63c4c7d770e5b57b5abed0546e0e3e1c29fe7f31"
+  },
+  "verification": {
+    "JSONAndAllEvidenceSHA256": "passed",
+    "privateEndpointAndHostnameAbsentFromSharedReport": "passed",
+    "gitDiffCheck": "passed",
+    "productChangesThisRound": false,
+    "fullFlutterTestsNotRepeated": "无产品输入变化，519项逐文件摘要与冻结包输入一致；沿用5526测试/全局分析基线。"
+  }
+}

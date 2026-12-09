@@ -1,0 +1,710 @@
+{
+  "date": "2026-12-07",
+  "status": "scoped_iphone_ruler_drag_preferences_and_cold_render_passed_reopened_panel_native_semantics_failure_retained",
+  "scope": "iPhone12/iOS27.2.1，正式main独立Release、本机原创TXT，阅读尺正式开启/单次原生拖动/偏好保存/新进程续读/正式关闭及清理。不是完整无障碍或C整项通过。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-reader-ruler-ios-physical-20261207",
+  "verificationPlan": {
+    "unit": "本轮无产品修改，不新增框架行为镜像测试或重复已验辅助逻辑单测。",
+    "realContract": "正式Files导入TXT，阅读操作进入辅助面板开阅读尺，隐藏工具栏后一次W3C触摸拖动；归档偏好/完整locator/实际线条，新PID正式续读并比较正文/线条；正式关闭与删除。",
+    "excluded": "VoiceOver朗读/调节、外部翻页器、真实平板、其他格式和性能不计；原生源树失效不宣称完整原生操作通过，不用重启撤销故障。"
+  },
+  "artifact": {
+    "signedAppFilesExact": 164,
+    "sourceInputsCurrentExact": 1426,
+    "formalMain": true,
+    "providerOverrides": false,
+    "nativeObserverNotUsedForRuler": true,
+    "independentSenderBundleAbsentBeforeInstall": true,
+    "fixtureSHA256": "f7c331a6bab19e6239753a8c2b4d2c9a460d41e1dbef1fbe23f7d0d7778ed375"
+  },
+  "sourceLineageAfter": {
+    "recordedInputs": 1426,
+    "changedCurrentInputs": [],
+    "productChangedInThisRound": false
+  },
+  "nativeBoundary": "复用已核164签名文件的独立包；Dart/资源/锁文件不改，无Provider override。临时宿主私有空收件队列及原分享回调旁观器边界沿用，分享观察器本轮未使用。",
+  "import": {
+    "source": "Fixtures/FONT-OTF.txt",
+    "realFilesPicker": true,
+    "exactlyOneBook": true,
+    "originalSourceSHA256": "f7c331a6bab19e6239753a8c2b4d2c9a460d41e1dbef1fbe23f7d0d7778ed375"
+  },
+  "initial": {
+    "node": {
+      "type": "XCUIElementTypeOther",
+      "value": "45%",
+      "name": "阅读尺",
+      "label": "阅读尺",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "0",
+      "y": "378",
+      "width": "390",
+      "height": "25",
+      "index": "1",
+      "traits": "Adjustable"
+    },
+    "toolbarHiddenByFormalBodyTap": true
+  },
+  "drag": {
+    "protocol": {
+      "start": [
+        195.0,
+        390.5
+      ],
+      "end": [
+        195.0,
+        490.5
+      ],
+      "requestedMoveMs": 600,
+      "requestedContactPauseMs": 60,
+      "node": {
+        "type": "XCUIElementTypeOther",
+        "value": "45%",
+        "name": "阅读尺",
+        "label": "阅读尺",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "0",
+        "y": "378",
+        "width": "390",
+        "height": "25",
+        "index": "1",
+        "traits": "Adjustable"
+      },
+      "globalLogicalCoordinates": true
+    },
+    "result": {
+      "before": {
+        "type": "XCUIElementTypeOther",
+        "value": "45%",
+        "name": "阅读尺",
+        "label": "阅读尺",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "0",
+        "y": "378",
+        "width": "390",
+        "height": "25",
+        "index": "1",
+        "traits": "Adjustable"
+      },
+      "after": {
+        "type": "XCUIElementTypeOther",
+        "value": "58%",
+        "name": "阅读尺",
+        "label": "阅读尺",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "0",
+        "y": "478",
+        "width": "390",
+        "height": "25",
+        "index": "1",
+        "traits": "Adjustable"
+      },
+      "oneNativeTouchDrag": true,
+      "requestedMotionNotClaimedAsActualFlutterTiming": true
+    },
+    "state": {
+      "all12TablesExactAcrossDrag": false,
+      "changedTableNames": [
+        "stored_reading_sessions"
+      ],
+      "fullLocatorAndProgressionExact": true,
+      "managedFilesSHAExact": true,
+      "preferencesOnlyPositionChanged": true,
+      "before": {
+        "version": 1,
+        "speed": 30.0,
+        "ruler": true,
+        "focus": false,
+        "volumeKeys": false,
+        "position": 0.45,
+        "bandHeight": 120.0,
+        "shortcuts": {}
+      },
+      "after": {
+        "version": 1,
+        "speed": 30.0,
+        "ruler": true,
+        "focus": false,
+        "volumeKeys": false,
+        "position": 0.5810615989515074,
+        "bandHeight": 120.0,
+        "shortcuts": {}
+      },
+      "independentPositionGeometry": {
+        "readingAreaHeight": 763,
+        "actualNativeDeltaY": 100,
+        "calculatedPosition": 0.5810615989515072
+      },
+      "renderedLineCropInspected": true,
+      "sessionOnlyDifferences": {
+        "updated_at": [
+          1796655895,
+          1796655930
+        ],
+        "duration_ms": [
+          31123,
+          66123
+        ]
+      },
+      "sessionIdentityAndPageCountsUnchanged": true
+    },
+    "rendering": {
+      "beforeLineRows": [
+        1168,
+        1169,
+        1170,
+        1171,
+        1172,
+        1173
+      ],
+      "afterLineRows": [
+        1468,
+        1469,
+        1470,
+        1471,
+        1472,
+        1473
+      ],
+      "physicalLineHeight": 6,
+      "physicalDisplacement": 300,
+      "nativeLogicalDisplacement": 100,
+      "allSampledRGBExactAfterTranslation": false,
+      "actualRGBDifferences": {
+        "1150": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            254,
+            254,
+            254
+          ]
+        ],
+        "1159": [
+          [
+            254,
+            254,
+            254
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "1162": [
+          [
+            254,
+            254,
+            254
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "1164": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            254,
+            254,
+            254
+          ]
+        ],
+        "1167": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            254,
+            254,
+            254
+          ]
+        ],
+        "1168": [
+          [
+            86,
+            100,
+            89
+          ],
+          [
+            84,
+            100,
+            90
+          ]
+        ],
+        "1169": [
+          [
+            85,
+            99,
+            90
+          ],
+          [
+            84,
+            100,
+            90
+          ]
+        ],
+        "1173": [
+          [
+            84,
+            100,
+            88
+          ],
+          [
+            84,
+            100,
+            90
+          ]
+        ],
+        "1176": [
+          [
+            254,
+            254,
+            254
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "1182": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            254,
+            254,
+            254
+          ]
+        ]
+      },
+      "noColorIdentityClaim": true,
+      "samplingConversion": "CoreGraphics 1x1 crop to RGBA8 sRGB",
+      "binaryGeometryBasis": "six dark rows channel max<=100, surrounding white channel min>=254; not a relaxed exact RGB assertion"
+    },
+    "timingLimit": "600ms为请求移动时长，未采集Flutter实际Down/Up接触时长。",
+    "lineColorLimit": "平移前后40采样并非RGB全等，保留1..2通道差异；六个暗行位置/高度/300物理像素位移明确，不声称RGB相同或推定抖色根因。"
+  },
+  "coldRecovery": {
+    "process": {
+      "oldPID": 9747,
+      "newPID": 9752,
+      "oldStoppedState": 1
+    },
+    "library": {
+      "all12TablesExact": true,
+      "allPreferencesExact": true,
+      "managedTXT_SHAExact": true,
+      "rulerAssistance": {
+        "version": 1,
+        "speed": 30.0,
+        "ruler": true,
+        "focus": false,
+        "volumeKeys": false,
+        "position": 0.5810615989515074,
+        "bandHeight": 120.0,
+        "shortcuts": {}
+      }
+    },
+    "native": {
+      "before": {
+        "type": "XCUIElementTypeOther",
+        "value": "58%",
+        "name": "阅读尺",
+        "label": "阅读尺",
+        "enabled": "true",
+        "visible": "true",
+        "accessible": "true",
+        "x": "0",
+        "y": "478",
+        "width": "390",
+        "height": "25",
+        "index": "1",
+        "traits": "Adjustable"
+      },
+      "observedColdNodes": [
+        {
+          "file": "31-cold-ruler-nodes.json",
+          "node": {
+            "type": "XCUIElementTypeOther",
+            "value": "58%",
+            "name": "阅读尺",
+            "label": "阅读尺",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "0",
+            "y": "478",
+            "width": "391",
+            "height": "25",
+            "index": "1",
+            "traits": "Adjustable"
+          }
+        },
+        {
+          "file": "32-cold-ruler-readonly-nodes.json",
+          "node": {
+            "type": "XCUIElementTypeOther",
+            "value": "58%",
+            "name": "阅读尺",
+            "label": "阅读尺",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "0",
+            "y": "478",
+            "width": "390",
+            "height": "25",
+            "index": "1",
+            "traits": "Adjustable"
+          }
+        },
+        {
+          "file": "34-cold-ruler-nodes.json",
+          "node": {
+            "type": "XCUIElementTypeOther",
+            "value": "58%",
+            "name": "阅读尺",
+            "label": "阅读尺",
+            "enabled": "true",
+            "visible": "true",
+            "accessible": "true",
+            "x": "0",
+            "y": "478",
+            "width": "390",
+            "height": "25",
+            "index": "1",
+            "traits": "Adjustable"
+          }
+        }
+      ],
+      "allValueVerticalGeometryAndTraitsExact": true,
+      "horizontalWidthContinuouslyExactNotProven": true,
+      "noNewInputAfter31": true,
+      "latestWidth": "390",
+      "width391Then390ObservedWithoutInput": true
+    },
+    "renderedPixels": {
+      "comparedPixels": 1989000,
+      "comparison": "CoreGraphics cropped RGBA8 sRGB",
+      "crop": [
+        0,
+        330,
+        1170,
+        1700
+      ],
+      "differentPixels": 0,
+      "sourceDimensions": [
+        1170,
+        2532
+      ]
+    },
+    "formalLibraryCard": "FONT-OTF /26%/ FONT-OTF",
+    "noAutomaticWorkspaceClaim": true
+  },
+  "nativeSemanticsFailure": {
+    "trigger": "已冷续读并完成渲染核对后，第二次经正式阅读操作重开辅助面板。",
+    "observed": "36即时根快照、39原8秒开关守卫及42/47只读树均只有应用根；OS图面板/开关视觉正常，精确自有前台9752，alert接口无提示。",
+    "notResolved": true,
+    "cause": "未定；没有足够应用/引擎语义事件证据，不推定Flutter/SafeArea/WDA或产品根因。",
+    "cleanup": "尚未发送关闭开关触摸；当前OS图与已核42图1989000像素零差异后，首次向真实开关[320,438]触摸，45容器确认仅ruler布尔转false。OS图核关闭图标后一次[354,120]关闭，47树仍根；只为清理重启独立包，再走正式详情删书。",
+    "cleanupRestartNotAcceptancePassOrFailureResolution": true,
+    "cleanupProcess": {
+      "oldPID": 9752,
+      "newPID": 9755,
+      "purpose": "owned fixture cleanup only; does not resolve prior AX root-only failure"
+    }
+  },
+  "retainedFailures": [
+    {
+      "case": "07等待Fixtures前缀8秒失败",
+      "classification": "measurement initial Files location",
+      "action": "只读确认我的iPhone，导航明确自有应用目录；不重开导入。"
+    },
+    {
+      "case": "16等待工具栏自行隐藏8秒失败",
+      "classification": "measurement assumption",
+      "action": "确认工具栏仍可见，一次正文触摸显式隐藏，另建19/20基线；17归档不计有效拖动基线。"
+    },
+    {
+      "case": "cold native width390→391→390",
+      "classification": "observed native geometry discrepancy, unknown cause",
+      "action": "31全几何断言失败，32过严+1持续断言失败均保留；无新输入，34记录值/纵向几何/traits保持，35实际渲染零差异。不宣称持续原生矩形精确。"
+    },
+    {
+      "case": "cold comparison invoked after guarded screenshot missing in31 and32",
+      "classification": "measurement shell dependency error",
+      "action": "本地比较器两次nil unwrap/exit133无有效结果，不计验收。34改同一Python中成功采图且核两个文件存在后才启动子进程，35真实比较通过。"
+    },
+    {
+      "case": "36面板即时根节点及39持续语义缺失",
+      "classification": "native semantics failure unresolved",
+      "action": "完整记录如上，未重开或假定加载慢；正式开关通过OS/偏好独立核验，不冒充原生元素操作。"
+    },
+    {
+      "case": "清理脚本源编码失败",
+      "classification": "measurement, zero input sent",
+      "action": "补UTF-8头接续已开面板，未重复业务操作。"
+    },
+    {
+      "case": "新装离线包系统无线提示",
+      "classification": "environment",
+      "action": "仅准确自有离线包提示显式不允许；不更改原应用或全局网络权限。"
+    }
+  ],
+  "cleanup": {
+    "rulerOff": {
+      "formalSwitchOffConfirmedByPreferences": true,
+      "onlyRulerBooleanChanged": true,
+      "nativeAXNodeAbsenceNotClaimedBecauseRootOnlyTree": true,
+      "assistanceAfterOff": {
+        "version": 1,
+        "speed": 30.0,
+        "ruler": false,
+        "focus": false,
+        "volumeKeys": false,
+        "position": 0.5810615989515074,
+        "bandHeight": 120.0,
+        "shortcuts": {}
+      }
+    },
+    "formalDelete": {
+      "formalBookDeleted": true,
+      "tableCounts": {
+        "stored_audio_tracks": 0,
+        "stored_backup_restores": 0,
+        "stored_book_collections": 0,
+        "stored_collection_publications": 0,
+        "stored_library_sources": 1,
+        "stored_publication_assets": 0,
+        "stored_publications": 0,
+        "stored_reading_annotations": 0,
+        "stored_reading_bookmarks": 0,
+        "stored_reading_progresses": 0,
+        "stored_reading_sessions": 0,
+        "stored_reading_statistics_states": 0
+      },
+      "managedBookFilesEmpty": true,
+      "rulerFalsePersisted": true,
+      "sourceFixtureSHAUnchanged": true,
+      "originalRootOnlySemanticFailureNotResolvedClaimed": true
+    },
+    "resources": {
+      "ownedPackagesAbsent": true,
+      "returnedThreeOriginalAppRecordsExact": true,
+      "interfaceScopeNotWholeDeviceInventory": true,
+      "ownedProcessesAbsent": true,
+      "port18278Closed": true,
+      "driverIntentionalExit75NotSuitePass": true,
+      "usbExit143": true,
+      "privateOriginalContainerNotRead": true
+    },
+    "ownedSourceAndPreferencesRemovedByUninstall": true,
+    "originalPrivateLibraryNotReadOrByteRollbackClaimed": true
+  },
+  "imageOptimization": [
+    {
+      "crop": "23-before-ruler-view",
+      "pixels": [
+        1170,
+        90
+      ],
+      "PNGBytes": 28924,
+      "selectedJPEGBytes": 17784,
+      "selected": "23-before-ruler-view.jpg",
+      "visuallyInspected": true
+    },
+    {
+      "crop": "23-after-ruler-view",
+      "pixels": [
+        1170,
+        90
+      ],
+      "PNGBytes": 32009,
+      "selectedJPEGBytes": 20516,
+      "selected": "23-after-ruler-view.jpg",
+      "visuallyInspected": true
+    },
+    {
+      "crop": "46-close-header-view",
+      "pixels": [
+        1170,
+        300
+      ],
+      "PNGBytes": 59236,
+      "selectedJPEGBytes": 32081,
+      "selected": "46-close-header-view.jpg",
+      "visuallyInspected": true
+    },
+    {
+      "original": "42-cleanup-os-original.png",
+      "originalPixels": [
+        1170,
+        2532
+      ],
+      "originalBytes": 570385,
+      "selected": "42-cleanup-os-view.jpg",
+      "selectedPixels": [
+        647,
+        1400
+      ],
+      "selectedBytes": 99565,
+      "visuallyInspected": true
+    }
+  ],
+  "checklistImpact": {
+    "completedWholeItems": 0,
+    "remainingCItems": 7,
+    "newEvidence": "iPhone阅读尺真实拖动、位置与冷渲染",
+    "newUnresolved": "重开辅助面板后原生语义根树缺失",
+    "androidEdge": "锁屏解锁请求继续待答，原专属包准备不作运行验收。"
+  },
+  "documentationAndSkillReview": "同步清单/路线图/当前审计及冷语义观测边界；强化缺图比较器必须在同一成功采集/文件存在检查控制流中调用。无需新增或修改技能。",
+  "evidence": [
+    {
+      "file": "01-artifact-qualification.json",
+      "sha256": "2b070169ad6ded367598a575362216b15cd562d0c4a3dd778362db23bfac9716"
+    },
+    {
+      "file": "source-inputs.json",
+      "sha256": "07a9c605458a9efbf87607ed6743df4e35cfd273f865d46a077fa0886e6a036e"
+    },
+    {
+      "file": "16-hidden-controls-0-nodes.json",
+      "sha256": "d1c47c60a7fe24d2cfd61b6b35edb42e05d9cc4fc67de39e4bc8cfa7296b4443"
+    },
+    {
+      "file": "19-initial-ruler-assertions.json",
+      "sha256": "f1a30e3722c3a7e1ea2317f1f51b12be50e53d2535f3298fcc3481054dbd23ba"
+    },
+    {
+      "file": "19-initial-ruler-original.png",
+      "sha256": "52b797c12384931efe7f4baa3f56e4dd329ec894ef3df22c02e2f2118ed48dd1"
+    },
+    {
+      "file": "21-drag-plan.json",
+      "sha256": "5f3368e6249807ab2ac78c66af879b7933c7b0635450f6a291f92fa299a63bdc"
+    },
+    {
+      "file": "21-drag-receipt.json",
+      "sha256": "d54bbe648bd2f612bbca1c4f20c754fe3a6668787378206f898930c23b99d6d8"
+    },
+    {
+      "file": "21-drag-result.json",
+      "sha256": "86a7a524908f37145001b6f8bebfac80a7420ba3ee8dfae9d987f8ddd6112a0f"
+    },
+    {
+      "file": "21-after-drag-original.png",
+      "sha256": "dd4519424b86dabf6736872ad1a72eef20f9d4b2478c9871a5d0a4a9ee915335"
+    },
+    {
+      "file": "24-drag-state-assertions.json",
+      "sha256": "57105c6f8222a36abb9da7f705f11e22a0c7783bccda5d5b8b3bee2bab57613f"
+    },
+    {
+      "file": "25-line-samples.json",
+      "sha256": "a0870aede91e1ddcd1011f87f865064749103f9f4dfdc14f798442b0dc6f2102"
+    },
+    {
+      "file": "25-line-rendering-assertions.json",
+      "sha256": "9c5a697bf84158526079ef00fb8f7e66c4d1b0078f1a99ddec1fcad0672b2d6a"
+    },
+    {
+      "file": "28-cold-process-assertions.json",
+      "sha256": "a3689985a67479eb1344cfd59842658d374a8e980c8c66fa5de9c001ec59d418"
+    },
+    {
+      "file": "30-cold-library-assertions.json",
+      "sha256": "a2046846a0a1e07c993594b1107bf4438d173802fd23bd98e12bc22ee02b9e48"
+    },
+    {
+      "file": "31-cold-ruler-nodes.json",
+      "sha256": "17fc71039a82e63439c248f63d2c59ef2ca4be9630c08b5bdcdc3808e75721c7"
+    },
+    {
+      "file": "32-cold-ruler-readonly-nodes.json",
+      "sha256": "c6c5399b12d393d9e7269f2573b201e80e76ccc1355acb5f21134449e4f41985"
+    },
+    {
+      "file": "34-cold-native-ruler-assertions.json",
+      "sha256": "7d0d8b2a9bbb72d8d5c4120648abac8a0673355bacf8af36f3cc1c487b1230a5"
+    },
+    {
+      "file": "34-cold-ruler-original.png",
+      "sha256": "b1f4710ae2e3051e7a7194624176fc7b983fdd7b1e22e5942606ebf65a941c76"
+    },
+    {
+      "file": "35-cold-body-comparison.json",
+      "sha256": "2f626fab06383822e0cc8d41fef6df8685a8b0dab96f98c44b1a4f61c5cc294a"
+    },
+    {
+      "file": "36-open-assistance-panel-nodes.json",
+      "sha256": "59bb4bb5f8732d194d7d10007cf3dca2f4109b6a8bd4b41884309b54dc9d74cf"
+    },
+    {
+      "file": "42-cleanup-readonly-nodes.json",
+      "sha256": "59bb4bb5f8732d194d7d10007cf3dca2f4109b6a8bd4b41884309b54dc9d74cf"
+    },
+    {
+      "file": "42-cleanup-os-original.png",
+      "sha256": "4c67d42f2d21eb4332f9e5c6d337e931db7ed02f928c7b4d4f2c375eb6e977dd"
+    },
+    {
+      "file": "43-cleanup-guard-comparison.json",
+      "sha256": "2f626fab06383822e0cc8d41fef6df8685a8b0dab96f98c44b1a4f61c5cc294a"
+    },
+    {
+      "file": "43-switch-coordinate-qualification.json",
+      "sha256": "b58842146822375af2e297edf769e78591f3c25f362268d94eafbea4410e424b"
+    },
+    {
+      "file": "43-disable-ruler-first-touch.json",
+      "sha256": "d54bbe648bd2f612bbca1c4f20c754fe3a6668787378206f898930c23b99d6d8"
+    },
+    {
+      "file": "46-ruler-disabled-assertions.json",
+      "sha256": "2e5b0cf048fb64558ff49a8cee00fc8815c7eac239800074ddd1870c16396a7f"
+    },
+    {
+      "file": "47-reader-after-panel-nodes.json",
+      "sha256": "59bb4bb5f8732d194d7d10007cf3dca2f4109b6a8bd4b41884309b54dc9d74cf"
+    },
+    {
+      "file": "48-cleanup-process.json",
+      "sha256": "7837ae0d4c71c7e02d8a810449e184697358dc0241c1503a6e97151e62cfce12"
+    },
+    {
+      "file": "52-formal-cleanup-assertions.json",
+      "sha256": "8eaa310e87e43b501ca8f554349ed25f88e1ffa96758a3b1cd9dfff9defaf4d1"
+    },
+    {
+      "file": "56-resource-cleanup-assertions.json",
+      "sha256": "dc68890246ef7deaeca23e02cf67d4792ce70f0c38f22fb05c3c2d97c7f6c630"
+    },
+    {
+      "file": "57-final-source-lineage.json",
+      "sha256": "a011354650c7bd0b502374a6620aee4e889bb8abec721c40948cab27965c1e0b"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-07",
+  "status": "scoped_physical_pdf_bidirectional_column_selection_reverse_native_save_and_cold_highlights_passed_fast_save_failures_unresolved",
+  "scope": "Android23117RK66C/API36，公开九页双栏PDF第1页、默认纵向连续/适合页面。显式FINGER两端手柄跨栏；正向仅原生Accessibility保存，反向新场景FINGER点击保存（请求250ms，317ms为驱动总耗时），冷恢复完整行与实际高亮。旧两次菜单点击无保存未定因。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-pdf-selection-android-physical-20261207",
+  "verificationPlan": {
+    "businessRules": "本轮无产品修改；冻结包沿用Wi-Fi监听修复后的5492基线。收尾发现同期Wi-Fi空闲策略变化，当前28项组合、分析和全量重新验证，当前结果与冻结包分开。",
+    "realContract": "固定公开PDF正式导入、实际长按/两独立手柄正反跨栏，正式菜单与原生Accessibility诊断分模态；规范UTF16范围/引文/revision、两条完整行/托管/偏好冷恢复及同区域sRGB像素比较。",
+    "excluded": "不穷举真实业务分支或所有PDF；前向快速触摸保存未通过，后组或Accessibility不替代。未覆盖复杂跨页/双页/真实平板/外设/完整读屏。"
+  },
+  "artifact": {
+    "package": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "sha256": "6be2698c6b198a6b58e295215ba1ef1a5a83b33b6d91f5e5838d31d640b1a0e7",
+    "mode": "Debug arm64 formal main",
+    "inAppObserverOrProviderOverride": false,
+    "reusedInstalledPackageNoRebuild": true,
+    "frozenInputManifestCount": 534,
+    "finalMatchesCurrentCount": 528,
+    "pdfPathStillExact": true,
+    "concurrentChanges": [
+      "lib/l10n/app_localizations.dart",
+      "lib/l10n/app_localizations_zh.dart",
+      "lib/l10n/app_en.arb",
+      "lib/l10n/app_zh.arb",
+      "lib/l10n/app_localizations_en.dart",
+      "lib/data/import/local_wifi_transfer.dart"
+    ],
+    "concurrentMeaning": "Wi-Fi10min idle-stop and trusted-LAN help, five generated/ARB localization inputs + transfer service",
+    "doNotClaimAllCurrentInputsMatch": true
+  },
+  "source": {
+    "title": "Deep Residual Learning for Image Recognition",
+    "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7",
+    "pages": 9,
+    "canonicalEngine": "pdfrx_engine0.4.7 loadStructuredText, same API as product",
+    "firstPageRevision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+    "independentVisualRenderer": "bundled pdftoppm page1"
+  },
+  "measurementQualification": {
+    "originalUiDeviceKind": "unknown confirmed by getObject, invalid as explicit finger text-selection protocol",
+    "qualifiedDriver": "system MotionEvent TOOL_TYPE_FINGER/SOURCE_TOUCHSCREEN, own-package/current-viewport guard and PointerDeviceKind.touch read-back",
+    "noCallbackOrSelectionFieldInjection": true,
+    "VM": "getObject fields only; expression compiler unavailable. GestureBinding actual DOWN-active hitTest map was read, not post-dispatch simulated hitTest.",
+    "inspector": "read-only widget/layout queries, no selection mode enabled",
+    "image": "originals retained, crop/JPEG candidates compared by actual bytes before view; equality uses lossless crops decoded to RGBA8 sRGB."
+  },
+  "forward": {
+    "initialWord": "neural",
+    "initialRange": [
+      176,
+      182
+    ],
+    "endHandlePhysicalInput": [
+      260,
+      597,
+      712,
+      1190
+    ],
+    "fixedStart": 176,
+    "endExclusive": 3651,
+    "fingerDragPassed": true,
+    "coordinateMenuSavePassed": false,
+    "accessibilitySavePassed": true,
+    "quoteUTF16Length": 3475,
+    "canonicalQuoteAndRevisionExact": true,
+    "SelectAllUsed": false
+  },
+  "reverse": {
+    "nativeFingerReverseRange": {
+      "page": 1,
+      "revision": "68a442127f3d6be6f4ef1dda861fd9d7349562565685d4109a1595de767fbf25",
+      "start": 176,
+      "end": 3674,
+      "version": 1
+    },
+    "exactCanonicalUTF16Quote": true,
+    "quoteSHA256": "82a69894bee2799351fed0919bb6eb876200871cbe134eaa1b732ed298536c09",
+    "nativeContactMs": 317,
+    "originalForwardSemanticAnnotationEntireRowPreserved": true,
+    "twoAnnotationsTotal": true,
+    "SelectAllUsed": false,
+    "oldFastSaveFailuresRemainUnresolved": true,
+    "requestedContactMs": 250,
+    "nativeContactMsMeaning": "原字段名保留；计时从注入DOWN之前到UP的WAIT_FOR_FINISH返回之后，含系统注入等待，不等于Flutter实际接触时长",
+    "actualFlutterContactMs": null
+  },
+  "coldRestore": {
+    "oldPID": "24059",
+    "newPID": "26811",
+    "oldProcessAbsentBeforeStart": true,
+    "all12TablesExact": true,
+    "twoCompleteAnnotationRowsExact": true,
+    "managedAssetsAndPreferencesExact": true
+  },
+  "coldPixels": {
+    "bbox": [
+      940,
+      800,
+      -1,
+      -1
+    ],
+    "changedPixels": 0,
+    "maxChannelDelta": 0,
+    "pixels": [
+      940,
+      800
+    ],
+    "RGBA8sRGBExact": true,
+    "totalPixels": 752000
+  },
+  "currentWorkspaceValidation": {
+    "headAtAudit": "05375e63977dbac8939788cf7c984b5d0343e2db",
+    "combinedWifiIdleListenerTestsPassed": 28,
+    "analysis": "No issues found",
+    "fullTestsPassed": 5497,
+    "validationInputCount": 995,
+    "allValidationInputHashesUnchangedDuringBaseline": true,
+    "noNativeRetestOfConcurrent10MinuteIdleHelpChange": true
+  },
+  "retainedFailures": [
+    {
+      "case": "首UiDevice长按Deeper无手柄/菜单，8秒失败",
+      "classification": "量具类型不合格",
+      "investigation": "灰色169..175选词生效，但PointerDeviceKind.unknown；新显式FINGER neural为touch，手柄/菜单正常。",
+      "impact": "旧动作不计手指，不据此修产品。"
+    },
+    {
+      "case": "前向UiDevice点击与FINGER请求50ms点击均未保存",
+      "classification": "未定因输入/交互缺口，未证明存储错误",
+      "investigation": "稳定0批注/选区176..3651保留，无保存失败提示；原生边界/OS图/只读布局一致。Accessibility一次保存成功。新反向场景原始DOWN命中按钮，FINGER完整点击（请求250ms，317ms为驱动总耗时）保存；不以新场景倒推旧事件链。",
+      "impact": "前向坐标保存不通过，保留两次失败，不用Accessibility或后组转绿。"
+    },
+    {
+      "case": "accuracy边界错排除右括号",
+      "classification": "量具fragment边界假定错误",
+      "investigation": "实际fragment accuracy) 为3665..3674，保留原3673断言失败；不重发长按，后续反向拖动先明确固定实际3674。"
+    },
+    {
+      "case": "规范提取CLI可空raw文本API编译失败",
+      "classification": "临时量具编译，零设备输入",
+      "investigation": "改为产品同用loadStructuredText，9页成功，第1页revision匹配固定规范。"
+    },
+    {
+      "case": "VM类名/无表达式编译/Inspector参数/attach连接",
+      "classification": "量具接口与能力限制",
+      "investigation": "实际_PdfViewerState；改只读getObject，Inspector按SDKgroupName参数。attach仅app.start，未建立VM连接；stdin关闭不能机器detach，精确SIGINT本轮进程并核退出0，无reload/restart请求。"
+    },
+    {
+      "case": "最终源码全等守卫失败",
+      "classification": "同期工作区变化，不是本轮改写",
+      "investigation": "6输入为已提交的Wi-Fi10分钟空闲关闭/提示与生成本地化；其余528/534输入及PDF路径字节一致。保留变化，当前28项组合/分析/全量另跑，不将冻结包称全当前。"
+    }
+  ],
+  "cleanup": {
+    "formalDeleteCompleted": true,
+    "all12TablesExactToOriginalDefaultLibrary": true,
+    "twoAnnotationsAndOwnedAssetsRemovedByFormalDelete": true,
+    "managedAndFlutterPreferencesExact": true,
+    "stayOnOriginalRestored": "0",
+    "wifiOriginalStateExact": true,
+    "originalInputMethodExact": true,
+    "fourOwnedSystemInputJarsRemoved": true,
+    "oldVMForwardRemoved": true,
+    "ownedFlutterAttachProcessAbsent": true,
+    "ownEmptyPackageRetainedStopped": true,
+    "foreground": "com.miui.home"
+  },
+  "limitations": [
+    "单物理Android/单公开PDF第1页/默认纵向连续；不外推跨页/双页/其他语言字库/真实平板。",
+    "正向保存仅Accessibility，反向新场景FINGER（请求250ms，317ms为驱动总耗时）；旧前向两次快速保存未定因，不称完整手感通过。",
+    "规范引文保留软连字符控制值、图表轴字/脚注；不宣称所有语义阅读顺序完美。",
+    "同期Wi-Fi空闲策略无本轮真机重验；仅其当前组合/全量基线通过。",
+    "C仍8项未勾。"
+  ],
+  "documentationAndSkillReview": "同步清单/路线图/现态审计与FINGER资格、片段标点及原始派发采集经验；现有PDF/测试/诊断规则足够，无需新增技能。",
+  "evidence": [
+    {
+      "file": "31-final-source-lineage.json",
+      "sha256": "383ef3d41923ccc76355ec5a81f5036b368f5ffe2b2f30ad591b490af5e287b2"
+    },
+    {
+      "file": "32-current-baseline-inputs.json",
+      "sha256": "20d9218bd5b493f86ba94d6f4f1f58bdbd2f1d9f92ffb3681de239caf85b0fdd"
+    },
+    {
+      "file": "canonical-pages.json",
+      "sha256": "aaff85ea250a493d40365b784fcc11f546be16e3cc081a05565bdbe38b021488"
+    },
+    {
+      "file": "reference-page1-qualification.json",
+      "sha256": "f848bb476f5e6a794e18dd3e0df3771b3503076d40622ef529a2183140d26707"
+    },
+    {
+      "file": "04-longpress-Deeper-native-injection.json",
+      "sha256": "35d094f300c8fa3e626cb9aeba28c3ccc1b480909f0805bca9056a253f2c1dd0"
+    },
+    {
+      "file": "10-read-only-selection-details.json",
+      "sha256": "c371fc3120072c7baae6698f43ac6704a18129a652a32e01b7cdd488481ca1ec"
+    },
+    {
+      "file": "12-qualified-read-only-selection.json",
+      "sha256": "3c88bec0d54ba9d6eaf5e2ebdfd647c3415f078bde5c600528478c9f64d81821"
+    },
+    {
+      "file": "13-cross-column-plan.json",
+      "sha256": "4bbccc8f7a1116faf5db807b4484bf04fca481176bd08c55d44293dd76f4d74b"
+    },
+    {
+      "file": "13-post-cross-column-read-only-selection.json",
+      "sha256": "66d3acbe61b06566fbf1cecfacede3429782df234781af737a9834879f9627e5"
+    },
+    {
+      "file": "15-after-save-stable-read.json",
+      "sha256": "5adfe9d0726a3d1c3c8a65bdbe8b297586e3f9733056c10a84dff08487677388"
+    },
+    {
+      "file": "16-original-save-failure-retained.json",
+      "sha256": "48cb651d113071f863f2217009830a8f594c09dce173593797973fabec587e6c"
+    },
+    {
+      "file": "17-selection-state-read-only-selection.json",
+      "sha256": "66d3acbe61b06566fbf1cecfacede3429782df234781af737a9834879f9627e5"
+    },
+    {
+      "file": "19-menu-layout-explorer.json",
+      "sha256": "25f4cc1cb2f5a0abaed178db6b3cc7d04ba28029e882c2cebea64c9637f09096"
+    },
+    {
+      "file": "19-stop-owned-attach.json",
+      "sha256": "5d544ca1932d6accf1bcb89c6202f968021f901737772203fa302b87c349929e"
+    },
+    {
+      "file": "20-semantic-save-assertions.json",
+      "sha256": "35b85e91cd0e3ecaafcedff5d785a5a129e66b5898e073336e6de652475aca50"
+    },
+    {
+      "file": "22-fragment-boundary-retained.json",
+      "sha256": "eff242348933572d231d7ef69878d46156c0e97a34e78a1557728a0344f8b11b"
+    },
+    {
+      "file": "22-reverse-after-read-only-selection.json",
+      "sha256": "c3f0d902646f4bb574a900fcfc7e05aaf4a337561a277511d8d55d2217b77d4a"
+    },
+    {
+      "file": "23-actual-down-hit-map.json",
+      "sha256": "e5fab5a5b4c027d63de2fbcb1a16a2387804942ef0f9ffe0d54577eb62dd1a79"
+    },
+    {
+      "file": "23-actual-dispatch-targets.json",
+      "sha256": "22c946b14daf9b060fa6b9998c3aea29c82ae5c060b0e1deacb04d5970199042"
+    },
+    {
+      "file": "25-actual-down-hit-map.json",
+      "sha256": "ed171d04d190988262fe497d266d594d6eab872b7e4d61535343d75a52d6fd2a"
+    },
+    {
+      "file": "25-actual-dispatch-targets.json",
+      "sha256": "d0b00e9f5931e8c630b7c8b8d5def2a5f8495b03990eaea27e477d19843911af"
+    },
+    {
+      "file": "25-gesture-arena-trace.json",
+      "sha256": "8d1fe151dde494bce6e8222791f6996c6ebd20929324c105518c9b60b1747302"
+    },
+    {
+      "file": "25-cancel-probe-native.log",
+      "sha256": "c78e0904aa5e5e9f6f5eb01d92cb8ba30a795a57b67ba8f841bb5296d4890cd3"
+    },
+    {
+      "file": "26-reverse-native-save-assertions.json",
+      "sha256": "262bd357b69188c0ccbb2325fafc07c0ac2202a04b8231fa467cf5ef2a78c42e"
+    },
+    {
+      "file": "28-cold-assertions.json",
+      "sha256": "cf0604c2d5250ba96d16797445e5c959a80eefa69ccc5614a517c32737fc81e7"
+    },
+    {
+      "file": "29-cold-highlight-pixels.json",
+      "sha256": "1768edf04f0c1f96c14e8f9510148bcd112c3f346665e7eaba110ab265642331"
+    },
+    {
+      "file": "30-cleanup-assertions.json",
+      "sha256": "b125d3015a882533955a214a2adcf8da49fc207e1b0a532b70ee9eca595fc03c"
+    },
+    {
+      "file": "current-wifi-idle-listener-combined.log",
+      "sha256": "41cd4d2fc5c0243e23e1150eabe7b6dc7d0d632cc535fdac5a8653ddefdf3f72"
+    },
+    {
+      "file": "current-analysis.log",
+      "sha256": "29f5d5f6ac61bec15fd6fa8f5d6c8bad92f8805f40e70aca1e911b8aa40bc49f"
+    },
+    {
+      "file": "current-full.log",
+      "sha256": "f12ccb3249e2819c2106856b5e3717136ca1344a47bc0c0f0ffd1dd37dc26631"
+    }
+  ],
+  "timeMeasurementCorrection": {
+    "originalReceiptMs": 317,
+    "requestedDurationMs": 250,
+    "actualFlutterDurationPreviouslyCaptured": false,
+    "methodProof": "OwnFingerTrace records SystemClock.uptimeMillis()-down after send(ACTION_UP) returns from injectInputEvent mode2 WAIT_FOR_FINISH",
+    "followupObservedExample": {
+      "requestedMs": 50,
+      "driverElapsedMs": 122,
+      "FlutterDownToUpMs": 108
+    },
+    "historicalRawEvidenceUnchanged": true
+  }
+}

@@ -1,0 +1,708 @@
+{
+  "date": "2026-12-07",
+  "status": "passed_scoped_android_physical_consecutive_backup_handoff_rejection_restore_and_cold_resume",
+  "scope": "Android23117RK66C/Android16正式main独立包，真实连续备份分享、取消、来源进程重建及接收服务延迟读取；截断输入拒绝保护、一次正式合并恢复与冷启动原位置续读。",
+  "verificationPlan": {
+    "mockUnit": "无产品修改，沿用已通过逻辑回归与5488全量，不重复分支矩阵。",
+    "native": "自有CBZ真实翻页形成完整非零locator和统计；真实两份同名backup.zip交给独立服务，取消第三份不删旧快照；旧进程终态后新进程启动，再实际延迟读取并核10表/全部负载；随后坏备份拒绝与正式合并恢复。",
+    "excluded": "第三方目标、七天真实等待、存储压力、发布签名及其余真机/双书/远程要求不由本组推导。"
+  },
+  "positiveBaseline": {
+    "publication": [
+      {
+        "id": "14313761-c7af-443b-a010-a71215475f7c",
+        "source_id": "local-library",
+        "title": "Share Physical 1207",
+        "authors_json": "[]",
+        "format": "comicArchive",
+        "description": null,
+        "cover_uri": null,
+        "published_at": null,
+        "tags_json": "[]",
+        "metadata_json": "{\"publisher\":null,\"language\":null,\"identifier\":null,\"series\":null,\"seriesNumber\":null}",
+        "user_metadata_json": "{}",
+        "created_at": 1796608301,
+        "updated_at": 1796608301
+      }
+    ],
+    "progress": [
+      {
+        "publication_id": "14313761-c7af-443b-a010-a71215475f7c",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"fb515fb618176ff88da6faabf9715859158829ff4a3ebeb772ca8a91d7186f1f\",\"fingerprint\":\"zip-crc32-v1:1232597039:223\"}",
+        "progression": 0.6666666666666666,
+        "updated_at": 1796609749
+      }
+    ],
+    "sessions": [
+      {
+        "id": "5071e880-70d9-47e1-8b8a-d8491ef09340",
+        "publication_id": "14313761-c7af-443b-a010-a71215475f7c",
+        "generation": 0,
+        "started_at": 1796609369,
+        "updated_at": 1796609870,
+        "duration_ms": 498999,
+        "pages_read": 2,
+        "page_index": 1,
+        "page_count": 3
+      }
+    ]
+  },
+  "consecutiveSharing": {
+    "twoDeliveries": [
+      {
+        "kind": "delivery",
+        "elapsedMs": 242740608,
+        "pid": 9421,
+        "uid": 10287,
+        "id": 3,
+        "uri": "content://com.github.vonhezhou.fbooks.shareacceptance20261207.publication_share/backup_exports/request-URZYPN/backup.zip",
+        "mime": "application/zip",
+        "incomingFlags": 185073665,
+        "forwardedFlags": 1,
+        "openedContentOnDelivery": false,
+        "readPermission": 0,
+        "writePermission": -1
+      },
+      {
+        "kind": "delivery",
+        "elapsedMs": 242749236,
+        "pid": 9421,
+        "uid": 10287,
+        "id": 4,
+        "uri": "content://com.github.vonhezhou.fbooks.shareacceptance20261207.publication_share/backup_exports/request-IOAYQU/backup.zip",
+        "mime": "application/zip",
+        "incomingFlags": 185073665,
+        "forwardedFlags": 1,
+        "openedContentOnDelivery": false,
+        "readPermission": 0,
+        "writePermission": -1
+      }
+    ],
+    "sourceOriginalZIPReleased": true,
+    "independentRetainedBackupZIPs": true,
+    "firstBackupFilesRetainedExact": true,
+    "positiveLocatorStatisticsAnd12TablesExact": true,
+    "managedPreferencesAndEarlierBookExportsExact": true,
+    "backupExportFiles": {
+      "cache/fbooks-backup-share/request-IOAYQU/backup.zip": "b8d80843f90447aa63e8da5f879630596cc4a0bfc2dbe15f56345e6eb77f520a",
+      "cache/fbooks-backup-share/request-IOAYQU/created.txt": "1fa6442fc8dd50e81e31953e01a9cad74467d253aa741f812f4a39452fca7f10",
+      "cache/fbooks-backup-share/request-URZYPN/backup.zip": "f52ac305f68b8330eda252781b7f4c98e2318827265d769dd503cd644148b6f5",
+      "cache/fbooks-backup-share/request-URZYPN/created.txt": "5a324cad685e6ca4336147a11aa6f90ba984f3746be54c63fec5745d4d2c9010"
+    }
+  },
+  "thirdCancellation": {
+    "onlyThirdBackupRequestCleared": true,
+    "twoOldBackupsAndBookExportsExact": true,
+    "positiveLocatorStatistics12TablesManagedAndPrefsExact": true,
+    "noThirdBackupDelivery": true
+  },
+  "cold": {
+    "oldPID": 12926,
+    "newPID": 21540,
+    "uid": "uid=10286(u0_a286) gid=10286(u0_a286) groups=10286(u0_a286),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs),50286(all_a286) context=u:r:runas_app:s0:c30,c257,c512,c768\n",
+    "terminalProbes": [
+      {
+        "code": 1,
+        "pid": "",
+        "at": 1796610256.357337
+      }
+    ],
+    "positiveLocatorStatistics12TablesManagedAndPrefsExact": true,
+    "twoBackupAndBookExportSnapshotsExact": true,
+    "newBackupContentsStillUnread": true
+  },
+  "delayedRead": {
+    "nativeReadEvents": [
+      {
+        "kind": "read",
+        "elapsedMs": 243072648,
+        "pid": 9421,
+        "uid": 10287,
+        "id": 3,
+        "uri": "content://com.github.vonhezhou.fbooks.shareacceptance20261207.publication_share/backup_exports/request-URZYPN/backup.zip",
+        "delayMs": 332040,
+        "readPermission": 0,
+        "writePermission": -1,
+        "bytes": 2185,
+        "sha256": "f52ac305f68b8330eda252781b7f4c98e2318827265d769dd503cd644148b6f5",
+        "success": true
+      },
+      {
+        "kind": "read",
+        "elapsedMs": 243072666,
+        "pid": 9421,
+        "uid": 10287,
+        "id": 4,
+        "uri": "content://com.github.vonhezhou.fbooks.shareacceptance20261207.publication_share/backup_exports/request-IOAYQU/backup.zip",
+        "delayMs": 323430,
+        "readPermission": 0,
+        "writePermission": -1,
+        "bytes": 2185,
+        "sha256": "b8d80843f90447aa63e8da5f879630596cc4a0bfc2dbe15f56345e6eb77f520a",
+        "success": true
+      }
+    ],
+    "captures": [
+      {
+        "id": 3,
+        "bytes": 2185,
+        "sha256": "f52ac305f68b8330eda252781b7f4c98e2318827265d769dd503cd644148b6f5",
+        "delayMs": 332040,
+        "preparedPath": "cache/fbooks-backup-share/request-URZYPN/backup.zip"
+      },
+      {
+        "id": 4,
+        "bytes": 2185,
+        "sha256": "b8d80843f90447aa63e8da5f879630596cc4a0bfc2dbe15f56345e6eb77f520a",
+        "delayMs": 323430,
+        "preparedPath": "cache/fbooks-backup-share/request-IOAYQU/backup.zip"
+      }
+    ],
+    "bothZIP_CRC_andPayloadSHAAndSizeExact": true,
+    "tenTablesExactToPositiveSource": true,
+    "completeLocatorStatisticsIncluded": true,
+    "twoLogicalManifestsExactExceptCreationTime": true,
+    "source12TablesManagedPrefsAndAllSnapshotsExact": true,
+    "originalBusinessZIPsAbsent": true,
+    "hostSecondsAfterLastCallbackUIReady": 318.4970118999481
+  },
+  "readerObservation": {
+    "oldShortDumpLabelsAbsent": true,
+    "osImageControlsVisible": true,
+    "firstContinuousProbeFailedForMissingFreshRootFile": true,
+    "qualifiedContinuousProbe": [
+      {
+        "index": 0,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 04:58",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 1,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 04:59",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 2,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 04:59",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 3,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 04:59",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 4,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 04:59",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 5,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 05:00",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 6,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 05:00",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 7,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 05:00",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 8,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 05:01",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 9,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 05:01",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 10,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 05:01",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      },
+      {
+        "index": 11,
+        "nodeCount": 24,
+        "labels": [
+          "Share Physical 1207",
+          "关闭",
+          "阅读操作",
+          "计时中 05:01",
+          "阅读设置",
+          "上一页",
+          "下一页",
+          "/ 3",
+          "1",
+          "0%, 1 / 3"
+        ]
+      }
+    ],
+    "qualificationOnlyNotProductFix": "本轮临时采集器在原2秒期限内等待具名节点；旧瞬时空树无应用内轨迹，不定为持续产品缺陷，不撤销旧观察。",
+    "realNextPageAndCloseUsed": true,
+    "persistentMissingSemanticsClaimed": false,
+    "scope": "仅旧瞬时空树和新持续观察组；没有同帧应用内语义/原生证据，不作为产品持续缺陷或性能结论。"
+  },
+  "restore": {
+    "badBackup": {
+      "visibleError": "备份操作失败，FormatException: Backup manifest missing or too large",
+      "all12TablesIncludingPositiveLocatorAndStatisticsExact": true,
+      "managedPrefsAndAllShareSnapshotsExact": true,
+      "recoveryControlEnabled": true
+    },
+    "formalRemovalBeforeRestore": {
+      "onlyOneSyntheticBookRemovedViaNativeUI": true,
+      "elevenTablesEmpty": true,
+      "defaultSourceExact": true,
+      "allManagedFilesRemoved": true,
+      "allPreviouslySharedSnapshotsRetainedExact": true,
+      "androidSelectionButtons": [
+        {
+          "index": "1",
+          "text": "",
+          "resource-id": "",
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+          "content-desc": "完成选择",
+          "checkable": "false",
+          "checked": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focusable": "true",
+          "focused": "false",
+          "scrollable": "false",
+          "long-clickable": "false",
+          "password": "false",
+          "selected": "false",
+          "bounds": "[42,272][168,398]",
+          "drawing-order": "0",
+          "hint": ""
+        },
+        {
+          "index": "5",
+          "text": "",
+          "resource-id": "",
+          "class": "android.widget.Button",
+          "package": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+          "content-desc": "移除所选书籍",
+          "checkable": "false",
+          "checked": "false",
+          "clickable": "true",
+          "enabled": "true",
+          "focusable": "true",
+          "focused": "false",
+          "scrollable": "false",
+          "long-clickable": "false",
+          "password": "false",
+          "selected": "false",
+          "bounds": "[912,272][1038,398]",
+          "drawing-order": "0",
+          "hint": ""
+        }
+      ]
+    },
+    "preview": {
+      "visiblePreview": "1 本书 · 0 个书签 · 0 条批注\n2 个打包文件 · 0 个未打包或不可用的文件",
+      "emptyLibraryNotModifiedBeforeApply": true
+    },
+    "data": {
+      "elevenTablesIncludingPublicationIdentityCompleteLocatorAndStatisticsExact": true,
+      "allOriginalAssetIDsAndMetadataRetained": true,
+      "managedPathsRelocatedUnderRestoreRoot": true,
+      "oneAdditionalOldReadablePathSourceHint": [
+        {
+          "id": "5872bbd4-014f-42bd-a737-70e62c180aba",
+          "publication_id": "14313761-c7af-443b-a010-a71215475f7c",
+          "kind": "importedSource",
+          "location": "file:///data/user/0/com.github.vonhezhou.fbooks.shareacceptance20261207/files/fbooks/library/6dfded63-3b05-42c4-945c-b008d794b4a5.cbz",
+          "media_type": "application/vnd.comicbook+zip",
+          "created_at": 1796608301
+        }
+      ],
+      "assetTableNotClaimedExactlyEqual": true,
+      "managedAssetHashesByOriginalIDExact": {
+        "6dfded63-3b05-42c4-945c-b008d794b4a5": "f0bb6ef4ee3c312993bc4bf9c81c05fe96b70d6fcccd488d9cb68a2ed1d0f1da",
+        "c2002c70-60ec-4479-b678-6c7b18962c55": "e551f32e0c9e5272085991ebde155b92daac16a39287761002f375cefac22915"
+      },
+      "allShareSnapshotsPreserved": true,
+      "noPendingRecoveryRows": true,
+      "assetRelocations": [
+        {
+          "asset": "6dfded63-3b05-42c4-945c-b008d794b4a5",
+          "kind": "managedFile",
+          "before": "file:///data/user/0/com.github.vonhezhou.fbooks.shareacceptance20261207/files/fbooks/library/6dfded63-3b05-42c4-945c-b008d794b4a5.cbz",
+          "after": "file:///data/user/0/com.github.vonhezhou.fbooks.shareacceptance20261207/files/fbooks/backup-restores/a61962bb-0bf5-4f1e-8617-6dab54d119c0/library/4b644fef-9f3e-4f28-9705-471feb66a7e7/6dfded63-3b05-42c4-945c-b008d794b4a5.cbz"
+        },
+        {
+          "asset": "c2002c70-60ec-4479-b678-6c7b18962c55",
+          "kind": "coverImage",
+          "before": "file:///data/user/0/com.github.vonhezhou.fbooks.shareacceptance20261207/files/fbooks/library/c2002c70-60ec-4479-b678-6c7b18962c55.png",
+          "after": "file:///data/user/0/com.github.vonhezhou.fbooks.shareacceptance20261207/files/fbooks/backup-restores/a61962bb-0bf5-4f1e-8617-6dab54d119c0/library/a6a9c330-74ec-4ec1-8869-39d53864d95c/c2002c70-60ec-4479-b678-6c7b18962c55.png"
+        }
+      ],
+      "retainedMeasurementFailure": "Initial exact asset-ID-set assertion missed documented extra old-path source hint; initial folder-only hash helper omitted backup-restores root. Corrected against existing architecture and restore code on same saved snapshot; no restore replay."
+    },
+    "statisticsUI": {
+      "visibleTotal": {
+        "index": "3",
+        "text": "",
+        "resource-id": "",
+        "class": "android.view.View",
+        "package": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+        "content-desc": "有效时长 08:18 · 阅读 2 页次",
+        "checkable": "false",
+        "checked": "false",
+        "clickable": "false",
+        "enabled": "true",
+        "focusable": "true",
+        "focused": "false",
+        "scrollable": "false",
+        "long-clickable": "false",
+        "password": "false",
+        "selected": "false",
+        "bounds": "[116,1349][964,1404]",
+        "drawing-order": "0",
+        "hint": ""
+      },
+      "expectedDurationMs": 498999,
+      "expectedPagesRead": 2
+    },
+    "cold": {
+      "oldPID": 21540,
+      "newPID": 23328,
+      "oldTerminalProbes": [
+        {
+          "code": 1,
+          "pid": "",
+          "at": 1796611840.512497
+        }
+      ],
+      "all12RestoredTablesExact": true,
+      "restoredManagedAssetsByID_SHAExact": {
+        "6dfded63-3b05-42c4-945c-b008d794b4a5": "f0bb6ef4ee3c312993bc4bf9c81c05fe96b70d6fcccd488d9cb68a2ed1d0f1da",
+        "c2002c70-60ec-4479-b678-6c7b18962c55": "e551f32e0c9e5272085991ebde155b92daac16a39287761002f375cefac22915"
+      },
+      "preferencesAndAllShareSnapshotsExact": true
+    },
+    "reader": {
+      "nativePageControl": {
+        "index": "2",
+        "text": "",
+        "resource-id": "",
+        "class": "android.widget.SeekBar",
+        "package": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+        "content-desc": "50%, 2 / 3",
+        "checkable": "false",
+        "checked": "false",
+        "clickable": "true",
+        "enabled": "true",
+        "focusable": "true",
+        "focused": "false",
+        "scrollable": "false",
+        "long-clickable": "false",
+        "password": "false",
+        "selected": "false",
+        "bounds": "[604,2169][730,2295]",
+        "drawing-order": "0",
+        "hint": ""
+      },
+      "completeLocatorValueExact": true,
+      "oldReadingSessionPreservedExact": true,
+      "restoredManagedAssetIDsAndSHAExact": true,
+      "oldSessionID": "5071e880-70d9-47e1-8b8a-d8491ef09340",
+      "originalSourceAssetHash": {
+        "6dfded63-3b05-42c4-945c-b008d794b4a5": "f0bb6ef4ee3c312993bc4bf9c81c05fe96b70d6fcccd488d9cb68a2ed1d0f1da",
+        "c2002c70-60ec-4479-b678-6c7b18962c55": "e551f32e0c9e5272085991ebde155b92daac16a39287761002f375cefac22915"
+      }
+    },
+    "visual": {
+      "restoredPage2DistinctGreenOSCenterPatchConfirmed": true,
+      "fullPageRGBEqualityClaimed": false,
+      "imageProcessing": {
+        "source": {
+          "path": "/private/tmp/fbooks-share-android-physical-20261207/101-restored-reader-original.png",
+          "pixels": [
+            1080,
+            2400
+          ],
+          "format": "PNG",
+          "bytes": 50361
+        },
+        "centerCrop": {
+          "path": "/private/tmp/fbooks-share-android-physical-20261207/101-restored-reader-center.png",
+          "pixels": [
+            180,
+            180
+          ],
+          "format": "PNG",
+          "bytes": 1333
+        },
+        "selected": {
+          "path": "/private/tmp/fbooks-share-android-physical-20261207/101-restored-reader-center.png",
+          "pixels": [
+            180,
+            180
+          ],
+          "format": "PNG",
+          "bytes": 1333
+        }
+      }
+    }
+  },
+  "cleanup": {
+    "onlyTwoOwnPackagesUninstalled": {
+      "com.fbooks.acceptance.sharereceiver20261207": "Success\n",
+      "com.github.vonhezhou.fbooks.shareacceptance20261207": "Success\n"
+    },
+    "formalSyntheticLibraryCleanup": true,
+    "allOwnedPublicFilesDeletedAfterSHAQualification": [
+      "/sdcard/Download/FbooksSharePhysical20261207/Share Physical 1207.cbz",
+      "/sdcard/Download/FbooksSharePhysical20261207/Restorable Backup 1207.zip",
+      "/sdcard/Download/FbooksSharePhysical20261207/Broken Backup 1207.zip"
+    ],
+    "ownPublicDirectoryRemoved": true,
+    "unrecognizedPublicContentsPreserved": [],
+    "ownShellFixturePathsAbsent": [
+      "/data/local/tmp/fbooks-share-physical-20261207-dump.jar",
+      "/data/local/tmp/fbooks-share-physical-20261207-install.jar",
+      "/data/local/tmp/fbooks-share-physical-20261207-window.xml",
+      "/data/local/tmp/fbooks-share-install-ready-20261207",
+      "/data/local/tmp/fbooks-share-watch-20261207.jar",
+      "/data/local/tmp/fbooks-share-watch-v2-20261207.jar",
+      "/data/local/tmp/fbooks-reader-watch-20261207-0.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-1.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-2.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-3.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-4.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-5.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-6.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-7.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-8.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-9.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-10.xml",
+      "/data/local/tmp/fbooks-reader-watch-20261207-11.xml"
+    ],
+    "originalPackagesAndUIDsExact": true,
+    "packageMetadataAdded": [],
+    "packageMetadataRemoved": [],
+    "originalUserLibraryBytesReadOrCompared": false,
+    "defaultInputMethodExact": true,
+    "enabledAccessibilityServicesExact": true,
+    "ownPublishedAuthorityAbsentFromPermissionRegistry": true,
+    "receiverURIOwnerReferencesAbsentAfterOwnPackageDisposal": true,
+    "ownServiceStopOwnerCheckFailurePreserved": true,
+    "finalForeground": "com.miui.home"
+  },
+  "evidenceRoot": "/private/tmp/fbooks-share-android-physical-20261207",
+  "documentationAndSkillAssessment": "补齐真实备份分享、坏输入保护、一次正式合并、统计显示及新进程续读证据；同步清单/路线图/契约与采集教训。无新产品修改，无需新增技能。",
+  "commitOrPush": false,
+  "qualification": {
+    "rootInputsExact": 534,
+    "nativeManifestOnlyOwnLabelChanged": true,
+    "temporaryApplicationId": "com.github.vonhezhou.fbooks.shareacceptance20261207",
+    "DartLockExact": true,
+    "installedAPK_SHA256": "cd894d6b5952f3d98f6de8d8608c1e5050415360e738c9616a9f72da9c143f33",
+    "installedBytes": 133254201,
+    "installedEqualsBuilt": true,
+    "mode": "Debug arm64 formal main",
+    "noProviderOverrides": true,
+    "androidBuildConfigurationExactExceptOwnId": true
+  },
+  "validation": {
+    "productChangesThisTurn": false,
+    "productInputFilesExact": 534,
+    "DartLockExact": true,
+    "installedSenderAPKMatchesBuilt": true,
+    "installedReceiverAPKMatchesBuilt": true,
+    "existingBaselineReference": {
+      "path": "docs/validation/library-selection-button-names-20261207.json",
+      "sha256": "3aa9db32793a038cd0a94c5dc9ef1b5d694380b6c49978ea8b4f3df29e8cd783",
+      "implementationSHA256": "cf62a4d5dcd91441d3c4ddc7ea7aa79b517ec2428e0dd80a386ec1fc050c6765",
+      "targetedPassed": 36,
+      "fullPassed": 5488,
+      "analysisIssues": 0
+    },
+    "newFullSuiteRerun": false,
+    "reason": "只补真机外部契约与文档；产品输入未改，沿用已通过基线。",
+    "gitHead": "4e88382983b557f8b80abf42abe3e9696959bb7a"
+  },
+  "formalCleanup": {
+    "formalNativeRemoveAfterReaderClose": true,
+    "elevenNonSourceTablesEmpty": true,
+    "defaultSourceExact": true,
+    "restoredManagedFilesConfirmedRemoved": [
+      "files/fbooks/backup-restores/a61962bb-0bf5-4f1e-8617-6dab54d119c0/library/4b644fef-9f3e-4f28-9705-471feb66a7e7/6dfded63-3b05-42c4-945c-b008d794b4a5.cbz",
+      "files/fbooks/backup-restores/a61962bb-0bf5-4f1e-8617-6dab54d119c0/library/a6a9c330-74ec-4ec1-8869-39d53864d95c/c2002c70-60ec-4479-b678-6c7b18962c55.png"
+    ],
+    "exportSnapshotsRetainedUntilDisposal": true,
+    "ownReceiverServiceStopped": true,
+    "uriOwnerReferencesStillListedAfterStop": [
+      "* ServiceRecord{b519320 com.fbooks.acceptance.sharereceiver20261207/.HolderService StartItem d5c192e id=1}",
+      "* ServiceRecord{b519320 com.fbooks.acceptance.sharereceiver20261207/.HolderService StartItem 14ec8b6 id=4}",
+      "* ServiceRecord{b519320 com.fbooks.acceptance.sharereceiver20261207/.HolderService StartItem 776eccf id=2}",
+      "* ServiceRecord{b519320 com.fbooks.acceptance.sharereceiver20261207/.HolderService StartItem 27719b7 id=5}"
+    ],
+    "initialFiveSecondOwnerReleaseCheckFailed": true,
+    "allFourNativeReadsArchivedBeforeStop": true
+  },
+  "evidence": {
+    "root": "/private/tmp/fbooks-share-android-physical-20261207",
+    "manifestSHA256": "42bc6249ca31ebc1ea593a94c2840ff1fedadd325fb69399c4f4653e5b47e9c2",
+    "files": 1080
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具编译/环境安装",
+      "detail": "共享夹具首编译Process歧义/void链式调用已修正；首安装拒绝、第二次观察器前台守卫失败后底层实际安装Success均保留。精确包标签原生观察器只确认自有接收包。"
+    },
+    {
+      "classification": "量具返回码/编码/字段契约",
+      "detail": "包不存在pm path返回1；exec-out缺日志混入stdout导致JSON解析失败，改用shell返回码。临时进度脚本两次UTF8声明问题只影响记录写入。元数据预期误用扩展名cbz，稳定契约为comicArchive；按已读数据核正，没有重发业务。"
+    },
+    {
+      "classification": "量具/旧原生观察资格不足",
+      "detail": "初始纯画面默认controlsVisible=false；短采集空树与后续截图不能拼为同帧持续丢树。首连续探针未等待根文件失败；修正后12次具名树正常。临时采集仅在原2秒内等待具名控件页面，不改产品，不撤销旧瞬时记录。"
+    },
+    {
+      "classification": "量具图片字节选择",
+      "detail": "首次诊断图原PNG48631B、副本69478B，却提交较大副本；不称上传前已最优。恢复验证改为自动选择满足判定的最小版本，180px中心PNG1333B；原图保留。"
+    },
+    {
+      "classification": "量具恢复资产断言",
+      "detail": "初次资产ID集合相等断言遗漏已有文档明确的旧可读路径来源提示行，且哈希助手只认library初始目录。按现有架构/恢复代码核同次快照：原3个ID保留，2个托管路径重定位、额外1条来源提示；没有重复恢复。"
+    },
+    {
+      "classification": "量具服务退出终态假设/平台行为未定因",
+      "detail": "服务已停止但5秒内仍列其URI owner引用，保留未达检查。仅卸载自有两包后全部本轮authority和owner实际消失，不记STOP_OWN在5秒内释放所有者通过。"
+    }
+  ],
+  "remaining": "本组仅该Android真机，指定CBZ、非零comic-fingerprint与统计恢复；不是完整文字/字体/音轨/双书/远程漫画跨章、真实声音、完整TalkBack或iOS通过。C原其余条件保持。",
+  "companionShareReport": "docs/validation/publication-file-share-android-physical-20261207.json"
+}

@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-09",
+  "status": "current_text_contracts_complete_user_accepted_original_failures_retained",
+  "goalTurnClassification": "progress",
+  "verificationPlan": {
+    "widget": "真实FlowReaderPage/正文分页重排/工具栏/计时核心，内容加载与外部仓储由现有内存夹具提供；DPR1.5、1920x1200到1280x1200，首帧0ms/50ms，核实际Down/Up时间差、同一统计State及会话ID。",
+    "native": "两个新的专属空白AVD首次系统启动/首次安装/正式picker导入/首次开书、约50秒会话；相同正式APK分别开启和不开系统输入追踪。另预定义最多32次Counting状态首击，首次失败即停止，原5秒只读后置，不重发同次计时点击。",
+    "notRepeated": "无产品源码修改、无外部API变化，不重跑服务矩阵、全量5550基线或用户听辨；新增回归及相关模块102项和目标静态检查通过。"
+  },
+  "artifact": {
+    "APK_SHA256": "a2185f730327f1526b777b3cdb4a261e2209fd3c15a0ac0b6be72b33e74071d2",
+    "all519FrozenProductInputsExact": true,
+    "physicalDevicesUsed": false
+  },
+  "freshBootTraced": {
+    "originalFormalAPK_SHA256": "a2185f730327f1526b777b3cdb4a261e2209fd3c15a0ac0b6be72b33e74071d2",
+    "firstSystemBootFirstInstallImportOpen": true,
+    "tracePID": "4967",
+    "target": {
+      "index": "9",
+      "text": "",
+      "resource-id": "",
+      "class": "android.widget.Button",
+      "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+      "content-desc": "Timing 00:49",
+      "checkable": "false",
+      "checked": "false",
+      "clickable": "true",
+      "enabled": "true",
+      "focusable": "true",
+      "focused": "false",
+      "scrollable": "false",
+      "long-clickable": "false",
+      "password": "false",
+      "selected": "false",
+      "bounds": "[1118,48][1190,120]",
+      "drawing-order": "0",
+      "hint": ""
+    },
+    "singleTap": true,
+    "resizeToInputSeconds": 0.3023017090000053,
+    "observations": [
+      {
+        "seconds": 0.1785782910000009,
+        "dialog": true
+      }
+    ],
+    "PID": [
+      "3884"
+    ],
+    "inputWindowId": 167,
+    "traceBytes": 1972,
+    "retainedPostMeasurementGuardFailure": "Window name matcher also included ActivityRecordInputSink; same saved dump filtered by actual input channel, no replay."
+  },
+  "freshBootUntraced": {
+    "originalFormalAPK_SHA256": "a2185f730327f1526b777b3cdb4a261e2209fd3c15a0ac0b6be72b33e74071d2",
+    "firstSystemBootFirstInstallImportOpen": true,
+    "systemTraceEnabled": false,
+    "target": {
+      "index": "9",
+      "text": "",
+      "resource-id": "",
+      "class": "android.widget.Button",
+      "package": "com.github.vonhezhou.fbooks.currentFrames20261208",
+      "content-desc": "Timing 00:49",
+      "checkable": "false",
+      "checked": "false",
+      "clickable": "true",
+      "enabled": "true",
+      "focusable": "true",
+      "focused": "false",
+      "scrollable": "false",
+      "long-clickable": "false",
+      "password": "false",
+      "selected": "false",
+      "bounds": "[1118,48][1190,120]",
+      "drawing-order": "0",
+      "hint": ""
+    },
+    "singleTap": true,
+    "resizeToInputSeconds": 0.40589608400000543,
+    "observations": [
+      {
+        "seconds": 0.17788008300000513,
+        "dialog": true
+      }
+    ],
+    "PID": [
+      "2509"
+    ]
+  },
+  "countingStateFixedSeries": {
+    "windowId": 156,
+    "timerTargetDown": 32,
+    "timerTargetUp": 32,
+    "timerTargetCancel": 0,
+    "totalActivityAndTimerDispatchCounts": {
+      "0": 64,
+      "1": 64,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "all32PanelsWithinOriginalFiveSeconds": true,
+    "minSeconds": 0.16885454199999828,
+    "maxSeconds": 0.20871612499999515,
+    "originalFailureStillPreserved": true
+  },
+  "newRegression": {
+    "path": "test/features/reader/presentation/flow_reader_page_test.dart",
+    "cases": 2,
+    "eventDurationAsserted": [
+      0,
+      50
+    ],
+    "actualFlowReaderPageAndPagination": true,
+    "sameStatisticsStateAndSession": true,
+    "relatedTestsPassed": 102,
+    "staticAnalysis": "No issues found",
+    "sourceSHA256": "dce4b33a7e0914a95194b7588b693173ea4c15dc81ac587ce87a106ebcb60a39"
+  },
+  "retainedFailures": [
+    {
+      "classification": "夹具API使用",
+      "detail": "startGesture不接受timeStamp导致编译失败；核固定SDK后改createGesture/down显式时间戳，同一测试通过，未跳过用例。"
+    },
+    {
+      "classification": "原生窗口筛选",
+      "detail": "原生窗口名也匹配ActivityRecordInputSink，后置唯一性守卫失败；同次已保存输入映射按实际输入通道筛选，不重复业务。"
+    },
+    {
+      "classification": "计时状态就绪",
+      "detail": "恢复阅读活动后的即时标签仍为Waiting，首组在任何计时点击前停止；实际UI按一秒节拍更新，新有界组在原8秒就绪预算内只读等待Counting。旧前置失败及追踪留存。"
+    }
+  ],
+  "conclusion": {
+    "confirmed": "当前真实阅读页首帧触摸、两个全新AVD首启有/无追踪以及32个Counting首击均通过。",
+    "unresolved": "原2026-12-04观察及2026-12-09首次无追踪ADB单击未开面板的根因仍未知，原组缺输入/handler轨迹；后续成功不撤销原失败。",
+    "productFix": "没有可证实根因支持额外产品修改，未加入重建、重试或坐标补偿。"
+  },
+  "closureProposal": {
+    "status": "applied_after_explicit_user_acceptance",
+    "action": "以当前通过的原功能验收收尾文字C项，保留两条计时失败为已调查但未定因记录，今后新失败使用已校准系统追踪接续；不宣称修复、无缺陷或历史通过。",
+    "alternative": "文字C项保持未完成，等待能带回失败轨迹的新现场。",
+    "preparedPatch": "/private/tmp/fbooks-timer-cold-20261209/proposed-text-input-closure.patch"
+  },
+  "documentationAndSkillAssessment": "同步授权验收记录与清单，产品架构事实未变，无需改架构或新增技能。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-timer-cold-20261209/first-boot-contract.json",
+      "sha256": "7b93be079f6aefd3e6db654940b5cc5b662643ef48173890eec2d69248aaa86c"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-20261209/first-boot.perfetto-trace",
+      "sha256": "518681df3f011a78f8474f1b330cdf4461205252ec8db71bcb9181db7fc48be5"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-20261209/first-boot-decoded.json",
+      "sha256": "4c468a97c6d877ea464d70c0ab0445af1c3c7a0cee5ba47b092228b3e575a055"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-20261209/current-product-inputs.json",
+      "sha256": "f16896f8379699275b599f7cac68473ff01a62bacdc08da03df4f3563000d55a"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-20261209/reader-timer-related-tests.log",
+      "sha256": "364fadc7ce8a6e3b236745c1ea43f247ca03697f1c2d41499d802f592c7cc395"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-20261209/flow-timer-static-analysis.log",
+      "sha256": "cc9ed15f5265e9439eca86061a65cf9023c00fbda0cb805693af914836cd0bb3"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-20261209/flow-timer-resize-test.log",
+      "sha256": "391d79eecaaabe1043790b016455c556bb9fee7464dca0c91a63f59b1ebea512"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-untraced-20261209/first-boot-untraced-contract.json",
+      "sha256": "d72a45b719a0a4d296bb1c31f714775871a566c11b6b0869c6327e9a25d1dad7"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-untraced-20261209/counting-ready-series-results.json",
+      "sha256": "4d02cbd7d4b746b025ab9303159a378d6b3b9cdd786c9522a378cb264e4f1fda"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-untraced-20261209/counting-ready-series.perfetto-trace",
+      "sha256": "a9bb9e179b70c8e3f23e845ddc63479ab9fefd982f31f075e0515d2c530f14d2"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-untraced-20261209/counting-ready-series-decoded.json",
+      "sha256": "3e3db4090cf2765b4d33788a893df1223fd80268aa279a2dcad2a2c3fa647885"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-untraced-20261209/counting-ready-summary.json",
+      "sha256": "ceb65b58faff7878c6de9df5e97b3d341f1a76716447393be4314237d152fa96"
+    },
+    {
+      "path": "/private/tmp/fbooks-timer-cold-untraced-20261209/counting-precondition.perfetto-trace",
+      "sha256": "effaa764c8dfa4cbf653d1f3efc87fd8c700ab1de594723d178de4696e6c9856"
+    }
+  ],
+  "cleanup": {
+    "readerClosedFormally": true,
+    "ownSystemTraceStopped": true,
+    "ownEmulatorShutdownRequested": true,
+    "allPhysicalDevicesUntouched": true
+  },
+  "finalProjectBaseline": {
+    "flutterAnalyze": "No issues found",
+    "flutterTestPassed": 5552,
+    "analysisLog": "/private/tmp/fbooks-checklist-audit-20261209/final-analysis.log",
+    "testLog": "/private/tmp/fbooks-checklist-audit-20261209/final-full-tests.log",
+    "causeForFinalFullGate": "新增两条真实阅读页回归，按仓库明确的交付基线执行一次完整检查。"
+  },
+  "userAcceptedClosure": {
+    "date": "2026-12-09",
+    "report": "docs/validation/text-input-user-accepted-closure-20261209.json",
+    "originalFailureRootCauseStillUnknown": true
+  }
+}

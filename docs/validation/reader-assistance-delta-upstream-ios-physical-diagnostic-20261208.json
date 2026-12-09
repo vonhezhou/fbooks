@@ -1,0 +1,570 @@
+{
+  "date": "2026-12-08",
+  "status": "actual_delta_missing_references_confirmed_upstream_b304_isolated_framework_passes_four_regressions_and_minimal_iphone_sequence_not_adopted",
+  "scope": "iPhone12/iOS27.2.1，两个独立Profile最小包/同原引擎，正式ReaderAssistance与默认Provider；透明代理实际builder，随后仅临时flutter package应用上游b304对照。无产品修改或共享SDK修改。",
+  "rawEvidenceDirectories": {
+    "unpatched": "/private/tmp/fbooks-reader-semantics-delta-ios-20261208",
+    "candidate": "/private/tmp/fbooks-reader-semantics-candidate-ios-20261208"
+  },
+  "verificationPlan": {
+    "unpatched": {
+      "goal": "定位原生语义空链前真实delta是否违反保留/剪枝契约",
+      "validation": {
+        "mockUnit": "无产品改动；量具对43参数/24flags原样转发做静态检查，再用真实delta离线模型核；不添加模拟业务单测",
+        "realContract": "独立iPhone12最小页正式ReaderAssistance开尺/首次关闭/第二次打开；如原8秒失败，保同进程记录Dart delta/native/OS及分离容器",
+        "notRun": "不重放故障、不强制语义/修补节点、不改SDK或产品、不跑全量、不声称完整阅读验收"
+      },
+      "scope": "新增透明WidgetsFlutterBinding builder代理，Profile最小复现；可能影响时序，结果不追认无代理组",
+      "dataBoundary": "无出版物/数据库/导入；default Provider保持，独立包偏好随卸载清理"
+    },
+    "candidate": {
+      "goal": "验证上游b304候选是否同时消除实际delta缺失引用和原生空链",
+      "scope": "与前组相同最小组件/透明代理/原引擎；仅package_config中flutter解析到临时单文件补丁包",
+      "validation": {
+        "unit": "优先尝试上游相关回归测试，先核依赖是否可复用；不改锁或共享SDK",
+        "real": "同开尺/关闭/第二次打开序列一次；既有8秒守卫；先完整原生/Dart证据再离线delta模型",
+        "notRun": "不称完整产品或全部C通过，不改项目SDK声明/锁，不重放转绿"
+      },
+      "candidateReference": "/private/tmp/fbooks-reader-semantics-delta-ios-20261208/30-isolated-candidate-source.json",
+      "sharedSDKUnmodified": true
+    }
+  },
+  "transparentProxy": {
+    "forwardedUpdateNodeParameters": [
+      "id",
+      "flags",
+      "actions",
+      "maxValueLength",
+      "currentValueLength",
+      "textSelectionBase",
+      "textSelectionExtent",
+      "platformViewId",
+      "scrollChildren",
+      "scrollIndex",
+      "traversalParent",
+      "scrollPosition",
+      "scrollExtentMax",
+      "scrollExtentMin",
+      "rect",
+      "identifier",
+      "label",
+      "labelAttributes",
+      "value",
+      "valueAttributes",
+      "increasedValue",
+      "increasedValueAttributes",
+      "decreasedValue",
+      "decreasedValueAttributes",
+      "hint",
+      "hintAttributes",
+      "tooltip",
+      "textDirection",
+      "transform",
+      "hitTestTransform",
+      "childrenInTraversalOrder",
+      "childrenInHitTestOrder",
+      "additionalActions",
+      "headingLevel",
+      "linkUrl",
+      "role",
+      "controlsNodes",
+      "validationResult",
+      "hitTestBehavior",
+      "inputType",
+      "locale",
+      "minValue",
+      "maxValue"
+    ],
+    "count": 43,
+    "allFlagFields": [
+      "isChecked",
+      "isSelected",
+      "isEnabled",
+      "isToggled",
+      "isExpanded",
+      "isRequired",
+      "isFocused",
+      "isAccessibilityFocusBlocked",
+      "isButton",
+      "isTextField",
+      "isInMutuallyExclusiveGroup",
+      "isHeader",
+      "isObscured",
+      "scopesRoute",
+      "namesRoute",
+      "isHidden",
+      "isImage",
+      "isLiveRegion",
+      "hasImplicitScrolling",
+      "isMultiline",
+      "isReadOnly",
+      "isLink",
+      "isSlider",
+      "isKeyboardKey"
+    ],
+    "sameSDKSignature": true,
+    "nativeDelegateReceivesEveryOriginalArgumentOnce": true,
+    "delegateCalledBeforeOwnLog": true,
+    "customActionForwardedUnmodified": true,
+    "buildReturnsSameNativeUpdate": true,
+    "noGeneratedNodesForcedSemanticsOrFrames": true,
+    "bindingOverrideOnlyCreatesTransparentBuilder": true
+  },
+  "proxyStaticQualification": {
+    "updateNodeArgumentsExactOnce": 43,
+    "allPublicFlagFieldsRecorded": 24,
+    "nativeBuildSameReturn": true,
+    "updateCustomActionForwarded": true,
+    "staticSourceQualificationNotRuntimeProof": true,
+    "sourceSHA256": "179920daa9f7f6dff3525addcd768554e20f6c3297900fafbfdc009e2355fc79"
+  },
+  "artifact": "公开WidgetsFlutterBinding.createSemanticsUpdateBuilder仅返回透明代理；43个updateNode参数逐一原样传给native delegate一次，先转发后记录ID/两类child列表/24 flags/矩形及变换；updateCustomAction原样转发，build返回同一原生update。512批有界历史，两组未截断。未新增语义句柄、force/flush/scheduleFrame或节点修补。",
+  "unpatched": {
+    "pid": 9878,
+    "analysis": "No issues found --fatal-infos",
+    "build": {
+      "exitCode": 0
+    },
+    "assertions": {
+      "pid": 9878,
+      "batchesAndNativeNotifications": 71,
+      "noTraceTruncation": true,
+      "originalSecondOpenGuardFailed": true,
+      "stateDartNodes": 38,
+      "publicNativeAXChainRows": 3,
+      "sequence56": "86/87发送但该批traversal root不可达，模型剪枝",
+      "sequence57": "63→86、71→87首次引用，但本批未重发，两节点已不在保留图",
+      "firstEarlierMissingID46": "第27批发送后不可达丢弃，第28批26→46未重发",
+      "batchesWithNewExplicitMissingReferences": [
+        28,
+        42,
+        43,
+        54,
+        57,
+        58,
+        61
+      ],
+      "batchesWithMissingOrPersistentDangling": 42,
+      "reducedCppReplay": "发现同组missingCreates但最终root仍正尺寸且有child；未复现原生零frame空根，因此不作完整因果证明",
+      "frameworkSDKUnmodified": true,
+      "ownAppAndDriverUninstalledOriginalAppRecordsExact": 3,
+      "portsClosedAtEnd": [
+        18278,
+        18279
+      ],
+      "originalSessionsPolled": {
+        "driver": 75,
+        "wdaUSB": 143,
+        "vmUSB": 143,
+        "console": 1
+      },
+      "notASuitePass": true
+    },
+    "realSequence": "首次正式面板开尺/关闭正常；第二次打开原8秒守卫失败，Dart38节点/1515元素但XCTest持续无控件；Dart/native/OS先落盘，分离公开容器前后保持。",
+    "actualDelta": "71批实际build/71次原生更新回执，无截断。模型发现7批新增显式缺失引用，连同持久dangling共42批，不将42解释为42个独立新缺陷。",
+    "keyMissingReferences": [
+      {
+        "sentSequence": 27,
+        "discardedBecauseUnreachableAtSequence": 27,
+        "nodeIDs": [
+          46
+        ],
+        "referencingSequence": 28,
+        "references": [
+          "26→46"
+        ],
+        "notResent": true
+      },
+      {
+        "sentSequence": 56,
+        "discardedBecauseUnreachableAtSequence": 56,
+        "nodeIDs": [
+          86,
+          87
+        ],
+        "referencingSequence": 57,
+        "references": [
+          "63→86",
+          "71→87"
+        ],
+        "notResent": true
+      }
+    ],
+    "nativeContainer": "AX和automation均3行，末端FlutterSemanticsObject零frame/无标签，FlutterView附窗/可见/AXHidden=false；未截断。OS面板实际核看正常绘制。",
+    "meaning": "实际delta不满足平台节点保留/剪枝契约已证；不是只凭Dart树存在或原生通知推断。"
+  },
+  "offlineModels": {
+    "platformContract": "批次先合并，以root0的traversal child图保留可达节点，丢弃不可达，再检查下一批引用；未模拟UIKit类型替换/桥生命周期。",
+    "reducedNativeMapReplay": "按当前C++ unordered_map/GetOrCreateObject/默认id0/剪枝路径缩减复算，观察到missingCreates46/86/87，但最终root仍1170×2532且有child；没有复现UIKit零frame空根，不当作完整原生因果证明。"
+  },
+  "upstreamCandidate": {
+    "commit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+    "link": "https://github.com/flutter/flutter/commit/b304cf18b6864d141cf08e26a07898901cddb4b5",
+    "scope": "Do not send traversal child semantics nodes to engine when traversal parent is missing (#193372)",
+    "source": {
+      "upstreamCommit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+      "upstreamTitle": "Do not send traversal child semantics nodes to engine when traversal parent is missing (#193372)",
+      "patchAppliedExactlyNoConflict": true,
+      "temporaryFrameworkPackage": "/private/tmp/fbooks-reader-semantics-delta-ios-20261208/candidate-framework/packages/flutter",
+      "changedFiles": [
+        "lib/src/semantics/semantics.dart"
+      ],
+      "originalSHA": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b",
+      "candidateSHA": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a",
+      "sharedSDKNotModified": true,
+      "candidateNotBuiltOrValidatedYet": true
+    },
+    "otherHistory": {
+      "readOnlyLocalGitNoFetchOrSDKMutation": true,
+      "candidateHistory": [
+        {
+          "commit": "feab0e0aa5679936d27bbed0b51ea3def7d2ee23",
+          "date": "2026-11-05 01:19:08 +0000",
+          "subject": "[A11y] Send un-merged SemanticsNodes in the same update that first references them (#195829)",
+          "includedInCurrentSDK": false
+        },
+        {
+          "commit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+          "date": "2026-10-19 22:26:13 +0000",
+          "subject": "Do not send traversal child semantics nodes to engine when traversal parent is missing (#193372)",
+          "includedInCurrentSDK": false
+        },
+        {
+          "commit": "d75d402db498276e7c07bc66b86bcb93eab5e33f",
+          "date": "2026-11-20 00:38:07 +0000",
+          "subject": "[iOS a11y] Synchronize hit-test children when replacing semantics objects (#196439)",
+          "includedInCurrentSDK": false
+        },
+        {
+          "commit": "deb287481e3ce9468f3434937ced4240a70539ca",
+          "date": "2026-10-07 17:09:12 +0000",
+          "subject": "[stable] [iOS] Preserve semantics parents after reparenting (#189686) + Fix OverlayPortal semantics bounds corruption (#192139) (#193420)",
+          "includedInCurrentSDK": true
+        }
+      ],
+      "noneValidatedAsFixForCurrentReproduction": true
+    },
+    "sourceOnly": "从当前SDK复制flutter package至受限tmp；精确上游补丁无冲突，仅lib/src/semantics/semantics.dart改变。只重映射候选项目package_config的flutter root；SDK路径/版本/锁/引擎均不变。",
+    "buildSourceQualification": {
+      "flutterPackageMapping": "/private/tmp/fbooks-reader-semantics-delta-ios-20261208/candidate-framework/packages/flutter",
+      "dependencyFilesReferencePatchedSemantics": [
+        "project/.dart_tool/flutter_build/f39babbf91645418fca6c3f3eeb24918/kernel_snapshot_program.d"
+      ],
+      "candidateSourceSHA": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a",
+      "sharedSDKSourceStillOriginalSHA": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b",
+      "sameEngineBuild": true,
+      "noProjectLockOrProductChange": true
+    },
+    "candidateInitiallyNotBuiltField": "原30准备记录candidateNotBuiltOrValidatedYet是当时状态；后续本报告候选构建与真机证据单列，不回写历史准备结果。"
+  },
+  "regressionComparison": {
+    "sourceCommit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+    "copiedUpstreamTestsNotRepositoryProductTests": true,
+    "filter": "missing|anchor|orphan|detached",
+    "result": {
+      "originalExit": 1,
+      "candidateExit": 0,
+      "testCommit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+      "filter": "missing|anchor|orphan|detached",
+      "onlyFlutterPackageConfigRemapped": true,
+      "sharedSDKUnmodified": true
+    },
+    "originalFourFailedNames": [
+      "Semantics update does not leak nodes to hit-test order when traversal parent is missing",
+      "Semantics update skips OverlayPortal traversal child while anchor is hidden by Opacity and sends it when anchor becomes visible",
+      "Semantics update removes detached OverlayPortal traversal child",
+      "Semantics update does not serialize orphan nodes when pushing and popping a route with OverlayPortal"
+    ],
+    "failureClassification": "当前未改SDK的既有框架问题，非本轮产品变更引入；先定向原框架失败保留，再同组临时补丁4通过，无skip/增大timeout/重试转绿。未跑上游全部测试。"
+  },
+  "candidateNative": {
+    "pid": 9895,
+    "analysis": "No issues found --fatal-infos",
+    "build": {
+      "exitCode": 0,
+      "flutterPackageStillMappedToCandidate": true
+    },
+    "assertions": {
+      "pid": 9895,
+      "upstreamRegressionTests": {
+        "originalFailed": 4,
+        "candidatePassed": 4
+      },
+      "deltaBatchesAndNativeNotifications": 88,
+      "missingReferencesOrDangling": 0,
+      "secondOpenNativeNamedVisibleNodes": 19,
+      "bothPanelClosuresNativeControlsRetained": true,
+      "publicAXAndAutomationRows": 10,
+      "normalContainerDepthTruncated": true,
+      "normalRootObjectFrame": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "normalContainerChildrenPlusSelf": 2,
+      "originalFrozenRootInputsExact": 1426,
+      "sharedSDKSemanticsSourceSHAUnchanged": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b",
+      "noBookSQLiteOrManagedAssetsCreated": true,
+      "ownPackagesRemovedOriginalReturnedRecordsExact": 3,
+      "notFullDeviceInventory": true,
+      "originalPrivateDataNotRead": true,
+      "ownHostChildProcessesAndPortsTerminated": true,
+      "originalSessionsPolled": {
+        "console": 1,
+        "driver": 75,
+        "wdaUSB": 143,
+        "vmUSB": 143
+      },
+      "notASuitePass": true,
+      "notFormalMainOrColdAcceptance": true
+    },
+    "sameInputSequence": "首次开尺/关闭、第二次打开和关闭设置均原生成功；第二次打开38 Dart节点/19个named-visible native节点。",
+    "actualDelta": "88批/88次native更新回执，无截断/缺失引用/dangling；最终保留11节点与Dart11相符。",
+    "publicContainers": "正常关闭后公开AX/automation各读10行，根390×844、count2（self+一个子节点）且XCTest保留控件；因深度5有truncated=true，不声称全树读取完毕。"
+  },
+  "conclusion": {
+    "confirmed": "当前Flutter3.47.9的实际孤立/重新挂接节点delta缺失引用；单项上游b304临时框架修复通过4项回归并消除同最小真机序列的delta缺失和原生空链。",
+    "notYetClaimed": [
+      "未将补丁正式纳入项目工具链，也未升级或修改共享SDK。",
+      "未在完整正式main阅读页、冷恢复或原Release无代理组验证补丁。",
+      "未证明原生桥内部哪次容器重建导致零frame；缩减模型未复现这一细节。",
+      "不外推所有面板、真实VoiceOver、外设/平板或性能，不勾完C项。"
+    ]
+  },
+  "cleanup": "两轮均未创建SQLite/出版物托管资产；独立偏好随各自卸载清理。自有包/驱动/所有USB与host进程结束，原接口返回3包完整记录精确；非全设备库存/原私有库比对。主动driver75、USB143、console1为收尾终态，不称XCTest suite pass。",
+  "sourceBoundary": "1426冻结产品输入在候选结束仍精确，共享SDK semantics源码保持原SHA；候选源码仅临时副本。",
+  "imageOptimization": {
+    "original": {
+      "file": "24-open-fault-os-original.png",
+      "pixels": [
+        1170,
+        2532
+      ],
+      "bytes": 570636
+    },
+    "view": {
+      "file": "36-fault-view.jpg",
+      "pixels": [
+        647,
+        1400
+      ],
+      "bytes": 106491
+    }
+  },
+  "measurementNotes": "候选初次只读进程过滤未匹配Python真实可执行名，未据此判进程终止或重启；下一次按精确脚本尾部确认正在构建，同一exec handle继续轮询。",
+  "nextAction": "将同一临时上游框架映射接到正式main隔离观察包，补完整TXT阅读辅助面板开闭和冷恢复原生对照；通过后再准备正式工具链采用方案，不触碰共享SDK或自行切换全局版本。",
+  "checklistImpact": {
+    "wholeItemsCompleted": 0,
+    "remainingCItems": 7,
+    "productionFixApplied": false
+  },
+  "documentationAndSkillReview": "同步清单/路线图/当前审计及原生回执与实际delta区别、模型反例边界；既有静态分析技能和本地上游测试足够，无需新增/修改技能。",
+  "evidence": [
+    {
+      "root": "unpatched",
+      "file": "protocol.json",
+      "sha256": "3ce44a4fcc655975a7db49030f34ec3aa4ced4722546a3e6af2d48c1805b1937"
+    },
+    {
+      "root": "unpatched",
+      "file": "01-proxy-source-qualification.json",
+      "sha256": "a882cb18d662230d743318f6497d50f392b6402a617d3369a40464a35986fe74"
+    },
+    {
+      "root": "unpatched",
+      "file": "06-proxy-forwarding-assertions.json",
+      "sha256": "81f3e5c523fc3452dfeb92f1ebee36375693deccf57a57b4fdf954fb76a21bcb"
+    },
+    {
+      "root": "unpatched",
+      "file": "04-analysis.log",
+      "sha256": "f25983627e1d46ac284c1de92dfe65686ec52f0ade2f9eb193c7d0e0c42e2009"
+    },
+    {
+      "root": "unpatched",
+      "file": "09-build-result.json",
+      "sha256": "47b8b6b49d4695fe6e036bd916538aff4f46773e212ca0d429db80f3963e2cfe"
+    },
+    {
+      "root": "unpatched",
+      "file": "project/tool/semantics_delta_probe.dart",
+      "sha256": "179920daa9f7f6dff3525addcd768554e20f6c3297900fafbfdc009e2355fc79"
+    },
+    {
+      "root": "unpatched",
+      "file": "project/tool/probe_reader_semantics.dart",
+      "sha256": "f9b3f0aaa1dabd8c5c31a6c608f51b92f6e51c631f193febf5dbce074ad54a1d"
+    },
+    {
+      "root": "unpatched",
+      "file": "25-final-delta-state.json",
+      "sha256": "6538ed2f66f8c6ce1e22d11e5e3750cab34b6a1e590c7bcb81fd1f61529d0e71"
+    },
+    {
+      "root": "unpatched",
+      "file": "25-sequence-result.json",
+      "sha256": "a0f2b49a135351ebb87333e651daf374126382b9da582fb72537ce160a7e4cd0"
+    },
+    {
+      "root": "unpatched",
+      "file": "23-original-open-guard-failure.json",
+      "sha256": "e6e7e99cf26edced94b2a9ec552df75a03e98abd0394cdab35256ffb563230ce"
+    },
+    {
+      "root": "unpatched",
+      "file": "24-open-fault-guard.json",
+      "sha256": "e2fa8ebb41f6a19aa81250b70b404aaa09cd890afdef7d1fc5b274654fe9bc7b"
+    },
+    {
+      "root": "unpatched",
+      "file": "24-open-fault-nativeAX-native.json",
+      "sha256": "b53c5e07d9e25bb2aa0329f71832a83ff3970faf11ee3c1bff95d5f2d809d250"
+    },
+    {
+      "root": "unpatched",
+      "file": "24-open-fault-nativeAutomation-native.json",
+      "sha256": "d1ae5b43a0dba19badc54015ca914392b84b6053880cfeea3425d76ebd497e33"
+    },
+    {
+      "root": "unpatched",
+      "file": "24-open-fault-os-original.png",
+      "sha256": "f191c2520a73f7edb35c874315f728a5be4cc4f3063b8d853c33c969ea9b31ec"
+    },
+    {
+      "root": "unpatched",
+      "file": "26-delta-model.json",
+      "sha256": "606200ff786f249ca3606166f5656c703a952316ee8b9207ba19a6b3378afecb"
+    },
+    {
+      "root": "unpatched",
+      "file": "analyze-deltas.py",
+      "sha256": "0de4bf1fd79586067b54c4f56c466285515b3aa17c622ae404632281f64af8ed"
+    },
+    {
+      "root": "unpatched",
+      "file": "replay-map.mm",
+      "sha256": "10628f91007baf27d3084a9b618878688da8505e33e5ddb49dc9f28b95400026"
+    },
+    {
+      "root": "unpatched",
+      "file": "27-reduced-map-replay.json",
+      "sha256": "e457267242173e8587929414598279cd9e390141278b0467fd33bda31052518f"
+    },
+    {
+      "root": "unpatched",
+      "file": "28-local-upstream-candidates.json",
+      "sha256": "f902930c352acd9a4aa3b63c0ff16f4a19c959ea5e7550482bc4b905edc030a4"
+    },
+    {
+      "root": "unpatched",
+      "file": "upstream-b304-semantics.patch",
+      "sha256": "42f12d5b4aced6c50f3984584984d9ab12212c22d26817a5e5a97712681ebce1"
+    },
+    {
+      "root": "unpatched",
+      "file": "29-upstream-patch-check.json",
+      "sha256": "1b76060e1ca76cd6b25c94954b858a6b794012b8f53cb5bb55265c9383ca71bc"
+    },
+    {
+      "root": "unpatched",
+      "file": "30-isolated-candidate-source.json",
+      "sha256": "76398e1e9f09d275ce28fb3ea026de3a86970ffb1858eba4a722ace7cee49240"
+    },
+    {
+      "root": "unpatched",
+      "file": "35-delta-evidence-assertions.json",
+      "sha256": "0f192886adce1afce503efb9f6bd06cc7a4b3989692b2e01387ce64aaeca6edd"
+    },
+    {
+      "root": "unpatched",
+      "file": "36-image-qualification.json",
+      "sha256": "7caf055f6e2e1cba88a593ad72833838e0f698a4883a7fc89b0badd4fea744ae"
+    },
+    {
+      "root": "candidate",
+      "file": "protocol.json",
+      "sha256": "4c05e2c8ccfa63306da7b6a9eb4207deda946234ea791d3a3d6084955480320d"
+    },
+    {
+      "root": "candidate",
+      "file": "03-upstream-original-tests.log",
+      "sha256": "b532d7d755c7afd06b320969a0fbb51443e722d5b6b1c40aafe627f52269c063"
+    },
+    {
+      "root": "candidate",
+      "file": "04-upstream-candidate-tests.log",
+      "sha256": "d60c6f55874a8d6b2b08608b1d5e5b1dffc2d2da87b98a7aa35f301d6b7fabf0"
+    },
+    {
+      "root": "candidate",
+      "file": "04-comparison-result.json",
+      "sha256": "2e61f68a1b861f8f6600eab14602664472f98450fb44e7178e9493502aa8d18f"
+    },
+    {
+      "root": "candidate",
+      "file": "05-analysis.log",
+      "sha256": "f25983627e1d46ac284c1de92dfe65686ec52f0ade2f9eb193c7d0e0c42e2009"
+    },
+    {
+      "root": "candidate",
+      "file": "07-candidate-build-source-qualification.json",
+      "sha256": "f7dd5d96039750b1d52be2bd5c5c7ae84194f92caa9e444a290437e0b5e5446c"
+    },
+    {
+      "root": "candidate",
+      "file": "09-build-result.json",
+      "sha256": "18d59b7c5c51255f4132bbaa90b77da21634505dbeabb29b6a21b3f7e3023579"
+    },
+    {
+      "root": "candidate",
+      "file": "project/tool/upstream/semantics/semantics_update_test.dart",
+      "sha256": "3b3ec482fa9f3d34886296305932559f3b4fa1e30e6647a8e53bd05a225149a1"
+    },
+    {
+      "root": "candidate",
+      "file": "25-final-delta-state.json",
+      "sha256": "5509b0666587a140e4ce1d2bb9b18173db969d37571ae119210cb50dd340db1a"
+    },
+    {
+      "root": "candidate",
+      "file": "25-sequence-result.json",
+      "sha256": "4f954050b9c9acc85512fd969eff34b3a888f1b4a018f2c9e0ad9fb5a3f0b10d"
+    },
+    {
+      "root": "candidate",
+      "file": "26-delta-model.json",
+      "sha256": "83897bd0242f979a4ed925e0e3c83098cde8103aa439b10fac848ba6175d197c"
+    },
+    {
+      "root": "candidate",
+      "file": "23-second-closure-before-close-state.json",
+      "sha256": "9062fccb1e912a57a8173b8c9fc061bc3bd6d73e4b72f01eaf6deb94ec7717db"
+    },
+    {
+      "root": "candidate",
+      "file": "23-second-closure-close-before-0-nodes.json",
+      "sha256": "09853cc2abe2fdf5ab769c487b122b4587ac8bbdd2b00b12d1f8ae7e4bbc0021"
+    },
+    {
+      "root": "candidate",
+      "file": "23-second-closure-guard.json",
+      "sha256": "f7915ac1c1a82b3ecdc25dd48f38993d5fb7a260b6aa5d4fbefb58297fc65be7"
+    },
+    {
+      "root": "candidate",
+      "file": "27-normal-nativeAX-native.json",
+      "sha256": "e23ba8b396e8da5ad8ceec4d7e14e06a4b5c0118b80cd13bc5fdb7c16fc43d31"
+    },
+    {
+      "root": "candidate",
+      "file": "27-normal-nativeAutomation-native.json",
+      "sha256": "b5928f0579865e6066d09be5765197492981ad5a08955beb25e59dd7d7b7c545"
+    },
+    {
+      "root": "candidate",
+      "file": "35-candidate-assertions.json",
+      "sha256": "f0091d5e733b49e207bff5ea09b553e83dd6ccf9ab76b71d83f1072fbaad1072"
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-05",
+  "status": "android_native_wifi_interruption_recovery_passed_owned_fixture_cleanup_complete",
+  "scope": "正式main独立Android模拟器包的Wi-Fi接收面板、真实TCP部分上传与Home中断、重新开启后口令轮换、正式导入及新进程正文恢复。",
+  "environment": {
+    "serial": "emulator-5560",
+    "AVD": "FbooksShareAcceptance20261204",
+    "package": "com.github.vonhezhou.fbooks.acceptance20261204",
+    "physicalDeviceUsedOrQueried": false,
+    "frozenProductInputs": 548,
+    "frozenNativeInputs": 18,
+    "inputsAndFrozenAPKVerified": true,
+    "APK_SHA256": "618dff84377c793f63cedb3d0de6e50b18226c7d8d473f06e8e0e71f5fb536cd",
+    "rebuiltOrInstalled": false,
+    "providerOverrideOrAlternateEntrypoint": false,
+    "transport": "adb raw shell -T启动toybox nc，在独立Android OS内真实TCP连接接收器；不是LAN、无线切换或AP隔离。"
+  },
+  "verificationPlan": {
+    "mockAndWidget": "不修改产品或补镜像实现测试，沿用已有LocalWifiTransfer断流/stop回归与SystemFileOpenHost移动后台回归；本轮不重跑5488全量。",
+    "realNativeContract": "正式UI开启接收；一次页面200/错误口令401；声明4MiB只发256KiB，核原生0.3MiB及partial精确大小后Home。核Launcher、连接断开及partial清理，同PID返回仍关闭。重新开启后旧口令401、新口令上传202；正式关闭面板后只新增一本自有TXT，随后新PID书卡/正文和托管SHA。",
+    "excluded": "没有模拟器无线切换、AP隔离、物理设备、性能或声音验证；没有重复2GiB/64MiB业务分支；最终删除被外部前台占用阻止，未称完成。"
+  },
+  "passed": {
+    "initialGET200": true,
+    "invalidCode401NoLibraryWrites": true,
+    "receivedPartialBytes": 262144,
+    "declaredBytes": 4194304,
+    "nativeProgressAndOnDiskPartialBothConfirmed": true,
+    "HomeConfirmedLauncherAndTerminatesUploadWithin5s": true,
+    "partialAndCommittedFilesAbsentAfterInterruption": true,
+    "all12TablesExactAfterInvalidCodeAndHome": true,
+    "samePIDResumeStillStoppedAndOldURLCodeNotDisplayed": true,
+    "oldListeningSocketGone": true,
+    "newSessionRotatesCodeAndRejectsOldCode401": true,
+    "acceptedUpload202": true,
+    "pendingBatchSHAExactAndAll12TablesExactWhileDialogOpen": true,
+    "closingDialogRequiredBeforeImportByDesign": true,
+    "stopThenCloseImportsExactlyOneOwnedTXT": true,
+    "queueCleanedAfterSuccessfulImport": true,
+    "firstAndColdReaderBothParagraphsConfirmed": true,
+    "coldOSImageVisuallyInspectedAfterLocalOptimization": true,
+    "managedTXTMatchesUploadBytesAfterColdRestart": true,
+    "all12TablesExactAcrossStoppedAndColdLibrary": true,
+    "oldPID": "23929",
+    "newPID": "31152",
+    "originalRowsStillExactAfterExternalForegroundInterference": {
+      "stored_library_sources": {
+        "originalRows": 1,
+        "allOriginalRowsExact": true,
+        "currentRows": 1
+      },
+      "stored_publications": {
+        "originalRows": 3,
+        "allOriginalRowsExact": true,
+        "currentRows": 4
+      },
+      "stored_reading_progresses": {
+        "originalRows": 3,
+        "allOriginalRowsExact": true,
+        "currentRows": 4
+      },
+      "stored_reading_bookmarks": {
+        "originalRows": 0,
+        "allOriginalRowsExact": true,
+        "currentRows": 0
+      },
+      "stored_reading_annotations": {
+        "originalRows": 0,
+        "allOriginalRowsExact": true,
+        "currentRows": 0
+      },
+      "stored_publication_assets": {
+        "originalRows": 8,
+        "allOriginalRowsExact": true,
+        "currentRows": 11
+      },
+      "stored_book_collections": {
+        "originalRows": 2,
+        "allOriginalRowsExact": true,
+        "currentRows": 2
+      },
+      "stored_collection_publications": {
+        "originalRows": 1,
+        "allOriginalRowsExact": true,
+        "currentRows": 1
+      },
+      "stored_backup_restores": {
+        "originalRows": 0,
+        "allOriginalRowsExact": true,
+        "currentRows": 0
+      },
+      "stored_reading_sessions": {
+        "originalRows": 9,
+        "allOriginalRowsExact": true,
+        "currentRows": 11
+      },
+      "stored_reading_statistics_states": {
+        "originalRows": 0,
+        "allOriginalRowsExact": true,
+        "currentRows": 0
+      },
+      "stored_audio_tracks": {
+        "originalRows": 0,
+        "allOriginalRowsExact": true,
+        "currentRows": 0
+      }
+    }
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具传输",
+      "detail": "首次exec-out TCP GET在原5秒无响应，后续业务未执行。独立cat回显exec-out3秒0字节、shell -T19ms逐字节一致，证明原传输stdin未交付；新raw shell组通过，不追认旧组成功。"
+    },
+    {
+      "classification": "量具schema和交接期望",
+      "detail": "收到202后脚本错误索引publications而非stored_publications；只读核实面板打开时按设计暂缓导入。保留批次SHA与12表，接续停止/关闭后成功，不重传。"
+    },
+    {
+      "classification": "量具即时Activity守卫",
+      "detail": "force-stop后PID消失，但即时Activity全字符串断言失败；后只读记录未见本包Activity且PID仍消失，再接续首次新进程。未重放force-stop。"
+    },
+    {
+      "classification": "外部前台干扰",
+      "detail": "清理中打开接收面板后首次树无标签，五秒只读稳定观察仍失败；后核原生树来自另一应用，前台守卫阻止后续操作和截图。AVD身份一致，未操作或读取外来应用数据。"
+    }
+  ],
+  "cleanup": {
+    "cleanupComplete": true,
+    "all12TablesExactlyRestoredToOriginalBaseline": true,
+    "all4OriginalManagedFilesAndPreferencesExact": true,
+    "checkedFiles": 5,
+    "inboxHasNoPartialOrCommittedFiles": true,
+    "ownedTXTDeletedUsingProductionApplicationUseCase": true,
+    "nativeUIDeletionNotClaimed": true,
+    "foregroundBeforeAndAfterSameForeignPackage": true,
+    "foregroundSwitchedOrInputsInjected": false,
+    "originalSize": "Physical size: 1080x2400\n",
+    "originalDensity": "Physical density: 420\n",
+    "ownPackagePID": "31152",
+    "newBuildOrReload": false,
+    "pendingForegroundPermissionNoLongerNeeded": true,
+    "coldReceptionStoppedUIConfirmation": "未验证：原生确认阶段被外部前台占用；后续真实后台状态只读证实wifiRunning=false，不追认原生UI通过。"
+  },
+  "pendingDecisionsUnchanged": [
+    "architecture原分享文档额外授权",
+    "iOS直接多文件平台边界"
+  ],
+  "CChecklistItemsRemainUnchecked": 9,
+  "productChanges": false,
+  "documentationAssessment": "补已授权验收/backlog/roadmap及lessons；现有技能足够，无需新技能。此前粗略“非真机项已验”判断已由本轮原生缺口纠正；不创建无业务收益测试。",
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/00-inputs.json",
+      "sha256": "bb5670d0628d4081027e7a75c375c0f50c8c20bf1d49b0ff388006febfa2f36b"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/07-page-failure.json",
+      "sha256": "90b0d48b69e001c02438157b2749f997d9d9994c0d255cfb09f28b67cb70e635"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/07c-adb-stdin-preflight.json",
+      "sha256": "7914d193ab3ad6a5e82b90ed42c7ba6fd980c2d4e817ce61279a4d0f824a95e5"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/07d-qualified-page.json",
+      "sha256": "1c62f2d8d15fc50b6b2bf819f998030e95245dfd57a89d6813a401a26e99b8ec"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/08-wrong-code.json",
+      "sha256": "1ffea7abe84c908f8e82714f03f665f58ac278d058c5ed197a1f215dfb0986b2"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/11-upload-active.json",
+      "sha256": "3eed41c9e7f4ca615222f9416d7de7f870e4cea484948ebf8f15c593ef002c56"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/12-home-input.json",
+      "sha256": "2af1e60e647ef41c534d8ceb56a9d01822192f25729ebb3a58fc7e567f4928ad"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/13-launcher-confirmed.json",
+      "sha256": "8e5bcd46b872f9f1f978d66b6c256d7a26a3fda03b5f710c6b7d8f43ba291a20"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/16-home-contract.json",
+      "sha256": "4c472abb10ed3883a12be1bb84df4ebd424bc3848319e457c0dd3b76ca5bb9be"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/18-resume-contract.json",
+      "sha256": "48a4796564c09a80189424654e3b0fcd026e261867d2ac4802649c5557cd587c"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/21-old-code-rejected.json",
+      "sha256": "dc5f99d534be26bed973b863f8c7dc788095d576aa04a4ebd472d8ccaefd1f3c"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/22-upload-success.json",
+      "sha256": "cd1abbc8fb3c5e5e29db810c31178ecd14a1c64c18c8dd071121dbdc65573bc5"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/24-pending-contract.json",
+      "sha256": "7455cca673e2dd47984d423a852a6d2e2bbe57c34d4505465600292c7376d438"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/30-import-contract.json",
+      "sha256": "f40ba0a4b5b3f57b8a7bdb53304b8c26ea6907054ef0ed68df5ad2702a5c76a2"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/40a-activity-after-stop.txt",
+      "sha256": "6862f5655ff906e502eba24eb71cffcb5080397d64cdd3a460e24d662b0777e5"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/48-reading-cold-contract.json",
+      "sha256": "b48531e2b9595aa9cdbe3642d1c504216da01b8ab68d392200996d635fd143a5"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/49-managed-file-contract.json",
+      "sha256": "c5d57862aaf4175fcd15069b2d6679863e9746f03f6140aa63515078c0cf2f3a"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/45-preview-metadata.json",
+      "sha256": "bb8b3ef2e1423e59126154717156dcb871cc8c89185ac89b0241fe3d779bcdba"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/45-cold-body-preview.webp",
+      "sha256": "65b2cd301506616021c20a9426dd24e2af6e827cf002d501b9ec460909b542e8"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/55d-foreground-interference.json",
+      "sha256": "265424fab75f12999a3b4404e25ba7e1b7a3a4ce0b1d940ba951998c5e7e3504"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/tcp_helpers.py",
+      "sha256": "541cbe83b3e35d2a1b4273fa8ddcaf1fa196b71afdab0ad9f825ca097deefca7"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/interruption.py",
+      "sha256": "3153c092c9631edfd6f9c51f3f178493d8b9d1687b2c2a54ff671fb6569174e1"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/recover.py",
+      "sha256": "f5bc9ac748833827526140093416b1358d37dcb9a265089bb5a2a68ae3051707"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/finish_import.py",
+      "sha256": "b4a13511c76b3c8a0d4481b73098ec333b62f61388eb93f222067c190a68906a"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/read_cold.py",
+      "sha256": "093b54668c4e10af516f93b991d74339eab939bf72c9b37bb33776602b82f094"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/resume_cold_after_activity_guard.py",
+      "sha256": "292bba47d8f2f56db27f1620f228cf2bb76d2337f2206158feb972f35cd7c707"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/cleanup.py",
+      "sha256": "6cd2eba5dfe95e6c34aa7f5350f0ee9abe89230aa5909a6900a1d5c51c5e9161"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/cleanup_resume.py",
+      "sha256": "eeafe6419a70bc9f6af403b8303e60b5227b0a69a4d3ed1c6d27d73376af6975"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/67-background-cleanup-preflight.json",
+      "sha256": "6be5f7f48d476a31181d99ade038a6de9ca740d2d30fec3a9db74b292ab9ffa5"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/69-background-state-preflight.json",
+      "sha256": "56c4dbacdb62c4a43193eba71c774fd5f03096be0573a39c6b733f139f5f731b"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/71-background-cleanup-expression.txt",
+      "sha256": "ea79578107ac019fcb25488647f479a63a4dc9bd60ae1f922486951efb29090a"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/73-background-cleanup-result.json",
+      "sha256": "3ce5a4b90fb12be29e3bf195578a12cf77db3d0d331ff8954ae7dcbbba429087"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/74-background-cleanup-action.json",
+      "sha256": "143feef3e2e8b22373b36ec586fe4e04d6de29972bc7464230d446d071b87512"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/76-final-background-contract.json",
+      "sha256": "1b220ada315d794168d10e6262c89264a03a04191380c62bc00fa87808612fca"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/background_preflight.py",
+      "sha256": "f885e36fb161ef36964c19e223839466280ae92b1240753f9182f6efffae0692"
+    },
+    {
+      "path": "/private/tmp/fbooks-wifi-lifecycle-android-emulator-20261205/background_remove.py",
+      "sha256": "2be8b5b342f5de4e072529348b43ffa196da6185e6beb0e429080b96221dbb27"
+    }
+  ],
+  "cleanupPreviouslyPending": {
+    "complete": false,
+    "ownedTXTStillInIsolatedPackage": true,
+    "originalThreeBooksAndEveryOriginalBusinessRowExact": true,
+    "oneOwnedTXTPlusItsNewProgressAndSessionsRetained": true,
+    "sourceNeverClearedOrUninstalled": true,
+    "noForeignApplicationInputSent": true,
+    "originalResolutionNotChanged": true,
+    "coldReceptionStoppedUIConfirmation": "未验证：验证阶段前台被外部应用接管，不能以无标签树推定产品缺陷或通过。",
+    "nextAction": "等待已有异步确认：可否短暂切回Fbooks，只删除本轮自有TXT后恢复当前前台；未获答复不进行切换。"
+  },
+  "backgroundCleanupFollowup": {
+    "authorization": "既有自有夹具清理授权；无需前台切换，无需等待该切换问题回复。",
+    "readOnlyPreflight": "mounted=true;wifiRunning=false;draining=false;pending=false;readerCount=0",
+    "identityGuards": "唯一ID、精确标题/local来源/托管路径/字节SHA、原三书与全部原行",
+    "formalApplicationUseCase": "通过当前SystemFileOpenHost.ref读取libraryPublicationRemoverProvider，在现有PublicationImportCoordinator串行一次调用remove(id,deleteManagedFiles:false)，与本地书正式按钮相同。",
+    "directDatabaseWrites": false,
+    "nativeDeletionUIClaimed": false,
+    "noForegroundInputOrSwitch": true,
+    "noNewBuildOrHotReload": true,
+    "debugAttachDetached": true,
+    "original12TablesAnd4AssetsAndPreferencesExact": true,
+    "confirmationToSwitchForegroundNoLongerNeeded": true
+  }
+}

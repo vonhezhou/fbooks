@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-08",
+  "status": "user_changed_tablet_to_simulator_audible_check_later_key_event_scope_clarified_wifi_cellular_available_mansou_search_works_detail_network_error",
+  "decisions": {
+    "tablet": {
+      "userInstruction": "不用真实平板，用模拟器吧。没有那种设备。",
+      "action": "平板验收改为模拟器；保留既有手机真机证据，不再等待实体平板。"
+    },
+    "readerKeys": {
+      "question": "物理翻页器是否手机音量键，模拟器能否验证？",
+      "codeEvidence": [
+        "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt:35",
+        "lib/features/reader/presentation/reader_assistance.dart:27"
+      ],
+      "answer": "手机音量键翻页已实现，另支持PageUp/PageDown等阅读快捷键。模拟器可验证系统键事件/焦点/映射与翻页；真实蓝牙/USB设备兼容性只是未覆盖的硬件边界，不应阻塞该功能验证。",
+      "historicalSimulatorEvidence": "docs/validation/reader-key-native-focus-android-20261128.json",
+      "notPhysicalAccessoryAcceptance": true
+    },
+    "audibleListening": {
+      "userInstruction": "可以晚点测试，目前在公司，不太方便",
+      "action": "实际听到的内容、暂停/续播与跳章听辨暂后置，不作为当前阻塞，不生成提醒或自动定时。"
+    },
+    "network": {
+      "userAvailable": "Android可以切换Wi-Fi和5G",
+      "action": "可先做Wi-Fi到蜂窝再返回Wi-Fi的地址/会话失效与恢复；不需要另搭网络才能做此项。",
+      "APIsolationMeaning": "路由器使同Wi-Fi两设备不能互访；它与手机离开Wi-Fi不是同一现象。",
+      "APIsolationStatus": "独立未验边界；用户尚未决定是否后置，不自动标通过或删除原要求。"
+    },
+    "mansou": {
+      "userInstruction": "使用NUC上部署的Mansou验证",
+      "action": "沿用已有服务地址与凭据发现，不要求重新提供。仅现有copy_manga源只读请求；不访问其他源、不改配置/插件/任务。",
+      "search": {
+        "method": "GET",
+        "sourceKey": "copy_manga",
+        "keyword": "海贼王",
+        "status": 200,
+        "failureType": null,
+        "elapsedMs": 4331,
+        "bodyBytes": 4848,
+        "bodySHA256": "82d87cd155b0c88e9142ec5612cb3496bcf6fc0798fe5003f7f648609cc87666",
+        "endpointRedacted": true,
+        "noConfigPluginOrTaskWrite": true,
+        "otherSourcesNotQueried": true,
+        "singleRequest": true,
+        "comicCount": 21,
+        "candidates": [
+          {
+            "id": "haizeiwang",
+            "key": null,
+            "title": "海贼王",
+            "name": null
+          },
+          {
+            "id": "haizeiwangaisi",
+            "key": null,
+            "title": "海賊王 艾斯",
+            "name": null
+          },
+          {
+            "id": "haizeishengyan",
+            "key": null,
+            "title": "海贼王盛宴",
+            "name": null
+          },
+          {
+            "id": "hzwzlsdj",
+            "key": null,
+            "title": "海賊王資料設定集",
+            "name": null
+          },
+          {
+            "id": "hzwtla",
+            "key": null,
+            "title": "海賊王談戀愛",
+            "name": null
+          }
+        ]
+      },
+      "detail": {
+        "method": "GET",
+        "relativePath": "comics/copy_manga/haizeiwang",
+        "candidateFromActualSearch": true,
+        "title": "海贼王",
+        "status": 500,
+        "failureType": null,
+        "elapsedMs": 6309,
+        "bodyBytes": 154,
+        "bodySHA256": "3df3e02362b1eb001a9885be2d54c1757ddab322fbb859521d6cb58b829894a8",
+        "endpointRedacted": true,
+        "singleRequest": true,
+        "noWritesOrOtherCandidateRequests": true,
+        "publicError": {
+          "code": "PLUGIN_NETWORK_ERROR",
+          "requestId": "req-o4r"
+        }
+      },
+      "interpretation": "服务和普通漫画搜索可用；本次由搜索准确返回的海贼王详情为500/PLUGIN_NETWORK_ERROR。不能当作未部署Mansou或全部普通漫画不可用，亦不能把服务侧错误当Fbooks产品缺陷。"
+    }
+  },
+  "CIncompleteCountStill": 7,
+  "noProductChanges": true,
+  "noNewAppRuntimeAcceptanceClaimed": true,
+  "validation": "检查原生音量键/快捷键实现和既有模拟器键事件证据；NUC一次搜索成功及一次详情错误；仅文档修改核JSON、引用和diff，不重跑5524基线。",
+  "documentationAndSkillReview": {
+    "updated": [
+      "tasks/reader-feature-backlog.md",
+      "docs/roadmap.md",
+      "tasks/mansou-source-management.md",
+      "docs/validation/remaining-checklist-audit-20261207.json",
+      "tasks/lessons.md"
+    ],
+    "newSkillNeeded": false,
+    "reason": "无需新技能；将用户最新设备取舍作为当前验收条件，并按各专项隔离依赖。"
+  },
+  "rawEvidenceRoot": "/private/tmp/fbooks-revised-scope-20261208",
+  "rawEvidenceSHA256": {
+    "01-mansou-search-result.json": "99eb36182f1c069af5da525da3c7408a7941776350c5276c60c8d7371f930f3f",
+    "02-mansou-detail-result.json": "13504c3730da768d74a38451dec3c7f80bf7d360693ef118dad30bf7e2daa7f8"
+  },
+  "runtimeFollowup": {
+    "path": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+    "sha256": "2ad86188a20e083ce8e4c7e4330ae23055bdb6c64df088b85996e7b12715c3fd",
+    "recordedStatus": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed"
+  }
+}

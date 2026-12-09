@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-08",
+  "rawEvidenceRoot": "/private/tmp/fbooks-mansou-remote-pair-android-20261208",
+  "productCodeChangedThisRound": false,
+  "currentRoot519InputsMatchedFrozenAPK": true,
+  "APK_SHA256": "d028d44e4e36c469162559d556055e68dc857d0d144fb9b10e09d58aa2a853d3",
+  "formalMainIndependentDebugAPK": true,
+  "physicalDevice": "Android 23117RK66C / c7a3d160 / API36",
+  "newBuildNeeded": false,
+  "notEntireGoalCompletion": true,
+  "baseline": "无产品代码修改，复用既有5526测试/分析及SDK14项保护基线；本轮只补原要求真实契约，不重跑全量或创建镜像测试。",
+  "cleanup": {
+    "formalThreeBookRemoval": true,
+    "all11NonSourceTablesEmptyBeforeUninstall": true,
+    "onlyAutomaticallyCreatedLocalSourceRowBeforeUninstall": true,
+    "OPDSAndMansouSourcesFormallyRemoved": true,
+    "remoteDownloadRetainedByDocumentedBulkPolicyThenUninstallRemovedOwnAppData": true,
+    "ownPackageAbsent": true,
+    "ownFiveToolPathsAbsent": true,
+    "ownDownloadSourceDirectoryAbsent": true,
+    "originalPackageUIDSetExact": true,
+    "originalRotationAndStayOnSettingsExact": true,
+    "originalFourNetworkSettingsExact": true,
+    "activeDefaultRestored": true,
+    "originalMacCBZSHAUnchanged": true,
+    "remainingUnattributedForwardCount": 1,
+    "unattributedForwardNotRemovedWithoutOwnershipEvidence": true,
+    "originalPrivateAppDataNotReadOrByteCompared": true,
+    "XRAndOtherDevicesNotUsed": true,
+    "initialAllForwardEmptyAssertionFailedRetained": true,
+    "uninstallAndDeletionNotRepeatedAfterSuccess": true
+  },
+  "documentationAndSkillReview": "现有原生输入、SQLite快照和HTTP工具足够；经验补入tasks/lessons.md，无需创建或修改技能。",
+  "status": "passed_scoped_physical_remote_comic_cross_chapter_pair_and_complete_locator_cold_resume_with_retained_measurement_failures",
+  "scope": "原C5真机远程漫画跨章节联动；本地23页用户CBZ与CCC真实40章漫画配对。仅前两公开章，未访问付费章或点服务器下载。",
+  "sample": {
+    "remoteSourceKey": "default:ccc",
+    "comicId": "161",
+    "remoteTitle": "異人茶跡",
+    "publicChapters": [
+      "1159",
+      "1160"
+    ],
+    "pageCounts": [
+      17,
+      34
+    ],
+    "localCBZOriginalSHA256": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+    "localPages": 23
+  },
+  "nativeSearchAndConfiguration": {
+    "formalSourceSavedOnce": true,
+    "onlyCCCSelectedBeforeSearch": true,
+    "queryReadBackExact": "異人茶跡",
+    "nativeFocusedSetTextNotChineseIMEClaim": true,
+    "onlyOnlineMetadataAddedNoServerTaskCreated": true,
+    "localCBZImportedThroughRealOEMPicker": true
+  },
+  "linkedForward": {
+    "localInputCount": 1,
+    "localPageIndex": 1,
+    "remoteChapterId": "1160",
+    "remotePageIndex": 27,
+    "mapping": "1/(23-1)映射40章，第2章内round((40/22-1)*(34-1))=27。联动映射与持久化progression各用原契约，不互相混代。",
+    "actualStoryImageReviewed": true,
+    "initialSpinnerAndLaterSameSessionImageBothRetained": true
+  },
+  "linkedReverse": {
+    "inputCount": 1,
+    "localPageIndex": 0,
+    "remoteChapterId": "1159",
+    "remotePageIndex": 0,
+    "actualCoverReviewed": true
+  },
+  "independentNavigation": {
+    "localPage": 1,
+    "remoteFullProgressRowIncludingTimestampExact": true
+  },
+  "inactiveFollowerStatistics": {
+    "beforeDurationMs": 91469,
+    "afterDurationMs": 91469,
+    "beforePagesRead": 1,
+    "afterPagesRead": 1,
+    "bothExact": true
+  },
+  "nonzeroColdBaseline": "独立前进保护通过后，再正式开启一次联动建立local page1/remote1160 page27，关闭联动并退出。未重放失败输入。",
+  "coldLibrary": {
+    "oldPID": [
+      "20303"
+    ],
+    "newPID": [
+      "23586"
+    ],
+    "absentInBetween": true,
+    "sourceCopyRemovedBeforeCold": true,
+    "all12TablesExact": true,
+    "managedAssetSHAExact": true,
+    "FlutterPreferencesExact": true
+  },
+  "coldReaders": {
+    "bothCompleteProgressRowsExact": true,
+    "publicationRowsExact": true,
+    "assetRowsExact": true,
+    "expectedLocalPage": 1,
+    "expectedRemoteChapter": "1160",
+    "expectedRemotePage": 27,
+    "formalLibraryAndCompanionReopened": true,
+    "notAutomaticWorkspaceOrLinkPersistenceClaim": true
+  },
+  "coldActualStoryAndLocalPageReviewed": true,
+  "serverProtection": {
+    "existing13SourceCoreExact": true,
+    "originalComicDownloadTasksFullJSONExact": true,
+    "noNewServerDownloadTask": true,
+    "onlyReadonlyRealSourceAccess": true
+  },
+  "retainedFailures": [
+    "误用中文标签管理来源而非实际管理书源，8秒拒绝且未发输入；按实际标签接续。",
+    "初次/冷本地读者工具栏隐藏使2秒fresh labeled hierarchy失败，保留原期限；同次截图及正式中心点击显示栏后，只接续尚未发送操作。",
+    "复用NativeDump硬编码输出仍为前轮自有marker，Python WINDOW已按实际JAR校正并清理实际路径。"
+  ],
+  "limits": [
+    "不是自动恢复双书工作区或联动开关；两书从真实书卡和伴读选择器重建。",
+    "不证明人工手感、真实外设或帧性能；这些均不由Debug包/原生回执替代。",
+    "后续OPDS阶段独占确认前出现未归属的额外页变，原双书受控结果在此前已独立留证，不把后续状态倒写为原输入。"
+  ],
+  "evidenceSHA256": {
+    "01-prepared.json": "4cd267700d34b1a068f3674fb3c10b19f07f7910b6941aab577f4aac254632f7",
+    "05-installed-qualified.json": "1e90f031e10a952c1d782348b851533813918941cb4d753ae945b882acb0901d",
+    "13-only-ccc-checked-nodes.json": "bd55026fae7dc0c0122b43709f520ccbbc17167ed80b0026ed65112f8bd87a1e",
+    "26-forward-assertions.json": "d8a96044082865a31915faf7c28d7269921a78cbacfaf4aca0166b66d9ffdd33",
+    "29-linked-reverse-result.json": "d7aba29d43b6cbf6f0e820218d976fff5ac6ec8364b74198874f9d334d80c9a9",
+    "30-independent-assertions.json": "47a79d8fc95b1e6c8c62194fd5279a27c2e6430174c71ec458880584a8020c06",
+    "32-cold-assertions.json": "91770b461c1498f017418c871d6d747ace1660a4fa0d2d08aab2ec6e541c1bb3",
+    "35-cold-pair-assertions.json": "0af058d0ebad95d64b86b7cb69ccc43bd176ab3b7f9f64afe81247e92d583e15",
+    "39-mansou-server-protection.json": "75a0408678da4f5efa2243bb37b04910b2939145ade92b7d0aa1742ec59ba4d2",
+    "75-final-cleanup-result.json": "4a7d8bf3128c1d7526eb2329f6be684af5ae960154fab83613b0cd37f58ac725"
+  }
+}

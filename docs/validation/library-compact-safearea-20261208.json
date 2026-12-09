@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-08",
+  "status": "compact_sidebar_safearea_and_short_empty_library_fixed_local5524_baseline_and_followup_android_physical_validation_passed",
+  "problem": "Android横屏914dp紧凑分栏书库未先消费左侧cutout，固定64dp侧栏在内部被压缩；真实系统返回过渡显示17像素横向溢出。低高度空库另有提示Column溢出。",
+  "rawEvidenceRoot": "/private/tmp/fbooks-comic-edge-current-android-20261208",
+  "source": "lib/features/library/presentation/library_landing_page.dart",
+  "regressions": "test/app/fbooks_app_test.dart",
+  "changes": [
+    "仅600～1199逻辑宽度的分栏将完整Row放入SafeArea，以Material的页面背景填充系统区域；嵌套侧栏/Scaffold不再各自重复消费同一inset。",
+    "空库提示在Center内增加SingleChildScrollView，短窗口内容可滚动，足够空间仍居中。",
+    "新增有书与空库两条回归，保留64/216侧栏宽度、实际操作展开/收起及提示滚动可达。"
+  ],
+  "verificationPlan": {
+    "mockWidget": "仅外部仓储/provider使用已有隔离替身；真实组件在914×411及40/16/40/12系统padding下测试原控件几何、展开/收起与空库消息可达。",
+    "realContract": "原布局修复不新增外部接口验证；后续当前正式main已在Android23117RK66C实际横屏空库/展开/收起/添加及源移除后的Markdown冷恢复通过，证据见nativeFollowup，不外推真实平板/桌面宿主。",
+    "localVisual": "用正式组件/本地Arial与MaterialIcons导出并人工查看紧凑横屏收起/展开及390×844、800×844、1280×800；截图为Widget渲染，不冒充真实手机/平板/桌面宿主。",
+    "baseline": "书库模块34项通过，固定最终源码后项目analyze无问题，全量5524项通过。"
+  },
+  "redEvidence": [
+    {
+      "log": "46-sidebar-red.log",
+      "result": "原空库场景底部25px溢出，混有侧栏安全区问题，不据此单独定位侧栏。"
+    },
+    {
+      "log": "47-sidebar-green.log",
+      "result": "首次安全区候选仍失败：空库底部41px；未增加超时或跳过。"
+    },
+    {
+      "log": "48-sidebar-isolated-red.log",
+      "result": "改有书籍夹具隔离后，原侧栏left0不满足安全区40；失败保存。"
+    },
+    {
+      "log": "54-empty-red.log",
+      "result": "独立空库回归在修复前同样41px底部溢出；正式提示文本从l10n读取修正，旧失败在更早溢出守卫发生。"
+    }
+  ],
+  "passed": {
+    "targetedSidebarAfterFix": 1,
+    "directLibraryModule": 34,
+    "finalVisualExport": 1,
+    "finalVisualDimensions": [
+      [
+        914,
+        411
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        800,
+        844
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "collapsedAndExpandedVisualChecked": true,
+    "systemAreaBackgroundMatched": true,
+    "localVisualOnly": true,
+    "analysis": "No issues found",
+    "fullTestsPassed": 5524,
+    "finalSourceHashesStillExact": true,
+    "noDependencyLockChanges": true
+  },
+  "retainedExecutionLimits": [
+    "56初版截图观察到安全区默认底色，另加Material背景并以59组重新截图；两组原图均保留。",
+    "58全量运行期间仅追加Material背景，结果5524作为中间记录，不声称最终源码全量已验；60/61固定最终源码后独立执行。",
+    "当前真机边缘报告使用旧书库布局包；未重装或追认修复后真机验收。",
+    "tmp视觉测试已移出仓库，未带入最终全量；正式提交候选仅两业务回归。"
+  ],
+  "finalFrozenInputs": {
+    "lib/features/library/presentation/library_landing_page.dart": "f2ae25535d3857f8ce19078f796c1dcd7c6247dcba4978de4629db6c4658db32",
+    "test/app/fbooks_app_test.dart": "dda4d1c5085bc2929918a1a7305e194832613adf7ba966cf16da69c20cb6f7ee",
+    "pubspec.lock": "82080e0fca5abdaf115bf101513b72ab56a494b979a7501654f1e5c1c0e42879",
+    "identicalToAlreadyReviewed390And1280": true
+  },
+  "screenshots": {
+    "59-empty-landscape.png": {
+      "pixels": [
+        914,
+        411
+      ],
+      "originalBytes": 32134,
+      "jpegBytes": 45385,
+      "selected": "/private/tmp/fbooks-comic-edge-current-android-20261208/59-empty-landscape.png",
+      "SHA256": "b4eda26cd44d5630705c5660227e8e40d2be1784ef3d65801aa23f04e399ad29"
+    },
+    "59-size-800.png": {
+      "pixels": [
+        800,
+        844
+      ],
+      "originalBytes": 36514,
+      "jpegBytes": 64066,
+      "selected": "/private/tmp/fbooks-comic-edge-current-android-20261208/59-size-800.png",
+      "SHA256": "eea983436265b02f8374628f71594525d83ab1e2ca74375ed27d4a961cecb793"
+    },
+    "59-size-390.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "originalBytes": 34201,
+      "jpegBytes": 49187,
+      "selected": "/private/tmp/fbooks-comic-edge-current-android-20261208/59-size-390.png",
+      "SHA256": "dfeb7edc432c4868f82d48f4644ab7edbd60569f64d1fb9b8ddf02ea2f67f68c"
+    },
+    "59-size-1280.png": {
+      "pixels": [
+        1280,
+        800
+      ],
+      "originalBytes": 37655,
+      "jpegBytes": 41978,
+      "selected": "/private/tmp/fbooks-comic-edge-current-android-20261208/59-size-1280.png",
+      "SHA256": "5d78c65f18a34e37f57a3c112724caaf48ab095ba5eecfa517a437be8d5ab971"
+    },
+    "59-empty-expanded.png": {
+      "pixels": [
+        914,
+        411
+      ],
+      "originalBytes": 43660,
+      "jpegBytes": 54258,
+      "selected": "/private/tmp/fbooks-comic-edge-current-android-20261208/59-empty-expanded.png",
+      "SHA256": "0122202a467d408e50933c8367b809589defd924ca4efd0bb08f5ca4dcb33c71"
+    }
+  },
+  "remaining": [
+    "真实平板、物理外设、声音/无线等原清单条件保持；Android紧凑横屏修复后真机视觉范围已补，不再列待验。"
+  ],
+  "documentationAndSkillReview": {
+    "updated": [
+      "tasks/reader-feature-backlog.md",
+      "docs/roadmap.md",
+      "tasks/lessons.md",
+      "docs/validation/remaining-checklist-audit-20261207.json"
+    ],
+    "newSkillNeeded": false,
+    "reason": "已有布局/Widget/静态分析技能足够；新经验写入项目lessons。"
+  },
+  "rawEvidenceSHA256": {
+    "48-sidebar-isolated-red.log": "9462a9895f72794c79146b7b4db38d0d2f3be3563b977bfe8e2c9dc343dd61b3",
+    "49-sidebar-isolated-green.log": "afc78fcbb5e4cea0784a171c41443124ce68d84e2fd51fc6f6f32f860297d3c4",
+    "54-empty-red.log": "b065aa5e7a763fbb54195c8ac6b2ffdd8250223864e8feee0d4b4c8ded93fa46",
+    "55-app-final.log": "3d293bcc4c01d950ae00f3313499d702c03e2a8828406729109b8954123da31e",
+    "59-final-visual.log": "dad3676631619540997309f73c3ba44a24394f488dbf148695644cb4711a82d5",
+    "60-release-analyze.log": "0b1e856ce10154ba0548dbcff700bccf91d55eb9b0a5693cb8b4ed897a83e77f",
+    "61-release-full-tests.log": "002b2df75e87202828d8dd09097a02425d3f84e04146dce262d002c65c90ac9b",
+    "61-frozen-final-inputs.json": "ee7cba980cf891705d5fe1ce39bee8a5fe69c02d096ee9bae2b63bbaf26d95cf"
+  },
+  "nativeFollowup": {
+    "path": "docs/validation/reader-markdown-and-layout-android-physical-20261208.json",
+    "sha256": "c7044152f2d80fe341661d7cd1103d4bab8e9d070eb998b3bf784c7b7cd07311",
+    "recordedStatus": "scoped_android_physical_current_library_safearea_and_markdown_SAF_managed_resources_relative_chapter_cold_resume_source_independence_passed"
+  }
+}

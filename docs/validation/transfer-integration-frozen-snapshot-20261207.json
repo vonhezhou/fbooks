@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-07",
+  "status": "isolated_snapshot_55_direct_and_5515_full_passed_analysis_two_info_concurrent_current_source_not_qualified",
+  "scope": "隔离快照的传输编排、Wi-Fi监听生命周期、传输页和系统导入宿主组合回归；不作为当前移动真机或整项完成证据。",
+  "snapshot": {
+    "head": "a72697b308c4ff8b635e6b95efa6f30b8cf8b394",
+    "manifest": "/private/tmp/fbooks-current-transfer-integration-20261207/frozen-manifest.json",
+    "manifestSha256": "a54e726b0605bb64f56b39d380eb85c3042e1d223c73d8510b6c09f88d208bdf",
+    "inputs": 1361,
+    "copyBeforeAfterAndCopiedInputsEqual": true,
+    "postValidationInputsEqual": true
+  },
+  "validationPlan": {
+    "unitAndWidget": "任务状态、取消、监听结束/旧事件、空闲关闭、批次顺序与恢复、三尺寸明暗传输页、系统导入宿主。",
+    "realContract": "现有本机HTTP服务器测试覆盖协议，不重复真机或远程矩阵。",
+    "baseline": "跨模块装配及并发取消触及公共契约，运行隔离快照全量测试与静态检查。",
+    "excluded": "未执行新的手机/平板、声音听辨、远程漫画或AP隔离验收。"
+  },
+  "preservedAttempts": [
+    {
+      "result": "原共享目录49通过6失败",
+      "qualification": "期间7个输入同时变化；测试已有pageBack到BackButton修正，不能作为稳定当前回归。"
+    },
+    {
+      "result": "初次隔离55项通过",
+      "qualification": "离线依赖解析沿用不同镜像导致archive版本变化，不作为冻结依赖通过；原日志与漂移锁文件保留。"
+    }
+  ],
+  "lockedDirect": {
+    "exitCode": 0,
+    "passed": 55
+  },
+  "analysis": {
+    "exitCode": 1,
+    "issues": 2,
+    "severity": "info",
+    "locations": [
+      "lib/data/import/local_wifi_transfer.dart:41:8 prefer_initializing_formals",
+      "lib/data/import/local_wifi_transfer.dart:603:7 curly_braces_in_flow_control_structures"
+    ],
+    "classification": "并行传输开发中的快照静态问题，本轮未修改产品代码",
+    "resolution": "保留未解决项，不覆盖另一聊天正编辑文件，不称静态检查通过。"
+  },
+  "documentationAndSkillReview": "已有授权下新增本次验收证据；既有技能足够，无需新增技能。",
+  "checklistItemsCompleted": 0,
+  "fullTests": {
+    "exitCode": 0,
+    "passed": 5515,
+    "elapsedSeconds": 99
+  },
+  "recordedAtUTC": "2026-12-07T10:39:07.830368+00:00",
+  "currentSourceDelta": [
+    "lib/features/transfers/presentation/transfer_tasks_page.dart",
+    "lib/data/import/local_wifi_transfer.dart",
+    "test/features/transfers/presentation/transfer_tasks_page_test.dart"
+  ],
+  "coversCurrentSharedWorktree": false,
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-current-transfer-integration-20261207/direct.log",
+      "sha256": "2ebe2f2a820a12b0f42efd0efca926635e0528755e23bedb2c86ec3745ba90e3"
+    },
+    {
+      "path": "/private/tmp/fbooks-current-transfer-integration-20261207/frozen-pub-get.log",
+      "sha256": "a6e83a7e99d5dafee690b99ea931e1c7ce61a01d5555f395d502f87f54cef386"
+    },
+    {
+      "path": "/private/tmp/fbooks-current-transfer-integration-20261207/frozen-direct.log",
+      "sha256": "58b97ca1cb6c543f1ab7ca0df301be9da6e0eb7bec6ba3bc60d683816ef3fe94"
+    },
+    {
+      "path": "/private/tmp/fbooks-current-transfer-integration-20261207/setup-drift.lock",
+      "sha256": "a52c799e253ca430cc7fb65157b06fa4fea51d6264e335aba413372428dd8fb8"
+    },
+    {
+      "path": "/private/tmp/fbooks-current-transfer-integration-20261207/frozen-pub-get-locked.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    {
+      "path": "/private/tmp/fbooks-current-transfer-integration-20261207/locked-direct.log",
+      "sha256": "6e36930e7f592e5c801176b5d4f2baa50abc42c0008827e6e79b51e8142212b4"
+    },
+    {
+      "path": "/private/tmp/fbooks-current-transfer-integration-20261207/locked-analysis.log",
+      "sha256": "3d3bbcb1ba9749191b779791b592d8bf2277b160095ca374e0ce21ce9f2f26d3"
+    },
+    {
+      "path": "/private/tmp/fbooks-current-transfer-integration-20261207/locked-full.log",
+      "sha256": "d7fd7e04fd57f07a0ef8fc643845e4491ca94eb21d8b0cb5913b4db9519cb010"
+    }
+  ]
+}

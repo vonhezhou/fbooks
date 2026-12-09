@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-09",
+  "status": "passed_current_android_cross_column_short_tap_save_and_cold_persistence",
+  "verificationPlan": {
+    "widget": "已完成400/800宽首次可命中及稳定后四例红绿回归，本轮不重复",
+    "native": "正式导入固定PDF；显式FINGER跨栏选区、一次请求50ms保存；核引文/页码、12表冷恢复及清理",
+    "excluded": "未采集Flutter Down/Up，不把驱动耗时称实际接触时间；不宣称旧现场唯一根因或iOS本轮通过"
+  },
+  "sample": {
+    "bytes": 603123,
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+  },
+  "result": {
+    "annotationCount": 1,
+    "page": 1,
+    "range": [
+      176,
+      3651
+    ],
+    "canonicalUTF16QuoteExact": true,
+    "quoteSHA256": "945cb414d1d6a2f452dff99a7238c6ee4d3526e121c20f8525eb8e89893c4dab",
+    "savedWithoutPageTurn": true,
+    "coldTablesExact": 12,
+    "coldManagedAssetsAndPrefsExact": true,
+    "coldResumePage": 2
+  },
+  "retainedObservations": [
+    {
+      "classification": "量具误操作",
+      "detail": "保存完成后为显示工具栏误点右区1000,1900，正式翻到第2页；保存前后同页证据独立保留，冷恢复以其后稳定第2页为准。"
+    },
+    {
+      "classification": "启动守卫",
+      "detail": "冷启动瞬时前台None；未重启，后续只读确认原新PID就绪。"
+    },
+    {
+      "classification": "量具标签",
+      "detail": "冷书卡实际22%，不是PDF；旧守卫到期未发送输入，按真实标签打开。"
+    },
+    {
+      "classification": "量具字段",
+      "detail": "读取单数stored_reading_progress触发KeyError，改读实际stored_reading_progresses；未重放业务动作。"
+    },
+    {
+      "classification": "输入未出现预期控件",
+      "detail": "冷续读后中心ADB及显式FINGER点击未出现工具栏；未将其计为控件通过。批注完整持久化以冷库证据判定。"
+    }
+  ],
+  "cleanup": {
+    "formalDeletePDF": true,
+    "originalTwoBooksRetained": true,
+    "externalPDFRemoved": true,
+    "fingerJarRemoved": true,
+    "stayAwakeRestored": 0,
+    "otherPublicationsRowsAcrossAll12TablesExact": true
+  },
+  "evidence": [
+    {
+      "path": "/private/tmp/fbooks-manual-comic-audio-20261209/pdf-fast-save-annotation.json",
+      "sha256": "b6e6183cda17c776cfc594261f485f55879a8dc1f51e885c54d4671a15aad4df"
+    },
+    {
+      "path": "/private/tmp/fbooks-manual-comic-audio-20261209/pdf-before-fast-save.json",
+      "sha256": "9c5dcaa208386adbd0ee1816e3c1ae7683867a417eaf6c5d25f674cd3697075e"
+    },
+    {
+      "path": "/private/tmp/fbooks-manual-comic-audio-20261209/pdf-after-fast-save-0.json",
+      "sha256": "612f736e86d98673fc78adbe72ff86d6df7f5cd272ffb276c668501063b462ed"
+    },
+    {
+      "path": "/private/tmp/fbooks-manual-comic-audio-20261209/pdf-fast-highlight-finger-injection.json",
+      "sha256": "1c5681eb3821707adc072f1183643f9c6dc00cc49c0168f0305f9db92a42aa6e"
+    },
+    {
+      "path": "/private/tmp/fbooks-manual-comic-audio-20261209/pdf-cold-contract.json",
+      "sha256": "2e92344d0b0b45bc2484568559bb5fdcd08f4bed7116add243302799be38164a"
+    },
+    {
+      "path": "/private/tmp/fbooks-manual-comic-audio-20261209/pdf-cold-reader-snapshot.json",
+      "sha256": "9c3a7df985d717439679a7aa159ed084448d32664272bb947ed261c01eef3626"
+    },
+    {
+      "path": "/private/tmp/fbooks-manual-comic-audio-20261209/pdf-clean-contract.json",
+      "sha256": "2b928af1db522fee8d99edb56effe0554b9ecaadc8f11c50bead8dcd5484bd7c"
+    }
+  ],
+  "historicalFailuresRetained": [
+    "pdf-column-selection-android-physical-20261207.json",
+    "pdf-menu-pointer-diagnostic-android-physical-20261207.json"
+  ],
+  "documentationAssessment": "同步已有验收清单；不改架构，无需新技能。"
+}

@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed",
+  "rawEvidenceRoot": "/private/tmp/fbooks-tablet-real-comic-20261208",
+  "userScope": "用户接受平板模拟器和模拟器按键验证；声音听辨稍后，未使用任何真实手机/平板或外接翻页器。",
+  "notEntireChecklistCompletion": true,
+  "host": {
+    "serial": "emulator-5566",
+    "AndroidAPI": 36,
+    "portraitPixels": [
+      1600,
+      2560
+    ],
+    "density": 240,
+    "landscapePixels": [
+      2560,
+      1600
+    ],
+    "GPU": "SwiftShader",
+    "dedicatedAVD": "FbooksTabletComic20261208",
+    "sharedAVDsUntouched": true,
+    "noWindowOrAudio": true
+  },
+  "artifact": {
+    "unchangedProductInputs": 1362,
+    "androidHostInputs": 24,
+    "onlyFrozenProjectDifferences": [
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/build.gradle.kts"
+    ],
+    "MainActivityExact": true,
+    "APK_SHA256": "467114edbc34675b2ff3b25f39f73cbecdac4f10a3c76d9d0c24de9e26139772",
+    "rootProductInputSHA256": "8852685a39974cb2e6000c645644276fd401883a1c586eed4faccc6aa7d02557",
+    "actualMainActivitySHA256": "358b604b5c1e82f207ff160315ecaab6a9fefa9e65da99cdbab35c98e02a5dc8"
+  },
+  "sample": {
+    "fileName": "第01卷.cbz",
+    "bytes": 5954290,
+    "SHA256": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+    "images": 23,
+    "format": "WebP",
+    "allZIPCRCsVerified": true,
+    "sourceIndexEvidence": "23-source-comic-index.json",
+    "naturalRTLContentOrderNotClaimed": true
+  },
+  "plan": {
+    "mockTests": "复用阅读辅助16项Widget测试中的外部仓储/硬件替身，验证键位、编辑/面板门控及音量开关；不新增重复框架行为单测。",
+    "nativeContract": "正式main独立包，在专属Android平板模拟器使用系统文件选择器、真实系统按键和全局触摸。原包受控失败与修复包同协议对照首键；非原始40组的事后重构。",
+    "notTested": "不重复真实服务分支，不测声音、AP隔离、硬件翻页器和真机帧耗时；该模拟器结果不外推硬件。"
+  },
+  "comicRuntime": {
+    "formalSystemPickerImportAndManagedSHAExact": true,
+    "portraitPage2ToLandscapeCompleteLocatorKept": true,
+    "RTLDoublePageCurlForwardAndReverse": {
+      "forwardPageIndex": 3,
+      "reversePageIndex": 1,
+      "bothZIPFingerprintAndRevisionExact": true,
+      "dedicatedTabletGlobalCoordinates": true,
+      "userComicNaturalRTLOrderNotClaimed": true,
+      "noActualFlutterTouchDurationClaim": true
+    },
+    "dualBookRightGlobalOffsetDrag": {
+      "rightPhysicalPaneBounds": [
+        1282,
+        192,
+        2560,
+        1552
+      ],
+      "forwardGlobal": [
+        1560,
+        870,
+        2320,
+        870
+      ],
+      "reverseGlobal": [
+        2320,
+        870,
+        1560,
+        870
+      ],
+      "rightIndexes": [
+        1,
+        3,
+        1
+      ],
+      "leftUserCompleteLocatorExactAcrossBoth": true,
+      "allFourManagedAssetsExact": true,
+      "rightCompleteLocatorRestored": true,
+      "realTabletHardwareNotClaimed": true
+    },
+    "coldRecoveryAfterBothSourceCopiesRemoved": {
+      "oldPID": [
+        "13160"
+      ],
+      "newPID": [
+        "15161"
+      ],
+      "sourceCopiesRemovedBeforeCold": true,
+      "all12TablesExactAtColdLibrary": true,
+      "allManagedAssetsExact": {
+        "70aa3df3-42f1-40f6-b982-f9aa4bc9c356": "c81ea03af377f1f4d07617454a566cb87d6e4fb385b5fdf7f16d0e1468ebd294",
+        "982db833-13ba-4b35-b4f0-e6140fde0427": "ee492aa75993ea17a1311354083b9ce4e3bc4e71b2971bc18ae6e828d190ba18",
+        "f6e88ce8-73eb-4836-b9ac-05d427acf0cd": "2299baf335aa1ad731cf3aa1f30e3255905ac5f6c6e581069ef076b700c9266f",
+        "81d0cab4-d273-4ea6-91b6-df394f06d9cd": "fca313d6dc08bfc629057deba9092bcc7208f0b0187a994ea92bd654f57dbe69"
+      },
+      "FlutterPreferencesExact": true,
+      "formalUserResumeAllProgressExact": true,
+      "reportVariableShadowingFailureRetainedNoRepeatColdOrResume": true
+    },
+    "formalPairRebuiltInNewProcessAndBothCompleteLocatorsExact": true,
+    "pairLayoutAutoPersistenceNotClaimed": true,
+    "coldPairVisual": "78-pair-cold-review.jpg"
+  },
+  "firstKeyFix": {
+    "source": "android/app/src/main/kotlin/com/github/vonhezhou/fbooks/MainActivity.kt",
+    "problem": "系统文件选择器取消后，FlutterView原生焦点丢失；原实现仅在onCreate请求焦点，首个导航键用于恢复焦点，没有到达Dart且未翻页。",
+    "change": "在onWindowFocusChanged的super回调后，仅窗口获焦且currentFocus为空时请求FlutterView焦点，保留已有子视图焦点。",
+    "originalFailure": "40-page-down-*；原8秒失败保留，无原始键事件观察器，不倒推其Down/Up。",
+    "controlledOriginal": {
+      "PID": [
+        "4085"
+      ],
+      "key": "KEYCODE_PAGE_UP",
+      "observationWindowSeconds": 0.5,
+      "events": "",
+      "observerRemoved": true,
+      "observerReturnedIgnored": true,
+      "firstKeyMovedPageWithin8s": false,
+      "before": {
+        "publication_id": "fba031bb-5509-4ff2-b560-81da9cb14421",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":3,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:995449653:264398\"}",
+        "progression": 0.17391304347826086,
+        "updated_at": 1796703328
+      },
+      "after": {
+        "publication_id": "fba031bb-5509-4ff2-b560-81da9cb14421",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":3,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:995449653:264398\"}",
+        "progression": 0.17391304347826086,
+        "updated_at": 1796703328
+      },
+      "failure": "{'8s page deadline': {'第01卷': 1}}"
+    },
+    "controlledFixed": {
+      "PID": [
+        "13160"
+      ],
+      "key": "KEYCODE_PAGE_UP",
+      "observationWindowSeconds": 0.5,
+      "events": "KeyDownEvent:Page Up|KeyUpEvent:Page Up",
+      "observerRemoved": true,
+      "observerReturnedIgnored": true,
+      "firstKeyMovedPageWithin8s": true,
+      "before": {
+        "publication_id": "fba031bb-5509-4ff2-b560-81da9cb14421",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":3,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:995449653:264398\"}",
+        "progression": 0.17391304347826086,
+        "updated_at": 1796703328
+      },
+      "after": {
+        "publication_id": "fba031bb-5509-4ff2-b560-81da9cb14421",
+        "locator_type": "comic-fingerprint",
+        "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:1826442804:380194\"}",
+        "progression": 0.08695652173913043,
+        "updated_at": 1796703924
+      },
+      "failure": null
+    },
+    "matchedObservationProtocol": "返回ignored的earlyKeyEventHandler；按键后保留0.5秒观察，再移除；8秒内核完整持久locator；未调用业务回调或写库。",
+    "focusedControl": "58-key-repro-result.json，Down/Up到达；0.5秒即时旧页保留，59-late-key-position无新输入核页3。"
+  },
+  "volumeKeys": {
+    "PID": [
+      "13160"
+    ],
+    "nativeVolumeKeysOnEmulator": true,
+    "enabledAndDisabledThroughFormalPanel": true,
+    "forward": {
+      "publication_id": "fba031bb-5509-4ff2-b560-81da9cb14421",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":3,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:995449653:264398\"}",
+      "progression": 0.17391304347826086,
+      "updated_at": 1796703994
+    },
+    "reverse": {
+      "publication_id": "fba031bb-5509-4ff2-b560-81da9cb14421",
+      "locator_type": "comic-fingerprint",
+      "locator_value": "{\"page\":1,\"chapter\":null,\"revision\":\"8efb3790ac53bd4a15f909e0ee8e64357c0908a2ded1bb095ef3d8c971754dc7\",\"fingerprint\":\"zip-crc32-v1:1826442804:380194\"}",
+      "progression": 0.08695652173913043,
+      "updated_at": 1796703997
+    },
+    "disabledKeyAllProgressExact": true,
+    "otherBookUnchanged": true,
+    "noPhysicalAccessoryClaim": true,
+    "noAudibleListeningClaim": true
+  },
+  "editing": {
+    "sameLayoutReturn": {
+      "PID": [
+        "16906"
+      ],
+      "samePortraitLayout": true,
+      "existingInputFocusAndTextRetainedAcrossWindowReturn": true,
+      "nativeTypingAfterReturn": "Pair Physical",
+      "outsideReaderPageDownAll12TablesExact": true,
+      "rotationCaseOriginalAndFixedBothUnfocusedSee81": true
+    },
+    "rotationCase": "79组保持焦点断言失败；81组原APK相同场景也失焦，文字Pair均保留。两组FlutterView实测2560×1600变1600×2560。属于原包亦有的布局切换现象，不称已修复，也不归为本次修复回归。",
+    "comparison": "81-edit-comparison.json"
+  },
+  "checks": {
+    "analysis": "No issues found",
+    "analysisLog": "69-analyze.log",
+    "directReaderAssistanceTests": 16,
+    "directTestsLog": "69-reader-assistance-tests.log",
+    "fullTests": 5524,
+    "fullTestsLog": "72-full-tests.log",
+    "fixedAPKBuild": "67-build-focus-fix.log",
+    "gitDiffCheck": true
+  },
+  "preservedFailures": [
+    {
+      "kind": "product_original_fixed_here",
+      "evidence": "40-page-down-*、63-controlled-first-key-result.json",
+      "detail": "首个导航键丢失；本轮最小原生焦点修复已对照验证。"
+    },
+    {
+      "kind": "existing_behavior",
+      "evidence": "79-returned-field-nodes.json、81-edit-comparison.json",
+      "detail": "后台返回伴横竖布局切换时搜索失焦；原/修复包同结果，不新增支持承诺。"
+    },
+    {
+      "kind": "environment",
+      "evidence": "64-build-focus-fix.log",
+      "detail": "默认Flutter工件镜像缺固定引擎；保持版本改此前官方中国镜像后构建通过。Context7文档查询fetch failed，未依其作API结论。"
+    },
+    {
+      "kind": "fixture_or_measurement",
+      "evidence": "20-picker-qualification.json",
+      "detail": "ADB源在Downloads提供方不可见，MediaStore pending=1；update退出0却仍为1，不称发布成功。相同正式选择器从内部存储完成实际导入，不作CBZ MIME根因结论。"
+    },
+    {
+      "kind": "measurement",
+      "evidence": "57-key-repro-result.json",
+      "detail": "首组观察器在adb返回后即移除，窗口不足；不用于事件完整缺失结论，另设63组与58相同0.5秒协议。"
+    },
+    {
+      "kind": "measurement",
+      "evidence": "60-current-dump.txt、65-before-update-controls-dump.txt",
+      "detail": "隐藏漫画Canvas的无具名原生树使旧具名量具失败；新peek按partial树识别画布，仅预期具名页面用具名就绪。"
+    },
+    {
+      "kind": "measurement",
+      "evidence": "63-storage-root-ready-1-nodes.json",
+      "detail": "选择器根面包屑disabled，点击前守卫拒绝，未发送点击；从实际父目录逐级返回。"
+    },
+    {
+      "kind": "measurement",
+      "evidence": "77-cold-result.json",
+      "detail": "报告变量d被原生树覆盖；冷恢复和续读已成功，只读复用原归档修正报告，不重复冷恢复。"
+    },
+    {
+      "kind": "cleanup_guard",
+      "evidence": "84-cleanup-result.json",
+      "detail": "删书卸包已成功，转发检查发现3条本轮attach遗留；仅接续该专属模拟器转发清理，不重复删除。"
+    },
+    {
+      "kind": "measurement",
+      "evidence": "51至55、43至46、61至64",
+      "detail": "选择器一次返回退出假设、后台activity top必须包含目标、错误host debug-url和UTF-8/临时脚本失败保留；按同场景实际状态接续，无重载，不以重放已生效动作转绿。"
+    }
+  ],
+  "images": {
+    "originalsRetained": true,
+    "coldPairOriginalPixels": [
+      2560,
+      1600
+    ],
+    "coldPairOriginalBytes": 1658951,
+    "reviewPixels": [
+      1280,
+      800
+    ],
+    "reviewJPEGBytes": 153086,
+    "visuallyReviewed": true,
+    "earlierQualification": "28-upload-qualification.json"
+  },
+  "cleanup": {
+    "twoOwnedBooksFormallyDeleted": true,
+    "managedAssetsEmpty": true,
+    "tableCounts": {
+      "stored_audio_tracks": 0,
+      "stored_backup_restores": 0,
+      "stored_book_collections": 1,
+      "stored_collection_publications": 0,
+      "stored_library_sources": 1,
+      "stored_publication_assets": 0,
+      "stored_publications": 0,
+      "stored_reading_annotations": 0,
+      "stored_reading_bookmarks": 0,
+      "stored_reading_progresses": 0,
+      "stored_reading_sessions": 0,
+      "stored_reading_statistics_states": 0
+    },
+    "emptyFinishedSystemDefinitionAllowed": true,
+    "userOriginalSHA256Unchanged": true,
+    "deviceSourceToolsAndPackageRemoved": true,
+    "remainingOwnAttachForwardsRemoved": [
+      [
+        "emulator-5566",
+        "tcp:52324",
+        "tcp:52042"
+      ],
+      [
+        "emulator-5566",
+        "tcp:52960",
+        "tcp:36583"
+      ],
+      [
+        "emulator-5566",
+        "tcp:57320",
+        "tcp:37499"
+      ]
+    ],
+    "ownEmulatorHasNoRemainingForwards": true,
+    "firstUnexpectedOwnForwardGuardFailureRetained": true,
+    "noDeleteOrUninstallRepeated": true,
+    "physicalDevicesUntouched": true,
+    "emulatorShutdownPending": false,
+    "emulatorProcessTerminalExitCode": 0,
+    "serialAbsentAfterShutdown": true
+  },
+  "notVerified": [
+    "社区Mansou详情/取章恢复与跨章联动；本地真实漫画不是远程接口证据。",
+    "声音听辨按用户要求稍后。",
+    "真实蓝牙/USB配件兼容性。",
+    "真实平板硬件、帧P95、人工手感和长期热负载；平板验收依用户决定使用模拟器。",
+    "AP隔离与Wi-Fi↔5G切换未在本轮执行。"
+  ],
+  "documentationAndSkillReview": {
+    "updated": [
+      "docs/architecture.md",
+      "docs/roadmap.md",
+      "tasks/reader-feature-backlog.md",
+      "docs/validation/remaining-checklist-audit-20261207.json",
+      "tasks/lessons.md"
+    ],
+    "newSkillNeeded": false,
+    "reason": "现有原生输入、快照与模拟器流程足够；将窗口返回焦点与原生事件观察边界纳入已有说明和经验。"
+  }
+}

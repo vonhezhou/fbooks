@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-08",
+  "status": "existing_ordinary_comic_task_identified_current_catalog_and_known_episode_pages_both_500_not_readable",
+  "rawEvidenceRoot": "/private/tmp/fbooks-mansou-existing-genlock-chapter-20261208",
+  "notEntireChecklistCompletion": true,
+  "verificationPlan": {
+    "mock": "未修改产品或客户端逻辑，复用既有客户端单测，不重复业务分支。",
+    "realContract": "复用本轮已完成的只读契约：已知历史任务章节页与该书当前详情/目录各一次，前后元数据与任务保护；不重复请求失败接口。",
+    "notVerified": [
+      "实际章节图像及在线阅读",
+      "跨章和远程双书联动",
+      "其他来源当前可用性"
+    ]
+  },
+  "sample": {
+    "title": "gen:LOCK",
+    "sourceKey": "copy_manga",
+    "comicId": "genlock",
+    "knownCompletedTaskExists": true,
+    "taskIdentityMatchesEarlierSnapshot": true,
+    "actualEpisodeIdNotDefaultPlaceholder": true,
+    "episodeIdentitySHA256": "e2d69c29d8e7d1e1ee591572fa4fb4825741fbaa7ce92848b3b69e5f4ae35462",
+    "localCBZCoverWorkMatches": true,
+    "historicalCompletedDoesNotProveCurrentReadable": true
+  },
+  "knownEpisodePages": {
+    "title": "gen:LOCK",
+    "sourceKey": "copy_manga",
+    "comicId": "genlock",
+    "candidateFoundInExistingCompletedTask": true,
+    "currentTaskIdentityMatchesEarlierPreservedTask": true,
+    "episodeIdentitySHA256": "e2d69c29d8e7d1e1ee591572fa4fb4825741fbaa7ce92848b3b69e5f4ae35462",
+    "pageRequest": {
+      "stage": "03-existing-exact-episode-pages",
+      "method": "GET",
+      "status": 500,
+      "failureType": null,
+      "elapsedMs": 5007,
+      "bytes": 144,
+      "SHA256": "722f58c6609c84b3b2cf1cc2c655ff7cd675666f10d2cd84f9389a8cc95dc24a",
+      "endpointAndEpisodeNotPrinted": true
+    },
+    "pageRequestFirstKnownIdentityAttempt": true,
+    "noDetailSearchImageOrWriteRequests": true,
+    "publicError": {
+      "code": "PLUGIN_SOURCE_ERROR",
+      "requestId": "req-okf"
+    },
+    "allComicSourceCoreExact": true,
+    "allExistingComicTasksFullJSONExact": true,
+    "comicSourceCount": 3,
+    "existingComicTaskCount": 1,
+    "onlyFiveReadGETs": true
+  },
+  "currentCatalog": {
+    "title": "gen:LOCK",
+    "comicId": "genlock",
+    "exactExistingTaskBookNotNewSearchCandidate": true,
+    "firstCurrentCatalogAttemptForThisBook": true,
+    "purpose": "校验下载历史章节身份与当前目录是否一致；不把历史ID页请求失败直接当作当前目录失败。",
+    "request": {
+      "stage": "07-first-genlock-current-catalog",
+      "method": "GET",
+      "status": 500,
+      "failureType": null,
+      "elapsedMs": 3801,
+      "bytes": 144,
+      "SHA256": "eb0ff1ba9595c819ea82ef2b05c882961b1b792bee14168559320ccf3288c5ac",
+      "endpointRedacted": true
+    },
+    "publicError": {
+      "code": "PLUGIN_SOURCE_ERROR",
+      "requestId": "req-okt"
+    },
+    "allComicSourceCoreExact": true,
+    "allExistingComicTasksFullJSONExact": true,
+    "noSearchImageTaskSourceOrPluginWrite": true
+  },
+  "requestEvents": [
+    {
+      "stage": "01-before-metadata",
+      "method": "GET",
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 9,
+      "bytes": 2853,
+      "SHA256": "b3233dfa70ead558b8249cacf2e735488b88125aa43c217ebf9c68e043f5fc0e",
+      "endpointAndEpisodeNotPrinted": true
+    },
+    {
+      "stage": "02-before-downloads",
+      "method": "GET",
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 2,
+      "bytes": 991,
+      "SHA256": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc",
+      "endpointAndEpisodeNotPrinted": true
+    },
+    {
+      "stage": "03-existing-exact-episode-pages",
+      "method": "GET",
+      "status": 500,
+      "failureType": null,
+      "elapsedMs": 5007,
+      "bytes": 144,
+      "SHA256": "722f58c6609c84b3b2cf1cc2c655ff7cd675666f10d2cd84f9389a8cc95dc24a",
+      "endpointAndEpisodeNotPrinted": true
+    },
+    {
+      "stage": "04-after-metadata",
+      "method": "GET",
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 4,
+      "bytes": 3283,
+      "SHA256": "5947a4be6fdc47007c96be03d22c04f1039459b16a3066450be0f95882dcb2e2",
+      "endpointAndEpisodeNotPrinted": true
+    },
+    {
+      "stage": "05-after-downloads",
+      "method": "GET",
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 3,
+      "bytes": 991,
+      "SHA256": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc",
+      "endpointAndEpisodeNotPrinted": true
+    },
+    {
+      "stage": "07-first-genlock-current-catalog",
+      "method": "GET",
+      "status": 500,
+      "failureType": null,
+      "elapsedMs": 3801,
+      "bytes": 144,
+      "SHA256": "eb0ff1ba9595c819ea82ef2b05c882961b1b792bee14168559320ccf3288c5ac",
+      "endpointRedacted": true
+    },
+    {
+      "stage": "08-catalog-after-metadata",
+      "method": "GET",
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 6,
+      "bytes": 3281,
+      "SHA256": "ad2b7a5f0f28ec5404aa55ddd83a94ae2308deb5e639c209a844aabf60e8122b",
+      "endpointRedacted": true
+    },
+    {
+      "stage": "09-catalog-after-downloads",
+      "method": "GET",
+      "status": 200,
+      "failureType": null,
+      "elapsedMs": 3,
+      "bytes": 991,
+      "SHA256": "ceb3604e1dc12d15da89cd3793451d87e008b78eccdde65d203a2c98752209bc",
+      "endpointRedacted": true
+    }
+  ],
+  "readOnlyGETCount": 8,
+  "searchImageAndWriteRequestCount": 0,
+  "protection": {
+    "allThreeComicSourceCoresExact": true,
+    "oneExistingComicTaskFullJSONExact": true,
+    "sourcePluginTaskConfigurationUnchanged": true,
+    "privateEndpointCredentialsAndEpisodeNotCopied": true
+  },
+  "failure": {
+    "classification": "外部接口失败；不是本轮产品修改引入，具体服务端/源执行根因未定。",
+    "publicCode": "PLUGIN_SOURCE_ERROR",
+    "attemptedDiagnosis": "以既有完成任务精确ID区分历史章节页与当前目录，两个接口各首次只读请求，前后元数据200及完整任务保持。",
+    "unresolvedImpact": "此作品当前详情/目录与取页不可用，不能完成远程章节阅读/跨章联动；不泛化其他源不可用。"
+  },
+  "measurementPreparation": {
+    "rejectedBeforeAnyNetworkRequest": true,
+    "classification": "temporary measurement script syntax",
+    "correctedAndCompiledBeforeFirstCatalogRequest": true
+  },
+  "noNewServiceRequestsDuringReporting": true,
+  "evidence": [
+    {
+      "path": "06-existing-episode-result.json",
+      "sha256": "6924e46528fca41f358d7e65e5bb507e1168a23409be65913696e933e5b4af76"
+    },
+    {
+      "path": "10-current-catalog-result.json",
+      "sha256": "14048ee75c3fea2c6ec22fffb436decb37a9c2dcfaaae90f4337bfdf7b848d5f"
+    },
+    {
+      "path": "01-request-events.json",
+      "sha256": "c00e8d281a4e36f882979ba838c6d8b178aa4e95666369f3eae19b5897981afe"
+    },
+    {
+      "path": "07-catalog-events.json",
+      "sha256": "6f7cfdd7bb6fd5e7a781b359f051391c0fd40bb8b9fc299cfc77b436c77dc483"
+    },
+    {
+      "path": "07-catalog-syntax-qualification.json",
+      "sha256": "48d2f3824a3cb24bae39418075217eaf1ed62fbf9271ec805bd5c7816feb09c5"
+    },
+    {
+      "path": "check-current-catalog-rejected.py",
+      "sha256": "bf3635eaa285d358f4c9893bf26c9b41e44a42459f6d1e56e772b3a2d18cf7c7"
+    }
+  ],
+  "documentationAndSkillReview": "同步现有样本及具体接口阻塞，纠正缺样本表述；复用现有流程，无需新技能。"
+}

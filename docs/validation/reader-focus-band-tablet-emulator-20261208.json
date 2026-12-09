@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-08",
+  "status": "scoped_tablet_native_focus_band_position_height_visual_mask_cold_resume_and_disable_passed",
+  "scope": "用户接受的专属Android平板模拟器、当前正式main独立Debug及原创TXT。补已有报告没有明确记录的focus=true实际遮罩、一次位置/高度拖动及源移除后冷恢复；无真机、声音或远程服务操作。",
+  "notEntireChecklistCompletion": true,
+  "rawEvidenceRoot": "/private/tmp/fbooks-focus-band-tablet-20261208",
+  "artifact": {
+    "APK_SHA256": "467114edbc34675b2ff3b25f39f73cbecdac4f10a3c76d9d0c24de9e26139772",
+    "formalMain": true,
+    "providerOverrides": false,
+    "current1362RootInputsAndMainActivityAlreadyQualified": true,
+    "reference": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+    "noProductCodeOrDependencyChangesThisTurn": true
+  },
+  "host": {
+    "AVD": "FbooksTabletComic20261208",
+    "serial": "emulator-5566",
+    "API": 36,
+    "physicalPixels": [
+      1600,
+      2560
+    ],
+    "density": 240,
+    "softwareGPU": "SwiftShader",
+    "previousDedicatedProcessTerminalVerifiedBeforeReuse": true,
+    "sharedAVDsNotTouched": true
+  },
+  "plan": {
+    "logic": "复用已通过的阅读辅助16项测试和390/800/1280焦点带布局用例；没有产品修改，不新增重复框架测试、不重复5524完整基线。",
+    "native": "正式文件选择器导入原创TXT、原生开关及两次真实滑柄拖动，比较偏好/完整locator/托管SHA；移除源副本后旧进程终止及正式新PID续读，核实际画面和关闭恢复。",
+    "notVerified": "不扩所有格式/平台/设备乘积，不外推真机手感、硬件性能、所有无障碍或真实外设兼容性。"
+  },
+  "fixture": {
+    "name": "Focus Band Tablet 1208.txt",
+    "origin": "既有原创Text Sliders Physical 1208.txt只读副本，重新命名用于独立验收",
+    "SHA256": "d3b1912e71737c5a91e8182acb01e17464dd45cb16b2ee1718eca10205995936",
+    "formalSystemPickerUsed": true,
+    "onlyOneOwnedPublicationImported": true
+  },
+  "adjustment": {
+    "PID": [
+      "3362"
+    ],
+    "initial": {
+      "version": 1,
+      "speed": 30.0,
+      "ruler": false,
+      "focus": true,
+      "volumeKeys": false,
+      "position": 0.45,
+      "bandHeight": 120.0,
+      "shortcuts": {}
+    },
+    "positionAdjusted": {
+      "version": 1,
+      "speed": 30.0,
+      "ruler": false,
+      "focus": true,
+      "volumeKeys": false,
+      "position": 0.52311435523114,
+      "bandHeight": 120.0,
+      "shortcuts": {}
+    },
+    "final": {
+      "version": 1,
+      "speed": 30.0,
+      "ruler": false,
+      "focus": true,
+      "volumeKeys": false,
+      "position": 0.52311435523114,
+      "bandHeight": 146.5936739659379,
+      "shortcuts": {}
+    },
+    "nativeDragOncePerField": true,
+    "completeLocatorAndProgressionUnchanged": true,
+    "managedAssetsExact": true,
+    "rulerAndVolumeKeysRemainFalse": true,
+    "snapshotStages": [
+      "12-enabled-0",
+      "12-position-saved-0",
+      "12-height-saved-0"
+    ]
+  },
+  "cold": {
+    "oldPID": [
+      "3362"
+    ],
+    "newPID": [
+      "6320"
+    ],
+    "sourceCopyRemovedBeforeCold": true,
+    "all12TablesExactAtColdLibrary": true,
+    "managedAssetsAndPreferencesSHAExact": true,
+    "focusPositionHeightFullPreferenceExact": true,
+    "completeLocatorAndProgressionExactAfterFormalResume": true,
+    "sameControlsVisibleForImageComparison": true
+  },
+  "maskMeasurement": {
+    "off": {
+      "pixels": [
+        1600,
+        2560
+      ],
+      "PNGColorType": 6,
+      "encodedRGB": {
+        "above": [
+          255,
+          255,
+          255
+        ],
+        "bandCenter": [
+          255,
+          255,
+          255
+        ],
+        "below": [
+          255,
+          255,
+          255
+        ]
+      },
+      "points": {
+        "above": [
+          1550,
+          500
+        ],
+        "bandCenter": [
+          1550,
+          1321
+        ],
+        "below": [
+          1550,
+          2000
+        ]
+      },
+      "PNGCRCAllValid": true
+    },
+    "hot": {
+      "pixels": [
+        1600,
+        2560
+      ],
+      "PNGColorType": 6,
+      "encodedRGB": {
+        "above": [
+          148,
+          148,
+          148
+        ],
+        "bandCenter": [
+          255,
+          255,
+          255
+        ],
+        "below": [
+          148,
+          148,
+          148
+        ]
+      },
+      "points": {
+        "above": [
+          1550,
+          500
+        ],
+        "bandCenter": [
+          1550,
+          1321
+        ],
+        "below": [
+          1550,
+          2000
+        ]
+      },
+      "PNGCRCAllValid": true
+    },
+    "cold": {
+      "pixels": [
+        1600,
+        2560
+      ],
+      "PNGColorType": 6,
+      "encodedRGB": {
+        "above": [
+          148,
+          148,
+          148
+        ],
+        "bandCenter": [
+          255,
+          255,
+          255
+        ],
+        "below": [
+          148,
+          148,
+          148
+        ]
+      },
+      "points": {
+        "above": [
+          1550,
+          500
+        ],
+        "bandCenter": [
+          1550,
+          1321
+        ],
+        "below": [
+          1550,
+          2000
+        ]
+      },
+      "PNGCRCAllValid": true
+    },
+    "expectedBlackAlpha": 0.42,
+    "samplePointsPhysical": {
+      "above": [
+        1550,
+        500
+      ],
+      "bandCenter": [
+        1550,
+        1321
+      ],
+      "below": [
+        1550,
+        2000
+      ]
+    },
+    "bodyBoundsBasedOnActualToolbarAndFooter": [
+      0,
+      132,
+      1600,
+      2404
+    ],
+    "centerFromActualPreference": 1320.51581508515,
+    "hotAndColdSamplesEqual": true,
+    "outsideDimmedAndBandUnchanged": true,
+    "notFullImagePixelEquality": true
+  },
+  "disable": {
+    "focusFalseSaved": true,
+    "nativeSwitchWasTrueBeforeDisable": true,
+    "blankBodyPixelsRestoreExactDefaultAtAllThreeSamples": true,
+    "otherGuideValuesRetainedUntilOwnPackageDisposal": true,
+    "notFullImageEquality": true
+  },
+  "cleanup": {
+    "focusFormallyDisabled": true,
+    "singleOwnedPublicationFormallyDeleted": true,
+    "elevenNonSourceTablesEmpty": true,
+    "defaultLocalSourceRetainedUntilUninstall": true,
+    "managedFilesEmpty": true,
+    "sourceCopyAbsent": true,
+    "ownPackageToolsAbsent": true,
+    "ownGuidePreferencesDisposedWithOwnPackage": true,
+    "noOwnForwarding": true,
+    "physicalDevicesUntouched": true,
+    "emulatorShutdownPending": false,
+    "emulatorProcessTerminalExitCode": 0
+  },
+  "visual": {
+    "defaultBodyActuallyViewed": true,
+    "hotFocusActuallyViewed": true,
+    "coldFocusActuallyViewed": true,
+    "originalsRetained": true,
+    "images": [
+      {
+        "file": "10-current-review.jpg",
+        "originalBytes": 446367,
+        "reviewJPEGBytes": 207875
+      },
+      {
+        "file": "12-focus-hot-review.jpg",
+        "originalBytes": 448591,
+        "reviewJPEGBytes": 184649
+      },
+      {
+        "file": "13-focus-cold-review.jpg",
+        "originalBytes": 447693,
+        "reviewJPEGBytes": 184594
+      }
+    ],
+    "originalPixels": [
+      1600,
+      2560
+    ],
+    "reviewPixels": [
+      800,
+      1280
+    ],
+    "threeBlankSamplesNotFullImageEquality": true
+  },
+  "preservedFailures": [
+    {
+      "class": "measurement",
+      "evidence": "08-reader-toolbar-*",
+      "detail": "正式开书时工具栏隐藏，预设工具栏可见守卫超时；同次树证正文已打开，只发送一次正文点击显示栏，不重复打开。"
+    },
+    {
+      "class": "measurement_timing",
+      "evidence": "09-toolbar-nodes.json、10-current-after-touch-nodes.json",
+      "detail": "显示栏点击后的即时树仍仅合并正文；无新输入后控件出现，保存同PID实际OS图与后续树，不归因持续语义故障。"
+    }
+  ],
+  "baseline": {
+    "analysis": "No issues found in unchanged current5524 baseline",
+    "fullTests": 5524,
+    "readerAssistanceTests": 16,
+    "notRerunForUnchangedProduct": true,
+    "gitDiffCheck": true
+  },
+  "limits": [
+    "仅单原创TXT与本Android平板模拟器的共享焦点带集成，不称iOS专属焦点带逐图通过。",
+    "旧PDF快速保存和即时窗口缩放计时按钮的原失败不由本组解决；见逐要求审计。"
+  ],
+  "documentationAndSkillReview": {
+    "updated": [
+      "tasks/reader-feature-backlog.md",
+      "docs/roadmap.md",
+      "docs/validation/remaining-checklist-audit-20261207.json"
+    ],
+    "newSkillNeeded": false,
+    "reason": "现有原生输入、源独立冷恢复和图片取样已足够；没有新的实现模式需要技能化。"
+  }
+}

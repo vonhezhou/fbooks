@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-09",
+  "status": "pdf_menu_rebuild_cancels_first_short_tap_reproduced_and_fixed_widget_timer_resize_not_reproduced",
+  "userDirective": "自主继续定位两条技术问题，无需人工参与；未接受将旧异常受控关闭。",
+  "verificationPlan": {
+    "widget": "仅PDF引擎/文件与仓储等外部边界替身，真实pdfrx文字选择、正式菜单、触摸手势和批注保存；宽400/800、首次可命中/稳定后共4例。计时使用正式ReaderToolbar与真实缩放首帧。",
+    "realContract": "本轮无新原生安装或真机动作；未改变外部接口，无需重复既有服务契约。",
+    "baseline": "相关60项通过；项目静态检查及全量基线结果在下方记录。",
+    "notVerified": "修复包在Android/iOS原生触摸与读屏中未验收；Widget证据不能证明旧真机场景的唯一根因或撤销旧失败。"
+  },
+  "pdf": {
+    "reproduction": "800宽、长按saved、菜单首次可命中后DOWN，50ms后UP：旧实现按钮元素被替换，原始诊断0条批注；相同坐标稳定后保存成功。",
+    "cause": "AdaptiveTextSelectionToolbar.buttonItems每次build创建新按钮，TextSelectionToolbar溢出State在didUpdateWidget发现children不同而_reset，替换内部布局子树，丢失活动点击。",
+    "rejectedHypothesis": "只给顶层Align稳定key仍失败，已移除该无效改动。",
+    "fix": "局部State缓存内容相同的自适应按钮，类型/标签/可用性或依赖变化时重建；操作读取widget中的最新回调，保持顶层Align与原菜单锚点分支。",
+    "beforeFixFinalRegression": "同一最终800/首次可命中回归在旧实现失败：DOWN到UP之间元素不再相同；自动恢复修复源码。",
+    "afterFix": "400/800宽，首次实际可命中/稳定后四例均保持按钮元素并保存唯一saved，[2,7) PdfPageLocator，页码保持1。",
+    "historicalEvidencePreserved": [
+      "docs/validation/pdf-column-selection-android-physical-20261207.json",
+      "docs/validation/pdf-menu-pointer-diagnostic-android-physical-20261207.json"
+    ],
+    "currentAndroidNative": "docs/validation/pdf-short-highlight-cold-android-physical-20261209.json"
+  },
+  "timer": {
+    "fixture": "DPR1.5，1920×1200→1280×1200；正式ReaderToolbar从完整到compact，仅pump缩放首帧。",
+    "result": "首次50ms触摸打开统计Dialog；同StatisticsState/会话ID保持，未复现。",
+    "productChanged": false,
+    "historicalCause": "未定；旧原始目录不再存在，既有报告保留；正常_show不等待统计加载，现有证据不足以加产品兜底。"
+  },
+  "retainedFailures": [
+    {
+      "classification": "环境",
+      "detail": "沙箱Flutter遥测日志写入拒绝，正常工具权限后执行；Context7 fetch failed，改读固定版本本机源码。"
+    },
+    {
+      "classification": "测试前置",
+      "detail": "窄屏Highlight位于More溢出区；首次展开动画中的Text可存在但不在可命中裁剪区。改按真实More入口，等待首次hitTestable而非延长超时或重发保存。"
+    },
+    {
+      "classification": "本次实现",
+      "detail": "新辅助组件初稿可空onPressed调用导致编译失败，已按可空契约修正。"
+    },
+    {
+      "classification": "本次测试夹具",
+      "detail": "analyze overridden_fields；改为getter返回私有选区页列表。"
+    },
+    {
+      "classification": "产品缺陷",
+      "detail": "PDF菜单首帧控件重建取消点击，已先红后绿；旧真机异常仍保留，未宣称原生验收通过。"
+    }
+  ],
+  "checks": {
+    "relatedTestsPassed": 60,
+    "analysis": "No issues found",
+    "fullTests": {
+      "passed": 5531,
+      "log": "/private/tmp/fbooks-input-regression-all-20261209.log",
+      "exitCode": 0
+    },
+    "diffCheck": "passed",
+    "sourceSHA256": {
+      "lib/features/reader/presentation/pdf_reader_page.dart": "516ec501b2b9b3c52e3fe529cb206d856aafa7bf045d74f4e084902206a1dda3",
+      "test/features/reader/presentation/pdf_reader_page_test.dart": "b69b55d09ce49979bc5d80ebdb5602fb55d7a85996ea2ced4ac5fd5b00f36330",
+      "test/features/reader/presentation/reader_statistics_test.dart": "6377d4d1de5435bbfe71452bd301be4324cacde2205b29ffe123e357d3c84e87"
+    },
+    "fullSuiteTimingQualification": "运行期间仅将新增测试夹具覆盖pages字段改为等价getter以满足lint；随后单独重跑最终夹具相关60项，产品源码全程保持。"
+  },
+  "documentationAssessment": "同步清单与本诊断记录；未改变架构或外部契约，无需新技能或架构文档改动。",
+  "completionBoundary": "PDF组件修复及当前Android跨栏短按保存/冷恢复已完成；计时当前模拟器验收继续，旧根因未定。",
+  "logs": {
+    "beforeFix": "/private/tmp/fbooks-pdf-short-tap-before-fix-20261209.log",
+    "fullSuite": "/private/tmp/fbooks-input-regression-all-20261209.log"
+  }
+}

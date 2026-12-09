@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "status": "local_sdk_package_URI_boundary_and_host_path_decode_guard_passed",
+  "scope": "仅tool/flutter_sdk.py与工具回归；无Dart产品变化，不重复5526基线。",
+  "changes": [
+    "使用宿主url2pathname处理file URI，保留Windows盘符与编码路径语义",
+    "比较本地路径前拒绝远程scheme或authority，不能把相同path的远程根误认本地SDK",
+    "旧SDK路径仍拒绝，并接受含中文和空格的实际独立SDK根"
+  ],
+  "red": {
+    "newRemoteURICaseFailedBeforeGuard": true,
+    "path": "/private/tmp/fbooks-sdk-uri-boundary-red-20261208.log",
+    "SHA256": "41db42c8a91d759b029b39052dda94757d1f615570d6398c4019ba6041600f96"
+  },
+  "green": {
+    "passed": 14,
+    "path": "/private/tmp/fbooks-sdk-uri-boundary-green-20261208.log",
+    "SHA256": "88938a4e6dacae447005887560cdc1b05b801080fbba3f2f9f3b92c87e74d7b0"
+  },
+  "realWindowsRuntime": "既有延期，未验证；本机Python保护回归不声称Windows构建通过。",
+  "runtimeGuardCurrentSDKPasses": true,
+  "toolSHA256": "19c982f32e3b52e44ae606babbc6bd6107eef7ee8b0559ffca0357043a9a8376",
+  "testSHA256": "c88146cd27cc26a91cb156335782c2ea43b12bc24a5768abd775d71b20dd8fff",
+  "noSharedSDKOrDependencyChange": true
+}

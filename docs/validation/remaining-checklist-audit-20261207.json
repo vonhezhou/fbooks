@@ -1,0 +1,1019 @@
+{
+  "date": "2026-12-07",
+  "status": "all_authorized_nondeferred_scope_complete_with_user_accepted_text_boundary",
+  "objective": "按清单持续推进已授权未延期任务，不提交或推送。",
+  "notACompletionAuditPass": false,
+  "sourceChecklist": {
+    "path": "tasks/reader-feature-backlog.md",
+    "sha256AtAudit": "9706b9a0849599c6989d7d2c68ec519027da9f80ebda44c310d63bdfb73615c7"
+  },
+  "scopeRules": [
+    "A1-A6受控范围完成；A7、B4/B5及D既有延期保持。",
+    "已通过的局部不重复列为缺口；报告排除项不自动升级为新验收门槛。",
+    "不以模拟器或受控原创源替代明确的真机、真实声音、社区漫画或无线要求。",
+    "系统直接多选具体现有边界已获用户接受，系统打开项已完成，不再列第9项。",
+    "2026-12-08用户更新：平板改模拟器；声音听辨稍后；按键功能可模拟器验证，真实外接兼容性单列；Wi-Fi↔5G可继续，AP隔离单列未验。"
+  ],
+  "items": [
+    {
+      "title": "Mansou 日常管理移动原生验收",
+      "completion": "complete_scoped",
+      "remaining": "原C1管理要求逐条已有证据，受控范围完成；社区抓取/远程真机双书属于其他项，不再混入本项。",
+      "dependency": "无当前C1依赖。iOS历史报告临时原始目录现已不存在，保留可复核的持久化报告，不声称本轮原始重验。",
+      "evidence": [
+        {
+          "path": "docs/validation/mansou-required-android-physical-preflight-20261207.json",
+          "sha256": "dd79e85bde2f9e4d3a88e667a77308e201d4420727d9a38101ecff0c33261d18",
+          "recordedStatus": "passed_owned_required_service_contract_native_android_pending_locked"
+        },
+        {
+          "path": "docs/validation/mansou-required-auth-ios-physical-20261204.json",
+          "sha256": "4e85d2f50e7f644ac159b32db52aa5520d69a66cefd00f67658ce1ab869e6939",
+          "recordedStatus": "controlled_iphone_required_auth_and_owned_comic_management_passed_with_preserved_measurement_failures"
+        },
+        {
+          "path": "docs/validation/mansou-mobile-native-20261127.json",
+          "sha256": "f2539de674db3d5c4ab229b6f4745b736685043b289557f16e331be981c4fa77",
+          "recordedStatus": null
+        },
+        {
+          "path": "docs/validation/mansou-management-android-physical-20261207.json",
+          "sha256": "a563d88e93d41b50765e00b9bd7d38aeb85f83955f4da82ffebf43d2b975ff3a",
+          "recordedStatus": "passed_scoped_android_physical_mansou_management_chinese_input_real_partial_retry_cold_auth_and_formal_source_cleanup"
+        },
+        {
+          "path": "docs/validation/acceptance-scope-user-update-20261208.json",
+          "sha256": "0d5c18d4c9a8d843fe10ff17925f41fe5931e3afd9a7fd14f286197af0d060fb",
+          "recordedStatus": "user_changed_tablet_to_simulator_audible_check_later_key_event_scope_clarified_wifi_cellular_available_mansou_search_works_detail_network_error"
+        },
+        {
+          "path": "docs/validation/mansou-management-tablet-emulator-20261208.json",
+          "sha256": "279829ca5d39d84da825a16d670bbc971e12c88d33184547130d083c884cb5c8",
+          "recordedStatus": "scoped_tablet_emulator_formal_mansou_readonly_management_keyboard_filters_selection_scroll_landscape_and_cold_configuration_passed"
+        },
+        {
+          "path": "docs/validation/mansou-ccc-community-tablet-online-20261208.json",
+          "sha256": "40b4cd9c8d2aa8b0599031e90ae63bd1758eba72242b4be6d695acffb51d1620",
+          "recordedStatus": "passed_CCC_real_community_contract_and_android_tablet_online_two_chapters_complete_locator_cold_resume"
+        },
+        {
+          "path": "docs/validation/mansou-management-original-scope-closure-20261208.json",
+          "sha256": "6f926ece8ff063f8073e5e2a6662cbd79861920a9490154bbe244a75370431b1",
+          "recordedStatus": "complete_original_C1_management_scope_after_requirement_by_requirement_audit"
+        }
+      ]
+    },
+    {
+      "title": "真实 OPDS／Mansou 与手机、平板验收",
+      "completion": "complete_scoped",
+      "remaining": "原要求按来源与双书逐条审计及真机补验完成，其他C的声音/AP/人工手感/文字旧观察不混入本项。",
+      "dependency": "无本项当前依赖；旧失败保留，独占后的新组独立计为通过。",
+      "evidence": [
+        {
+          "path": "docs/validation/remote-comic-current-preflight-20261207.json",
+          "sha256": "9b24baab14927bf648a316ac0c18cfce05c664cdb233d58c7972cab8b4690c8b",
+          "recordedStatus": "known_general_audience_comic_candidate_still_unavailable"
+        },
+        {
+          "path": "docs/validation/remote-comic-service-preflight-20261205.json",
+          "sha256": "22e755ba294cd0bc0425dc935b47ac13d98cbdf8a7954ea2f02f4faaf3e44473",
+          "recordedStatus": "original_entry_unavailable_direct_same_service_verified_candidate_source_failure"
+        },
+        {
+          "path": "docs/validation/mansou-online-ios-physical-20261204.json",
+          "sha256": "8de568114f3e5ef462216b668cc800e5683fac1ab6dfde266c439d32a8a9bd5d",
+          "recordedStatus": "passed_scoped_iphone_online_two_chapters_and_cold_restore"
+        },
+        {
+          "path": "docs/validation/mansou-async-cbz-ios-physical-20261204.json",
+          "sha256": "6a1b32703d76a9e9c1f8d0d4b6dc897849b3df12702ad3078342f930837222d3",
+          "recordedStatus": "current_release_iphone_async_CBZ_native_import_and_service_offline_cold_read_passed"
+        },
+        {
+          "path": "docs/validation/acceptance-scope-user-update-20261208.json",
+          "sha256": "0d5c18d4c9a8d843fe10ff17925f41fe5931e3afd9a7fd14f286197af0d060fb",
+          "recordedStatus": "user_changed_tablet_to_simulator_audible_check_later_key_event_scope_clarified_wifi_cellular_available_mansou_search_works_detail_network_error"
+        },
+        {
+          "path": "docs/validation/source-and-pair-original-scope-closure-20261208.json",
+          "sha256": "7adace9862cb84c22696fc7d25aa46ea1fbb64e37018b3ca161dd4cb9922d615",
+          "recordedStatus": "complete_original_C2_source_and_C5_backup_statistics_pair_scopes_four_other_C_items_remain"
+        }
+      ]
+    },
+    {
+      "title": "漫画布局与仿真翻页真机专项",
+      "completion": "complete_scoped",
+      "remaining": "当前原范围已完成；布局/帧预算/系统边缘/双书使用既有证据，人工手感及本轮闪烁修复由用户明确确认，不扩为所有平台人工体验或新P95。",
+      "dependency": "无当前验收前置；隔离包及样本保留供声音听辨接续，未清理不表示验收缺口。",
+      "evidence": [
+        {
+          "path": "docs/validation/comic-layout-android-physical-20261201.json",
+          "sha256": "a28dbc8b599e935e1d9e9529b328f786640b980f21cd0cfd549c914f43d3d9f2",
+          "recordedStatus": null
+        },
+        {
+          "path": "docs/validation/comic-frame-p95-ios-physical-20261201.json",
+          "sha256": "07e1b9831905e8487e83daf60e7bc36df00fd48351698d65dec89cb8ec3af127",
+          "recordedStatus": "comic_phone_profile_frame_p95_controlled_acceptance_passed"
+        },
+        {
+          "path": "docs/validation/comic-pair-android-emulator-20261204.json",
+          "sha256": "6a5999b7d22843f2049ef245d33f4d84a0986552bbf969c2ca0af9611bb27a49",
+          "recordedStatus": "wide_library_safearea_fixed_and_scoped_android_pair_contracts_passed"
+        },
+        {
+          "path": "docs/validation/comic-pair-android-physical-20261207.json",
+          "sha256": "9d029d1c096878c0759512cc534834814391a616b7ff239d5e48c9229c26ddf2"
+        },
+        {
+          "path": "docs/validation/comic-frame-p95-android-physical-20261207.json",
+          "sha256": "96f6d7baec502fe079ab7e774334ea0e84817b0781480525cc0c50e2937cdc9f"
+        },
+        {
+          "path": "docs/validation/comic-edge-android-physical-preflight-20261207.json",
+          "sha256": "4b36194fc5a253368d1b2e47e7c9c7dbd0cf5ca930731e671cb08a50aeb1ec28",
+          "recordedStatus": "exclusive_current_source_android_edge_artifact_prepared_not_installed_device_locked"
+        },
+        {
+          "path": "docs/validation/comic-landscape-frame-p95-ios-physical-20261208.json",
+          "sha256": "9220988c994722777242a30588320482c4a9d9fc9e9342ad08bcba54a4a2498a",
+          "recordedStatus": "scoped_iphone_landscape_RTL_spread_mesh_shader_frame_p95_passed_native_close_geometry_unresolved"
+        },
+        {
+          "path": "docs/validation/comic-toolbar-geometry-ios-physical-diagnostic-20261208.json",
+          "sha256": "357e2b7ed2f4872b07273a324a64ded626446b6962945c516cd21e45125344a6",
+          "recordedStatus": "short_formal_iphone_toolbar_sequence_three_layer_geometry_exact_native_close_passed_prior_overlap_not_reproduced_or_resolved"
+        },
+        {
+          "path": "docs/validation/comic-edge-and-toolbar-cold-ios-physical-20261208.json",
+          "sha256": "5e3adb16f41619d8c5cc688cb66692bfd43e050019a1b78f0a1474b3d4373549",
+          "recordedStatus": "scoped_iphone_left_screen_edge_cancel_commit_and_cold_locator_passed_prior_toolbar_overlap_not_reproduced_in_three_long_input_diagnostics"
+        },
+        {
+          "path": "docs/validation/comic-system-edge-android-physical-20261208.json",
+          "sha256": "9fb426d2a1eb79a2d5d92de4be8c857b7d6f2322c85c0c01705e48e15e2b960e",
+          "recordedStatus": "scoped_android_system_edge_single_landscape_left_cancel_dual_both_cancel_right_commit_and_cold_locators_passed_sidebar_inset_defect_retained"
+        },
+        {
+          "path": "docs/validation/library-compact-safearea-20261208.json",
+          "sha256": "2ada9ff561bc993daea07d11a4f5ba30278f36defde37b6793d6e1117baf2b05",
+          "recordedStatus": "compact_sidebar_safearea_and_short_empty_library_fixed_local5524_baseline_and_followup_android_physical_validation_passed"
+        },
+        {
+          "path": "docs/validation/reader-markdown-and-layout-android-physical-20261208.json",
+          "sha256": "c7044152f2d80fe341661d7cd1103d4bab8e9d070eb998b3bf784c7b7cd07311",
+          "recordedStatus": "scoped_android_physical_current_library_safearea_and_markdown_SAF_managed_resources_relative_chapter_cold_resume_source_independence_passed"
+        },
+        {
+          "path": "docs/validation/acceptance-scope-user-update-20261208.json",
+          "sha256": "0d5c18d4c9a8d843fe10ff17925f41fe5931e3afd9a7fd14f286197af0d060fb",
+          "recordedStatus": "user_changed_tablet_to_simulator_audible_check_later_key_event_scope_clarified_wifi_cellular_available_mansou_search_works_detail_network_error"
+        },
+        {
+          "path": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+          "sha256": "2ad86188a20e083ce8e4c7e4330ae23055bdb6c64df088b85996e7b12715c3fd",
+          "recordedStatus": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed"
+        },
+        {
+          "path": "docs/validation/comic-toolbar-semantics-geometry-ipad-20261208.json",
+          "sha256": "f8b1df755bbc4334e82eb8799d60759d4c0251e8427dfa2aaba838494b9ae609"
+        },
+        {
+          "path": "docs/validation/comic-toolbar-geometry-fixed-iphone-20261208.json",
+          "sha256": "34835318fc22677d602e17aabd83c6b7d110ce28fd3b4a797899d18f21fc676a"
+        },
+        {
+          "path": "docs/validation/comic-current-sdk-frame-p95-ios-physical-20261208.json",
+          "sha256": "9e666dd213ef630d6f29641c020556510c08009736dec6bba28f811671a0f654"
+        },
+        {
+          "path": "docs/validation/comic-original-scope-manual-boundary-20261208.json",
+          "sha256": "c75894101089a2ac5acb6a31ed183e25bce2b367a2ed021f0426786862c88e8f",
+          "recordedStatus": "original_C3_technical_coverage_mapped_manual_subjective_experience_pending_user_timing"
+        },
+        {
+          "path": "docs/validation/comic-handfeel-and-audible-manual-20261209.json",
+          "sha256": "087eac8947b9284e497afdbf7ee1c3c9c17a361bc1bb3a03fd2f71dbad417d1e",
+          "recordedStatus": "comic_original_scope_manual_acceptance_complete_audible_pending"
+        }
+      ]
+    },
+    {
+      "title": "剩余文字阅读与输入验收",
+      "completion": "complete_scoped_user_accepted",
+      "remaining": "无当前验收阻塞；两条计时首击未定因记录保留，若复发继续定位。",
+      "dependency": "2026-12-09用户明确继续定位两条旧输入观察；当前为可自主推进的技术排查，不等待用户接受受控关闭，无需人工操作。",
+      "evidence": [
+        {
+          "path": "docs/validation/reader-fb2-input-android-physical-20261207.json",
+          "sha256": "142a4c6260c436b46b42402ff01e4c1bf46c194c62dbab33a0a953bfd9efe2c7",
+          "recordedStatus": "passed_scoped_android_physical_fb2_search_bookmark_selection_chinese_note_cold_restore_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-mobi-kf8-android-physical-20261207.json",
+          "sha256": "b8b1a6481cdce31e6a7f3e00271ed69d993f37b5e21f5472b44084d8aabaf457",
+          "recordedStatus": "passed_scoped_android_physical_mobi_kf8_import_rejection_images_search_cold_resume_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-pdf-input-autoscroll-android-physical-20261207.json",
+          "sha256": "1a044c85a2cf12de2c18aa8e228910433245eee5502cc03e6571eb8a1c326a58",
+          "recordedStatus": "passed_scoped_android_physical_pdf_numeric_jump_autoscroll_pause_cold_resume_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-font-otf-fallback-android-physical-20261207.json",
+          "sha256": "618d7f52a2f35ac332b84e8fc9a8fc6f67b8be7e8b76e1e6d8062f03595e4ac7",
+          "recordedStatus": "passed_scoped_android_physical_otf_primary_explicit_fallback_rejection_cold_restore_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-font-otf-ios-physical-pending-20261207.json",
+          "sha256": "b5328896826606c6b25e270f1b672701cf92bc29c756bc17b674e01e298c781a",
+          "recordedStatus": "pending_physical_font_ui_driver_automation_initialization_timeout_environment"
+        },
+        {
+          "path": "docs/validation/reader-voiceover-manual-ios-physical-20261203.json",
+          "sha256": "2f2bf4b56e18cac4499709b9bf474ac9f5ffd70117849a26982f56c03f4951b5",
+          "recordedStatus": "real_manual_voiceover_increase_and_decrease_verified_in_separate_stages"
+        },
+        {
+          "path": "docs/validation/reader-timer-resize-diagnostic-android-emulator-20261204.json",
+          "sha256": "33370e09edb13644e962acca7b75b37227d268a5e99b6dd907b60f27dcfc5e60",
+          "recordedStatus": "single_observed_resize_case_not_reproduced_original_cause_unresolved"
+        },
+        {
+          "path": "docs/validation/pdf-column-selection-android-physical-20261207.json",
+          "sha256": "7928fb4ce92cd323f57c75633f0c3529596f1c05ce606c7610c8caf8fab39ac3",
+          "recordedStatus": "scoped_physical_pdf_bidirectional_column_selection_reverse_native_save_and_cold_highlights_passed_fast_save_failures_unresolved"
+        },
+        {
+          "path": "docs/validation/pdf-menu-pointer-diagnostic-android-physical-20261207.json",
+          "sha256": "f3eaab3a4162554164a85f9f73fcfc0d92c126b649369c173c97b54e197db1e7",
+          "recordedStatus": "two_observed_physical_fast_menu_taps_saved_original_failure_not_reproduced_or_resolved"
+        },
+        {
+          "path": "docs/validation/reader-font-otf-fallback-ios-physical-20261207.json",
+          "sha256": "9709ec6edef4fabf720aa153d4c330a209cbabb5a81812118663328b2ed64b0f",
+          "recordedStatus": "scoped_iphone_otf_formal_import_explicit_fallback_and_cold_resume_passed_first_scene_invalidated_by_harness_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-font-source-independence-ios-physical-20261207.json",
+          "sha256": "0e319bbc6bb0dfb5162dce223c8d190f5e80d4072917e43b9f5334965c23a2e1",
+          "recordedStatus": "passed_scoped_iphone_font_source_deletion_independence_cold_resume_and_cleanup"
+        },
+        {
+          "path": "docs/validation/reader-ruler-ios-physical-20261207.json",
+          "sha256": "1de1fa58d289501a844c894792cfbcfa271cc18d4dd6cf0cd88f3ac2aa8a6505",
+          "recordedStatus": "scoped_iphone_ruler_drag_preferences_and_cold_render_passed_reopened_panel_native_semantics_failure_retained"
+        },
+        {
+          "path": "docs/validation/reader-assistance-semantics-ios-physical-diagnostic-20261208.json",
+          "sha256": "bfff04c3d64e09052f46d03c30a9a104e0079eadfc7dd3066f3b4fde52b0174d",
+          "recordedStatus": "profile_reproduced_native_accessibility_controls_missing_with_live_Dart_semantics_retained_root_cause_unresolved_owned_cleanup_complete"
+        },
+        {
+          "path": "docs/validation/reader-assistance-minimal-ios-physical-diagnostic-20261208.json",
+          "sha256": "cfd0783c5e2018afb5837d971ba2f663eaf565315f50cd086d309d800461a237",
+          "recordedStatus": "minimal_production_assistance_panel_reproduces_native_empty_chain_without_publication_workload_root_cause_unresolved_cleanup_complete"
+        },
+        {
+          "path": "docs/validation/reader-assistance-delta-upstream-ios-physical-diagnostic-20261208.json",
+          "sha256": "c27c88bc88fe931c34420cd4e10e19e00c35c3ef6fafa19fba11f130d7510606",
+          "recordedStatus": "actual_delta_missing_references_confirmed_upstream_b304_isolated_framework_passes_four_regressions_and_minimal_iphone_sequence_not_adopted"
+        },
+        {
+          "path": "docs/validation/reader-assistance-formal-upstream-ios-physical-20261208.json",
+          "sha256": "6f13020d378d5847ae4a11b9da8cda6bda439bb095676c911ed3ae8cd8cff03d",
+          "recordedStatus": "project_isolated_flutter_upstream_fix_integrated_formal_iphone_reader_and_cold_restore_passed_full_analysis_and_5522_tests_passed"
+        },
+        {
+          "path": "docs/validation/reader-txt-autoscroll-ios-physical-20261208.json",
+          "sha256": "4742668f7c74603578bb2b680fb80605185d2dd96f64b0a6fd26385e242e87aa",
+          "recordedStatus": "scoped_iphone_TXT_vertical_auto_scroll_real_motion_one_body_touch_pause_and_cold_restore_passed_first_cleanup_preference_snapshot_stale_retained"
+        },
+        {
+          "path": "docs/validation/reader-text-sliders-android-physical-preflight-20261208.json",
+          "sha256": "686f44705b2a378d777cfc38c4bc280f5991da4e6722c122e86f8fab1afd9921",
+          "recordedStatus": "patched_SDK_formal_main_exclusive_android_slider_artifact_and_native_tools_prepared_not_installed_device_locked"
+        },
+        {
+          "path": "docs/validation/reader-text-sliders-android-physical-20261208.json",
+          "sha256": "84cf2f584e28889e3e20e2395610691d7f1c41afd87a12bf0d13d5c27f300654",
+          "recordedStatus": "scoped_android_physical_eight_text_sliders_book_override_ui_storage_cold_resume_and_cleanup_passed_measurement_failures_retained"
+        },
+        {
+          "path": "docs/validation/reader-markdown-and-layout-android-physical-20261208.json",
+          "sha256": "c7044152f2d80fe341661d7cd1103d4bab8e9d070eb998b3bf784c7b7cd07311",
+          "recordedStatus": "scoped_android_physical_current_library_safearea_and_markdown_SAF_managed_resources_relative_chapter_cold_resume_source_independence_passed"
+        },
+        {
+          "path": "docs/validation/acceptance-scope-user-update-20261208.json",
+          "sha256": "0d5c18d4c9a8d843fe10ff17925f41fe5931e3afd9a7fd14f286197af0d060fb",
+          "recordedStatus": "user_changed_tablet_to_simulator_audible_check_later_key_event_scope_clarified_wifi_cellular_available_mansou_search_works_detail_network_error"
+        },
+        {
+          "path": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+          "sha256": "2ad86188a20e083ce8e4c7e4330ae23055bdb6c64df088b85996e7b12715c3fd",
+          "recordedStatus": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed"
+        },
+        {
+          "path": "docs/validation/reader-focus-band-tablet-emulator-20261208.json",
+          "sha256": "6fc9d4c34084a02c2e9fd8d8686ac8f118c4f02a365d789d6217b64a3d0c79df",
+          "recordedStatus": "scoped_tablet_native_focus_band_position_height_visual_mask_cold_resume_and_disable_passed"
+        },
+        {
+          "path": "docs/validation/text-reader-input-requirements-audit-20261208.json",
+          "sha256": "e3f3e1090bf3de2cb3e7d271ee89e1a1ea5c7de977740f36492df4db3328dcbe",
+          "recordedStatus": "original_text_input_requirements_mapped_focus_band_gap_completed_two_historical_input_observations_pending_decision"
+        }
+      ],
+      "knownObservation": "旧模拟器即时缩放首次面板点击曾未响应；原事件链缺失，独立带轨迹负例正常，旧根因仍未定。不凭新成功追认，也不为无法证明的假设改产品。",
+      "knownPdfObservation": "原真机失败仍保留；已在正式组件复现菜单首帧重建取消点击并修复，当前Android无观察正式包一次跨栏请求50ms保存、UTF-16引文与页码及12表冷恢复通过，见pdf-short-highlight-cold-android-physical-20261209.json。不宣称旧现场唯一同因。",
+      "knownNativeAssistanceObservation": "上游b304项目独立SDK已接入，正式main热9911/冷9917面板开闭和状态/像素恢复通过；旧未补丁失败保留，不将受控TXT场景扩为全VoiceOver/格式/设备矩阵。",
+      "currentPdfNative": "docs/validation/pdf-short-highlight-cold-android-physical-20261209.json",
+      "currentTimerInvestigation": "docs/validation/reader-timer-current-resize-android-emulator-20261209.json",
+      "boundedTimerInvestigation": "docs/validation/reader-timer-cold-boot-and-flow-regression-20261209.json",
+      "userAcceptedClosure": "docs/validation/text-input-user-accepted-closure-20261209.json"
+    },
+    {
+      "title": "真机备份、导出与统计／双书专项",
+      "completion": "complete_scoped",
+      "remaining": "原要求按来源与双书逐条审计及真机补验完成，其他C的声音/AP/人工手感/文字旧观察不混入本项。",
+      "dependency": "无本项当前依赖；旧失败保留，独占后的新组独立计为通过。",
+      "evidence": [
+        {
+          "path": "docs/validation/backup-share-restore-android-physical-20261207.json",
+          "sha256": "7b055b3cbfd3f765a89ffb014f49911fd81845e638d4332ac7d9ad8ae82fe476",
+          "recordedStatus": "passed_scoped_android_physical_consecutive_backup_handoff_rejection_restore_and_cold_resume"
+        },
+        {
+          "path": "docs/validation/comic-pair-ios-physical-20261201.json",
+          "sha256": "650098760359344f6b94f1df73b1fb9eecf64a564e9ad665394c156c1280f9b1",
+          "recordedStatus": "local_comic_pair_phone_tabs_physical_acceptance_passed"
+        },
+        {
+          "path": "docs/validation/comic-pair-android-emulator-20261204.json",
+          "sha256": "6a5999b7d22843f2049ef245d33f4d84a0986552bbf969c2ca0af9611bb27a49",
+          "recordedStatus": "wide_library_safearea_fixed_and_scoped_android_pair_contracts_passed"
+        },
+        {
+          "path": "docs/validation/comic-pair-android-physical-20261207.json",
+          "sha256": "9d029d1c096878c0759512cc534834814391a616b7ff239d5e48c9229c26ddf2"
+        },
+        {
+          "path": "docs/validation/acceptance-scope-user-update-20261208.json",
+          "sha256": "0d5c18d4c9a8d843fe10ff17925f41fe5931e3afd9a7fd14f286197af0d060fb",
+          "recordedStatus": "user_changed_tablet_to_simulator_audible_check_later_key_event_scope_clarified_wifi_cellular_available_mansou_search_works_detail_network_error"
+        },
+        {
+          "path": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+          "sha256": "2ad86188a20e083ce8e4c7e4330ae23055bdb6c64df088b85996e7b12715c3fd",
+          "recordedStatus": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed"
+        },
+        {
+          "path": "docs/validation/source-and-pair-original-scope-closure-20261208.json",
+          "sha256": "7adace9862cb84c22696fc7d25aa46ea1fbb64e37018b3ca161dd4cb9922d615",
+          "recordedStatus": "complete_original_C2_source_and_C5_backup_statistics_pair_scopes_four_other_C_items_remain"
+        }
+      ]
+    },
+    {
+      "title": "本地目录与文件分享真机专项",
+      "completion": "complete_scoped",
+      "remaining": "既定受控要求已完成；第三方云盘/文档提供方按D延期，不计本项缺口。",
+      "dependency": "既定本地目录/分享受控范围已完成，第三方提供方保持原延期。",
+      "evidence": [
+        {
+          "path": "docs/validation/publication-file-share-android-physical-20261207.json",
+          "sha256": "a27870352304e7e62885fdbcd4d2220e3918f2310f38d7e5f53ed25ce3039939",
+          "recordedStatus": "passed_scoped_android_physical_share_contract_and_owned_environment_cleanup"
+        },
+        {
+          "path": "docs/validation/publication-file-share-ios-physical-20261201.json",
+          "sha256": "57b8fd1a6b7e8bf60e82924814d5742da3bd2aba491ab33ca07a04bf926497cc",
+          "recordedStatus": "ios_physical_local_files_handoff_contract_passed"
+        },
+        {
+          "path": "docs/validation/image-folder-android-physical-20261204.json",
+          "sha256": "4b15b69cfa07372cc036be0d3ed58106dbfcd1810fa53a7cf0658f4b92ffb6b4",
+          "recordedStatus": "passed_scoped_android_image_folder_and_repair_acceptance"
+        },
+        {
+          "path": "docs/validation/image-folder-ios-physical-20261201.json",
+          "sha256": "fbea43be874ad5e1536351b56cf04bfc2505417252cef3aef0c5d1d2b62d4704",
+          "recordedStatus": "controlled_local_image_folder_physical_acceptance_passed"
+        },
+        {
+          "path": "docs/validation/document-folder-android-physical-20261204.json",
+          "sha256": "bea65d5095460d0a8b5bd79e29337bc912cbbf68f3d4eec2ac74c2f8d6612aa1",
+          "recordedStatus": "passed_scoped_markdown_physical_acceptance"
+        },
+        {
+          "path": "docs/validation/html-folder-android-physical-20261204.json",
+          "sha256": "7a1a18820b59e94159f0d8ae67a0d974973ddf9f8d9278cdd8b4bbcadab4f1d5",
+          "recordedStatus": "passed_scoped_HTML_SAF_physical_acceptance"
+        },
+        {
+          "path": "docs/validation/image-folder-repair-ios-physical-20261207.json",
+          "sha256": "46a5d8034c802f97ca003923cf416bec5418d33f98b63206d063ab5485cb51d8",
+          "recordedStatus": "scoped_physical_iphone_image_folder_repair_cancel_new_directory_and_cold_resume_passed"
+        },
+        {
+          "path": "docs/validation/publication-file-share-ios-delayed-physical-20261207.json",
+          "sha256": "87635b147ff090e3a413bf370c9c56d24c78745cbe17477717ff1c561cbeca4e",
+          "recordedStatus": "passed_scoped_iphone_real_bycopy_delayed_explicit_read_after_callback_release_and_sender_exit"
+        }
+      ],
+      "requirementAudit": [
+        {
+          "requirement": "Android Markdown/HTML SAF目录授权、取消、修复与来源删除后冷恢复",
+          "evidence": [
+            "document-folder-android-physical-20261204.json",
+            "html-folder-android-physical-20261204.json"
+          ],
+          "result": "passed_scoped"
+        },
+        {
+          "requirement": "两端本机图片目录排序/过滤、重复、来源删除及新路径修复和取消",
+          "evidence": [
+            "image-folder-android-physical-20261204.json",
+            "image-folder-ios-physical-20261201.json",
+            "image-folder-repair-ios-physical-20261207.json"
+          ],
+          "result": "passed_scoped"
+        },
+        {
+          "requirement": "两端真机书籍/有效元数据真实接收、取消、独立快照与生命周期",
+          "evidence": [
+            "publication-file-share-android-physical-20261207.json",
+            "publication-file-share-ios-physical-20261201.json",
+            "publication-file-share-ios-delayed-physical-20261207.json"
+          ],
+          "result": "passed_scoped; iOS ByCopy only, not arbitrary recipient/source lease"
+        },
+        {
+          "requirement": "iOS文档目录真机及两端分享导入",
+          "result": "既定清单已明确通过，不重新列入缺口"
+        },
+        {
+          "requirement": "第三方云盘/文档提供方",
+          "result": "D既有延期，不扩成新关闭条件"
+        }
+      ]
+    },
+    {
+      "title": "M4A／M4B 章节边界",
+      "completion": "complete_scoped",
+      "remaining": "当前原范围完成：受控复杂编辑/碎片化映射、两端真机跳章/时钟/播放状态及本轮用户真实听辨均有证据；B3不支持边界保留，不以笼统更广物理取样无限扩展。",
+      "dependency": "无当前验收前置；用户已确认三项正常。",
+      "evidence": [
+        {
+          "path": "docs/validation/audio-start-only-android-physical-20261204.json",
+          "sha256": "528bd0f1d19b99e9b09cb3f31e776fa076d0dc3b87e007b6005019356b6c77cd",
+          "recordedStatus": "passed_scoped_android_physical_start_only_protection_recovery_and_chapter_controls"
+        },
+        {
+          "path": "docs/validation/audio-chapter-ios-physical-20261201.json",
+          "sha256": "b46aa4da2e66a602f19fe672c30fb93945829f1765320a4d8e8c064e8d66b67d",
+          "recordedStatus": "passed_scoped_physical_ios_chapter_interaction_with_retained_harness_errors"
+        },
+        {
+          "path": "docs/validation/audio-chapter-edit-fragment-20261127.json",
+          "sha256": "45e1fba10e9b1bdccffd7e2d33d41cb881d3c99d71ed6f9ccc279c337102062f",
+          "recordedStatus": null
+        },
+        {
+          "path": "docs/validation/comic-handfeel-and-audible-manual-20261209.json",
+          "sha256": "087eac8947b9284e497afdbf7ee1c3c9c17a361bc1bb3a03fd2f71dbad417d1e",
+          "recordedStatus": "android_physical_audible_content_pause_resume_and_chapter_jump_user_confirmed_supported_audio_original_scope_complete"
+        },
+        {
+          "path": "docs/validation/audio-paused-chapter-label-20261209.json",
+          "sha256": "89c0c0229d6e619f31954fb6e8cda818ee3093c31b0b6572135477a95fa11130",
+          "recordedStatus": "paused_chapter_label_precision_fixed_and_android_native_forward_reverse_verified"
+        }
+      ],
+      "scheduling": "complete_user_confirmed"
+    },
+    {
+      "title": "Wi-Fi 网络异常与剩余环境验收",
+      "completion": "complete_scoped",
+      "remaining": "按用户局域网能力边界完成当前原范围；AP隔离/跨子网仍未测但不作为交付门槛，旧跨网段超时未追认为修复。",
+      "dependency": "无当前前置，不再请求可控AP或额外子网配置。",
+      "evidence": [
+        {
+          "path": "docs/validation/wifi-direct-lan-ios-physical-20261204.json",
+          "sha256": "618e36a9d5a2bc1d4907e8f38faa5c0d6ead37ef42a61f3255b41fbd65ecbc24",
+          "recordedStatus": "formal_start_stop_passed_direct_LAN_connect_timeout_before_HTTP"
+        },
+        {
+          "path": "docs/validation/wifi-ios-inbound-privacy-applicability-20261201.json",
+          "sha256": "3ecc0a08881ccc5626ad3d223d0a3507d9aa7ae177d167c3f1dc7c7ca090f371",
+          "recordedStatus": "wifi_inbound_tcp_privacy_applicability_corrected_lan_first_use_unverified"
+        },
+        {
+          "path": "docs/validation/wifi-lifecycle-android-emulator-20261205.json",
+          "sha256": "ef7e1662b89183c39baf1557d5054e6f6fcaef1abb397496a8caccab6b3dd764",
+          "recordedStatus": "android_native_wifi_interruption_recovery_passed_owned_fixture_cleanup_complete"
+        },
+        {
+          "path": "docs/validation/wifi-queue-cold-start-android-emulator-20261205.json",
+          "sha256": "2ff90096c940a866b9ee233d6b536269ca77c051f9c71d3a7009fe55ab1c4bb9",
+          "recordedStatus": "committed_wifi_queue_survives_real_process_termination_and_imports_once_on_startup"
+        },
+        {
+          "path": "docs/validation/wifi-network-loss-android-physical-20261207.json",
+          "sha256": "2c8197f2bd281b1aaea0bfca2eb22ee30481a81c3b351fb26db57ee4a2acb478",
+          "recordedStatus": "physical_android_real_wifi_loss_recovery_passed_listener_lifecycle_fixed"
+        },
+        {
+          "path": "docs/validation/wifi-cellular-android-physical-preflight-20261208.json",
+          "sha256": "eda7fde9500ae2626c7d94f13a06138972bde190b748c470bb980873e0cc6c84",
+          "recordedStatus": "physical_android_cellular_switch_prepared_install_rejected_no_network_or_setting_change"
+        },
+        {
+          "path": "docs/validation/wifi-cellular-current-profile-android-physical-20261208.json",
+          "sha256": "48fc838963a8d09a78acac9bfc066bf69bb903a381bed4e21c74c80002a8481e",
+          "recordedStatus": "android_physical_same_current_profile_package_actual_wifi_cellular_wifi_default_transport_session_invalidation_original_TXT_import_and_cold_protection_passed"
+        },
+        {
+          "path": "docs/validation/wifi-current-sdk-ios-physical-20261208.json",
+          "sha256": "f0dff3d672f831b486b17d0e2d9071c8bd7e69183cd7712338a809498d4f33ee",
+          "recordedStatus": "current_geometry_sdk_iphone_physical_same_subnet_direct_LAN_page_auth_original_upload_auto_import_formal_text_cold_recovery_and_cleanup_passed"
+        },
+        {
+          "path": "docs/validation/wifi-original-scope-closure-20261209.json",
+          "sha256": "e1e8c787099b14322d9fa5e8dd3e4803310293d9a8d3c58ad5ec2c2f2c9a73a7",
+          "recordedStatus": "wifi_transfer_original_scope_complete_with_user_network_configuration_boundary"
+        }
+      ]
+    }
+  ],
+  "livePrerequisites": {
+    "android": "本轮已完成当前布局和最小Markdown真机适配：移除自有源后新PID完整恢复及图片可见；正式删唯一书、卸新独立包/清两JAR及实际旧自有XML，原422包UID与三设置精确，mStayOn=false。后续先核实时状态。",
+    "iphone": "TXT自动滚动/暂停及冷恢复已结束，正式关本书覆盖/删唯一样本，默认空库/托管空；独立包/驱动/两USB及host进程全清，原返回3应用完整记录保持，方向全程PORTRAIT。后续仍核实时锁定。",
+    "pendingUserQuestions": "当前无新的用户前置问题；文字输入剩余技术定位自主推进，不再请求AP隔离环境或重复声音测试。"
+  },
+  "resourceCleanup": "本轮唯一Markdown正式删除，默认来源1/其余11表空/托管空，仅默认漫画编码空映射；三源在冷验前已删，独立包与驱动/XML全清，原422包UID及原亮屏0/旋转精确。",
+  "nextAction": "接续PDF菜单短按修复的原生验证及窗口缩放首次计时点击的技术定位；保留历史失败，不等待用户接受旧异常。",
+  "documentationAndSkillReview": "README/AGENTS/架构/路线图/清单/当前审计同步实际构建入口和受控修复范围，经验记录独立工具链目录边界；现有静态分析技能足够，无需新增或修改技能。",
+  "lastUpdateUTC": "2026-12-08T01:22:01.610053+00:00",
+  "latestPairEvidence": {
+    "path": "docs/validation/comic-pair-android-physical-20261207.json",
+    "sha256": "9d029d1c096878c0759512cc534834814391a616b7ff239d5e48c9229c26ddf2"
+  },
+  "currentCombinedBaseline": {
+    "head": "05375e63977dbac8939788cf7c984b5d0343e2db",
+    "wifiCombinedTests": 28,
+    "analysis": "No issues found",
+    "fullTestsPassed": 5497,
+    "frozenPdfPackageDiffersInSixWifiInputs": true,
+    "status": "historical5497_before_later_concurrent_transfer_task_changes",
+    "coversLaterTransferTaskPipelineChanges": false
+  },
+  "latestSourceQualification": {
+    "report": "docs/validation/pdf-menu-pointer-diagnostic-android-physical-20261207.json",
+    "lateRootChangedInputs": [
+      "lib/app/providers.dart",
+      "lib/features/library/presentation/system_file_open_host.dart",
+      "lib/application/library/system_file_open.dart",
+      "lib/data/import/local_wifi_transfer.dart",
+      "lib/data/import/wifi_upload_page.dart"
+    ],
+    "addedInputs": [
+      "lib/application/transfers/tracked_downloads.dart",
+      "lib/application/transfers/wifi_import_worker.dart",
+      "lib/application/transfers/transfer_tasks.dart",
+      "test/application/transfers/tracked_downloads_test.dart",
+      "test/application/transfers/transfer_tasks_test.dart"
+    ],
+    "latestTransferPipelineNativeAcceptance": false,
+    "snapshotObservedAtUTC": "2026-12-07T10:16:49.215098+00:00",
+    "ongoingDevelopmentNotValidatedByThisSnapshot": true
+  },
+  "latestIsolatedIntegrationValidation": {
+    "path": "docs/validation/transfer-integration-frozen-snapshot-20261207.json",
+    "sha256": "26337c50572acdf4ceb4a330a9b5b09dff3b517df9ebf30e47f9df3a6de1e30c",
+    "directTestsPassed": 55,
+    "fullTestsPassed": 5515,
+    "analysis": "2 info; exit 1",
+    "currentSharedWorktreeCovered": false,
+    "checklistItemsCompleted": 0
+  },
+  "latestIphoneFontCleanup": "首组量具超预期清空独立容器，已保留失效资格；新组正式重建并验证，最终自有资源清理，不涉及原应用容器。",
+  "latestIphoneDirectoryRepair": {
+    "report": "docs/validation/image-folder-repair-ios-physical-20261207.json",
+    "completeOnlyScopedLocalRepair": true,
+    "checklistItemsCompleted": 0,
+    "remainingIosDelayedRead": false
+  },
+  "latestIphoneDelayedShare": {
+    "report": "docs/validation/publication-file-share-ios-delayed-physical-20261207.json",
+    "checklistItemsCompleted": 1,
+    "completeOnlyScopedLocalDirectoryAndSharing": true
+  },
+  "latestIphoneFontSourceIndependence": {
+    "report": "docs/validation/reader-font-source-independence-ios-physical-20261207.json",
+    "checklistItemsCompleted": 0,
+    "sourceRemovalGapCovered": true
+  },
+  "latestAndroidEdgePreparation": {
+    "report": "docs/validation/comic-edge-android-physical-preflight-20261207.json",
+    "productInputsExact": 1362,
+    "newPackageNotInstalled": true,
+    "nativeRuntimePassed": false,
+    "completedChecklistItems": 0
+  },
+  "latestIphoneRuler": {
+    "report": "docs/validation/reader-ruler-ios-physical-20261207.json",
+    "scopeOnlyPhysicalDragPreferenceColdRender": true,
+    "completedChecklistItems": 0,
+    "reopenedPanelRootOnlySemanticsUnresolved": true
+  },
+  "latestIphoneAssistanceSemantics": {
+    "report": "docs/validation/reader-assistance-semantics-ios-physical-diagnostic-20261208.json",
+    "livePID": 9792,
+    "DartSemanticsNodesAfterClosure": 15,
+    "nativeVisibleAccessibleControls": 0,
+    "rootCauseResolved": false,
+    "completedChecklistItems": 0
+  },
+  "lastUpdateLocalDate": "2026-12-08",
+  "latestIphoneNativeContainers": {
+    "report": "docs/validation/reader-assistance-native-containers-ios-physical-diagnostic-20261208.json",
+    "sha256": "ebd2bc00de79b9fa31f738765c05910e0d2f09fe651caee293db28e6e69193ef",
+    "livePID": 9841,
+    "DartNodesAfterClose": 15,
+    "publicAXAndAutomationRows": 3,
+    "nativeControlsMissingAfterEachGetter": true,
+    "rootCauseResolved": false,
+    "completedChecklistItems": 0
+  },
+  "latestIphoneMinimalAssistance": {
+    "report": "docs/validation/reader-assistance-minimal-ios-physical-diagnostic-20261208.json",
+    "sha256": "cfd0783c5e2018afb5837d971ba2f663eaf565315f50cd086d309d800461a237",
+    "livePID": 9857,
+    "minimalWithoutPublicationDatabaseImportOrShareSubclass": true,
+    "DartNodesAtFault": 38,
+    "nativeUpdateNotifications": [
+      50,
+      66
+    ],
+    "rootCauseResolved": false,
+    "completedChecklistItems": 0
+  },
+  "latestIphoneDeltaUpstreamCandidate": {
+    "report": "docs/validation/reader-assistance-delta-upstream-ios-physical-diagnostic-20261208.json",
+    "sha256": "c27c88bc88fe931c34420cd4e10e19e00c35c3ef6fafa19fba11f130d7510606",
+    "unpatchedPID": 9878,
+    "candidatePID": 9895,
+    "actualMissingReferenceDefectConfirmed": true,
+    "upstreamCandidateRegressionTestsPassed": 4,
+    "minimalNativeCandidateSequencePassed": true,
+    "formalReaderColdValidationPassed": false,
+    "productionSDKChanged": false,
+    "completedChecklistItems": 0
+  },
+  "latestIphoneFormalAssistanceFix": {
+    "report": "docs/validation/reader-assistance-formal-upstream-ios-physical-20261208.json",
+    "sha256": "6f13020d378d5847ae4a11b9da8cda6bda439bb095676c911ed3ae8cd8cff03d",
+    "formalMainHotPID": 9911,
+    "formalMainColdPID": 9917,
+    "scopedNativeAssistanceGapClosedWithProjectSDK": true,
+    "sharedSDKModified": false,
+    "productionToolchainEntry": "tool/flutter",
+    "fullProjectTestsPassed": 5522,
+    "toolchainBoundaryTestsPassed": 7,
+    "completedChecklistItems": 0
+  },
+  "currentPatchedProjectBaseline": {
+    "report": "docs/validation/reader-assistance-formal-upstream-ios-physical-20261208.json",
+    "sha256": "6f13020d378d5847ae4a11b9da8cda6bda439bb095676c911ed3ae8cd8cff03d",
+    "analysis": "No issues found",
+    "fullTestsPassed": 5522,
+    "framework": "3.47.9 + b304cf18b686",
+    "engineUnchanged": true,
+    "sourceInputsExact": 1426,
+    "coversAllNativeWorkloads": false,
+    "directoryMovedAfterTestsWithSameSourceAndArtifacts": true,
+    "status": "historical_before_geometry_reparent_v1",
+    "supersededBy": "currentGeometryProjectBaseline"
+  },
+  "latestIphoneLandscapeFrames": {
+    "report": "docs/validation/comic-landscape-frame-p95-ios-physical-20261208.json",
+    "sha256": "9220988c994722777242a30588320482c4a9d9fc9e9342ad08bcba54a4a2498a",
+    "status": "scoped_iphone_landscape_RTL_spread_mesh_shader_frame_p95_passed_native_close_geometry_unresolved",
+    "nativeCloseGeometryUnresolved": true,
+    "CIncompleteCount": 7
+  },
+  "latestIphoneToolbarGeometry": {
+    "report": "docs/validation/comic-toolbar-geometry-ios-physical-diagnostic-20261208.json",
+    "sha256": "357e2b7ed2f4872b07273a324a64ded626446b6962945c516cd21e45125344a6",
+    "status": "short_formal_iphone_toolbar_sequence_three_layer_geometry_exact_native_close_passed_prior_overlap_not_reproduced_or_resolved",
+    "priorOverlapUnresolved": true
+  },
+  "latestIphoneComicEdgeAndColdGeometry": {
+    "report": "docs/validation/comic-edge-and-toolbar-cold-ios-physical-20261208.json",
+    "sha256": "5e3adb16f41619d8c5cc688cb66692bfd43e050019a1b78f0a1474b3d4373549",
+    "status": "scoped_iphone_left_screen_edge_cancel_commit_and_cold_locator_passed_prior_toolbar_overlap_not_reproduced_in_three_long_input_diagnostics",
+    "priorToolbarOverlapUnresolved": true,
+    "CIncompleteCount": 7
+  },
+  "latestIphoneTxtAutoScroll": {
+    "report": "docs/validation/reader-txt-autoscroll-ios-physical-20261208.json",
+    "sha256": "4742668f7c74603578bb2b680fb80605185d2dd96f64b0a6fd26385e242e87aa",
+    "status": "scoped_iphone_TXT_vertical_auto_scroll_real_motion_one_body_touch_pause_and_cold_restore_passed_first_cleanup_preference_snapshot_stale_retained",
+    "CIncompleteCount": 7
+  },
+  "latestRequirementsReconciliation": {
+    "report": "docs/validation/remaining-requirements-reconciliation-20261208.json",
+    "sha256": "eaad6f49a8d9c06de39ed954ca6cc303229b26e436e478e1d5800e9cede47408",
+    "CIncompleteCount": 7
+  },
+  "latestAndroidTextSlidersPreparation": {
+    "report": "docs/validation/reader-text-sliders-android-physical-preflight-20261208.json",
+    "sha256": "686f44705b2a378d777cfc38c4bc280f5991da4e6722c122e86f8fab1afd9921",
+    "installed": false,
+    "runtimeAccepted": true,
+    "runtimeReport": "docs/validation/reader-text-sliders-android-physical-20261208.json",
+    "packageUninstalledAfterValidation": true
+  },
+  "latestCommunityComicAvailability": {
+    "report": "docs/validation/remaining-requirements-reconciliation-20261208.json",
+    "status": 500,
+    "requestId": "req-nf0",
+    "knownCandidateAvailable": false
+  },
+  "latestAndroidTextSlidersPhysical": {
+    "report": "docs/validation/reader-text-sliders-android-physical-20261208.json",
+    "sha256": "84cf2f584e28889e3e20e2395610691d7f1c41afd87a12bf0d13d5c27f300654",
+    "runtimeAccepted": true,
+    "exclusivePackageUninstalledAfterValidation": true,
+    "CIncompleteCount": 7
+  },
+  "latestAndroidSystemEdges": {
+    "path": "docs/validation/comic-system-edge-android-physical-20261208.json",
+    "sha256": "9fb426d2a1eb79a2d5d92de4be8c857b7d6f2322c85c0c01705e48e15e2b960e",
+    "recordedStatus": "scoped_android_system_edge_single_landscape_left_cancel_dual_both_cancel_right_commit_and_cold_locators_passed_sidebar_inset_defect_retained"
+  },
+  "latestCompactLibraryLayoutFix": {
+    "path": "docs/validation/library-compact-safearea-20261208.json",
+    "sha256": "2ada9ff561bc993daea07d11a4f5ba30278f36defde37b6793d6e1117baf2b05",
+    "recordedStatus": "compact_sidebar_safearea_and_short_empty_library_fixed_local5524_baseline_and_followup_android_physical_validation_passed"
+  },
+  "currentLayoutProjectBaseline": {
+    "report": "docs/validation/library-compact-safearea-20261208.json",
+    "sha256": "2ada9ff561bc993daea07d11a4f5ba30278f36defde37b6793d6e1117baf2b05",
+    "analysis": "No issues found",
+    "fullTestsPassed": 5524,
+    "directLibraryTestsPassed": 34,
+    "framework": "3.47.9 + b304cf18b686",
+    "nativeArtifactBeforeLayoutFix": true,
+    "finalFrozenInputs": {
+      "lib/features/library/presentation/library_landing_page.dart": "f2ae25535d3857f8ce19078f796c1dcd7c6247dcba4978de4629db6c4658db32",
+      "test/app/fbooks_app_test.dart": "dda4d1c5085bc2929918a1a7305e194832613adf7ba966cf16da69c20cb6f7ee",
+      "pubspec.lock": "82080e0fca5abdaf115bf101513b72ab56a494b979a7501654f1e5c1c0e42879",
+      "identicalToAlreadyReviewed390And1280": true
+    },
+    "status": "historical_before_geometry_reparent_v1",
+    "supersededBy": "currentGeometryProjectBaseline"
+  },
+  "latestAndroidMarkdownAndLayoutPhysical": {
+    "path": "docs/validation/reader-markdown-and-layout-android-physical-20261208.json",
+    "sha256": "c7044152f2d80fe341661d7cd1103d4bab8e9d070eb998b3bf784c7b7cd07311",
+    "recordedStatus": "scoped_android_physical_current_library_safearea_and_markdown_SAF_managed_resources_relative_chapter_cold_resume_source_independence_passed"
+  },
+  "latestUserAcceptanceScopeUpdate": {
+    "path": "docs/validation/acceptance-scope-user-update-20261208.json",
+    "sha256": "ef9858302522a5ecf1a89351692bb269d5ed7c015adaf86c3437398eee0fc6de",
+    "recordedStatus": "user_changed_tablet_to_simulator_audible_check_later_key_event_scope_clarified_wifi_cellular_available_mansou_search_works_detail_network_error"
+  },
+  "latestTabletComicAndAndroidKeys": {
+    "path": "docs/validation/tablet-comic-and-android-key-focus-20261208.json",
+    "sha256": "2ad86188a20e083ce8e4c7e4330ae23055bdb6c64df088b85996e7b12715c3fd",
+    "recordedStatus": "scoped_tablet_emulator_real_CBZ_layout_pair_cold_resume_and_android_first_key_focus_fix_passed"
+  },
+  "latestTabletMansouManagement": {
+    "path": "docs/validation/mansou-management-tablet-emulator-20261208.json",
+    "sha256": "279829ca5d39d84da825a16d670bbc971e12c88d33184547130d083c884cb5c8",
+    "recordedStatus": "scoped_tablet_emulator_formal_mansou_readonly_management_keyboard_filters_selection_scroll_landscape_and_cold_configuration_passed"
+  },
+  "latestWifiCellularPhysicalPreflight": {
+    "path": "docs/validation/wifi-cellular-android-physical-preflight-20261208.json",
+    "sha256": "2d229da62d419c080e87951744cceb9e0fa5dad787b174b1fc8f82a889568002",
+    "recordedStatus": "physical_android_cellular_switch_prepared_install_rejected_no_network_or_setting_change"
+  },
+  "latestFocusBandTablet": {
+    "path": "docs/validation/reader-focus-band-tablet-emulator-20261208.json",
+    "sha256": "6fc9d4c34084a02c2e9fd8d8686ac8f118c4f02a365d789d6217b64a3d0c79df",
+    "recordedStatus": "scoped_tablet_native_focus_band_position_height_visual_mask_cold_resume_and_disable_passed"
+  },
+  "latestTextInputRequirementAudit": {
+    "path": "docs/validation/text-reader-input-requirements-audit-20261208.json",
+    "sha256": "e3f3e1090bf3de2cb3e7d271ee89e1a1ea5c7de977740f36492df4db3328dcbe",
+    "recordedStatus": "original_text_input_requirements_mapped_focus_band_gap_completed_two_historical_input_observations_pending_decision"
+  },
+  "currentGeometryProjectBaseline": {
+    "report": "docs/validation/comic-toolbar-semantics-geometry-ipad-20261208.json",
+    "sha256": "f8b1df755bbc4334e82eb8799d60759d4c0251e8427dfa2aaba838494b9ae609",
+    "analysis": "No issues found",
+    "fullTestsPassed": 5526,
+    "framework": "3.47.9 + b304cf18b686 + geometry-reparent-v1",
+    "engineAndDependencyLockUnchanged": true,
+    "currentPythonGuardTestsPassed": 14,
+    "URIReport": "docs/validation/flutter-sdk-package-uri-boundary-20261208.json",
+    "URIReportSHA256": "5d882eec6ab803ea9d004c9d0c8dc26102f29d3bba541ad79015d86cead62836",
+    "nativeIphoneFollowup": "docs/validation/comic-toolbar-geometry-fixed-iphone-20261208.json",
+    "coversAllNativeWorkloads": false,
+    "nativeIphoneFrameFollowup": "docs/validation/comic-current-sdk-frame-p95-ios-physical-20261208.json"
+  },
+  "latestIpadSemanticsGeometryFix": {
+    "path": "docs/validation/comic-toolbar-semantics-geometry-ipad-20261208.json",
+    "sha256": "f8b1df755bbc4334e82eb8799d60759d4c0251e8427dfa2aaba838494b9ae609",
+    "recordedStatus": "passed_scoped_ipad_simulator_native_geometry_and_cold_recovery"
+  },
+  "latestIphoneCurrentGeometryPatch": {
+    "path": "docs/validation/comic-toolbar-geometry-fixed-iphone-20261208.json",
+    "sha256": "34835318fc22677d602e17aabd83c6b7d110ce28fd3b4a797899d18f21fc676a",
+    "recordedStatus": "scoped_current_geometry_patch_formal_iphone_profile_native_close_companion_and_cold_recovery_passed",
+    "noOldSpecificFailureRootCauseRetroclaim": true
+  },
+  "latestGeometryResourcesCleanup": {
+    "originalPortraitRestored": true,
+    "ownIphonePackageDriverAndUSBRemoved": true,
+    "ownedIpadSimulatorDeleted": true,
+    "originalApplicationInterfaceRecordsExact": 3,
+    "originalPrivateLibraryNotReadOrCompared": true,
+    "hostUserCBZUnchanged": true
+  },
+  "latestCurrentSDKIphoneFrameBudget": {
+    "path": "docs/validation/comic-current-sdk-frame-p95-ios-physical-20261208.json",
+    "sha256": "9e666dd213ef630d6f29641c020556510c08009736dec6bba28f811671a0f654",
+    "recordedStatus": "current_geometry_sdk_iphone_landscape_RTL_double_page_matched_frame_budget_passed_overlay_variant_retained",
+    "matchedFrames": 2100,
+    "completeMatchedNativeTurns": 60,
+    "initialWholeRGBA8sRGBExactPixels": 2962440,
+    "extraSigningOverlaySceneRetained": true,
+    "shaderLongFramesKept": true,
+    "noWholeCItemMarkedComplete": true
+  },
+  "latestExistingOrdinaryComicContract": {
+    "path": "docs/validation/mansou-existing-genlock-current-contract-20261208.json",
+    "sha256": "108b35234dee5abfd5004ccb398e0028323a0498bd2d2f09a2f320806da73664",
+    "recordedStatus": "existing_ordinary_comic_task_identified_current_catalog_and_known_episode_pages_both_500_not_readable"
+  },
+  "latestCurrentSDKAndroidArtifactPreparation": {
+    "path": "docs/validation/current-geometry-sdk-android-artifact-preparation-20261208.json",
+    "sha256": "e256ed75924f11ac67bdf8ff9b23c4cc75814afaeca7a16ce6c711a5e42f99f6",
+    "recordedStatus": "current_geometry_sdk_formal_android_debug_artifact_offline_qualified_not_installed"
+  },
+  "latestCurrentSDKAndroidTabletRuntime": {
+    "path": "docs/validation/comic-current-sdk-toolbar-android-tablet-emulator-20261208.json",
+    "sha256": "6b9582733db512216bb0e55cc3c7d0ce6301d0dbe033ec94ef2cda3d611dda1f",
+    "recordedStatus": "scoped_current_geometry_sdk_same_formal_android_APK_tablet_native_toolbar_hot_rotation_companion_and_cold_nonzero_resume_passed"
+  },
+  "latestCurrentSDKAndroidProfilePreparation": {
+    "path": "docs/validation/current-geometry-sdk-android-profile-preparation-20261208.json",
+    "sha256": "d1ecbe4f94f394ec49be9f886b8804832ac06d9e997d7428edd23fe4a25e6166",
+    "recordedStatus": "current_geometry_sdk_android_profile_AOT_observer_native_kit_and_original_fixture_prepared_not_installed_or_measured"
+  },
+  "latestCurrentSDKAndroidPhysicalFrameBudget": {
+    "path": "docs/validation/comic-current-sdk-frame-p95-android-physical-20261208.json",
+    "sha256": "9edb6a1b0f4e79a71e4d0b3ee2ae2b208b5a6e9a12264f62f17c711a37395975",
+    "recordedStatus": "current_geometry_sdk_android_physical_original_mesh_shader_profile_P95_and_sixty_complete_locators_cold_recovery_passed"
+  },
+  "latestCurrentSDKAndroidWifiCellular": {
+    "path": "docs/validation/wifi-cellular-current-profile-android-physical-20261208.json",
+    "sha256": "48fc838963a8d09a78acac9bfc066bf69bb903a381bed4e21c74c80002a8481e",
+    "recordedStatus": "android_physical_same_current_profile_package_actual_wifi_cellular_wifi_default_transport_session_invalidation_original_TXT_import_and_cold_protection_passed"
+  },
+  "latestCurrentSDKIphoneLANPreparation": {
+    "path": "docs/validation/wifi-current-sdk-ios-physical-preparation-20261208.json",
+    "sha256": "07f9b277cb296bfca99ced73fcd149f91476f614ac9efc4f12149a864f020f5b",
+    "recordedStatus": "current_signed_iphone_LAN_package_and_native_driver_requalified_waiting_unlock_not_installed"
+  },
+  "latestCurrentSDKIphoneDirectLAN": {
+    "path": "docs/validation/wifi-current-sdk-ios-physical-20261208.json",
+    "sha256": "f0dff3d672f831b486b17d0e2d9071c8bd7e69183cd7712338a809498d4f33ee",
+    "recordedStatus": "current_geometry_sdk_iphone_physical_same_subnet_direct_LAN_page_auth_original_upload_auto_import_formal_text_cold_recovery_and_cleanup_passed"
+  },
+  "alternativeCommunitySource20261208": {
+    "report": "docs/validation/mansou-ccc-community-tablet-online-20261208.json",
+    "sha256": "40b4cd9c8d2aa8b0599031e90ae63bd1758eba72242b4be6d695acffb51d1620",
+    "status": "passed_CCC_real_community_contract_and_android_tablet_online_two_chapters_complete_locator_cold_resume",
+    "sourceKey": "default:ccc",
+    "copyMangaRecoveryNoLongerGlobalPrerequisite": true,
+    "nativeTabletOnlineTwoChaptersAndColdResumePassed": true,
+    "notEntireChecklistCompletion": true
+  },
+  "remotePairPhysicalPreparation20261208": {
+    "report": "docs/validation/mansou-remote-pair-android-physical-preparation-20261208.json",
+    "sha256": "1daeab77b5a9f991bf0bcb6951ba295fbb806fc74d3b7055c7327bb96b4fb6a6",
+    "status": "prepared_current_APK_and_public_remote_pair_sample_physical_locked_not_installed",
+    "singleUnlockQuestionPending": true,
+    "existingUSBPermissionPersists": true
+  },
+  "managementOriginalScopeClosure20261208": {
+    "report": "docs/validation/mansou-management-original-scope-closure-20261208.json",
+    "sha256": "6f926ece8ff063f8073e5e2a6662cbd79861920a9490154bbe244a75370431b1",
+    "CIncompleteCount": 6
+  },
+  "androidOPDSPhysicalPreparation20261208": {
+    "report": "docs/validation/opds-current-android-physical-preparation-20261208.json",
+    "sha256": "83fe0c22ced5b7096caa2e9a61c7036ca030cdbb616ebb180a80dc4ca44121ea",
+    "samePendingDeviceQuestionAsRemotePair": true,
+    "notInstalled": true
+  },
+  "sourceAndPairOriginalScopeClosure20261208": {
+    "report": "docs/validation/source-and-pair-original-scope-closure-20261208.json",
+    "sha256": "7adace9862cb84c22696fc7d25aa46ea1fbb64e37018b3ca161dd4cb9922d615",
+    "CIncompleteCount": 4
+  },
+  "comicManualBoundary20261208": {
+    "report": "docs/validation/comic-original-scope-manual-boundary-20261208.json",
+    "sha256": "c75894101089a2ac5acb6a31ed183e25bce2b367a2ed021f0426786862c88e8f",
+    "C3StillIncomplete": true
+  },
+  "textInputInvestigationDirective20261209": {
+    "userRequestedContinueInvestigation": true,
+    "manualUserParticipationRequiredInitially": false,
+    "scopedClosureProposalNotAccepted": true,
+    "progress": "PDF首帧保存缺陷组件级复现并修复；计时首帧缩放新增测试未复现。详见自主定位报告；不要求用户接受旧异常。"
+  },
+  "latestTextInputInvestigation": {
+    "path": "docs/validation/text-input-autonomous-investigation-20261209.json",
+    "recordedStatus": "pdf_widget_reproduction_fixed_timer_resize_not_reproduced_native_fix_acceptance_not_yet_run",
+    "sha256": "8be35accb37c6048b9859dc8b43915df4a70328176008f7d36457db01c11fcd5",
+    "analysis": "No issues found",
+    "fullTestsPassed": 5531
+  },
+  "manualComicAndAudio20261209": {
+    "path": "docs/validation/comic-handfeel-and-audible-manual-20261209.json",
+    "sha256": "087eac8947b9284e497afdbf7ee1c3c9c17a361bc1bb3a03fd2f71dbad417d1e",
+    "comic": "用户在重新覆盖安装核验后确认“可以，已经修复了。”，当前C3原范围完成，旧失败保留。",
+    "audio": "用户确认内容、暂停续播和跳章都正常；真机读回暂停23/43秒、第二章。正式结束播放，临时亮屏7→原0，保留包和样本。结合原范围及既有技术证据完成音频章节项。",
+    "fullTestsPassed": 5550,
+    "analysis": "No issues found",
+    "noCCompletionClaim": true
+  },
+  "comicManualClosure20261209": {
+    "report": "docs/validation/comic-handfeel-and-audible-manual-20261209.json",
+    "sha256": "087eac8947b9284e497afdbf7ee1c3c9c17a361bc1bb3a03fd2f71dbad417d1e",
+    "userConfirmed": true,
+    "C3Complete": true,
+    "CIncompleteCount": 3
+  },
+  "audioManualClosure20261209": {
+    "report": "docs/validation/comic-handfeel-and-audible-manual-20261209.json",
+    "sha256": "087eac8947b9284e497afdbf7ee1c3c9c17a361bc1bb3a03fd2f71dbad417d1e",
+    "userConfirmed": true,
+    "originalScopeComplete": true,
+    "CIncompleteCount": 2
+  },
+  "latestPausedAudioChapterLabelFix": {
+    "report": "docs/validation/audio-paused-chapter-label-20261209.json",
+    "sha256": "89c0c0229d6e619f31954fb6e8cda818ee3093c31b0b6572135477a95fa11130",
+    "nativePausedForwardReverseAndSelectionVerified": true,
+    "fullTestsPassed": 5550,
+    "existingAudiblePassRetained": true
+  },
+  "wifiOriginalScopeClosure20261209": {
+    "report": "docs/validation/wifi-original-scope-closure-20261209.json",
+    "sha256": "e1e8c787099b14322d9fa5e8dd3e4803310293d9a8d3c58ad5ec2c2f2c9a73a7",
+    "originalScopeComplete": true,
+    "CIncompleteCount": 1
+  },
+  "finalProjectBaseline20261209": {
+    "analysis": "No issues found",
+    "fullTestsPassed": 5552,
+    "audit": "docs/validation/checklist-final-scope-audit-20261209.json",
+    "all519ProductInputsExact": true
+  },
+  "pendingTextClosureDecision20261209": {
+    "askedOnce": true,
+    "replyReceived": true,
+    "patchApplied": true,
+    "userQuote": "按正常吧，不能复现不是吗？",
+    "closure": "docs/validation/text-input-user-accepted-closure-20261209.json"
+  },
+  "finalWorkspaceProjectBaseline20261209": {
+    "analysis": "No issues found",
+    "testsPassed": 5554,
+    "analysisLog": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/final-workspace-analysis.log",
+      "SHA256": "3cf0a71c2fee1e23975607b90c6312a767320a3ea1f790f37f411f17f2d7b026"
+    },
+    "testLog": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/final-workspace-tests.log",
+      "SHA256": "cea2848ca5e8a3c72597d00e788cb19e74d7ddf890e454b0f31d37ed18d1c391"
+    },
+    "inputManifest": {
+      "path": "/private/tmp/fbooks-checklist-audit-20261209/verified-workspace-inputs.json",
+      "files": 1521,
+      "SHA256": "d66b1565f4ecbabcac5b9014475d30b5db918a365e85f126455950e39cdd3a89"
+    },
+    "newRegressionCasesSince5550": 4,
+    "all519ProductInputsStillMatchVerifiedFormalAPK": true
+  },
+  "latestWorkspaceFirstTimerFollowup": "docs/validation/reader-workspace-timer-resize-20261209.json",
+  "finalCompletionAudit": "docs/validation/checklist-final-scope-audit-20261209.json"
+}
