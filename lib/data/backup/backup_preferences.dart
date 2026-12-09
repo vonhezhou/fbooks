@@ -16,6 +16,7 @@ const _exact = {
   'app.theme-mode',
   'app.locale',
   'app.log-level',
+  'app.group-books-by-series',
   'app.book-cover-style',
   'app.audiobook-cover-style',
   'text-reading-preferences.v1',
@@ -145,6 +146,7 @@ Future<void> applyBackupPreference(
 
 Map<String, Object?> validateBackupPreferences(Map<String, Object?> values) {
   const booleans = {
+    'app.group-books-by-series',
     'text-double-page',
     'comic-double-page',
     'pdf-double-page',

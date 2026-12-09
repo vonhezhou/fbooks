@@ -7,6 +7,31 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
+    'grouping view is backed up as a boolean and local choices win on restore',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'app.group-books-by-series': true,
+      });
+      final values = validateBackupPreferences(
+        readBackupPreferences(await SharedPreferences.getInstance()),
+      );
+      expect(values['app.group-books-by-series'], isTrue);
+      expect(
+        selectBackupPreferences(
+          values,
+          {'app.group-books-by-series': false},
+          {},
+          {},
+        ),
+        isEmpty,
+      );
+      expect(
+        () => validateBackupPreferences({'app.group-books-by-series': 'true'}),
+        throwsFormatException,
+      );
+    },
+  );
+  test(
     'cover selections are backed up and preserve local app choices on restore',
     () async {
       SharedPreferences.setMockInitialValues({

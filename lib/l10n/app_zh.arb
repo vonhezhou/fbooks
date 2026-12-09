@@ -1013,5 +1013,12 @@
   "audioNoTargetBook": "还没有其他已下载的有声书。请先导入目标书籍。",
   "audioMoveTracksConfirmation": "将 {count} 条音轨移入《{title}》？保留音轨文件和播放位置。若原书不再有音轨，将合并阅读历史和书单关系，并移除空书条目；目标书籍的资料保持不变。",
   "@seriesBooksCount": {"placeholders": {"count": {"type": "int"}}},
-  "@audioMoveTracksConfirmation": {"placeholders": {"count": {"type": "int"}, "title": {"type": "String"}}}
+  "@audioMoveTracksConfirmation": {"placeholders": {"count": {"type": "int"}, "title": {"type": "String"}}},
+  "openSeries": "打开系列",
+  "selectSeriesBooks": "选择系列内书籍",
+  "seriesActions": "系列操作",
+  "groupBooksBySeries": "普通书籍：按系列显示",
+  "showIndividualBooks": "普通书籍：按单本显示",
+  "bookGroupingSaveFailed": "书库视图保存失败，请重试。",
+  "ordinaryBooksLabel": "书籍"
 }

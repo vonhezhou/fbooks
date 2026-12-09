@@ -13,6 +13,7 @@ class AppSettings {
     this.logLevel = AppLogLevel.info,
     this.bookCoverStyle = DefaultCoverStyle.ink,
     this.audiobookCoverStyle = DefaultCoverStyle.color,
+    this.groupBooksBySeries = false,
   });
 
   final ThemeMode themeMode;
@@ -20,6 +21,7 @@ class AppSettings {
   final AppLogLevel logLevel;
   final DefaultCoverStyle bookCoverStyle;
   final DefaultCoverStyle audiobookCoverStyle;
+  final bool groupBooksBySeries;
 
   AppSettings copyWith({
     ThemeMode? themeMode,
@@ -28,6 +30,7 @@ class AppSettings {
     bool clearLocale = false,
     DefaultCoverStyle? bookCoverStyle,
     DefaultCoverStyle? audiobookCoverStyle,
+    bool? groupBooksBySeries,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -35,6 +38,7 @@ class AppSettings {
       logLevel: logLevel ?? this.logLevel,
       bookCoverStyle: bookCoverStyle ?? this.bookCoverStyle,
       audiobookCoverStyle: audiobookCoverStyle ?? this.audiobookCoverStyle,
+      groupBooksBySeries: groupBooksBySeries ?? this.groupBooksBySeries,
     );
   }
 }

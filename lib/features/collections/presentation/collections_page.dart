@@ -700,6 +700,13 @@ class _CollectionDetailView extends ConsumerWidget {
             onSelectionChanged: onSelectionChanged,
             onSelectionStarted: onSelectionStarted,
             collectionId: collection.id,
+            groupBooksBySeries:
+                ref
+                    .watch(appSettingsProvider)
+                    .asData
+                    ?.value
+                    .groupBooksBySeries ??
+                false,
           ),
       ],
     );

@@ -171,6 +171,9 @@ class PublicationBrowserControls extends StatelessWidget {
     required this.onViewModeChanged,
     required this.onSelectionModeChanged,
     this.selectionMode = false,
+    this.groupBooksBySeries = false,
+    this.onBookGroupingChanged,
+    this.compactGrouping = false,
     this.availableSources = const [],
     this.selectedSourceId,
     this.onSourceIdChanged,
@@ -185,6 +188,9 @@ class PublicationBrowserControls extends StatelessWidget {
   final bool sortDescending;
   final PublicationViewMode viewMode;
   final bool selectionMode;
+  final bool groupBooksBySeries;
+  final bool compactGrouping;
+  final ValueChanged<bool>? onBookGroupingChanged;
   final ValueChanged<PublicationSourceFilter> onSourceFilterChanged;
   final ValueChanged<PublicationFormatFilter> onFormatFilterChanged;
   final ValueChanged<PublicationSort> onSortChanged;
@@ -200,6 +206,21 @@ class PublicationBrowserControls extends StatelessWidget {
       children: [
         MenuAnchor(
           menuChildren: [
+            if (compactGrouping && onBookGroupingChanged != null)
+              MenuItemButton(
+                key: const Key('library-book-grouping-menu'),
+                onPressed: () => onBookGroupingChanged!(!groupBooksBySeries),
+                leadingIcon: Icon(
+                  groupBooksBySeries
+                      ? Icons.menu_book_outlined
+                      : Icons.library_books_outlined,
+                ),
+                child: Text(
+                  groupBooksBySeries
+                      ? AppLocalizations.of(context).showIndividualBooks
+                      : AppLocalizations.of(context).groupBooksBySeries,
+                ),
+              ),
             SubmenuButton(
               menuChildren: [
                 if (onSourceIdChanged != null) ...[
@@ -291,6 +312,19 @@ class PublicationBrowserControls extends StatelessWidget {
                 : Icons.grid_view_outlined,
           ),
         ),
+        if (!compactGrouping && onBookGroupingChanged != null)
+          IconButton(
+            key: const Key('library-book-grouping'),
+            tooltip: groupBooksBySeries
+                ? AppLocalizations.of(context).showIndividualBooks
+                : AppLocalizations.of(context).groupBooksBySeries,
+            onPressed: () => onBookGroupingChanged!(!groupBooksBySeries),
+            icon: Icon(
+              groupBooksBySeries
+                  ? Icons.menu_book_outlined
+                  : Icons.library_books_outlined,
+            ),
+          ),
         IconButton(
           tooltip: selectionMode
               ? AppLocalizations.of(context).doneSelecting

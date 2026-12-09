@@ -4543,6 +4543,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move {count} tracks to “{title}”? Files and playback positions are retained. If the original book becomes empty, its reading history and collection memberships are merged and the empty entry is removed. Destination book metadata is retained.'**
   String audioMoveTracksConfirmation(int count, String title);
+
+  /// No description provided for @openSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Open series'**
+  String get openSeries;
+
+  /// No description provided for @selectSeriesBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Select books in series'**
+  String get selectSeriesBooks;
+
+  /// No description provided for @seriesActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Series actions'**
+  String get seriesActions;
+
+  /// No description provided for @groupBooksBySeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Books: group by series'**
+  String get groupBooksBySeries;
+
+  /// No description provided for @showIndividualBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Books: show individually'**
+  String get showIndividualBooks;
+
+  /// No description provided for @bookGroupingSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the library view. Please try again.'**
+  String get bookGroupingSaveFailed;
+
+  /// No description provided for @ordinaryBooksLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get ordinaryBooksLabel;
 }
 
 class _AppLocalizationsDelegate

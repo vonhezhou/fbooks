@@ -2385,4 +2385,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String audioMoveTracksConfirmation(int count, String title) {
     return '将 $count 条音轨移入《$title》？保留音轨文件和播放位置。若原书不再有音轨，将合并阅读历史和书单关系，并移除空书条目；目标书籍的资料保持不变。';
   }
+
+  @override
+  String get openSeries => '打开系列';
+
+  @override
+  String get selectSeriesBooks => '选择系列内书籍';
+
+  @override
+  String get seriesActions => '系列操作';
+
+  @override
+  String get groupBooksBySeries => '普通书籍：按系列显示';
+
+  @override
+  String get showIndividualBooks => '普通书籍：按单本显示';
+
+  @override
+  String get bookGroupingSaveFailed => '书库视图保存失败，请重试。';
+
+  @override
+  String get ordinaryBooksLabel => '书籍';
 }

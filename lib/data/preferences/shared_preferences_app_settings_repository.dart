@@ -8,6 +8,7 @@ class SharedPreferencesAppSettingsRepository implements AppSettingsRepository {
   static const _localeKey = 'app.locale';
   static const _bookCoverKey = 'app.book-cover-style';
   static const _audioCoverKey = 'app.audiobook-cover-style';
+  static const _groupBooksKey = 'app.group-books-by-series';
   static const _logLevelKey = 'app.log-level';
 
   @override
@@ -38,6 +39,7 @@ class SharedPreferencesAppSettingsRepository implements AppSettingsRepository {
         .firstOrNull;
     return AppSettings(
       themeMode: themeMode ?? ThemeMode.system,
+      groupBooksBySeries: preferences.get(_groupBooksKey) == true,
       locale: locale,
       bookCoverStyle:
           DefaultCoverStyle.values
@@ -61,6 +63,7 @@ class SharedPreferencesAppSettingsRepository implements AppSettingsRepository {
   Future<void> save(AppSettings settings) async {
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString(_themeModeKey, settings.themeMode.name);
+    await preferences.setBool(_groupBooksKey, settings.groupBooksBySeries);
     if (settings.locale == null) {
       await preferences.remove(_localeKey);
     } else {

@@ -1,7 +1,9 @@
-import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
-import 'package:fbooks/application/sources/catalog_library.dart';
+import 'package:fbooks/features/library/presentation/publication_group_entry.dart';
+export 'package:fbooks/features/library/presentation/library_navigation.dart';
+import 'package:fbooks/features/library/presentation/library_navigation.dart';
+import 'package:fbooks/application/library/library_display_entries.dart';
+import 'package:fbooks/features/audio/presentation/audio_series_page.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
-import 'package:fbooks/features/sources/presentation/catalog_book_details_page.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
@@ -34,26 +36,6 @@ enum _PublicationAction {
   delete,
 }
 
-void openLibraryPublication(
-  BuildContext context,
-  WidgetRef ref,
-  Publication publication,
-) {
-  final book = catalogBookFromPublication(publication);
-  if (book != null &&
-      !book.canReadOnline &&
-      !publication.assets.any((asset) => asset.kind.isReadableLocalFile)) {
-    Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => CatalogBookDetailsPage(book: book),
-      ),
-    );
-    return;
-  }
-  openReaderWorkspace(context, publication);
-}
-
 class PublicationSliver extends ConsumerWidget {
   const PublicationSliver({
     super.key,
@@ -64,8 +46,12 @@ class PublicationSliver extends ConsumerWidget {
     required this.onSelectionChanged,
     required this.onSelectionStarted,
     this.collectionId,
+    this.groupBooksBySeries = false,
+    this.groupAudioBySeries = true,
   });
 
+  final bool groupBooksBySeries;
+  final bool groupAudioBySeries;
   final String? collectionId;
   final List<Publication> publications;
   final PublicationViewMode viewMode;
@@ -76,6 +62,52 @@ class PublicationSliver extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final entries = libraryDisplayEntries(
+      publications,
+      groupBooksBySeries: groupBooksBySeries,
+      groupAudioBySeries: groupAudioBySeries,
+    );
+    Widget groupWidget(LibraryDisplayEntry entry, {required bool card}) =>
+        PublicationGroupEntry(
+          entry: entry,
+          card: card,
+          selectionMode: selectionMode,
+          selectedIds: selectedPublicationIds,
+          onOpen: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => AudioSeriesPage(
+                seriesKey: entry.series!.key,
+                audioOnly: entry.isAudio,
+                publicationIds: entry.books.map((book) => book.id).toSet(),
+              ),
+            ),
+          ),
+          onSelect: () {
+            final allSelected = entry.books.every(
+              (book) => selectedPublicationIds.contains(book.id),
+            );
+            for (final book in entry.books) {
+              if (allSelected || !selectedPublicationIds.contains(book.id)) {
+                onSelectionChanged(book.id);
+              }
+            }
+          },
+          onStartSelection: () {
+            if (!selectionMode) {
+              onSelectionStarted(entry.books.first.id);
+              for (final book in entry.books.skip(1)) {
+                onSelectionChanged(book.id);
+              }
+            } else {
+              for (final book in entry.books) {
+                if (!selectedPublicationIds.contains(book.id)) {
+                  onSelectionChanged(book.id);
+                }
+              }
+            }
+          },
+        );
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         if (viewMode == PublicationViewMode.cards) {
@@ -94,45 +126,42 @@ class PublicationSliver extends ConsumerWidget {
                 mainAxisSpacing: spacing,
                 crossAxisSpacing: spacing,
               ),
-              delegate: SliverChildBuilderDelegate(
-                childCount: publications.length,
-                (context, index) => _PublicationCard(
-                  publication: publications[index],
+              delegate: SliverChildBuilderDelegate(childCount: entries.length, (
+                context,
+                index,
+              ) {
+                final entry = entries[index];
+                if (entry.isGroup) return groupWidget(entry, card: true);
+                final publication = entry.books.single;
+                return _PublicationCard(
+                  publication: publication,
                   collectionId: collectionId,
                   progress: ref
-                      .watch(readingProgressProvider(publications[index].id))
+                      .watch(readingProgressProvider(publication.id))
                       .asData
                       ?.value,
                   onTap: () =>
-                      openLibraryPublication(context, ref, publications[index]),
+                      openLibraryPublication(context, ref, publication),
                   onDetails: () =>
-                      _showPublicationDetails(context, publications[index]),
-                  formatLabel: _formatLabel(
-                    context,
-                    publications[index].format,
-                  ),
-                  selected: selectedPublicationIds.contains(
-                    publications[index].id,
-                  ),
+                      _showPublicationDetails(context, publication),
+                  formatLabel: _formatLabel(context, publication.format),
+                  selected: selectedPublicationIds.contains(publication.id),
                   selectionMode: selectionMode,
-                  onSelected: () => onSelectionChanged(publications[index].id),
-                  onLongPress: () => onSelectionStarted(publications[index].id),
+                  onSelected: () => onSelectionChanged(publication.id),
+                  onLongPress: () => onSelectionStarted(publication.id),
                   onSecondaryTapUp: (details) => _showPublicationActionMenu(
                     context: context,
                     ref: ref,
-                    publication: publications[index],
+                    publication: publication,
                     collectionId: collectionId,
-                    onOpen: () => openLibraryPublication(
-                      context,
-                      ref,
-                      publications[index],
-                    ),
+                    onOpen: () =>
+                        openLibraryPublication(context, ref, publication),
                     onDetails: () =>
-                        _showPublicationDetails(context, publications[index]),
+                        _showPublicationDetails(context, publication),
                     position: _menuPosition(context, details.globalPosition),
                   ),
-                ),
-              ),
+                );
+              }),
             ),
           );
         }
@@ -142,9 +171,11 @@ class PublicationSliver extends ConsumerWidget {
             vertical: 8,
           ),
           sliver: SliverList.separated(
-            itemCount: publications.length,
+            itemCount: entries.length,
             itemBuilder: (context, index) {
-              final publication = publications[index];
+              final entry = entries[index];
+              if (entry.isGroup) return groupWidget(entry, card: false);
+              final publication = entry.books.single;
               final progress = ref.watch(
                 readingProgressProvider(publication.id),
               );

@@ -6,6 +6,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('SharedPreferencesAppSettingsRepository', () {
+    test('ordinary grouping defaults safely and survives settings edits and reload', () async {
+      SharedPreferences.setMockInitialValues({
+        'app.group-books-by-series': 'unknown',
+      });
+      final repository = SharedPreferencesAppSettingsRepository();
+      final initial = await repository.load();
+      expect(initial.groupBooksBySeries, isFalse);
+      await repository.save(initial.copyWith(groupBooksBySeries: true));
+      await repository.save(
+        (await repository.load()).copyWith(themeMode: ThemeMode.dark),
+      );
+      expect(
+        (await SharedPreferencesAppSettingsRepository().load())
+            .groupBooksBySeries,
+        isTrue,
+      );
+      await repository.save(
+        (await repository.load()).copyWith(groupBooksBySeries: false),
+      );
+      expect((await repository.load()).groupBooksBySeries, isFalse);
+    });
     test(
       'cover choices migrate safely and survive unrelated settings edits',
       () async {

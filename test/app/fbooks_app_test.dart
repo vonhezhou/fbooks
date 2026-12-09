@@ -1,3 +1,4 @@
+import 'package:fbooks/features/library/presentation/publication_group_entry.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 
 import '../support/source_visual_capture.dart';
@@ -715,6 +716,106 @@ void main() {
       expect(catalog.requests, hasLength(1));
     },
   );
+  for (final groupingWidth in [320.0, 390.0]) {
+    testWidgets(
+      'ordinary grouping persists across a new app scope while audio stays grouped at $groupingWidth',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({'app.locale': 'en'});
+        await _setWindowSize(tester, Size(groupingWidth, 844));
+        const source = LibrarySource(
+          id: 'local',
+          kind: LibrarySourceKind.local,
+          name: 'Local',
+        );
+        final books = [
+          for (final format in [
+            PublicationFormat.audio,
+            PublicationFormat.epub,
+          ])
+            for (var volume = 1; volume <= 2; volume++)
+              Publication(
+                id: '${format.name}-$volume',
+                source: source,
+                title: '${format.name} volume $volume',
+                format: format,
+                series: 'Saga',
+                seriesNumber: '$volume',
+              ),
+        ];
+        Future<void> open(int generation) async {
+          await tester.pumpWidget(
+            ProviderScope(
+              key: ValueKey(generation),
+              overrides: [
+                memoryWifiTransferOverride,
+                pendingBackupRestoresProvider.overrideWith(
+                  (ref) => Stream.value(0),
+                ),
+                speechPlaybackProvider.overrideWith(
+                  (ref) => Stream.value(const SpeechPlayback()),
+                ),
+                mediaOverlayPlaybackProvider.overrideWith(
+                  (ref) => Stream.value(const MediaOverlayPlayback()),
+                ),
+                audioPlaybackProvider.overrideWith(
+                  (ref) => Stream.value(const AudioPlayback()),
+                ),
+                publicationRepositoryProvider.overrideWithValue(
+                  _FixedPublicationRepository(books),
+                ),
+                readingProgressRepositoryProvider.overrideWithValue(
+                  _EmptyReadingProgressRepository(),
+                ),
+                bookCollectionRepositoryProvider.overrideWithValue(
+                  _EmptyBookCollectionRepository(),
+                ),
+                librarySourcesProvider.overrideWith((ref) async => [source]),
+              ],
+              child: const FbooksApp(),
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+
+        await open(1);
+        expect(find.byType(PublicationGroupEntry), findsOneWidget);
+        if (groupingWidth < 360) {
+          await tester.tap(find.byTooltip('Filter and sort'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('library-book-grouping-menu')));
+        } else {
+          await tester.tap(find.byKey(const Key('library-book-grouping')));
+        }
+        await tester.pumpAndSettle();
+        expect(find.byType(PublicationGroupEntry), findsNWidgets(2));
+        expect(
+          (await SharedPreferences.getInstance()).getBool(
+            'app.group-books-by-series',
+          ),
+          isTrue,
+        );
+        await tester.pumpWidget(const SizedBox());
+        await open(2);
+        expect(find.byType(PublicationGroupEntry), findsNWidgets(2));
+        if (groupingWidth < 360) {
+          await tester.tap(find.byTooltip('Filter and sort'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('library-book-grouping-menu')));
+        } else {
+          await tester.tap(find.byKey(const Key('library-book-grouping')));
+        }
+        await tester.pumpAndSettle();
+        expect(find.byType(PublicationGroupEntry), findsOneWidget);
+        expect(
+          (await SharedPreferences.getInstance()).getBool(
+            'app.group-books-by-series',
+          ),
+          isFalse,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
   testWidgets('shows the empty library landing page', (tester) async {
     await tester.pumpWidget(
       ProviderScope(

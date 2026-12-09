@@ -31,6 +31,8 @@ This repository is a clean implementation with a working first reading slice:
   audiobook, or keep them separate; preview numeric file order before importing.
 - organize audiobook tracks after import, preserving files and playback positions when
   reordering or moving tracks, and browse series across ebook and audio formats.
+- keep audiobooks grouped by series in the library, with direct entries for standalone
+  books; switch ordinary books between individual and series views with a saved preference.
 - choose ink-wash or color default covers independently for books and audiobooks in Settings,
   retaining real covers and including preferences in backups.
 - browse audiobooks by series, book, track and supported embedded chapter, with

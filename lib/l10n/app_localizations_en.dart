@@ -2511,4 +2511,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String audioMoveTracksConfirmation(int count, String title) {
     return 'Move $count tracks to “$title”? Files and playback positions are retained. If the original book becomes empty, its reading history and collection memberships are merged and the empty entry is removed. Destination book metadata is retained.';
   }
+
+  @override
+  String get openSeries => 'Open series';
+
+  @override
+  String get selectSeriesBooks => 'Select books in series';
+
+  @override
+  String get seriesActions => 'Series actions';
+
+  @override
+  String get groupBooksBySeries => 'Books: group by series';
+
+  @override
+  String get showIndividualBooks => 'Books: show individually';
+
+  @override
+  String get bookGroupingSaveFailed =>
+      'Could not save the library view. Please try again.';
+
+  @override
+  String get ordinaryBooksLabel => 'Books';
 }

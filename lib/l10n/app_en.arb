@@ -1042,5 +1042,12 @@
   "audioNoTargetBook": "There are no other downloaded audiobooks. Import the destination book first.",
   "audioMoveTracksConfirmation": "Move {count} tracks to “{title}”? Files and playback positions are retained. If the original book becomes empty, its reading history and collection memberships are merged and the empty entry is removed. Destination book metadata is retained.",
   "@seriesBooksCount": {"placeholders": {"count": {"type": "int"}}},
-  "@audioMoveTracksConfirmation": {"placeholders": {"count": {"type": "int"}, "title": {"type": "String"}}}
+  "@audioMoveTracksConfirmation": {"placeholders": {"count": {"type": "int"}, "title": {"type": "String"}}},
+  "openSeries": "Open series",
+  "selectSeriesBooks": "Select books in series",
+  "seriesActions": "Series actions",
+  "groupBooksBySeries": "Books: group by series",
+  "showIndividualBooks": "Books: show individually",
+  "bookGroupingSaveFailed": "Could not save the library view. Please try again.",
+  "ordinaryBooksLabel": "Books"
 }

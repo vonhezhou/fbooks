@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-09",
+  "status": "implemented_and_automated_verified",
+  "scope": [
+    "主书库有声书固定按明确系列与来源聚合",
+    "普通书籍在单本和系列视图间切换，保存偏好并纳入备份",
+    "音频与非音频分别展示，单成员和无系列书籍直接打开",
+    "聚合入口操作实际成员，保留书籍、音轨和进度独立身份"
+  ],
+  "validation": {
+    "analyze": "passed",
+    "full_flutter_test": {
+      "passed": 5626,
+      "failed": 0
+    },
+    "targeted_tests": 25,
+    "app_regression_after_narrow_fix": 36,
+    "rules": [
+      "源与媒介隔离",
+      "当前筛选范围内聚合，展开不带回被排除书籍",
+      "组内数值卷序、展示入口沿用首个成员排序位置",
+      "长按选择全部实际成员、取消与部分选择补齐",
+      "普通书籍切换保存及新应用Scope重载",
+      "备份布尔值校验与本地选择优先"
+    ],
+    "widget_visual": {
+      "widths": [
+        390,
+        800,
+        1280
+      ],
+      "views": [
+        "cards",
+        "list"
+      ],
+      "checked": "实际水墨和彩色封面预加载后，三尺寸聚合卡片和列表已检查"
+    },
+    "narrow_phone": "320px 分类标签和分组菜单切换通过；390px 保留直接切换按钮",
+    "git_diff_check": "passed",
+    "android": {
+      "build": "arm64 release passed",
+      "install": "覆盖安装成功，保留现有书库",
+      "launch": "启动成功",
+      "interaction": "系统要求密码/指纹解锁，未执行本轮真机页面交互；未修改常亮设置"
+    }
+  },
+  "resolved_failures": [
+    {
+      "category": "introduced_by_change",
+      "issue": "移动书籍打开函数时原导航控制器暂时缺失，静态分析报告类型未定义",
+      "resolution": "在既有导航模块保留控制器并追加打开函数，最终静态分析与全量回归通过"
+    },
+    {
+      "category": "introduced_by_change",
+      "issue": "新增按钮挤压320px英文分类标签；首轮全量5624通过1失败",
+      "resolution": "最窄屏幕将分组操作移入筛选菜单，补320px保存重载回归；最终5626全部通过"
+    }
+  ],
+  "boundaries": [
+    "聚合只改变展示，未自动归并已有出版物或猜测目录/演播版本",
+    "保持同名系列的来源隔离，音频和普通书籍分别聚合",
+    "单成员系列直接显示书籍；不新增未分系列入口",
+    "不接入SMB，不改数据库schema，不新增依赖",
+    "三尺寸组件交互与截图不外推为三种实体设备验收",
+    "本轮 Android 真机交互未验证：覆盖安装后手机处于凭据锁屏；三尺寸与保存重载行为由组件和完整应用测试覆盖"
+  ],
+  "unresolved": []
+}

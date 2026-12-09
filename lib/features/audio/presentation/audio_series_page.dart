@@ -5,13 +5,19 @@ import 'package:fbooks/application/audio/audio_series.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/features/library/presentation/publication_cover.dart';
 import 'package:fbooks/features/library/presentation/publication_details_page.dart';
-import 'package:fbooks/features/library/presentation/publication_list.dart';
+import 'package:fbooks/features/library/presentation/library_navigation.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AudioSeriesPage extends ConsumerWidget {
-  const AudioSeriesPage({super.key, this.seriesKey, this.audioOnly = true});
+  const AudioSeriesPage({
+    super.key,
+    this.seriesKey,
+    this.audioOnly = true,
+    this.publicationIds,
+  });
+  final Set<String>? publicationIds;
   final bool audioOnly;
   final String? seriesKey;
   @override
@@ -33,9 +39,12 @@ class AudioSeriesPage extends ConsumerWidget {
             body: Center(child: Text(l10n.unableToLoadLibrary('$error'))),
           ),
           data: (books) {
+            final visible = publicationIds == null
+                ? books
+                : books.where((book) => publicationIds!.contains(book.id));
             final groups = audioOnly
-                ? groupAudioSeries(books)
-                : groupPublicationSeries(books);
+                ? groupAudioSeries(visible)
+                : groupPublicationSeries(visible);
             final selected = groups
                 .where((g) => g.key == seriesKey)
                 .firstOrNull;
@@ -87,6 +96,7 @@ class AudioSeriesPage extends ConsumerWidget {
                             builder: (_) => AudioSeriesPage(
                               seriesKey: group.key,
                               audioOnly: audioOnly,
+                              publicationIds: publicationIds,
                             ),
                           ),
                         ),

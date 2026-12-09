@@ -2,7 +2,6 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/application/audio/audio_import_plan.dart';
 import 'package:fbooks/application/audio/local_audio_importer.dart';
 import 'package:fbooks/features/audio/presentation/audio_import_dialog.dart';
-import 'package:fbooks/features/audio/presentation/audio_series_page.dart';
 import 'package:fbooks/features/transfers/presentation/transfer_tasks_page.dart';
 import 'package:fbooks/features/library/presentation/url_import_dialog.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
@@ -40,6 +39,7 @@ class LibraryLandingPage extends ConsumerStatefulWidget {
 
 class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   bool _isImporting = false;
+  bool _savingBookGrouping = false;
   var _section = _AppSection.library;
   final _visited = <_AppSection>{_AppSection.library};
   var _query = '';
@@ -72,6 +72,9 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     });
     final colorScheme = Theme.of(context).colorScheme;
     final publications = ref.watch(libraryPublicationsProvider);
+    final groupBooksBySeries =
+        ref.watch(appSettingsProvider).asData?.value.groupBooksBySeries ??
+        false;
     final libraryBody = publications.when(
       data: (items) {
         return _LibraryContent(
@@ -100,6 +103,8 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
           sortDescending: _sortDescending,
           onSortDescendingChanged: (value) =>
               setState(() => _sortDescending = value),
+          groupBooksBySeries: groupBooksBySeries,
+          onBookGroupingChanged: _changeBookGrouping,
           viewMode: _viewMode,
           onViewModeChanged: (value) => setState(() => _viewMode = value),
           selectionMode: _selectionMode,
@@ -542,6 +547,27 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
       }
     }
   });
+
+  Future<void> _changeBookGrouping(bool value) async {
+    if (_savingBookGrouping) return;
+    setState(() => _savingBookGrouping = true);
+    try {
+      final repository = ref.read(appSettingsRepositoryProvider);
+      final current = await repository.load();
+      await repository.save(current.copyWith(groupBooksBySeries: value));
+      ref.invalidate(appSettingsProvider);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).bookGroupingSaveFailed),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _savingBookGrouping = false);
+    }
+  }
 
   Future<void> _importUrl() => _runImport(() => showUrlImportDialog(context));
 
@@ -1102,6 +1128,8 @@ class _LibraryContent extends StatelessWidget {
     required this.isLibraryEmpty,
     required this.publications,
     required this.query,
+    required this.groupBooksBySeries,
+    required this.onBookGroupingChanged,
     required this.sourceFilter,
     required this.sourceId,
     required this.availableSources,
@@ -1129,6 +1157,8 @@ class _LibraryContent extends StatelessWidget {
   final bool isLibraryEmpty;
   final List<Publication> publications;
   final String query;
+  final bool groupBooksBySeries;
+  final ValueChanged<bool>? onBookGroupingChanged;
   final PublicationSourceFilter sourceFilter;
   final String? sourceId;
   final List<LibrarySource> availableSources;
@@ -1166,6 +1196,8 @@ class _LibraryContent extends StatelessWidget {
       else
         _LibraryFilterBar(
           query: query,
+          groupBooksBySeries: groupBooksBySeries,
+          onBookGroupingChanged: onBookGroupingChanged,
           sourceFilter: sourceFilter,
           sourceId: sourceId,
           availableSources: availableSources,
@@ -1182,31 +1214,6 @@ class _LibraryContent extends StatelessWidget {
           onViewModeChanged: onViewModeChanged,
           onSelectionModeChanged: onSelectionModeChanged,
         ),
-      if (!selectionMode &&
-          publications.any(
-            (book) =>
-                book.format == PublicationFormat.audio ||
-                book.series?.trim().isNotEmpty == true,
-          ))
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: pageHorizontalPadding(context),
-            ),
-            child: TextButton.icon(
-              key: const Key('library-audio-series'),
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => const AudioSeriesPage(audioOnly: false),
-                ),
-              ),
-              icon: const Icon(Icons.library_music_outlined),
-              label: Text(AppLocalizations.of(context).bookSeries),
-            ),
-          ),
-        ),
       Expanded(
         child: isLibraryEmpty
             ? const _EmptyLibraryView()
@@ -1216,6 +1223,7 @@ class _LibraryContent extends StatelessWidget {
                 slivers: [
                   PublicationSliver(
                     publications: publications,
+                    groupBooksBySeries: groupBooksBySeries,
                     viewMode: viewMode,
                     selectionMode: selectionMode,
                     selectedPublicationIds: selectedPublicationIds,
@@ -1280,6 +1288,8 @@ class _LibrarySearchFieldState extends State<_LibrarySearchField> {
 class _LibraryFilterBar extends StatelessWidget {
   const _LibraryFilterBar({
     required this.query,
+    required this.groupBooksBySeries,
+    required this.onBookGroupingChanged,
     required this.sourceFilter,
     required this.sourceId,
     required this.availableSources,
@@ -1298,6 +1308,8 @@ class _LibraryFilterBar extends StatelessWidget {
   });
 
   final String query;
+  final bool groupBooksBySeries;
+  final ValueChanged<bool>? onBookGroupingChanged;
   final PublicationSourceFilter sourceFilter;
   final String? sourceId;
   final List<LibrarySource> availableSources;
@@ -1356,6 +1368,7 @@ class _LibraryFilterBar extends StatelessWidget {
                 onChanged: onQueryChanged,
               );
               final controls = PublicationBrowserControls(
+                compactGrouping: constraints.maxWidth < 328,
                 sourceFilter: sourceFilter,
                 selectedSourceId: sourceId,
                 availableSources: availableSources,
@@ -1364,6 +1377,11 @@ class _LibraryFilterBar extends StatelessWidget {
                 sort: sort,
                 sortDescending: sortDescending,
                 viewMode: viewMode,
+                groupBooksBySeries: groupBooksBySeries,
+                onBookGroupingChanged:
+                    formatFilter == PublicationFormatFilter.audio
+                    ? null
+                    : onBookGroupingChanged,
                 onSourceFilterChanged: onSourceFilterChanged,
                 onFormatFilterChanged: onFormatFilterChanged,
                 onSortChanged: onSortChanged,
