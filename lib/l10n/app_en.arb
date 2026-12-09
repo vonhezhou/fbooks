@@ -1007,5 +1007,11 @@
   "wifiTransferSecurity": "Transfers are unencrypted. Use a trusted local network.",
   "transferWaitingUpload": "Waiting for browser upload",
   "transferImportFailureHelp": "The received file is kept. Retry import, or skip to remove this pending file.",
-  "transferUploadFailureHelp": "Upload did not finish. Continue in the original browser, or skip this book."
+  "transferUploadFailureHelp": "Upload did not finish. Continue in the original browser, or skip this book.",
+  "audioSeries": "Audiobook series",
+  "audioStandalone": "Standalone audiobooks",
+  "audioBooksCount": "{count, plural, =1{1 book} other{{count} books}}",
+  "@audioBooksCount": {"placeholders": {"count": {"type": "int"}}},
+  "audioTracksCount": "{count, plural, =1{1 track} other{{count} tracks}}",
+  "@audioTracksCount": {"placeholders": {"count": {"type": "int"}}}
 }

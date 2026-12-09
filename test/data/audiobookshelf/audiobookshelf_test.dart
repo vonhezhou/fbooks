@@ -1,3 +1,8 @@
+import 'package:fbooks/application/library/publication_cover_store.dart';
+import 'package:fbooks/data/audio/embedded_audio_metadata_reader.dart';
+
+import '../../support/audio_metadata_fixture.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -34,7 +39,7 @@ class _Files implements ManagedAssetStore {
     required String fileName,
     required Stream<Uint8List> bytes,
   }) async {
-    final file = File('${directory.path}/$assetId.mp3');
+    final file = File('${directory.path}/$assetId.${fileName.split('.').last}');
     final sink = file.openWrite();
     try {
       await for (final chunk in bytes) {
@@ -115,6 +120,57 @@ void main() {
     await database.close();
     await directory.delete(recursive: true);
   });
+
+  for (final fallback in [false, true]) {
+    test(
+      'series maps through catalog and real cover persists offline fallback=$fallback',
+      () async {
+        final cover = audioCoverFixture();
+        server.seriesName = 'Saga';
+        server.seriesNumber = '2.5';
+        server.failCover = fallback;
+        server.coverBytes = cover;
+        server.audioBytes[1] = audioTagFixture(cover: cover, title: 'One');
+        server.audioBytes[2] = audioTagFixture(title: 'Two');
+        final details = await client.details(book, MansouImportCancellation());
+        expect(details.series, 'Saga');
+        expect(details.seriesNumber, '2.5');
+        expect((await CatalogLibrary(books).add(details)).series, 'Saga');
+        final files = _Files(directory);
+        final withCovers = LocalAudiobookshelfImporter(
+          client: client,
+          database: database,
+          publications: books,
+          tracks: tracks,
+          assets: files,
+          inspector: _Inspector(),
+          metadataReader: const EmbeddedAudioMetadataReader(),
+          covers: PublicationCoverStore(files),
+        );
+        final imported = await withCovers.acquire(
+          book,
+          MansouImportCancellation(),
+        );
+        expect(imported.series, 'Saga');
+        expect(imported.seriesNumber, '2.5');
+        final saved = imported.assets.singleWhere(
+          (a) => a.kind == PublicationAssetKind.coverImage,
+        );
+        expect(await File.fromUri(saved.location).readAsBytes(), cover);
+        expect(
+          server.requests.where((path) => path.contains('/cover')),
+          hasLength(1),
+        );
+        final before = await directory.list().length;
+        await withCovers.acquire(book, MansouImportCancellation());
+        expect(await directory.list().length, before);
+        expect(
+          server.requests.where((path) => path.contains('/cover')),
+          hasLength(1),
+        );
+      },
+    );
+  }
 
   test('authenticated libraries, paging, compact search and ordered details preserve prefix', () async {
     final cancellation = MansouImportCancellation();

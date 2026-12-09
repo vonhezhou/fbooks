@@ -11,6 +11,7 @@ class AudioTrack {
     this.sourceLocation,
     this.assetId,
     this.isPrimary = false,
+    this.order,
     this.position = Duration.zero,
     this.rate = 1,
   });
@@ -22,6 +23,7 @@ class AudioTrack {
   final String revision;
   final String? assetId;
   final bool isPrimary;
+  final int? order;
   final Duration duration;
   final Duration position;
   final double rate;

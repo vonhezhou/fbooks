@@ -8,15 +8,18 @@ class AudioPublicationTracks {
     required this.publications,
     required this.tracks,
     required this.inspector,
+    this.refreshMetadata,
   });
   final PublicationRepository publications;
   final AudioTrackRepository tracks;
   final AudioFileInspector inspector;
+  final Future<void> Function(String)? refreshMetadata;
 
   Future<AudioTrack> prepare(
     String publicationId, {
     bool restart = false,
   }) async {
+    await refreshMetadata?.call(publicationId);
     final book = await publications.findById(publicationId);
     if (book == null || book.format != PublicationFormat.audio) {
       throw StateError('Audio publication unavailable');

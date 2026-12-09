@@ -53,6 +53,11 @@ SFTP 保留 P4 条件性评估，FTP／FTPS 暂缓；远程直接阅读及同步
 两条计时首击异常按用户确认保留为未定因记录，复发时接续定位，见[验收结论](validation/text-input-user-accepted-closure-20261209.json)。
 产品能力与支持边界见 [README](../README.md) 和[架构](architecture.md)。
 
+有声书现支持系列浏览、显式专辑/作者归书、音轨排序与真实封面优先，
+具体身份、失败恢复和支持边界见[架构说明](architecture.md#有声书元数据与封面层级)。
+旧书不自动合并，章节继续复用既有内嵌目录能力；静态分析与 5584 项测试通过，
+三尺寸组件交互及真实文件契约范围见[验收记录](validation/audio-series-covers-20261209.json)。
+
 ## 历史记录
 
 - [整理前 roadmap](roadmap-archive-20261209.md)

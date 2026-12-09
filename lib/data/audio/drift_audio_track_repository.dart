@@ -55,6 +55,7 @@ class DriftAudioTrackRepository implements AudioTrackRepository {
       revision: row.revision,
       assetId: row.assetId,
       isPrimary: asset?.kind == PublicationAssetKind.managedFile.name,
+      order: row.sortIndex,
       duration: Duration(milliseconds: row.durationMs),
       position: Duration(milliseconds: row.positionMs),
       rate: row.rate,
@@ -81,7 +82,8 @@ class DriftAudioTrackRepository implements AudioTrackRepository {
         .load(publicationId);
     if (progress?.locator case AudioLocator(:final trackId, :final revision)) {
       final track = await find(trackId);
-      if (track?.publicationId == publicationId && track?.revision == revision) {
+      if (track?.publicationId == publicationId &&
+          track?.revision == revision) {
         return track;
       }
     }
@@ -147,7 +149,7 @@ class DriftAudioTrackRepository implements AudioTrackRepository {
               title: track.title,
               revision: track.revision,
               sourceLocation: Value(track.sourceLocation?.toString()),
-              sortIndex: -1,
+              sortIndex: track.order ?? -1,
               durationMs: track.duration.inMilliseconds,
               createdAt: now,
               updatedAt: now,
@@ -267,7 +269,7 @@ class DriftAudioTrackRepository implements AudioTrackRepository {
               title: track.title,
               sourceLocation: Value(track.sourceLocation?.toString()),
               revision: track.revision,
-              sortIndex: (ordered?.sortIndex ?? -1) + 1,
+              sortIndex: track.order ?? (ordered?.sortIndex ?? -1) + 1,
               durationMs: track.duration.inMilliseconds,
               createdAt: now,
               updatedAt: now,

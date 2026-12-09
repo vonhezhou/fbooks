@@ -180,7 +180,7 @@ class DriftPublicationRepository implements PublicationRepository {
             .write(
               StoredAudioTracksCompanion(
                 assetId: Value(primary.id),
-                title: Value(publication.title),
+                // 书名与主音轨标题独立；保存书籍不能把章节音轨重命名。
               ),
             );
       }

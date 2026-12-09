@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/audio_series_page.dart';
 import 'package:fbooks/features/transfers/presentation/transfer_tasks_page.dart';
 import 'package:fbooks/features/library/presentation/url_import_dialog.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
@@ -1118,6 +1119,27 @@ class _LibraryContent extends StatelessWidget {
           viewMode: viewMode,
           onViewModeChanged: onViewModeChanged,
           onSelectionModeChanged: onSelectionModeChanged,
+        ),
+      if (!selectionMode &&
+          publications.any((book) => book.format == PublicationFormat.audio))
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: pageHorizontalPadding(context),
+            ),
+            child: TextButton.icon(
+              key: const Key('library-audio-series'),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => const AudioSeriesPage(),
+                ),
+              ),
+              icon: const Icon(Icons.library_music_outlined),
+              label: Text(AppLocalizations.of(context).audioSeries),
+            ),
+          ),
         ),
       Expanded(
         child: isLibraryEmpty

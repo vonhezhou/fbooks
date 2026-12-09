@@ -1,3 +1,8 @@
+import 'package:fbooks/application/audio/audio_metadata.dart';
+import 'package:fbooks/application/library/publication_cover_store.dart';
+import 'package:fbooks/application/library/publication_format_inspector.dart';
+import 'package:fbooks/data/audio/embedded_audio_metadata_reader.dart';
+
 import 'dart:typed_data';
 
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
@@ -24,6 +29,8 @@ class LocalAudiobookshelfImporter implements AudiobookshelfImporter {
     required this.tracks,
     required this.assets,
     required this.inspector,
+    this.metadataReader,
+    this.covers,
   });
   final HttpAudiobookshelfClient client;
   final LocalDatabase database;
@@ -31,6 +38,8 @@ class LocalAudiobookshelfImporter implements AudiobookshelfImporter {
   final AudioTrackRepository tracks;
   final ManagedAssetStore assets;
   final AudioFileInspector inspector;
+  final AudioMetadataReader? metadataReader;
+  final PublicationCoverStore? covers;
   final _active = <Uri>{};
 
   @override
@@ -132,10 +141,57 @@ class LocalAudiobookshelfImporter implements AudiobookshelfImporter {
         );
       }
       final primary = prepared.first;
+      PublicationAsset? cover;
+      if (covers != null &&
+          !publication.assets.any(
+            (a) => a.kind == PublicationAssetKind.coverImage,
+          )) {
+        CoverPayload? payload;
+        if (details.cover != null) {
+          try {
+            final response = await client.request(
+              book.source,
+              details.cover!,
+              cancellation,
+            );
+            final builder = BytesBuilder();
+            await for (final chunk in response.stream.timeout(
+              const Duration(seconds: 30),
+            )) {
+              cancellation.check();
+              if (builder.length + chunk.length > 8 * 1024 * 1024) {
+                throw const FormatException('Audio cover too large');
+              }
+              builder.add(chunk);
+            }
+            payload = await validateAudioCover(builder.takeBytes());
+          } on MansouImportCancelled {
+            rethrow;
+          } catch (_) {
+            // 封面不是可读文件；取图失败仍可导入音频并使用内嵌封面。
+          }
+        }
+        if (payload == null && metadataReader != null) {
+          for (final track in prepared) {
+            payload = (await metadataReader!.read(track.location!)).cover;
+            if (payload != null) break;
+          }
+        }
+        if (payload != null) {
+          cancellation.check();
+          cover = await covers!.save(
+            publication: publication,
+            payload: payload,
+          );
+          staged.add(cover.location);
+        }
+      }
       final result = Publication(
         id: publication.id,
         source: publication.source,
         title: details.title,
+        series: details.series,
+        seriesNumber: details.seriesNumber,
         authors: details.authors,
         format: PublicationFormat.audio,
         description: details.description,
@@ -143,6 +199,7 @@ class LocalAudiobookshelfImporter implements AudiobookshelfImporter {
         tags: details.tags,
         addedAt: publication.addedAt,
         assets: [
+          ?cover,
           ...publication.assets.where(
             (a) => a.kind != PublicationAssetKind.managedFile,
           ),

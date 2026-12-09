@@ -978,5 +978,11 @@
   "wifiTransferSecurity": "传输未加密，请在可信局域网使用。",
   "transferWaitingUpload": "等待浏览器上传",
   "transferImportFailureHelp": "原文件已保留，可重试导入；跳过会移除这份待导入文件。",
-  "transferUploadFailureHelp": "上传未完成，请在原浏览器继续，或跳过这本书。"
+  "transferUploadFailureHelp": "上传未完成，请在原浏览器继续，或跳过这本书。",
+  "audioSeries": "有声书系列",
+  "audioStandalone": "独立有声书",
+  "audioBooksCount": "{count} 本书",
+  "@audioBooksCount": {"placeholders": {"count": {"type": "int"}}},
+  "audioTracksCount": "{count} 条音轨",
+  "@audioTracksCount": {"placeholders": {"count": {"type": "int"}}}
 }

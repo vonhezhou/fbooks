@@ -1,3 +1,6 @@
+import 'package:fbooks/application/audio/audio_metadata.dart';
+import 'package:fbooks/application/audio/audio_publication_importer.dart';
+
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -99,6 +102,7 @@ class LocalPublicationImporter {
     this.publicationFormatInspector,
     this.publicationCoverStore,
     this.assetWriter,
+    this.audioImporter,
     Uuid? uuid,
   }) : _uuid = uuid ?? const Uuid();
 
@@ -114,6 +118,7 @@ class LocalPublicationImporter {
   final PublicationCoverStore? publicationCoverStore;
   final LocalPublicationAssetWriter? assetWriter;
   final Uuid _uuid;
+  final AudioPublicationImporter Function()? audioImporter;
 
   Future<LocalPublicationImportResult> importCandidates(
     List<LocalPublicationCandidate> candidates,
@@ -241,8 +246,34 @@ class LocalPublicationImporter {
             );
           }
         }
-        await _repository.save(publication);
-        imported.add(publication);
+        var duplicate = false;
+        if (audioImporter != null && inspection is AudioPublicationInspection) {
+          final result = await audioImporter!().store(publication, inspection);
+          publication = result.publication;
+          duplicate = result.duplicate;
+        } else {
+          await _repository.save(publication);
+        }
+        // 合并或去重后的暂存主文件/封面可能未被采用，不能删除已入库资产。
+        final owned = publication.assets.map((asset) => asset.location).toSet();
+        for (final location in managedLocations.where(
+          (location) => !owned.contains(location),
+        )) {
+          try {
+            await _managedAssetStore.delete(location);
+          } catch (error) {
+            _logger.warning(
+              'Unused audio import resource cleanup failed',
+              error.runtimeType,
+            );
+          }
+        }
+        if (duplicate) {
+          duplicates.add(candidate);
+        } else {
+          imported.removeWhere((book) => book.id == publication.id);
+          imported.add(publication);
+        }
         _logger.info('Local import completed: format=${format.name}.');
       } catch (error, stackTrace) {
         _logger.severe(

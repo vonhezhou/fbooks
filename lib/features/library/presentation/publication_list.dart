@@ -34,6 +34,26 @@ enum _PublicationAction {
   delete,
 }
 
+void openLibraryPublication(
+  BuildContext context,
+  WidgetRef ref,
+  Publication publication,
+) {
+  final book = catalogBookFromPublication(publication);
+  if (book != null &&
+      !book.canReadOnline &&
+      !publication.assets.any((asset) => asset.kind.isReadableLocalFile)) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => CatalogBookDetailsPage(book: book),
+      ),
+    );
+    return;
+  }
+  openReaderWorkspace(context, publication);
+}
+
 class PublicationSliver extends ConsumerWidget {
   const PublicationSliver({
     super.key,
@@ -84,7 +104,7 @@ class PublicationSliver extends ConsumerWidget {
                       .asData
                       ?.value,
                   onTap: () =>
-                      _openPublication(context, ref, publications[index]),
+                      openLibraryPublication(context, ref, publications[index]),
                   onDetails: () =>
                       _showPublicationDetails(context, publications[index]),
                   formatLabel: _formatLabel(
@@ -102,8 +122,11 @@ class PublicationSliver extends ConsumerWidget {
                     ref: ref,
                     publication: publications[index],
                     collectionId: collectionId,
-                    onOpen: () =>
-                        _openPublication(context, ref, publications[index]),
+                    onOpen: () => openLibraryPublication(
+                      context,
+                      ref,
+                      publications[index],
+                    ),
                     onDetails: () =>
                         _showPublicationDetails(context, publications[index]),
                     position: _menuPosition(context, details.globalPosition),
@@ -133,7 +156,8 @@ class PublicationSliver extends ConsumerWidget {
                   ref: ref,
                   publication: publication,
                   collectionId: collectionId,
-                  onOpen: () => _openPublication(context, ref, publication),
+                  onOpen: () =>
+                      openLibraryPublication(context, ref, publication),
                   onDetails: () =>
                       _showPublicationDetails(context, publication),
                   position: _menuPosition(context, details.globalPosition),
@@ -174,7 +198,7 @@ class PublicationSliver extends ConsumerWidget {
                         publication: publication,
                         collectionId: collectionId,
                         onOpen: () =>
-                            _openPublication(context, ref, publication),
+                            openLibraryPublication(context, ref, publication),
                         onDetails: () =>
                             _showPublicationDetails(context, publication),
                       ),
@@ -182,7 +206,7 @@ class PublicationSliver extends ConsumerWidget {
                   ),
                   onTap: selectionMode
                       ? () => onSelectionChanged(publication.id)
-                      : () => _openPublication(context, ref, publication),
+                      : () => openLibraryPublication(context, ref, publication),
                 ),
               );
             },
@@ -191,26 +215,6 @@ class PublicationSliver extends ConsumerWidget {
         );
       },
     );
-  }
-
-  void _openPublication(
-    BuildContext context,
-    WidgetRef ref,
-    Publication publication,
-  ) {
-    final book = catalogBookFromPublication(publication);
-    if (book != null &&
-        !book.canReadOnline &&
-        !publication.assets.any((asset) => asset.kind.isReadableLocalFile)) {
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (_) => CatalogBookDetailsPage(book: book),
-        ),
-      );
-      return;
-    }
-    openReaderWorkspace(context, publication);
   }
 
   void _showPublicationDetails(BuildContext context, Publication publication) {

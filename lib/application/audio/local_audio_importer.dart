@@ -1,3 +1,5 @@
+import 'package:fbooks/application/audio/audio_metadata.dart';
+
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -22,10 +24,12 @@ class LocalAudioImporter {
     required this.tracks,
     required this.files,
     required this.inspector,
+    this.metadataReader,
   });
   final AudioTrackRepository tracks;
   final ManagedAssetStore files;
   final AudioFileInspector inspector;
+  final AudioMetadataReader? metadataReader;
   static const extensions = ['mp3', 'm4a', 'm4b'];
 
   Future<List<AudioTrack>> import(
@@ -56,11 +60,18 @@ class LocalAudioImporter {
         copies.add(location);
         final duration = await inspector.inspect(location);
         final revision = await inspector.revision(location);
+        final metadata = await metadataReader?.read(location);
         staged.add(
           AudioTrack(
             id: id,
             publicationId: publicationId,
-            title: path.basenameWithoutExtension(candidate.fileName),
+            title:
+                metadata?.title ??
+                path.basenameWithoutExtension(candidate.fileName),
+            order: metadata?.trackNumber == null
+                ? null
+                : ((metadata?.discNumber ?? 1) - 1) * 100000 +
+                      metadata!.trackNumber!,
             location: location,
             sourceLocation: candidate.location,
             revision: revision,

@@ -637,3 +637,61 @@ int _microseconds(int ticks, int scale) {
   if (value > BigInt.from(0x7fffffffffffffff)) _invalid();
   return value.toInt();
 }
+
+// 元数据与章节共用盒边界校验；跳过音频载荷，只读取有界 moov。
+Map<String, List<Uint8List>> readMp4AudioTags(String name) {
+  final file = File(name).openSync();
+  try {
+    final length = file.lengthSync();
+    for (final box in _fileBoxes(file, length)) {
+      if (box.type != 'moov') continue;
+      if (box.size - box.headerSize > _maxMetadata) _invalid();
+      final moov = _Box(
+        'moov',
+        _readAt(
+          file,
+          box.offset + box.headerSize,
+          box.size - box.headerSize,
+          length,
+        ),
+      );
+      final meta = moov.child('udta')?.child('meta') ?? moov.child('meta');
+      if (meta == null || meta.data.length < 4) return {};
+      final ilst = _Box(
+        'meta',
+        Uint8List.sublistView(meta.data, 4),
+      ).child('ilst');
+      if (ilst == null) return {};
+      final result = <String, List<Uint8List>>{};
+      for (final item in ilst.children) {
+        var key = item.type;
+        if (key == '----') {
+          final name = item.child('name');
+          final mean = item.child('mean');
+          if (name == null ||
+              name.data.length < 4 ||
+              mean == null ||
+              mean.data.length < 4 ||
+              utf8.decode(mean.data.sublist(4), allowMalformed: true) !=
+                  'com.apple.iTunes') {
+            continue;
+          }
+          key = utf8
+              .decode(name.data.sublist(4), allowMalformed: true)
+              .toUpperCase();
+        }
+        for (final data in item.children.where(
+          (child) => child.type == 'data',
+        )) {
+          if (data.data.length >= 8) {
+            (result[key] ??= []).add(Uint8List.sublistView(data.data, 8));
+          }
+        }
+      }
+      return result;
+    }
+    return {};
+  } finally {
+    file.closeSync();
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-09",
+  "status": "implemented_and_verified",
+  "checkpoint_commits": {
+    "mansou": "a7521d92",
+    "audio_floating_cover": "bce3eb74"
+  },
+  "scope": [
+    "系列→书籍→音轨→支持的内嵌章节导航",
+    "MP3 ID3v2.2/2.3/2.4 与 MP4 元数据和 JPEG/PNG 封面",
+    "显式专辑、作者、系列卷序身份归书；盘号轨号排序",
+    "原子提交、文件去重、失败恢复、并发导入和删除竞态保护",
+    "Audiobookshelf 首系列/卷序映射与真实封面离线缓存",
+    "既有本地书打开时补读元数据，保留用户覆盖和播放时钟"
+  ],
+  "validation": {
+    "analyze": "passed",
+    "full_flutter_test": {
+      "passed": 5584,
+      "failed": 0
+    },
+    "real_contract": {
+      "ffmpeg_ffprobe": "MP3/M4A/M4B 标题、专辑、作者、盘号轨号与内嵌 JPEG 字节一致",
+      "audiobookshelf": "既有服务只读浏览/详情字段对照；无效 Token 返回 401；未修改服务配置或书库",
+      "nonempty_series_and_cover_failure": "本地 HTTP 契约服务验证非空系列/小数卷序、服务器封面成功缓存及 503 后使用内嵌封面"
+    },
+    "widget_visual": {
+      "sizes": [
+        [
+          390,
+          844
+        ],
+        [
+          800,
+          844
+        ],
+        [
+          1280,
+          844
+        ]
+      ],
+      "navigation": "系列→数值排序书籍→音轨→章节通过",
+      "images": "已检查真实图片与默认封面并存的三尺寸组件截图；图片在页面显示前预加载"
+    },
+    "git_diff_check": "passed",
+    "documentation_local_links": "passed",
+    "final_default_cover": {
+      "style": "内置 imagegen 生成宣纸、灰墨耳机、水面涟漪与上半留白的默认书库封面；真实内嵌及来源封面继续优先",
+      "asset": "assets/images/default_audiobook_cover.jpg",
+      "dimensions": [
+        600,
+        800
+      ],
+      "bytes": 79027,
+      "targeted_tests": {
+        "passed": 21,
+        "failed": 0
+      },
+      "analyze": "passed",
+      "widget_visual": "390、800、1280 三种宽度的系列页显示检查通过",
+      "android": "arm64 release 构建及覆盖安装成功；书库保留四本演示书，午后随笔与海岛来信使用新默认图，初航与归航保留内嵌图；真机书库显示已确认"
+    }
+  },
+  "resolved_failures": [
+    {
+      "category": "test_fixture",
+      "issue": "初始 PNG 夹具不可解码，8 项图片断言失败",
+      "resolution": "使用 CRC 正确的 PNG 夹具，保留严格解码验证"
+    },
+    {
+      "category": "test_harness",
+      "issue": "测试 IOSink 与 Uint8List 流泛型不匹配",
+      "resolution": "显式将测试流转换为 List<int> 后写文件"
+    },
+    {
+      "category": "existing_behavior_incompatible_with_hierarchy",
+      "issue": "保存书籍覆盖主音轨标题",
+      "resolution": "仅重绑主资产，保留音轨标题；补正式打开/去重/用户元数据回归"
+    },
+    {
+      "category": "introduced_by_change",
+      "issue": "内嵌 JPEG 因 decoder 标识 jpg 被忽略",
+      "resolution": "按锁定依赖使用 jpg 标识、image/jpeg MIME，并补 JPEG 永久回归与真实文件契约"
+    },
+    {
+      "category": "introduced_by_change",
+      "issue": "3 项应用壳回归因音频事务依赖提前创建数据库出现残留计时器",
+      "resolution": "实际音频导入时才解析音频事务依赖；42 项定向及最终全量通过"
+    },
+    {
+      "category": "test_harness",
+      "issue": "图像已在假异步加载后再次等待预缓存造成截图等待阻塞",
+      "resolution": "先在空页面真实异步预加载图片，再建立待测页面"
+    },
+    {
+      "category": "execution_environment",
+      "issue": "同一 checkout 并发 Flutter 测试任务时 native-assets 清单缺失",
+      "resolution": "不清库、不改超时，改为串行执行后全量通过"
+    }
+  ],
+  "boundaries": [
+    "初始自动化与契约验收未含真机；后续已通过 Android 正式入口验证系列、音轨和章节导航及最终封面显示，本记录不将其外推为声音听辨验收",
+    "不自动合并既有分立书籍，不按相似文件名猜测归书",
+    "Audiobookshelf 本地模型保留首个有效系列，非空映射由受控服务覆盖；既有服务样本不保证含非空系列",
+    "章节沿用现有 M4A/M4B Nero/QuickTime 内嵌目录；无目录的 MP3 按音轨播放",
+    "没有 schema、依赖或平台宿主工程变更"
+  ],
+  "unresolved": []
+}

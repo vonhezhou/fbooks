@@ -24,6 +24,11 @@ This repository is a clean implementation with a working first reading slice:
   optional text following, per-book clocks and paused restart recovery.
 - import MP3/M4A/M4B as standalone audiobooks, with a dedicated player,
   library filter, format-specific progress and repairable primary tracks.
+- extract embedded ID3 and MP4 audiobook metadata and JPEG/PNG covers, falling back
+  to a dedicated library cover; group explicitly matching album/author files into
+  ordered tracks while retaining existing book identities and playback clocks.
+- browse audiobooks by series, book, track and supported embedded chapter, with
+  numeric volume ordering and Audiobookshelf series and offline cover support.
 - navigate supported Nero/QuickTime embedded M4A/M4B chapters, keeping the
   current play/pause state and the same durable audio clock.
 - pair local MP3/M4A/M4B tracks with an existing book, with managed files,

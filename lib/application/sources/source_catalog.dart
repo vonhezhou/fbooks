@@ -18,6 +18,8 @@ class CatalogBook {
     this.publishedAt,
     this.tags = const [],
     this.audioTracks = const [],
+    this.series,
+    this.seriesNumber,
   });
 
   final LibrarySource source;
@@ -33,6 +35,8 @@ class CatalogBook {
   final DateTime? publishedAt;
   final List<String> tags;
   final List<CatalogAudioTrack> audioTracks;
+  final String? series;
+  final String? seriesNumber;
 
   bool get isComic => format == PublicationFormat.comicArchive;
   bool get canReadOnline => source.kind == LibrarySourceKind.mansou;

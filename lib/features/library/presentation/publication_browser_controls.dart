@@ -76,6 +76,8 @@ List<Publication> filterPublications(
     final matchesQuery =
         normalizedQuery.isEmpty ||
         publication.title.toLowerCase().contains(normalizedQuery) ||
+        (publication.series?.toLowerCase().contains(normalizedQuery) ??
+            false) ||
         publication.authors.any(
           (author) => author.toLowerCase().contains(normalizedQuery),
         );

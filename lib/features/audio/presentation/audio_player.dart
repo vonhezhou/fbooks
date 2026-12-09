@@ -339,7 +339,12 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
                             child: Text(l10n.audioEmpty),
                           )
                         : Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
+                              Text(
+                                l10n.audioTracksCount(items.length),
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
                               for (final track in items)
                                 ListTile(
                                   key: ValueKey('audio-track-${track.id}'),

@@ -249,11 +249,19 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
       }
     }
     final authors = metadata['authors'] as List?;
+    final series = (metadata['series'] as List? ?? const [])
+        .whereType<Map>()
+        .where(
+          (s) => s['name'] is String && (s['name'] as String).trim().isNotEmpty,
+        )
+        .firstOrNull;
     return CatalogBook(
       source: source,
       key: item['id'] as String,
       sourceKey: item['libraryId'] as String,
       title: metadata['title'] as String,
+      series: series?['name'] as String? ?? metadata['seriesName'] as String?,
+      seriesNumber: series?['sequence']?.toString(),
       format: PublicationFormat.audio,
       authors: authors == null
           ? [

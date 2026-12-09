@@ -2284,4 +2284,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get transferUploadFailureHelp => '上传未完成，请在原浏览器继续，或跳过这本书。';
+
+  @override
+  String get audioSeries => '有声书系列';
+
+  @override
+  String get audioStandalone => '独立有声书';
+
+  @override
+  String audioBooksCount(int count) {
+    return '$count 本书';
+  }
+
+  @override
+  String audioTracksCount(int count) {
+    return '$count 条音轨';
+  }
 }

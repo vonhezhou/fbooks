@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -12,6 +13,11 @@ class AudiobookshelfTestServer {
   bool omitSecond = false;
   bool unsupported = false;
   bool redirect = false;
+  Uint8List? coverBytes;
+  final audioBytes = <int, Uint8List>{};
+  bool failCover = false;
+  String? seriesName;
+  String? seriesNumber;
   Completer<void>? waitDownload;
   Completer<void>? downloadStarted;
   final requests = <String>[];
@@ -34,8 +40,13 @@ class AudiobookshelfTestServer {
           {'name': 'Author'},
         ],
         'description': 'Local contract sample',
+        if (seriesName != null)
+          'series': [
+            {'id': 'series-1', 'name': seriesName, 'sequence': seriesNumber},
+          ],
       },
       'tags': ['Sample'],
+      if (coverBytes != null || failCover) 'coverPath': '/server/cover.png',
       'audioFiles': [
         for (final i in (omitSecond ? [1] : [2, 1]))
           {
@@ -80,6 +91,13 @@ class AudiobookshelfTestServer {
         );
       } else if (request.uri.path.endsWith('/items/item-1')) {
         request.response.write(malformed ? '{' : jsonEncode(item()));
+      } else if (request.uri.path.endsWith('/cover')) {
+        if (failCover) {
+          request.response.statusCode = 503;
+        } else {
+          request.response.headers.contentType = ContentType('image', 'png');
+          request.response.add(coverBytes!);
+        }
       } else if (request.uri.path.endsWith('/download')) {
         final index = request.uri.path.contains('file-1') ? 1 : 2;
         if (downloadStarted?.isCompleted == false) downloadStarted!.complete();
@@ -90,7 +108,8 @@ class AudiobookshelfTestServer {
         } else if (failDownload == index) {
           request.response.statusCode = 503;
         } else {
-          final bytes = [changed ? index + 10 : index, 2, 3, 4];
+          final bytes =
+              audioBytes[index] ?? [changed ? index + 10 : index, 2, 3, 4];
           if (truncateDownload == index) {
             final socket = await request.response.detachSocket(
               writeHeaders: false,

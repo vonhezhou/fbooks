@@ -18,6 +18,8 @@ class PublicationMetadataPatch {
     this.description,
     this.publishedAt,
     this.tags,
+    this.series,
+    this.seriesNumber,
   });
 
   final String? title;
@@ -25,6 +27,8 @@ class PublicationMetadataPatch {
   final String? description;
   final DateTime? publishedAt;
   final List<String>? tags;
+  final String? series;
+  final String? seriesNumber;
 
   Publication applyTo(Publication publication) {
     final sourceMetadata = publication.withoutMetadataOverrides();
@@ -33,8 +37,8 @@ class PublicationMetadataPatch {
       publisher: sourceMetadata.publisher,
       language: sourceMetadata.language,
       identifier: sourceMetadata.identifier,
-      series: sourceMetadata.series,
-      seriesNumber: sourceMetadata.seriesNumber,
+      series: series ?? sourceMetadata.series,
+      seriesNumber: seriesNumber ?? sourceMetadata.seriesNumber,
       id: publication.id,
       source: publication.source,
       title: title ?? sourceMetadata.title,

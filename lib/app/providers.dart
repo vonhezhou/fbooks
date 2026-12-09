@@ -1,3 +1,7 @@
+import 'package:fbooks/application/audio/audio_metadata_refresh.dart';
+import 'package:fbooks/application/audio/audio_metadata.dart';
+import 'package:fbooks/application/audio/audio_publication_importer.dart';
+import 'package:fbooks/data/audio/embedded_audio_metadata_reader.dart';
 import 'package:fbooks/data/transfers/disk_capacity.dart';
 import 'package:fbooks/application/transfers/wifi_import_worker.dart';
 import 'package:fbooks/application/transfers/transfer_tasks.dart';
@@ -288,6 +292,8 @@ final audiobookshelfImporterProvider = Provider<AudiobookshelfImporter>(
     tracks: ref.watch(audioTrackRepositoryProvider),
     assets: ref.watch(managedAssetStoreProvider),
     inspector: ref.watch(audioFileInspectorProvider),
+    metadataReader: ref.watch(audioMetadataReaderProvider),
+    covers: ref.watch(publicationCoverStoreProvider),
   ),
 );
 
@@ -625,6 +631,30 @@ final comicArchiveFileNameEncodingRepositoryProvider =
       return SharedPreferencesComicArchiveFileNameEncodingRepository();
     });
 
+final audioMetadataRefreshProvider = Provider<AudioMetadataRefresh>(
+  (ref) => AudioMetadataRefresh(
+    publications: ref.watch(publicationRepositoryProvider),
+    reader: ref.watch(audioMetadataReaderProvider),
+    tracks: ref.watch(audioTrackRepositoryProvider),
+    covers: ref.watch(publicationCoverStoreProvider),
+    files: ref.watch(managedAssetStoreProvider),
+    transaction: (action) =>
+        ref.read(localDatabaseProvider).transaction(action),
+  ),
+);
+final audioMetadataReaderProvider = Provider<AudioMetadataReader>(
+  (ref) => const EmbeddedAudioMetadataReader(),
+);
+final audioPublicationImporterProvider = Provider<AudioPublicationImporter>(
+  (ref) => AudioPublicationImporter(
+    publications: ref.watch(publicationRepositoryProvider),
+    tracks: ref.watch(audioTrackRepositoryProvider),
+    inspector: ref.watch(audioFileInspectorProvider),
+    transaction: (action) =>
+        ref.read(localDatabaseProvider).transaction(action),
+  ),
+);
+
 final publicationFormatInspectorProvider = Provider<PublicationFormatInspector>(
   (ref) => PublicationInspectorRegistry([
     ArchiveComicPublicationInspector(),
@@ -634,7 +664,10 @@ final publicationFormatInspectorProvider = Provider<PublicationFormatInspector>(
     LocalDocumentPublicationInspector(),
     PdfPublicationInspector(),
     TextPublicationInspector(),
-    AudioPublicationInspector(ref.watch(audioFileInspectorProvider)),
+    AudioPublicationInspector(
+      ref.watch(audioFileInspectorProvider),
+      metadataReader: ref.watch(audioMetadataReaderProvider),
+    ),
   ]),
 );
 
@@ -681,6 +714,7 @@ final localPublicationImporterProvider = Provider<LocalPublicationImporter>((
     publicationFormatInspector: ref.watch(publicationFormatInspectorProvider),
     publicationCoverStore: ref.watch(publicationCoverStoreProvider),
     assetWriter: ref.watch(localPublicationAssetWriterProvider),
+    audioImporter: () => ref.read(audioPublicationImporterProvider),
   );
 });
 
@@ -1202,6 +1236,7 @@ final localAudioImporterProvider = Provider<LocalAudioImporter>(
     tracks: ref.watch(audioTrackRepositoryProvider),
     files: ref.watch(managedAssetStoreProvider),
     inspector: ref.watch(audioFileInspectorProvider),
+    metadataReader: ref.watch(audioMetadataReaderProvider),
   ),
 );
 final audioPublicationTracksProvider = Provider<AudioPublicationTracks>(
@@ -1209,6 +1244,7 @@ final audioPublicationTracksProvider = Provider<AudioPublicationTracks>(
     publications: ref.watch(publicationRepositoryProvider),
     tracks: ref.watch(audioTrackRepositoryProvider),
     inspector: ref.watch(audioFileInspectorProvider),
+    refreshMetadata: ref.watch(audioMetadataRefreshProvider).refresh,
   ),
 );
 final audioTracksProvider = StreamProvider.autoDispose

@@ -2390,4 +2390,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get transferUploadFailureHelp =>
       'Upload did not finish. Continue in the original browser, or skip this book.';
+
+  @override
+  String get audioSeries => 'Audiobook series';
+
+  @override
+  String get audioStandalone => 'Standalone audiobooks';
+
+  @override
+  String audioBooksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books',
+      one: '1 book',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String audioTracksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks',
+      one: '1 track',
+    );
+    return '$_temp0';
+  }
 }

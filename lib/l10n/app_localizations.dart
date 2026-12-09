@@ -4357,6 +4357,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upload did not finish. Continue in the original browser, or skip this book.'**
   String get transferUploadFailureHelp;
+
+  /// No description provided for @audioSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobook series'**
+  String get audioSeries;
+
+  /// No description provided for @audioStandalone.
+  ///
+  /// In en, this message translates to:
+  /// **'Standalone audiobooks'**
+  String get audioStandalone;
+
+  /// No description provided for @audioBooksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 book} other{{count} books}}'**
+  String audioBooksCount(int count);
+
+  /// No description provided for @audioTracksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 track} other{{count} tracks}}'**
+  String audioTracksCount(int count);
 }
 
 class _AppLocalizationsDelegate
