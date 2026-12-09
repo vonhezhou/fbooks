@@ -21,12 +21,112 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fbooks/features/reader/presentation/pdf_reader_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  for (final (width, settleMenu) in [
+    (800.0, false),
+    (800.0, true),
+    (400.0, false),
+    (400.0, true),
+  ]) {
+    testWidgets(
+      'short PDF highlight tap saves width=$width settle=$settleMenu',
+      (tester) async {
+        tester.view.physicalSize = Size(width, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final directory = await tester.runAsync(
+          () => Directory.systemTemp.createTemp('fbooks-pdf-short-tap-'),
+        );
+        final file = File('${directory!.path}/book.pdf');
+        await tester.runAsync(() => file.writeAsBytes([1]));
+        final previousEngine = PdfrxEntryFunctions.instance;
+        final previousCache = Pdfrx.cacheDirectoryPath;
+        PdfrxEntryFunctions.instance = _SelectionPdfEngine();
+        Pdfrx.cacheDirectoryPath = directory.path;
+        addTearDown(() async {
+          PdfrxEntryFunctions.instance = previousEngine;
+          Pdfrx.cacheDirectoryPath = previousCache;
+          await directory.delete(recursive: true);
+        });
+        final annotations = MemoryReadingAnnotations();
+        await tester.pumpWidget(
+          _app(
+            _PublicationRepository(
+              _publication(
+                assets: [
+                  PublicationAsset(
+                    id: 'asset',
+                    publicationId: 'pdf',
+                    kind: PublicationAssetKind.localFile,
+                    location: file.uri,
+                  ),
+                ],
+              ),
+            ),
+            annotations: annotations,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final controller = tester
+            .widget<PdfViewer>(find.byType(PdfViewer))
+            .controller!;
+        final loadedText = await controller.document.pages.single
+            .loadStructuredText();
+        expect(loadedText.fullText, contains('saved'));
+        final page = controller.layout.pageLayouts.single;
+        final point = controller.documentToGlobal(
+          page.topLeft + const Offset(83, 62),
+        )!;
+        final selection = await tester.startGesture(
+          point,
+          kind: PointerDeviceKind.touch,
+        );
+        await tester.pump(kLongPressTimeout + const Duration(milliseconds: 1));
+        await selection.up();
+        final highlight = find.text('Highlight');
+        await tester.pump();
+        if (highlight.evaluate().isEmpty) {
+          await tester.tap(find.byTooltip('More'));
+          await tester.pump();
+        }
+        for (
+          var frame = 0;
+          frame < 12 && highlight.hitTestable().evaluate().isEmpty;
+          frame++
+        ) {
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        expect(highlight.hitTestable(), findsOneWidget);
+        if (settleMenu) await tester.pumpAndSettle();
+        final beforeButton = highlight.evaluate().single;
+        final save = await tester.startGesture(
+          tester.getCenter(highlight),
+          kind: PointerDeviceKind.touch,
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(identical(beforeButton, highlight.evaluate().single), isTrue);
+        await save.up(timeStamp: const Duration(milliseconds: 50));
+        await tester.pumpAndSettle();
+        expect(annotations.items, hasLength(1));
+        expect(annotations.items.single.quote, 'saved');
+        final locator = annotations.items.single.locator as PdfPageLocator;
+        expect(locator.textRanges.single.start, 2);
+        expect(locator.textRanges.single.end, 7);
+        expect(controller.pageNumber, 1);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('PDF page input survives keyboard resize during navigation', (
     tester,
   ) async {
@@ -467,10 +567,11 @@ Widget _app(
   bool dark = false,
   _PdfPreferencesRepository? preferences,
   _ProgressRepository? progressRepository,
+  MemoryReadingAnnotations? annotations,
 }) => ProviderScope(
   overrides: [
     readingAnnotationRepositoryProvider.overrideWithValue(
-      MemoryReadingAnnotations(),
+      annotations ?? MemoryReadingAnnotations(),
     ),
     readingStatisticsRepositoryProvider.overrideWith((ref) {
       final repository = MemoryReadingStatistics();
@@ -632,4 +733,33 @@ class _NavigationToken implements PdfPageRenderCancellationToken {
   bool isCanceled = false;
   @override
   void cancel() => isCanceled = true;
+}
+
+class _SelectionPdfEngine extends _PendingPdfEngine {
+  @override
+  Future<PdfDocument> openFile(
+    String filePath, {
+    PdfPasswordProvider? passwordProvider,
+    bool firstAttemptByEmptyPassword = true,
+    bool useProgressiveLoading = false,
+  }) async => _SelectionDocument();
+}
+
+class _SelectionDocument extends _NavigationDocument {
+  late final List<PdfPage> _selectionPages = [_SelectionPage(this, 1)];
+
+  @override
+  List<PdfPage> get pages => _selectionPages;
+}
+
+class _SelectionPage extends _NavigationPage {
+  _SelectionPage(super.document, super.pageNumber);
+  @override
+  Future<PdfPageRawText?> loadText() async {
+    const text = 'A saved highlight survives a quick tap.';
+    return PdfPageRawText(text, [
+      for (var i = 0; i < text.length; i++)
+        PdfRect(50 + i * 9.0, 740, 58 + i * 9.0, 720),
+    ]);
+  }
 }

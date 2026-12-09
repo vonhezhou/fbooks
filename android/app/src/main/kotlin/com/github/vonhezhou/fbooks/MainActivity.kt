@@ -78,6 +78,14 @@ class MainActivity : AudioServiceActivity() {
         if (savedInstanceState == null) receive(intent)
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // 系统选择器返回后可能没有原生焦点；保留已有子视图焦点，避免首个翻页键被吞掉。
+        if (hasFocus && currentFocus == null) {
+            findViewById<FlutterView>(FLUTTER_VIEW_ID)?.requestFocus()
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         flutterEngine.addEngineLifecycleListener(readerEngineListener)

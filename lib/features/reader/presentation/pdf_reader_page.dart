@@ -750,7 +750,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       child: Semantics(
         container: true,
         explicitChildNodes: true,
-        child: AdaptiveTextSelectionToolbar.buttonItems(
+        child: _PdfSelectionToolbar(
           anchors: pdfContextMenuAnchors(
             viewport: _viewer.viewSize,
             primary: params.anchorA,
@@ -758,7 +758,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
             start: _viewer.doc2local.rectToLocal(context, params.a?.rect),
             end: _viewer.doc2local.rectToLocal(context, params.b?.rect),
           ),
-          buttonItems: items,
+          items: items,
         ),
       ),
     );
@@ -1483,4 +1483,59 @@ PdfPageLayout layoutPdfPages(
         ? Size(offset, crossExtent)
         : Size(crossExtent, offset),
   );
+}
+
+// pdfrx 测量选区手柄时会重建菜单。按钮不变时保留实例，避免工具栏
+// didUpdateWidget 重置溢出布局并取消尚未抬起的点击。
+class _PdfSelectionToolbar extends StatefulWidget {
+  const _PdfSelectionToolbar({required this.anchors, required this.items});
+  final TextSelectionToolbarAnchors anchors;
+  final List<ContextMenuButtonItem> items;
+
+  @override
+  State<_PdfSelectionToolbar> createState() => _PdfSelectionToolbarState();
+}
+
+class _PdfSelectionToolbarState extends State<_PdfSelectionToolbar> {
+  List<Widget>? _buttons;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _buttons = null;
+  }
+
+  @override
+  void didUpdateWidget(_PdfSelectionToolbar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.items.length != oldWidget.items.length ||
+        widget.items.indexed.any(
+          (entry) =>
+              entry.$2.type != oldWidget.items[entry.$1].type ||
+              entry.$2.label != oldWidget.items[entry.$1].label ||
+              (entry.$2.onPressed == null) !=
+                  (oldWidget.items[entry.$1].onPressed == null),
+        )) {
+      _buttons = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _buttons ??= AdaptiveTextSelectionToolbar.getAdaptiveButtons(context, [
+      for (final (index, item) in widget.items.indexed)
+        ContextMenuButtonItem(
+          type: item.type,
+          label: item.label,
+          // 使用最新菜单参数，不能缓存旧选区的操作闭包。
+          onPressed: item.onPressed == null
+              ? null
+              : () => widget.items[index].onPressed?.call(),
+        ),
+    ]).toList();
+    return AdaptiveTextSelectionToolbar(
+      anchors: widget.anchors,
+      children: _buttons!,
+    );
+  }
 }

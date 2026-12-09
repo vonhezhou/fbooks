@@ -431,6 +431,53 @@ void main() {
     },
   );
 
+  testWidgets('refreshes both library cards after closing a paired workspace', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      home: Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            PublicationSliver(
+              publications: const [first, second],
+              viewMode: PublicationViewMode.cards,
+              selectionMode: false,
+              selectedPublicationIds: const {},
+              onSelectionChanged: (_) {},
+              onSelectionStarted: (_) {},
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('publication-card-first')));
+    await tester.pumpAndSettle();
+    await pair(tester);
+    for (final (id, page) in [('first', 3), ('second', 4)]) {
+      await tester.tap(find.byKey(ValueKey('reader-select-$id')));
+      await tester.pumpAndSettle();
+      navigation(tester, id).onPageSelected(page);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+    final saved = Map<String, ReadingProgress>.of(progress.values);
+    expect(saved.keys, containsAll([first.id, second.id]));
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+    for (final book in [first, second]) {
+      final card = find.byKey(ValueKey('publication-card-${book.id}'));
+      final percentage = (saved[book.id]!.progression! * 100).round();
+      expect(
+        find.descendant(of: card, matching: find.text('$percentage%')),
+        findsOneWidget,
+        reason: 'Each book card must read its saved progress on return',
+      );
+    }
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets(
     'focus transfers timing and keys, closing one book retains its companion',
     (tester) async {

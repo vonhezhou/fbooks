@@ -37,9 +37,9 @@ Future<void> openReaderWorkspace(
   );
   await navigator.push(route);
   await route.completed;
-  // 阅读中窗口尺寸变化可能卸载原书库组件，导航容器仍可刷新返回后的进度。
+  // 窗口变化可能卸载原书库；路由结束后一并刷新先后打开过的伴读书进度。
   if (navigator.mounted) {
-    container.invalidate(readingProgressProvider(publication.id));
+    container.invalidate(readingProgressProvider);
   }
 }
 

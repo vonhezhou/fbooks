@@ -3,6 +3,7 @@ import 'package:fbooks/application/statistics/reading_statistics_coordinator.dar
 import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
+import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +38,7 @@ void main() {
     WidgetTester tester, {
     ScrollController? scroll,
     bool compact = false,
+    bool responsiveToolbar = false,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -77,10 +79,14 @@ void main() {
                         : ReaderStatistics(
                             publicationId: 'book',
                             child: Scaffold(
-                              appBar: PreferredSize(
-                                preferredSize: const Size.fromHeight(56),
-                                child: ReaderTimerButton(compact: compact),
-                              ),
+                              appBar: responsiveToolbar
+                                  ? const ReaderToolbar(title: 'Book')
+                                  : PreferredSize(
+                                      preferredSize: const Size.fromHeight(56),
+                                      child: ReaderTimerButton(
+                                        compact: compact,
+                                      ),
+                                    ),
                               body: const Center(child: Text('Content')),
                             ),
                           ),
@@ -104,6 +110,41 @@ void main() {
     await tester.pump(Duration(seconds: seconds));
     await tester.pump();
   }
+
+  testWidgets('first short timer tap after toolbar resize opens its dialog', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1.5;
+    tester.view.physicalSize = const Size(1920, 1200);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await pump(tester, responsiveToolbar: true);
+    final originalState = state(tester);
+    final originalSession = originalState.record!.id;
+    final button = find.byKey(const Key('reading-timer-status'));
+    expect(
+      tester.widget<ReaderTimerButton>(find.byType(ReaderTimerButton)).compact,
+      isFalse,
+    );
+
+    tester.view.physicalSize = const Size(1280, 1200);
+    // 只完成窗口变化后的首帧，不用动画全部稳定来掩盖首次点击问题。
+    await tester.pump();
+    expect(
+      tester.widget<ReaderTimerButton>(find.byType(ReaderTimerButton)).compact,
+      isTrue,
+    );
+    final gesture = await tester.startGesture(tester.getCenter(button));
+    await tester.pump(const Duration(milliseconds: 50));
+    await gesture.up(timeStamp: const Duration(milliseconds: 50));
+    await tester.pump();
+    expect(find.byKey(const Key('reading-timer-toggle')), findsOneWidget);
+    expect(identical(state(tester), originalState), isTrue);
+    expect(state(tester).record!.id, originalSession);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
 
   for (final compact in [true, false]) {
     testWidgets('timer button owns its state description compact=$compact', (
