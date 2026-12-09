@@ -1,5 +1,23 @@
 # Fbooks architecture
 
+构建使用仓库的 `tool/flutter` 入口，在 Git 忽略的 `.toolchains/flutter/` 中准备
+Flutter 3.47.9 的独立副本，应用上游 `b304cf18b686` 的语义节点发送修复和本地
+`geometry-reparent-v1` 几何缓存修复；后者在祖先语义边界变化时刷新当前节点，避免
+原生按钮坐标重复叠加祖先偏移，仍保留尺寸／可见性不变时的子树短路。引擎与
+依赖锁不变，共享 SDK 不修改。补丁、基础提交与前后源码摘要由
+[工具链清单](../tool/flutter_patches/manifest.json)固定；具体命令见 README。
+`tool/flutter` 在执行分析、测试和构建前核对包配置中的 Flutter SDK 路径，旧路径残留时
+要求重新执行锁定依赖解析，避免新工具入口实际加载旧框架。缓存修复的冷启动与原生点击证据见
+[iPad语义几何验收](validation/comic-toolbar-semantics-geometry-ipad-20261208.json)。
+SDK 包根仅接受本地文件 URI，按宿主路径规则解析，拒绝只因 path 相同而冒充本地根的远程
+scheme／authority；[14项工具保护回归](validation/flutter-sdk-package-uri-boundary-20261208.json)
+覆盖旧根、编码路径和远程根边界，Windows 原生运行仍按既有延期保留。
+[iPhone独立Profile补验](validation/comic-toolbar-geometry-fixed-iphone-20261208.json)
+已覆盖真实Files导入、原生关闭／伴读及两个冷进程，旧个别输入与独立签名诊断边界仍保留。
+当前补丁 SDK 的 [iPhone 横屏 RTL 双页帧预算](validation/comic-current-sdk-frame-p95-ios-physical-20261208.json)
+已补 Mesh／Shader 的同画面对照，两组共2100帧、60次完整定位通过原P95预算；
+带独立签名诊断条的另组单列，Shader长帧保留，不作跨版本因果性能结论。
+
 原生验收入口的Android身份握手还需区分服务预热与前台Activity：
 [前台就绪计时专项](validation/system-open-android-foreground-ready-20261128.json)
 要求先注册ready监听、保留可能先到的身份，等resumed后才计算原10秒就绪截止，
@@ -232,10 +250,17 @@ presentation -> application -> domain <- data / infrastructure
 - 元数据 JSON v1 只包含有效标题、作者、简介、日期、标签、出版社、语言、标识符、
   丛书/序号、评分与格式；不包含来源记录、内部路径、凭据、阅读记录或原值覆盖模型。
   文件分享与书库备份用途不同，当前分享 JSON 和多轨 ZIP 不提供自动恢复书库入口。
-- 分享使用 share_plus，并传入实际控件锚点供 iPad 使用。取消删除自有临时副本；
+- Android 书籍／元数据分享通过 `fbooks/file_actions` 原生桥，将只读 URI 直接绑定到
+  独立导出请求的快照；受限 FileProvider 不暴露书库或其他缓存，后续分享不清理仍待
+  接收的旧请求。iOS/macOS/Windows 使用 share_plus，并传入实际控件锚点供 iPad 使用。
+  取消删除自有临时副本；
   选中目标、未知结果或通道异常可能仍有接收方读取，保留该次快照。后续导出仅清理
   自有缓存目录内带创建标记、超过七天且不在活动集合中的请求目录。释放幂等，准备
   失败和页面提前退出清理；不把未知结果显示成发送成功。
+- Android 备份分享由 `PlatformBackupFileExchange` 复制独立的
+  `fbooks-backup-share/request-*/backup.zip`，经同一只读桥交接；业务原 ZIP 仍按原流程
+  释放。取消或调用异常只删除本请求，选中或未知结果保留；仅回收带创建标记、超过
+  七天且非活动的旧请求，不影响其他待接收备份。非 Android 平台沿用原分享或目录导出。
 - 桌面导出选择目标目录，流式写入唯一的 .part 文件并完成重命名；取消、失败及
   重试不覆盖旧文件。移动端通过系统分享选择保存目标，不将 Android SAF 树 URI
   当文件系统目录使用。Linux 不提供 share_plus 不支持的文件分享，保留导出。
@@ -949,8 +974,11 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   阅读后的导航恢复；这不代替物理键自动连发节奏、更多速率或真机验收。
 - 自定义绑定在当前阅读器拥有焦点时优先分发，避免正文选择控件吞掉组合键。
   文本编辑器与弹出面板保留自身输入，设备键按当前平台收到的事件分发。
-- Android Activity 创建视图后仅一次请求 `FlutterView` 原生焦点，避免冷启动首个
+- Android Activity 创建视图后请求 `FlutterView` 原生焦点，避免冷启动首个
   PageUp／PageDown 被系统用于恢复焦点而消费；不修改 Dart 编辑焦点或后续按键分发。
+  系统选择器返回时，`onWindowFocusChanged` 在窗口获焦且 `currentFocus == null`
+  时补回原生焦点，保留已有子视图焦点；避免首个导航键只用于恢复焦点而未到达 Dart。
+  [平板模拟器首键对照](validation/tablet-comic-and-android-key-focus-20261208.json)保留修复前后事件和完整定位。
 - Android 增加默认关闭的音量键翻页，上键上一页、下键下一页，每次按下翻一页。
   原生 `dispatchKeyEvent` 仅为已就绪的前台阅读器消费按下、重复和对应抬起，
   长按保持单页动作。面板、编辑输入、后台、窗口失焦与离开阅读页交给系统处理。
@@ -1157,8 +1185,13 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   在iOS27.2.1确认Files双选与菜单2标记后，纯UIKit冷进程仍仅收到Alpha一个URL，
   30秒只读无第二回调；单文件来件及摘要控制组通过。诊断宿主使用额外文件共享开关
   展示自建Samples，来件类型/UTI/原位打开声明相同，不称全部Info或所有提供方等价。
-  此路径在Fbooks代码之前缺失完整集合；继续保留直接多文件未完成状态，不根据
-  已收到的单个URL扫描同目录补入其他文件，也不以分享批次替代该验收。
+  此路径在Fbooks代码之前缺失完整集合。2026-12-07用户接受iPhone12/iOS27.2.1
+  与iPad/iOS26.5 Files此具体限制，批量使用已验系统分享；保留直接多选失败，
+  不根据单个URL扫描同目录补入其他文件，不将分享写为直接打开成功，也不泛化
+  其他系统版本或提供方。[逐条审计与当前入口冒烟](validation/system-open-current-contract-and-C6-audit-20261207.json)
+  补核其余格式及Finder实际拖放已有证据，并以正式main独立iPad模拟器验证有效
+  MOBI正文和加密MOBI拒绝后12表/原位置/资产保持；原C6在已接受边界内完成，
+  真机、听辨和完整无障碍等其他清单要求继续分别保留。
 - 2026-11-27 [Android Files／SAF 专项](validation/system-open-android-native-20261127.json)
   补齐 MOBI、KF8、FB2、Markdown、HTML 与三种音频的受控交接。补充 HTML/Markdown
   精确 MIME 声明，三正一负系统匹配通过；共享文档的 SAF 快照校验包内入口字节，
@@ -1314,7 +1347,8 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
 
 ## Wi-Fi 传书
 
-- 书库工具栏打开传书窗口，由用户选择本机 IPv4 地址并手动开启临时 HTTP 服务。
+- 书库「添加书籍 → Wi-Fi 传书」先进入传输任务页，再点击「开启接收」打开地址选择窗口；
+  接收运行时的工具栏按钮可直接打开窗口。用户选择本机 IPv4 地址并手动开启临时 HTTP 服务。
   端口由系统分配，每次开启生成八位连接口令，口令仅保存在内存。接收窗口明确
   提示传输未加密、仅在可信局域网使用；入站 HTTP 接收不需要关闭 iOS ATS。浏览器页面
   提供中英文提示、多选清单、逐本上传与入库确认、进度和结束批次。单文件上限 2 GiB，同时
@@ -1345,6 +1379,8 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   `/tasks`，确认入库或重复后才上传下一本。失败暂停，可重试原任务或明确跳过；
   导入失败重试复用原文件，上传失败重试需原浏览器重新发送。结束批次取消尚未上传
   的文件和当前接收，已落盘文件继续导入。重开接收会话后旧口令与未上传清单失效。
+  兼容的无 `taskId` 单文件 `/upload` 不加入该批次的 `/tasks` 列表；它仍登记本机会话的
+  全局传输任务，可在原生任务页查看入库结果，不能用批次列表为空判断该单文件上传丢失。
 - 正式 Provider 通过 `disk_usage` 1.0.0 按收件目录查询实际可用字节数；该依赖声明
   支持 Android／iOS／macOS／Windows／Linux。Apple 宿主资源声明磁盘空间检查用途
   E174.1，不采集或上传容量数据。上传前预留剩余上传字节、最大待导入单文件副本和
@@ -1358,6 +1394,8 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   以及待导入／导入期间暂停空闲计时，处理成功或延期失败后重新计满 10 分钟。自动停止保留已提交批次，
   旧会话计时回调不能停止新会话。页面访问与无效上传不会延长空闲时间。
   桌面端也可由用户停止或在应用退出时结束服务。
+  HTTP监听流因网络变化结束或报错时，同样终止会话、清除失效地址/口令并允许重新开启；
+  收尾与start/stop串行，按服务器实例识别旧回调，避免旧会话结束事件停止新会话。
   macOS Release 声明入站网络沙盒权限，iOS/macOS 声明本地网络用途。
 - 2026-11-17 macOS 原生窗口覆盖 390/800/1280 三尺寸，Edge 实际上传、口令拒绝、
   去重及 SQLite 只读失败后的新进程重试通过。验收书库为 43 本，既有 PDF 保留。
