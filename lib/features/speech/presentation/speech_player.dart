@@ -206,9 +206,7 @@ class _SpeechPlaybackHostState extends ConsumerState<SpeechPlaybackHost> {
                                   },
                             child: ConstrainedBox(
                               constraints: BoxConstraints(
-                                maxWidth: compact
-                                    ? (reader != null ? 104 : 152)
-                                    : 460,
+                                maxWidth: compact ? 104 : 460,
                               ),
                               child: Theme(
                                 data: Theme.of(context)

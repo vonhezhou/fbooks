@@ -266,7 +266,7 @@ class PlaybackControls extends StatelessWidget {
                 ),
               ),
             ],
-            if (!compact || style?.onExpand != null)
+            if (!compact)
               IconButton(
                 tooltip: stopLabel,
                 onPressed: onStop,
@@ -275,7 +275,9 @@ class PlaybackControls extends StatelessWidget {
             IconButton(
               tooltip: l10n.expandPlayback,
               onPressed: compact ? style?.onExpand ?? onOpen : onOpen,
-              icon: Icon(compact ? icon : Icons.tune_rounded),
+              icon: Icon(
+                compact ? Icons.keyboard_arrow_up_rounded : Icons.tune_rounded,
+              ),
             ),
             if (style != null && !compact)
               IconButton(

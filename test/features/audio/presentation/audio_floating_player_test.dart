@@ -121,7 +121,19 @@ void main() {
         expect(tester.getRect(controls).top, lessThan(before.top - 100));
         await tester.tap(find.byTooltip('Collapse player'));
         await tester.pumpAndSettle();
-        expect(tester.getSize(controls).width, lessThan(180));
+        expect(tester.getSize(controls).width, lessThanOrEqualTo(104));
+        expect(find.byTooltip('End playback'), findsNothing);
+        expect(find.byIcon(Icons.keyboard_arrow_up_rounded), findsOneWidget);
+        expect(controller.state.running, isTrue);
+        await tester.tap(find.byTooltip('Pause'));
+        await tester.pumpAndSettle();
+        expect(controller.state.running, isFalse);
+        await tester.tap(find.byTooltip('Play'));
+        await tester.pumpAndSettle();
+        expect(controller.state.running, isTrue);
+        await tester.tap(find.byTooltip('Pause'));
+        await tester.pumpAndSettle();
+        expect(controller.state.running, isFalse);
         await captureSourcePreview(
           tester,
           const Key('audio-preview'),
@@ -142,6 +154,10 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byTooltip('Collapse player'));
         await tester.pumpAndSettle();
+        expect(find.byTooltip('End playback'), findsNothing);
+        await tester.tap(find.byTooltip('Expand player'));
+        await tester.pumpAndSettle();
+        expect(opened, 0);
         await tester.tap(find.byTooltip('End playback'));
         await tester.pumpAndSettle();
         expect(
