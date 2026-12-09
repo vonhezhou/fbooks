@@ -37,6 +37,7 @@ class LocalWifiTransfer implements WifiTransfer {
     this.storageReserveBytes = 512 * 1024 * 1024,
     Timer Function(Duration, void Function())? createTimer,
     DateTime Function()? now,
+    Future<HttpServer> Function(InternetAddress, int)? bind,
   }) : tasks = tasks ?? TransferTasks(),
        _ownsTasks = tasks == null,
        _directory =
@@ -45,7 +46,8 @@ class LocalWifiTransfer implements WifiTransfer {
              '${(await getApplicationSupportDirectory()).path}/wifi-inbox',
            )),
        _createTimer = createTimer ?? Timer.new,
-       _now = now ?? DateTime.now;
+       _now = now ?? DateTime.now,
+       _bind = bind ?? ((address, port) => HttpServer.bind(address, port));
   final Future<Directory> Function() _directory;
   final int maximumFileBytes;
   final TransferTasks tasks;
@@ -59,6 +61,7 @@ class LocalWifiTransfer implements WifiTransfer {
   final Timer Function(Duration, void Function()) _createTimer;
   Timer? _idleTimer;
   final DateTime Function() _now;
+  final Future<HttpServer> Function(InternetAddress, int) _bind;
   final _updates = StreamController<WifiTransferState>.broadcast(sync: true);
   final _changes = StreamController<void>.broadcast(sync: true);
   final _entries = <String, SystemFileOpenRequest>{};
@@ -183,7 +186,7 @@ class LocalWifiTransfer implements WifiTransfer {
       if (ip.type != InternetAddressType.IPv4 || ip.address == '0.0.0.0') {
         throw ArgumentError('Select a local IPv4 address');
       }
-      final server = await HttpServer.bind(ip, 0);
+      final server = await _bind(ip, 0);
       _server = server;
       _url = Uri(scheme: 'http', host: ip.address, port: server.port);
       _code = (10000000 + Random.secure().nextInt(90000000)).toString();
@@ -202,10 +205,8 @@ class LocalWifiTransfer implements WifiTransfer {
             }),
           );
         },
-        onError: (Object error) {
-          _error = error;
-          _publish();
-        },
+        onError: (Object error) => _listenerEnded(server, error),
+        onDone: () => _listenerEnded(server),
       );
       _armIdleTimer();
       _publish();
@@ -237,6 +238,18 @@ class LocalWifiTransfer implements WifiTransfer {
       );
     });
     _idleTimer = timer;
+  }
+
+  void _listenerEnded(HttpServer server, [Object? error]) {
+    unawaited(
+      _operation(() async {
+        // 无线接口消失会结束监听；旧会话的晚到事件不能停止新会话。
+        if (!identical(_server, server)) return;
+        await _stop();
+        _error = error ?? const HttpException('Wi-Fi receiver stopped');
+        _publish();
+      }),
+    );
   }
 
   Future<void> _reply(
