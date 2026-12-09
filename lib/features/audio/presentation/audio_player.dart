@@ -416,8 +416,11 @@ class AudioChapterNavigation extends ConsumerWidget {
                 .where((chapter) => chapter.start < value.duration)
                 .toList();
             if (chapters.isEmpty) return const SizedBox.shrink();
+            // 章节解析可带亚毫秒尾数，播放器跳转和保存使用毫秒时钟。
+            // 按同一精度判定归属，暂停跳章后无需播放推进才刷新目录。
             final current = chapters.lastIndexWhere(
-              (chapter) => chapter.start <= value.position,
+              (chapter) =>
+                  chapter.start.inMilliseconds <= value.position.inMilliseconds,
             );
             return OutlinedButton.icon(
               key: const Key('audio-chapters'),

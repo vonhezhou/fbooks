@@ -25,15 +25,17 @@ class _Picker implements LocalAudioPicker {
 }
 
 class _Chapters implements AudioChapterReader {
+  _Chapters({this.secondStart = const Duration(seconds: 12)});
+  final Duration secondStart;
   bool fail = false;
   @override
   Future<List<AudioChapter>> read(Uri file) async {
     if (fail) throw const FormatException('Invalid chapter table');
-    return const [
-      AudioChapter(title: '开篇', start: Duration.zero),
+    return [
+      const AudioChapter(title: '开篇', start: Duration.zero),
       AudioChapter(
         title: 'Chapter two · 较长的多语言章节标题用于窄屏换行检查',
-        start: Duration(seconds: 12),
+        start: secondStart,
       ),
     ];
   }
@@ -231,7 +233,9 @@ void main() {
         media: TestAudioMedia(),
       );
       final picker = _Picker();
-      final chapters = _Chapters()..fail = true;
+      final chapters = _Chapters(
+        secondStart: const Duration(seconds: 12, microseconds: 750),
+      )..fail = true;
       final container = ProviderContainer(
         overrides: [
           audioControllerProvider.overrideWithValue(controller),
@@ -299,6 +303,41 @@ void main() {
       await tester.pumpAndSettle();
       expect(controller.state.position, Duration.zero);
       expect(controller.state.status, AudioPlaybackStatus.paused);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('audio-chapters')),
+          matching: find.text(
+            '${AppLocalizations.of(tester.element(find.byKey(const Key('audio-chapters')))).tableOfContents} · 开篇',
+          ),
+        ),
+        findsOneWidget,
+      );
+      // 暂停跳到带亚毫秒尾数的章节：按钮和重新打开后的选中行必须立即同步。
+      await tester.tap(find.byKey(const Key('audio-chapters')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('audio-chapter-1')));
+      await tester.pumpAndSettle();
+      expect(controller.state.position, const Duration(seconds: 12));
+      expect(controller.state.status, AudioPlaybackStatus.paused);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('audio-chapters')),
+          matching: find.text(
+            '${AppLocalizations.of(tester.element(find.byKey(const Key('audio-chapters')))).tableOfContents} · Chapter two · 较长的多语言章节标题用于窄屏换行检查',
+          ),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const Key('audio-chapters')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ListTile>(find.byKey(const ValueKey('audio-chapter-1')))
+            .selected,
+        isTrue,
+      );
+      await tester.tap(find.byKey(const ValueKey('audio-chapter-0')));
+      await tester.pumpAndSettle();
       // 目录面板打开后切换音轨，旧面板结果不得跳转新音轨。
       await tester.tap(find.byKey(const Key('audio-chapters')));
       await tester.pumpAndSettle();

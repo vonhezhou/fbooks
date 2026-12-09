@@ -6,6 +6,58 @@ import '../../../tool/page_curl_lab/curl_drag.dart';
 import '../../../tool/page_curl_lab/curl_geometry.dart';
 
 void main() {
+  test('portrait held drag keeps its curve branch through tilt saturation and back', () {
+    const size = Size(390, 300), origin = Offset(390, 150);
+    CurlDragPose? previous;
+    List<Offset>? lastCorners;
+    List<Offset>? firstCorners;
+    for (final y in [
+      for (var y = 150.0; y >= 40; y--) y,
+      for (var y = 40.0; y <= 150; y++) y,
+    ]) {
+      final pose = resolveForwardCurlDrag(
+        size,
+        origin,
+        Offset(330, y),
+        previous: previous,
+      );
+      final g = CurlGeometry(
+        size: size,
+        progress: pose.progress,
+        grabY: pose.grabY,
+        tilt: pose.tilt,
+        cornerWeight: pose.cornerWeight,
+        horizontalWeight: pose.horizontalWeight,
+        diagonalWeight: pose.diagonalWeight,
+        cornerLimit: pose.cornerLimit,
+      );
+      final corners = [
+        for (final p in [
+          Offset.zero,
+          const Offset(390, 0),
+          const Offset(0, 300),
+          const Offset(390, 300),
+        ])
+          g.project(p.dx, p.dy).position,
+      ];
+      if (lastCorners != null) {
+        for (var i = 0; i < corners.length; i++) {
+          expect(
+            (corners[i] - lastCorners[i]).distance,
+            lessThan(size.width * .03),
+            reason: 'one-pixel move to y=$y corner=$i',
+          );
+        }
+      }
+      firstCorners ??= corners;
+      lastCorners = corners;
+      previous = pose;
+    }
+    for (var i = 0; i < lastCorners!.length; i++) {
+      expect((lastCorners[i] - firstCorners![i]).distance, lessThan(1));
+    }
+  });
+
   test('Books 起手边界接受水平及等斜拖，忽略竖直占优的新手势', () {
     expect(curlDragHasHorizontalIntent(Offset.zero), isTrue);
     for (final sign in [-1.0, 1.0]) {

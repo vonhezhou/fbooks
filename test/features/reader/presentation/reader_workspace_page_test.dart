@@ -5,6 +5,11 @@ import 'package:fbooks/data/preferences/shared_preferences_reader_assistance_rep
 import '../../../support/memory_reader_hardware_keys.dart';
 
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/app/theme.dart';
+import 'package:fbooks/domain/audio/audio_playback.dart';
+import 'package:fbooks/domain/audio/media_overlay.dart';
+import 'package:fbooks/domain/speech/speech_playback.dart';
+import 'package:fbooks/features/speech/presentation/speech_player.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/features/library/presentation/publication_list.dart';
@@ -130,6 +135,8 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     Size size = const Size(1280, 820),
+    double devicePixelRatio = 1,
+    bool playbackHost = false,
     Widget? home,
     MemoryReaderHardwareKeys? hardware,
     TextReadingPreferences preferences = const TextReadingPreferences(
@@ -137,12 +144,21 @@ void main() {
     ),
   }) async {
     tester.view.physicalSize = size;
-    tester.view.devicePixelRatio = 1;
+    tester.view.devicePixelRatio = devicePixelRatio;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          speechPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const SpeechPlayback()),
+          ),
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           if (hardware != null)
             readerHardwareKeysProvider.overrideWithValue(hardware),
           libraryPublicationsProvider.overrideWith(
@@ -169,6 +185,12 @@ void main() {
           readingStatisticsClockProvider.overrideWithValue(clock),
         ],
         child: MaterialApp(
+          theme: playbackHost ? buildFbooksTheme(Brightness.light) : null,
+          builder: playbackHost
+              ? (context, child) => Overlay.wrap(
+                  child: SpeechPlaybackHost(onOpen: () {}, child: child!),
+                )
+              : null,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: home ?? const ReaderWorkspacePage(publication: first),
@@ -264,6 +286,71 @@ void main() {
     expect(find.byKey(ValueKey('reader-companion-$from')), findsNothing);
     await tester.tap(find.byKey(ValueKey('reader-companion-$to')));
     await tester.pumpAndSettle();
+  }
+
+  for (final contact in [Duration.zero, const Duration(milliseconds: 50)]) {
+    testWidgets(
+      'workspace resize first timer tap ${contact.inMilliseconds}ms',
+      (tester) async {
+        tester.view.padding = const FakeViewPadding(top: 36, bottom: 42);
+        addTearDown(tester.view.resetPadding);
+        await pump(
+          tester,
+          size: const Size(1920, 1200),
+          devicePixelRatio: 1.5,
+          playbackHost: true,
+        );
+        await showControls(tester, first.id);
+        final original = timer(tester, first.id);
+        final session = original.record!.id;
+        expect(
+          tester
+              .widget<ReaderTimerButton>(find.byType(ReaderTimerButton))
+              .compact,
+          isFalse,
+        );
+        tester.view.physicalSize = const Size(1280, 1200);
+        // 保留正式窗格的 MediaQuery/FocusScope，只完成缩放首帧。
+        await tester.pump();
+        expect(
+          tester
+              .widget<ReaderTimerButton>(find.byType(ReaderTimerButton))
+              .compact,
+          isTrue,
+        );
+        final target = tester.getCenter(
+          find.byKey(const Key('reading-timer-status')),
+        );
+        expect((target * 1.5 - const Offset(1154, 84)).distance, lessThan(1));
+        final events = <PointerEvent>[];
+        void observe(PointerEvent event) {
+          if (event is PointerDownEvent || event is PointerUpEvent) {
+            events.add(event);
+          }
+        }
+
+        tester.binding.pointerRouter.addGlobalRoute(observe);
+        try {
+          const down = Duration(seconds: 5);
+          final gesture = await tester.createGesture();
+          await gesture.down(target, timeStamp: down);
+          await tester.pump(contact);
+          await gesture.up(timeStamp: down + contact);
+          await tester.pump();
+          expect(events, hasLength(2));
+          expect(events.last.timeStamp - events.first.timeStamp, contact);
+          expect(find.byKey(const Key('reading-timer-toggle')), findsOneWidget);
+          expect(timer(tester, first.id), same(original));
+          expect(original.record!.id, session);
+          expect(opens, {'first': 1});
+        } finally {
+          tester.binding.pointerRouter.removeGlobalRoute(observe);
+        }
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 
   testWidgets('paired reader consumes the top inset only once', (tester) async {

@@ -941,6 +941,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
         ),
         rtl: widget.preferences.mode == ComicReadingMode.rightToLeft,
         rawDrag: true,
+        allowDiagonalStart: true,
         enabled: !pages.any(_zoomedPages.contains),
         paperColor: Colors.white,
         prepareTurn: (direction) async {

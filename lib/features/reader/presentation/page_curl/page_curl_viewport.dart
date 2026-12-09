@@ -65,6 +65,7 @@ class PageCurlViewport extends StatefulWidget {
     this.enabled = true,
     this.rtl = false,
     this.rawDrag = false,
+    this.allowDiagonalStart = false,
     this.reserveSelectionModifier = false,
     this.slide = false,
     this.renderer = PageCurlRenderer.mesh,
@@ -74,6 +75,7 @@ class PageCurlViewport extends StatefulWidget {
   final Object revision;
   final bool enabled;
   final bool rtl, rawDrag;
+  final bool allowDiagonalStart;
   final bool reserveSelectionModifier;
   final bool slide;
   final PageCurlRenderer renderer;
@@ -141,6 +143,7 @@ class _PageCurlViewportState extends State<PageCurlViewport>
     if (oldWidget.revision != widget.revision ||
         oldWidget.enabled != widget.enabled ||
         oldWidget.rtl != widget.rtl ||
+        oldWidget.allowDiagonalStart != widget.allowDiagonalStart ||
         oldWidget.slide != widget.slide ||
         oldWidget.renderer != widget.renderer) {
       _reset();
@@ -278,8 +281,16 @@ class _PageCurlViewportState extends State<PageCurlViewport>
       final delta = _point - _origin;
       if (delta.distance < _slop) return;
       if (!curlDragHasHorizontalIntent(delta)) {
-        _dragging = false;
-        return;
+        if (!widget.allowDiagonalStart || !widget.rawDrag || widget.slide) {
+          _dragging = false;
+          return;
+        }
+        // 竖屏页角到对角的自然轨迹在像素上可能纵移更多。按视口比例
+        // 判断斜拖，并要求明确横移；尚未满足时继续等待，不永久取消。
+        if (delta.dx.abs() < _slop ||
+            delta.dx.abs() / _size.width < delta.dy.abs() / _size.height) {
+          return;
+        }
       }
       _direction = _logicalDelta < 0 ? 1 : -1;
       unawaited(_prepare());
@@ -361,19 +372,24 @@ class _PageCurlViewportState extends State<PageCurlViewport>
       return;
     }
     final spread = _pages?.spread == true;
-    final original = curlPagePoint(
+    Offset paperPoint(Offset point) => curlPagePoint(
       _paperBounds.size,
-      _origin - _paperBounds.topLeft,
+      Offset(
+        point.dx - _paperBounds.left,
+        (point.dy - _paperBounds.top).clamp(0.0, _paperBounds.height),
+      ),
       spread: spread,
       rtl: widget.rtl,
     );
+    final original = paperPoint(_origin);
     var origin = original;
-    var point = curlPagePoint(
-      _paperBounds.size,
-      _point - _paperBounds.topLeft,
-      spread: spread,
-      rtl: widget.rtl,
-    );
+    var point = paperPoint(_point);
+    // 单页从任意位置起手都只施加实际位移，不能将起点到自由边的距离
+    // 当作已经拖过的距离；上下留白也不能产生虚假的纵向牵拉。
+    if (!spread && _takeover == null) {
+      origin = Offset(_direction > 0 ? _paperSize.width : 0, origin.dy);
+      point = origin + (point - original);
+    }
     // 从固定侧起手仍可翻页，以自由边为控制点施加相同位移。
     if (spread && (_direction > 0 ? origin.dx <= 0 : origin.dx >= 0)) {
       origin = Offset(
@@ -386,8 +402,19 @@ class _PageCurlViewportState extends State<PageCurlViewport>
       _pose = _takeover != null
           ? continueCurlDrag(_paperSize, _takeover!, point - origin)
           : _direction > 0
-          ? resolveForwardCurlDrag(_paperSize, origin, point)
-          : resolveBackwardCurlDrag(_paperSize, origin, point, spread: spread);
+          ? resolveForwardCurlDrag(
+              _paperSize,
+              origin,
+              point,
+              previous: widget.allowDiagonalStart ? _pose : null,
+            )
+          : resolveBackwardCurlDrag(
+              _paperSize,
+              origin,
+              point,
+              spread: spread,
+              previous: widget.allowDiagonalStart ? _pose : null,
+            );
     });
     _tracker.add(_pose!, _stamp);
   }
@@ -397,7 +424,13 @@ class _PageCurlViewportState extends State<PageCurlViewport>
     await Future<void>.value();
     if (!mounted) return;
     _dragging = false;
-    if (_loading || _pages == null) return;
+    if (_loading) {
+      // 手势已结束，迟到的贴图只释放，不能再画出一次卷页后回弹。
+      // 同时撤销加载占用，让下一次手势有自己的准备令牌。
+      setState(_reset);
+      return;
+    }
+    if (_pages == null) return;
     final token = ++_token;
     final initial = _direction > 0 ? 0.0 : 1.0;
     final stale =

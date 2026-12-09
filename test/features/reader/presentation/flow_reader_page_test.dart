@@ -65,6 +65,7 @@ import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences_repository.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
+import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -85,6 +86,89 @@ import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadSourcePreviewFonts);
+  for (final contact in [Duration.zero, const Duration(milliseconds: 50)]) {
+    testWidgets(
+      'real flow reader first timer tap survives resize and reflow ${contact.inMilliseconds}ms',
+      (tester) async {
+        tester.view.devicePixelRatio = 1.5;
+        tester.view.physicalSize = const Size(1920, 1200);
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          _readerApp(
+            FlowDocument(
+              publicationId: _publicationId,
+              chapters: [
+                FlowChapter(
+                  index: 0,
+                  title: 'Resize reading',
+                  text: List.generate(
+                    40,
+                    (index) =>
+                        'Paragraph $index. Reading continues while the window changes size.',
+                  ).join('\n\n'),
+                ),
+              ],
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await _showReaderControls(tester);
+        final statistics = tester.state<ReaderStatisticsState>(
+          find.byType(ReaderStatistics),
+        );
+        final session = statistics.record!.id;
+        expect(
+          tester
+              .widget<ReaderTimerButton>(find.byType(ReaderTimerButton))
+              .compact,
+          isFalse,
+        );
+
+        tester.view.physicalSize = const Size(1280, 1200);
+        // 只完成缩放首帧；按住期间仍允许正文重排，核真实阅读页接线。
+        await tester.pump();
+        expect(
+          tester
+              .widget<ReaderTimerButton>(find.byType(ReaderTimerButton))
+              .compact,
+          isTrue,
+        );
+        final events = <PointerEvent>[];
+        void observe(PointerEvent event) {
+          if (event is PointerDownEvent || event is PointerUpEvent) {
+            events.add(event);
+          }
+        }
+
+        tester.binding.pointerRouter.addGlobalRoute(observe);
+        try {
+          const down = Duration(seconds: 5);
+          final gesture = await tester.createGesture();
+          await gesture.down(
+            tester.getCenter(find.byKey(const Key('reading-timer-status'))),
+            timeStamp: down,
+          );
+          await tester.pump(contact);
+          await gesture.up(timeStamp: down + contact);
+          await tester.pump();
+          expect(events, hasLength(2));
+          expect(events.last.timeStamp - events.first.timeStamp, contact);
+          expect(find.byKey(const Key('reading-timer-toggle')), findsOneWidget);
+          expect(
+            tester.state<ReaderStatisticsState>(find.byType(ReaderStatistics)),
+            same(statistics),
+          );
+          expect(statistics.record!.id, session);
+        } finally {
+          tester.binding.pointerRouter.removeGlobalRoute(observe);
+        }
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
   testWidgets(
     'native selection tree survives source chapter progress and saves one cross-chapter highlight',
     (tester) async {

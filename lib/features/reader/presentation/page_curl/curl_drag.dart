@@ -136,8 +136,18 @@ _curlDirectionProfile(
 
 // 反求前翻时的几何控制点，横向决定进度，纵向决定折线倾斜。
 // origin/position 均为去除双页偏移和 RTL 镜像后的单页坐标。
-CurlDragPose resolveForwardCurlDrag(Size size, Offset origin, Offset position) {
-  final pose = _resolveForwardCurlDrag(size, origin, position);
+CurlDragPose resolveForwardCurlDrag(
+  Size size,
+  Offset origin,
+  Offset position, {
+  CurlDragPose? previous,
+}) {
+  final pose = _resolveForwardCurlDrag(
+    size,
+    origin,
+    position,
+    previous: previous,
+  );
   final dx = (position.dx - origin.dx).abs();
   final dy = position.dy - origin.dy;
   double smooth(double value) {
@@ -172,8 +182,9 @@ CurlDragPose resolveForwardCurlDrag(Size size, Offset origin, Offset position) {
 CurlDragPose _resolveForwardCurlDrag(
   Size size,
   Offset origin,
-  Offset position,
-) {
+  Offset position, {
+  CurlDragPose? previous,
+}) {
   var anchor = Offset(
     origin.dx.clamp(1.0, size.width),
     origin.dy.clamp(0.0, size.height),
@@ -290,6 +301,7 @@ CurlDragPose _resolveForwardCurlDrag(
     ),
     anchor.dx,
     position,
+    previous: previous,
   );
 }
 
@@ -300,6 +312,7 @@ CurlDragPose resolveBackwardCurlDrag(
   Offset origin,
   Offset position, {
   bool spread = false,
+  CurlDragPose? previous,
 }) {
   final dx = position.dx - origin.dx;
   final direction = _curlDirectionProfile(
@@ -341,6 +354,7 @@ CurlDragPose resolveBackwardCurlDrag(
       spread ? position.dx : -size.width + (edge + size.width) * established,
       position.dy,
     ),
+    previous: previous,
   );
 }
 
@@ -370,8 +384,9 @@ CurlDragPose _resolveCurlControl(
   Size size,
   CurlDragPose profile,
   double material,
-  Offset wanted,
-) {
+  Offset wanted, {
+  CurlDragPose? previous,
+}) {
   CurlDragPose at(double progress, double tilt) => CurlDragPose(
     progress,
     profile.grabY,
@@ -400,19 +415,28 @@ CurlDragPose _resolveCurlControl(
     }
   }
   final horizontal = (low + high) / 2;
-  var best = at(profile.progress, profile.tilt);
+  var best = at(
+    previous?.progress ?? profile.progress,
+    previous?.tilt ?? profile.tilt,
+  );
   var bestError = (_curlControlPoint(size, best, material) - wanted).distance;
+  // 活动手势沿上一帧的局部解继续，不能因另一解的抓点误差更小
+  // 就切换到远处的纸面姿态；倾斜饱和时沿当前分支的边界求最近点。
   final seeds = [
-    (profile.progress, profile.tilt),
-    (horizontal, 0.0),
-    (horizontal, -.25),
-    (horizontal, .25),
-    (horizontal, -.5),
-    (horizontal, .5),
-    (horizontal, -1.0),
-    (horizontal, 1.0),
-    (horizontal, -2.0),
-    (horizontal, 2.0),
+    if (previous != null)
+      (previous.progress, previous.tilt)
+    else ...[
+      (profile.progress, profile.tilt),
+      (horizontal, 0.0),
+      (horizontal, -.25),
+      (horizontal, .25),
+      (horizontal, -.5),
+      (horizontal, .5),
+      (horizontal, -1.0),
+      (horizontal, 1.0),
+      (horizontal, -2.0),
+      (horizontal, 2.0),
+    ],
   ];
   for (final seed in seeds) {
     var progress = seed.$1, tilt = seed.$2;
@@ -436,8 +460,17 @@ CurlDragPose _resolveCurlControl(
       final determinant = dp.dx * dt.dy - dt.dx * dp.dy;
       if (determinant.abs() < .00001) break;
       final delta = wanted - point;
-      final stepP = (delta.dx * dt.dy - delta.dy * dt.dx) / determinant;
-      final stepT = (dp.dx * delta.dy - dp.dy * delta.dx) / determinant;
+      var stepP = (delta.dx * dt.dy - delta.dy * dt.dx) / determinant;
+      var stepT = (dp.dx * delta.dy - dp.dy * delta.dx) / determinant;
+      // 倾斜已达约束边界时，沿边界重新求进度方向；不能沿用假定
+      // 倾斜还能变化的二维 Newton 步，否则会停在远离抓点的错误姿态。
+      if ((tilt >= 2 && stepT > 0) || (tilt <= -2 && stepT < 0)) {
+        stepT = 0;
+        final length = dp.distanceSquared;
+        if (length > .00000001) {
+          stepP = (dp.dx * delta.dx + dp.dy * delta.dy) / length;
+        }
+      }
       var accepted = false;
       for (final scale in [1.0, .5, .25, .125, .0625]) {
         final p = (progress + stepP * scale).clamp(.000000001, .999999999);

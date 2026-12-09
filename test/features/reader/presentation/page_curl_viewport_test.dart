@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/curl_shader_painter.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,356 @@ CurlTurnPages pages() =>
     CurlTurnPages(current: page(Colors.white), target: page(Colors.amber));
 
 void main() {
+  for (final raw in [false, true]) {
+    testWidgets('released loading curl never flashes late pages raw=$raw', (
+      tester,
+    ) async {
+      final pending = Completer<CurlTurnPages?>();
+      final turns = <int>[];
+      await tester.pumpWidget(
+        _app(
+          onTurn: turns.add,
+          rawDrag: raw,
+          allowDiagonalStart: raw,
+          prepare: (_) => pending.future,
+        ),
+      );
+      final drag = await tester.startGesture(const Offset(350, 100));
+      await drag.moveTo(const Offset(230, 190));
+      // 普通识别器仍走横向门槛，使用共同的已识别位移作为异步准备前置。
+      await drag.moveTo(const Offset(100, 270));
+      await tester.pump();
+      await drag.up();
+      await tester.pump();
+      final late = pages();
+      pending.complete(late);
+      await tester.pump();
+      expect(find.byKey(const Key('reader-page-curl')), findsNothing);
+      expect(late.current.debugDisposed, isTrue);
+      expect(late.target.debugDisposed, isTrue);
+      expect(turns, isEmpty);
+      await tester.pumpAndSettle();
+    });
+  }
+
+  testWidgets(
+    'new diagonal drag owns its pages while older preparation finishes',
+    (tester) async {
+      final pending = Completer<CurlTurnPages?>();
+      final turns = <int>[];
+      var prepared = 0;
+      await tester.pumpWidget(
+        _app(
+          onTurn: turns.add,
+          rawDrag: true,
+          allowDiagonalStart: true,
+          prepare: (_) =>
+              ++prepared == 1 ? pending.future : Future.value(pages()),
+        ),
+      );
+      final first = await tester.startGesture(const Offset(350, 100));
+      await first.moveTo(const Offset(230, 260));
+      await tester.pump();
+      await first.up();
+      await tester.pump();
+      final second = await tester.startGesture(const Offset(350, 100));
+      await second.moveTo(const Offset(230, 260));
+      await tester.pump();
+      expect(prepared, 2);
+      final painter =
+          tester
+                  .widget<CustomPaint>(
+                    find.byKey(const Key('reader-page-curl')),
+                  )
+                  .painter!
+              as CurlPainter;
+      final late = pages();
+      pending.complete(late);
+      await tester.pump();
+      final after =
+          tester
+                  .widget<CustomPaint>(
+                    find.byKey(const Key('reader-page-curl')),
+                  )
+                  .painter!
+              as CurlPainter;
+      expect(identical(after.images.first, painter.images.first), isTrue);
+      expect(late.current.debugDisposed, isTrue);
+      expect(turns, isEmpty);
+      await second.cancel();
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
+    'held diagonal reversals keep one prepared surface and never commit',
+    (tester) async {
+      final turns = <int>[];
+      var prepared = 0;
+      await tester.pumpWidget(
+        _app(
+          onTurn: turns.add,
+          rawDrag: true,
+          allowDiagonalStart: true,
+          prepare: (_) async {
+            prepared++;
+            return CurlTurnPages(
+              current: page(Colors.white),
+              target: page(Colors.amber),
+              paperBounds: const Rect.fromLTWH(0, 200, 390, 300),
+            );
+          },
+        ),
+      );
+      final drag = await tester.startGesture(const Offset(350, 230));
+      await drag.moveTo(const Offset(280, 300));
+      await tester.pump();
+      final element = find
+          .byKey(const Key('reader-page-curl'))
+          .evaluate()
+          .single;
+      final image =
+          (tester
+                      .widget<CustomPaint>(
+                        find.byKey(const Key('reader-page-curl')),
+                      )
+                      .painter!
+                  as CurlPainter)
+              .images
+              .first;
+      for (final point in [
+        const Offset(250, 180),
+        const Offset(230, 450),
+        const Offset(280, 210),
+        const Offset(240, 540),
+        const Offset(300, 180),
+      ]) {
+        await drag.moveTo(point);
+        await tester.pump(const Duration(milliseconds: 8));
+        expect(
+          identical(
+            find.byKey(const Key('reader-page-curl')).evaluate().single,
+            element,
+          ),
+          isTrue,
+        );
+        final painter =
+            tester
+                    .widget<CustomPaint>(
+                      find.byKey(const Key('reader-page-curl')),
+                    )
+                    .painter!
+                as CurlPainter;
+        expect(identical(painter.images.first, image), isTrue);
+        expect(painter.progress.isFinite, isTrue);
+        expect(painter.tilt!.isFinite, isTrue);
+        expect(turns, isEmpty);
+      }
+      expect(prepared, 1);
+      await drag.cancel();
+      await tester.pumpAndSettle();
+      expect(turns, isEmpty);
+    },
+  );
+
+  for (final rtl in [false, true]) {
+    testWidgets(
+      'portrait diagonal start waits for horizontal intent rtl=$rtl',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final turns = <int>[];
+        await tester.pumpWidget(
+          _app(
+            onTurn: turns.add,
+            rawDrag: true,
+            rtl: rtl,
+            allowDiagonalStart: true,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final start = Offset(rtl ? 40 : 350, 100);
+        final sign = rtl ? 1.0 : -1.0;
+        final drag = await tester.startGesture(start);
+        await drag.moveTo(start + Offset(sign * 12, 24));
+        await tester.pump();
+        expect(find.byKey(const Key('reader-page-curl')), findsNothing);
+        await drag.moveTo(start + Offset(sign * 60, 100));
+        await tester.pump();
+        expect(find.byKey(const Key('reader-page-curl')), findsOneWidget);
+        expect(turns, isEmpty);
+        // 停驻后松手，不用快速甩动速度绕过横移不足的回弹保护。
+        await tester.pump(const Duration(milliseconds: 100));
+        await drag.up(timeStamp: const Duration(milliseconds: 100));
+        await tester.pumpAndSettle();
+        expect(turns, isEmpty);
+      },
+    );
+  }
+
+  testWidgets(
+    'portrait diagonal opt-in ignores vertical drift and keeps default gating',
+    (tester) async {
+      final turns = <int>[];
+      for (final allow in [false, true]) {
+        await tester.pumpWidget(
+          _app(
+            onTurn: turns.add,
+            rawDrag: true,
+            allowDiagonalStart: allow,
+            revision: allow,
+          ),
+        );
+        final drag = await tester.startGesture(const Offset(350, 100));
+        await drag.moveBy(const Offset(-6, 180));
+        await tester.pump();
+        expect(find.byKey(const Key('reader-page-curl')), findsNothing);
+        await drag.cancel();
+        await tester.pumpAndSettle();
+        expect(turns, isEmpty);
+      }
+    },
+  );
+
+  for (final rtl in [false, true]) {
+    for (final direction in [1, -1]) {
+      testWidgets(
+        'portrait diagonal commits only after enough horizontal travel rtl=$rtl direction=$direction',
+        (tester) async {
+          final turns = <int>[];
+          await tester.pumpWidget(
+            _app(
+              onTurn: turns.add,
+              rawDrag: true,
+              rtl: rtl,
+              allowDiagonalStart: true,
+            ),
+          );
+          final sign = direction * (rtl ? 1.0 : -1.0);
+          final start = Offset(sign < 0 ? 350 : 40, 100);
+          final drag = await tester.startGesture(start);
+          await drag.moveTo(start + Offset(sign * 12, 24));
+          await tester.pump();
+          expect(find.byKey(const Key('reader-page-curl')), findsNothing);
+          await drag.moveTo(start + Offset(sign * 280, 320));
+          await tester.pump();
+          expect(find.byKey(const Key('reader-page-curl')), findsOneWidget);
+          expect(turns, isEmpty);
+          await tester.pump(const Duration(milliseconds: 100));
+          await drag.up(timeStamp: const Duration(milliseconds: 100));
+          await tester.pumpAndSettle();
+          expect(turns, [direction]);
+        },
+      );
+    }
+  }
+
+  for (final raw in [false, true]) {
+    for (final y in [100.0, 600.0]) {
+      testWidgets(
+        'letterbox horizontal curl has no false vertical pull raw=$raw y=$y',
+        (tester) async {
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.resetDevicePixelRatio);
+          tester.view.physicalSize = const Size(800, 900);
+          addTearDown(tester.view.resetPhysicalSize);
+          final turns = <int>[];
+          await tester.pumpWidget(
+            _app(
+              onTurn: turns.add,
+              rawDrag: raw,
+              prepare: (_) async => CurlTurnPages(
+                current: page(Colors.white),
+                target: page(Colors.amber),
+                paperBounds: const Rect.fromLTWH(0, 200, 390, 300),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final drag = await tester.startGesture(Offset(350, y));
+          await drag.moveBy(const Offset(-25, 0));
+          await tester.pump();
+          final painter =
+              tester
+                      .widget<CustomPaint>(
+                        find.byKey(const Key('reader-page-curl')),
+                      )
+                      .painter!
+                  as CurlPainter;
+          expect(painter.tilt, closeTo(0, .0001));
+          expect(turns, isEmpty);
+          await drag.cancel();
+          await tester.pumpAndSettle();
+          expect(turns, isEmpty);
+        },
+      );
+    }
+  }
+
+  for (final rtl in [false, true]) {
+    testWidgets(
+      'forward curl starts with displacement from either half rtl=$rtl',
+      (tester) async {
+        final progress = <double>[];
+        for (final x in [125.0, 350.0]) {
+          await tester.pumpWidget(_app(onTurn: (_) {}, rtl: rtl, revision: x));
+          final drag = await tester.startGesture(
+            Offset(rtl ? 390 - x : x, 300),
+          );
+          await drag.moveBy(Offset(rtl ? 25 : -25, 0));
+          await tester.pump();
+          final painter =
+              tester
+                      .widget<CustomPaint>(
+                        find.byKey(const Key('reader-page-curl')),
+                      )
+                      .painter!
+                  as CurlPainter;
+          progress.add(painter.progress);
+          await drag.cancel();
+          await tester.pumpAndSettle();
+        }
+        expect(progress.first, closeTo(progress.last, .001));
+        expect(progress.first, lessThan(.2));
+      },
+    );
+  }
+
+  testWidgets('drag leaving portrait paper stops vertical pull at its edge', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        onTurn: (_) {},
+        prepare: (_) async => CurlTurnPages(
+          current: page(Colors.white),
+          target: page(Colors.amber),
+          paperBounds: const Rect.fromLTWH(0, 200, 390, 300),
+        ),
+      ),
+    );
+    final drag = await tester.startGesture(const Offset(350, 230));
+    await drag.moveTo(const Offset(280, 200));
+    await tester.pump();
+    CurlPainter current() =>
+        tester
+                .widget<CustomPaint>(find.byKey(const Key('reader-page-curl')))
+                .painter!
+            as CurlPainter;
+    final edge = current();
+    await drag.moveTo(const Offset(280, 100));
+    await tester.pump();
+    expect(current().progress, closeTo(edge.progress, .0001));
+    expect(current().tilt, closeTo(edge.tilt!, .0001));
+    await drag.moveTo(const Offset(280, 200));
+    await tester.pump();
+    expect(current().progress, closeTo(edge.progress, .0001));
+    await drag.cancel();
+    await tester.pumpAndSettle();
+  });
+
   testWidgets(
     'Shader renders turns and switching renderer cancels an active turn',
     (tester) async {
@@ -561,6 +912,7 @@ Widget _app({
   bool reducedMotion = false,
   bool rtl = false,
   bool rawDrag = false,
+  bool allowDiagonalStart = false,
   bool slide = false,
   PageCurlRenderer renderer = PageCurlRenderer.mesh,
   PageCurlController? controller,
@@ -583,6 +935,7 @@ Widget _app({
           revision: revision,
           rtl: rtl,
           rawDrag: rawDrag,
+          allowDiagonalStart: allowDiagonalStart,
           slide: slide,
           renderer: renderer,
           controller: controller,
