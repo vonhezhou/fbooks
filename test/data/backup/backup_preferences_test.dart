@@ -7,6 +7,30 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
+    'cover selections are backed up and preserve local app choices on restore',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'app.book-cover-style': 'color',
+        'app.audiobook-cover-style': 'ink',
+      });
+      final preferences = await SharedPreferences.getInstance();
+      final incoming = validateBackupPreferences(
+        readBackupPreferences(preferences),
+      );
+      expect(incoming['app.book-cover-style'], 'color');
+      expect(incoming['app.audiobook-cover-style'], 'ink');
+      expect(selectBackupPreferences(incoming, {}, {}, {}), incoming);
+      expect(
+        selectBackupPreferences(incoming, {'app.theme-mode': 'dark'}, {}, {}),
+        isEmpty,
+      );
+      expect(
+        () => validateBackupPreferences({'app.book-cover-style': 'unknown'}),
+        throwsFormatException,
+      );
+    },
+  );
+  test(
     'local groups and per-book inheritance choices survive incoming settings',
     () {
       final result = selectBackupPreferences(

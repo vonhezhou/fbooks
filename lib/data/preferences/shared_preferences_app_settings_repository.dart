@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SharedPreferencesAppSettingsRepository implements AppSettingsRepository {
   static const _themeModeKey = 'app.theme-mode';
   static const _localeKey = 'app.locale';
+  static const _bookCoverKey = 'app.book-cover-style';
+  static const _audioCoverKey = 'app.audiobook-cover-style';
   static const _logLevelKey = 'app.log-level';
 
   @override
@@ -37,6 +39,20 @@ class SharedPreferencesAppSettingsRepository implements AppSettingsRepository {
     return AppSettings(
       themeMode: themeMode ?? ThemeMode.system,
       locale: locale,
+      bookCoverStyle:
+          DefaultCoverStyle.values
+              .where(
+                (style) => style.name == preferences.getString(_bookCoverKey),
+              )
+              .firstOrNull ??
+          DefaultCoverStyle.ink,
+      audiobookCoverStyle:
+          DefaultCoverStyle.values
+              .where(
+                (style) => style.name == preferences.getString(_audioCoverKey),
+              )
+              .firstOrNull ??
+          DefaultCoverStyle.color,
       logLevel: logLevel ?? AppLogLevel.info,
     );
   }
@@ -51,5 +67,10 @@ class SharedPreferencesAppSettingsRepository implements AppSettingsRepository {
       await preferences.setString(_localeKey, settings.locale!.toLanguageTag());
     }
     await preferences.setString(_logLevelKey, settings.logLevel.name);
+    await preferences.setString(_bookCoverKey, settings.bookCoverStyle.name);
+    await preferences.setString(
+      _audioCoverKey,
+      settings.audiobookCoverStyle.name,
+    );
   }
 }

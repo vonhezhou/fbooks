@@ -984,5 +984,12 @@
   "audioBooksCount": "{count} 本书",
   "@audioBooksCount": {"placeholders": {"count": {"type": "int"}}},
   "audioTracksCount": "{count} 条音轨",
-  "@audioTracksCount": {"placeholders": {"count": {"type": "int"}}}
+  "@audioTracksCount": {"placeholders": {"count": {"type": "int"}}},
+  "defaultCovers": "默认封面",
+  "defaultCoversDescription": "仅用于没有可用封面的书籍，不替换真实封面。",
+  "bookDefaultCover": "书籍默认封面",
+  "audiobookDefaultCover": "有声书默认封面",
+  "coverStyleInk": "水墨",
+  "coverStyleColor": "彩色",
+  "coverStyleSaveFailed": "封面选择保存失败，请重试。"
 }

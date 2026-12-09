@@ -16,6 +16,8 @@ const _exact = {
   'app.theme-mode',
   'app.locale',
   'app.log-level',
+  'app.book-cover-style',
+  'app.audiobook-cover-style',
   'text-reading-preferences.v1',
   'text-font-id',
   'text-fallback-font-id',
@@ -210,6 +212,11 @@ Map<String, Object?> validateBackupPreferences(Map<String, Object?> values) {
         decodePdfBookPreferences(value);
       }
       if (key == readerAssistanceKey) decodeReaderAssistance(value);
+      if ((key == 'app.book-cover-style' ||
+              key == 'app.audiobook-cover-style') &&
+          !const ['ink', 'color'].contains(value)) {
+        throw const FormatException('Invalid default cover style');
+      }
       if (key == 'app.locale' && value.isEmpty) {
         throw const FormatException('Invalid locale');
       }

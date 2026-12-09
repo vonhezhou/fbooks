@@ -1013,5 +1013,12 @@
   "audioBooksCount": "{count, plural, =1{1 book} other{{count} books}}",
   "@audioBooksCount": {"placeholders": {"count": {"type": "int"}}},
   "audioTracksCount": "{count, plural, =1{1 track} other{{count} tracks}}",
-  "@audioTracksCount": {"placeholders": {"count": {"type": "int"}}}
+  "@audioTracksCount": {"placeholders": {"count": {"type": "int"}}},
+  "defaultCovers": "Default covers",
+  "defaultCoversDescription": "Used only when a book has no usable cover.",
+  "bookDefaultCover": "Book default cover",
+  "audiobookDefaultCover": "Audiobook default cover",
+  "coverStyleInk": "Ink wash",
+  "coverStyleColor": "Color",
+  "coverStyleSaveFailed": "Could not save cover selection. Please try again."
 }

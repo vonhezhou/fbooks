@@ -2300,4 +2300,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String audioTracksCount(int count) {
     return '$count 条音轨';
   }
+
+  @override
+  String get defaultCovers => '默认封面';
+
+  @override
+  String get defaultCoversDescription => '仅用于没有可用封面的书籍，不替换真实封面。';
+
+  @override
+  String get bookDefaultCover => '书籍默认封面';
+
+  @override
+  String get audiobookDefaultCover => '有声书默认封面';
+
+  @override
+  String get coverStyleInk => '水墨';
+
+  @override
+  String get coverStyleColor => '彩色';
+
+  @override
+  String get coverStyleSaveFailed => '封面选择保存失败，请重试。';
 }

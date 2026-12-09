@@ -1,3 +1,4 @@
+import 'package:fbooks/features/settings/presentation/default_cover_settings.dart';
 import 'package:fbooks/features/sources/presentation/sources_page.dart';
 import 'package:fbooks/features/settings/presentation/reading_statistics_settings.dart';
 import 'package:fbooks/features/settings/presentation/backup_settings.dart';
@@ -60,6 +61,25 @@ class SettingsPage extends ConsumerWidget {
                 _LanguageSelector(settings: value),
               ],
             ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        _SettingsSection(
+          title: l10n.defaultCovers,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l10n.defaultCoversDescription),
+              DefaultCoverSettingsTile(
+                audio: false,
+                settings: settings.asData?.value,
+              ),
+              const Divider(height: 1),
+              DefaultCoverSettingsTile(
+                audio: true,
+                settings: settings.asData?.value,
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 16),

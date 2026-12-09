@@ -2418,4 +2418,27 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get defaultCovers => 'Default covers';
+
+  @override
+  String get defaultCoversDescription =>
+      'Used only when a book has no usable cover.';
+
+  @override
+  String get bookDefaultCover => 'Book default cover';
+
+  @override
+  String get audiobookDefaultCover => 'Audiobook default cover';
+
+  @override
+  String get coverStyleInk => 'Ink wash';
+
+  @override
+  String get coverStyleColor => 'Color';
+
+  @override
+  String get coverStyleSaveFailed =>
+      'Could not save cover selection. Please try again.';
 }

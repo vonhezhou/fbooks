@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
-import 'package:fbooks/gen/assets.gen.dart';
+import 'package:fbooks/features/library/presentation/default_cover_scope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -109,16 +109,18 @@ class PublicationCover extends StatelessWidget {
     _ => null,
   };
 
-  Widget _fallback() => Stack(
+  Widget _fallback() => Builder(builder: _fallbackFor);
+
+  Widget _fallbackFor(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      if (publication.format == PublicationFormat.audio)
-        Image.asset(
-          'assets/images/default_audiobook_cover.jpg',
-          fit: BoxFit.cover,
-        )
-      else
-        Assets.images.defaultBookCover.image(fit: BoxFit.cover),
+      Image.asset(
+        DefaultCoverScope.assetOf(
+          context,
+          audio: publication.format == PublicationFormat.audio,
+        ),
+        fit: BoxFit.cover,
+      ),
       // 使用统一画幅缩放题字，小缩略图与详情封面保持相同排版。
       ExcludeSemantics(
         child: FittedBox(

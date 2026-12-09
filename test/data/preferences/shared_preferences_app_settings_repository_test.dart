@@ -6,6 +6,37 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('SharedPreferencesAppSettingsRepository', () {
+    test(
+      'cover choices migrate safely and survive unrelated settings edits',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          'app.book-cover-style': 'unknown',
+          'app.audiobook-cover-style': 'unknown',
+        });
+        final repository = SharedPreferencesAppSettingsRepository();
+        final defaults = await repository.load();
+        expect(defaults.bookCoverStyle, DefaultCoverStyle.ink);
+        expect(defaults.audiobookCoverStyle, DefaultCoverStyle.color);
+        await repository.save(
+          defaults.copyWith(
+            bookCoverStyle: DefaultCoverStyle.color,
+            audiobookCoverStyle: DefaultCoverStyle.ink,
+          ),
+        );
+        final selected = await repository.load();
+        await repository.save(
+          selected.copyWith(
+            themeMode: ThemeMode.dark,
+            locale: const Locale('zh'),
+          ),
+        );
+        final restored = await SharedPreferencesAppSettingsRepository().load();
+        expect(restored.bookCoverStyle, DefaultCoverStyle.color);
+        expect(restored.audiobookCoverStyle, DefaultCoverStyle.ink);
+        expect(restored.themeMode, ThemeMode.dark);
+      },
+    );
+
     test('defaults the log level to info for existing installations', () async {
       SharedPreferences.setMockInitialValues({'app.theme-mode': 'dark'});
 

@@ -27,6 +27,8 @@ This repository is a clean implementation with a working first reading slice:
 - extract embedded ID3 and MP4 audiobook metadata and JPEG/PNG covers, falling back
   to a dedicated library cover; group explicitly matching album/author files into
   ordered tracks while retaining existing book identities and playback clocks.
+- choose ink-wash or color default covers independently for books and audiobooks in Settings,
+  retaining real covers and including preferences in backups.
 - browse audiobooks by series, book, track and supported embedded chapter, with
   numeric volume ordering and Audiobookshelf series and offline cover support.
 - navigate supported Nero/QuickTime embedded M4A/M4B chapters, keeping the

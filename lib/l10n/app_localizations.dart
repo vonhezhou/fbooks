@@ -4381,6 +4381,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 track} other{{count} tracks}}'**
   String audioTracksCount(int count);
+
+  /// No description provided for @defaultCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Default covers'**
+  String get defaultCovers;
+
+  /// No description provided for @defaultCoversDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only when a book has no usable cover.'**
+  String get defaultCoversDescription;
+
+  /// No description provided for @bookDefaultCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Book default cover'**
+  String get bookDefaultCover;
+
+  /// No description provided for @audiobookDefaultCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobook default cover'**
+  String get audiobookDefaultCover;
+
+  /// No description provided for @coverStyleInk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ink wash'**
+  String get coverStyleInk;
+
+  /// No description provided for @coverStyleColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get coverStyleColor;
+
+  /// No description provided for @coverStyleSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save cover selection. Please try again.'**
+  String get coverStyleSaveFailed;
 }
 
 class _AppLocalizationsDelegate

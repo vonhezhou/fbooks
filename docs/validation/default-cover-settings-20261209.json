@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-09",
+  "status": "implemented_and_verified",
+  "scope": [
+    "书籍和有声书分别选择水墨或彩色默认封面",
+    "保留四张素材、真实封面优先与标题排版",
+    "偏好持久化和备份恢复白名单"
+  ],
+  "validation": {
+    "analyze": "passed",
+    "targeted_tests": 20,
+    "full_flutter_test": {
+      "passed": 5590,
+      "failed": 0
+    },
+    "widget_sizes": [
+      [
+        390,
+        420
+      ],
+      [
+        800,
+        1000
+      ],
+      [
+        1280,
+        820
+      ]
+    ],
+    "widget_checks": [
+      "独立选择与即时刷新",
+      "真实封面优先",
+      "保存失败保留选项并可重试",
+      "双图预览布局已查看"
+    ],
+    "preferences": [
+      "缺失或未知值安全回退",
+      "重载及修改其他设置后保持选择",
+      "备份值校验和恢复时本地设置优先"
+    ],
+    "android": {
+      "build": "arm64 release passed",
+      "install": "覆盖安装成功，保留演示书",
+      "selection": "正式设置入口选择书籍彩色、有声书水墨，书库实际显示已确认",
+      "cold_restart": "进程 16304 → 20453，设置仍为书籍彩色、有声书水墨",
+      "final_screen": "设置页"
+    },
+    "git_diff_check": "passed"
+  },
+  "resolved_failures": [
+    {
+      "category": "introduced_by_change",
+      "issue": "静态分析报告一处 if 缺少花括号",
+      "resolution": "补齐花括号，最终静态分析通过"
+    }
+  ],
+  "limits": [
+    "平板与桌面验证为组件交互与截图检查，未安装实体设备",
+    "仅验证默认封面设置，未重复音频声音听辨"
+  ],
+  "unresolved": []
+}

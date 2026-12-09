@@ -1614,8 +1614,7 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   不拒绝可解码音频，音频有效性仍由 `AudioFileInspector` 独立校验。
 - `AudioPublicationInspector` 向普通文件、URL、OPDS、系统打开等现有导入路径返回
   元数据与真实封面。书库的 `PublicationCover` 优先使用持久化真实封面、来源封面，
-  失败时使用与书籍封面统一宣纸、灰墨和留白的水墨耳机图 `default_audiobook_cover.jpg`，
-  叠加书名作者；这张图片是书卡默认封面，
+  失败时按用户设置使用彩色或水墨耳机图，叠加书名作者；默认封面是书卡素材，
   不是播放页背景。既有本地书在打开时补读标签与缺失封面，保留用户显式覆盖、资产
   身份与时钟；补读期间资产更换或书籍删除会拒绝旧结果并清理暂存封面。
 - `AudioPublicationImporter` 仅在“专辑＋作者＋来源系列/卷序”一致时自动归书，
@@ -1907,3 +1906,19 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
 2026-12-02 [macOS音频进度条与冷恢复](validation/audio-slider-macos-native-20261202.json)：冻结正式main独立Debug，800×600逻辑窗口，音频19输入与当前一致；系统面板导入单M4A，主进度条实际正反拖动206271→约95秒，原生43%→20%与完整AudioLocator/落盘一致。12272→13149停止后冷启动12表/偏好/音频SHA精确，正式书卡恢复1:35；浮层控制面板再拖至239975ms/50%，关闭重开3:59保持，正式stop清选择键。冷AX树陈旧按截图/数据库留证，不算完整无障碍；面板保存50%后书库卡片仍20%，实时显示未解决，不推断数据丢失。自有进程/数据清理、原11文件SHA精确；无产品修改、不重复全量，无需新技能。仅桌面单文件暂停seek，真实声音/更多尺寸与C仍待验。
 
 2026-12-03 [iPhone12人工VoiceOver字号增减](validation/reader-voiceover-manual-ios-physical-20261203.json)：保留18pt冻结包不重装，用户确认单指上扫后18→19落盘，系统读回36%；原180秒窗口等待下扫时到期并关闭，用户指出节奏不合理，已改为明确“现在开始”后单阶段就绪通知，不沿用倒计时，教训已写入。普通tap/拖动恢复仍19，后续准备读到20守卫失败，变化原因未定；重新确认20pt/43%焦点后，用户两次真实下扫到18/29%，完整本书偏好回基线、VoiceOver关闭。分段证据不算连续18→19→18闭环，19pt冷恢复及完整无障碍仍待验。最终11表精确，仅进度updated_at变化，完整locator/比例与源TXT SHA保持；包保留、会话/驱动清理，USB0/主动XCTest75单列，原6条Fbooks元数据保持/私有库字节未比。无产品修改，不重复全量，无需新技能。
+
+### 默认封面样式设置
+
+- 设置的“默认封面”区分别提供普通书籍与有声书的水墨、彩色预览和选择。
+  普通书籍默认水墨，有声书默认彩色；已有真实内嵌、来源和托管封面保持优先。
+- `AppSettings` 的 `bookCoverStyle` / `audiobookCoverStyle` 使用独立偏好键
+  `app.book-cover-style` / `app.audiobook-cover-style` 持久化，旧安装缺失或未知值采用上述默认。
+  偏好纳入既有备份白名单、值校验和本地设置优先的恢复规则。
+- 根导航树通过 `DefaultCoverScope` 向 `PublicationCover` 传递选择，保存后即时刷新，
+  不改写出版物元数据或封面文件。保存失败保留弹窗并提示重试。
+- 素材均位于 `assets/images/`：`default_book_cover.png`（水墨山水）、
+  `default_book_cover_color.jpg`（彩色山水）、`default_audiobook_cover.jpg`（彩色耳机）、
+  `default_audiobook_cover_ink.jpg`（水墨耳机）。
+
+静态分析、5590 项全量测试及 Android 切换/冷启动验证通过，三尺寸预览范围见
+[默认封面设置验收](validation/default-cover-settings-20261209.json)。

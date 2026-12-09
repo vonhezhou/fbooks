@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/settings/app_settings.dart';
+import 'package:fbooks/features/library/presentation/default_cover_scope.dart';
 import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/features/speech/presentation/speech_player.dart';
@@ -32,7 +34,8 @@ class _FbooksAppState extends ConsumerState<FbooksApp> {
     final themeMode =
         ref.watch(appSettingsProvider).asData?.value.themeMode ??
         ThemeMode.system;
-    final locale = ref.watch(appSettingsProvider).asData?.value.locale;
+    final settings = ref.watch(appSettingsProvider).asData?.value;
+    final locale = settings?.locale;
     return MaterialApp(
       navigatorKey: _navigator,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
@@ -41,20 +44,25 @@ class _FbooksAppState extends ConsumerState<FbooksApp> {
       darkTheme: buildFbooksTheme(Brightness.dark),
       themeMode: themeMode,
       locale: locale,
-      builder: (context, child) => Overlay.wrap(
-        child: SpeechPlaybackHost(
-          onOpen: () => showSpeechPlayer(_navigator.currentContext!),
-          onOverlayOpen: (id, title) => showMediaOverlayPlayer(
-            _navigator.currentContext!,
-            publicationId: id,
-            title: title,
+      builder: (context, child) => DefaultCoverScope(
+        bookStyle: settings?.bookCoverStyle ?? DefaultCoverStyle.ink,
+        audiobookStyle:
+            settings?.audiobookCoverStyle ?? DefaultCoverStyle.color,
+        child: Overlay.wrap(
+          child: SpeechPlaybackHost(
+            onOpen: () => showSpeechPlayer(_navigator.currentContext!),
+            onOverlayOpen: (id, title) => showMediaOverlayPlayer(
+              _navigator.currentContext!,
+              publicationId: id,
+              title: title,
+            ),
+            onAudioOpen: (id, title) => showAudioPlayer(
+              _navigator.currentContext!,
+              publicationId: id,
+              title: title,
+            ),
+            child: child!,
           ),
-          onAudioOpen: (id, title) => showAudioPlayer(
-            _navigator.currentContext!,
-            publicationId: id,
-            title: title,
-          ),
-          child: child!,
         ),
       ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
