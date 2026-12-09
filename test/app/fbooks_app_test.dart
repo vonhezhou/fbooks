@@ -867,6 +867,157 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'compact landscape sidebar keeps controls outside system insets',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await _setWindowSize(tester, const Size(914, 411));
+      tester.view.padding = const FakeViewPadding(
+        top: 40,
+        bottom: 16,
+        left: 40,
+        right: 12,
+      );
+      tester.view.viewPadding = tester.view.padding;
+      addTearDown(tester.view.resetPadding);
+      addTearDown(tester.view.resetViewPadding);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            memoryWifiTransferOverride,
+            pendingBackupRestoresProvider.overrideWith(
+              (ref) => Stream.value(0),
+            ),
+            speechPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const SpeechPlayback()),
+            ),
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
+            publicationRepositoryProvider.overrideWithValue(
+              _FixedPublicationRepository(const [
+                Publication(
+                  id: 'edge-fixture',
+                  source: LibrarySource(
+                    id: 'local',
+                    kind: LibrarySourceKind.local,
+                    name: 'Local',
+                  ),
+                  title: 'Edge fixture',
+                  format: PublicationFormat.comicArchive,
+                ),
+              ]),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+            appSettingsRepositoryProvider.overrideWithValue(
+              _FixedAppSettingsRepository(
+                const AppSettings(locale: Locale('en')),
+              ),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final sidebar = find.byKey(const Key('desktop-sidebar'));
+      expect(tester.takeException(), isNull);
+      expect(tester.getRect(sidebar).left, greaterThanOrEqualTo(40));
+      expect(tester.getSize(sidebar).width, 64);
+      final library = find.byTooltip('Library');
+      expect(tester.getSize(library).width, greaterThanOrEqualTo(24));
+      expect(tester.getRect(library).left, greaterThanOrEqualTo(40));
+      final toggle = find.byKey(const Key('sidebar-brand-toggle'));
+      expect(tester.getRect(toggle).bottom, lessThanOrEqualTo(411 - 16));
+      await tester.tap(find.byTooltip('Expand sidebar'));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(sidebar).width, 216);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byTooltip('Collapse sidebar'));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(sidebar).width, 64);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'short empty library preserves sidebar controls and scrolls its message',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await _setWindowSize(tester, const Size(914, 411));
+      tester.view.padding = const FakeViewPadding(
+        top: 40,
+        bottom: 16,
+        left: 40,
+        right: 12,
+      );
+      tester.view.viewPadding = tester.view.padding;
+      addTearDown(tester.view.resetPadding);
+      addTearDown(tester.view.resetViewPadding);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            memoryWifiTransferOverride,
+            pendingBackupRestoresProvider.overrideWith(
+              (ref) => Stream.value(0),
+            ),
+            speechPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const SpeechPlayback()),
+            ),
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
+            publicationRepositoryProvider.overrideWithValue(
+              _EmptyPublicationRepository(),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+            appSettingsRepositoryProvider.overrideWithValue(
+              _FixedAppSettingsRepository(
+                const AppSettings(locale: Locale('en')),
+              ),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final sidebar = find.byKey(const Key('desktop-sidebar'));
+      expect(tester.takeException(), isNull);
+      expect(tester.getRect(sidebar).left, greaterThanOrEqualTo(40));
+      expect(tester.getSize(sidebar).width, 64);
+      final library = find.byTooltip('Library');
+      expect(tester.getSize(library).width, greaterThanOrEqualTo(24));
+      expect(tester.getRect(library).left, greaterThanOrEqualTo(40));
+      final toggle = find.byKey(const Key('sidebar-brand-toggle'));
+      expect(tester.getRect(toggle).bottom, lessThanOrEqualTo(411 - 16));
+      await tester.tap(find.byTooltip('Expand sidebar'));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(sidebar).width, 216);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byTooltip('Collapse sidebar'));
+      await tester.pumpAndSettle();
+      expect(tester.getSize(sidebar).width, 64);
+      final message = find.text(
+        'Start by importing a local publication or connecting an OPDS source.',
+      );
+      await tester.ensureVisible(message);
+      await tester.pumpAndSettle();
+      expect(message.hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('keeps library actions beside window controls across widths', (
     tester,
   ) async {

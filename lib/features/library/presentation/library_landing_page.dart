@@ -255,12 +255,17 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                   ),
           );
           return constraints.maxWidth >= 600
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    sidebar,
-                    Expanded(child: compactPage),
-                  ],
+              ? Material(
+                  color: colorScheme.surface,
+                  child: SafeArea(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        sidebar,
+                        Expanded(child: compactPage),
+                      ],
+                    ),
+                  ),
                 )
               : compactPage;
         }
@@ -1004,23 +1009,25 @@ class _EmptyLibraryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
-        padding: EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.auto_stories_outlined, size: 64),
-            SizedBox(height: 16),
-            Text(
-              AppLocalizations.of(context).libraryWelcome,
-              style: TextStyle(fontSize: 20),
-            ),
-            SizedBox(height: 8),
-            Text(
-              AppLocalizations.of(context).libraryWelcomeDescription,
-              textAlign: TextAlign.center,
-            ),
-          ],
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.auto_stories_outlined, size: 64),
+              SizedBox(height: 16),
+              Text(
+                AppLocalizations.of(context).libraryWelcome,
+                style: TextStyle(fontSize: 20),
+              ),
+              SizedBox(height: 8),
+              Text(
+                AppLocalizations.of(context).libraryWelcomeDescription,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -1405,7 +1412,11 @@ class _LibrarySelectionBar extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          IconButton(onPressed: onDone, icon: const Icon(Icons.close)),
+          IconButton(
+            tooltip: AppLocalizations.of(context).doneSelecting,
+            onPressed: onDone,
+            icon: const Icon(Icons.close),
+          ),
           Text(AppLocalizations.of(context).selectedCount(selectedCount)),
           const Spacer(),
           TextButton(
@@ -1418,6 +1429,7 @@ class _LibrarySelectionBar extends ConsumerWidget {
             icon: const Icon(Icons.playlist_add),
           ),
           IconButton(
+            tooltip: AppLocalizations.of(context).removeSelectedBooks,
             onPressed: selectedCount == 0 ? null : onDelete,
             icon: const Icon(Icons.delete_outline),
           ),
