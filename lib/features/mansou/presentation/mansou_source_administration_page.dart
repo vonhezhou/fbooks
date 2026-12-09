@@ -357,9 +357,14 @@ class _AdministrationState
                       ? l10n.sourceComics
                       : l10n.sourceBooks;
                   return Card(
+                    margin: EdgeInsets.only(
+                      top: index == 0 ? 12 : 0,
+                      bottom: 12,
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Row(
                             children: [
@@ -424,26 +429,38 @@ class _AdministrationState
                               ),
                             ],
                           ),
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Text(
-                              [
-                                _health(l10n, item.health),
-                                if (item.quality != null)
-                                  _quality(l10n, item.quality!),
-                                if (item.qualityScore != null)
-                                  '${item.qualityScore}/100',
-                                if (item.searchSupported == false ||
-                                    item.downloadSupported == false)
-                                  l10n.mansouSourceLimited,
-                              ].join(' · '),
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              start: 48,
+                              top: 4,
+                            ),
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                [
+                                  _health(l10n, item.health),
+                                  if (item.quality != null)
+                                    _quality(l10n, item.quality!),
+                                  if (item.qualityScore != null)
+                                    '${item.qualityScore}/100',
+                                  if (item.searchSupported == false ||
+                                      item.downloadSupported == false)
+                                    l10n.mansouSourceLimited,
+                                ].join(' · '),
+                              ),
                             ),
                           ),
                           if (_errors.containsKey(item.key))
-                            Text(
-                              _safeError(l10n, _errors[item.key]),
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.error,
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(
+                                start: 48,
+                                top: 4,
+                              ),
+                              child: Text(
+                                _safeError(l10n, _errors[item.key]),
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.error,
+                                ),
                               ),
                             ),
                         ],

@@ -51,6 +51,160 @@ void main() {
     },
   };
 
+  test(
+    'comic aggregate follows server plan, probe intent and skipped sources',
+    () async {
+      final searched = <String>[];
+      var groupActive = false;
+      final client = MockClient((request) async {
+        final path = request.url.path;
+        if (path.endsWith('/sources/installed')) {
+          return http.Response(
+            jsonEncode([
+              for (final key in ['normal', 'probe', 'cold', 'excluded'])
+                {
+                  'key': key,
+                  'name': key,
+                  'capabilities': {'search': true},
+                },
+            ]),
+            200,
+          );
+        }
+        if (path.endsWith('/novels/sources')) {
+          return http.Response('{"sources":[]}', 200);
+        }
+        if (path.endsWith('/search/plan')) {
+          expect(jsonDecode(request.body)['sourceKeys'], [
+            'normal',
+            'probe',
+            'cold',
+          ]);
+          return http.Response(
+            jsonEncode({
+              'sources': [
+                {
+                  'sourceKey': 'normal',
+                  'intent': 'normal',
+                  'groupKey': 'shared',
+                },
+                {'sourceKey': 'probe', 'intent': 'probe', 'groupKey': 'shared'},
+              ],
+              'skipped': [
+                {
+                  'sourceKey': 'cold',
+                  'reason': 'isolated',
+                  'cooldownUntil': '2099-01-01T00:00:00Z',
+                },
+              ],
+            }),
+            200,
+          );
+        }
+        final key = request.url.pathSegments.last;
+        expect(
+          groupActive,
+          false,
+          reason: 'same upstream group must not overlap',
+        );
+        groupActive = true;
+        await Future<void>.delayed(Duration.zero);
+        groupActive = false;
+        searched.add(key);
+        expect(request.url.queryParameters['intent'], key);
+        return http.Response('{"comics":[]}', 200);
+      });
+      addTearDown(client.close);
+      final groups = await HttpMansouCatalog(client, tokens)
+          .search(
+            CatalogSearchRequest(
+              keyword: 'book',
+              source: source,
+              comics: true,
+              selectedSources: {'comic:normal', 'comic:probe', 'comic:cold'},
+            ),
+            MansouImportCancellation(),
+          )
+          .toList();
+      expect(searched, ['normal', 'probe']);
+      expect(
+        groups.singleWhere((item) => item.label == 'cold').error,
+        isA<StateError>(),
+      );
+    },
+  );
+
+  test(
+    'plan failure preserves failure without bypassing server scheduling',
+    () async {
+      final client = MockClient((request) async {
+        if (request.url.path.endsWith('/sources/installed')) {
+          return http.Response(
+            '[{"key":"comic","name":"Comic","hasSearch":true}]',
+            200,
+          );
+        }
+        if (request.url.path.endsWith('/novels/sources')) {
+          return http.Response('{"sources":[]}', 200);
+        }
+        expect(request.url.path, endsWith('/search/plan'));
+        return http.Response('{}', 503);
+      });
+      addTearDown(client.close);
+      final groups = await HttpMansouCatalog(client, tokens)
+          .search(
+            CatalogSearchRequest(keyword: 'book', source: source, comics: true),
+            MansouImportCancellation(),
+          )
+          .toList();
+      expect(groups.single.error, isA<MansouRequestException>());
+    },
+  );
+
+  test(
+    'query routes preserve URL identities and surface page errors',
+    () async {
+      final client = MockClient((request) async {
+        expect(
+          request.url.queryParameters['comicId'],
+          'https://upstream.test/a/b?id=1&v=2',
+        );
+        if (request.url.path.endsWith('/detail')) {
+          return http.Response(
+            '{"comicId":"https://upstream.test/a/b?id=1&v=2","title":"Book"}',
+            200,
+          );
+        }
+        expect(request.url.path, endsWith('/pages'));
+        expect(request.url.queryParameters['episodeId'], 'chapter/a?x=1&y=2');
+        return http.Response('{}', 422);
+      });
+      addTearDown(client.close);
+      final catalog = HttpMansouCatalog(client, tokens);
+      final book = CatalogBook(
+        source: source,
+        sourceKey: 'comic',
+        key: 'https://upstream.test/a/b?id=1&v=2',
+        title: 'Book',
+        format: PublicationFormat.comicArchive,
+      );
+      expect(
+        (await catalog.details(book, MansouImportCancellation())).key,
+        book.key,
+      );
+      await expectLater(
+        catalog.pages(book, 'chapter/a?x=1&y=2', MansouImportCancellation()),
+        throwsA(
+          isA<MansouRequestException>().having(
+            (e) => e.statusCode,
+            'status',
+            422,
+          ),
+        ),
+      );
+    },
+  );
+
   test('partial source scope sends requests only to the chosen internal source', () async {
     final client = MockClient((request) async {
       if (request.url.path.endsWith('/sources/installed')) {
@@ -98,6 +252,16 @@ void main() {
       if (request.url.path.endsWith('/novels/sources')) {
         return http.StreamedResponse(
           Stream.value(utf8.encode(jsonEncode(sourceData))),
+          200,
+        );
+      }
+      if (request.url.path.endsWith('/search/plan')) {
+        return http.StreamedResponse(
+          Stream.value(
+            utf8.encode(
+              '{"sources":[{"sourceKey":"comic","intent":"normal","groupKey":"comic"}],"skipped":[]}',
+            ),
+          ),
           200,
         );
       }
@@ -220,7 +384,8 @@ void main() {
       group.books.single,
       MansouImportCancellation(),
     );
-    expect(paths.last.toString(), contains('a%2Fb'));
+    expect(paths.last.path, '/base/api/v1/comics/comic/detail');
+    expect(paths.last.queryParameters['comicId'], 'a/b');
     expect(details.chapters.single.key, 'ch/1');
     final novel = CatalogBook(
       source: source,

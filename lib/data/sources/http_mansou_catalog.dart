@@ -115,7 +115,9 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
         .cast<Map<String, dynamic>>();
     return [
       for (final item in comics)
-        if (item['hasSearch'] == true && item['hasComic'] != false)
+        if (((item['capabilities'] as Map?)?['search'] ?? item['hasSearch']) ==
+                true &&
+            item['hasComic'] != false)
           CatalogRemoteSource(
             key: item['key'] as String,
             name: item['name'] as String,
@@ -253,6 +255,47 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
   ) async* {
     final source = input.source;
     final comics = selected.where((item) => item.comic).toList();
+    if (comics.isEmpty) return;
+    final intents = <String, String>{};
+    final groups = <String, String>{};
+    var scheduled = comics;
+    if (input.sourceKey == null) {
+      final plan = await json(
+        source,
+        'search/plan',
+        body: {'sourceKeys': comics.map((item) => item.key).toList()},
+        cancellation: cancellation,
+      ) as Map<String, dynamic>;
+      final available = {for (final item in comics) item.key: item};
+      scheduled = [];
+      for (final row in plan['sources'] as List) {
+        final key = row['sourceKey'] as String;
+        final intent = row['intent'] as String? ?? 'normal';
+        if (!available.containsKey(key) ||
+            intents.containsKey(key) ||
+            !{'normal', 'probe'}.contains(intent)) {
+          throw const FormatException('Invalid Mansou search plan');
+        }
+        intents[key] = intent;
+        groups[key] = row['groupKey'] as String;
+        scheduled.add(available[key]!);
+      }
+      for (final row in plan['skipped'] as List) {
+        final key = row['sourceKey'] as String;
+        if (!available.containsKey(key) || intents.containsKey(key)) {
+          throw const FormatException('Invalid Mansou skipped source');
+        }
+        yield CatalogSearchGroup(
+          id: '${source.id}:comic:$key',
+          source: source,
+          label: available[key]!.name,
+          error: StateError('Source search deferred by server'),
+        );
+      }
+    } else {
+      // 用户显式选择单源时允许手动重试；聚合搜索遵守服务端质量计划。
+      intents[input.sourceKey!] = 'manual';
+    }
     // 各源独立完成，失败项保留错误，单源 cursor 不混用于其他源。
     final controller = StreamController<CatalogSearchGroup>();
     Future<void> searchSource(CatalogRemoteSource item) async {
@@ -262,6 +305,7 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
           'search/${Uri.encodeComponent(item.key)}',
           query: {
             'keyword': input.keyword,
+            'intent': intents[item.key]!,
             if (input.next?.startsWith('cursor:') == true)
               'next': input.next!.substring(7)
             else
@@ -301,15 +345,27 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
       }
     }
 
-    var nextIndex = 0;
+    final pending = List.of(scheduled);
+    final busyGroups = <String>{};
     Future<void> worker() async {
-      while (nextIndex < comics.length && !cancellation.isCancelled) {
-        await searchSource(comics[nextIndex++]);
+      while (pending.isNotEmpty && !cancellation.isCancelled) {
+        final index = pending.indexWhere(
+          (item) => !busyGroups.contains(groups[item.key] ?? item.key),
+        );
+        if (index < 0) return;
+        final item = pending.removeAt(index);
+        final group = groups[item.key] ?? item.key;
+        busyGroups.add(group);
+        try {
+          await searchSource(item);
+        } finally {
+          busyGroups.remove(group);
+        }
       }
     }
 
     final operations = List.generate(
-      comics.length.clamp(0, 4),
+      scheduled.length.clamp(0, 4),
       (_) => worker(),
     );
     unawaited(Future.wait(operations).whenComplete(controller.close));
@@ -415,7 +471,8 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
     if (book.isComic) {
       final data = await json(
         book.source,
-        'comics/${Uri.encodeComponent(book.sourceKey!)}/${Uri.encodeComponent(book.key)}',
+        'comics/${Uri.encodeComponent(book.sourceKey!)}/detail',
+        query: {'comicId': book.key},
         cancellation: cancellation,
       );
       return comic(book.source, book.sourceKey!, data as Map<String, dynamic>);
@@ -456,7 +513,8 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
   ) async {
     final data = await json(
       book.source,
-      'comics/${Uri.encodeComponent(book.sourceKey!)}/${Uri.encodeComponent(book.key)}/episodes/${Uri.encodeComponent(chapter)}/pages',
+      'comics/${Uri.encodeComponent(book.sourceKey!)}/pages',
+      query: {'comicId': book.key, 'episodeId': chapter},
       cancellation: cancellation,
     );
     return (data['images'] as List).cast<String>();
