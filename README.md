@@ -82,11 +82,31 @@ Remaining acceptance is tracked in [the backlog](tasks/reader-feature-backlog.md
 
 ## Development
 
+Use the project SDK entry point. It keeps Flutter 3.47.9 and its engine, with
+the pinned upstream semantics fix and local semantics geometry cache fix in
+[the patch manifest](tool/flutter_patches/manifest.json). The shared SDK is
+unchanged; the independent copy stays in Git-ignored `.toolchains/flutter/`.
+On macOS, preparation uses APFS copy-on-write; other hosts use a full copy.
+
 ```bash
-flutter pub get
-flutter analyze
-flutter test
+# Once, from an unmodified Flutter 3.47.9 SDK:
+tool/flutter --prepare --source /path/to/flutter
+tool/flutter pub get --enforce-lockfile
+tool/flutter analyze
+tool/flutter test
 ```
+
+Use `tool/flutter` for run/build commands too. Set the IDE's Flutter SDK to the
+prepared SDK directory printed by `--prepare`; a plain shared `flutter` command
+does not include these fixes. After changing the prepared SDK, rerun
+`tool/flutter pub get --enforce-lockfile`; the entry point rejects stale Flutter
+package paths before analysis, tests, or builds. If a later stable SDK includes
+these fixes, remove the patches only after the affected native reading and
+cold-recovery checks pass.
+The SDK guard resolves file URIs using host path rules and rejects remote Flutter
+package roots, including remote URIs with a matching local path.
+On Windows, use `python tool/flutter_sdk.py` in place of `tool/flutter`.
+Keep `PUB_HOSTED_URL` consistent with `pubspec.lock` when resolving dependencies.
 
 See [the architecture notes](docs/architecture.md) for dependency rules and
 product invariants. See [the roadmap](docs/roadmap.md) for the current plan,

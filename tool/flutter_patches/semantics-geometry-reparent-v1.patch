@@ -1,0 +1,21 @@
+diff --git a/packages/flutter/lib/src/rendering/object.dart b/packages/flutter/lib/src/rendering/object.dart
+--- a/packages/flutter/lib/src/rendering/object.dart
++++ b/packages/flutter/lib/src/rendering/object.dart
+@@ -6164,6 +6164,9 @@
+   void _updateGeometry({required _SemanticsGeometry newGeometry}) {
+     final _SemanticsGeometry? currentGeometry = geometry;
+     geometry = newGeometry;
++    // A new semantics parent can change the local transform without changing
++    // size or visibility. Rebuild this fragment even when its children stay valid.
++    markNeedsBuild();
+     if (currentGeometry != null) {
+       final bool isSemanticsHidden =
+           configProvider.original.isHidden ||
+@@ -6174,7 +6177,6 @@
+         return;
+       }
+     }
+-    markNeedsBuild();
+     _updateChildGeometry();
+   }
+ 

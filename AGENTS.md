@@ -110,9 +110,13 @@ presentation -> application -> domain <- data
 在仓库根目录按改动范围执行最小相关验证；交付功能前执行基线检查：
 
 ```bash
-flutter analyze
-flutter test
+tool/flutter analyze
+tool/flutter test
 ```
+
+- Flutter 命令统一使用 `tool/flutter`，首次按 README 准备 `.toolchains/` 下的独立
+  SDK；IDE 也指向该目录。该入口在 Flutter 3.47.9 上应用固定的上游语义补丁，
+  不修改共享 SDK。`.local/` 仍仅保存环境说明和私有凭据。
 
 - 单元测试与实现层级对应放在 `test/`；可见交互使用 Widget 测试，并通过 Riverpod
   overrides 提供依赖替身。

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "3.47.9",
+  "frameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+  "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "upstreamCommit": "b304cf18b6864d141cf08e26a07898901cddb4b5",
+  "target": "packages/flutter/lib/src/semantics/semantics.dart",
+  "originalSHA256": "b76165c41486de81d1b5df499b616064966ec3fc1509b100c42c296829c7590b",
+  "patchedSHA256": "a2a4da249162739403ed5cd410b8e7241def868f20bd79d2faac8a5275ab690a",
+  "patchFile": "b304cf18b6864d141cf08e26a07898901cddb4b5.patch",
+  "patchSHA256": "42f12d5b4aced6c50f3984584984d9ab12212c22d26817a5e5a97712681ebce1",
+  "additionalPatches": [
+    {
+      "target": "packages/flutter/lib/src/rendering/object.dart",
+      "patchId": "geometry-reparent-v1",
+      "origin": "project-local; semantics fragment geometry invalidation",
+      "originalSHA256": "292ef7c3a0995054054274827417820556e3afa8211977037460b30e6240aa51",
+      "patchedSHA256": "6ac6a3d682524b19e6a4e05f9bbf58224ac3faf3b35e8a893c0b2e05aa65b7f9",
+      "patchFile": "semantics-geometry-reparent-v1.patch",
+      "patchSHA256": "b8d8318c37e3d0f00ce0f64e842ccbbddd3f874faab958fc265618bb08620935"
+    }
+  ]
+}
