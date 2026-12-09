@@ -169,15 +169,17 @@ class PlaybackChromeStyle extends InheritedWidget {
     super.key,
     required this.compact,
     required this.onCollapse,
+    this.onExpand,
     required super.child,
   });
   final bool compact;
   final VoidCallback onCollapse;
+  final VoidCallback? onExpand;
   static PlaybackChromeStyle? of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<PlaybackChromeStyle>();
   @override
   bool updateShouldNotify(PlaybackChromeStyle oldWidget) =>
-      compact != oldWidget.compact;
+      compact != oldWidget.compact || onExpand != oldWidget.onExpand;
 }
 
 class PlaybackControls extends StatelessWidget {
@@ -263,15 +265,16 @@ class PlaybackControls extends StatelessWidget {
                   ),
                 ),
               ),
+            ],
+            if (!compact || style?.onExpand != null)
               IconButton(
                 tooltip: stopLabel,
                 onPressed: onStop,
-                icon: const Icon(Icons.stop_rounded),
+                icon: const Icon(Icons.close_rounded),
               ),
-            ],
             IconButton(
               tooltip: l10n.expandPlayback,
-              onPressed: onOpen,
+              onPressed: compact ? style?.onExpand ?? onOpen : onOpen,
               icon: Icon(compact ? icon : Icons.tune_rounded),
             ),
             if (style != null && !compact)

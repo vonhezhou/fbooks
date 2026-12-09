@@ -391,9 +391,12 @@ class AudioController {
     await _captureProgress();
     await media.setAudioActive(false);
     await selection.save(null);
-    await _trackWatch?.cancel();
+    final watch = _trackWatch;
+    _trackWatch = null;
+    // 进度和选择已保存，先关闭播放状态；存储监听的异步清理不阻塞浮层消失。
     _state = const AudioPlayback();
     _emit(AudioPlaybackStatus.idle);
+    await watch?.cancel();
   });
 
   void _engineChanged(AudioEngineState value) {

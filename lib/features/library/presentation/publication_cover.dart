@@ -112,7 +112,13 @@ class PublicationCover extends StatelessWidget {
   Widget _fallback() => Stack(
     fit: StackFit.expand,
     children: [
-      Assets.images.defaultBookCover.image(fit: BoxFit.cover),
+      if (publication.format == PublicationFormat.audio)
+        Image.asset(
+          'assets/images/default_audiobook_cover.jpg',
+          fit: BoxFit.cover,
+        )
+      else
+        Assets.images.defaultBookCover.image(fit: BoxFit.cover),
       // 使用统一画幅缩放题字，小缩略图与详情封面保持相同排版。
       ExcludeSemantics(
         child: FittedBox(
@@ -120,7 +126,9 @@ class PublicationCover extends StatelessWidget {
             width: 300,
             height: 400,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(30, 116, 30, 180),
+              padding: publication.format == PublicationFormat.audio
+                  ? const EdgeInsets.fromLTRB(30, 60, 30, 220)
+                  : const EdgeInsets.fromLTRB(30, 116, 30, 180),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: SizedBox(

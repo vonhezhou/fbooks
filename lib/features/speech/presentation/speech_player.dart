@@ -42,6 +42,8 @@ class _SpeechPlaybackHostState extends ConsumerState<SpeechPlaybackHost> {
   final _chrome = PlaybackChromeController();
   bool _collapsed = false;
   bool _panelOpen = false;
+  Alignment? _floatingAlignment;
+  final _floatingKey = GlobalKey();
   @override
   void dispose() {
     _chrome.dispose();
@@ -161,24 +163,67 @@ class _SpeechPlaybackHostState extends ConsumerState<SpeechPlaybackHost> {
                       );
                 return Positioned.fill(
                   child: SafeArea(
-                    child: Align(
-                      alignment: compact
-                          ? Alignment.centerRight
-                          : Alignment.bottomCenter,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            maxWidth: compact ? 104 : 460,
-                          ),
-                          child: Theme(
-                            data: Theme.of(context)
-                                .copyWith(colorScheme: scheme),
-                            child: PlaybackChromeStyle(
-                              compact: compact,
-                              onCollapse: () =>
-                                  setState(() => _collapsed = true),
-                              child: player!,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) => Align(
+                          alignment: reader != null
+                              ? Alignment.centerRight
+                              : _floatingAlignment ??
+                                    (compact
+                                        ? Alignment.centerRight
+                                        : Alignment.bottomCenter),
+                          child: GestureDetector(
+                            key: _floatingKey,
+                            onPanUpdate: reader != null
+                                ? null
+                                : (details) {
+                                    final size =
+                                        _floatingKey.currentContext!.size!;
+                                    final alignment =
+                                        _floatingAlignment ??
+                                        (compact
+                                            ? Alignment.centerRight
+                                            : Alignment.bottomCenter);
+                                    final dx =
+                                        constraints.maxWidth - size.width;
+                                    final dy =
+                                        constraints.maxHeight - size.height;
+                                    setState(
+                                      () => _floatingAlignment = Alignment(
+                                        dx <= 0
+                                            ? 0
+                                            : (alignment.x +
+                                                      2 * details.delta.dx / dx)
+                                                  .clamp(-1, 1),
+                                        dy <= 0
+                                            ? 0
+                                            : (alignment.y +
+                                                      2 * details.delta.dy / dy)
+                                                  .clamp(-1, 1),
+                                      ),
+                                    );
+                                  },
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: compact
+                                    ? (reader != null ? 104 : 152)
+                                    : 460,
+                              ),
+                              child: Theme(
+                                data: Theme.of(context)
+                                    .copyWith(colorScheme: scheme),
+                                child: PlaybackChromeStyle(
+                                  compact: compact,
+                                  onCollapse: () =>
+                                      setState(() => _collapsed = true),
+                                  onExpand: reader != null
+                                      ? null
+                                      : () =>
+                                            setState(() => _collapsed = false),
+                                  child: player!,
+                                ),
+                              ),
                             ),
                           ),
                         ),
