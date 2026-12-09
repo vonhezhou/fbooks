@@ -139,6 +139,18 @@ void main() {
     return LocalPublicationCandidate(fileName: '$name.mp3', location: file.uri);
   }
 
+  test('explicit separate import overrides matching album metadata', () async {
+    final result = await importer.importCandidates([
+      await candidate('one', track: 1),
+      await candidate('two', track: 2),
+    ], groupAudioByMetadata: false);
+    expect(result.imported, hasLength(2));
+    expect(await books.listPublications(), hasLength(2));
+    for (final book in result.imported) {
+      expect(await tracks.list(book.id), hasLength(1));
+    }
+  });
+
   test('same explicit book imports as ordered tracks with real artwork and keeps clocks on duplicate', () async {
     final result = await importer.importCandidates([
       await candidate('two', track: 2, title: '第二章'),

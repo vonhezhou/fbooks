@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:fbooks/app/providers.dart';
@@ -20,6 +21,44 @@ void main() {
     id: 'local-library',
     kind: LibrarySourceKind.local,
     name: 'Local library',
+  );
+
+  testWidgets(
+    'an explicitly retained cover wins over other managed cover assets',
+    (tester) async {
+      final sourceCover = File('assets/images/default_audiobook_cover.jpg')
+          .absolute
+          .uri;
+      final retained = File('assets/images/default_book_cover.png')
+          .absolute
+          .uri;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PublicationCover(
+            publication: Publication(
+              id: 'merged',
+              source: source,
+              title: 'Merged book',
+              format: PublicationFormat.audio,
+              coverUri: retained,
+              assets: [
+                for (final location in [sourceCover, retained])
+                  PublicationAsset(
+                    id: location.path,
+                    publicationId: 'merged',
+                    kind: PublicationAssetKind.coverImage,
+                    location: location,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(
+        (tester.widget<Image>(find.byType(Image)).image as FileImage).file.uri,
+        retained,
+      );
+    },
   );
 
   testWidgets(

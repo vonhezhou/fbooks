@@ -4423,6 +4423,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save cover selection. Please try again.'**
   String get coverStyleSaveFailed;
+
+  /// No description provided for @bookSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Series'**
+  String get bookSeries;
+
+  /// No description provided for @booksWithoutSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a series'**
+  String get booksWithoutSeries;
+
+  /// No description provided for @seriesBooksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} books'**
+  String seriesBooksCount(int count);
+
+  /// No description provided for @audioImportOrganization.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize audio import'**
+  String get audioImportOrganization;
+
+  /// No description provided for @audioImportOrganizationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio files may be tracks of one book. Choose how to organize them.'**
+  String get audioImportOrganizationHint;
+
+  /// No description provided for @audioImportAsBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Import as one audiobook'**
+  String get audioImportAsBook;
+
+  /// No description provided for @audioImportToBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to an existing audiobook'**
+  String get audioImportToBook;
+
+  /// No description provided for @audioImportSeparately.
+  ///
+  /// In en, this message translates to:
+  /// **'Import each file separately'**
+  String get audioImportSeparately;
+
+  /// No description provided for @audioChooseTargetBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an audiobook'**
+  String get audioChooseTargetBook;
+
+  /// No description provided for @audioImportOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Files are sorted by number in their names. Adjust the playback order if needed.'**
+  String get audioImportOrderHint;
+
+  /// No description provided for @audioMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get audioMoveUp;
+
+  /// No description provided for @audioMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get audioMoveDown;
+
+  /// No description provided for @audioConfirmImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get audioConfirmImport;
+
+  /// No description provided for @audioOrganizeTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize tracks'**
+  String get audioOrganizeTracks;
+
+  /// No description provided for @audioOrganizationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change playback order or select tracks to move to another audiobook. Related playback stops and keeps its position.'**
+  String get audioOrganizationHint;
+
+  /// No description provided for @audioOrganizationConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The books or tracks changed, or the destination contains the same audio. Review the tracks before trying again.'**
+  String get audioOrganizationConflict;
+
+  /// No description provided for @audioOrganizationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not finish organizing. Check the books and files before trying again.'**
+  String get audioOrganizationFailed;
+
+  /// No description provided for @audioMoveTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another audiobook'**
+  String get audioMoveTracks;
+
+  /// No description provided for @audioNoTargetBook.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no other downloaded audiobooks. Import the destination book first.'**
+  String get audioNoTargetBook;
+
+  /// No description provided for @audioMoveTracksConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {count} tracks to “{title}”? Files and playback positions are retained. If the original book becomes empty, its reading history and collection memberships are merged and the empty entry is removed. Destination book metadata is retained.'**
+  String audioMoveTracksConfirmation(int count, String title);
 }
 
 class _AppLocalizationsDelegate

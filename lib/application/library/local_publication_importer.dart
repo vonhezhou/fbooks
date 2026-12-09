@@ -121,10 +121,14 @@ class LocalPublicationImporter {
   final AudioPublicationImporter Function()? audioImporter;
 
   Future<LocalPublicationImportResult> importCandidates(
-    List<LocalPublicationCandidate> candidates,
-  ) async {
+    List<LocalPublicationCandidate> candidates, {
+    bool groupAudioByMetadata = true,
+  }) async {
     try {
-      return await _importCandidates(candidates);
+      return await _importCandidates(
+        candidates,
+        groupAudioByMetadata: groupAudioByMetadata,
+      );
     } finally {
       for (final candidate in candidates) {
         await candidate.access?.release();
@@ -133,8 +137,9 @@ class LocalPublicationImporter {
   }
 
   Future<LocalPublicationImportResult> _importCandidates(
-    List<LocalPublicationCandidate> candidates,
-  ) async {
+    List<LocalPublicationCandidate> candidates, {
+    bool groupAudioByMetadata = true,
+  }) async {
     _logger.info('Local import started: candidates=${candidates.length}.');
     final imported = <Publication>[];
     final duplicates = <LocalPublicationCandidate>[];
@@ -233,6 +238,13 @@ class LocalPublicationImporter {
         if (inspection?.metadata case final metadata?) {
           publication = metadata.applyTo(publication);
         }
+        if (!groupAudioByMetadata && inspection is AudioPublicationInspection) {
+          publication = PublicationMetadataPatch(
+            title:
+                inspection.audio.title ??
+                path.basenameWithoutExtension(candidate.fileName),
+          ).applyTo(publication);
+        }
         if (inspection?.cover case final cover?) {
           final coverAsset = await publicationCoverStore?.save(
             publication: publication,
@@ -248,7 +260,11 @@ class LocalPublicationImporter {
         }
         var duplicate = false;
         if (audioImporter != null && inspection is AudioPublicationInspection) {
-          final result = await audioImporter!().store(publication, inspection);
+          final result = await audioImporter!().store(
+            publication,
+            inspection,
+            groupByMetadata: groupAudioByMetadata,
+          );
           publication = result.publication;
           duplicate = result.duplicate;
         } else {

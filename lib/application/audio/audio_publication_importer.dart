@@ -20,8 +20,9 @@ class AudioPublicationImporter {
 
   Future<({Publication publication, bool duplicate})> store(
     Publication staged,
-    AudioPublicationInspection inspection,
-  ) async {
+    AudioPublicationInspection inspection, {
+    bool groupByMetadata = true,
+  }) async {
     final primary = staged.assets.firstWhere(
       (asset) => asset.kind == PublicationAssetKind.managedFile,
     );
@@ -29,7 +30,7 @@ class AudioPublicationImporter {
     late Publication result;
     var duplicate = false;
     await transaction(() async {
-      final identity = inspection.audio.bookIdentity;
+      final identity = groupByMetadata ? inspection.audio.bookIdentity : null;
       final existing = identity == null
           ? null
           : await publications.findByAssetLocation(identity);

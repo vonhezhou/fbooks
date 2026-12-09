@@ -30,6 +30,9 @@ class AudioPublicationTracks {
     if (asset == null || asset.location.scheme != 'file') {
       throw StateError('Audio file missing');
     }
+    final existingPrimary = (await tracks.list(publicationId))
+        .where((track) => track.isPrimary)
+        .firstOrNull;
     final duration = await inspector.inspect(asset.location);
     final revision = await inspector.revision(asset.location);
     if (restart && !await inspector.supportsSeeking(asset.location)) {
@@ -41,7 +44,7 @@ class AudioPublicationTracks {
     }
     return tracks.attachPrimary(
       AudioTrack(
-        id: '$publicationId:primary-audio',
+        id: existingPrimary?.id ?? '$publicationId:primary-audio',
         assetId: asset.id,
         publicationId: publicationId,
         title: book.title,

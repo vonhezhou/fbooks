@@ -77,6 +77,53 @@ void main() {
           .load();
     }
   });
+  testWidgets(
+    'general series displays electronic and audio books as independent entries',
+    (tester) async {
+      final books = [
+        _book('audio', '2'),
+        const Publication(
+          id: 'ebook',
+          source: _source,
+          title: 'Electronic volume',
+          format: PublicationFormat.epub,
+          series: 'Adventure saga',
+          seriesNumber: '1',
+        ),
+      ];
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            libraryPublicationsProvider.overrideWith(
+              (ref) => Stream.value(books),
+            ),
+            audioTracksProvider('ebook')
+                .overrideWith((ref) => Stream.value([])),
+            audioTracksProvider('audio')
+                .overrideWith((ref) => Stream.value([])),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const AudioSeriesPage(audioOnly: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Series'), findsOneWidget);
+      expect(find.text('2 books'), findsOneWidget);
+      await tester.tap(find.text('Adventure saga'));
+      await tester.pumpAndSettle();
+      final ebook = find.byKey(const ValueKey(('audio-series-book', 'ebook')));
+      final audio = find.byKey(const ValueKey(('audio-series-book', 'audio')));
+      expect(
+        tester.getTopLeft(ebook).dy,
+        lessThan(tester.getTopLeft(audio).dy),
+      );
+      expect(find.textContaining('EPUB'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
   for (final width in [390.0, 800.0, 1280.0]) {
     testWidgets(
       'series opens numerically ordered books, tracks and chapters at $width',

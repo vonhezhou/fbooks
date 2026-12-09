@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-09",
+  "status": "implemented_and_verified",
+  "scope": [
+    "本地多选音频明确作为一本书、加入已有书或分别导入",
+    "流式暂存后原子提交一个音频批次，失败清理与重复内容保护",
+    "书内音轨排序、选轨迁移和整本归并，保留文件与音轨时钟",
+    "普通书籍与有声书共用系列浏览，保持各书籍身份"
+  ],
+  "validation": {
+    "analyze": "passed",
+    "full_flutter_test": {
+      "passed": 5611,
+      "failed": 0
+    },
+    "review_targeted_tests": 22,
+    "business_rules": [
+      "无标签多文件归书与追加",
+      "分别导入绕过相同专辑标签",
+      "重复文件保留身份、位置与倍速",
+      "无效文件与 SQLite 提交失败清理本批文件",
+      "目标删除竞态不复活书籍",
+      "移动主轨后提升与重开",
+      "完整排序快照校验",
+      "整本归并迁移阅读历史与书单",
+      "重复内容或失败移动完整回滚与恢复",
+      "保持目标托管封面优先",
+      "播放保存失败阻止整理"
+    ],
+    "widget_visual": {
+      "widths": [
+        390,
+        800,
+        1280
+      ],
+      "import": "三尺寸归属、目标选择和自然数字顺序预览通过并已查看截图",
+      "organization": "40条音轨的三尺寸真实 SQLite 排序与迁移组件测试通过并已查看截图",
+      "series": "普通 EPUB 与音频版在同系列保持独立并按卷序显示"
+    },
+    "android": {
+      "build": "arm64 release passed",
+      "install": "覆盖安装成功，保留既有书库",
+      "interaction": {
+        "local_multi_selection": "用户解锁后，通过系统文件选择器选择两条既有原创演示音轨；不同专辑标签，明确作为一本书导入，应用提示新增1项",
+        "book": "书库新增 Demo_MultiTrack_01，一本书包含甲板上的清晨、海岛来信两条音轨；原有五本演示书保留",
+        "organization": "通过明确轨道行的下移按钮调整顺序，实际列表变为海岛来信、甲板上的清晨；整理结束相关暂停会话",
+        "migration_chooser": "选轨后正确列出四本已有有声书，随后取消，未改变原有书籍的音轨归属",
+        "cold_restart": {
+          "before_pid": "21862",
+          "after_pid": "26045",
+          "launch_ok": true
+        },
+        "restored_order": "新进程重开仍为海岛来信、甲板上的清晨，音轨数量2，选中音轨位置仍0秒且暂停；全书比例随顺序和保留的选中轨位置重算",
+        "general_series": "正式系列入口显示航海札记4本、未分系列2本；未分系列内同时显示午后随笔有声书及寒江独钓EPUB",
+        "playback": "未主动启动播放，最终已结束暂停会话并返回书库"
+      },
+      "samples": "Downloads 专用目录中的两条演示 MP3 已通过正式本地多选入口导入；不直接修改数据库",
+      "temporary_device_settings": "已核对原设置0，验收结束恢复0"
+    },
+    "git_diff_check": "passed"
+  },
+  "resolved_failures": [
+    {
+      "category": "test_fixture",
+      "issue": "新 SQLite 夹具漏填书单 kind，且 Drift 与 matcher 的 isNull 名称冲突",
+      "resolution": "补齐字段并移除不需要的导入，保持原业务断言"
+    },
+    {
+      "category": "test_harness",
+      "issue": "在 Widget 假时钟中直接等待播放器或数据库关闭造成清理等待",
+      "resolution": "定位取消流订阅产生的 Timer.run，启动关闭后推进必要事件再等待，未改超时或跳过用例"
+    },
+    {
+      "category": "test_harness",
+      "issue": "默认测试字体下编辑标题后的排序按钮被弹窗操作栏遮挡，首轮全量5610通过1失败",
+      "resolution": "先 ensureVisible 再点击，保留顺序断言；最终5611全部通过"
+    },
+    {
+      "category": "introduced_by_change",
+      "issue": "静态检查发现缺少扩展导入、测试替身签名不匹配及风格告警",
+      "resolution": "补导入与契约签名并修正告警，最终静态分析通过"
+    },
+    {
+      "category": "device_state",
+      "issue": "前轮手机密码/指纹锁定，无法进行正式交互",
+      "resolution": "用户明确解锁后补验多选归书、排序、冷重启与系列入口"
+    }
+  ],
+  "boundaries": [
+    "本轮无文件夹选取或 NAS 连接/按轨下载缓存实现，也未访问不可达 NAS",
+    "后台系统打开与 Wi-Fi 导入沿用原标签归书策略；导入后可整理",
+    "音频分组批次原子提交；混合格式整体仍沿用既有逐项提交语义",
+    "跨来源系列仍按来源隔离，不自动关联版本或猜测分部",
+    "手机/平板/桌面组件截图不等同于三种实体设备交互验收",
+    "无新增依赖或数据库 schema 变更",
+    "真机检查迁移目标选择并取消；实际迁移、完整归并、冲突与失败恢复由真实 SQLite 数据和组件测试覆盖，未在用户既有书籍间执行迁移"
+  ],
+  "unresolved": []
+}

@@ -47,7 +47,17 @@ class PublicationCover extends StatelessWidget {
               .map((asset) => asset.location)
               .toSet()
         : const <Uri>{};
+    final preferred = publication.coverUri;
     final locations = <Uri>{
+      if (preferred != null &&
+          !legacyTextCovers.contains(preferred) &&
+          publication.assets.any(
+            (asset) =>
+                asset.kind == PublicationAssetKind.coverImage &&
+                asset.location == preferred,
+          ))
+        preferred,
+
       ...publication.assets
           .where(
             (asset) =>

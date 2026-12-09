@@ -15,8 +15,9 @@ class _Importer implements LocalPublicationImporter {
 
   @override
   Future<LocalPublicationImportResult> importCandidates(
-    List<LocalPublicationCandidate> candidates,
-  ) async {
+    List<LocalPublicationCandidate> candidates, {
+    bool groupAudioByMetadata = true,
+  }) async {
     received.addAll(candidates);
     return action?.call(candidates.single) ??
         LocalPublicationImportResult(

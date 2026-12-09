@@ -1,3 +1,6 @@
+import 'package:fbooks/application/audio/audio_book_batch_importer.dart';
+import 'package:fbooks/domain/audio/audio_organization_repository.dart';
+import 'package:fbooks/data/audio/drift_audio_organization_repository.dart';
 import 'package:fbooks/application/audio/audio_metadata_refresh.dart';
 import 'package:fbooks/application/audio/audio_metadata.dart';
 import 'package:fbooks/application/audio/audio_publication_importer.dart';
@@ -1231,6 +1234,25 @@ final audioSelectionRepositoryProvider = Provider<AudioSelectionRepository>(
   (ref) => SharedPreferencesAudioSelection(),
 );
 final audioEngineProvider = Provider<AudioEngine>((ref) => JustAudioEngine());
+final audioOrganizationRepositoryProvider =
+    Provider<AudioOrganizationRepository>(
+      (ref) =>
+          DriftAudioOrganizationRepository(ref.watch(localDatabaseProvider)),
+    );
+final audioBookBatchImporterProvider = Provider<AudioBookBatchImporter>(
+  (ref) => AudioBookBatchImporter(
+    publications: ref.watch(publicationRepositoryProvider),
+    tracks: ref.watch(audioTrackRepositoryProvider),
+    importer: ref.watch(localAudioImporterProvider),
+    metadata: ref.watch(audioMetadataReaderProvider),
+    covers: ref.watch(publicationCoverStoreProvider),
+    prepareTarget: (id) async {
+      await ref.read(audioPublicationTracksProvider).prepare(id);
+    },
+    transaction: (action) =>
+        ref.read(localDatabaseProvider).transaction(action),
+  ),
+);
 final localAudioImporterProvider = Provider<LocalAudioImporter>(
   (ref) => LocalAudioImporter(
     tracks: ref.watch(audioTrackRepositoryProvider),

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/audio_organization_page.dart';
 import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 
 import 'dart:async';
@@ -344,6 +345,26 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
                               Text(
                                 l10n.audioTracksCount(items.length),
                                 style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: TextButton.icon(
+                                  onPressed: _busy
+                                      ? null
+                                      : () => Navigator.push(
+                                          context,
+                                          MaterialPageRoute<void>(
+                                            builder: (_) =>
+                                                AudioOrganizationPage(
+                                                  publicationId:
+                                                      widget.publicationId,
+                                                  title: widget.title,
+                                                ),
+                                          ),
+                                        ),
+                                  icon: const Icon(Icons.sort),
+                                  label: Text(l10n.audioOrganizeTracks),
+                                ),
                               ),
                               for (final track in items)
                                 ListTile(

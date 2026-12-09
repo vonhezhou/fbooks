@@ -27,6 +27,10 @@ This repository is a clean implementation with a working first reading slice:
 - extract embedded ID3 and MP4 audiobook metadata and JPEG/PNG covers, falling back
   to a dedicated library cover; group explicitly matching album/author files into
   ordered tracks while retaining existing book identities and playback clocks.
+- explicitly import selected local audio files as one audiobook, append them to an existing
+  audiobook, or keep them separate; preview numeric file order before importing.
+- organize audiobook tracks after import, preserving files and playback positions when
+  reordering or moving tracks, and browse series across ebook and audio formats.
 - choose ink-wash or color default covers independently for books and audiobooks in Settings,
   retaining real covers and including preferences in backups.
 - browse audiobooks by series, book, track and supported embedded chapter, with

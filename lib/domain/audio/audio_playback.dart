@@ -27,6 +27,26 @@ class AudioTrack {
   final Duration duration;
   final Duration position;
   final double rate;
+  AudioTrack copyWith({
+    String? id,
+    String? publicationId,
+    String? assetId,
+    bool? isPrimary,
+    int? order,
+  }) => AudioTrack(
+    id: id ?? this.id,
+    publicationId: publicationId ?? this.publicationId,
+    title: title,
+    location: location,
+    sourceLocation: sourceLocation,
+    revision: revision,
+    assetId: assetId ?? this.assetId,
+    isPrimary: isPrimary ?? this.isPrimary,
+    order: order ?? this.order,
+    duration: duration,
+    position: position,
+    rate: rate,
+  );
 }
 
 abstract interface class AudioTrackRepository {

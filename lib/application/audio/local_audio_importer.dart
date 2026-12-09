@@ -32,13 +32,13 @@ class LocalAudioImporter {
   final AudioMetadataReader? metadataReader;
   static const extensions = ['mp3', 'm4a', 'm4b'];
 
-  Future<List<AudioTrack>> import(
+  // 暂存和数据库提交分开，避免复制大文件时长期持有写事务。
+  Future<List<AudioTrack>> stage(
     String publicationId,
     List<AudioImportCandidate> candidates,
   ) async {
     final staged = <AudioTrack>[];
     final copies = <Uri>[];
-    var committed = false;
     try {
       for (final candidate in candidates) {
         final extension = path
@@ -79,40 +79,68 @@ class LocalAudioImporter {
           ),
         );
       }
-      final repairs = <String, Uri?>{};
-      final revisions = staged.map((track) => track.revision).toSet();
-      for (final old in (await tracks.list(
-        publicationId,
-      )).where((track) => revisions.contains(track.revision))) {
-        try {
-          if (old.location == null ||
-              await inspector.revision(old.location!) != old.revision) {
-            repairs[old.id] = old.location;
-          }
-        } catch (_) {
-          repairs[old.id] = old.location;
-        }
-      }
-      final imported = await tracks.add(staged, repairLocations: repairs);
-      committed = true;
-      final owned = imported.map((track) => track.location).toSet();
-      for (final copy in copies.where((copy) => !owned.contains(copy))) {
+      return staged;
+    } catch (_) {
+      for (final copy in copies) {
         await _clean(copy);
       }
-      for (final old in repairs.entries) {
-        if (old.value != null &&
-            imported.any(
-              (track) => track.id == old.key && track.location != old.value,
-            )) {
-          await _clean(old.value!);
+      rethrow;
+    }
+  }
+
+  Future<List<AudioTrack>> import(
+    String publicationId,
+    List<AudioImportCandidate> candidates,
+  ) async {
+    final staged = await stage(publicationId, candidates);
+    try {
+      return await commit(staged);
+    } catch (_) {
+      await discard(staged);
+      rethrow;
+    }
+  }
+
+  Future<List<AudioTrack>> commit(List<AudioTrack> staged) async {
+    if (staged.isEmpty) return [];
+    final publicationId = staged.first.publicationId;
+    final repairs = <String, Uri?>{};
+    final revisions = staged.map((track) => track.revision).toSet();
+    for (final old in (await tracks.list(
+      publicationId,
+    )).where((track) => revisions.contains(track.revision))) {
+      try {
+        if (old.location == null ||
+            await inspector.revision(old.location!) != old.revision) {
+          repairs[old.id] = old.location;
         }
+      } catch (_) {
+        repairs[old.id] = old.location;
       }
-      return imported;
-    } finally {
-      if (!committed) {
-        for (final copy in copies) {
-          await _clean(copy);
-        }
+    }
+    final imported = await tracks.add(staged, repairLocations: repairs);
+    final owned = imported.map((track) => track.location).toSet();
+    for (final copy
+        in staged
+            .map((track) => track.location!)
+            .where((copy) => !owned.contains(copy))) {
+      await _clean(copy);
+    }
+    for (final old in repairs.entries) {
+      if (old.value != null &&
+          imported.any(
+            (track) => track.id == old.key && track.location != old.value,
+          )) {
+        await _clean(old.value!);
+      }
+    }
+    return imported;
+  }
+
+  Future<void> discard(List<AudioTrack> staged) async {
+    for (final track in staged) {
+      if (track.location case final location?) {
+        await _clean(location);
       }
     }
   }

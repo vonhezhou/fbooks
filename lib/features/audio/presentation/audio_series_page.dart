@@ -1,3 +1,4 @@
+import 'package:fbooks/application/library/publication_series.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/audio/audio_series.dart';
@@ -10,7 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AudioSeriesPage extends ConsumerWidget {
-  const AudioSeriesPage({super.key, this.seriesKey});
+  const AudioSeriesPage({super.key, this.seriesKey, this.audioOnly = true});
+  final bool audioOnly;
   final String? seriesKey;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,15 +21,21 @@ class AudioSeriesPage extends ConsumerWidget {
         .watch(libraryPublicationsProvider)
         .when(
           loading: () => Scaffold(
-            appBar: fbooksAppBar(title: Text(l10n.audioSeries)),
+            appBar: fbooksAppBar(
+              title: Text(audioOnly ? l10n.audioSeries : l10n.bookSeries),
+            ),
             body: const Center(child: CircularProgressIndicator()),
           ),
           error: (error, _) => Scaffold(
-            appBar: fbooksAppBar(title: Text(l10n.audioSeries)),
+            appBar: fbooksAppBar(
+              title: Text(audioOnly ? l10n.audioSeries : l10n.bookSeries),
+            ),
             body: Center(child: Text(l10n.unableToLoadLibrary('$error'))),
           ),
           data: (books) {
-            final groups = groupAudioSeries(books);
+            final groups = audioOnly
+                ? groupAudioSeries(books)
+                : groupPublicationSeries(books);
             final selected = groups
                 .where((g) => g.key == seriesKey)
                 .firstOrNull;
@@ -36,8 +44,10 @@ class AudioSeriesPage extends ConsumerWidget {
                 title: Text(
                   selected?.name ??
                       (seriesKey == ''
-                          ? l10n.audioStandalone
-                          : l10n.audioSeries),
+                          ? (audioOnly
+                                ? l10n.audioStandalone
+                                : l10n.booksWithoutSeries)
+                          : (audioOnly ? l10n.audioSeries : l10n.bookSeries)),
                 ),
               ),
               body: ListView.separated(
@@ -59,16 +69,25 @@ class AudioSeriesPage extends ConsumerWidget {
                             publication: group.books.first,
                           ),
                         ),
-                        title: Text(group.name ?? l10n.audioStandalone),
+                        title: Text(
+                          group.name ??
+                              (audioOnly
+                                  ? l10n.audioStandalone
+                                  : l10n.booksWithoutSeries),
+                        ),
                         subtitle: Text(
-                          l10n.audioBooksCount(group.books.length),
+                          audioOnly
+                              ? l10n.audioBooksCount(group.books.length)
+                              : l10n.seriesBooksCount(group.books.length),
                         ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute<void>(
-                            builder: (_) =>
-                                AudioSeriesPage(seriesKey: group.key),
+                            builder: (_) => AudioSeriesPage(
+                              seriesKey: group.key,
+                              audioOnly: audioOnly,
+                            ),
                           ),
                         ),
                       ),
@@ -105,7 +124,12 @@ class _AudioSeriesBook extends ConsumerWidget {
             if (book.seriesNumber?.isNotEmpty == true)
               '${l10n.metadataSeriesNumber} ${book.seriesNumber}',
             if (book.authors.isNotEmpty) book.authors.join(' · '),
-            if (tracks != null && tracks.isNotEmpty)
+            book.format == PublicationFormat.audio
+                ? l10n.audioTitle
+                : book.format.name.toUpperCase(),
+            if (book.format == PublicationFormat.audio &&
+                tracks != null &&
+                tracks.isNotEmpty)
               l10n.audioTracksCount(tracks.length),
           ].join(' · '),
         ),

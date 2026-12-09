@@ -2321,4 +2321,68 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get coverStyleSaveFailed => '封面选择保存失败，请重试。';
+
+  @override
+  String get bookSeries => '系列';
+
+  @override
+  String get booksWithoutSeries => '未分系列';
+
+  @override
+  String seriesBooksCount(int count) {
+    return '$count 本书';
+  }
+
+  @override
+  String get audioImportOrganization => '整理音频导入';
+
+  @override
+  String get audioImportOrganizationHint => '音频文件可以是一本书的多个音轨，请确认归属。';
+
+  @override
+  String get audioImportAsBook => '作为一本有声书';
+
+  @override
+  String get audioImportToBook => '加入已有有声书';
+
+  @override
+  String get audioImportSeparately => '每个文件分别导入';
+
+  @override
+  String get audioChooseTargetBook => '选择目标有声书';
+
+  @override
+  String get audioImportOrderHint => '已按文件名数字顺序排列，可调整播放顺序。';
+
+  @override
+  String get audioMoveUp => '上移';
+
+  @override
+  String get audioMoveDown => '下移';
+
+  @override
+  String get audioConfirmImport => '确认导入';
+
+  @override
+  String get audioOrganizeTracks => '整理音轨';
+
+  @override
+  String get audioOrganizationHint => '调整播放顺序，或选择音轨移入其他有声书。整理会停止相关播放并保留位置。';
+
+  @override
+  String get audioOrganizationConflict => '书籍或音轨已变化，或目标含相同内容的音轨。请检查后重新整理。';
+
+  @override
+  String get audioOrganizationFailed => '整理未完成，请检查文件和书籍状态后重试。';
+
+  @override
+  String get audioMoveTracks => '移入其他有声书';
+
+  @override
+  String get audioNoTargetBook => '还没有其他已下载的有声书。请先导入目标书籍。';
+
+  @override
+  String audioMoveTracksConfirmation(int count, String title) {
+    return '将 $count 条音轨移入《$title》？保留音轨文件和播放位置。若原书不再有音轨，将合并阅读历史和书单关系，并移除空书条目；目标书籍的资料保持不变。';
+  }
 }

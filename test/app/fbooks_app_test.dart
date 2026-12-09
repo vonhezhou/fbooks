@@ -2606,8 +2606,9 @@ class _DocumentImporter implements LocalPublicationImporter {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
   @override
   Future<LocalPublicationImportResult> importCandidates(
-    List<LocalPublicationCandidate> candidates,
-  ) async {
+    List<LocalPublicationCandidate> candidates, {
+    bool groupAudioByMetadata = true,
+  }) async {
     received.add(candidates);
     return const LocalPublicationImportResult(
       imported: [],

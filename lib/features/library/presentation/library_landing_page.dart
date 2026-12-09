@@ -1,3 +1,7 @@
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/application/audio/audio_import_plan.dart';
+import 'package:fbooks/application/audio/local_audio_importer.dart';
+import 'package:fbooks/features/audio/presentation/audio_import_dialog.dart';
 import 'package:fbooks/features/audio/presentation/audio_series_page.dart';
 import 'package:fbooks/features/transfers/presentation/transfer_tasks_page.dart';
 import 'package:fbooks/features/library/presentation/url_import_dialog.dart';
@@ -476,9 +480,67 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
       return null;
     }
     if (candidates.isEmpty) return null;
-    return ref
-        .read(localPublicationImporterProvider)
-        .importCandidates(candidates);
+    final audio = candidates
+        .where(
+          (candidate) =>
+              PublicationFormatDetector.fromFileName(candidate.fileName) ==
+              PublicationFormat.audio,
+        )
+        .toList();
+    if (audio.isEmpty) {
+      return ref
+          .read(localPublicationImporterProvider)
+          .importCandidates(candidates);
+    }
+    try {
+      final books =
+          (await ref.read(publicationRepositoryProvider).listPublications())
+              .where(
+                (book) =>
+                    book.format == PublicationFormat.audio &&
+                    book.assets.any((a) => a.kind.isReadableLocalFile),
+              )
+              .toList();
+      if (!mounted) return null;
+      final plan = await showDialog<AudioImportPlan>(
+        context: context,
+        builder: (_) => AudioImportDialog(candidates: audio, books: books),
+      );
+      if (plan == null || !mounted) return null;
+      if (plan.mode == AudioBatchMode.separate) {
+        return await ref
+            .read(localPublicationImporterProvider)
+            .importCandidates(candidates, groupAudioByMetadata: false);
+      }
+      final book = await ref
+          .read(audioBookBatchImporterProvider)
+          .import(
+            [
+              for (final candidate in plan.candidates)
+                AudioImportCandidate(candidate.location, candidate.fileName),
+            ],
+            title: plan.title,
+            targetId: plan.mode == AudioBatchMode.existingBook
+                ? plan.targetId
+                : null,
+          );
+      ref.invalidate(readingProgressProvider(book.id));
+      final rest = candidates
+          .where((candidate) => !audio.contains(candidate))
+          .toList();
+      final other = await ref
+          .read(localPublicationImporterProvider)
+          .importCandidates(rest);
+      return LocalPublicationImportResult(
+        imported: [book, ...other.imported],
+        duplicates: other.duplicates,
+        unsupported: other.unsupported,
+      );
+    } finally {
+      for (final candidate in candidates) {
+        await candidate.access?.release();
+      }
+    }
   });
 
   Future<void> _importUrl() => _runImport(() => showUrlImportDialog(context));
@@ -1121,7 +1183,11 @@ class _LibraryContent extends StatelessWidget {
           onSelectionModeChanged: onSelectionModeChanged,
         ),
       if (!selectionMode &&
-          publications.any((book) => book.format == PublicationFormat.audio))
+          publications.any(
+            (book) =>
+                book.format == PublicationFormat.audio ||
+                book.series?.trim().isNotEmpty == true,
+          ))
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: Padding(
@@ -1133,11 +1199,11 @@ class _LibraryContent extends StatelessWidget {
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (_) => const AudioSeriesPage(),
+                  builder: (_) => const AudioSeriesPage(audioOnly: false),
                 ),
               ),
               icon: const Icon(Icons.library_music_outlined),
-              label: Text(AppLocalizations.of(context).audioSeries),
+              label: Text(AppLocalizations.of(context).bookSeries),
             ),
           ),
         ),

@@ -2441,4 +2441,74 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coverStyleSaveFailed =>
       'Could not save cover selection. Please try again.';
+
+  @override
+  String get bookSeries => 'Series';
+
+  @override
+  String get booksWithoutSeries => 'Without a series';
+
+  @override
+  String seriesBooksCount(int count) {
+    return '$count books';
+  }
+
+  @override
+  String get audioImportOrganization => 'Organize audio import';
+
+  @override
+  String get audioImportOrganizationHint =>
+      'Audio files may be tracks of one book. Choose how to organize them.';
+
+  @override
+  String get audioImportAsBook => 'Import as one audiobook';
+
+  @override
+  String get audioImportToBook => 'Add to an existing audiobook';
+
+  @override
+  String get audioImportSeparately => 'Import each file separately';
+
+  @override
+  String get audioChooseTargetBook => 'Choose an audiobook';
+
+  @override
+  String get audioImportOrderHint =>
+      'Files are sorted by number in their names. Adjust the playback order if needed.';
+
+  @override
+  String get audioMoveUp => 'Move up';
+
+  @override
+  String get audioMoveDown => 'Move down';
+
+  @override
+  String get audioConfirmImport => 'Import';
+
+  @override
+  String get audioOrganizeTracks => 'Organize tracks';
+
+  @override
+  String get audioOrganizationHint =>
+      'Change playback order or select tracks to move to another audiobook. Related playback stops and keeps its position.';
+
+  @override
+  String get audioOrganizationConflict =>
+      'The books or tracks changed, or the destination contains the same audio. Review the tracks before trying again.';
+
+  @override
+  String get audioOrganizationFailed =>
+      'Could not finish organizing. Check the books and files before trying again.';
+
+  @override
+  String get audioMoveTracks => 'Move to another audiobook';
+
+  @override
+  String get audioNoTargetBook =>
+      'There are no other downloaded audiobooks. Import the destination book first.';
+
+  @override
+  String audioMoveTracksConfirmation(int count, String title) {
+    return 'Move $count tracks to “$title”? Files and playback positions are retained. If the original book becomes empty, its reading history and collection memberships are merged and the empty entry is removed. Destination book metadata is retained.';
+  }
 }
