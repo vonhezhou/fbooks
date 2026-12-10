@@ -2018,6 +2018,17 @@ class $StoredReadingAnnotationsTable extends StoredReadingAnnotations
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _anchorProofMeta = const VerificationMeta(
+    'anchorProof',
+  );
+  @override
+  late final GeneratedColumn<String> anchorProof = GeneratedColumn<String>(
+    'anchor_proof',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _colorMeta = const VerificationMeta('color');
   @override
   late final GeneratedColumn<String> color = GeneratedColumn<String>(
@@ -2065,6 +2076,7 @@ class $StoredReadingAnnotationsTable extends StoredReadingAnnotations
     locatorType,
     locatorValue,
     quote,
+    anchorProof,
     color,
     note,
     createdAt,
@@ -2127,6 +2139,15 @@ class $StoredReadingAnnotationsTable extends StoredReadingAnnotations
       );
     } else if (isInserting) {
       context.missing(_quoteMeta);
+    }
+    if (data.containsKey('anchor_proof')) {
+      context.handle(
+        _anchorProofMeta,
+        anchorProof.isAcceptableOrUnknown(
+          data['anchor_proof']!,
+          _anchorProofMeta,
+        ),
+      );
     }
     if (data.containsKey('color')) {
       context.handle(
@@ -2192,6 +2213,10 @@ class $StoredReadingAnnotationsTable extends StoredReadingAnnotations
         DriftSqlType.string,
         data['${effectivePrefix}quote'],
       )!,
+      anchorProof: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}anchor_proof'],
+      ),
       color: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}color'],
@@ -2224,6 +2249,7 @@ class StoredReadingAnnotation extends DataClass
   final String locatorType;
   final String locatorValue;
   final String quote;
+  final String? anchorProof;
   final String color;
   final String note;
   final DateTime createdAt;
@@ -2234,6 +2260,7 @@ class StoredReadingAnnotation extends DataClass
     required this.locatorType,
     required this.locatorValue,
     required this.quote,
+    this.anchorProof,
     required this.color,
     required this.note,
     required this.createdAt,
@@ -2247,6 +2274,9 @@ class StoredReadingAnnotation extends DataClass
     map['locator_type'] = Variable<String>(locatorType);
     map['locator_value'] = Variable<String>(locatorValue);
     map['quote'] = Variable<String>(quote);
+    if (!nullToAbsent || anchorProof != null) {
+      map['anchor_proof'] = Variable<String>(anchorProof);
+    }
     map['color'] = Variable<String>(color);
     map['note'] = Variable<String>(note);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -2261,6 +2291,9 @@ class StoredReadingAnnotation extends DataClass
       locatorType: Value(locatorType),
       locatorValue: Value(locatorValue),
       quote: Value(quote),
+      anchorProof: anchorProof == null && nullToAbsent
+          ? const Value.absent()
+          : Value(anchorProof),
       color: Value(color),
       note: Value(note),
       createdAt: Value(createdAt),
@@ -2279,6 +2312,7 @@ class StoredReadingAnnotation extends DataClass
       locatorType: serializer.fromJson<String>(json['locatorType']),
       locatorValue: serializer.fromJson<String>(json['locatorValue']),
       quote: serializer.fromJson<String>(json['quote']),
+      anchorProof: serializer.fromJson<String?>(json['anchorProof']),
       color: serializer.fromJson<String>(json['color']),
       note: serializer.fromJson<String>(json['note']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -2294,6 +2328,7 @@ class StoredReadingAnnotation extends DataClass
       'locatorType': serializer.toJson<String>(locatorType),
       'locatorValue': serializer.toJson<String>(locatorValue),
       'quote': serializer.toJson<String>(quote),
+      'anchorProof': serializer.toJson<String?>(anchorProof),
       'color': serializer.toJson<String>(color),
       'note': serializer.toJson<String>(note),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -2307,6 +2342,7 @@ class StoredReadingAnnotation extends DataClass
     String? locatorType,
     String? locatorValue,
     String? quote,
+    Value<String?> anchorProof = const Value.absent(),
     String? color,
     String? note,
     DateTime? createdAt,
@@ -2317,6 +2353,7 @@ class StoredReadingAnnotation extends DataClass
     locatorType: locatorType ?? this.locatorType,
     locatorValue: locatorValue ?? this.locatorValue,
     quote: quote ?? this.quote,
+    anchorProof: anchorProof.present ? anchorProof.value : this.anchorProof,
     color: color ?? this.color,
     note: note ?? this.note,
     createdAt: createdAt ?? this.createdAt,
@@ -2337,6 +2374,9 @@ class StoredReadingAnnotation extends DataClass
           ? data.locatorValue.value
           : this.locatorValue,
       quote: data.quote.present ? data.quote.value : this.quote,
+      anchorProof: data.anchorProof.present
+          ? data.anchorProof.value
+          : this.anchorProof,
       color: data.color.present ? data.color.value : this.color,
       note: data.note.present ? data.note.value : this.note,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -2352,6 +2392,7 @@ class StoredReadingAnnotation extends DataClass
           ..write('locatorType: $locatorType, ')
           ..write('locatorValue: $locatorValue, ')
           ..write('quote: $quote, ')
+          ..write('anchorProof: $anchorProof, ')
           ..write('color: $color, ')
           ..write('note: $note, ')
           ..write('createdAt: $createdAt, ')
@@ -2367,6 +2408,7 @@ class StoredReadingAnnotation extends DataClass
     locatorType,
     locatorValue,
     quote,
+    anchorProof,
     color,
     note,
     createdAt,
@@ -2381,6 +2423,7 @@ class StoredReadingAnnotation extends DataClass
           other.locatorType == this.locatorType &&
           other.locatorValue == this.locatorValue &&
           other.quote == this.quote &&
+          other.anchorProof == this.anchorProof &&
           other.color == this.color &&
           other.note == this.note &&
           other.createdAt == this.createdAt &&
@@ -2394,6 +2437,7 @@ class StoredReadingAnnotationsCompanion
   final Value<String> locatorType;
   final Value<String> locatorValue;
   final Value<String> quote;
+  final Value<String?> anchorProof;
   final Value<String> color;
   final Value<String> note;
   final Value<DateTime> createdAt;
@@ -2405,6 +2449,7 @@ class StoredReadingAnnotationsCompanion
     this.locatorType = const Value.absent(),
     this.locatorValue = const Value.absent(),
     this.quote = const Value.absent(),
+    this.anchorProof = const Value.absent(),
     this.color = const Value.absent(),
     this.note = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -2417,6 +2462,7 @@ class StoredReadingAnnotationsCompanion
     required String locatorType,
     required String locatorValue,
     required String quote,
+    this.anchorProof = const Value.absent(),
     required String color,
     required String note,
     required DateTime createdAt,
@@ -2437,6 +2483,7 @@ class StoredReadingAnnotationsCompanion
     Expression<String>? locatorType,
     Expression<String>? locatorValue,
     Expression<String>? quote,
+    Expression<String>? anchorProof,
     Expression<String>? color,
     Expression<String>? note,
     Expression<DateTime>? createdAt,
@@ -2449,6 +2496,7 @@ class StoredReadingAnnotationsCompanion
       if (locatorType != null) 'locator_type': locatorType,
       if (locatorValue != null) 'locator_value': locatorValue,
       if (quote != null) 'quote': quote,
+      if (anchorProof != null) 'anchor_proof': anchorProof,
       if (color != null) 'color': color,
       if (note != null) 'note': note,
       if (createdAt != null) 'created_at': createdAt,
@@ -2463,6 +2511,7 @@ class StoredReadingAnnotationsCompanion
     Value<String>? locatorType,
     Value<String>? locatorValue,
     Value<String>? quote,
+    Value<String?>? anchorProof,
     Value<String>? color,
     Value<String>? note,
     Value<DateTime>? createdAt,
@@ -2475,6 +2524,7 @@ class StoredReadingAnnotationsCompanion
       locatorType: locatorType ?? this.locatorType,
       locatorValue: locatorValue ?? this.locatorValue,
       quote: quote ?? this.quote,
+      anchorProof: anchorProof ?? this.anchorProof,
       color: color ?? this.color,
       note: note ?? this.note,
       createdAt: createdAt ?? this.createdAt,
@@ -2500,6 +2550,9 @@ class StoredReadingAnnotationsCompanion
     }
     if (quote.present) {
       map['quote'] = Variable<String>(quote.value);
+    }
+    if (anchorProof.present) {
+      map['anchor_proof'] = Variable<String>(anchorProof.value);
     }
     if (color.present) {
       map['color'] = Variable<String>(color.value);
@@ -2527,6 +2580,7 @@ class StoredReadingAnnotationsCompanion
           ..write('locatorType: $locatorType, ')
           ..write('locatorValue: $locatorValue, ')
           ..write('quote: $quote, ')
+          ..write('anchorProof: $anchorProof, ')
           ..write('color: $color, ')
           ..write('note: $note, ')
           ..write('createdAt: $createdAt, ')
@@ -6605,6 +6659,7 @@ typedef $$StoredReadingAnnotationsTableCreateCompanionBuilder =
       required String locatorType,
       required String locatorValue,
       required String quote,
+      Value<String?> anchorProof,
       required String color,
       required String note,
       required DateTime createdAt,
@@ -6618,6 +6673,7 @@ typedef $$StoredReadingAnnotationsTableUpdateCompanionBuilder =
       Value<String> locatorType,
       Value<String> locatorValue,
       Value<String> quote,
+      Value<String?> anchorProof,
       Value<String> color,
       Value<String> note,
       Value<DateTime> createdAt,
@@ -6656,6 +6712,11 @@ class $$StoredReadingAnnotationsTableFilterComposer
 
   ColumnFilters<String> get quote => $composableBuilder(
     column: $table.quote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get anchorProof => $composableBuilder(
+    column: $table.anchorProof,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6714,6 +6775,11 @@ class $$StoredReadingAnnotationsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get anchorProof => $composableBuilder(
+    column: $table.anchorProof,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get color => $composableBuilder(
     column: $table.color,
     builder: (column) => ColumnOrderings(column),
@@ -6764,6 +6830,11 @@ class $$StoredReadingAnnotationsTableAnnotationComposer
 
   GeneratedColumn<String> get quote =>
       $composableBuilder(column: $table.quote, builder: (column) => column);
+
+  GeneratedColumn<String> get anchorProof => $composableBuilder(
+    column: $table.anchorProof,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get color =>
       $composableBuilder(column: $table.color, builder: (column) => column);
@@ -6829,6 +6900,7 @@ class $$StoredReadingAnnotationsTableTableManager
                 Value<String> locatorType = const Value.absent(),
                 Value<String> locatorValue = const Value.absent(),
                 Value<String> quote = const Value.absent(),
+                Value<String?> anchorProof = const Value.absent(),
                 Value<String> color = const Value.absent(),
                 Value<String> note = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -6840,6 +6912,7 @@ class $$StoredReadingAnnotationsTableTableManager
                 locatorType: locatorType,
                 locatorValue: locatorValue,
                 quote: quote,
+                anchorProof: anchorProof,
                 color: color,
                 note: note,
                 createdAt: createdAt,
@@ -6853,6 +6926,7 @@ class $$StoredReadingAnnotationsTableTableManager
                 required String locatorType,
                 required String locatorValue,
                 required String quote,
+                Value<String?> anchorProof = const Value.absent(),
                 required String color,
                 required String note,
                 required DateTime createdAt,
@@ -6864,6 +6938,7 @@ class $$StoredReadingAnnotationsTableTableManager
                 locatorType: locatorType,
                 locatorValue: locatorValue,
                 quote: quote,
+                anchorProof: anchorProof,
                 color: color,
                 note: note,
                 createdAt: createdAt,

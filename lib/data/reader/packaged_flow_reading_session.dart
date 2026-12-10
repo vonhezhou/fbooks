@@ -1,4 +1,8 @@
 import 'dart:isolate';
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 
 import 'package:fbooks/data/reader/local_document_bundle.dart';
 
@@ -18,6 +22,7 @@ class PackagedFlowReadingSession
     implements
         FlowReadingSession,
         FlowSearchReadingSession,
+        FlowAnnotationEvidenceReadingSession,
         FlowLinkReadingSession {
   PackagedFlowReadingSession._(this._isolate, this._port, this._registerFont);
 
@@ -37,10 +42,15 @@ class PackagedFlowReadingSession
     control.close();
     final session = PackagedFlowReadingSession._(isolate, port, registerFont);
     try {
-      session.document = await session._request<FlowDocument>((
+      final opened = await session._request<(FlowDocument, String)>((
         operation: 'open',
         value: (publicationId, filePath, format),
       ));
+      session.document = opened.$1;
+      session._sourceIdentity = AnnotationSourceIdentity(
+        scope: 'original-file',
+        sha256: opened.$2,
+      );
       return session;
     } catch (_) {
       await session.close();
@@ -55,6 +65,10 @@ class PackagedFlowReadingSession
   final _fonts = <String, Future<FlowEmbeddedFont>>{};
   final _responses = <ReceivePort>{};
   bool _closed = false;
+  late final AnnotationSourceIdentity _sourceIdentity;
+  @override
+  AnnotationSourceIdentity? get annotationSourceIdentity =>
+      _closed ? null : _sourceIdentity;
   @override
   late final FlowDocument document;
 
@@ -148,17 +162,20 @@ Future<void> _runWorker(SendPort control) async {
         case 'open':
           final (id, filePath, format) =
               request.value as (String, String, PublicationFormat);
+          final bytes = await File(filePath).readAsBytes();
+          final digest = sha256.convert(bytes).toString();
           book = switch (format) {
-            PublicationFormat.mobi => await MobiFlowBook.open(filePath),
-            PublicationFormat.fb2 => await openFb2FlowBook(filePath),
+            PublicationFormat.mobi => MobiFlowBook(bytes),
+            PublicationFormat.fb2 => parseFb2ForFlow(bytes),
             PublicationFormat.markdown ||
             PublicationFormat.html => await openLocalDocumentBundle(
               filePath,
               isMarkdown: format == PublicationFormat.markdown,
+              sourceBytes: bytes,
             ),
             _ => throw UnsupportedError('Unsupported packaged text format'),
           };
-          result = book.document(id);
+          result = (book.document(id), digest);
         case 'chapter':
           result = await book!.chapter(request.value as int);
         case 'search':

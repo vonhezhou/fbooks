@@ -2,6 +2,7 @@ import 'package:fbooks/application/reader/flow_annotation_parts.dart';
 import 'package:fbooks/application/reader/converted_flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_reading_migration.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/fonts/runtime_font_loader.dart';
 import 'package:fbooks/data/reader/epub_flow_compatibility.dart';
@@ -133,6 +134,15 @@ class ConvertingFlowReadingSessionFactory
       );
       _logger.fine('EPUB compatibility preflight finished.');
       if (proof.reason != null) return fallback(proof.reason!);
+      final originalIdentity = old is FlowAnnotationEvidenceReadingSession
+          ? (old as FlowAnnotationEvidenceReadingSession)
+                .annotationSourceIdentity
+          : null;
+      // 只有实际固定输入与产物来源一致时才传递证明，不能信任产物查询键本身。
+      final selectedIdentity =
+          originalIdentity?.sha256 == artifact.key.sourceDigest
+          ? originalIdentity
+          : null;
       final converted = selected = chapterArtifact == null
           ? ConvertedFlowReadingSession.withChapterKeys(
               artifact.book,
@@ -147,7 +157,11 @@ class ConvertingFlowReadingSessionFactory
       checkCancelled();
       if (proof.retainLegacy) {
         transferred = true;
-        return _SelectedFlowSession(converted, mediaDelegate: old);
+        return _SelectedFlowSession(
+          converted,
+          mediaDelegate: old,
+          sourceIdentity: selectedIdentity,
+        );
       }
       legacyClosed = true;
       _logger.fine('EPUB legacy session close started.');
@@ -155,7 +169,7 @@ class ConvertingFlowReadingSessionFactory
       _logger.fine('EPUB legacy session close finished.');
       checkCancelled();
       transferred = true;
-      return _SelectedFlowSession(converted);
+      return _SelectedFlowSession(converted, sourceIdentity: selectedIdentity);
     } on FlowConversionCancelled {
       if (!legacyClosed) await old.close();
       rethrow;
@@ -536,12 +550,26 @@ class _SelectedFlowSession
         FlowAnchorReadingSession,
         FlowMediaOverlayReadingSession,
         FlowCompatibilityReadingSession,
+        FlowAnnotationEvidenceReadingSession,
         FlowChapterWindowReader {
   _SelectedFlowSession(
     this.reader, {
     this.mediaDelegate,
     this.compatibilityReason,
+    this.sourceIdentity,
   });
+  final AnnotationSourceIdentity? sourceIdentity;
+  @override
+  AnnotationSourceIdentity? get annotationSourceIdentity {
+    if (_closed) return null;
+    final source = reader;
+    return sourceIdentity ??
+        (source is FlowAnnotationEvidenceReadingSession
+            ? (source as FlowAnnotationEvidenceReadingSession)
+                  .annotationSourceIdentity
+            : null);
+  }
+
   final FlowReadingSession reader;
   final FlowReadingSession? mediaDelegate;
   @override

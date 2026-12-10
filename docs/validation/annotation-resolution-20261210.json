@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-10",
+  "task": "ANN-01",
+  "status": "Completed within approved scope",
+  "schema": {
+    "from": 14,
+    "to": 15,
+    "change": "stored_reading_annotations.anchor_proof TEXT NULL",
+    "backfill": false,
+    "originalLocatorQuoteNoteTimesRetained": true,
+    "explicitMigrationTestedBeforeVersionBump": true
+  },
+  "scope": [
+    "有效／待确认／无法定位共用解析，全部跨章／跨页分段验证",
+    "源版本 SHA-256 与严格引文独立于 v1 去空白排版坐标",
+    "旧记录及未知证明保留，不由当前文件补造旧身份",
+    "绘制只接收已解析高亮；TTS／配音使用独立临时范围",
+    "笔记编辑、JSON／Markdown 导出及新旧备份保留原证明"
+  ],
+  "verification": {
+    "fullTestCount": 5687,
+    "fullTestLog": "/private/tmp/fbooks-ann01-full-tests-v2-20261210.log",
+    "additionalEpubContractTests": 2,
+    "epubContractModuleTotal": 32,
+    "epubContractLog": "/private/tmp/fbooks-ann01-final-epub-contract-20261210.log",
+    "coreContractTests": 30,
+    "coreContractLog": "/private/tmp/fbooks-ann01-core-tests-v3-20261210.log",
+    "threeSizePanelTests": 12,
+    "threeSizePanelLog": "/private/tmp/fbooks-ann01-panel-tests-v2-20261210.log",
+    "staticAnalysis": "passed",
+    "staticAnalysisLog": "/private/tmp/fbooks-ann01-final-analyze-20261210.log",
+    "diffWhitespaceCheck": "passed"
+  },
+  "sourceQualification": {
+    "matchedProductionInputs": true,
+    "fileCount": 543,
+    "manifest": "/private/tmp/fbooks-ann01-20261210/production-inputs-final.json",
+    "manifestSha256": "76b019b0236398c9b5cbb7c59b6b5898e4ed5e263e8985b05c8283c15a8a86f5"
+  },
+  "mobile": {
+    "android": {
+      "processes": [
+        28123,
+        29045,
+        29454
+      ],
+      "nativeLongPressAndSingleHighlightSave": true,
+      "quote": "part",
+      "annotationId": "30aae864-6d6f-4b1e-816a-161c3dd40ea1",
+      "newProofMatchesOriginalBytes": true,
+      "legacyProofRemainsNull": true,
+      "exactRecordRestoreBeforeSourceChange": true,
+      "sourceWhitespaceChangeFixture": "a part -> apart; v1 canonical text unchanged",
+      "changedState": "unlocatable",
+      "reason": "changedSource",
+      "originalNewAnnotationEvidencePreserved": true,
+      "changedStateExactAfterRestart": true,
+      "noConfirmedHighlightAfterSourceChange": true,
+      "pendingAndUnlocatableNativeEditorsOpened": true,
+      "nativePdfSdkContract": {
+        "passed": true,
+        "nativeSdkSuccessAndError": true,
+        "strictQuote": "a part",
+        "originalDigest": "65da4d28f0f205102abb64346c39bfe66f158a80eb8009ba303ba18c138d86eb",
+        "changedDigest": "1c1d2e8fb9cf5e76a4e635c700554da3a98304bf1ccf3f6a361fb21bad6c377e",
+        "fixedInputPreserved": true,
+        "closedGenerationPending": true,
+        "remainingInputDirectories": 0
+      },
+      "rawReports": {
+        "initial": "/private/tmp/fbooks-ann01-20261210/android-initial.json",
+        "created": "/private/tmp/fbooks-ann01-20261210/android-created.json",
+        "reopen-painted": "/private/tmp/fbooks-ann01-20261210/android-reopen-painted.json",
+        "source-changed": "/private/tmp/fbooks-ann01-20261210/android-source-changed.json",
+        "changed-reader": "/private/tmp/fbooks-ann01-20261210/android-changed-reader.json",
+        "changed-reopened": "/private/tmp/fbooks-ann01-20261210/android-changed-reopened.json"
+      },
+      "visual": {
+        "created": {
+          "original": "/private/tmp/fbooks-ann01-20261210/android-created-native.png",
+          "width": 1080,
+          "height": 2400,
+          "originalBytes": 103117,
+          "sha256": "4624653a83382fbe18d9b462dcadc994f2ca7885076f84273350909c743049fa",
+          "optimized": "/private/tmp/fbooks-ann01-20261210/android-created-body.png",
+          "optimizedBytes": 75107,
+          "optimization": "Same source crop compared as PNG and JPEG quality 85; smallest readable artifact selected",
+          "inspectedPreview": "/private/tmp/fbooks-ann01-20261210/android-created-body.jpg",
+          "byteComparison": {
+            "candidates": {
+              "android-created-native.png": 103117,
+              "android-created-body.png": 75107,
+              "android-created-body.jpg": 95955
+            },
+            "smallestPath": "/private/tmp/fbooks-ann01-20261210/android-created-body.png",
+            "initiallyInspectedJpeg": "/private/tmp/fbooks-ann01-20261210/android-created-body.jpg",
+            "initialJpegWasSmallest": false
+          },
+          "initialViewsRetroactivelyOptimized": false
+        },
+        "changed": {
+          "original": "/private/tmp/fbooks-ann01-20261210/android-changed-native.png",
+          "width": 1080,
+          "height": 2400,
+          "originalBytes": 97062,
+          "sha256": "f98510bd3e0066126f7836d3bd12f67d84689527a0ceedb0887179e9e50b5b5e",
+          "optimized": "/private/tmp/fbooks-ann01-20261210/android-changed-body.png",
+          "optimizedBytes": 75159,
+          "optimization": "Same source crop compared as PNG and JPEG quality 85; smallest readable artifact selected",
+          "inspectedPreview": "/private/tmp/fbooks-ann01-20261210/android-changed-body.jpg",
+          "byteComparison": {
+            "candidates": {
+              "android-changed-native.png": 97062,
+              "android-changed-body.png": 75159,
+              "android-changed-body.jpg": 100405
+            },
+            "smallestPath": "/private/tmp/fbooks-ann01-20261210/android-changed-body.png",
+            "initiallyInspectedJpeg": "/private/tmp/fbooks-ann01-20261210/android-changed-body.jpg",
+            "initialJpegWasSmallest": false
+          },
+          "initialViewsRetroactivelyOptimized": false
+        }
+      }
+    },
+    "ios": {
+      "processes": [
+        13671,
+        13677,
+        13698
+      ],
+      "nativeLongPressAndSingleHighlightSave": true,
+      "quote": "part",
+      "annotationId": "331c4c09-9a8b-4d44-baec-f7b0786d6ab9",
+      "newProofMatchesOriginalBytes": true,
+      "legacyProofRemainsNull": true,
+      "exactRecordRestoreBeforeSourceChange": true,
+      "sourceWhitespaceChangeFixture": "a part -> apart; v1 canonical text unchanged",
+      "changedState": "unlocatable",
+      "reason": "changedSource",
+      "originalNewAnnotationEvidencePreserved": true,
+      "changedStateExactAfterRestart": true,
+      "noConfirmedHighlightAfterSourceChange": true,
+      "pendingAndUnlocatableNativeEditorsOpened": true,
+      "nativePdfSdkContract": {
+        "passed": true,
+        "nativeSdkSuccessAndError": true,
+        "strictQuote": "a part",
+        "originalDigest": "65da4d28f0f205102abb64346c39bfe66f158a80eb8009ba303ba18c138d86eb",
+        "changedDigest": "1c1d2e8fb9cf5e76a4e635c700554da3a98304bf1ccf3f6a361fb21bad6c377e",
+        "fixedInputPreserved": true,
+        "closedGenerationPending": true,
+        "remainingInputDirectories": 0
+      },
+      "rawReports": {
+        "initial": "/private/tmp/fbooks-ann01-20261210/ios-initial.json",
+        "created": "/private/tmp/fbooks-ann01-20261210/ios-created.json",
+        "reopen-painted": "/private/tmp/fbooks-ann01-20261210/ios-reopen-painted.json",
+        "source-changed": "/private/tmp/fbooks-ann01-20261210/ios-source-changed.json",
+        "changed-reader": "/private/tmp/fbooks-ann01-20261210/ios-changed-reader.json",
+        "changed-reopened": "/private/tmp/fbooks-ann01-20261210/ios-changed-reopened.json"
+      },
+      "visual": {
+        "created": {
+          "original": "/private/tmp/fbooks-ann01-20261210/ios-created-native.png",
+          "width": 1170,
+          "height": 2532,
+          "originalBytes": 412060,
+          "sha256": "b98bf341f1d391c12c3d6e3e4b99aba5d7e3c4329af68aecda78fae674293e56",
+          "optimized": "/private/tmp/fbooks-ann01-20261210/ios-created-body.jpg",
+          "optimizedBytes": 118041,
+          "optimization": "Same source crop compared as PNG and JPEG quality 85; smallest readable artifact selected",
+          "inspectedPreview": "/private/tmp/fbooks-ann01-20261210/ios-created-body.jpg",
+          "byteComparison": {
+            "candidates": {
+              "ios-created-native.png": 412060,
+              "ios-created-body.png": 206322,
+              "ios-created-body.jpg": 118041
+            },
+            "smallestPath": "/private/tmp/fbooks-ann01-20261210/ios-created-body.jpg",
+            "initiallyInspectedJpeg": "/private/tmp/fbooks-ann01-20261210/ios-created-body.jpg",
+            "initialJpegWasSmallest": true
+          },
+          "initialViewsRetroactivelyOptimized": false
+        },
+        "changed": {
+          "original": "/private/tmp/fbooks-ann01-20261210/ios-changed-native.png",
+          "width": 1170,
+          "height": 2532,
+          "originalBytes": 403565,
+          "sha256": "b41b02bb8eaa1919e5beb8f535f10ff5ed38459225578185e839ce7bb614d44a",
+          "optimized": "/private/tmp/fbooks-ann01-20261210/ios-changed-body.jpg",
+          "optimizedBytes": 119613,
+          "optimization": "Same source crop compared as PNG and JPEG quality 85; smallest readable artifact selected",
+          "inspectedPreview": "/private/tmp/fbooks-ann01-20261210/ios-changed-body.jpg",
+          "byteComparison": {
+            "candidates": {
+              "ios-changed-native.png": 403565,
+              "ios-changed-body.png": 201053,
+              "ios-changed-body.jpg": 119613
+            },
+            "smallestPath": "/private/tmp/fbooks-ann01-20261210/ios-changed-body.jpg",
+            "initiallyInspectedJpeg": "/private/tmp/fbooks-ann01-20261210/ios-changed-body.jpg",
+            "initialJpegWasSmallest": true
+          },
+          "initialViewsRetroactivelyOptimized": false
+        }
+      },
+      "nativeLegacyNoteEditPreservesNullProof": true
+    }
+  },
+  "retainedFailures": [
+    {
+      "phase": "Image byte comparison",
+      "classification": "acceptance artifact selection",
+      "cause": "Initial Android JPEG previews were not the smallest; one was larger than full native PNG",
+      "fix": "Generate PNG crops from original and choose by actual byte counts; retain initial inspected previews without claiming prior traffic was optimized",
+      "raw": "/private/tmp/fbooks-ann01-20261210/image-byte-qualification.json"
+    },
+    {
+      "phase": "Initial storage regression",
+      "classification": "test fixtures affected by this schema addition",
+      "count": 48,
+      "cause": "Two legacy positional INSERT fixtures supplied 9 values to a 10-column table",
+      "fix": "Explicit original column lists",
+      "raw": "/private/tmp/fbooks-ann01-persistence-tests-20261210.log",
+      "verification": "116 storage/backup tests subsequently passed"
+    },
+    {
+      "phase": "Initial panel UI regression",
+      "classification": "introduced and fixed",
+      "count": 3,
+      "cause": "setState expression returned the Future assigned into the resolution cache",
+      "fix": "Synchronous block callback",
+      "raw": "/private/tmp/fbooks-ann01-ui-regression-20261210.log"
+    },
+    {
+      "phase": "Initial full suite",
+      "classification": "old schema simulation fixtures affected by this schema addition",
+      "count": 3,
+      "cause": "Synthetic v10/v11/v12 fixtures retained the new anchor_proof column",
+      "fix": "Remove the new column when constructing old schema; keep production migration strict",
+      "raw": "/private/tmp/fbooks-ann01-full-tests-20261210.log"
+    },
+    {
+      "phase": "New PDF snapshot test",
+      "classification": "test expectation",
+      "cause": "Counted active lease directories as input copies",
+      "fix": "Count .input- copies and independently verify other live input remains readable",
+      "raw": "/private/tmp/fbooks-ann01-pdf-evidence-tests-20261210.log"
+    },
+    {
+      "phase": "New migration test compilation",
+      "classification": "introduced test syntax and fixed",
+      "cause": "Import appended after declarations",
+      "raw": "/private/tmp/fbooks-ann01-reopen-migration-tests-20261210.log"
+    },
+    {
+      "phase": "Temporary native checkout",
+      "classification": "environment preparation",
+      "cause": "Recursive copy excluded nested SDK Git metadata; SDK validation rejected it",
+      "fix": "Reuse the locked project SDK via a symlink, offline enforced lockfile",
+      "raw": "/private/tmp/fbooks-ann01-20261210/pub-offline.log"
+    },
+    {
+      "phase": "Android preconditions",
+      "classification": "environment",
+      "cause": "Device locked/off after user readiness messages; no install or book input sent until guard passed",
+      "raw": "/private/tmp/fbooks-ann01-20261210/android-dismiss-check.json"
+    },
+    {
+      "phase": "iOS control observation",
+      "classification": "acceptance timing",
+      "cause": "Reading actions inspected before ReaderTapRegion double-tap window expired",
+      "fix": "Read the already-sent input result; do not repeat input",
+      "raw": "/private/tmp/fbooks-ann01-20261210/ios-reopen-controls.xml"
+    },
+    {
+      "phase": "iOS draft text",
+      "classification": "native automation behavior",
+      "cause": "WDA clear did not clear the whole Flutter text; readback rejected merged draft before Save",
+      "fix": "Native Select All plus keyboard replacement",
+      "raw": "/private/tmp/fbooks-ann01-20261210/ios-pending-edited.xml"
+    },
+    {
+      "phase": "iOS Save target",
+      "classification": "acceptance geometry during keyboard inset transition",
+      "cause": "Early accessibility geometry gave Save y=523; actual settled y=390. Tap at y=547.5 did not save, database remained unchanged",
+      "fix": "Fresh geometry matched native screenshot; single effective Save committed",
+      "raw": "/private/tmp/fbooks-ann01-20261210/ios-save-corrected-pending-actions.json",
+      "observation": "/private/tmp/fbooks-ann01-20261210/ios-note-save-observation.png"
+    },
+    {
+      "phase": "Android menu guard",
+      "classification": "acceptance role guard",
+      "cause": "MenuItem was correctly rejected by a Button-only selector before sending input",
+      "fix": "Explicit MenuItem target and one native input",
+      "raw": "/private/tmp/fbooks-ann01-20261210/android-changed-actions.xml"
+    }
+  ],
+  "cleanup": {
+    "iosFinalPid": 13698,
+    "originalPagecurlRunnerPreserved": true,
+    "mainApplicationsPreserved": true,
+    "iosTerminate": {
+      "exit": 0,
+      "output": "Sent signal to terminate process sent to pid 13698"
+    },
+    "iosUninstall": {
+      "exit": 0,
+      "output": "App uninstalled."
+    },
+    "androidUninstall": "Success",
+    "androidSettings": {
+      "stay_on_while_plugged_in": {
+        "temporary": "15",
+        "restored": "0"
+      },
+      "screen_off_timeout": {
+        "temporary": "1800000",
+        "restored": "600000"
+      }
+    },
+    "androidForwardRemoved": "tcp:18768",
+    "androidOwnedXmlRemoved": true,
+    "usb-process": {
+      "pid": 78160,
+      "verifiedCommand": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /private/tmp/fbooks-ann01-20261210/wda-usb.py",
+      "signal": "SIGTERM",
+      "runningAfterCleanup": false
+    },
+    "report-usb-process": {
+      "pid": 78150,
+      "verifiedCommand": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /private/tmp/fbooks-ann01-20261210/report-usb.py",
+      "signal": "SIGTERM",
+      "runningAfterCleanup": false
+    },
+    "driver": {
+      "pid": 77816,
+      "verifiedCommand": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /private/tmp/fbooks-xctest-repair-20261210/service-refresh-driver.xctestrun -destination id=00008101-000110183612001E -resultBundlePath /private/tmp/fbooks-ann01-20261210/driver.xcresult",
+      "signal": "SIGINT",
+      "suitePassClaim": false,
+      "runningAfterCleanup": false
+    },
+    "complete": true,
+    "raw": "/private/tmp/fbooks-ann01-20261210/cleanup.json"
+  },
+  "limitations": [
+    "Phone native annotation workflow uses a controlled TXT fixture in an independent host with formal reader and annotation components, not a full-format corpus rerun",
+    "PDF native success/error smoke covers the real SDK, fixed source, strict capture, change rejection and resource cleanup; PDF selection UI is covered by widget tests, not a new phone selection matrix",
+    "Three-size component tests are not manual tablet/desktop acceptance; those manual items were not run",
+    "PDF opening creates one fixed disk input snapshot; disk usage is proportional to source size. Huge-PDF performance was not measured in this round",
+    "Existing annotations without reliable proof remain pending; cross-version restoration, retained old originals and CFI are deferred to ANN-02/03/04",
+    "Full suite of 5687 passed before two additional EPUB contract tests were added; the final 32-test EPUB module passed, production code unchanged",
+    "SDK code generation retained existing analyzer-language warnings; generated diff contains only the nullable column and derived data/companion metadata",
+    "No commits, push or deployment performed"
+  ]
+}

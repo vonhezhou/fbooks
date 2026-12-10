@@ -13,6 +13,7 @@ class ReadingAnnotation {
     required this.note,
     required this.createdAt,
     required this.updatedAt,
+    this.anchorProof,
   }) {
     final validRange = switch (locator) {
       TextMultiChapterLocator() => true,
@@ -42,6 +43,9 @@ class ReadingAnnotation {
   final DateTime createdAt;
   final DateTime updatedAt;
 
+  /// 可空、版本化的原始证明；未知协议仍须随编辑和备份完整保留。
+  final String? anchorProof;
+
   ReadingAnnotation edit({
     required AnnotationColor color,
     required String note,
@@ -55,6 +59,7 @@ class ReadingAnnotation {
     note: note,
     createdAt: createdAt,
     updatedAt: updatedAt,
+    anchorProof: anchorProof,
   );
 }
 

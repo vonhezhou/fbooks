@@ -77,7 +77,7 @@ Future<void> seed(LocalDatabase db, File book, {String id = 'book'}) async {
     ['$id-bookmark', id, 'A bookmark', 'text-offset', '0:24'],
   );
   await db.customStatement(
-    'INSERT INTO stored_reading_annotations VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0)',
+    'INSERT INTO stored_reading_annotations (id,publication_id,locator_type,locator_value,quote,color,note,created_at,updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0)',
     ['$id-note', id, 'text-offset', '0:24', '原文', 'pink', '笔记'],
   );
   await db.customStatement(
@@ -132,6 +132,49 @@ void main() {
     await target.close();
     await directory.delete(recursive: true);
   });
+
+  for (final legacy in [false, true]) {
+    test(
+      'annotation proof backup preserves opaque bytes and never invents legacy evidence legacy=$legacy',
+      () async {
+        const raw = ' {"version":99,"opaque":"原始证明"} ';
+        await source.customStatement(
+          'UPDATE stored_reading_annotations SET anchor_proof = ?',
+          [raw],
+        );
+        var archiveUri = await exporter.create(includeBooks: true);
+        if (legacy) {
+          final archive = ZipDecoder().decodeBytes(
+            await File.fromUri(archiveUri).readAsBytes(),
+          );
+          final header = archive.findFile('manifest.json')!;
+          final manifest =
+              jsonDecode(utf8.decode(header.content)) as Map<String, dynamic>;
+          manifest['schema'] = 14;
+          for (final row
+              in manifest['tables']['stored_reading_annotations'] as List) {
+            (row as Map).remove('anchorProof');
+          }
+          archive.removeFile(header);
+          final bytes = utf8.encode(jsonEncode(manifest));
+          archive.addFile(ArchiveFile('manifest.json', bytes.length, bytes));
+          archiveUri = (await File(
+            '${directory.path}/annotations-v14.zip',
+          ).writeAsBytes(ZipEncoder().encode(archive))).uri;
+        }
+        final plan = await importer.inspect(archiveUri);
+        await importer.restore(plan.id);
+        final row = await target
+            .select(target.storedReadingAnnotations)
+            .getSingle();
+        expect(row.anchorProof, legacy ? null : raw);
+        expect(row.quote, '原文');
+        expect(row.note, '笔记');
+        expect(row.locatorType, 'text-offset');
+        expect(row.locatorValue, '0:24');
+      },
+    );
+  }
 
   test('backup restores one cross-chapter annotation with both source identities and one editable note', () async {
     await source.customStatement('DELETE FROM stored_reading_annotations');
@@ -953,6 +996,9 @@ void main() {
         'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
       );
       await old.customStatement('PRAGMA user_version = 9');
+      await old.customStatement(
+        'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',
+      );
       await old.close();
       final migrated = LocalDatabase.forTesting(NativeDatabase(file));
       try {
@@ -971,7 +1017,7 @@ void main() {
         expect(
           (await migrated.customSelect('PRAGMA user_version').getSingle())
               .data['user_version'],
-          14,
+          15,
         );
       } finally {
         await migrated.close();

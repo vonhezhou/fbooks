@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:fbooks/features/reader/presentation/flow_selection_boundary.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
-import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 import 'package:fbooks/features/reader/presentation/annotation_colors.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
 import 'package:fbooks/features/reader/presentation/flow_spread_selection.dart';
@@ -134,7 +134,7 @@ class FlowContentViewport extends StatefulWidget {
 
   final TextOffsetLocator position;
   final int positionRequest;
-  final List<ReadingAnnotation> annotations;
+  final List<ReadingHighlight> annotations;
   final void Function(TextRange range, bool withNote)? onAnnotate;
   final FlowTextIndex? textIndex;
   final ValueChanged<bool>? onSelectionChanged;
@@ -1511,7 +1511,7 @@ class _AnnotationPainter extends CustomPainter {
     required this.offsets,
     required this.content,
   });
-  final List<ReadingAnnotation> annotations;
+  final List<ReadingHighlight> annotations;
   final FlowTextIndex index;
   final List<RenderParagraph> paragraphs;
   final List<int?> offsets;

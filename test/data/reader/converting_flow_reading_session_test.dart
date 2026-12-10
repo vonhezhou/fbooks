@@ -6,6 +6,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
+import 'package:fbooks/application/reader/annotation_resolver.dart';
+import 'package:fbooks/application/reader/flow_annotation_evidence_reader.dart';
+import 'package:fbooks/data/persistence/annotation_anchor_proof_codec.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 
 import 'package:fbooks/application/reader/flow_reading_migration.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
@@ -140,6 +145,39 @@ void main() {
     loadRecords: loadRecords ?? (_) async => records,
     registerFont: registerFont,
   );
+
+  test('converted EPUB annotation proof follows the verified raw input and rejects whitespace-only source changes on reopen', () async {
+    final selected = await factory().open(publication);
+    addTearDown(selected.close);
+    final identity = (selected as FlowAnnotationEvidenceReadingSession).annotationSourceIdentity!;
+    expect(identity.sha256, (await sha256.bind(source.openRead()).first).toString());
+    final chapter = await selected.loadChapter(0);
+    final index = FlowTextIndex(chapter);
+    final locator = TextOffsetLocator(chapterIndex: 0, offset: 0, textRange: index.range(0, 7));
+    final resolver = AnnotationResolver(reader: FlowAnnotationEvidenceReader(selected), codec: const JsonAnnotationAnchorProofCodec());
+    final captured = (await resolver.capture(publicationId: publication.id, locator: locator))!;
+    final now = DateTime.utc(2026);
+    final annotation = ReadingAnnotation(id: 'proof', publicationId: publication.id, locator: locator, quote: captured.quote, anchorProof: captured.anchorProof, color: AnnotationColor.yellow, note: '', createdAt: now, updatedAt: now);
+    expect((await resolver.resolve(annotation)).isValid, isTrue);
+    await source.writeAsBytes(epubConversionFixture(first: '<html><body><p id="first">First中文 <strong>bold</strong></p><p><a href="b.xhtml#target">Next</a></p></body></html>'));
+    expect((await resolver.resolve(annotation)).isValid, isTrue);
+    final reopened = await factory().open(publication);
+    addTearDown(reopened.close);
+    expect(FlowTextIndex(await reopened.loadChapter(0)).revision, index.revision);
+    final changed = await AnnotationResolver(reader: FlowAnnotationEvidenceReader(reopened), codec: const JsonAnnotationAnchorProofCodec()).resolve(annotation);
+    expect(changed.reason, AnnotationResolutionReason.changedSource);
+  });
+
+  test('converted artifact digest does not manufacture evidence when the old input exposes only a cache hint', () async {
+    legacy.decorate = (delegate) => _FixedSearchSession(delegate, (_) {});
+    final selected = await factory().open(publication);
+    addTearDown(selected.close);
+      expect(
+        (selected as FlowCompatibilityReadingSession).compatibilityReason,
+        isNull,
+      );
+    expect((selected as FlowAnnotationEvidenceReadingSession).annotationSourceIdentity, isNull);
+  });
 
   for (final fixedInput in [true, false]) {
     test(

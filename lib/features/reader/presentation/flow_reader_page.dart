@@ -44,6 +44,9 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:fbooks/application/reader/annotation_resolver.dart';
 import 'package:fbooks/features/reader/presentation/reader_annotations_panel.dart';
 import 'package:uuid/uuid.dart';
 import 'package:fbooks/application/reader/flow_link_resolver.dart';
@@ -297,12 +300,15 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   final _pagination = ValueNotifier<FlowPagination?>(null);
   final _loadedChapters = <int, FlowChapter>{};
   final _chapterSnapshots = <int, FlowPageSnapshotController>{};
-  List<ReadingAnnotation>? _overlayBaseAnnotations;
+  List<ReadingHighlight>? _overlayBaseAnnotations;
   TextOffsetLocator? _overlayLocator;
-  List<ReadingAnnotation> _overlayAnnotations = const [];
-  List<ReadingAnnotation>? _speechBaseAnnotations;
+  List<ReadingHighlight> _overlayAnnotations = const [];
+  List<ReadingHighlight>? _speechBaseAnnotations;
   TextOffsetLocator? _speechLocator;
-  List<ReadingAnnotation> _speechAnnotations = const [];
+  List<ReadingHighlight> _speechAnnotations = const [];
+  List<ReadingAnnotation>? _highlightSource;
+  Map<String, AnnotationResolution>? _highlightResolutions;
+  List<ReadingHighlight> _confirmedHighlights = const [];
 
   static final _sessionPageIndexes = Expando<Map<Object, FlowPageIndex>>();
   late final Map<Object, FlowPageIndex> _pageIndexes;
@@ -546,12 +552,34 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       progress.whenData(_restorePosition);
     }
     final l10n = AppLocalizations.of(context);
-    final annotations =
+    final sourceAnnotations =
         ref
             .watch(readingAnnotationsProvider(widget.publicationId))
             .asData
             ?.value ??
         const <ReadingAnnotation>[];
+    final resolutions = sourceAnnotations.isEmpty
+        ? const <String, AnnotationResolution>{}
+        : ref
+                  .watch(flowAnnotationResolutionsProvider(widget.session))
+                  .asData
+                  ?.value ??
+              const <String, AnnotationResolution>{};
+    if (!identical(_highlightSource, sourceAnnotations) ||
+        !identical(_highlightResolutions, resolutions)) {
+      _highlightSource = sourceAnnotations;
+      _highlightResolutions = resolutions;
+      _confirmedHighlights = sourceAnnotations.isEmpty
+          ? const []
+          : [
+              for (final annotation in sourceAnnotations)
+                if (resolutions[annotation.id]?.isValid == true)
+                  ResolvedReadingHighlight(
+                    annotation,
+                    resolutions[annotation.id]!,
+                  ),
+            ];
+    }
     final speech = ref.watch(speechPlaybackProvider).asData?.value;
     ref.listen(speechPlaybackProvider, (previous, next) {
       final value = next.asData?.value;
@@ -607,7 +635,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       }
     });
     final visibleAnnotations = _withOverlayAnnotation(
-      _withSpeechAnnotation(annotations, speech),
+      _withSpeechAnnotation(_confirmedHighlights, speech),
       overlay,
     );
     final chapterCount = widget.session.document.chapters.length;
@@ -713,6 +741,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
               context,
               publicationId: widget.publicationId,
               onSelected: _goToTextLocator,
+              resolver: ref.read(
+                flowAnnotationResolverProvider(widget.session),
+              ),
             ),
           ),
           if (_linkHistory.isNotEmpty)
@@ -795,8 +826,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     );
   }
 
-  List<ReadingAnnotation> _withSpeechAnnotation(
-    List<ReadingAnnotation> annotations,
+  List<ReadingHighlight> _withSpeechAnnotation(
+    List<ReadingHighlight> annotations,
     SpeechPlayback? speech,
   ) {
     final current = speech?.current;
@@ -814,23 +845,17 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       _speechLocator = current!.locator;
       _speechAnnotations = [
         ...annotations,
-        ReadingAnnotation(
-          id: 'speech-passage',
-          publicationId: widget.publicationId,
+        TransientReadingHighlight(
           locator: current.locator,
-          quote: speech!.passage,
           color: AnnotationColor.blue,
-          note: '',
-          createdAt: DateTime(2000),
-          updatedAt: DateTime(2000),
         ),
       ];
     }
     return _speechAnnotations;
   }
 
-  List<ReadingAnnotation> _withOverlayAnnotation(
-    List<ReadingAnnotation> annotations,
+  List<ReadingHighlight> _withOverlayAnnotation(
+    List<ReadingHighlight> annotations,
     MediaOverlayPlayback? playback,
   ) {
     final locator = playback?.cue?.locator;
@@ -847,15 +872,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       _overlayLocator = locator;
       _overlayAnnotations = [
         ...annotations,
-        ReadingAnnotation(
-          id: 'media-overlay-passage',
-          publicationId: widget.publicationId,
+        TransientReadingHighlight(
           locator: locator!,
-          quote: playback!.cue!.text,
           color: AnnotationColor.blue,
-          note: '',
-          createdAt: DateTime(2000),
-          updatedAt: DateTime(2000),
         ),
       ];
     }
@@ -865,7 +884,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   Widget _buildReader(
     BuildContext context,
     int chapterCount,
-    List<ReadingAnnotation> annotations,
+    List<ReadingHighlight> annotations,
   ) {
     if (chapterCount == 0) {
       return Center(
@@ -1203,12 +1222,43 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     String quote,
     bool withNote,
   ) async {
+    final session = widget.session;
+    ({String quote, String anchorProof})? captured;
+    try {
+      captured = await ref
+          .read(flowAnnotationResolverProvider(session))
+          .capture(
+            publicationId: widget.publicationId,
+            locator: locator,
+            isCancelled: () => !mounted || !identical(widget.session, session),
+          );
+    } on AnnotationResolutionCancelled {
+      return;
+    } on Exception {
+      // 来源暂不可用时保留新笔记为待确认，不伪造证明。
+    } on StateError {
+      // 已关闭的外部句柄不能提供证据。
+    }
+    if (!mounted || !identical(widget.session, session)) return;
+    if (captured != null &&
+        FlowTextIndex.normalize(captured.quote) !=
+            FlowTextIndex.normalize(quote)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).selectionPositionUnavailable,
+          ),
+        ),
+      );
+      return;
+    }
     final now = DateTime.now();
     final annotation = ReadingAnnotation(
       id: const Uuid().v4(),
       publicationId: widget.publicationId,
       locator: locator,
-      quote: quote,
+      quote: captured?.quote ?? quote,
+      anchorProof: captured?.anchorProof,
       color: AnnotationColor.yellow,
       note: '',
       createdAt: now,
@@ -1586,7 +1636,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
   final TextOffsetLocator initialPosition;
   final int positionRequest;
-  final List<ReadingAnnotation> annotations;
+  final List<ReadingHighlight> annotations;
   final Future<void> Function(
     TextOffsetLocator locator,
     String quote,
@@ -1771,7 +1821,7 @@ class FlowChapterRenderer extends StatefulWidget {
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
   final TextOffsetLocator initialPosition;
   final int positionRequest;
-  final List<ReadingAnnotation> annotations;
+  final List<ReadingHighlight> annotations;
   final Future<void> Function(
     TextOffsetLocator locator,
     String quote,

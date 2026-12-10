@@ -64,6 +64,8 @@ This repository is a clean implementation with a working first reading slice:
   edits across source refreshes and backups, and sort the library by rating;
 - search within reflowable publications and PDF text, save bookmarks in supported
   formats, and highlight or annotate stable text passages.
+- distinguish confirmed, pending and unlocatable annotations using verified source evidence,
+  retaining historical quotes and notes for editing, export and backup.
 - share book copies and effective metadata, export portable document/audio ZIPs,
   and reveal resolved local files in the desktop file manager;
 - manage OPDS, Mansou and Audiobookshelf connections in Settings, including

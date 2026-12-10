@@ -1,3 +1,6 @@
+import 'package:fbooks/application/reader/annotation_resolver.dart';
+import 'package:fbooks/data/persistence/annotation_anchor_proof_codec.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
@@ -13,7 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/memory_reading_annotations.dart';
 
-ReadingAnnotation _annotation() => ReadingAnnotation(
+ReadingAnnotation _annotation({bool legacy = false}) => ReadingAnnotation(
   id: 'mark',
   publicationId: 'book',
   locator: TextOffsetLocator(
@@ -26,6 +29,29 @@ ReadingAnnotation _annotation() => ReadingAnnotation(
   note: 'Original note',
   createdAt: DateTime(2026),
   updatedAt: DateTime(2026),
+  anchorProof: legacy
+      ? null
+      : const JsonAnnotationAnchorProofCodec().encode(
+          AnnotationAnchorProof(
+            publicationId: 'book',
+            source: _inputIdentity,
+            parts: [
+              AnnotationAnchorPart(
+                locator: TextOffsetLocator(
+                  chapterIndex: 0,
+                  offset: 0,
+                  textRange: TextRange(
+                    chapterKey: 'body',
+                    revision: 'r1',
+                    start: 2,
+                    end: 6,
+                  ),
+                ),
+                quote: 'Quoted text',
+              ),
+            ],
+          ),
+        ),
 );
 
 void main() {
@@ -69,6 +95,63 @@ void main() {
       expect(find.text('No annotations yet'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+  }
+
+  for (final width in [390.0, 800.0, 1280.0]) {
+    for (final legacy in [true, false]) {
+      testWidgets(
+        'unsafe annotation stays editable and exportable without jumping width=$width legacy=$legacy',
+        (tester) async {
+          tester.view.physicalSize = Size(width, 900);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          final original = _annotation(legacy: legacy);
+          final repository = MemoryReadingAnnotations()..items.add(original);
+          final writer = _Writer();
+          ReadingLocator? selected;
+          await tester.pumpWidget(
+            _app(
+              repository,
+              (value) => selected = value,
+              writer: writer,
+              input: _Input(changed: !legacy),
+            ),
+          );
+          await tester.tap(find.byTooltip('Annotations'));
+          await tester.pumpAndSettle();
+          expect(
+            find.text(legacy ? 'Pending confirmation' : 'Unable to locate'),
+            findsOneWidget,
+          );
+          await tester.tap(find.text('Quoted text'));
+          await tester.pumpAndSettle();
+          expect(selected, isNull);
+          expect(find.byType(AnnotationEditorDialog), findsOneWidget);
+          await tester.enterText(
+            find.byKey(const Key('annotation-note')),
+            'Retained note',
+          );
+          await tester.tap(find.text('Save'));
+          await tester.pumpAndSettle();
+          expect(repository.items.single.anchorProof, original.anchorProof);
+          expect(repository.items.single.quote, original.quote);
+          await tester.tap(find.byTooltip('Export filtered annotations'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('JSON'));
+          await tester.pumpAndSettle();
+          expect(writer.items!.single.note, 'Retained note');
+          expect(
+            writer.resolutions[original.id]!.state,
+            legacy
+                ? AnnotationResolutionState.pendingConfirmation
+                : AnnotationResolutionState.unlocatable,
+          );
+          expect(selected, isNull);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
   }
   testWidgets(
     'filters and export use the same current subset including empty results',
@@ -186,6 +269,7 @@ Widget _app(
   MemoryReadingAnnotations repository,
   ValueChanged<ReadingLocator> onSelected, {
   AnnotationExportWriter? writer,
+  _Input? input,
 }) => ProviderScope(
   overrides: [
     publicationRepositoryProvider.overrideWithValue(_Publications()),
@@ -200,6 +284,10 @@ Widget _app(
       body: ReaderAnnotationsButton(
         publicationId: 'book',
         onSelected: onSelected,
+        resolver: AnnotationResolver(
+          reader: input ?? _Input(),
+          codec: const JsonAnnotationAnchorProofCodec(),
+        ),
       ),
     ),
   ),
@@ -225,16 +313,40 @@ class _Writer implements AnnotationExportWriter {
   int calls = 0;
   bool result = true;
   bool fail = false;
+  Map<String, AnnotationResolution> resolutions = const {};
   @override
   Future<bool> save(
     Publication publication,
     List<ReadingAnnotation> annotations,
-    AnnotationExportFormat format,
-  ) async {
+    AnnotationExportFormat format, {
+    Map<String, AnnotationResolution> resolutions = const {},
+  }) async {
     calls++;
+    this.resolutions = resolutions;
     if (fail) throw StateError('write');
     items = annotations;
     this.format = format;
     return result;
   }
+}
+
+final _inputIdentity = AnnotationSourceIdentity(
+  scope: 'original-file',
+  sha256: List.filled(64, 'a').join(),
+);
+
+class _Input implements AnnotationEvidenceReader {
+  _Input({this.changed = false});
+  final bool changed;
+  @override
+  String get publicationId => 'book';
+  @override
+  Future<AnnotationSourceIdentity?> sourceIdentity() async => changed
+      ? AnnotationSourceIdentity(
+          scope: 'original-file',
+          sha256: List.filled(64, 'b').join(),
+        )
+      : _inputIdentity;
+  @override
+  Future<String?> readQuote(ReadingLocator locator) async => 'Quoted text';
 }

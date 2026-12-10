@@ -1049,5 +1049,10 @@
   "groupBooksBySeries": "Books: group by series",
   "showIndividualBooks": "Books: show individually",
   "bookGroupingSaveFailed": "Could not save the library view. Please try again.",
-  "ordinaryBooksLabel": "Books"
+  "ordinaryBooksLabel": "Books",
+  "annotationValid": "Valid",
+  "annotationPending": "Pending confirmation",
+  "annotationUnlocatable": "Unable to locate",
+  "annotationPendingDescription": "The original annotation is retained. Its position in this content has not been confirmed.",
+  "annotationUnlocatableDescription": "The content or position has changed. The original annotation is retained."
 }

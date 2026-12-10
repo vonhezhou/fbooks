@@ -32,6 +32,7 @@ class DriftReadingAnnotationRepository implements ReadingAnnotationRepository {
           note: row.note,
           createdAt: row.createdAt,
           updatedAt: row.updatedAt,
+          anchorProof: row.anchorProof,
         ),
     ];
   }
@@ -43,11 +44,20 @@ class DriftReadingAnnotationRepository implements ReadingAnnotationRepository {
       final existing = await (_database.select(
         _database.storedReadingAnnotations,
       )..where((row) => row.id.equals(annotation.id))).getSingleOrNull();
+      final existingLocator = existing == null
+          ? null
+          : ReadingLocatorCodec.encode(
+              ReadingLocatorCodec.decode(
+                type: existing.locatorType,
+                value: existing.locatorValue,
+              ),
+            );
       if (existing != null &&
           (existing.publicationId != annotation.publicationId ||
-              existing.locatorType != locator.type ||
-              existing.locatorValue != locator.value ||
-              existing.quote != annotation.quote)) {
+              existingLocator!.type != locator.type ||
+              existingLocator.value != locator.value ||
+              existing.quote != annotation.quote ||
+              existing.anchorProof != annotation.anchorProof)) {
         throw ArgumentError(
           'An annotation update must preserve its publication and source range',
         );
@@ -58,9 +68,10 @@ class DriftReadingAnnotationRepository implements ReadingAnnotationRepository {
             StoredReadingAnnotationsCompanion.insert(
               id: annotation.id,
               publicationId: annotation.publicationId,
-              locatorType: locator.type,
-              locatorValue: locator.value,
+              locatorType: existing?.locatorType ?? locator.type,
+              locatorValue: existing?.locatorValue ?? locator.value,
               quote: annotation.quote,
+              anchorProof: Value(annotation.anchorProof),
               color: annotation.color.name,
               note: annotation.note,
               createdAt: existing?.createdAt ?? annotation.createdAt,

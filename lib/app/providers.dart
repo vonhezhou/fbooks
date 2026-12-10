@@ -103,6 +103,11 @@ import 'package:fbooks/data/fonts/local_reader_font_repository.dart';
 import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/data/reader/file_picker_annotation_export_writer.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:fbooks/data/persistence/annotation_anchor_proof_codec.dart';
+import 'package:fbooks/application/reader/annotation_resolver.dart';
+import 'package:fbooks/application/reader/flow_annotation_evidence_reader.dart';
+import 'package:fbooks/data/reader/pdf_reading_source.dart';
 import 'package:fbooks/data/persistence/drift_reading_annotation_repository.dart';
 import 'package:fbooks/domain/reading/reading_bookmark.dart';
 import 'package:fbooks/data/persistence/drift_reading_bookmark_repository.dart';
@@ -1045,6 +1050,44 @@ final readingAnnotationsProvider = FutureProvider.autoDispose
     .family<List<ReadingAnnotation>, PublicationId>(
       (ref, id) => ref.watch(readingAnnotationRepositoryProvider).list(id),
     );
+
+final annotationAnchorProofCodecProvider = Provider<AnnotationAnchorProofCodec>(
+  (ref) => const JsonAnnotationAnchorProofCodec(),
+);
+
+final pdfReadingSourceFactoryProvider = Provider<PdfReadingSourceFactory>(
+  (ref) => PdfReadingSource.open,
+);
+
+final flowAnnotationResolverProvider = Provider.autoDispose
+    .family<AnnotationResolver, FlowReadingSession>(
+      (ref, session) => AnnotationResolver(
+        reader: FlowAnnotationEvidenceReader(session),
+        codec: ref.watch(annotationAnchorProofCodecProvider),
+      ),
+    );
+
+final flowAnnotationResolutionsProvider = FutureProvider.autoDispose
+    .family<Map<String, AnnotationResolution>, FlowReadingSession>((
+      ref,
+      session,
+    ) async {
+      var cancelled = false;
+      ref.onDispose(() => cancelled = true);
+      final annotations = await ref.watch(
+        readingAnnotationsProvider(session.document.publicationId).future,
+      );
+      if (annotations.isEmpty) return const {};
+      final resolver = ref.watch(flowAnnotationResolverProvider(session));
+      final result = <String, AnnotationResolution>{};
+      for (final annotation in annotations) {
+        result[annotation.id] = await resolver.resolve(
+          annotation,
+          isCancelled: () => cancelled,
+        );
+      }
+      return Map.unmodifiable(result);
+    });
 
 final annotationExportWriterProvider = Provider<AnnotationExportWriter>(
   (ref) => FilePickerAnnotationExportWriter(),

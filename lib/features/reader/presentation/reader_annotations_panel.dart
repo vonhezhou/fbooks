@@ -1,4 +1,6 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/reader/annotation_resolver.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
@@ -23,6 +25,7 @@ Future<void> showReaderAnnotations(
   BuildContext context, {
   required PublicationId publicationId,
   required ValueChanged<ReadingLocator> onSelected,
+  AnnotationResolver? resolver,
 }) => showReaderPanel(
   context,
   panel: ReaderPanel.contents,
@@ -30,6 +33,7 @@ Future<void> showReaderAnnotations(
   child: ReaderAnnotationsPanel(
     publicationId: publicationId,
     onSelected: onSelected,
+    resolver: resolver,
   ),
 );
 
@@ -38,9 +42,11 @@ class ReaderAnnotationsButton extends StatelessWidget {
     super.key,
     required this.publicationId,
     required this.onSelected,
+    this.resolver,
   });
   final PublicationId publicationId;
   final ValueChanged<ReadingLocator> onSelected;
+  final AnnotationResolver? resolver;
 
   @override
   Widget build(BuildContext context) => IconButton(
@@ -50,6 +56,7 @@ class ReaderAnnotationsButton extends StatelessWidget {
       context,
       publicationId: publicationId,
       onSelected: onSelected,
+      resolver: resolver,
     ),
   );
 }
@@ -59,9 +66,11 @@ class ReaderAnnotationsPanel extends ConsumerStatefulWidget {
     super.key,
     required this.publicationId,
     required this.onSelected,
+    this.resolver,
   });
   final PublicationId publicationId;
   final ValueChanged<ReadingLocator> onSelected;
+  final AnnotationResolver? resolver;
   @override
   ConsumerState<ReaderAnnotationsPanel> createState() =>
       _ReaderAnnotationsPanelState();
@@ -72,9 +81,61 @@ class _ReaderAnnotationsPanelState
   bool _deleting = false;
   bool _exporting = false;
   bool _exported = false;
+  bool _opening = false;
+  List<ReadingAnnotation>? _resolutionSource;
+  final _resolutions = <ReadingAnnotation, Future<AnnotationResolution>>{};
   AnnotationExportFormat? _failedExport;
   ReadingAnnotationFilter _filter = const ReadingAnnotationFilter();
-  bool get _busy => _deleting || _exporting;
+  bool get _busy => _deleting || _exporting || _opening;
+
+  @override
+  void didUpdateWidget(covariant ReaderAnnotationsPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.resolver, widget.resolver)) _resolutions.clear();
+  }
+
+  Future<AnnotationResolution> _resolutionFor(ReadingAnnotation annotation) =>
+      _resolutions.putIfAbsent(
+        annotation,
+        () =>
+            widget.resolver?.resolve(annotation) ??
+            Future.value(
+              const AnnotationResolution(
+                AnnotationResolutionState.pendingConfirmation,
+                reason: AnnotationResolutionReason.sourceUnavailable,
+              ),
+            ),
+      );
+
+  Future<void> _select(ReadingAnnotation annotation) async {
+    final resolver = widget.resolver;
+    final publicationId = widget.publicationId;
+    setState(() => _opening = true);
+    try {
+      // 点击前重新核对当前句柄；旧异步结果不能授权新会话的跳转。
+      final resolution = resolver == null
+          ? await _resolutionFor(annotation)
+          : await resolver.resolve(annotation);
+      if (!mounted ||
+          publicationId != widget.publicationId ||
+          !identical(resolver, widget.resolver)) {
+        return;
+      }
+      setState(() {
+        _resolutions[annotation] = Future.value(resolution);
+      });
+      if (resolution.isValid) {
+        Navigator.of(context).pop();
+        widget.onSelected(annotation.locator);
+      } else {
+        await _edit(annotation);
+      }
+    } on AnnotationResolutionCancelled {
+      // 已退出的阅读会话不提交导航。
+    } finally {
+      if (mounted) setState(() => _opening = false);
+    }
+  }
 
   Future<void> _export(AnnotationExportFormat format) async {
     setState(() {
@@ -87,6 +148,7 @@ class _ReaderAnnotationsPanelState
         widget.publicationId,
         format,
         filter: _filter,
+        resolver: widget.resolver,
       );
       if (mounted) setState(() => _exported = saved);
     } catch (_) {
@@ -132,6 +194,11 @@ class _ReaderAnnotationsPanelState
   @override
   Widget build(BuildContext context) {
     final items = ref.watch(readingAnnotationsProvider(widget.publicationId));
+    final source = items.asData?.value;
+    if (!identical(source, _resolutionSource)) {
+      _resolutionSource = source;
+      _resolutions.clear();
+    }
     final l10n = AppLocalizations.of(context);
     return Material(
       color: Theme.of(context).colorScheme.surface,
@@ -274,54 +341,79 @@ class _ReaderAnnotationsPanelState
                         itemCount: annotations.length,
                         itemBuilder: (context, index) {
                           final annotation = annotations[index];
-                          return ListTile(
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                            ),
-                            key: ValueKey(annotation.id),
-                            leading: Icon(
-                              Icons.format_quote,
-                              color: annotationColor(annotation.color),
-                            ),
-                            title: Text(
-                              annotation.quote,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: annotation.note.isEmpty
-                                ? null
-                                : Text(
-                                    annotation.note,
-                                    maxLines: 3,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                            onTap: _busy
-                                ? null
-                                : () {
-                                    Navigator.of(context).pop();
-                                    widget.onSelected(annotation.locator);
+                          return FutureBuilder<AnnotationResolution>(
+                            future: _resolutionFor(annotation),
+                            builder: (context, snapshot) {
+                              final state =
+                                  snapshot.data?.state ??
+                                  AnnotationResolutionState.pendingConfirmation;
+                              final label = switch (state) {
+                                AnnotationResolutionState.valid =>
+                                  l10n.annotationValid,
+                                AnnotationResolutionState.pendingConfirmation =>
+                                  l10n.annotationPending,
+                                AnnotationResolutionState.unlocatable =>
+                                  l10n.annotationUnlocatable,
+                              };
+                              return ListTile(
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 24,
+                                ),
+                                key: ValueKey(annotation.id),
+                                leading: Icon(
+                                  Icons.format_quote,
+                                  color: annotationColor(annotation.color),
+                                ),
+                                title: Text(
+                                  annotation.quote,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(label),
+                                    if (state !=
+                                        AnnotationResolutionState.valid)
+                                      Text(
+                                        state ==
+                                                AnnotationResolutionState
+                                                    .unlocatable
+                                            ? l10n.annotationUnlocatableDescription
+                                            : l10n.annotationPendingDescription,
+                                      ),
+                                    if (annotation.note.isNotEmpty)
+                                      Text(
+                                        annotation.note,
+                                        maxLines: 3,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                  ],
+                                ),
+                                onTap: _busy ? null : () => _select(annotation),
+                                trailing: PopupMenuButton<String>(
+                                  enabled: !_busy,
+                                  tooltip: l10n.edit,
+                                  onSelected: (value) {
+                                    if (value == 'edit') {
+                                      _edit(annotation);
+                                    } else {
+                                      _delete(annotation);
+                                    }
                                   },
-                            trailing: PopupMenuButton<String>(
-                              enabled: !_busy,
-                              tooltip: l10n.edit,
-                              onSelected: (value) {
-                                if (value == 'edit') {
-                                  _edit(annotation);
-                                } else {
-                                  _delete(annotation);
-                                }
-                              },
-                              itemBuilder: (context) => [
-                                PopupMenuItem(
-                                  value: 'edit',
-                                  child: Text(l10n.edit),
+                                  itemBuilder: (context) => [
+                                    PopupMenuItem(
+                                      value: 'edit',
+                                      child: Text(l10n.edit),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'delete',
+                                      child: Text(l10n.delete),
+                                    ),
+                                  ],
                                 ),
-                                PopupMenuItem(
-                                  value: 'delete',
-                                  child: Text(l10n.delete),
-                                ),
-                              ],
-                            ),
+                              );
+                            },
                           );
                         },
                       );

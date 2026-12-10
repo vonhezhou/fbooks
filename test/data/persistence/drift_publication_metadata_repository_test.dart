@@ -212,6 +212,9 @@ void main() {
       'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
     );
     await old.customStatement('PRAGMA user_version=13');
+    await old.customStatement(
+      'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',
+    );
     await old.close();
     var reopened = LocalDatabase.forTesting(NativeDatabase(file));
     var repo = DriftPublicationRepository(reopened);

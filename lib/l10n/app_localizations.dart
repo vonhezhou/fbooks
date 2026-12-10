@@ -4585,6 +4585,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Books'**
   String get ordinaryBooksLabel;
+
+  /// No description provided for @annotationValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid'**
+  String get annotationValid;
+
+  /// No description provided for @annotationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending confirmation'**
+  String get annotationPending;
+
+  /// No description provided for @annotationUnlocatable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to locate'**
+  String get annotationUnlocatable;
+
+  /// No description provided for @annotationPendingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The original annotation is retained. Its position in this content has not been confirmed.'**
+  String get annotationPendingDescription;
+
+  /// No description provided for @annotationUnlocatableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The content or position has changed. The original annotation is retained.'**
+  String get annotationUnlocatableDescription;
 }
 
 class _AppLocalizationsDelegate

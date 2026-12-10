@@ -1,3 +1,9 @@
+import 'package:crypto/crypto.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:fbooks/application/reader/annotation_resolver.dart';
+import 'package:fbooks/application/reader/flow_annotation_evidence_reader.dart';
+import 'package:fbooks/data/persistence/annotation_anchor_proof_codec.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 import 'package:fbooks/application/audio/media_overlay_controller.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
 
@@ -169,6 +175,114 @@ void main() {
       },
     );
   }
+  testWidgets(
+    'confirmed highlights survive reflow while legacy and changed-source records remain unpainted',
+    (tester) async {
+      await _setWindowSize(tester, const Size(800, 600));
+      const chapter = FlowChapter(
+        index: 0,
+        title: 'Body',
+        sourceKey: 'body',
+        text: 'a part and another sentence.',
+      );
+      const document = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [chapter],
+      );
+      final session = _EvidenceSession(document);
+      final locator = TextOffsetLocator(
+        chapterIndex: 0,
+        offset: 0,
+        textRange: FlowTextIndex(chapter).range(0, 5),
+      );
+      final captured = (await AnnotationResolver(
+        reader: FlowAnnotationEvidenceReader(session),
+        codec: const JsonAnnotationAnchorProofCodec(),
+      ).capture(publicationId: _publicationId, locator: locator))!;
+      ReadingAnnotation annotation(String id, String? proof) =>
+          ReadingAnnotation(
+            id: id,
+            publicationId: _publicationId,
+            locator: locator,
+            quote: captured.quote,
+            anchorProof: proof,
+            color: AnnotationColor.yellow,
+            note: '',
+            createdAt: DateTime.utc(2026),
+            updatedAt: DateTime.utc(2026),
+          );
+      final repository = MemoryReadingAnnotations()
+        ..items.addAll([
+          annotation('valid', captured.anchorProof),
+          annotation('legacy', null),
+          annotation(
+            'changed',
+            captured.anchorProof.replaceFirst(
+              session.annotationSourceIdentity!.sha256,
+              List.filled(64, 'b').join(),
+            ),
+          ),
+        ]);
+      await tester.pumpWidget(
+        _readerApp(
+          document,
+          sessionFactory: _FixedSessionFactory(session),
+          annotationRepository: repository,
+        ),
+      );
+      await tester.pumpAndSettle();
+      Iterable<ReadingHighlight> painted() => tester
+          .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+          .where((view) => !view.previewOnly)
+          .expand((view) => view.annotations);
+      expect(painted().map((item) => item.annotation?.id).toSet(), {'valid'});
+      await _setWindowSize(tester, const Size(390, 800));
+      await tester.pumpAndSettle();
+      expect(painted().map((item) => item.annotation?.id).toSet(), {'valid'});
+      expect(repository.items.map((item) => item.id), [
+        'valid',
+        'legacy',
+        'changed',
+      ]);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      const changedChapter = FlowChapter(
+        index: 0,
+        title: 'Body',
+        sourceKey: 'body',
+        text: 'apart and another sentence.',
+      );
+      const changedDocument = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [changedChapter],
+      );
+      await tester.pumpWidget(
+        _readerApp(changedDocument, annotationRepository: repository),
+      );
+      await tester.pumpAndSettle();
+      expect(painted(), isEmpty);
+      expect(repository.items, hasLength(3));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('empty annotation path does not ask for source evidence', (
+    tester,
+  ) async {
+    const document = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        FlowChapter(index: 0, title: 'Body', text: 'Unannotated text'),
+      ],
+    );
+    final session = _EvidenceSession(document);
+    await tester.pumpWidget(
+      _readerApp(document, sessionFactory: _FixedSessionFactory(session)),
+    );
+    await tester.pumpAndSettle();
+    expect(session.identityReads, 0);
+  });
+
   testWidgets(
     'native selection tree survives source chapter progress and saves one cross-chapter highlight',
     (tester) async {
@@ -544,7 +658,7 @@ void main() {
             .where((view) => !view.previewOnly)
             .single
             .annotations
-            .any((item) => item.id == 'speech-passage'),
+            .any((item) => item is TransientReadingHighlight),
         isTrue,
       );
       expect(controller.state.status, SpeechPlaybackStatus.playing);
@@ -623,7 +737,7 @@ void main() {
               .where((view) => !view.previewOnly)
               .single
               .annotations
-              .any((annotation) => annotation.id == 'media-overlay-passage'),
+              .any((annotation) => annotation is TransientReadingHighlight),
           true,
         );
         final paused = controller.pause();
@@ -635,7 +749,7 @@ void main() {
             .single;
         expect(
           pausedView.annotations.any(
-            (annotation) => annotation.id == 'media-overlay-passage',
+            (annotation) => annotation is TransientReadingHighlight,
           ),
           false,
         );
@@ -3462,7 +3576,7 @@ class _FlowReadingSessionFactory implements FlowReadingSessionFactory {
 
   @override
   Future<FlowReadingSession> open(Publication publication) async =>
-      _FlowReadingSession(document, onLoadChapter: onLoadChapter);
+      _EvidenceSession(document, onLoadChapter: onLoadChapter);
 }
 
 class _FlowReadingSession implements FlowReadingSession {
@@ -3481,6 +3595,34 @@ class _FlowReadingSession implements FlowReadingSession {
 
   @override
   Future<void> close() async {}
+}
+
+class _EvidenceSession extends _FlowReadingSession
+    implements FlowAnnotationEvidenceReadingSession {
+  _EvidenceSession(super.document, {super.onLoadChapter});
+  bool closed = false;
+  int identityReads = 0;
+  late final _identity = AnnotationSourceIdentity(
+    scope: 'fixed-text-snapshot',
+    sha256: sha256
+        .convert(
+          utf8.encode(
+            jsonEncode([
+              for (final chapter in document.chapters)
+                [chapter.sourceKey, chapter.text],
+            ]),
+          ),
+        )
+        .toString(),
+  );
+  @override
+  AnnotationSourceIdentity? get annotationSourceIdentity {
+    identityReads++;
+    return closed ? null : _identity;
+  }
+
+  @override
+  Future<void> close() async => closed = true;
 }
 
 class _ReadingProgressRepository implements ReadingProgressRepository {

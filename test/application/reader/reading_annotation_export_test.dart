@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -129,8 +130,9 @@ class _Writer implements AnnotationExportWriter {
   Future<bool> save(
     Publication publication,
     List<ReadingAnnotation> annotations,
-    AnnotationExportFormat format,
-  ) async {
+    AnnotationExportFormat format, {
+    Map<String, AnnotationResolution> resolutions = const {},
+  }) async {
     calls++;
     this.publication = publication;
     items = annotations;

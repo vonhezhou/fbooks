@@ -26,6 +26,7 @@ ReadingAnnotation annotation({
   String id = 'mark',
   String publicationId = 'book',
   int start = 2,
+  String? anchorProof,
 }) => ReadingAnnotation(
   id: id,
   publicationId: publicationId,
@@ -44,6 +45,7 @@ ReadingAnnotation annotation({
   note: '',
   createdAt: DateTime(2026),
   updatedAt: DateTime(2026),
+  anchorProof: anchorProof,
 );
 
 void main() {
@@ -92,7 +94,7 @@ void main() {
     expect(
       (await database.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      14,
+      15,
     );
     await database.close();
     final reopened = LocalDatabase.forTesting(NativeDatabase(file));
@@ -236,6 +238,69 @@ void main() {
       expect(restored.note, 'A note\nSecond line');
       expect(restored.createdAt, original.createdAt);
       expect((restored.locator as TextOffsetLocator).textRange!.start, 2);
+    });
+
+    test('opaque proof survives edits and cannot be added, replaced or removed on an existing annotation', () async {
+      const raw = ' {"version":99,"payload":"原始未知证据"} ';
+      final original = annotation(anchorProof: raw);
+      await repository.save(original);
+      await repository.save(
+        original.edit(
+          color: AnnotationColor.green,
+          note: 'new note',
+          updatedAt: DateTime.utc(2027),
+        ),
+      );
+      var restored = (await repository.list('book')).single;
+      expect(restored.anchorProof, raw);
+      for (final replacement in [null, '{"version":100}']) {
+        await expectLater(
+          repository.save(annotation(anchorProof: replacement)),
+          throwsArgumentError,
+        );
+      }
+      restored = (await repository.list('book')).single;
+      expect(restored.anchorProof, raw);
+      expect(restored.note, 'new note');
+      await repository.delete('book', restored.id);
+      await repository.save(annotation());
+      await expectLater(
+        repository.save(annotation(anchorProof: raw)),
+        throwsArgumentError,
+      );
+      expect((await repository.list('book')).single.anchorProof, isNull);
+    });
+
+    test('editing legacy JSON retains original locator bytes and unknown fields', () async {
+      await repository.save(annotation());
+      final row = await database
+          .customSelect('SELECT locator_value FROM stored_reading_annotations')
+          .getSingle();
+      final raw =
+          ' ${row.data['locator_value'].toString().replaceFirst('{', '{"futureField":"retained",')} ';
+      await database.customStatement(
+        'UPDATE stored_reading_annotations SET locator_value = ?',
+        [raw],
+      );
+      final loaded = (await repository.list('book')).single;
+      await repository.save(
+        loaded.edit(
+          color: AnnotationColor.blue,
+          note: 'edited',
+          updatedAt: DateTime.utc(2027),
+        ),
+      );
+      final restored = await database
+          .customSelect(
+            'SELECT locator_value,note FROM stored_reading_annotations',
+          )
+          .getSingle();
+      expect(restored.data['locator_value'], raw);
+      expect(restored.data['note'], 'edited');
+      await expectLater(
+        repository.save(annotation(start: 9)),
+        throwsArgumentError,
+      );
     });
 
     test(

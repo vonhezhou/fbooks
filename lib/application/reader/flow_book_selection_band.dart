@@ -4,7 +4,7 @@ import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
-import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 
 /// 一段已验证来源身份的正文；窗口或完整章都保留原章坐标。
@@ -232,8 +232,8 @@ class FlowBookSelectionBand {
   }
 
   /// 只投影当前正文带可见的来源范围，编辑和删除仍使用原来的单条记录。
-  List<ReadingAnnotation> annotations(Iterable<ReadingAnnotation> source) {
-    final result = <ReadingAnnotation>[];
+  List<ReadingHighlight> annotations(Iterable<ReadingHighlight> source) {
+    final result = <ReadingHighlight>[];
     var cursor = start;
     for (final part in parts) {
       for (final annotation in source) {
@@ -247,10 +247,8 @@ class FlowBookSelectionBand {
           final to = math.min(part.index.end, range.end);
           if (from >= to) continue;
           result.add(
-            ReadingAnnotation(
-              id: annotation.id,
-              publicationId: annotation.publicationId,
-              locator: TextOffsetLocator(
+            annotation.project(
+              TextOffsetLocator(
                 chapterIndex: content.index,
                 offset: 0,
                 chapterId: key,
@@ -259,11 +257,6 @@ class FlowBookSelectionBand {
                   cursor + to - part.index.start,
                 ),
               ),
-              quote: part.index.textFor(part.index.range(from, to))!,
-              color: annotation.color,
-              note: annotation.note,
-              createdAt: annotation.createdAt,
-              updatedAt: annotation.updatedAt,
             ),
           );
         }

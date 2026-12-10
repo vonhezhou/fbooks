@@ -29,7 +29,7 @@ class FlowWindowChapterView extends StatefulWidget {
   final Future<FlowChapter> Function(int)? loadAdjacentChapter;
   final TextOffsetLocator initialPosition;
   final int positionRequest;
-  final List<ReadingAnnotation> annotations;
+  final List<ReadingHighlight> annotations;
   final Future<void> Function(TextOffsetLocator, String, bool)? onAnnotate;
   final VoidCallback? onPreviousChapter;
   final VoidCallback? onNextChapter;

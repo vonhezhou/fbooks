@@ -6,6 +6,8 @@ import 'dart:io';
 
 import 'package:pdfrx/pdfrx.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:fbooks/data/reader/pdf_reading_source.dart';
 
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/app/providers.dart';
@@ -570,6 +572,9 @@ Widget _app(
   MemoryReadingAnnotations? annotations,
 }) => ProviderScope(
   overrides: [
+    pdfReadingSourceFactoryProvider.overrideWithValue(
+      (file) async => _InputSource(file.path),
+    ),
     readingAnnotationRepositoryProvider.overrideWithValue(
       annotations ?? MemoryReadingAnnotations(),
     ),
@@ -598,6 +603,20 @@ Widget _app(
     home: const PdfReaderPage(publicationId: 'pdf', title: 'PDF book'),
   ),
 );
+
+class _InputSource extends Fake implements PdfReadingSource {
+  _InputSource(this.path);
+  final String path;
+  @override
+  AnnotationSourceIdentity get identity => AnnotationSourceIdentity(
+    scope: 'original-file',
+    sha256: List.filled(64, 'a').join(),
+  );
+  @override
+  late final PdfDocumentRef documentRef = PdfDocumentRefFile(path);
+  @override
+  Future<void> releaseIfUnused() async {}
+}
 
 class _PublicationRepository extends Fake implements PublicationRepository {
   _PublicationRepository(this.publication, {this.fail = false});

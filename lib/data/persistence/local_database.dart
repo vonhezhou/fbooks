@@ -68,6 +68,7 @@ class StoredReadingAnnotations extends Table {
   TextColumn get locatorType => text()();
   TextColumn get locatorValue => text()();
   TextColumn get quote => text()();
+  TextColumn get anchorProof => text().nullable()();
   TextColumn get color => text()();
   TextColumn get note => text()();
   DateTimeColumn get createdAt => dateTime()();
@@ -227,13 +228,13 @@ class LocalDatabase extends _$LocalDatabase {
   );
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 13) {
+      if (from < 1 || from > 14 || to > 15) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -301,6 +302,14 @@ class LocalDatabase extends _$LocalDatabase {
         await migrator.addColumn(
           storedPublications,
           storedPublications.userMetadataJson,
+        );
+      }
+      // v8 及更早的库在上方新建整张批注表，已经含有此可空列。
+      // 迁移不从当前文件补造旧记录的来源证明。
+      if (from >= 9 && from < 15 && to >= 15) {
+        await migrator.addColumn(
+          storedReadingAnnotations,
+          storedReadingAnnotations.anchorProof,
         );
       }
     },

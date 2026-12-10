@@ -1,3 +1,9 @@
+import 'package:crypto/crypto.dart';
+import 'package:fbooks/application/reader/annotation_resolver.dart';
+import 'package:fbooks/application/reader/flow_annotation_evidence_reader.dart';
+import 'package:fbooks/data/persistence/annotation_anchor_proof_codec.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 import 'package:drift/native.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/persistence/drift_publication_repository.dart';
@@ -41,7 +47,26 @@ const _spread = bool.fromEnvironment('FBOOKS_SELECTION_SPREAD');
 const _mixed = bool.fromEnvironment('FBOOKS_SELECTION_MIXED');
 const _body = bool.fromEnvironment('FBOOKS_SELECTION_BODY');
 
-class _Session implements FlowReadingSession, FlowChapterWindowReader {
+class _Session
+    implements
+        FlowReadingSession,
+        FlowChapterWindowReader,
+        FlowAnnotationEvidenceReadingSession {
+  @override
+  AnnotationSourceIdentity get annotationSourceIdentity =>
+      AnnotationSourceIdentity(
+        scope: 'fixed-text-snapshot',
+        sha256: sha256
+            .convert(
+              utf8.encode(
+                jsonEncode([
+                  for (final chapter in chapters)
+                    [chapter.sourceKey, chapter.text],
+                ]),
+              ),
+            )
+            .toString(),
+      );
   static FlowChapter chapter(int chapter) {
     if (_mixed) {
       final html =
@@ -183,6 +208,17 @@ Future<void> main() async {
   final errors = <String>[];
   FlutterError.onError = (error) => errors.add(error.exceptionAsString());
   final source = _Session();
+  final resolver = AnnotationResolver(
+    reader: FlowAnnotationEvidenceReader(source),
+    codec: const JsonAnnotationAnchorProofCodec(),
+  );
+  final restoredHighlights = <ReadingHighlight>[];
+  for (final annotation in restored) {
+    final resolution = await resolver.resolve(annotation);
+    if (resolution.isValid) {
+      restoredHighlights.add(ResolvedReadingHighlight(annotation, resolution));
+    }
+  }
   final middle = FlowTextIndex(source.chapters[1]);
   ReadingLocator? saved;
   String? quote;
@@ -210,7 +246,7 @@ Future<void> main() async {
       home: Scaffold(
         body: FlowBookSelectionView(
           session: source,
-          annotations: restored,
+          annotations: restoredHighlights,
           initialPosition: restored.isNotEmpty
               ? (restored.single.locator as TextMultiChapterLocator)
                     .ranges
@@ -235,13 +271,21 @@ Future<void> main() async {
           onChapterSelected: (_) {},
           onPaginationChanged: (_) {},
           onAnnotate: (locator, text, _) async {
+            final captured = await resolver.capture(
+              publicationId: 'probe',
+              locator: locator,
+            );
+            if (captured == null) {
+              throw StateError('Selection source proof unavailable');
+            }
             final now = DateTime.now().toUtc();
             await annotations.save(
               ReadingAnnotation(
                 id: 'one-cross-chapter',
                 publicationId: 'probe',
                 locator: locator,
-                quote: text,
+                quote: captured.quote,
+                anchorProof: captured.anchorProof,
                 color: AnnotationColor.blue,
                 note: 'One cross-chapter note',
                 createdAt: now,
@@ -268,7 +312,7 @@ Future<void> main() async {
       _check(
         annotation.locator is TextMultiChapterLocator &&
             _widget<FlowChapterRenderer>().annotations.any(
-              (part) => part.id == annotation.id,
+              (part) => part.annotation?.id == annotation.id,
             ),
         'Reopened database annotation reaches the visible chapter',
       );

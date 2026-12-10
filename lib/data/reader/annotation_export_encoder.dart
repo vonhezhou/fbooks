@@ -6,6 +6,7 @@ import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 
 class AnnotationExportFile {
   const AnnotationExportFile({
@@ -21,8 +22,9 @@ class AnnotationExportFile {
 AnnotationExportFile encodeAnnotations(
   Publication publication,
   List<ReadingAnnotation> annotations,
-  AnnotationExportFormat format,
-) {
+  AnnotationExportFormat format, {
+  Map<String, AnnotationResolution> resolutions = const {},
+}) {
   if (annotations.any(
     (annotation) => annotation.publicationId != publication.id,
   )) {
@@ -55,10 +57,12 @@ AnnotationExportFile encodeAnnotations(
                 'createdAt': annotation.createdAt.toUtc().toIso8601String(),
                 'updatedAt': annotation.updatedAt.toUtc().toIso8601String(),
                 'locator': _locator(annotation),
+                'anchorProof': annotation.anchorProof,
+                'resolution': _resolution(resolutions[annotation.id]),
               },
           ],
         })
-      : _markdown(publication, annotations);
+      : _markdown(publication, annotations, resolutions);
   return AnnotationExportFile(
     fileName: '$name-annotations.$extension',
     extension: extension,
@@ -71,7 +75,11 @@ Map<String, Object?> _locator(ReadingAnnotation annotation) {
   return {'type': locator.type, 'value': jsonDecode(locator.value)};
 }
 
-String _markdown(Publication publication, List<ReadingAnnotation> annotations) {
+String _markdown(
+  Publication publication,
+  List<ReadingAnnotation> annotations,
+  Map<String, AnnotationResolution> resolutions,
+) {
   final output = StringBuffer('# ${_inline(publication.title)}\n\n');
   if (publication.authors.isNotEmpty) {
     output.writeln('${publication.authors.map(_inline).join(', ')}\n');
@@ -88,6 +96,14 @@ String _markdown(Publication publication, List<ReadingAnnotation> annotations) {
   if (annotations.isEmpty) output.writeln('暂无批注。');
   for (final (index, annotation) in annotations.indexed) {
     output.writeln('\n## 批注 ${index + 1}\n');
+    final resolution = resolutions[annotation.id];
+    output.writeln(
+      '状态：${switch (resolution?.state) {
+        AnnotationResolutionState.valid => '有效',
+        AnnotationResolutionState.unlocatable => '无法定位',
+        _ => '待确认',
+      }}\n',
+    );
     for (final line in annotation.quote.split('\n')) {
       output.writeln('> ${_inline(line)}');
     }
@@ -95,11 +111,22 @@ String _markdown(Publication publication, List<ReadingAnnotation> annotations) {
       output.writeln('\n${_codeBlock(annotation.note, 'text')}');
     }
     output.writeln(
-      '\n${_codeBlock(const JsonEncoder.withIndent('  ').convert({'id': annotation.id, 'color': annotation.color.name, 'createdAt': annotation.createdAt.toUtc().toIso8601String(), 'updatedAt': annotation.updatedAt.toUtc().toIso8601String(), 'locator': _locator(annotation)}), 'json')}',
+      '\n${_codeBlock(const JsonEncoder.withIndent('  ').convert({'id': annotation.id, 'color': annotation.color.name, 'createdAt': annotation.createdAt.toUtc().toIso8601String(), 'updatedAt': annotation.updatedAt.toUtc().toIso8601String(), 'locator': _locator(annotation), 'anchorProof': annotation.anchorProof, 'resolution': _resolution(resolution)}), 'json')}',
     );
   }
   return output.toString().trimRight();
 }
+
+Map<String, Object?> _resolution(AnnotationResolution? resolution) => {
+  'state':
+      (resolution?.state ?? AnnotationResolutionState.pendingConfirmation).name,
+  'reason':
+      (resolution?.reason ??
+              (resolution == null
+                  ? AnnotationResolutionReason.sourceUnavailable
+                  : null))
+          ?.name,
+};
 
 String _inline(String value) => value
     .replaceAll('&', '&amp;')

@@ -46,7 +46,11 @@ class EpubSourceSnapshots {
     String? expectedDigest,
     void Function()? checkCancelled,
     int? maxArchiveBytes = EpubFlowConverter.maxArchiveBytes,
+    String snapshotName = 'source.epub',
   }) async {
+    if (snapshotName != 'source.epub' && snapshotName != 'source.pdf') {
+      throw ArgumentError.value(snapshotName, 'snapshotName');
+    }
     final check = checkCancelled ?? () {};
     check();
     final sourceLength = await source.length();
@@ -82,7 +86,7 @@ class EpubSourceSnapshots {
     try {
       check();
       directory = await root.createTemp('.input-');
-      final snapshot = File('${directory.path}/source.epub');
+      final snapshot = File('${directory.path}/$snapshotName');
       final result = _DigestSink();
       final algorithm = readerSha256(
         nativeEligible: sourceLength >= 1024 * 1024,

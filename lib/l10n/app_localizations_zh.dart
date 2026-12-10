@@ -2406,4 +2406,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ordinaryBooksLabel => '书籍';
+
+  @override
+  String get annotationValid => '有效';
+
+  @override
+  String get annotationPending => '待确认';
+
+  @override
+  String get annotationUnlocatable => '无法定位';
+
+  @override
+  String get annotationPendingDescription => '尚未确认当前内容与原批注一致，原批注已保留。';
+
+  @override
+  String get annotationUnlocatableDescription => '内容或位置已变化，原批注已保留。';
 }

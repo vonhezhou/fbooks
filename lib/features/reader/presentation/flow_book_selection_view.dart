@@ -26,7 +26,7 @@ class FlowBookSelectionView extends StatefulWidget {
   final TextOffsetLocator initialPosition;
   final int positionRequest;
   final Future<FlowChapter> Function(int)? loadChapter;
-  final List<ReadingAnnotation> annotations;
+  final List<ReadingHighlight> annotations;
   final Future<void> Function(ReadingLocator, String, bool)? onAnnotate;
   final ValueChanged<bool>? onSelectionChanged;
   final ValueChanged<TextOffsetLocator> onPositionChanged;
@@ -46,10 +46,10 @@ class FlowBookSelectionView extends StatefulWidget {
 class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
   FlowBookSelectionBand? _band;
   FlowBookSelectionBand? _annotationBand;
-  List<ReadingAnnotation>? _annotationSource;
-  List<ReadingAnnotation> _projectedAnnotations = const [];
+  List<ReadingHighlight>? _annotationSource;
+  List<ReadingHighlight> _projectedAnnotations = const [];
 
-  List<ReadingAnnotation> _annotations(FlowBookSelectionBand band) {
+  List<ReadingHighlight> _annotations(FlowBookSelectionBand band) {
     if (!identical(_annotationBand, band) ||
         !identical(_annotationSource, widget.annotations)) {
       _annotationBand = band;

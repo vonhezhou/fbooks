@@ -2,6 +2,8 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:fbooks/application/reader/annotation_resolver.dart';
 
 enum AnnotationExportFormat { markdown, json }
 
@@ -24,8 +26,9 @@ abstract interface class AnnotationExportWriter {
   Future<bool> save(
     Publication publication,
     List<ReadingAnnotation> annotations,
-    AnnotationExportFormat format,
-  );
+    AnnotationExportFormat format, {
+    Map<String, AnnotationResolution> resolutions = const {},
+  });
 }
 
 class ExportReadingAnnotations {
@@ -42,10 +45,22 @@ class ExportReadingAnnotations {
     PublicationId id,
     AnnotationExportFormat format, {
     ReadingAnnotationFilter filter = const ReadingAnnotationFilter(),
+    AnnotationResolver? resolver,
   }) async {
     final publication = await publications.findById(id);
     if (publication == null) throw StateError('Publication not found');
     final selected = filter.apply(await annotations.list(id));
-    return writer.save(publication, List.unmodifiable(selected), format);
+    final resolutions = <String, AnnotationResolution>{};
+    if (resolver != null) {
+      for (final annotation in selected) {
+        resolutions[annotation.id] = await resolver.resolve(annotation);
+      }
+    }
+    return writer.save(
+      publication,
+      List.unmodifiable(selected),
+      format,
+      resolutions: resolutions,
+    );
   }
 }

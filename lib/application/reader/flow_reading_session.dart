@@ -2,6 +2,7 @@ import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 
 abstract interface class FlowReadingSession {
   FlowDocument get document;
@@ -48,6 +49,11 @@ abstract interface class FlowSearchReadingSession {
 /// 当前句柄已固定的原始输入摘要，仅供查询派生产物；不能替代原件最终复核。
 abstract interface class FlowSourceDigestReadingSession {
   String get sourceDigest;
+}
+
+/// 只有实际读取固定输入的实现才能提供；缓存键摘要不能自动升级为此证明。
+abstract interface class FlowAnnotationEvidenceReadingSession {
+  AnnotationSourceIdentity? get annotationSourceIdentity;
 }
 
 /// 按需解析出版物链接目标，重复或缺失锚点返回空值。

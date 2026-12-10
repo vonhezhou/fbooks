@@ -1,6 +1,10 @@
 import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/data/reader/pdf_annotation_ranges.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
+import 'package:fbooks/application/reader/annotation_resolver.dart';
+import 'package:fbooks/data/reader/pdf_annotation_evidence_reader.dart';
+import 'package:fbooks/data/reader/pdf_reading_source.dart';
 import 'package:fbooks/features/reader/presentation/pdf_annotations_layer.dart';
 import 'package:fbooks/features/reader/presentation/pdf_selection_edge_scroll.dart';
 import 'package:fbooks/features/reader/presentation/reader_annotations_panel.dart';
@@ -79,6 +83,89 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   ReadingProgress? _unsavedProgress;
   ReadingProgress? _latestProgress;
   Future<void> _progressWrites = Future.value();
+  AnnotationResolver? _annotationResolver;
+  AnnotationResolver? _resolvedBy;
+  List<ReadingAnnotation>? _resolvedSource;
+  Future<List<ResolvedReadingHighlight>>? _resolvedHighlights;
+  Future<PdfReadingSource>? _input;
+  PdfReadingSource? _loadedInput;
+  Object? _inputError;
+  int _inputGeneration = 0;
+
+  void _openInput(File file) {
+    final generation = ++_inputGeneration;
+    _input = ref.read(pdfReadingSourceFactoryProvider)(file);
+    unawaited(
+      _input!
+          .then<void>(
+            (source) async {
+              if (!mounted || generation != _inputGeneration) {
+                await source.releaseIfUnused();
+                return;
+              }
+              setState(() => _loadedInput = source);
+            },
+            onError: (Object error, StackTrace stack) {
+              if (mounted && generation == _inputGeneration) {
+                setState(() => _inputError = error);
+              }
+            },
+          )
+          .catchError((Object error, StackTrace stack) {
+            Logger('reader.pdf').warning(
+              'Unable to release unused PDF source',
+              error.runtimeType,
+              stack,
+            );
+          }),
+    );
+  }
+
+  void _releaseInput() {
+    _inputGeneration++;
+    final input = _loadedInput;
+    _input = null;
+    _loadedInput = null;
+    _inputError = null;
+    if (input != null) {
+      unawaited(
+        input.releaseIfUnused().catchError((Object error, StackTrace stack) {
+          Logger('reader.pdf').warning(
+            'Unable to release unused PDF source',
+            error.runtimeType,
+            stack,
+          );
+        }),
+      );
+    }
+  }
+
+  Future<List<ResolvedReadingHighlight>> _resolveHighlights(
+    List<ReadingAnnotation> annotations,
+  ) {
+    final resolver = _annotationResolver;
+    if (annotations.isEmpty || resolver == null) return Future.value(const []);
+    if (!identical(_resolvedSource, annotations) ||
+        !identical(_resolvedBy, resolver)) {
+      _resolvedSource = annotations;
+      _resolvedBy = resolver;
+      _resolvedHighlights = () async {
+        final result = <ResolvedReadingHighlight>[];
+        for (final annotation in annotations) {
+          final resolution = await resolver.resolve(
+            annotation,
+            isCancelled: () =>
+                !mounted || !identical(_annotationResolver, resolver),
+          );
+          if (resolution.isValid) {
+            result.add(ResolvedReadingHighlight(annotation, resolution));
+          }
+        }
+        return result;
+      }();
+    }
+    return _resolvedHighlights!;
+  }
 
   @override
   void initState() {
@@ -101,6 +188,10 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       _search?.dispose();
       _search = null;
       _pageNavigationRequest++;
+      _releaseInput();
+      _annotationResolver = null;
+      _resolvedHighlights = null;
+      _resolvedSource = null;
       _pendingPageFit = null;
       _latestProgress = null;
       _outline = null;
@@ -127,6 +218,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
 
   @override
   void dispose() {
+    _releaseInput();
     _selectionScroll.end();
     WidgetsBinding.instance.removeObserver(this);
     _search?.dispose();
@@ -267,6 +359,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                               context,
                               publicationId: widget.publicationId,
                               onSelected: _goToAnnotation,
+                              resolver: _annotationResolver,
                             ),
                           ),
                           ReaderToolbarAction(
@@ -383,14 +476,26 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       if (!File(filePath).existsSync()) {
         return _PdfReaderError(AppLocalizations.of(context).pdfFileMissing);
       }
+      if (_input == null) _openInput(File(filePath));
+      if (_inputError != null) {
+        return _PdfReaderError(
+          AppLocalizations.of(context)
+              .unableToOpenPublication(_inputError.toString()),
+        );
+      }
+      final input = _loadedInput;
+      if (input == null) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      final inputPublicationId = widget.publicationId;
       final page = progress.asData?.value?.locator;
       final initialPage = page is PdfPageLocator ? page.pageNumber : 1;
       final curling =
           preferences.readingMode == ReadingMode.paperCurl &&
           !_zoomed &&
           !_selectingText;
-      final viewer = PdfViewer.file(
-        filePath,
+      final viewer = PdfViewer(
+        input.documentRef,
         key: ValueKey(widget.publicationId),
         controller: _viewer,
         initialPageNumber: initialPage,
@@ -419,9 +524,15 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
             if (annotations.isEmpty) return [];
             return [
               Positioned.fill(
-                child: PdfAnnotationsLayer(
-                  page: page,
-                  annotations: annotations,
+                child: FutureBuilder<List<ResolvedReadingHighlight>>(
+                  future: _resolveHighlights(annotations),
+                  builder: (context, snapshot) => PdfAnnotationsLayer(
+                    page: page,
+                    annotations:
+                        snapshot.connectionState == ConnectionState.done
+                        ? snapshot.data ?? const []
+                        : const [],
+                  ),
                 ),
               ),
             ];
@@ -483,8 +594,26 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
               mostVisiblePdfPage(viewport, pages, currentPage: _page),
           onPageChanged: _savePage,
           onViewerReady: (document, controller) {
-            if (!mounted) return;
+            if (!mounted ||
+                widget.publicationId != inputPublicationId ||
+                !identical(_loadedInput, input)) {
+              return;
+            }
+            final publicationId = inputPublicationId;
             setState(() {
+              _annotationResolver = AnnotationResolver(
+                reader: PdfAnnotationEvidenceReader(
+                  publicationId: publicationId,
+                  document: document,
+                  identity: () => input.identity,
+                  isCurrent: () =>
+                      mounted &&
+                      widget.publicationId == publicationId &&
+                      _viewer.isReady &&
+                      identical(_viewer.document, document),
+                ),
+                codec: ref.read(annotationAnchorProofCodecProvider),
+              );
               _pageCount = document.pages.length;
               _page = document.pages.isEmpty
                   ? 1
@@ -798,11 +927,48 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     final quote = selections.map((selection) => selection.text).join('\n');
     if (quote.trim().isEmpty) return;
     final now = DateTime.now();
+    final resolver = _annotationResolver;
+    final locator = pdfSelectionLocator(selections);
+    ({String quote, String anchorProof})? captured;
+    if (resolver != null) {
+      try {
+        captured = await resolver.capture(
+          publicationId: publicationId,
+          locator: locator,
+          isCancelled: () =>
+              !mounted ||
+              widget.publicationId != publicationId ||
+              !identical(_annotationResolver, resolver),
+        );
+      } on AnnotationResolutionCancelled {
+        return;
+      } on Exception {
+        // 无法读取可信证据时保存为待确认。
+      } on StateError {
+        // 原生句柄关闭后不再发布新证据。
+      }
+    }
+    if (!mounted ||
+        publicationId != widget.publicationId ||
+        !identical(_annotationResolver, resolver)) {
+      return;
+    }
+    if (captured != null && captured.quote != quote) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).selectionPositionUnavailable,
+          ),
+        ),
+      );
+      return;
+    }
     final annotation = ReadingAnnotation(
       id: const Uuid().v4(),
       publicationId: publicationId,
-      locator: pdfSelectionLocator(selections),
-      quote: quote,
+      locator: locator,
+      quote: captured?.quote ?? quote,
+      anchorProof: captured?.anchorProof,
       color: AnnotationColor.yellow,
       note: '',
       createdAt: now,

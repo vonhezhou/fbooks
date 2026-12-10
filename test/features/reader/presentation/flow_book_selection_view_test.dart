@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/reading/reading_highlight.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/application/reader/flow_book_selection_band.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 
@@ -405,7 +407,12 @@ void main() {
                     offset: 0,
                     textRange: band.index.range(band.start, band.start),
                   ),
-                  annotations: band.annotations([annotation]),
+                  annotations: band.annotations([
+                    ResolvedReadingHighlight(
+                      annotation,
+                      AnnotationResolution.valid,
+                    ),
+                  ]),
                   preferences: TextReadingPreferences(
                     mode: TextReadingMode.scroll,
                     appearance: dark
@@ -429,7 +436,9 @@ void main() {
           2,
         });
         expect(
-          expanded.annotations.where((part) => part.id == annotation.id).length,
+          expanded.annotations
+              .where((part) => part.annotation?.id == annotation.id)
+              .length,
           2,
         );
         await captureSourcePreview(

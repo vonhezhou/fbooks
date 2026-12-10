@@ -1020,5 +1020,10 @@
   "groupBooksBySeries": "普通书籍：按系列显示",
   "showIndividualBooks": "普通书籍：按单本显示",
   "bookGroupingSaveFailed": "书库视图保存失败，请重试。",
-  "ordinaryBooksLabel": "书籍"
+  "ordinaryBooksLabel": "书籍",
+  "annotationValid": "有效",
+  "annotationPending": "待确认",
+  "annotationUnlocatable": "无法定位",
+  "annotationPendingDescription": "尚未确认当前内容与原批注一致，原批注已保留。",
+  "annotationUnlocatableDescription": "内容或位置已变化，原批注已保留。"
 }

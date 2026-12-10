@@ -185,8 +185,9 @@ Future<String> createLocalDocumentBundle({
 Future<HtmlFlowBook> openLocalDocumentBundle(
   String filePath, {
   required bool isMarkdown,
+  Uint8List? sourceBytes,
 }) async {
-  final bytes = await File(filePath).readAsBytes();
+  final bytes = sourceBytes ?? await File(filePath).readAsBytes();
   final zipped =
       bytes.length >= 4 &&
       bytes[0] == 0x50 &&

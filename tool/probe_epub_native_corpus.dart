@@ -1049,7 +1049,9 @@ Future<void> main() async {
               .whereType<FlowChapterRenderer>()
               .where((renderer) => !renderer.previewOnly)
               .any(
-                (renderer) => renderer.annotations.any((a) => a.id == saved.id),
+                (renderer) => renderer.annotations.any(
+                  (a) => a.annotation?.id == saved.id,
+                ),
               ),
           'Formal renderer receives persisted highlight',
         );

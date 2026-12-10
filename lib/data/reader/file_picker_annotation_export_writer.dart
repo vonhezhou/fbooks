@@ -2,6 +2,7 @@ import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/data/reader/annotation_export_encoder.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:file_picker/file_picker.dart';
 
 class FilePickerAnnotationExportWriter implements AnnotationExportWriter {
@@ -13,9 +14,15 @@ class FilePickerAnnotationExportWriter implements AnnotationExportWriter {
   Future<bool> save(
     Publication publication,
     List<ReadingAnnotation> annotations,
-    AnnotationExportFormat format,
-  ) async {
-    final file = encodeAnnotations(publication, annotations, format);
+    AnnotationExportFormat format, {
+    Map<String, AnnotationResolution> resolutions = const {},
+  }) async {
+    final file = encodeAnnotations(
+      publication,
+      annotations,
+      format,
+      resolutions: resolutions,
+    );
     final path = await _picker.saveFile(
       fileName: file.fileName,
       type: FileType.custom,

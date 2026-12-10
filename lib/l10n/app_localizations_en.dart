@@ -2533,4 +2533,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordinaryBooksLabel => 'Books';
+
+  @override
+  String get annotationValid => 'Valid';
+
+  @override
+  String get annotationPending => 'Pending confirmation';
+
+  @override
+  String get annotationUnlocatable => 'Unable to locate';
+
+  @override
+  String get annotationPendingDescription =>
+      'The original annotation is retained. Its position in this content has not been confirmed.';
+
+  @override
+  String get annotationUnlocatableDescription =>
+      'The content or position has changed. The original annotation is retained.';
 }

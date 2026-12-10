@@ -86,7 +86,7 @@ Future<void> seed(LocalDatabase db, String file) async {
     ['bookmark', 'book', 'Chapter mark', 'text-offset', '0:17', 22],
   );
   await db.customStatement(
-    'INSERT INTO stored_reading_annotations VALUES (?,?,?,?,?,?,?,?,?)',
+    'INSERT INTO stored_reading_annotations (id,publication_id,locator_type,locator_value,quote,color,note,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)',
     [
       'note',
       'book',

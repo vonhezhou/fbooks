@@ -1,5 +1,5 @@
 import 'package:fbooks/data/reader/pdf_annotation_ranges.dart';
-import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/features/reader/presentation/annotation_colors.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +13,7 @@ class PdfAnnotationsLayer extends StatefulWidget {
     required this.annotations,
   });
   final PdfPage page;
-  final List<ReadingAnnotation> annotations;
+  final List<ResolvedReadingHighlight> annotations;
 
   @override
   State<PdfAnnotationsLayer> createState() => _PdfAnnotationsLayerState();
@@ -50,7 +50,7 @@ class _PdfAnnotationsPainter extends CustomPainter {
   _PdfAnnotationsPainter(this.page, this.text, this.annotations);
   final PdfPage page;
   final PdfPageText? text;
-  final List<ReadingAnnotation> annotations;
+  final List<ResolvedReadingHighlight> annotations;
 
   @override
   void paint(Canvas canvas, Size size) {

@@ -9,6 +9,7 @@ import 'package:fbooks/data/reader/file_picker_annotation_export_writer.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,6 +46,54 @@ ReadingAnnotation mark({String publicationId = 'book'}) => ReadingAnnotation(
 );
 
 void main() {
+  test('export retains opaque proof and explicit resolution without claiming unresolved records valid', () {
+    final base = mark();
+    const raw = ' {"version":99,"opaque":"原始证明"} ';
+    final annotation = ReadingAnnotation(
+      id: base.id,
+      publicationId: base.publicationId,
+      locator: base.locator,
+      quote: base.quote,
+      color: base.color,
+      note: base.note,
+      createdAt: base.createdAt,
+      updatedAt: base.updatedAt,
+      anchorProof: raw,
+    );
+    final unresolved = jsonDecode(
+      utf8.decode(
+        encodeAnnotations(book, [
+          annotation,
+        ], AnnotationExportFormat.json).bytes,
+      ),
+    );
+    expect(unresolved['annotations'][0]['anchorProof'], raw);
+    expect(
+      unresolved['annotations'][0]['resolution']['state'],
+      'pendingConfirmation',
+    );
+    const state = AnnotationResolution(
+      AnnotationResolutionState.unlocatable,
+      reason: AnnotationResolutionReason.changedSource,
+    );
+    final markdown = utf8.decode(
+      encodeAnnotations(
+        book,
+        [annotation],
+        AnnotationExportFormat.markdown,
+        resolutions: {annotation.id: state},
+      ).bytes,
+    );
+    expect(markdown, contains('状态：无法定位'));
+    expect(markdown, contains('changedSource'));
+    expect(markdown, contains('原始证明'));
+    expect(
+      utf8.decode(
+        encodeAnnotations(book, [base], AnnotationExportFormat.markdown).bytes,
+      ),
+      contains('状态：待确认'),
+    );
+  });
   test('JSON and Markdown export one cross-chapter note with every stable source range', () {
     final time = DateTime.utc(2026, 11, 25);
     final annotation = ReadingAnnotation(

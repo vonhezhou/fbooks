@@ -23,6 +23,7 @@ import 'package:fbooks/application/reader/flow_link_resolver.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:epub_pro/epub_pro.dart';
 import 'package:fbooks/data/reader/epub_book_opener.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
@@ -89,21 +90,36 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
         registerFont: _registerFont,
       ),
       PublicationFormat.epub => await _openEpub(publication.id, filePath),
-      PublicationFormat.text => _LocalFlowReadingSession(
-        FlowDocument(
-          publicationId: publication.id,
-          chapters: [
-            FlowChapter(
-              index: 0,
-              sourceKey: 'text:body',
-              title: publication.title,
-              text: await file.readAsString(),
-            ),
-          ],
-        ),
-      ),
+      PublicationFormat.text => await _openText(publication, filePath),
       _ => throw UnimplementedError(),
     };
+  }
+
+  Future<FlowReadingSession> _openText(
+    Publication publication,
+    String filePath,
+  ) async {
+    final input = await Isolate.run(() async {
+      final bytes = await File(filePath).readAsBytes();
+      return (
+        text: utf8.decode(bytes),
+        digest: sha256.convert(bytes).toString(),
+      );
+    });
+    return _LocalFlowReadingSession(
+      FlowDocument(
+        publicationId: publication.id,
+        chapters: [
+          FlowChapter(
+            index: 0,
+            sourceKey: 'text:body',
+            title: publication.title,
+            text: input.text,
+          ),
+        ],
+      ),
+      AnnotationSourceIdentity(scope: 'original-file', sha256: input.digest),
+    );
   }
 
   Future<FlowReadingSession> _openEpub(
@@ -156,6 +172,7 @@ class _LazyEpubFlowReadingSession
     implements
         FlowReadingSession,
         FlowSourceDigestReadingSession,
+        FlowAnnotationEvidenceReadingSession,
         FlowSearchReadingSession,
         FlowLinkReadingSession,
         FlowAnchorReadingSession,
@@ -174,6 +191,10 @@ class _LazyEpubFlowReadingSession
   final _EpubWorkerClient worker;
   @override
   String get sourceDigest => worker._snapshot.digest;
+  @override
+  AnnotationSourceIdentity? get annotationSourceIdentity => _closed
+      ? null
+      : AnnotationSourceIdentity(scope: 'original-file', sha256: sourceDigest);
   @override
   final bool hasMediaOverlay;
   final Future<void> Function(FlowEmbeddedFont) registerFont;
@@ -1320,14 +1341,21 @@ T? _findByNormalizedPath<T>(Map<String, T> resources, String targetPath) {
   return null;
 }
 
-class _LocalFlowReadingSession implements FlowReadingSession {
-  const _LocalFlowReadingSession(this.document);
+class _LocalFlowReadingSession
+    implements FlowReadingSession, FlowAnnotationEvidenceReadingSession {
+  _LocalFlowReadingSession(this.document, this._sourceIdentity);
+  final AnnotationSourceIdentity _sourceIdentity;
+  var _closed = false;
+  @override
+  AnnotationSourceIdentity? get annotationSourceIdentity =>
+      _closed ? null : _sourceIdentity;
 
   @override
   final FlowDocument document;
 
   @override
   Future<FlowChapter> loadChapter(int index) async {
+    if (_closed) throw StateError('Text session is closed');
     if (index < 0 || index >= document.chapters.length) {
       throw RangeError.index(index, document.chapters, 'index');
     }
@@ -1335,5 +1363,5 @@ class _LocalFlowReadingSession implements FlowReadingSession {
   }
 
   @override
-  Future<void> close() async {}
+  Future<void> close() async => _closed = true;
 }
