@@ -25,12 +25,29 @@ class $LauncherIconGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/default_audiobook_cover.jpg
+  AssetGenImage get defaultAudiobookCover =>
+      const AssetGenImage('assets/images/default_audiobook_cover.jpg');
+
+  /// File path: assets/images/default_audiobook_cover_ink.jpg
+  AssetGenImage get defaultAudiobookCoverInk =>
+      const AssetGenImage('assets/images/default_audiobook_cover_ink.jpg');
+
   /// File path: assets/images/default_book_cover.png
   AssetGenImage get defaultBookCover =>
       const AssetGenImage('assets/images/default_book_cover.png');
 
+  /// File path: assets/images/default_book_cover_color.jpg
+  AssetGenImage get defaultBookCoverColor =>
+      const AssetGenImage('assets/images/default_book_cover_color.jpg');
+
   /// List of all assets
-  List<AssetGenImage> get values => [defaultBookCover];
+  List<AssetGenImage> get values => [
+    defaultAudiobookCover,
+    defaultAudiobookCoverInk,
+    defaultBookCover,
+    defaultBookCoverColor,
+  ];
 }
 
 abstract final class Assets {
