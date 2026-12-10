@@ -2421,4 +2421,82 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get annotationUnlocatableDescription => '内容或位置已变化，原批注已保留。';
+
+  @override
+  String get versionReaderSuspended => '此书版本已切换，请关闭并重新打开阅读器。';
+
+  @override
+  String get publicationVersions => '版本与更新';
+
+  @override
+  String get versionAdd => '添加新版本';
+
+  @override
+  String get versionStoragePolicy =>
+      '更新期间暂留旧原件，用于批注迁移和失败恢复。检查批注后可完成更新并清理；长期保留旧版是可选项。原始引文和迁移记录始终保留。';
+
+  @override
+  String get versionFinishUpdate => '完成更新并清理旧原件';
+
+  @override
+  String get versionHistoryEmpty => '尚无版本历史。添加新版本时会先保存当前可取得的原件。';
+
+  @override
+  String versionNumber(int number) {
+    return '版本 $number';
+  }
+
+  @override
+  String get versionCurrent => '当前阅读版本';
+
+  @override
+  String get versionOriginalMissing => '原件未保留';
+
+  @override
+  String get versionKeepOriginal => '长期保留此原件';
+
+  @override
+  String get versionUseOriginal => '切换到此版本';
+
+  @override
+  String get versionSwitchMessage => '切换前会保存阅读位置并停止本书朗读。各版本进度独立，旧阅读器需要重新打开。';
+
+  @override
+  String get versionClearOriginals => '清理旧原件';
+
+  @override
+  String versionCleanupMessage(int count, String size) {
+    return '将清理 $count 份原件，释放约 $size。请先检查新版批注。原批注、引文和迁移记录会保留，但无法再回看这些版本的全文，也无法完整撤销版本更新。此操作无法撤销。';
+  }
+
+  @override
+  String get versionOperationFailed => '操作未完成。请关闭本书阅读器、检查原件后重新打开此页面。';
+
+  @override
+  String get annotationMigrationChoose => '新建或迁移批注';
+
+  @override
+  String get annotationCreateNew => '新建批注';
+
+  @override
+  String get annotationMigrationPreview => '确认批注的新位置';
+
+  @override
+  String get annotationMigrationExplanation =>
+      '这是你选定的新位置。原批注和引文不会被覆盖；确认后使用此目标定位，可在批注菜单撤销。';
+
+  @override
+  String get annotationOriginalQuote => '原始引文';
+
+  @override
+  String get annotationTargetQuote => '目标引文';
+
+  @override
+  String get annotationConfirmMigration => '确认新位置';
+
+  @override
+  String get annotationMigrationConfirmed => '已确认新位置，原始引文已保留';
+
+  @override
+  String get annotationUndoMigration => '撤销此迁移';
 }

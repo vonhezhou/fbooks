@@ -1,3 +1,6 @@
+import 'package:drift/native.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
+
 import '../../../support/memory_reading_annotations.dart';
 import '../../../support/memory_reading_statistics.dart';
 
@@ -572,6 +575,11 @@ Widget _app(
   MemoryReadingAnnotations? annotations,
 }) => ProviderScope(
   overrides: [
+    localDatabaseProvider.overrideWith((ref) {
+      final database = LocalDatabase.forTesting(NativeDatabase.memory());
+      ref.onDispose(() => unawaited(database.close()));
+      return database;
+    }),
     pdfReadingSourceFactoryProvider.overrideWithValue(
       (file) async => _InputSource(file.path),
     ),

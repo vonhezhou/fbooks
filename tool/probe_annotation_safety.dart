@@ -47,6 +47,8 @@ const _changed =
     'The reader keeps the quote and note when content changes.';
 const _codec = JsonAnnotationAnchorProofCodec();
 
+Uint8List annotationSafetyPdf(String text) => _pdf(text);
+
 void _check(bool condition, String message) {
   if (!condition) throw StateError(message);
 }

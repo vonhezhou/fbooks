@@ -1,3 +1,8 @@
+import 'package:fbooks/application/library/publication_versions.dart';
+import 'package:fbooks/data/persistence/drift_publication_version_repository.dart';
+import 'package:fbooks/data/storage/publication_version_files.dart';
+import 'package:fbooks/data/reader/publication_version_structure.dart';
+import 'package:fbooks/domain/publication/publication_version.dart';
 import 'package:fbooks/application/audio/audio_book_batch_importer.dart';
 import 'package:fbooks/domain/audio/audio_organization_repository.dart';
 import 'package:fbooks/data/audio/drift_audio_organization_repository.dart';
@@ -592,6 +597,49 @@ final readingProgressRepositoryProvider = Provider<ReadingProgressRepository>(
   (ref) => DriftReadingProgressRepository(ref.watch(localDatabaseProvider)),
 );
 
+final publicationVersionRepositoryProvider =
+    Provider<PublicationVersionRepository>(
+      (ref) =>
+          DriftPublicationVersionRepository(ref.watch(localDatabaseProvider)),
+    );
+final publicationVersionSessionsProvider = Provider<PublicationVersionSessions>(
+  (ref) => PublicationVersionSessions(
+    beforeSuspend: (id) async {
+      final speech = ref.read(speechPlaybackProvider).asData?.value;
+      if (speech?.checkpoint.queue.any((item) => item.publicationId == id) ==
+          true) {
+        final controller = ref.read(speechControllerProvider);
+        await controller.stop();
+        if (controller.state.error != null) {
+          throw StateError('Unable to save speech before version switch');
+        }
+      }
+      final overlay = ref.read(mediaOverlayPlaybackProvider).asData?.value;
+      if (overlay?.publicationId == id) {
+        final controller = ref.read(mediaOverlayControllerProvider);
+        await controller.stop();
+        if (controller.state.error != null) {
+          throw StateError('Unable to stop narration before version switch');
+        }
+      }
+    },
+  ),
+);
+final publicationVersionsProvider = Provider<PublicationVersions>(
+  (ref) => PublicationVersions(
+    repository: ref.watch(publicationVersionRepositoryProvider),
+    publications: ref.watch(publicationRepositoryProvider),
+    files: LocalPublicationVersionFiles(
+      inspector: ref.watch(publicationFormatInspectorProvider),
+    ),
+    sessions: ref.watch(publicationVersionSessionsProvider),
+    readStructure: PublicationVersionStructure(
+      ref.watch(flowReadingSessionFactoryProvider),
+    ).read,
+    discardDuplicateManagedFile: ref.watch(managedAssetStoreProvider).delete,
+  ),
+);
+
 final comicReadingPreferencesRepositoryProvider =
     Provider<ComicReadingPreferencesRepository>(
       (ref) => SharedPreferencesComicReadingPreferencesRepository(),
@@ -731,6 +779,8 @@ final libraryPublicationRemoverProvider = Provider<LibraryPublicationRemover>(
     ref.watch(publicationRepositoryProvider),
     ref.watch(managedAssetStoreProvider),
     ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+    versions: ref.watch(publicationVersionRepositoryProvider),
+    versionSessions: ref.watch(publicationVersionSessionsProvider),
   ),
 );
 
@@ -796,6 +846,7 @@ final localPublicationRepairerProvider = Provider<LocalPublicationRepairer>(
   (ref) => LocalPublicationRepairer(
     ref.watch(publicationRepositoryProvider),
     ref.watch(managedAssetStoreProvider),
+    versions: ref.watch(publicationVersionsProvider),
     sharedIdentity: const FileSharedPublicationIdentity(),
     comicArchiveFileNameEncodingRepository: ref.watch(
       comicArchiveFileNameEncodingRepositoryProvider,
@@ -1064,8 +1115,42 @@ final flowAnnotationResolverProvider = Provider.autoDispose
       (ref, session) => AnnotationResolver(
         reader: FlowAnnotationEvidenceReader(session),
         codec: ref.watch(annotationAnchorProofCodecProvider),
+        bindingLookup: ref.watch(annotationVersionBindingLookupProvider),
       ),
     );
+
+final annotationVersionBindingLookupProvider =
+    Provider<
+      Future<({ReadingAnnotation annotation, String bindingId})?> Function(
+        ReadingAnnotation,
+        AnnotationSourceIdentity,
+      )
+    >((ref) {
+      return (original, source) async {
+        if (source.scope != 'original-file') return null;
+        final repository = ref.read(publicationVersionRepositoryProvider);
+        final versions = await repository.list(original.publicationId);
+        if (versions.isEmpty) return null;
+        final matching = versions
+            .where((v) => v.sha256 == source.sha256)
+            .firstOrNull;
+        if (matching == null) return null;
+        final binding =
+            activeAnnotationBindings(
+                  await repository.bindings(original.publicationId),
+                )
+                .where(
+                  (b) =>
+                      b.annotationId == original.id &&
+                      b.versionId == matching.id &&
+                      bindingPreservesOriginal(b, original),
+                )
+                .firstOrNull;
+        return binding == null
+            ? null
+            : (annotation: binding.project(original), bindingId: binding.id);
+      };
+    });
 
 final flowAnnotationResolutionsProvider = FutureProvider.autoDispose
     .family<Map<String, AnnotationResolution>, FlowReadingSession>((

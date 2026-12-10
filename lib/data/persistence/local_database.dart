@@ -113,6 +113,90 @@ class StoredAudioTracks extends Table {
   ];
 }
 
+class StoredPublicationVersions extends Table {
+  TextColumn get id => text()();
+  TextColumn get publicationId =>
+      text().customConstraint('NOT NULL REFERENCES stored_publications(id)')();
+  TextColumn get format => text()();
+  TextColumn get sourceSha256 => text()();
+  TextColumn get location => text().nullable()();
+  TextColumn get fileName => text()();
+  IntColumn get byteLength => integer()();
+  IntColumn get sequence => integer().withDefault(const Constant(0))();
+  TextColumn get sourceLocation => text().nullable()();
+  TextColumn get structureJson => text().withDefault(const Constant('{}'))();
+  BoolColumn get retained => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {publicationId, sourceSha256},
+  ];
+}
+
+class StoredPublicationVersionHeads extends Table {
+  TextColumn get publicationId =>
+      text().customConstraint('NOT NULL REFERENCES stored_publications(id)')();
+  TextColumn get versionId => text().customConstraint(
+    'NOT NULL REFERENCES stored_publication_versions(id)',
+  )();
+  IntColumn get generation => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {publicationId};
+}
+
+class StoredVersionProgresses extends Table {
+  TextColumn get publicationId =>
+      text().customConstraint('NOT NULL REFERENCES stored_publications(id)')();
+  TextColumn get versionId => text().customConstraint(
+    'NOT NULL REFERENCES stored_publication_versions(id)',
+  )();
+  TextColumn get locatorType => text()();
+  TextColumn get locatorValue => text()();
+  RealColumn get progression => real().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {publicationId, versionId};
+}
+
+class StoredAnnotationVersionBindings extends Table {
+  TextColumn get id => text()();
+  TextColumn get publicationId =>
+      text().customConstraint('NOT NULL REFERENCES stored_publications(id)')();
+  TextColumn get annotationId => text()();
+  TextColumn get versionId => text().customConstraint(
+    'NOT NULL REFERENCES stored_publication_versions(id)',
+  )();
+  TextColumn get locatorType => text()();
+  TextColumn get locatorValue => text()();
+  TextColumn get quote => text()();
+  TextColumn get anchorProof => text()();
+  TextColumn get originalJson => text()();
+  TextColumn get previousId => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get revokedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class StoredPublicationVersionOperations extends Table {
+  TextColumn get id => text()();
+  TextColumn get publicationId =>
+      text().customConstraint('NOT NULL REFERENCES stored_publications(id)')();
+  TextColumn get kind => text()();
+  TextColumn get state => text()();
+  TextColumn get payloadJson => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 class StoredBookCollections extends Table {
   TextColumn get id => text()();
   TextColumn get name => text()();
@@ -180,6 +264,11 @@ class StoredReadingStatisticsStates extends Table {
     StoredReadingSessions,
     StoredReadingStatisticsStates,
     StoredAudioTracks,
+    StoredPublicationVersions,
+    StoredPublicationVersionHeads,
+    StoredVersionProgresses,
+    StoredAnnotationVersionBindings,
+    StoredPublicationVersionOperations,
   ],
 )
 class LocalDatabase extends _$LocalDatabase {
@@ -228,13 +317,13 @@ class LocalDatabase extends _$LocalDatabase {
   );
 
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 16;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 14 || to > 15) {
+      if (from < 1 || from > 15 || to > 16) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -311,6 +400,13 @@ class LocalDatabase extends _$LocalDatabase {
           storedReadingAnnotations,
           storedReadingAnnotations.anchorProof,
         );
+      }
+      if (from < 16 && to >= 16) {
+        await migrator.createTable(storedPublicationVersions);
+        await migrator.createTable(storedPublicationVersionHeads);
+        await migrator.createTable(storedVersionProgresses);
+        await migrator.createTable(storedAnnotationVersionBindings);
+        await migrator.createTable(storedPublicationVersionOperations);
       }
     },
     beforeOpen: (details) async {

@@ -8,6 +8,7 @@ import 'package:fbooks/data/reader/pdf_reading_source.dart';
 import 'package:fbooks/features/reader/presentation/pdf_annotations_layer.dart';
 import 'package:fbooks/features/reader/presentation/pdf_selection_edge_scroll.dart';
 import 'package:fbooks/features/reader/presentation/reader_annotations_panel.dart';
+import 'package:fbooks/features/reader/presentation/annotation_migration_dialog.dart';
 import 'package:uuid/uuid.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 
@@ -80,6 +81,8 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   var _controlsVisible = false;
   Future<List<PdfOutlineNode>>? _outline;
   late ReadingProgressRepository _progressRepository;
+  void Function()? _releaseVersionReader;
+  bool _versionSuspended = false;
   ReadingProgress? _unsavedProgress;
   ReadingProgress? _latestProgress;
   Future<void> _progressWrites = Future.value();
@@ -93,8 +96,17 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   int _inputGeneration = 0;
 
   void _openInput(File file) {
+    _pendingSave?.cancel();
+    unawaited(_flushProgress());
+    _latestProgress = null;
     final generation = ++_inputGeneration;
     _input = ref.read(pdfReadingSourceFactoryProvider)(file);
+    final input = _input!;
+    _progressRepository = scopeReadingProgress(
+      ref.read(readingProgressRepositoryProvider),
+      widget.publicationId,
+      () async => (await input).identity,
+    );
     unawaited(
       _input!
           .then<void>(
@@ -173,6 +185,17 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     WidgetsBinding.instance.addObserver(this);
     _viewer.addListener(_onTransformChanged);
     _progressRepository = ref.read(readingProgressRepositoryProvider);
+    _releaseVersionReader = ref
+        .read(publicationVersionSessionsProvider)
+        .register(widget.publicationId, () async {
+          if (!mounted || _versionSuspended) return;
+          _pendingSave?.cancel();
+          await _flushProgress();
+          if (_unsavedProgress != null) {
+            throw StateError('Unable to save PDF position');
+          }
+          if (mounted) setState(() => _versionSuspended = true);
+        });
     _publication = ref
         .read(publicationRepositoryProvider)
         .findById(widget.publicationId);
@@ -218,6 +241,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
 
   @override
   void dispose() {
+    _releaseVersionReader?.call();
     _releaseInput();
     _selectionScroll.end();
     WidgetsBinding.instance.removeObserver(this);
@@ -245,6 +269,11 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
 
   @override
   Widget build(BuildContext context) {
+    if (_versionSuspended) {
+      return Center(
+        child: Text(AppLocalizations.of(context).versionReaderSuspended),
+      );
+    }
     final progress = ref.watch(readingProgressProvider(widget.publicationId));
     final annotations =
         ref
@@ -602,6 +631,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
             final publicationId = inputPublicationId;
             setState(() {
               _annotationResolver = AnnotationResolver(
+                bindingLookup: ref.read(annotationVersionBindingLookupProvider),
                 reader: PdfAnnotationEvidenceReader(
                   publicationId: publicationId,
                   document: document,
@@ -929,6 +959,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     final now = DateTime.now();
     final resolver = _annotationResolver;
     final locator = pdfSelectionLocator(selections);
+    if (_versionSuspended) return;
     ({String quote, String anchorProof})? captured;
     if (resolver != null) {
       try {
@@ -963,6 +994,23 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       );
       return;
     }
+    if (resolver != null) {
+      params.dismissContextMenu();
+      if (await offerAnnotationMigration(
+        context,
+        ref,
+        publicationId: publicationId,
+        target: locator,
+        resolver: resolver,
+        isCurrent: () =>
+            mounted &&
+            !_versionSuspended &&
+            identical(_annotationResolver, resolver),
+      )) {
+        return;
+      }
+    }
+    if (!mounted || _versionSuspended) return;
     final annotation = ReadingAnnotation(
       id: const Uuid().v4(),
       publicationId: publicationId,
@@ -1310,6 +1358,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   }
 
   void _savePage(int? pageNumber) {
+    if (_versionSuspended) return;
     if (pageNumber == null) return;
     _reportStatisticsPage(pageNumber);
     if (mounted) setState(() => _page = pageNumber);
@@ -1332,8 +1381,9 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     final progress = _unsavedProgress;
     _unsavedProgress = null;
     if (progress == null) return _progressWrites;
+    final repository = _progressRepository;
     _progressWrites = _progressWrites
-        .then((_) => _progressRepository.save(progress))
+        .then((_) => repository.save(progress))
         .catchError((Object error, StackTrace stack) {
           if (identical(_latestProgress, progress)) {
             _unsavedProgress ??= progress;

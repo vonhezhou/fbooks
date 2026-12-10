@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:drift/drift.dart' show Value;
+import 'package:drift/drift.dart' show Value, Variable;
 import 'package:fbooks/application/backup/library_backup.dart';
 import 'package:fbooks/data/backup/backup_archive.dart';
 import 'package:fbooks/data/backup/backup_preferences.dart';
@@ -103,6 +103,9 @@ class LocalLibraryBackup implements LibraryBackup {
             include: includeBooks || kind == PublicationAssetKind.coverImage,
           );
         }
+      }
+      for (final version in snapshot['stored_publication_versions']!) {
+        await collect(version['location'] as String?, include: includeBooks);
       }
       for (final table in ['stored_publications', 'stored_book_collections']) {
         for (final row in snapshot[table]!) {
@@ -239,7 +242,11 @@ class LocalLibraryBackup implements LibraryBackup {
     Directory directory,
   ) async {
     final manifest = prepared.manifest;
-    Future<void> copy(String owner, String? original) async {
+    Future<void> copy(
+      String owner,
+      String? original, {
+      String? versionId,
+    }) async {
       if (original == null ||
           Uri.tryParse(original)?.scheme != 'file' ||
           prepared.locations.containsKey((owner, original))) {
@@ -248,12 +255,19 @@ class LocalLibraryBackup implements LibraryBackup {
       final digest = (manifest['uris'] as Map)[original];
       if (digest is! String) return;
       final target = File(
-        path.join(
-          directory.path,
-          'library',
-          const Uuid().v4(),
-          backupFileName(path.basename(Uri.parse(original).path)),
-        ),
+        versionId == null
+            ? path.join(
+                directory.path,
+                'library',
+                const Uuid().v4(),
+                backupFileName(path.basename(Uri.parse(original).path)),
+              )
+            : path.join(
+                directory.path,
+                'versions',
+                versionId,
+                'source${path.extension(Uri.parse(original).path)}',
+              ),
       );
       await target.parent.create(recursive: true);
       await _payload(directory, manifest, digest).copy(target.path);
@@ -262,6 +276,26 @@ class LocalLibraryBackup implements LibraryBackup {
     }
 
     final tables = manifest['tables'] as Map;
+    for (final row in tables['stored_publication_versions'] as List) {
+      final id = row['id'] as String;
+      if (!RegExp(r'^[A-Za-z0-9-]{1,80}$').hasMatch(id)) {
+        throw const FormatException('Invalid version ID');
+      }
+      await copy(
+        'book:${row['publicationId']}',
+        row['location'] as String?,
+        versionId: id,
+      );
+      final digest = (manifest['uris'] as Map)[row['location']];
+      if (digest != null &&
+          (digest != row['sourceSha256'] ||
+              (manifest['files'] as Map)[digest]['size'] !=
+                  row['byteLength'])) {
+        throw const FormatException(
+          'Backup version original does not match its recorded identity',
+        );
+      }
+    }
     for (final row in tables['stored_publication_assets'] as List) {
       final kind = PublicationAssetKind.values.byName(row['kind'] as String);
       if (kind.isReadableLocalFile || kind.isManagedByFbooks) {
@@ -369,6 +403,34 @@ class LocalLibraryBackup implements LibraryBackup {
         for (final definition in definitions.skip(2)) {
           for (final row in input[definition.name]!) {
             final data = Map<String, dynamic>.from(row);
+            if (publicationVersionBackupTables.contains(definition.name)) {
+              if (!newBooks.contains(row['publicationId'])) continue;
+              if (definition.keys.length == 1 &&
+                  definition.keys.single == 'id') {
+                final local = await database
+                    .customSelect(
+                      'SELECT id FROM ${definition.name} WHERE id = ?',
+                      variables: [Variable(row['id'] as String)],
+                    )
+                    .getSingleOrNull();
+                if (local != null) {
+                  throw const FormatException(
+                    'Backup version identity conflict',
+                  );
+                }
+              }
+              if (definition.name == 'stored_publication_versions') {
+                data['location'] =
+                    prepared.locations[(
+                      'book:${row['publicationId']}',
+                      row['location'],
+                    )];
+              }
+              // 恢复历史操作不重放原设备上未完成的文件删除或发布。
+              if (definition.name == 'stored_publication_version_operations') {
+                data['state'] = 'archived';
+              }
+            }
             if (definition.name == 'stored_audio_tracks' &&
                 !newBooks.contains(row['publicationId'])) {
               continue;
@@ -515,6 +577,10 @@ class LocalLibraryBackup implements LibraryBackup {
         .map((row) => row.id)
         .toSet();
     final references = <String>[];
+    for (final row
+        in await database.select(database.storedPublicationVersions).get()) {
+      if (row.location != null) references.add(row.location!);
+    }
     for (final row
         in await database.select(database.storedPublicationAssets).get()) {
       if (PublicationAssetKind.values.byName(row.kind).isReadableLocalFile ||

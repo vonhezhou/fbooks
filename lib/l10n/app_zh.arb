@@ -1025,5 +1025,46 @@
   "annotationPending": "待确认",
   "annotationUnlocatable": "无法定位",
   "annotationPendingDescription": "尚未确认当前内容与原批注一致，原批注已保留。",
-  "annotationUnlocatableDescription": "内容或位置已变化，原批注已保留。"
+  "annotationUnlocatableDescription": "内容或位置已变化，原批注已保留。",
+  "versionReaderSuspended": "此书版本已切换，请关闭并重新打开阅读器。",
+  "publicationVersions": "版本与更新",
+  "versionAdd": "添加新版本",
+  "versionStoragePolicy": "更新期间暂留旧原件，用于批注迁移和失败恢复。检查批注后可完成更新并清理；长期保留旧版是可选项。原始引文和迁移记录始终保留。",
+  "versionFinishUpdate": "完成更新并清理旧原件",
+  "versionHistoryEmpty": "尚无版本历史。添加新版本时会先保存当前可取得的原件。",
+  "versionNumber": "版本 {number}",
+  "versionCurrent": "当前阅读版本",
+  "versionOriginalMissing": "原件未保留",
+  "versionKeepOriginal": "长期保留此原件",
+  "versionUseOriginal": "切换到此版本",
+  "versionSwitchMessage": "切换前会保存阅读位置并停止本书朗读。各版本进度独立，旧阅读器需要重新打开。",
+  "versionClearOriginals": "清理旧原件",
+  "versionCleanupMessage": "将清理 {count} 份原件，释放约 {size}。请先检查新版批注。原批注、引文和迁移记录会保留，但无法再回看这些版本的全文，也无法完整撤销版本更新。此操作无法撤销。",
+  "versionOperationFailed": "操作未完成。请关闭本书阅读器、检查原件后重新打开此页面。",
+  "annotationMigrationChoose": "新建或迁移批注",
+  "annotationCreateNew": "新建批注",
+  "annotationMigrationPreview": "确认批注的新位置",
+  "annotationMigrationExplanation": "这是你选定的新位置。原批注和引文不会被覆盖；确认后使用此目标定位，可在批注菜单撤销。",
+  "annotationOriginalQuote": "原始引文",
+  "annotationTargetQuote": "目标引文",
+  "annotationConfirmMigration": "确认新位置",
+  "annotationMigrationConfirmed": "已确认新位置，原始引文已保留",
+  "annotationUndoMigration": "撤销此迁移",
+  "@versionNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@versionCleanupMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -118,6 +118,19 @@ String _markdown(
 }
 
 Map<String, Object?> _resolution(AnnotationResolution? resolution) => {
+  if (resolution?.bindingId != null)
+    'migration': {
+      'bindingId': resolution!.bindingId,
+      'targetQuote': resolution.targetQuote,
+      'targetProof': resolution.targetProof,
+      if (resolution.targetLocator != null)
+        'targetLocator': {
+          'type': ReadingLocatorCodec.encode(resolution.targetLocator!).type,
+          'value': jsonDecode(
+            ReadingLocatorCodec.encode(resolution.targetLocator!).value,
+          ),
+        },
+    },
   'state':
       (resolution?.state ?? AnnotationResolutionState.pendingConfirmation).name,
   'reason':

@@ -4,21 +4,17 @@
 优先级及依赖见 [roadmap](../docs/roadmap.md)。原有待讨论、待环境和延期条件继续有效，
 新增规划不等同于自动启动实现。完成记录见[历史归档](reader-feature-backlog-archive-20261209.md)。
 
-已完成的 PERF-01／02 与 ANN-01 分别归档于[性能验收](../docs/validation/reader-performance-final-v8-20261210.json)
-和[批注安全验收](../docs/validation/annotation-resolution-20261210.json)，下列仅保留未完成任务。
+已完成的 PERF-01／02、ANN-01 和 ANN-02 分别归档于[性能验收](../docs/validation/reader-performance-final-v8-20261210.json)
+、[批注安全验收](../docs/validation/annotation-resolution-20261210.json)和[版本与迁移验收](../docs/validation/publication-versions-20261210.json)，下列仅保留未完成任务。
 
 ## P2：内容更新与数据安全
 
 ### 书籍版本管理与批注安全迁移
 
-ANN-01 的[统一解析与可空证明](../docs/annotation-resolution.md)已完成。接下来先评审 ANN-02 的数据模型与迁移，再依次推进 ANN-02 → ANN-03；ANN-04 为互通扩展，ANN-05 贯穿各阶段。目标是内容更新后，
+ANN-01 的[统一解析与可空证明](../docs/annotation-resolution.md)已完成。ANN-02 的[版本保护与手动安全迁移](../docs/publication-versions.md)已完成，下一步推进 ANN-03；ANN-04 为互通扩展，ANN-05 贯穿各阶段。目标是内容更新后，
 未受修改影响的批注继续可用，修改和歧义不会静默误挂；现有同版本定位和转换兼容
 校验不等同于跨书籍版本迁移。
 
-- [ ] **ANN-02：保留书籍版本与原始锚点**。保留旧版可读原件、全部批注、引文、
-  章节身份、强摘要、原始锚点和定位协议版本；新位置与迁移依据另存，不覆盖原记录。
-  用户主动清理前可回旧版查看全部批注，缓存回收不能删除仍被引用的原件。提供
-  迁移预览、确认和撤销，取消、失败、并发及中断保持事务一致性和原记录完整。
 - [ ] **ANN-03：内容差异映射与批量迁移**。先确定章节对应，再比较段落顺序和文本
   变化，结合上下文与来源身份处理前文增删、章节改名及重排；每章共享差异结果，
   不为每条批注重复扫描整书。明确对应的未修改范围自动恢复；修改、删除及无法

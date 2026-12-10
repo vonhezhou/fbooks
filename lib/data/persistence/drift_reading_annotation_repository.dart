@@ -3,6 +3,8 @@ import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/data/persistence/annotation_anchor_proof_codec.dart';
+import 'package:fbooks/domain/publication/publication_version.dart';
 
 class DriftReadingAnnotationRepository implements ReadingAnnotationRepository {
   DriftReadingAnnotationRepository(this._database);
@@ -44,6 +46,27 @@ class DriftReadingAnnotationRepository implements ReadingAnnotationRepository {
       final existing = await (_database.select(
         _database.storedReadingAnnotations,
       )..where((row) => row.id.equals(annotation.id))).getSingleOrNull();
+      if (existing == null && annotation.anchorProof != null) {
+        final proof = const JsonAnnotationAnchorProofCodec().decode(
+          annotation.anchorProof!,
+        );
+        final head =
+            await (_database.select(_database.storedPublicationVersionHeads)
+                  ..where(
+                    (h) => h.publicationId.equals(annotation.publicationId),
+                  ))
+                .getSingleOrNull();
+        if (head != null && proof != null) {
+          final version = await (_database.select(
+            _database.storedPublicationVersions,
+          )..where((v) => v.id.equals(head.versionId))).getSingle();
+          if (proof.publicationId != annotation.publicationId ||
+              proof.source.scope != 'original-file' ||
+              proof.source.sha256 != version.sourceSha256) {
+            throw const PublicationVersionConflict();
+          }
+        }
+      }
       final existingLocator = existing == null
           ? null
           : ReadingLocatorCodec.encode(

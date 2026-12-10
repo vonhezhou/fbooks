@@ -18,6 +18,18 @@ class DriftPublicationRepository implements PublicationRepository {
   @override
   Future<void> delete(PublicationId id) async {
     await _database.transaction(() async {
+      for (final table in [
+        'stored_annotation_version_bindings',
+        'stored_version_progresses',
+        'stored_publication_version_heads',
+        'stored_publication_versions',
+        'stored_publication_version_operations',
+      ]) {
+        await _database.customStatement(
+          'DELETE FROM $table WHERE publication_id = ?',
+          [id],
+        );
+      }
       await (_database.delete(
         _database.storedAudioTracks,
       )..where((row) => row.publicationId.equals(id))).go();
@@ -143,6 +155,25 @@ class DriftPublicationRepository implements PublicationRepository {
             mediaType: row.mediaType,
           ),
       };
+      // 元数据编辑可能携带旧资产快照，版本原件只允许由版本事务切换。
+      final head =
+          await (_database.select(_database.storedPublicationVersionHeads)
+                ..where((h) => h.publicationId.equals(publication.id)))
+              .getSingleOrNull();
+      if (head != null) {
+        final version = await (_database.select(
+          _database.storedPublicationVersions,
+        )..where((v) => v.id.equals(head.versionId))).getSingle();
+        assets.removeWhere((_, a) => a.kind.isReadableLocalFile);
+        if (version.location != null) {
+          assets['version-${version.id}'] = PublicationAsset(
+            id: 'version-${version.id}',
+            publicationId: publication.id,
+            kind: PublicationAssetKind.managedFile,
+            location: Uri.parse(version.location!),
+          );
+        }
+      }
       await (_database.delete(
         _database.storedPublicationAssets,
       )..where((asset) => asset.publicationId.equals(publication.id))).go();

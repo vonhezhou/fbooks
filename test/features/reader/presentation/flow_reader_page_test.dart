@@ -1,3 +1,5 @@
+import 'package:drift/native.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/application/reader/annotation_resolver.dart';
@@ -3486,6 +3488,11 @@ Widget _readerApp(
   MediaOverlayController? overlayController,
 }) => ProviderScope(
   overrides: [
+    localDatabaseProvider.overrideWith((ref) {
+      final database = LocalDatabase.forTesting(NativeDatabase.memory());
+      ref.onDispose(() => unawaited(database.close()));
+      return database;
+    }),
     if (overlayController != null)
       mediaOverlayControllerProvider.overrideWithValue(overlayController)
     else

@@ -30,6 +30,7 @@ import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 import 'dart:async';
 
 import 'package:fbooks/features/reader/presentation/reader_image.dart';
+import 'package:fbooks/features/reader/presentation/annotation_migration_dialog.dart';
 
 import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
@@ -282,6 +283,8 @@ class _FlowChapterPager extends ConsumerStatefulWidget {
 class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     with WidgetsBindingObserver, ReaderPairNavigationState<_FlowChapterPager> {
   late final ReadingProgressRepository _progressRepository;
+  void Function()? _releaseVersionReader;
+  bool _versionSuspended = false;
   late final ReaderSearchController _search;
   bool _hasRestoredPosition = false;
   var _currentChapter = 0;
@@ -498,7 +501,24 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _progressRepository = ref.read(readingProgressRepositoryProvider);
+    _progressRepository = scopeReadingProgress(
+      ref.read(readingProgressRepositoryProvider),
+      widget.publicationId,
+      () async => widget.session is FlowAnnotationEvidenceReadingSession
+          ? (widget.session as FlowAnnotationEvidenceReadingSession)
+                .annotationSourceIdentity
+          : null,
+    );
+    _releaseVersionReader = ref
+        .read(publicationVersionSessionsProvider)
+        .register(widget.publicationId, () async {
+          if (!mounted || _versionSuspended) return;
+          await _flushPosition();
+          if (_pendingPosition != null) {
+            throw StateError('Unable to save reading position');
+          }
+          if (mounted) setState(() => _versionSuspended = true);
+        });
     _search = ReaderSearchController(
       source: FlowBookSearchSource(widget.session),
       search: ref.read(bookTextSearchProvider),
@@ -525,6 +545,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   @override
   void dispose() {
+    _releaseVersionReader?.call();
     WidgetsBinding.instance.removeObserver(this);
     _search.dispose();
     unawaited(_flushPosition());
@@ -545,6 +566,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   @override
   Widget build(BuildContext context) {
+    if (_versionSuspended) {
+      return Center(
+        child: Text(AppLocalizations.of(context).versionReaderSuspended),
+      );
+    }
     _configurePageIndex(context);
     final progress = ref.watch(readingProgressProvider(widget.publicationId));
     // 刷新期间可能携带上一次的值，等待本轮读取完成后再锁定恢复位置。
@@ -1222,6 +1248,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     String quote,
     bool withNote,
   ) async {
+    if (_versionSuspended) return;
     final session = widget.session;
     ({String quote, String anchorProof})? captured;
     try {
@@ -1230,7 +1257,10 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           .capture(
             publicationId: widget.publicationId,
             locator: locator,
-            isCancelled: () => !mounted || !identical(widget.session, session),
+            isCancelled: () =>
+                !mounted ||
+                _versionSuspended ||
+                !identical(widget.session, session),
           );
     } on AnnotationResolutionCancelled {
       return;
@@ -1239,7 +1269,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     } on StateError {
       // 已关闭的外部句柄不能提供证据。
     }
-    if (!mounted || !identical(widget.session, session)) return;
+    if (!mounted || _versionSuspended || !identical(widget.session, session)) {
+      return;
+    }
     if (captured != null &&
         FlowTextIndex.normalize(captured.quote) !=
             FlowTextIndex.normalize(quote)) {
@@ -1252,6 +1284,18 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       );
       return;
     }
+    if (await offerAnnotationMigration(
+      context,
+      ref,
+      publicationId: widget.publicationId,
+      target: locator,
+      resolver: ref.read(flowAnnotationResolverProvider(session)),
+      isCurrent: () =>
+          mounted && !_versionSuspended && identical(widget.session, session),
+    )) {
+      return;
+    }
+    if (!mounted || _versionSuspended) return;
     final now = DateTime.now();
     final annotation = ReadingAnnotation(
       id: const Uuid().v4(),
@@ -1413,6 +1457,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   }
 
   void _queuePositionPersist(TextOffsetLocator position) {
+    if (_versionSuspended) return;
     _pendingProgressWrite?.cancel();
     _pendingPosition = position;
     final range = position.textRange;

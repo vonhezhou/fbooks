@@ -14,6 +14,8 @@ import 'package:fbooks/application/library/library_publication_remover.dart';
 import 'package:fbooks/application/reader/publication_content_info.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_version.dart';
+import 'package:fbooks/features/library/presentation/publication_versions_page.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:fbooks/features/library/presentation/publication_cover.dart';
@@ -76,6 +78,26 @@ class _PublicationDetailsPageState
       appBar: fbooksAppBar(
         title: Text(AppLocalizations.of(context).publicationDetails),
         actions: [
+          if (supportsPublicationVersions(publication.format))
+            IconButton(
+              key: const Key('publication-version-history'),
+              tooltip: AppLocalizations.of(context).publicationVersions,
+              icon: const Icon(Icons.history),
+              onPressed: () async {
+                await Navigator.of(context).push<void>(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        PublicationVersionsPage(publication: publication),
+                  ),
+                );
+                final latest = await ref
+                    .read(publicationRepositoryProvider)
+                    .findById(publication.id);
+                if (mounted && latest != null) {
+                  setState(() => publication = latest);
+                }
+              },
+            ),
           PublicationFileMenu(publication: publication),
           IconButton(
             key: const Key('publication-edit-metadata'),

@@ -4615,6 +4615,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The content or position has changed. The original annotation is retained.'**
   String get annotationUnlocatableDescription;
+
+  /// No description provided for @versionReaderSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'This book version has changed. Close and reopen the reader.'**
+  String get versionReaderSuspended;
+
+  /// No description provided for @publicationVersions.
+  ///
+  /// In en, this message translates to:
+  /// **'Versions and updates'**
+  String get publicationVersions;
+
+  /// No description provided for @versionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new version'**
+  String get versionAdd;
+
+  /// No description provided for @versionStoragePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Old originals are kept during an update for annotation migration and recovery. After reviewing annotations, finish the update to clear them. Keeping old originals long term is optional. Original quotes and migration history are retained.'**
+  String get versionStoragePolicy;
+
+  /// No description provided for @versionFinishUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish update and clear old originals'**
+  String get versionFinishUpdate;
+
+  /// No description provided for @versionHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No version history yet. Adding a version first saves the current available original.'**
+  String get versionHistoryEmpty;
+
+  /// No description provided for @versionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {number}'**
+  String versionNumber(int number);
+
+  /// No description provided for @versionCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current reading version'**
+  String get versionCurrent;
+
+  /// No description provided for @versionOriginalMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Original not retained'**
+  String get versionOriginalMissing;
+
+  /// No description provided for @versionKeepOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this original long term'**
+  String get versionKeepOriginal;
+
+  /// No description provided for @versionUseOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to this version'**
+  String get versionUseOriginal;
+
+  /// No description provided for @versionSwitchMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The reading position will be saved and read-aloud stopped before switching. Each version has its own progress. Reopen existing readers afterward.'**
+  String get versionSwitchMessage;
+
+  /// No description provided for @versionClearOriginals.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear old originals'**
+  String get versionClearOriginals;
+
+  /// No description provided for @versionCleanupMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {count} originals to free about {size}. Review annotations in the new version first. Original annotations, quotes and migration history remain, but the full text of these versions and a complete update rollback will no longer be available. This cannot be undone.'**
+  String versionCleanupMessage(int count, String size);
+
+  /// No description provided for @versionOperationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The operation did not complete. Close readers for this book, check the original, and reopen this page.'**
+  String get versionOperationFailed;
+
+  /// No description provided for @annotationMigrationChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Create or migrate an annotation'**
+  String get annotationMigrationChoose;
+
+  /// No description provided for @annotationCreateNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new annotation'**
+  String get annotationCreateNew;
+
+  /// No description provided for @annotationMigrationPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the new annotation position'**
+  String get annotationMigrationPreview;
+
+  /// No description provided for @annotationMigrationExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'You selected this new position. The original annotation and quote will be preserved. Confirm to use this target; undo is available in the annotation menu.'**
+  String get annotationMigrationExplanation;
+
+  /// No description provided for @annotationOriginalQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Original quote'**
+  String get annotationOriginalQuote;
+
+  /// No description provided for @annotationTargetQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Target quote'**
+  String get annotationTargetQuote;
+
+  /// No description provided for @annotationConfirmMigration.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new position'**
+  String get annotationConfirmMigration;
+
+  /// No description provided for @annotationMigrationConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'New position confirmed; original quote retained'**
+  String get annotationMigrationConfirmed;
+
+  /// No description provided for @annotationUndoMigration.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo this migration'**
+  String get annotationUndoMigration;
 }
 
 class _AppLocalizationsDelegate

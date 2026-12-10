@@ -2550,4 +2550,88 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get annotationUnlocatableDescription =>
       'The content or position has changed. The original annotation is retained.';
+
+  @override
+  String get versionReaderSuspended =>
+      'This book version has changed. Close and reopen the reader.';
+
+  @override
+  String get publicationVersions => 'Versions and updates';
+
+  @override
+  String get versionAdd => 'Add new version';
+
+  @override
+  String get versionStoragePolicy =>
+      'Old originals are kept during an update for annotation migration and recovery. After reviewing annotations, finish the update to clear them. Keeping old originals long term is optional. Original quotes and migration history are retained.';
+
+  @override
+  String get versionFinishUpdate => 'Finish update and clear old originals';
+
+  @override
+  String get versionHistoryEmpty =>
+      'No version history yet. Adding a version first saves the current available original.';
+
+  @override
+  String versionNumber(int number) {
+    return 'Version $number';
+  }
+
+  @override
+  String get versionCurrent => 'Current reading version';
+
+  @override
+  String get versionOriginalMissing => 'Original not retained';
+
+  @override
+  String get versionKeepOriginal => 'Keep this original long term';
+
+  @override
+  String get versionUseOriginal => 'Switch to this version';
+
+  @override
+  String get versionSwitchMessage =>
+      'The reading position will be saved and read-aloud stopped before switching. Each version has its own progress. Reopen existing readers afterward.';
+
+  @override
+  String get versionClearOriginals => 'Clear old originals';
+
+  @override
+  String versionCleanupMessage(int count, String size) {
+    return 'Clear $count originals to free about $size. Review annotations in the new version first. Original annotations, quotes and migration history remain, but the full text of these versions and a complete update rollback will no longer be available. This cannot be undone.';
+  }
+
+  @override
+  String get versionOperationFailed =>
+      'The operation did not complete. Close readers for this book, check the original, and reopen this page.';
+
+  @override
+  String get annotationMigrationChoose => 'Create or migrate an annotation';
+
+  @override
+  String get annotationCreateNew => 'Create new annotation';
+
+  @override
+  String get annotationMigrationPreview =>
+      'Confirm the new annotation position';
+
+  @override
+  String get annotationMigrationExplanation =>
+      'You selected this new position. The original annotation and quote will be preserved. Confirm to use this target; undo is available in the annotation menu.';
+
+  @override
+  String get annotationOriginalQuote => 'Original quote';
+
+  @override
+  String get annotationTargetQuote => 'Target quote';
+
+  @override
+  String get annotationConfirmMigration => 'Confirm new position';
+
+  @override
+  String get annotationMigrationConfirmed =>
+      'New position confirmed; original quote retained';
+
+  @override
+  String get annotationUndoMigration => 'Undo this migration';
 }

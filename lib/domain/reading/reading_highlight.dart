@@ -12,15 +12,17 @@ sealed class ReadingHighlight {
 }
 
 class ResolvedReadingHighlight extends ReadingHighlight {
-  ResolvedReadingHighlight(this.annotation, AnnotationResolution resolution) {
+  ResolvedReadingHighlight(this.annotation, AnnotationResolution resolution)
+    : _locator = resolution.targetLocator ?? annotation.locator {
     if (!resolution.isValid) {
       throw ArgumentError('Only resolved annotations may be highlighted');
     }
   }
   @override
   final ReadingAnnotation annotation;
+  final ReadingLocator _locator;
   @override
-  ReadingLocator get locator => annotation.locator;
+  ReadingLocator get locator => _locator;
   @override
   AnnotationColor get color => annotation.color;
 }

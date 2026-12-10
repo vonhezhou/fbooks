@@ -1,3 +1,5 @@
+import '../../support/drop_publication_version_tables.dart';
+
 import 'package:fbooks/application/managed_asset_store.dart';
 import 'package:fbooks/application/opds/opds_acquisition_importer.dart';
 import 'package:fbooks/application/opds/opds_catalog.dart';
@@ -211,6 +213,7 @@ void main() {
     await old.customStatement(
       'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
     );
+    await dropPublicationVersionTables(old);
     await old.customStatement('PRAGMA user_version=13');
     await old.customStatement(
       'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',

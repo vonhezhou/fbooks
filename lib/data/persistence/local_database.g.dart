@@ -5543,6 +5543,2665 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
   }
 }
 
+class $StoredPublicationVersionsTable extends StoredPublicationVersions
+    with TableInfo<$StoredPublicationVersionsTable, StoredPublicationVersion> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredPublicationVersionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES stored_publications(id)',
+  );
+  static const VerificationMeta _formatMeta = const VerificationMeta('format');
+  @override
+  late final GeneratedColumn<String> format = GeneratedColumn<String>(
+    'format',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceSha256Meta = const VerificationMeta(
+    'sourceSha256',
+  );
+  @override
+  late final GeneratedColumn<String> sourceSha256 = GeneratedColumn<String>(
+    'source_sha256',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _locationMeta = const VerificationMeta(
+    'location',
+  );
+  @override
+  late final GeneratedColumn<String> location = GeneratedColumn<String>(
+    'location',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fileNameMeta = const VerificationMeta(
+    'fileName',
+  );
+  @override
+  late final GeneratedColumn<String> fileName = GeneratedColumn<String>(
+    'file_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _byteLengthMeta = const VerificationMeta(
+    'byteLength',
+  );
+  @override
+  late final GeneratedColumn<int> byteLength = GeneratedColumn<int>(
+    'byte_length',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sequenceMeta = const VerificationMeta(
+    'sequence',
+  );
+  @override
+  late final GeneratedColumn<int> sequence = GeneratedColumn<int>(
+    'sequence',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _sourceLocationMeta = const VerificationMeta(
+    'sourceLocation',
+  );
+  @override
+  late final GeneratedColumn<String> sourceLocation = GeneratedColumn<String>(
+    'source_location',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _structureJsonMeta = const VerificationMeta(
+    'structureJson',
+  );
+  @override
+  late final GeneratedColumn<String> structureJson = GeneratedColumn<String>(
+    'structure_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _retainedMeta = const VerificationMeta(
+    'retained',
+  );
+  @override
+  late final GeneratedColumn<bool> retained = GeneratedColumn<bool>(
+    'retained',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("retained" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    publicationId,
+    format,
+    sourceSha256,
+    location,
+    fileName,
+    byteLength,
+    sequence,
+    sourceLocation,
+    structureJson,
+    retained,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_publication_versions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredPublicationVersion> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('format')) {
+      context.handle(
+        _formatMeta,
+        format.isAcceptableOrUnknown(data['format']!, _formatMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_formatMeta);
+    }
+    if (data.containsKey('source_sha256')) {
+      context.handle(
+        _sourceSha256Meta,
+        sourceSha256.isAcceptableOrUnknown(
+          data['source_sha256']!,
+          _sourceSha256Meta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceSha256Meta);
+    }
+    if (data.containsKey('location')) {
+      context.handle(
+        _locationMeta,
+        location.isAcceptableOrUnknown(data['location']!, _locationMeta),
+      );
+    }
+    if (data.containsKey('file_name')) {
+      context.handle(
+        _fileNameMeta,
+        fileName.isAcceptableOrUnknown(data['file_name']!, _fileNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileNameMeta);
+    }
+    if (data.containsKey('byte_length')) {
+      context.handle(
+        _byteLengthMeta,
+        byteLength.isAcceptableOrUnknown(data['byte_length']!, _byteLengthMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_byteLengthMeta);
+    }
+    if (data.containsKey('sequence')) {
+      context.handle(
+        _sequenceMeta,
+        sequence.isAcceptableOrUnknown(data['sequence']!, _sequenceMeta),
+      );
+    }
+    if (data.containsKey('source_location')) {
+      context.handle(
+        _sourceLocationMeta,
+        sourceLocation.isAcceptableOrUnknown(
+          data['source_location']!,
+          _sourceLocationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('structure_json')) {
+      context.handle(
+        _structureJsonMeta,
+        structureJson.isAcceptableOrUnknown(
+          data['structure_json']!,
+          _structureJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('retained')) {
+      context.handle(
+        _retainedMeta,
+        retained.isAcceptableOrUnknown(data['retained']!, _retainedMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {publicationId, sourceSha256},
+  ];
+  @override
+  StoredPublicationVersion map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredPublicationVersion(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      format: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}format'],
+      )!,
+      sourceSha256: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_sha256'],
+      )!,
+      location: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}location'],
+      ),
+      fileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_name'],
+      )!,
+      byteLength: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}byte_length'],
+      )!,
+      sequence: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sequence'],
+      )!,
+      sourceLocation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_location'],
+      ),
+      structureJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}structure_json'],
+      )!,
+      retained: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}retained'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredPublicationVersionsTable createAlias(String alias) {
+    return $StoredPublicationVersionsTable(attachedDatabase, alias);
+  }
+}
+
+class StoredPublicationVersion extends DataClass
+    implements Insertable<StoredPublicationVersion> {
+  final String id;
+  final String publicationId;
+  final String format;
+  final String sourceSha256;
+  final String? location;
+  final String fileName;
+  final int byteLength;
+  final int sequence;
+  final String? sourceLocation;
+  final String structureJson;
+  final bool retained;
+  final DateTime createdAt;
+  const StoredPublicationVersion({
+    required this.id,
+    required this.publicationId,
+    required this.format,
+    required this.sourceSha256,
+    this.location,
+    required this.fileName,
+    required this.byteLength,
+    required this.sequence,
+    this.sourceLocation,
+    required this.structureJson,
+    required this.retained,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['publication_id'] = Variable<String>(publicationId);
+    map['format'] = Variable<String>(format);
+    map['source_sha256'] = Variable<String>(sourceSha256);
+    if (!nullToAbsent || location != null) {
+      map['location'] = Variable<String>(location);
+    }
+    map['file_name'] = Variable<String>(fileName);
+    map['byte_length'] = Variable<int>(byteLength);
+    map['sequence'] = Variable<int>(sequence);
+    if (!nullToAbsent || sourceLocation != null) {
+      map['source_location'] = Variable<String>(sourceLocation);
+    }
+    map['structure_json'] = Variable<String>(structureJson);
+    map['retained'] = Variable<bool>(retained);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  StoredPublicationVersionsCompanion toCompanion(bool nullToAbsent) {
+    return StoredPublicationVersionsCompanion(
+      id: Value(id),
+      publicationId: Value(publicationId),
+      format: Value(format),
+      sourceSha256: Value(sourceSha256),
+      location: location == null && nullToAbsent
+          ? const Value.absent()
+          : Value(location),
+      fileName: Value(fileName),
+      byteLength: Value(byteLength),
+      sequence: Value(sequence),
+      sourceLocation: sourceLocation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceLocation),
+      structureJson: Value(structureJson),
+      retained: Value(retained),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory StoredPublicationVersion.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredPublicationVersion(
+      id: serializer.fromJson<String>(json['id']),
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      format: serializer.fromJson<String>(json['format']),
+      sourceSha256: serializer.fromJson<String>(json['sourceSha256']),
+      location: serializer.fromJson<String?>(json['location']),
+      fileName: serializer.fromJson<String>(json['fileName']),
+      byteLength: serializer.fromJson<int>(json['byteLength']),
+      sequence: serializer.fromJson<int>(json['sequence']),
+      sourceLocation: serializer.fromJson<String?>(json['sourceLocation']),
+      structureJson: serializer.fromJson<String>(json['structureJson']),
+      retained: serializer.fromJson<bool>(json['retained']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'publicationId': serializer.toJson<String>(publicationId),
+      'format': serializer.toJson<String>(format),
+      'sourceSha256': serializer.toJson<String>(sourceSha256),
+      'location': serializer.toJson<String?>(location),
+      'fileName': serializer.toJson<String>(fileName),
+      'byteLength': serializer.toJson<int>(byteLength),
+      'sequence': serializer.toJson<int>(sequence),
+      'sourceLocation': serializer.toJson<String?>(sourceLocation),
+      'structureJson': serializer.toJson<String>(structureJson),
+      'retained': serializer.toJson<bool>(retained),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  StoredPublicationVersion copyWith({
+    String? id,
+    String? publicationId,
+    String? format,
+    String? sourceSha256,
+    Value<String?> location = const Value.absent(),
+    String? fileName,
+    int? byteLength,
+    int? sequence,
+    Value<String?> sourceLocation = const Value.absent(),
+    String? structureJson,
+    bool? retained,
+    DateTime? createdAt,
+  }) => StoredPublicationVersion(
+    id: id ?? this.id,
+    publicationId: publicationId ?? this.publicationId,
+    format: format ?? this.format,
+    sourceSha256: sourceSha256 ?? this.sourceSha256,
+    location: location.present ? location.value : this.location,
+    fileName: fileName ?? this.fileName,
+    byteLength: byteLength ?? this.byteLength,
+    sequence: sequence ?? this.sequence,
+    sourceLocation: sourceLocation.present
+        ? sourceLocation.value
+        : this.sourceLocation,
+    structureJson: structureJson ?? this.structureJson,
+    retained: retained ?? this.retained,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  StoredPublicationVersion copyWithCompanion(
+    StoredPublicationVersionsCompanion data,
+  ) {
+    return StoredPublicationVersion(
+      id: data.id.present ? data.id.value : this.id,
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      format: data.format.present ? data.format.value : this.format,
+      sourceSha256: data.sourceSha256.present
+          ? data.sourceSha256.value
+          : this.sourceSha256,
+      location: data.location.present ? data.location.value : this.location,
+      fileName: data.fileName.present ? data.fileName.value : this.fileName,
+      byteLength: data.byteLength.present
+          ? data.byteLength.value
+          : this.byteLength,
+      sequence: data.sequence.present ? data.sequence.value : this.sequence,
+      sourceLocation: data.sourceLocation.present
+          ? data.sourceLocation.value
+          : this.sourceLocation,
+      structureJson: data.structureJson.present
+          ? data.structureJson.value
+          : this.structureJson,
+      retained: data.retained.present ? data.retained.value : this.retained,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredPublicationVersion(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('format: $format, ')
+          ..write('sourceSha256: $sourceSha256, ')
+          ..write('location: $location, ')
+          ..write('fileName: $fileName, ')
+          ..write('byteLength: $byteLength, ')
+          ..write('sequence: $sequence, ')
+          ..write('sourceLocation: $sourceLocation, ')
+          ..write('structureJson: $structureJson, ')
+          ..write('retained: $retained, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    publicationId,
+    format,
+    sourceSha256,
+    location,
+    fileName,
+    byteLength,
+    sequence,
+    sourceLocation,
+    structureJson,
+    retained,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredPublicationVersion &&
+          other.id == this.id &&
+          other.publicationId == this.publicationId &&
+          other.format == this.format &&
+          other.sourceSha256 == this.sourceSha256 &&
+          other.location == this.location &&
+          other.fileName == this.fileName &&
+          other.byteLength == this.byteLength &&
+          other.sequence == this.sequence &&
+          other.sourceLocation == this.sourceLocation &&
+          other.structureJson == this.structureJson &&
+          other.retained == this.retained &&
+          other.createdAt == this.createdAt);
+}
+
+class StoredPublicationVersionsCompanion
+    extends UpdateCompanion<StoredPublicationVersion> {
+  final Value<String> id;
+  final Value<String> publicationId;
+  final Value<String> format;
+  final Value<String> sourceSha256;
+  final Value<String?> location;
+  final Value<String> fileName;
+  final Value<int> byteLength;
+  final Value<int> sequence;
+  final Value<String?> sourceLocation;
+  final Value<String> structureJson;
+  final Value<bool> retained;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const StoredPublicationVersionsCompanion({
+    this.id = const Value.absent(),
+    this.publicationId = const Value.absent(),
+    this.format = const Value.absent(),
+    this.sourceSha256 = const Value.absent(),
+    this.location = const Value.absent(),
+    this.fileName = const Value.absent(),
+    this.byteLength = const Value.absent(),
+    this.sequence = const Value.absent(),
+    this.sourceLocation = const Value.absent(),
+    this.structureJson = const Value.absent(),
+    this.retained = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredPublicationVersionsCompanion.insert({
+    required String id,
+    required String publicationId,
+    required String format,
+    required String sourceSha256,
+    this.location = const Value.absent(),
+    required String fileName,
+    required int byteLength,
+    this.sequence = const Value.absent(),
+    this.sourceLocation = const Value.absent(),
+    this.structureJson = const Value.absent(),
+    this.retained = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       publicationId = Value(publicationId),
+       format = Value(format),
+       sourceSha256 = Value(sourceSha256),
+       fileName = Value(fileName),
+       byteLength = Value(byteLength),
+       createdAt = Value(createdAt);
+  static Insertable<StoredPublicationVersion> custom({
+    Expression<String>? id,
+    Expression<String>? publicationId,
+    Expression<String>? format,
+    Expression<String>? sourceSha256,
+    Expression<String>? location,
+    Expression<String>? fileName,
+    Expression<int>? byteLength,
+    Expression<int>? sequence,
+    Expression<String>? sourceLocation,
+    Expression<String>? structureJson,
+    Expression<bool>? retained,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (publicationId != null) 'publication_id': publicationId,
+      if (format != null) 'format': format,
+      if (sourceSha256 != null) 'source_sha256': sourceSha256,
+      if (location != null) 'location': location,
+      if (fileName != null) 'file_name': fileName,
+      if (byteLength != null) 'byte_length': byteLength,
+      if (sequence != null) 'sequence': sequence,
+      if (sourceLocation != null) 'source_location': sourceLocation,
+      if (structureJson != null) 'structure_json': structureJson,
+      if (retained != null) 'retained': retained,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredPublicationVersionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? publicationId,
+    Value<String>? format,
+    Value<String>? sourceSha256,
+    Value<String?>? location,
+    Value<String>? fileName,
+    Value<int>? byteLength,
+    Value<int>? sequence,
+    Value<String?>? sourceLocation,
+    Value<String>? structureJson,
+    Value<bool>? retained,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return StoredPublicationVersionsCompanion(
+      id: id ?? this.id,
+      publicationId: publicationId ?? this.publicationId,
+      format: format ?? this.format,
+      sourceSha256: sourceSha256 ?? this.sourceSha256,
+      location: location ?? this.location,
+      fileName: fileName ?? this.fileName,
+      byteLength: byteLength ?? this.byteLength,
+      sequence: sequence ?? this.sequence,
+      sourceLocation: sourceLocation ?? this.sourceLocation,
+      structureJson: structureJson ?? this.structureJson,
+      retained: retained ?? this.retained,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (format.present) {
+      map['format'] = Variable<String>(format.value);
+    }
+    if (sourceSha256.present) {
+      map['source_sha256'] = Variable<String>(sourceSha256.value);
+    }
+    if (location.present) {
+      map['location'] = Variable<String>(location.value);
+    }
+    if (fileName.present) {
+      map['file_name'] = Variable<String>(fileName.value);
+    }
+    if (byteLength.present) {
+      map['byte_length'] = Variable<int>(byteLength.value);
+    }
+    if (sequence.present) {
+      map['sequence'] = Variable<int>(sequence.value);
+    }
+    if (sourceLocation.present) {
+      map['source_location'] = Variable<String>(sourceLocation.value);
+    }
+    if (structureJson.present) {
+      map['structure_json'] = Variable<String>(structureJson.value);
+    }
+    if (retained.present) {
+      map['retained'] = Variable<bool>(retained.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredPublicationVersionsCompanion(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('format: $format, ')
+          ..write('sourceSha256: $sourceSha256, ')
+          ..write('location: $location, ')
+          ..write('fileName: $fileName, ')
+          ..write('byteLength: $byteLength, ')
+          ..write('sequence: $sequence, ')
+          ..write('sourceLocation: $sourceLocation, ')
+          ..write('structureJson: $structureJson, ')
+          ..write('retained: $retained, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StoredPublicationVersionHeadsTable extends StoredPublicationVersionHeads
+    with
+        TableInfo<
+          $StoredPublicationVersionHeadsTable,
+          StoredPublicationVersionHead
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredPublicationVersionHeadsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES stored_publications(id)',
+  );
+  static const VerificationMeta _versionIdMeta = const VerificationMeta(
+    'versionId',
+  );
+  @override
+  late final GeneratedColumn<String> versionId = GeneratedColumn<String>(
+    'version_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES stored_publication_versions(id)',
+  );
+  static const VerificationMeta _generationMeta = const VerificationMeta(
+    'generation',
+  );
+  @override
+  late final GeneratedColumn<int> generation = GeneratedColumn<int>(
+    'generation',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [publicationId, versionId, generation];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_publication_version_heads';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredPublicationVersionHead> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('version_id')) {
+      context.handle(
+        _versionIdMeta,
+        versionId.isAcceptableOrUnknown(data['version_id']!, _versionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionIdMeta);
+    }
+    if (data.containsKey('generation')) {
+      context.handle(
+        _generationMeta,
+        generation.isAcceptableOrUnknown(data['generation']!, _generationMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_generationMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {publicationId};
+  @override
+  StoredPublicationVersionHead map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredPublicationVersionHead(
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      versionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}version_id'],
+      )!,
+      generation: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}generation'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredPublicationVersionHeadsTable createAlias(String alias) {
+    return $StoredPublicationVersionHeadsTable(attachedDatabase, alias);
+  }
+}
+
+class StoredPublicationVersionHead extends DataClass
+    implements Insertable<StoredPublicationVersionHead> {
+  final String publicationId;
+  final String versionId;
+  final int generation;
+  const StoredPublicationVersionHead({
+    required this.publicationId,
+    required this.versionId,
+    required this.generation,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['publication_id'] = Variable<String>(publicationId);
+    map['version_id'] = Variable<String>(versionId);
+    map['generation'] = Variable<int>(generation);
+    return map;
+  }
+
+  StoredPublicationVersionHeadsCompanion toCompanion(bool nullToAbsent) {
+    return StoredPublicationVersionHeadsCompanion(
+      publicationId: Value(publicationId),
+      versionId: Value(versionId),
+      generation: Value(generation),
+    );
+  }
+
+  factory StoredPublicationVersionHead.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredPublicationVersionHead(
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      versionId: serializer.fromJson<String>(json['versionId']),
+      generation: serializer.fromJson<int>(json['generation']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'publicationId': serializer.toJson<String>(publicationId),
+      'versionId': serializer.toJson<String>(versionId),
+      'generation': serializer.toJson<int>(generation),
+    };
+  }
+
+  StoredPublicationVersionHead copyWith({
+    String? publicationId,
+    String? versionId,
+    int? generation,
+  }) => StoredPublicationVersionHead(
+    publicationId: publicationId ?? this.publicationId,
+    versionId: versionId ?? this.versionId,
+    generation: generation ?? this.generation,
+  );
+  StoredPublicationVersionHead copyWithCompanion(
+    StoredPublicationVersionHeadsCompanion data,
+  ) {
+    return StoredPublicationVersionHead(
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      versionId: data.versionId.present ? data.versionId.value : this.versionId,
+      generation: data.generation.present
+          ? data.generation.value
+          : this.generation,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredPublicationVersionHead(')
+          ..write('publicationId: $publicationId, ')
+          ..write('versionId: $versionId, ')
+          ..write('generation: $generation')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(publicationId, versionId, generation);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredPublicationVersionHead &&
+          other.publicationId == this.publicationId &&
+          other.versionId == this.versionId &&
+          other.generation == this.generation);
+}
+
+class StoredPublicationVersionHeadsCompanion
+    extends UpdateCompanion<StoredPublicationVersionHead> {
+  final Value<String> publicationId;
+  final Value<String> versionId;
+  final Value<int> generation;
+  final Value<int> rowid;
+  const StoredPublicationVersionHeadsCompanion({
+    this.publicationId = const Value.absent(),
+    this.versionId = const Value.absent(),
+    this.generation = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredPublicationVersionHeadsCompanion.insert({
+    required String publicationId,
+    required String versionId,
+    required int generation,
+    this.rowid = const Value.absent(),
+  }) : publicationId = Value(publicationId),
+       versionId = Value(versionId),
+       generation = Value(generation);
+  static Insertable<StoredPublicationVersionHead> custom({
+    Expression<String>? publicationId,
+    Expression<String>? versionId,
+    Expression<int>? generation,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (publicationId != null) 'publication_id': publicationId,
+      if (versionId != null) 'version_id': versionId,
+      if (generation != null) 'generation': generation,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredPublicationVersionHeadsCompanion copyWith({
+    Value<String>? publicationId,
+    Value<String>? versionId,
+    Value<int>? generation,
+    Value<int>? rowid,
+  }) {
+    return StoredPublicationVersionHeadsCompanion(
+      publicationId: publicationId ?? this.publicationId,
+      versionId: versionId ?? this.versionId,
+      generation: generation ?? this.generation,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (versionId.present) {
+      map['version_id'] = Variable<String>(versionId.value);
+    }
+    if (generation.present) {
+      map['generation'] = Variable<int>(generation.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredPublicationVersionHeadsCompanion(')
+          ..write('publicationId: $publicationId, ')
+          ..write('versionId: $versionId, ')
+          ..write('generation: $generation, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StoredVersionProgressesTable extends StoredVersionProgresses
+    with TableInfo<$StoredVersionProgressesTable, StoredVersionProgressesData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredVersionProgressesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES stored_publications(id)',
+  );
+  static const VerificationMeta _versionIdMeta = const VerificationMeta(
+    'versionId',
+  );
+  @override
+  late final GeneratedColumn<String> versionId = GeneratedColumn<String>(
+    'version_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES stored_publication_versions(id)',
+  );
+  static const VerificationMeta _locatorTypeMeta = const VerificationMeta(
+    'locatorType',
+  );
+  @override
+  late final GeneratedColumn<String> locatorType = GeneratedColumn<String>(
+    'locator_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _locatorValueMeta = const VerificationMeta(
+    'locatorValue',
+  );
+  @override
+  late final GeneratedColumn<String> locatorValue = GeneratedColumn<String>(
+    'locator_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _progressionMeta = const VerificationMeta(
+    'progression',
+  );
+  @override
+  late final GeneratedColumn<double> progression = GeneratedColumn<double>(
+    'progression',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    publicationId,
+    versionId,
+    locatorType,
+    locatorValue,
+    progression,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_version_progresses';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredVersionProgressesData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('version_id')) {
+      context.handle(
+        _versionIdMeta,
+        versionId.isAcceptableOrUnknown(data['version_id']!, _versionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionIdMeta);
+    }
+    if (data.containsKey('locator_type')) {
+      context.handle(
+        _locatorTypeMeta,
+        locatorType.isAcceptableOrUnknown(
+          data['locator_type']!,
+          _locatorTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_locatorTypeMeta);
+    }
+    if (data.containsKey('locator_value')) {
+      context.handle(
+        _locatorValueMeta,
+        locatorValue.isAcceptableOrUnknown(
+          data['locator_value']!,
+          _locatorValueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_locatorValueMeta);
+    }
+    if (data.containsKey('progression')) {
+      context.handle(
+        _progressionMeta,
+        progression.isAcceptableOrUnknown(
+          data['progression']!,
+          _progressionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {publicationId, versionId};
+  @override
+  StoredVersionProgressesData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredVersionProgressesData(
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      versionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}version_id'],
+      )!,
+      locatorType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locator_type'],
+      )!,
+      locatorValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locator_value'],
+      )!,
+      progression: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}progression'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredVersionProgressesTable createAlias(String alias) {
+    return $StoredVersionProgressesTable(attachedDatabase, alias);
+  }
+}
+
+class StoredVersionProgressesData extends DataClass
+    implements Insertable<StoredVersionProgressesData> {
+  final String publicationId;
+  final String versionId;
+  final String locatorType;
+  final String locatorValue;
+  final double? progression;
+  final DateTime updatedAt;
+  const StoredVersionProgressesData({
+    required this.publicationId,
+    required this.versionId,
+    required this.locatorType,
+    required this.locatorValue,
+    this.progression,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['publication_id'] = Variable<String>(publicationId);
+    map['version_id'] = Variable<String>(versionId);
+    map['locator_type'] = Variable<String>(locatorType);
+    map['locator_value'] = Variable<String>(locatorValue);
+    if (!nullToAbsent || progression != null) {
+      map['progression'] = Variable<double>(progression);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  StoredVersionProgressesCompanion toCompanion(bool nullToAbsent) {
+    return StoredVersionProgressesCompanion(
+      publicationId: Value(publicationId),
+      versionId: Value(versionId),
+      locatorType: Value(locatorType),
+      locatorValue: Value(locatorValue),
+      progression: progression == null && nullToAbsent
+          ? const Value.absent()
+          : Value(progression),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory StoredVersionProgressesData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredVersionProgressesData(
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      versionId: serializer.fromJson<String>(json['versionId']),
+      locatorType: serializer.fromJson<String>(json['locatorType']),
+      locatorValue: serializer.fromJson<String>(json['locatorValue']),
+      progression: serializer.fromJson<double?>(json['progression']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'publicationId': serializer.toJson<String>(publicationId),
+      'versionId': serializer.toJson<String>(versionId),
+      'locatorType': serializer.toJson<String>(locatorType),
+      'locatorValue': serializer.toJson<String>(locatorValue),
+      'progression': serializer.toJson<double?>(progression),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  StoredVersionProgressesData copyWith({
+    String? publicationId,
+    String? versionId,
+    String? locatorType,
+    String? locatorValue,
+    Value<double?> progression = const Value.absent(),
+    DateTime? updatedAt,
+  }) => StoredVersionProgressesData(
+    publicationId: publicationId ?? this.publicationId,
+    versionId: versionId ?? this.versionId,
+    locatorType: locatorType ?? this.locatorType,
+    locatorValue: locatorValue ?? this.locatorValue,
+    progression: progression.present ? progression.value : this.progression,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  StoredVersionProgressesData copyWithCompanion(
+    StoredVersionProgressesCompanion data,
+  ) {
+    return StoredVersionProgressesData(
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      versionId: data.versionId.present ? data.versionId.value : this.versionId,
+      locatorType: data.locatorType.present
+          ? data.locatorType.value
+          : this.locatorType,
+      locatorValue: data.locatorValue.present
+          ? data.locatorValue.value
+          : this.locatorValue,
+      progression: data.progression.present
+          ? data.progression.value
+          : this.progression,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredVersionProgressesData(')
+          ..write('publicationId: $publicationId, ')
+          ..write('versionId: $versionId, ')
+          ..write('locatorType: $locatorType, ')
+          ..write('locatorValue: $locatorValue, ')
+          ..write('progression: $progression, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    publicationId,
+    versionId,
+    locatorType,
+    locatorValue,
+    progression,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredVersionProgressesData &&
+          other.publicationId == this.publicationId &&
+          other.versionId == this.versionId &&
+          other.locatorType == this.locatorType &&
+          other.locatorValue == this.locatorValue &&
+          other.progression == this.progression &&
+          other.updatedAt == this.updatedAt);
+}
+
+class StoredVersionProgressesCompanion
+    extends UpdateCompanion<StoredVersionProgressesData> {
+  final Value<String> publicationId;
+  final Value<String> versionId;
+  final Value<String> locatorType;
+  final Value<String> locatorValue;
+  final Value<double?> progression;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const StoredVersionProgressesCompanion({
+    this.publicationId = const Value.absent(),
+    this.versionId = const Value.absent(),
+    this.locatorType = const Value.absent(),
+    this.locatorValue = const Value.absent(),
+    this.progression = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredVersionProgressesCompanion.insert({
+    required String publicationId,
+    required String versionId,
+    required String locatorType,
+    required String locatorValue,
+    this.progression = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : publicationId = Value(publicationId),
+       versionId = Value(versionId),
+       locatorType = Value(locatorType),
+       locatorValue = Value(locatorValue),
+       updatedAt = Value(updatedAt);
+  static Insertable<StoredVersionProgressesData> custom({
+    Expression<String>? publicationId,
+    Expression<String>? versionId,
+    Expression<String>? locatorType,
+    Expression<String>? locatorValue,
+    Expression<double>? progression,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (publicationId != null) 'publication_id': publicationId,
+      if (versionId != null) 'version_id': versionId,
+      if (locatorType != null) 'locator_type': locatorType,
+      if (locatorValue != null) 'locator_value': locatorValue,
+      if (progression != null) 'progression': progression,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredVersionProgressesCompanion copyWith({
+    Value<String>? publicationId,
+    Value<String>? versionId,
+    Value<String>? locatorType,
+    Value<String>? locatorValue,
+    Value<double?>? progression,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return StoredVersionProgressesCompanion(
+      publicationId: publicationId ?? this.publicationId,
+      versionId: versionId ?? this.versionId,
+      locatorType: locatorType ?? this.locatorType,
+      locatorValue: locatorValue ?? this.locatorValue,
+      progression: progression ?? this.progression,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (versionId.present) {
+      map['version_id'] = Variable<String>(versionId.value);
+    }
+    if (locatorType.present) {
+      map['locator_type'] = Variable<String>(locatorType.value);
+    }
+    if (locatorValue.present) {
+      map['locator_value'] = Variable<String>(locatorValue.value);
+    }
+    if (progression.present) {
+      map['progression'] = Variable<double>(progression.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredVersionProgressesCompanion(')
+          ..write('publicationId: $publicationId, ')
+          ..write('versionId: $versionId, ')
+          ..write('locatorType: $locatorType, ')
+          ..write('locatorValue: $locatorValue, ')
+          ..write('progression: $progression, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StoredAnnotationVersionBindingsTable
+    extends StoredAnnotationVersionBindings
+    with
+        TableInfo<
+          $StoredAnnotationVersionBindingsTable,
+          StoredAnnotationVersionBinding
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredAnnotationVersionBindingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES stored_publications(id)',
+  );
+  static const VerificationMeta _annotationIdMeta = const VerificationMeta(
+    'annotationId',
+  );
+  @override
+  late final GeneratedColumn<String> annotationId = GeneratedColumn<String>(
+    'annotation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionIdMeta = const VerificationMeta(
+    'versionId',
+  );
+  @override
+  late final GeneratedColumn<String> versionId = GeneratedColumn<String>(
+    'version_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES stored_publication_versions(id)',
+  );
+  static const VerificationMeta _locatorTypeMeta = const VerificationMeta(
+    'locatorType',
+  );
+  @override
+  late final GeneratedColumn<String> locatorType = GeneratedColumn<String>(
+    'locator_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _locatorValueMeta = const VerificationMeta(
+    'locatorValue',
+  );
+  @override
+  late final GeneratedColumn<String> locatorValue = GeneratedColumn<String>(
+    'locator_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quoteMeta = const VerificationMeta('quote');
+  @override
+  late final GeneratedColumn<String> quote = GeneratedColumn<String>(
+    'quote',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _anchorProofMeta = const VerificationMeta(
+    'anchorProof',
+  );
+  @override
+  late final GeneratedColumn<String> anchorProof = GeneratedColumn<String>(
+    'anchor_proof',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originalJsonMeta = const VerificationMeta(
+    'originalJson',
+  );
+  @override
+  late final GeneratedColumn<String> originalJson = GeneratedColumn<String>(
+    'original_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _previousIdMeta = const VerificationMeta(
+    'previousId',
+  );
+  @override
+  late final GeneratedColumn<String> previousId = GeneratedColumn<String>(
+    'previous_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revokedAtMeta = const VerificationMeta(
+    'revokedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> revokedAt = GeneratedColumn<DateTime>(
+    'revoked_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    publicationId,
+    annotationId,
+    versionId,
+    locatorType,
+    locatorValue,
+    quote,
+    anchorProof,
+    originalJson,
+    previousId,
+    createdAt,
+    revokedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_annotation_version_bindings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredAnnotationVersionBinding> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('annotation_id')) {
+      context.handle(
+        _annotationIdMeta,
+        annotationId.isAcceptableOrUnknown(
+          data['annotation_id']!,
+          _annotationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_annotationIdMeta);
+    }
+    if (data.containsKey('version_id')) {
+      context.handle(
+        _versionIdMeta,
+        versionId.isAcceptableOrUnknown(data['version_id']!, _versionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionIdMeta);
+    }
+    if (data.containsKey('locator_type')) {
+      context.handle(
+        _locatorTypeMeta,
+        locatorType.isAcceptableOrUnknown(
+          data['locator_type']!,
+          _locatorTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_locatorTypeMeta);
+    }
+    if (data.containsKey('locator_value')) {
+      context.handle(
+        _locatorValueMeta,
+        locatorValue.isAcceptableOrUnknown(
+          data['locator_value']!,
+          _locatorValueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_locatorValueMeta);
+    }
+    if (data.containsKey('quote')) {
+      context.handle(
+        _quoteMeta,
+        quote.isAcceptableOrUnknown(data['quote']!, _quoteMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_quoteMeta);
+    }
+    if (data.containsKey('anchor_proof')) {
+      context.handle(
+        _anchorProofMeta,
+        anchorProof.isAcceptableOrUnknown(
+          data['anchor_proof']!,
+          _anchorProofMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_anchorProofMeta);
+    }
+    if (data.containsKey('original_json')) {
+      context.handle(
+        _originalJsonMeta,
+        originalJson.isAcceptableOrUnknown(
+          data['original_json']!,
+          _originalJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_originalJsonMeta);
+    }
+    if (data.containsKey('previous_id')) {
+      context.handle(
+        _previousIdMeta,
+        previousId.isAcceptableOrUnknown(data['previous_id']!, _previousIdMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('revoked_at')) {
+      context.handle(
+        _revokedAtMeta,
+        revokedAt.isAcceptableOrUnknown(data['revoked_at']!, _revokedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StoredAnnotationVersionBinding map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredAnnotationVersionBinding(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      annotationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}annotation_id'],
+      )!,
+      versionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}version_id'],
+      )!,
+      locatorType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locator_type'],
+      )!,
+      locatorValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locator_value'],
+      )!,
+      quote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quote'],
+      )!,
+      anchorProof: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}anchor_proof'],
+      )!,
+      originalJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_json'],
+      )!,
+      previousId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}previous_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      revokedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}revoked_at'],
+      ),
+    );
+  }
+
+  @override
+  $StoredAnnotationVersionBindingsTable createAlias(String alias) {
+    return $StoredAnnotationVersionBindingsTable(attachedDatabase, alias);
+  }
+}
+
+class StoredAnnotationVersionBinding extends DataClass
+    implements Insertable<StoredAnnotationVersionBinding> {
+  final String id;
+  final String publicationId;
+  final String annotationId;
+  final String versionId;
+  final String locatorType;
+  final String locatorValue;
+  final String quote;
+  final String anchorProof;
+  final String originalJson;
+  final String? previousId;
+  final DateTime createdAt;
+  final DateTime? revokedAt;
+  const StoredAnnotationVersionBinding({
+    required this.id,
+    required this.publicationId,
+    required this.annotationId,
+    required this.versionId,
+    required this.locatorType,
+    required this.locatorValue,
+    required this.quote,
+    required this.anchorProof,
+    required this.originalJson,
+    this.previousId,
+    required this.createdAt,
+    this.revokedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['publication_id'] = Variable<String>(publicationId);
+    map['annotation_id'] = Variable<String>(annotationId);
+    map['version_id'] = Variable<String>(versionId);
+    map['locator_type'] = Variable<String>(locatorType);
+    map['locator_value'] = Variable<String>(locatorValue);
+    map['quote'] = Variable<String>(quote);
+    map['anchor_proof'] = Variable<String>(anchorProof);
+    map['original_json'] = Variable<String>(originalJson);
+    if (!nullToAbsent || previousId != null) {
+      map['previous_id'] = Variable<String>(previousId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || revokedAt != null) {
+      map['revoked_at'] = Variable<DateTime>(revokedAt);
+    }
+    return map;
+  }
+
+  StoredAnnotationVersionBindingsCompanion toCompanion(bool nullToAbsent) {
+    return StoredAnnotationVersionBindingsCompanion(
+      id: Value(id),
+      publicationId: Value(publicationId),
+      annotationId: Value(annotationId),
+      versionId: Value(versionId),
+      locatorType: Value(locatorType),
+      locatorValue: Value(locatorValue),
+      quote: Value(quote),
+      anchorProof: Value(anchorProof),
+      originalJson: Value(originalJson),
+      previousId: previousId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(previousId),
+      createdAt: Value(createdAt),
+      revokedAt: revokedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(revokedAt),
+    );
+  }
+
+  factory StoredAnnotationVersionBinding.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredAnnotationVersionBinding(
+      id: serializer.fromJson<String>(json['id']),
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      annotationId: serializer.fromJson<String>(json['annotationId']),
+      versionId: serializer.fromJson<String>(json['versionId']),
+      locatorType: serializer.fromJson<String>(json['locatorType']),
+      locatorValue: serializer.fromJson<String>(json['locatorValue']),
+      quote: serializer.fromJson<String>(json['quote']),
+      anchorProof: serializer.fromJson<String>(json['anchorProof']),
+      originalJson: serializer.fromJson<String>(json['originalJson']),
+      previousId: serializer.fromJson<String?>(json['previousId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      revokedAt: serializer.fromJson<DateTime?>(json['revokedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'publicationId': serializer.toJson<String>(publicationId),
+      'annotationId': serializer.toJson<String>(annotationId),
+      'versionId': serializer.toJson<String>(versionId),
+      'locatorType': serializer.toJson<String>(locatorType),
+      'locatorValue': serializer.toJson<String>(locatorValue),
+      'quote': serializer.toJson<String>(quote),
+      'anchorProof': serializer.toJson<String>(anchorProof),
+      'originalJson': serializer.toJson<String>(originalJson),
+      'previousId': serializer.toJson<String?>(previousId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'revokedAt': serializer.toJson<DateTime?>(revokedAt),
+    };
+  }
+
+  StoredAnnotationVersionBinding copyWith({
+    String? id,
+    String? publicationId,
+    String? annotationId,
+    String? versionId,
+    String? locatorType,
+    String? locatorValue,
+    String? quote,
+    String? anchorProof,
+    String? originalJson,
+    Value<String?> previousId = const Value.absent(),
+    DateTime? createdAt,
+    Value<DateTime?> revokedAt = const Value.absent(),
+  }) => StoredAnnotationVersionBinding(
+    id: id ?? this.id,
+    publicationId: publicationId ?? this.publicationId,
+    annotationId: annotationId ?? this.annotationId,
+    versionId: versionId ?? this.versionId,
+    locatorType: locatorType ?? this.locatorType,
+    locatorValue: locatorValue ?? this.locatorValue,
+    quote: quote ?? this.quote,
+    anchorProof: anchorProof ?? this.anchorProof,
+    originalJson: originalJson ?? this.originalJson,
+    previousId: previousId.present ? previousId.value : this.previousId,
+    createdAt: createdAt ?? this.createdAt,
+    revokedAt: revokedAt.present ? revokedAt.value : this.revokedAt,
+  );
+  StoredAnnotationVersionBinding copyWithCompanion(
+    StoredAnnotationVersionBindingsCompanion data,
+  ) {
+    return StoredAnnotationVersionBinding(
+      id: data.id.present ? data.id.value : this.id,
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      annotationId: data.annotationId.present
+          ? data.annotationId.value
+          : this.annotationId,
+      versionId: data.versionId.present ? data.versionId.value : this.versionId,
+      locatorType: data.locatorType.present
+          ? data.locatorType.value
+          : this.locatorType,
+      locatorValue: data.locatorValue.present
+          ? data.locatorValue.value
+          : this.locatorValue,
+      quote: data.quote.present ? data.quote.value : this.quote,
+      anchorProof: data.anchorProof.present
+          ? data.anchorProof.value
+          : this.anchorProof,
+      originalJson: data.originalJson.present
+          ? data.originalJson.value
+          : this.originalJson,
+      previousId: data.previousId.present
+          ? data.previousId.value
+          : this.previousId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      revokedAt: data.revokedAt.present ? data.revokedAt.value : this.revokedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredAnnotationVersionBinding(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('annotationId: $annotationId, ')
+          ..write('versionId: $versionId, ')
+          ..write('locatorType: $locatorType, ')
+          ..write('locatorValue: $locatorValue, ')
+          ..write('quote: $quote, ')
+          ..write('anchorProof: $anchorProof, ')
+          ..write('originalJson: $originalJson, ')
+          ..write('previousId: $previousId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('revokedAt: $revokedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    publicationId,
+    annotationId,
+    versionId,
+    locatorType,
+    locatorValue,
+    quote,
+    anchorProof,
+    originalJson,
+    previousId,
+    createdAt,
+    revokedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredAnnotationVersionBinding &&
+          other.id == this.id &&
+          other.publicationId == this.publicationId &&
+          other.annotationId == this.annotationId &&
+          other.versionId == this.versionId &&
+          other.locatorType == this.locatorType &&
+          other.locatorValue == this.locatorValue &&
+          other.quote == this.quote &&
+          other.anchorProof == this.anchorProof &&
+          other.originalJson == this.originalJson &&
+          other.previousId == this.previousId &&
+          other.createdAt == this.createdAt &&
+          other.revokedAt == this.revokedAt);
+}
+
+class StoredAnnotationVersionBindingsCompanion
+    extends UpdateCompanion<StoredAnnotationVersionBinding> {
+  final Value<String> id;
+  final Value<String> publicationId;
+  final Value<String> annotationId;
+  final Value<String> versionId;
+  final Value<String> locatorType;
+  final Value<String> locatorValue;
+  final Value<String> quote;
+  final Value<String> anchorProof;
+  final Value<String> originalJson;
+  final Value<String?> previousId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> revokedAt;
+  final Value<int> rowid;
+  const StoredAnnotationVersionBindingsCompanion({
+    this.id = const Value.absent(),
+    this.publicationId = const Value.absent(),
+    this.annotationId = const Value.absent(),
+    this.versionId = const Value.absent(),
+    this.locatorType = const Value.absent(),
+    this.locatorValue = const Value.absent(),
+    this.quote = const Value.absent(),
+    this.anchorProof = const Value.absent(),
+    this.originalJson = const Value.absent(),
+    this.previousId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.revokedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredAnnotationVersionBindingsCompanion.insert({
+    required String id,
+    required String publicationId,
+    required String annotationId,
+    required String versionId,
+    required String locatorType,
+    required String locatorValue,
+    required String quote,
+    required String anchorProof,
+    required String originalJson,
+    this.previousId = const Value.absent(),
+    required DateTime createdAt,
+    this.revokedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       publicationId = Value(publicationId),
+       annotationId = Value(annotationId),
+       versionId = Value(versionId),
+       locatorType = Value(locatorType),
+       locatorValue = Value(locatorValue),
+       quote = Value(quote),
+       anchorProof = Value(anchorProof),
+       originalJson = Value(originalJson),
+       createdAt = Value(createdAt);
+  static Insertable<StoredAnnotationVersionBinding> custom({
+    Expression<String>? id,
+    Expression<String>? publicationId,
+    Expression<String>? annotationId,
+    Expression<String>? versionId,
+    Expression<String>? locatorType,
+    Expression<String>? locatorValue,
+    Expression<String>? quote,
+    Expression<String>? anchorProof,
+    Expression<String>? originalJson,
+    Expression<String>? previousId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? revokedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (publicationId != null) 'publication_id': publicationId,
+      if (annotationId != null) 'annotation_id': annotationId,
+      if (versionId != null) 'version_id': versionId,
+      if (locatorType != null) 'locator_type': locatorType,
+      if (locatorValue != null) 'locator_value': locatorValue,
+      if (quote != null) 'quote': quote,
+      if (anchorProof != null) 'anchor_proof': anchorProof,
+      if (originalJson != null) 'original_json': originalJson,
+      if (previousId != null) 'previous_id': previousId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (revokedAt != null) 'revoked_at': revokedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredAnnotationVersionBindingsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? publicationId,
+    Value<String>? annotationId,
+    Value<String>? versionId,
+    Value<String>? locatorType,
+    Value<String>? locatorValue,
+    Value<String>? quote,
+    Value<String>? anchorProof,
+    Value<String>? originalJson,
+    Value<String?>? previousId,
+    Value<DateTime>? createdAt,
+    Value<DateTime?>? revokedAt,
+    Value<int>? rowid,
+  }) {
+    return StoredAnnotationVersionBindingsCompanion(
+      id: id ?? this.id,
+      publicationId: publicationId ?? this.publicationId,
+      annotationId: annotationId ?? this.annotationId,
+      versionId: versionId ?? this.versionId,
+      locatorType: locatorType ?? this.locatorType,
+      locatorValue: locatorValue ?? this.locatorValue,
+      quote: quote ?? this.quote,
+      anchorProof: anchorProof ?? this.anchorProof,
+      originalJson: originalJson ?? this.originalJson,
+      previousId: previousId ?? this.previousId,
+      createdAt: createdAt ?? this.createdAt,
+      revokedAt: revokedAt ?? this.revokedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (annotationId.present) {
+      map['annotation_id'] = Variable<String>(annotationId.value);
+    }
+    if (versionId.present) {
+      map['version_id'] = Variable<String>(versionId.value);
+    }
+    if (locatorType.present) {
+      map['locator_type'] = Variable<String>(locatorType.value);
+    }
+    if (locatorValue.present) {
+      map['locator_value'] = Variable<String>(locatorValue.value);
+    }
+    if (quote.present) {
+      map['quote'] = Variable<String>(quote.value);
+    }
+    if (anchorProof.present) {
+      map['anchor_proof'] = Variable<String>(anchorProof.value);
+    }
+    if (originalJson.present) {
+      map['original_json'] = Variable<String>(originalJson.value);
+    }
+    if (previousId.present) {
+      map['previous_id'] = Variable<String>(previousId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (revokedAt.present) {
+      map['revoked_at'] = Variable<DateTime>(revokedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredAnnotationVersionBindingsCompanion(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('annotationId: $annotationId, ')
+          ..write('versionId: $versionId, ')
+          ..write('locatorType: $locatorType, ')
+          ..write('locatorValue: $locatorValue, ')
+          ..write('quote: $quote, ')
+          ..write('anchorProof: $anchorProof, ')
+          ..write('originalJson: $originalJson, ')
+          ..write('previousId: $previousId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('revokedAt: $revokedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StoredPublicationVersionOperationsTable
+    extends StoredPublicationVersionOperations
+    with
+        TableInfo<
+          $StoredPublicationVersionOperationsTable,
+          StoredPublicationVersionOperation
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredPublicationVersionOperationsTable(
+    this.attachedDatabase, [
+    this._alias,
+  ]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES stored_publications(id)',
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    publicationId,
+    kind,
+    state,
+    payloadJson,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_publication_version_operations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredPublicationVersionOperation> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StoredPublicationVersionOperation map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredPublicationVersionOperation(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredPublicationVersionOperationsTable createAlias(String alias) {
+    return $StoredPublicationVersionOperationsTable(attachedDatabase, alias);
+  }
+}
+
+class StoredPublicationVersionOperation extends DataClass
+    implements Insertable<StoredPublicationVersionOperation> {
+  final String id;
+  final String publicationId;
+  final String kind;
+  final String state;
+  final String payloadJson;
+  final DateTime createdAt;
+  const StoredPublicationVersionOperation({
+    required this.id,
+    required this.publicationId,
+    required this.kind,
+    required this.state,
+    required this.payloadJson,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['publication_id'] = Variable<String>(publicationId);
+    map['kind'] = Variable<String>(kind);
+    map['state'] = Variable<String>(state);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  StoredPublicationVersionOperationsCompanion toCompanion(bool nullToAbsent) {
+    return StoredPublicationVersionOperationsCompanion(
+      id: Value(id),
+      publicationId: Value(publicationId),
+      kind: Value(kind),
+      state: Value(state),
+      payloadJson: Value(payloadJson),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory StoredPublicationVersionOperation.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredPublicationVersionOperation(
+      id: serializer.fromJson<String>(json['id']),
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      state: serializer.fromJson<String>(json['state']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'publicationId': serializer.toJson<String>(publicationId),
+      'kind': serializer.toJson<String>(kind),
+      'state': serializer.toJson<String>(state),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  StoredPublicationVersionOperation copyWith({
+    String? id,
+    String? publicationId,
+    String? kind,
+    String? state,
+    String? payloadJson,
+    DateTime? createdAt,
+  }) => StoredPublicationVersionOperation(
+    id: id ?? this.id,
+    publicationId: publicationId ?? this.publicationId,
+    kind: kind ?? this.kind,
+    state: state ?? this.state,
+    payloadJson: payloadJson ?? this.payloadJson,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  StoredPublicationVersionOperation copyWithCompanion(
+    StoredPublicationVersionOperationsCompanion data,
+  ) {
+    return StoredPublicationVersionOperation(
+      id: data.id.present ? data.id.value : this.id,
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      state: data.state.present ? data.state.value : this.state,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredPublicationVersionOperation(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('kind: $kind, ')
+          ..write('state: $state, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, publicationId, kind, state, payloadJson, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredPublicationVersionOperation &&
+          other.id == this.id &&
+          other.publicationId == this.publicationId &&
+          other.kind == this.kind &&
+          other.state == this.state &&
+          other.payloadJson == this.payloadJson &&
+          other.createdAt == this.createdAt);
+}
+
+class StoredPublicationVersionOperationsCompanion
+    extends UpdateCompanion<StoredPublicationVersionOperation> {
+  final Value<String> id;
+  final Value<String> publicationId;
+  final Value<String> kind;
+  final Value<String> state;
+  final Value<String> payloadJson;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const StoredPublicationVersionOperationsCompanion({
+    this.id = const Value.absent(),
+    this.publicationId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.state = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredPublicationVersionOperationsCompanion.insert({
+    required String id,
+    required String publicationId,
+    required String kind,
+    required String state,
+    required String payloadJson,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       publicationId = Value(publicationId),
+       kind = Value(kind),
+       state = Value(state),
+       payloadJson = Value(payloadJson),
+       createdAt = Value(createdAt);
+  static Insertable<StoredPublicationVersionOperation> custom({
+    Expression<String>? id,
+    Expression<String>? publicationId,
+    Expression<String>? kind,
+    Expression<String>? state,
+    Expression<String>? payloadJson,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (publicationId != null) 'publication_id': publicationId,
+      if (kind != null) 'kind': kind,
+      if (state != null) 'state': state,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredPublicationVersionOperationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? publicationId,
+    Value<String>? kind,
+    Value<String>? state,
+    Value<String>? payloadJson,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return StoredPublicationVersionOperationsCompanion(
+      id: id ?? this.id,
+      publicationId: publicationId ?? this.publicationId,
+      kind: kind ?? this.kind,
+      state: state ?? this.state,
+      payloadJson: payloadJson ?? this.payloadJson,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredPublicationVersionOperationsCompanion(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('kind: $kind, ')
+          ..write('state: $state, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LocalDatabase extends GeneratedDatabase {
   _$LocalDatabase(QueryExecutor e) : super(e);
   $LocalDatabaseManager get managers => $LocalDatabaseManager(this);
@@ -5570,6 +8229,18 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
       $StoredReadingStatisticsStatesTable(this);
   late final $StoredAudioTracksTable storedAudioTracks =
       $StoredAudioTracksTable(this);
+  late final $StoredPublicationVersionsTable storedPublicationVersions =
+      $StoredPublicationVersionsTable(this);
+  late final $StoredPublicationVersionHeadsTable storedPublicationVersionHeads =
+      $StoredPublicationVersionHeadsTable(this);
+  late final $StoredVersionProgressesTable storedVersionProgresses =
+      $StoredVersionProgressesTable(this);
+  late final $StoredAnnotationVersionBindingsTable
+  storedAnnotationVersionBindings = $StoredAnnotationVersionBindingsTable(this);
+  late final $StoredPublicationVersionOperationsTable
+  storedPublicationVersionOperations = $StoredPublicationVersionOperationsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5587,6 +8258,11 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
     storedReadingSessions,
     storedReadingStatisticsStates,
     storedAudioTracks,
+    storedPublicationVersions,
+    storedPublicationVersionHeads,
+    storedVersionProgresses,
+    storedAnnotationVersionBindings,
+    storedPublicationVersionOperations,
   ];
 }
 
@@ -5841,6 +8517,160 @@ typedef $$StoredPublicationsTableUpdateCompanionBuilder =
       Value<int> rowid,
     });
 
+final class $$StoredPublicationsTableReferences
+    extends
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredPublicationsTable,
+          StoredPublication
+        > {
+  $$StoredPublicationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<
+    $StoredPublicationVersionsTable,
+    List<StoredPublicationVersion>
+  >
+  _storedPublicationVersionsRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedPublicationVersions,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublications.id,
+          db.storedPublicationVersions.publicationId,
+        ),
+      );
+
+  $$StoredPublicationVersionsTableProcessedTableManager
+  get storedPublicationVersionsRefs {
+    final manager = $$StoredPublicationVersionsTableTableManager(
+      $_db,
+      $_db.storedPublicationVersions,
+    ).filter((f) => f.publicationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedPublicationVersionsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $StoredPublicationVersionHeadsTable,
+    List<StoredPublicationVersionHead>
+  >
+  _storedPublicationVersionHeadsRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedPublicationVersionHeads,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublications.id,
+          db.storedPublicationVersionHeads.publicationId,
+        ),
+      );
+
+  $$StoredPublicationVersionHeadsTableProcessedTableManager
+  get storedPublicationVersionHeadsRefs {
+    final manager = $$StoredPublicationVersionHeadsTableTableManager(
+      $_db,
+      $_db.storedPublicationVersionHeads,
+    ).filter((f) => f.publicationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedPublicationVersionHeadsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $StoredVersionProgressesTable,
+    List<StoredVersionProgressesData>
+  >
+  _storedVersionProgressesRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedVersionProgresses,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublications.id,
+          db.storedVersionProgresses.publicationId,
+        ),
+      );
+
+  $$StoredVersionProgressesTableProcessedTableManager
+  get storedVersionProgressesRefs {
+    final manager = $$StoredVersionProgressesTableTableManager(
+      $_db,
+      $_db.storedVersionProgresses,
+    ).filter((f) => f.publicationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedVersionProgressesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $StoredAnnotationVersionBindingsTable,
+    List<StoredAnnotationVersionBinding>
+  >
+  _storedAnnotationVersionBindingsRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedAnnotationVersionBindings,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublications.id,
+          db.storedAnnotationVersionBindings.publicationId,
+        ),
+      );
+
+  $$StoredAnnotationVersionBindingsTableProcessedTableManager
+  get storedAnnotationVersionBindingsRefs {
+    final manager = $$StoredAnnotationVersionBindingsTableTableManager(
+      $_db,
+      $_db.storedAnnotationVersionBindings,
+    ).filter((f) => f.publicationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedAnnotationVersionBindingsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $StoredPublicationVersionOperationsTable,
+    List<StoredPublicationVersionOperation>
+  >
+  _storedPublicationVersionOperationsRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedPublicationVersionOperations,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublications.id,
+          db.storedPublicationVersionOperations.publicationId,
+        ),
+      );
+
+  $$StoredPublicationVersionOperationsTableProcessedTableManager
+  get storedPublicationVersionOperationsRefs {
+    final manager = $$StoredPublicationVersionOperationsTableTableManager(
+      $_db,
+      $_db.storedPublicationVersionOperations,
+    ).filter((f) => f.publicationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedPublicationVersionOperationsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
 class $$StoredPublicationsTableFilterComposer
     extends Composer<_$LocalDatabase, $StoredPublicationsTable> {
   $$StoredPublicationsTableFilterComposer({
@@ -5914,6 +8744,146 @@ class $$StoredPublicationsTableFilterComposer
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  Expression<bool> storedPublicationVersionsRefs(
+    Expression<bool> Function($$StoredPublicationVersionsTableFilterComposer f)
+    f,
+  ) {
+    final $$StoredPublicationVersionsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> storedPublicationVersionHeadsRefs(
+    Expression<bool> Function(
+      $$StoredPublicationVersionHeadsTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$StoredPublicationVersionHeadsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedPublicationVersionHeads,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionHeadsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersionHeads,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> storedVersionProgressesRefs(
+    Expression<bool> Function($$StoredVersionProgressesTableFilterComposer f) f,
+  ) {
+    final $$StoredVersionProgressesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedVersionProgresses,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredVersionProgressesTableFilterComposer(
+                $db: $db,
+                $table: $db.storedVersionProgresses,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> storedAnnotationVersionBindingsRefs(
+    Expression<bool> Function(
+      $$StoredAnnotationVersionBindingsTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$StoredAnnotationVersionBindingsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedAnnotationVersionBindings,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredAnnotationVersionBindingsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedAnnotationVersionBindings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> storedPublicationVersionOperationsRefs(
+    Expression<bool> Function(
+      $$StoredPublicationVersionOperationsTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$StoredPublicationVersionOperationsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedPublicationVersionOperations,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionOperationsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersionOperations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$StoredPublicationsTableOrderingComposer
@@ -6048,6 +9018,147 @@ class $$StoredPublicationsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  Expression<T> storedPublicationVersionsRefs<T extends Object>(
+    Expression<T> Function($$StoredPublicationVersionsTableAnnotationComposer a)
+    f,
+  ) {
+    final $$StoredPublicationVersionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> storedPublicationVersionHeadsRefs<T extends Object>(
+    Expression<T> Function(
+      $$StoredPublicationVersionHeadsTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$StoredPublicationVersionHeadsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedPublicationVersionHeads,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionHeadsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersionHeads,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> storedVersionProgressesRefs<T extends Object>(
+    Expression<T> Function($$StoredVersionProgressesTableAnnotationComposer a)
+    f,
+  ) {
+    final $$StoredVersionProgressesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedVersionProgresses,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredVersionProgressesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedVersionProgresses,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> storedAnnotationVersionBindingsRefs<T extends Object>(
+    Expression<T> Function(
+      $$StoredAnnotationVersionBindingsTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$StoredAnnotationVersionBindingsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedAnnotationVersionBindings,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredAnnotationVersionBindingsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedAnnotationVersionBindings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> storedPublicationVersionOperationsRefs<T extends Object>(
+    Expression<T> Function(
+      $$StoredPublicationVersionOperationsTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$StoredPublicationVersionOperationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedPublicationVersionOperations,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionOperationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersionOperations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$StoredPublicationsTableTableManager
@@ -6061,16 +9172,15 @@ class $$StoredPublicationsTableTableManager
           $$StoredPublicationsTableAnnotationComposer,
           $$StoredPublicationsTableCreateCompanionBuilder,
           $$StoredPublicationsTableUpdateCompanionBuilder,
-          (
-            StoredPublication,
-            BaseReferences<
-              _$LocalDatabase,
-              $StoredPublicationsTable,
-              StoredPublication
-            >,
-          ),
+          (StoredPublication, $$StoredPublicationsTableReferences),
           StoredPublication,
-          PrefetchHooks Function()
+          PrefetchHooks Function({
+            bool storedPublicationVersionsRefs,
+            bool storedPublicationVersionHeadsRefs,
+            bool storedVersionProgressesRefs,
+            bool storedAnnotationVersionBindingsRefs,
+            bool storedPublicationVersionOperationsRefs,
+          })
         > {
   $$StoredPublicationsTableTableManager(
     _$LocalDatabase db,
@@ -6153,9 +9263,146 @@ class $$StoredPublicationsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$StoredPublicationsTableReferences(db, table, e),
+                ),
+              )
               .toList(),
-          prefetchHooksCallback: null,
+          prefetchHooksCallback:
+              ({
+                storedPublicationVersionsRefs = false,
+                storedPublicationVersionHeadsRefs = false,
+                storedVersionProgressesRefs = false,
+                storedAnnotationVersionBindingsRefs = false,
+                storedPublicationVersionOperationsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (storedPublicationVersionsRefs)
+                      db.storedPublicationVersions,
+                    if (storedPublicationVersionHeadsRefs)
+                      db.storedPublicationVersionHeads,
+                    if (storedVersionProgressesRefs) db.storedVersionProgresses,
+                    if (storedAnnotationVersionBindingsRefs)
+                      db.storedAnnotationVersionBindings,
+                    if (storedPublicationVersionOperationsRefs)
+                      db.storedPublicationVersionOperations,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (storedPublicationVersionsRefs)
+                        await $_getPrefetchedData<
+                          StoredPublication,
+                          $StoredPublicationsTable,
+                          StoredPublicationVersion
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoredPublicationsTableReferences
+                              ._storedPublicationVersionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedPublicationVersionsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.publicationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (storedPublicationVersionHeadsRefs)
+                        await $_getPrefetchedData<
+                          StoredPublication,
+                          $StoredPublicationsTable,
+                          StoredPublicationVersionHead
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoredPublicationsTableReferences
+                              ._storedPublicationVersionHeadsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedPublicationVersionHeadsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.publicationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (storedVersionProgressesRefs)
+                        await $_getPrefetchedData<
+                          StoredPublication,
+                          $StoredPublicationsTable,
+                          StoredVersionProgressesData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoredPublicationsTableReferences
+                              ._storedVersionProgressesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedVersionProgressesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.publicationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (storedAnnotationVersionBindingsRefs)
+                        await $_getPrefetchedData<
+                          StoredPublication,
+                          $StoredPublicationsTable,
+                          StoredAnnotationVersionBinding
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoredPublicationsTableReferences
+                              ._storedAnnotationVersionBindingsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedAnnotationVersionBindingsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.publicationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (storedPublicationVersionOperationsRefs)
+                        await $_getPrefetchedData<
+                          StoredPublication,
+                          $StoredPublicationsTable,
+                          StoredPublicationVersionOperation
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoredPublicationsTableReferences
+                              ._storedPublicationVersionOperationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedPublicationVersionOperationsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.publicationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
         ),
       );
 }
@@ -6170,16 +9417,15 @@ typedef $$StoredPublicationsTableProcessedTableManager =
       $$StoredPublicationsTableAnnotationComposer,
       $$StoredPublicationsTableCreateCompanionBuilder,
       $$StoredPublicationsTableUpdateCompanionBuilder,
-      (
-        StoredPublication,
-        BaseReferences<
-          _$LocalDatabase,
-          $StoredPublicationsTable,
-          StoredPublication
-        >,
-      ),
+      (StoredPublication, $$StoredPublicationsTableReferences),
       StoredPublication,
-      PrefetchHooks Function()
+      PrefetchHooks Function({
+        bool storedPublicationVersionsRefs,
+        bool storedPublicationVersionHeadsRefs,
+        bool storedVersionProgressesRefs,
+        bool storedAnnotationVersionBindingsRefs,
+        bool storedPublicationVersionOperationsRefs,
+      })
     >;
 typedef $$StoredReadingProgressesTableCreateCompanionBuilder =
     StoredReadingProgressesCompanion Function({
@@ -8651,6 +11897,2694 @@ typedef $$StoredAudioTracksTableProcessedTableManager =
       StoredAudioTrack,
       PrefetchHooks Function()
     >;
+typedef $$StoredPublicationVersionsTableCreateCompanionBuilder =
+    StoredPublicationVersionsCompanion Function({
+      required String id,
+      required String publicationId,
+      required String format,
+      required String sourceSha256,
+      Value<String?> location,
+      required String fileName,
+      required int byteLength,
+      Value<int> sequence,
+      Value<String?> sourceLocation,
+      Value<String> structureJson,
+      Value<bool> retained,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$StoredPublicationVersionsTableUpdateCompanionBuilder =
+    StoredPublicationVersionsCompanion Function({
+      Value<String> id,
+      Value<String> publicationId,
+      Value<String> format,
+      Value<String> sourceSha256,
+      Value<String?> location,
+      Value<String> fileName,
+      Value<int> byteLength,
+      Value<int> sequence,
+      Value<String?> sourceLocation,
+      Value<String> structureJson,
+      Value<bool> retained,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$StoredPublicationVersionsTableReferences
+    extends
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredPublicationVersionsTable,
+          StoredPublicationVersion
+        > {
+  $$StoredPublicationVersionsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StoredPublicationsTable _publicationIdTable(_$LocalDatabase db) =>
+      db.storedPublications.createAlias(
+        $_aliasNameGenerator(
+          db.storedPublicationVersions.publicationId,
+          db.storedPublications.id,
+        ),
+      );
+
+  $$StoredPublicationsTableProcessedTableManager get publicationId {
+    final $_column = $_itemColumn<String>('publication_id')!;
+
+    final manager = $$StoredPublicationsTableTableManager(
+      $_db,
+      $_db.storedPublications,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_publicationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $StoredPublicationVersionHeadsTable,
+    List<StoredPublicationVersionHead>
+  >
+  _storedPublicationVersionHeadsRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedPublicationVersionHeads,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublicationVersions.id,
+          db.storedPublicationVersionHeads.versionId,
+        ),
+      );
+
+  $$StoredPublicationVersionHeadsTableProcessedTableManager
+  get storedPublicationVersionHeadsRefs {
+    final manager = $$StoredPublicationVersionHeadsTableTableManager(
+      $_db,
+      $_db.storedPublicationVersionHeads,
+    ).filter((f) => f.versionId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedPublicationVersionHeadsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $StoredVersionProgressesTable,
+    List<StoredVersionProgressesData>
+  >
+  _storedVersionProgressesRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedVersionProgresses,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublicationVersions.id,
+          db.storedVersionProgresses.versionId,
+        ),
+      );
+
+  $$StoredVersionProgressesTableProcessedTableManager
+  get storedVersionProgressesRefs {
+    final manager = $$StoredVersionProgressesTableTableManager(
+      $_db,
+      $_db.storedVersionProgresses,
+    ).filter((f) => f.versionId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedVersionProgressesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $StoredAnnotationVersionBindingsTable,
+    List<StoredAnnotationVersionBinding>
+  >
+  _storedAnnotationVersionBindingsRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedAnnotationVersionBindings,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublicationVersions.id,
+          db.storedAnnotationVersionBindings.versionId,
+        ),
+      );
+
+  $$StoredAnnotationVersionBindingsTableProcessedTableManager
+  get storedAnnotationVersionBindingsRefs {
+    final manager = $$StoredAnnotationVersionBindingsTableTableManager(
+      $_db,
+      $_db.storedAnnotationVersionBindings,
+    ).filter((f) => f.versionId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedAnnotationVersionBindingsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$StoredPublicationVersionsTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredPublicationVersionsTable> {
+  $$StoredPublicationVersionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get format => $composableBuilder(
+    column: $table.format,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceSha256 => $composableBuilder(
+    column: $table.sourceSha256,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get location => $composableBuilder(
+    column: $table.location,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get byteLength => $composableBuilder(
+    column: $table.byteLength,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sequence => $composableBuilder(
+    column: $table.sequence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get structureJson => $composableBuilder(
+    column: $table.structureJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get retained => $composableBuilder(
+    column: $table.retained,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StoredPublicationsTableFilterComposer get publicationId {
+    final $$StoredPublicationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableFilterComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> storedPublicationVersionHeadsRefs(
+    Expression<bool> Function(
+      $$StoredPublicationVersionHeadsTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$StoredPublicationVersionHeadsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedPublicationVersionHeads,
+          getReferencedColumn: (t) => t.versionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionHeadsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersionHeads,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> storedVersionProgressesRefs(
+    Expression<bool> Function($$StoredVersionProgressesTableFilterComposer f) f,
+  ) {
+    final $$StoredVersionProgressesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedVersionProgresses,
+          getReferencedColumn: (t) => t.versionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredVersionProgressesTableFilterComposer(
+                $db: $db,
+                $table: $db.storedVersionProgresses,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> storedAnnotationVersionBindingsRefs(
+    Expression<bool> Function(
+      $$StoredAnnotationVersionBindingsTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$StoredAnnotationVersionBindingsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedAnnotationVersionBindings,
+          getReferencedColumn: (t) => t.versionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredAnnotationVersionBindingsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedAnnotationVersionBindings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$StoredPublicationVersionsTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredPublicationVersionsTable> {
+  $$StoredPublicationVersionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get format => $composableBuilder(
+    column: $table.format,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceSha256 => $composableBuilder(
+    column: $table.sourceSha256,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get location => $composableBuilder(
+    column: $table.location,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get byteLength => $composableBuilder(
+    column: $table.byteLength,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sequence => $composableBuilder(
+    column: $table.sequence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get structureJson => $composableBuilder(
+    column: $table.structureJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get retained => $composableBuilder(
+    column: $table.retained,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StoredPublicationsTableOrderingComposer get publicationId {
+    final $$StoredPublicationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StoredPublicationVersionsTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredPublicationVersionsTable> {
+  $$StoredPublicationVersionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get format =>
+      $composableBuilder(column: $table.format, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceSha256 => $composableBuilder(
+    column: $table.sourceSha256,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get location =>
+      $composableBuilder(column: $table.location, builder: (column) => column);
+
+  GeneratedColumn<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => column);
+
+  GeneratedColumn<int> get byteLength => $composableBuilder(
+    column: $table.byteLength,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sequence =>
+      $composableBuilder(column: $table.sequence, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get structureJson => $composableBuilder(
+    column: $table.structureJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get retained =>
+      $composableBuilder(column: $table.retained, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$StoredPublicationsTableAnnotationComposer get publicationId {
+    final $$StoredPublicationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.publicationId,
+          referencedTable: $db.storedPublications,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublications,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  Expression<T> storedPublicationVersionHeadsRefs<T extends Object>(
+    Expression<T> Function(
+      $$StoredPublicationVersionHeadsTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$StoredPublicationVersionHeadsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedPublicationVersionHeads,
+          getReferencedColumn: (t) => t.versionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionHeadsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersionHeads,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> storedVersionProgressesRefs<T extends Object>(
+    Expression<T> Function($$StoredVersionProgressesTableAnnotationComposer a)
+    f,
+  ) {
+    final $$StoredVersionProgressesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedVersionProgresses,
+          getReferencedColumn: (t) => t.versionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredVersionProgressesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedVersionProgresses,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> storedAnnotationVersionBindingsRefs<T extends Object>(
+    Expression<T> Function(
+      $$StoredAnnotationVersionBindingsTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$StoredAnnotationVersionBindingsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedAnnotationVersionBindings,
+          getReferencedColumn: (t) => t.versionId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredAnnotationVersionBindingsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedAnnotationVersionBindings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$StoredPublicationVersionsTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredPublicationVersionsTable,
+          StoredPublicationVersion,
+          $$StoredPublicationVersionsTableFilterComposer,
+          $$StoredPublicationVersionsTableOrderingComposer,
+          $$StoredPublicationVersionsTableAnnotationComposer,
+          $$StoredPublicationVersionsTableCreateCompanionBuilder,
+          $$StoredPublicationVersionsTableUpdateCompanionBuilder,
+          (
+            StoredPublicationVersion,
+            $$StoredPublicationVersionsTableReferences,
+          ),
+          StoredPublicationVersion,
+          PrefetchHooks Function({
+            bool publicationId,
+            bool storedPublicationVersionHeadsRefs,
+            bool storedVersionProgressesRefs,
+            bool storedAnnotationVersionBindingsRefs,
+          })
+        > {
+  $$StoredPublicationVersionsTableTableManager(
+    _$LocalDatabase db,
+    $StoredPublicationVersionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredPublicationVersionsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredPublicationVersionsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredPublicationVersionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> publicationId = const Value.absent(),
+                Value<String> format = const Value.absent(),
+                Value<String> sourceSha256 = const Value.absent(),
+                Value<String?> location = const Value.absent(),
+                Value<String> fileName = const Value.absent(),
+                Value<int> byteLength = const Value.absent(),
+                Value<int> sequence = const Value.absent(),
+                Value<String?> sourceLocation = const Value.absent(),
+                Value<String> structureJson = const Value.absent(),
+                Value<bool> retained = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredPublicationVersionsCompanion(
+                id: id,
+                publicationId: publicationId,
+                format: format,
+                sourceSha256: sourceSha256,
+                location: location,
+                fileName: fileName,
+                byteLength: byteLength,
+                sequence: sequence,
+                sourceLocation: sourceLocation,
+                structureJson: structureJson,
+                retained: retained,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String publicationId,
+                required String format,
+                required String sourceSha256,
+                Value<String?> location = const Value.absent(),
+                required String fileName,
+                required int byteLength,
+                Value<int> sequence = const Value.absent(),
+                Value<String?> sourceLocation = const Value.absent(),
+                Value<String> structureJson = const Value.absent(),
+                Value<bool> retained = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredPublicationVersionsCompanion.insert(
+                id: id,
+                publicationId: publicationId,
+                format: format,
+                sourceSha256: sourceSha256,
+                location: location,
+                fileName: fileName,
+                byteLength: byteLength,
+                sequence: sequence,
+                sourceLocation: sourceLocation,
+                structureJson: structureJson,
+                retained: retained,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$StoredPublicationVersionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                publicationId = false,
+                storedPublicationVersionHeadsRefs = false,
+                storedVersionProgressesRefs = false,
+                storedAnnotationVersionBindingsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (storedPublicationVersionHeadsRefs)
+                      db.storedPublicationVersionHeads,
+                    if (storedVersionProgressesRefs) db.storedVersionProgresses,
+                    if (storedAnnotationVersionBindingsRefs)
+                      db.storedAnnotationVersionBindings,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (publicationId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.publicationId,
+                                    referencedTable:
+                                        $$StoredPublicationVersionsTableReferences
+                                            ._publicationIdTable(db),
+                                    referencedColumn:
+                                        $$StoredPublicationVersionsTableReferences
+                                            ._publicationIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (storedPublicationVersionHeadsRefs)
+                        await $_getPrefetchedData<
+                          StoredPublicationVersion,
+                          $StoredPublicationVersionsTable,
+                          StoredPublicationVersionHead
+                        >(
+                          currentTable: table,
+                          referencedTable:
+                              $$StoredPublicationVersionsTableReferences
+                                  ._storedPublicationVersionHeadsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationVersionsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedPublicationVersionHeadsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.versionId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (storedVersionProgressesRefs)
+                        await $_getPrefetchedData<
+                          StoredPublicationVersion,
+                          $StoredPublicationVersionsTable,
+                          StoredVersionProgressesData
+                        >(
+                          currentTable: table,
+                          referencedTable:
+                              $$StoredPublicationVersionsTableReferences
+                                  ._storedVersionProgressesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationVersionsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedVersionProgressesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.versionId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (storedAnnotationVersionBindingsRefs)
+                        await $_getPrefetchedData<
+                          StoredPublicationVersion,
+                          $StoredPublicationVersionsTable,
+                          StoredAnnotationVersionBinding
+                        >(
+                          currentTable: table,
+                          referencedTable:
+                              $$StoredPublicationVersionsTableReferences
+                                  ._storedAnnotationVersionBindingsRefsTable(
+                                    db,
+                                  ),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationVersionsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedAnnotationVersionBindingsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.versionId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$StoredPublicationVersionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredPublicationVersionsTable,
+      StoredPublicationVersion,
+      $$StoredPublicationVersionsTableFilterComposer,
+      $$StoredPublicationVersionsTableOrderingComposer,
+      $$StoredPublicationVersionsTableAnnotationComposer,
+      $$StoredPublicationVersionsTableCreateCompanionBuilder,
+      $$StoredPublicationVersionsTableUpdateCompanionBuilder,
+      (StoredPublicationVersion, $$StoredPublicationVersionsTableReferences),
+      StoredPublicationVersion,
+      PrefetchHooks Function({
+        bool publicationId,
+        bool storedPublicationVersionHeadsRefs,
+        bool storedVersionProgressesRefs,
+        bool storedAnnotationVersionBindingsRefs,
+      })
+    >;
+typedef $$StoredPublicationVersionHeadsTableCreateCompanionBuilder =
+    StoredPublicationVersionHeadsCompanion Function({
+      required String publicationId,
+      required String versionId,
+      required int generation,
+      Value<int> rowid,
+    });
+typedef $$StoredPublicationVersionHeadsTableUpdateCompanionBuilder =
+    StoredPublicationVersionHeadsCompanion Function({
+      Value<String> publicationId,
+      Value<String> versionId,
+      Value<int> generation,
+      Value<int> rowid,
+    });
+
+final class $$StoredPublicationVersionHeadsTableReferences
+    extends
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredPublicationVersionHeadsTable,
+          StoredPublicationVersionHead
+        > {
+  $$StoredPublicationVersionHeadsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StoredPublicationsTable _publicationIdTable(_$LocalDatabase db) =>
+      db.storedPublications.createAlias(
+        $_aliasNameGenerator(
+          db.storedPublicationVersionHeads.publicationId,
+          db.storedPublications.id,
+        ),
+      );
+
+  $$StoredPublicationsTableProcessedTableManager get publicationId {
+    final $_column = $_itemColumn<String>('publication_id')!;
+
+    final manager = $$StoredPublicationsTableTableManager(
+      $_db,
+      $_db.storedPublications,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_publicationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StoredPublicationVersionsTable _versionIdTable(_$LocalDatabase db) =>
+      db.storedPublicationVersions.createAlias(
+        $_aliasNameGenerator(
+          db.storedPublicationVersionHeads.versionId,
+          db.storedPublicationVersions.id,
+        ),
+      );
+
+  $$StoredPublicationVersionsTableProcessedTableManager get versionId {
+    final $_column = $_itemColumn<String>('version_id')!;
+
+    final manager = $$StoredPublicationVersionsTableTableManager(
+      $_db,
+      $_db.storedPublicationVersions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_versionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$StoredPublicationVersionHeadsTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredPublicationVersionHeadsTable> {
+  $$StoredPublicationVersionHeadsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StoredPublicationsTableFilterComposer get publicationId {
+    final $$StoredPublicationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableFilterComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableFilterComposer get versionId {
+    final $$StoredPublicationVersionsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredPublicationVersionHeadsTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredPublicationVersionHeadsTable> {
+  $$StoredPublicationVersionHeadsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StoredPublicationsTableOrderingComposer get publicationId {
+    final $$StoredPublicationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableOrderingComposer get versionId {
+    final $$StoredPublicationVersionsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableOrderingComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredPublicationVersionHeadsTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredPublicationVersionHeadsTable> {
+  $$StoredPublicationVersionHeadsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => column,
+  );
+
+  $$StoredPublicationsTableAnnotationComposer get publicationId {
+    final $$StoredPublicationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.publicationId,
+          referencedTable: $db.storedPublications,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublications,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableAnnotationComposer get versionId {
+    final $$StoredPublicationVersionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredPublicationVersionHeadsTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredPublicationVersionHeadsTable,
+          StoredPublicationVersionHead,
+          $$StoredPublicationVersionHeadsTableFilterComposer,
+          $$StoredPublicationVersionHeadsTableOrderingComposer,
+          $$StoredPublicationVersionHeadsTableAnnotationComposer,
+          $$StoredPublicationVersionHeadsTableCreateCompanionBuilder,
+          $$StoredPublicationVersionHeadsTableUpdateCompanionBuilder,
+          (
+            StoredPublicationVersionHead,
+            $$StoredPublicationVersionHeadsTableReferences,
+          ),
+          StoredPublicationVersionHead,
+          PrefetchHooks Function({bool publicationId, bool versionId})
+        > {
+  $$StoredPublicationVersionHeadsTableTableManager(
+    _$LocalDatabase db,
+    $StoredPublicationVersionHeadsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredPublicationVersionHeadsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredPublicationVersionHeadsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredPublicationVersionHeadsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> publicationId = const Value.absent(),
+                Value<String> versionId = const Value.absent(),
+                Value<int> generation = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredPublicationVersionHeadsCompanion(
+                publicationId: publicationId,
+                versionId: versionId,
+                generation: generation,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String publicationId,
+                required String versionId,
+                required int generation,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredPublicationVersionHeadsCompanion.insert(
+                publicationId: publicationId,
+                versionId: versionId,
+                generation: generation,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$StoredPublicationVersionHeadsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({publicationId = false, versionId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (publicationId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.publicationId,
+                                referencedTable:
+                                    $$StoredPublicationVersionHeadsTableReferences
+                                        ._publicationIdTable(db),
+                                referencedColumn:
+                                    $$StoredPublicationVersionHeadsTableReferences
+                                        ._publicationIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+                    if (versionId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.versionId,
+                                referencedTable:
+                                    $$StoredPublicationVersionHeadsTableReferences
+                                        ._versionIdTable(db),
+                                referencedColumn:
+                                    $$StoredPublicationVersionHeadsTableReferences
+                                        ._versionIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$StoredPublicationVersionHeadsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredPublicationVersionHeadsTable,
+      StoredPublicationVersionHead,
+      $$StoredPublicationVersionHeadsTableFilterComposer,
+      $$StoredPublicationVersionHeadsTableOrderingComposer,
+      $$StoredPublicationVersionHeadsTableAnnotationComposer,
+      $$StoredPublicationVersionHeadsTableCreateCompanionBuilder,
+      $$StoredPublicationVersionHeadsTableUpdateCompanionBuilder,
+      (
+        StoredPublicationVersionHead,
+        $$StoredPublicationVersionHeadsTableReferences,
+      ),
+      StoredPublicationVersionHead,
+      PrefetchHooks Function({bool publicationId, bool versionId})
+    >;
+typedef $$StoredVersionProgressesTableCreateCompanionBuilder =
+    StoredVersionProgressesCompanion Function({
+      required String publicationId,
+      required String versionId,
+      required String locatorType,
+      required String locatorValue,
+      Value<double?> progression,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$StoredVersionProgressesTableUpdateCompanionBuilder =
+    StoredVersionProgressesCompanion Function({
+      Value<String> publicationId,
+      Value<String> versionId,
+      Value<String> locatorType,
+      Value<String> locatorValue,
+      Value<double?> progression,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$StoredVersionProgressesTableReferences
+    extends
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredVersionProgressesTable,
+          StoredVersionProgressesData
+        > {
+  $$StoredVersionProgressesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StoredPublicationsTable _publicationIdTable(_$LocalDatabase db) =>
+      db.storedPublications.createAlias(
+        $_aliasNameGenerator(
+          db.storedVersionProgresses.publicationId,
+          db.storedPublications.id,
+        ),
+      );
+
+  $$StoredPublicationsTableProcessedTableManager get publicationId {
+    final $_column = $_itemColumn<String>('publication_id')!;
+
+    final manager = $$StoredPublicationsTableTableManager(
+      $_db,
+      $_db.storedPublications,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_publicationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StoredPublicationVersionsTable _versionIdTable(_$LocalDatabase db) =>
+      db.storedPublicationVersions.createAlias(
+        $_aliasNameGenerator(
+          db.storedVersionProgresses.versionId,
+          db.storedPublicationVersions.id,
+        ),
+      );
+
+  $$StoredPublicationVersionsTableProcessedTableManager get versionId {
+    final $_column = $_itemColumn<String>('version_id')!;
+
+    final manager = $$StoredPublicationVersionsTableTableManager(
+      $_db,
+      $_db.storedPublicationVersions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_versionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$StoredVersionProgressesTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredVersionProgressesTable> {
+  $$StoredVersionProgressesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get progression => $composableBuilder(
+    column: $table.progression,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StoredPublicationsTableFilterComposer get publicationId {
+    final $$StoredPublicationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableFilterComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableFilterComposer get versionId {
+    final $$StoredPublicationVersionsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredVersionProgressesTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredVersionProgressesTable> {
+  $$StoredVersionProgressesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get progression => $composableBuilder(
+    column: $table.progression,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StoredPublicationsTableOrderingComposer get publicationId {
+    final $$StoredPublicationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableOrderingComposer get versionId {
+    final $$StoredPublicationVersionsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableOrderingComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredVersionProgressesTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredVersionProgressesTable> {
+  $$StoredVersionProgressesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get progression => $composableBuilder(
+    column: $table.progression,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$StoredPublicationsTableAnnotationComposer get publicationId {
+    final $$StoredPublicationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.publicationId,
+          referencedTable: $db.storedPublications,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublications,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableAnnotationComposer get versionId {
+    final $$StoredPublicationVersionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredVersionProgressesTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredVersionProgressesTable,
+          StoredVersionProgressesData,
+          $$StoredVersionProgressesTableFilterComposer,
+          $$StoredVersionProgressesTableOrderingComposer,
+          $$StoredVersionProgressesTableAnnotationComposer,
+          $$StoredVersionProgressesTableCreateCompanionBuilder,
+          $$StoredVersionProgressesTableUpdateCompanionBuilder,
+          (
+            StoredVersionProgressesData,
+            $$StoredVersionProgressesTableReferences,
+          ),
+          StoredVersionProgressesData,
+          PrefetchHooks Function({bool publicationId, bool versionId})
+        > {
+  $$StoredVersionProgressesTableTableManager(
+    _$LocalDatabase db,
+    $StoredVersionProgressesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredVersionProgressesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredVersionProgressesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredVersionProgressesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> publicationId = const Value.absent(),
+                Value<String> versionId = const Value.absent(),
+                Value<String> locatorType = const Value.absent(),
+                Value<String> locatorValue = const Value.absent(),
+                Value<double?> progression = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredVersionProgressesCompanion(
+                publicationId: publicationId,
+                versionId: versionId,
+                locatorType: locatorType,
+                locatorValue: locatorValue,
+                progression: progression,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String publicationId,
+                required String versionId,
+                required String locatorType,
+                required String locatorValue,
+                Value<double?> progression = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredVersionProgressesCompanion.insert(
+                publicationId: publicationId,
+                versionId: versionId,
+                locatorType: locatorType,
+                locatorValue: locatorValue,
+                progression: progression,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$StoredVersionProgressesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({publicationId = false, versionId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (publicationId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.publicationId,
+                                referencedTable:
+                                    $$StoredVersionProgressesTableReferences
+                                        ._publicationIdTable(db),
+                                referencedColumn:
+                                    $$StoredVersionProgressesTableReferences
+                                        ._publicationIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+                    if (versionId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.versionId,
+                                referencedTable:
+                                    $$StoredVersionProgressesTableReferences
+                                        ._versionIdTable(db),
+                                referencedColumn:
+                                    $$StoredVersionProgressesTableReferences
+                                        ._versionIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$StoredVersionProgressesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredVersionProgressesTable,
+      StoredVersionProgressesData,
+      $$StoredVersionProgressesTableFilterComposer,
+      $$StoredVersionProgressesTableOrderingComposer,
+      $$StoredVersionProgressesTableAnnotationComposer,
+      $$StoredVersionProgressesTableCreateCompanionBuilder,
+      $$StoredVersionProgressesTableUpdateCompanionBuilder,
+      (StoredVersionProgressesData, $$StoredVersionProgressesTableReferences),
+      StoredVersionProgressesData,
+      PrefetchHooks Function({bool publicationId, bool versionId})
+    >;
+typedef $$StoredAnnotationVersionBindingsTableCreateCompanionBuilder =
+    StoredAnnotationVersionBindingsCompanion Function({
+      required String id,
+      required String publicationId,
+      required String annotationId,
+      required String versionId,
+      required String locatorType,
+      required String locatorValue,
+      required String quote,
+      required String anchorProof,
+      required String originalJson,
+      Value<String?> previousId,
+      required DateTime createdAt,
+      Value<DateTime?> revokedAt,
+      Value<int> rowid,
+    });
+typedef $$StoredAnnotationVersionBindingsTableUpdateCompanionBuilder =
+    StoredAnnotationVersionBindingsCompanion Function({
+      Value<String> id,
+      Value<String> publicationId,
+      Value<String> annotationId,
+      Value<String> versionId,
+      Value<String> locatorType,
+      Value<String> locatorValue,
+      Value<String> quote,
+      Value<String> anchorProof,
+      Value<String> originalJson,
+      Value<String?> previousId,
+      Value<DateTime> createdAt,
+      Value<DateTime?> revokedAt,
+      Value<int> rowid,
+    });
+
+final class $$StoredAnnotationVersionBindingsTableReferences
+    extends
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredAnnotationVersionBindingsTable,
+          StoredAnnotationVersionBinding
+        > {
+  $$StoredAnnotationVersionBindingsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StoredPublicationsTable _publicationIdTable(_$LocalDatabase db) =>
+      db.storedPublications.createAlias(
+        $_aliasNameGenerator(
+          db.storedAnnotationVersionBindings.publicationId,
+          db.storedPublications.id,
+        ),
+      );
+
+  $$StoredPublicationsTableProcessedTableManager get publicationId {
+    final $_column = $_itemColumn<String>('publication_id')!;
+
+    final manager = $$StoredPublicationsTableTableManager(
+      $_db,
+      $_db.storedPublications,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_publicationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $StoredPublicationVersionsTable _versionIdTable(_$LocalDatabase db) =>
+      db.storedPublicationVersions.createAlias(
+        $_aliasNameGenerator(
+          db.storedAnnotationVersionBindings.versionId,
+          db.storedPublicationVersions.id,
+        ),
+      );
+
+  $$StoredPublicationVersionsTableProcessedTableManager get versionId {
+    final $_column = $_itemColumn<String>('version_id')!;
+
+    final manager = $$StoredPublicationVersionsTableTableManager(
+      $_db,
+      $_db.storedPublicationVersions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_versionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$StoredAnnotationVersionBindingsTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredAnnotationVersionBindingsTable> {
+  $$StoredAnnotationVersionBindingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get annotationId => $composableBuilder(
+    column: $table.annotationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get quote => $composableBuilder(
+    column: $table.quote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get anchorProof => $composableBuilder(
+    column: $table.anchorProof,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originalJson => $composableBuilder(
+    column: $table.originalJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get previousId => $composableBuilder(
+    column: $table.previousId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get revokedAt => $composableBuilder(
+    column: $table.revokedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StoredPublicationsTableFilterComposer get publicationId {
+    final $$StoredPublicationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableFilterComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableFilterComposer get versionId {
+    final $$StoredPublicationVersionsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableFilterComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredAnnotationVersionBindingsTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredAnnotationVersionBindingsTable> {
+  $$StoredAnnotationVersionBindingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get annotationId => $composableBuilder(
+    column: $table.annotationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get quote => $composableBuilder(
+    column: $table.quote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get anchorProof => $composableBuilder(
+    column: $table.anchorProof,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originalJson => $composableBuilder(
+    column: $table.originalJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get previousId => $composableBuilder(
+    column: $table.previousId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get revokedAt => $composableBuilder(
+    column: $table.revokedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StoredPublicationsTableOrderingComposer get publicationId {
+    final $$StoredPublicationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableOrderingComposer get versionId {
+    final $$StoredPublicationVersionsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableOrderingComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredAnnotationVersionBindingsTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredAnnotationVersionBindingsTable> {
+  $$StoredAnnotationVersionBindingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get annotationId => $composableBuilder(
+    column: $table.annotationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get quote =>
+      $composableBuilder(column: $table.quote, builder: (column) => column);
+
+  GeneratedColumn<String> get anchorProof => $composableBuilder(
+    column: $table.anchorProof,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get originalJson => $composableBuilder(
+    column: $table.originalJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get previousId => $composableBuilder(
+    column: $table.previousId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get revokedAt =>
+      $composableBuilder(column: $table.revokedAt, builder: (column) => column);
+
+  $$StoredPublicationsTableAnnotationComposer get publicationId {
+    final $$StoredPublicationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.publicationId,
+          referencedTable: $db.storedPublications,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublications,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$StoredPublicationVersionsTableAnnotationComposer get versionId {
+    final $$StoredPublicationVersionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.versionId,
+          referencedTable: $db.storedPublicationVersions,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationVersionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublicationVersions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredAnnotationVersionBindingsTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredAnnotationVersionBindingsTable,
+          StoredAnnotationVersionBinding,
+          $$StoredAnnotationVersionBindingsTableFilterComposer,
+          $$StoredAnnotationVersionBindingsTableOrderingComposer,
+          $$StoredAnnotationVersionBindingsTableAnnotationComposer,
+          $$StoredAnnotationVersionBindingsTableCreateCompanionBuilder,
+          $$StoredAnnotationVersionBindingsTableUpdateCompanionBuilder,
+          (
+            StoredAnnotationVersionBinding,
+            $$StoredAnnotationVersionBindingsTableReferences,
+          ),
+          StoredAnnotationVersionBinding,
+          PrefetchHooks Function({bool publicationId, bool versionId})
+        > {
+  $$StoredAnnotationVersionBindingsTableTableManager(
+    _$LocalDatabase db,
+    $StoredAnnotationVersionBindingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredAnnotationVersionBindingsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredAnnotationVersionBindingsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredAnnotationVersionBindingsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> publicationId = const Value.absent(),
+                Value<String> annotationId = const Value.absent(),
+                Value<String> versionId = const Value.absent(),
+                Value<String> locatorType = const Value.absent(),
+                Value<String> locatorValue = const Value.absent(),
+                Value<String> quote = const Value.absent(),
+                Value<String> anchorProof = const Value.absent(),
+                Value<String> originalJson = const Value.absent(),
+                Value<String?> previousId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> revokedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredAnnotationVersionBindingsCompanion(
+                id: id,
+                publicationId: publicationId,
+                annotationId: annotationId,
+                versionId: versionId,
+                locatorType: locatorType,
+                locatorValue: locatorValue,
+                quote: quote,
+                anchorProof: anchorProof,
+                originalJson: originalJson,
+                previousId: previousId,
+                createdAt: createdAt,
+                revokedAt: revokedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String publicationId,
+                required String annotationId,
+                required String versionId,
+                required String locatorType,
+                required String locatorValue,
+                required String quote,
+                required String anchorProof,
+                required String originalJson,
+                Value<String?> previousId = const Value.absent(),
+                required DateTime createdAt,
+                Value<DateTime?> revokedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredAnnotationVersionBindingsCompanion.insert(
+                id: id,
+                publicationId: publicationId,
+                annotationId: annotationId,
+                versionId: versionId,
+                locatorType: locatorType,
+                locatorValue: locatorValue,
+                quote: quote,
+                anchorProof: anchorProof,
+                originalJson: originalJson,
+                previousId: previousId,
+                createdAt: createdAt,
+                revokedAt: revokedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$StoredAnnotationVersionBindingsTableReferences(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({publicationId = false, versionId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (publicationId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.publicationId,
+                                referencedTable:
+                                    $$StoredAnnotationVersionBindingsTableReferences
+                                        ._publicationIdTable(db),
+                                referencedColumn:
+                                    $$StoredAnnotationVersionBindingsTableReferences
+                                        ._publicationIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+                    if (versionId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.versionId,
+                                referencedTable:
+                                    $$StoredAnnotationVersionBindingsTableReferences
+                                        ._versionIdTable(db),
+                                referencedColumn:
+                                    $$StoredAnnotationVersionBindingsTableReferences
+                                        ._versionIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$StoredAnnotationVersionBindingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredAnnotationVersionBindingsTable,
+      StoredAnnotationVersionBinding,
+      $$StoredAnnotationVersionBindingsTableFilterComposer,
+      $$StoredAnnotationVersionBindingsTableOrderingComposer,
+      $$StoredAnnotationVersionBindingsTableAnnotationComposer,
+      $$StoredAnnotationVersionBindingsTableCreateCompanionBuilder,
+      $$StoredAnnotationVersionBindingsTableUpdateCompanionBuilder,
+      (
+        StoredAnnotationVersionBinding,
+        $$StoredAnnotationVersionBindingsTableReferences,
+      ),
+      StoredAnnotationVersionBinding,
+      PrefetchHooks Function({bool publicationId, bool versionId})
+    >;
+typedef $$StoredPublicationVersionOperationsTableCreateCompanionBuilder =
+    StoredPublicationVersionOperationsCompanion Function({
+      required String id,
+      required String publicationId,
+      required String kind,
+      required String state,
+      required String payloadJson,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$StoredPublicationVersionOperationsTableUpdateCompanionBuilder =
+    StoredPublicationVersionOperationsCompanion Function({
+      Value<String> id,
+      Value<String> publicationId,
+      Value<String> kind,
+      Value<String> state,
+      Value<String> payloadJson,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$StoredPublicationVersionOperationsTableReferences
+    extends
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredPublicationVersionOperationsTable,
+          StoredPublicationVersionOperation
+        > {
+  $$StoredPublicationVersionOperationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StoredPublicationsTable _publicationIdTable(_$LocalDatabase db) =>
+      db.storedPublications.createAlias(
+        $_aliasNameGenerator(
+          db.storedPublicationVersionOperations.publicationId,
+          db.storedPublications.id,
+        ),
+      );
+
+  $$StoredPublicationsTableProcessedTableManager get publicationId {
+    final $_column = $_itemColumn<String>('publication_id')!;
+
+    final manager = $$StoredPublicationsTableTableManager(
+      $_db,
+      $_db.storedPublications,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_publicationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$StoredPublicationVersionOperationsTableFilterComposer
+    extends
+        Composer<_$LocalDatabase, $StoredPublicationVersionOperationsTable> {
+  $$StoredPublicationVersionOperationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StoredPublicationsTableFilterComposer get publicationId {
+    final $$StoredPublicationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableFilterComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StoredPublicationVersionOperationsTableOrderingComposer
+    extends
+        Composer<_$LocalDatabase, $StoredPublicationVersionOperationsTable> {
+  $$StoredPublicationVersionOperationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StoredPublicationsTableOrderingComposer get publicationId {
+    final $$StoredPublicationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StoredPublicationVersionOperationsTableAnnotationComposer
+    extends
+        Composer<_$LocalDatabase, $StoredPublicationVersionOperationsTable> {
+  $$StoredPublicationVersionOperationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$StoredPublicationsTableAnnotationComposer get publicationId {
+    final $$StoredPublicationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.publicationId,
+          referencedTable: $db.storedPublications,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublications,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredPublicationVersionOperationsTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredPublicationVersionOperationsTable,
+          StoredPublicationVersionOperation,
+          $$StoredPublicationVersionOperationsTableFilterComposer,
+          $$StoredPublicationVersionOperationsTableOrderingComposer,
+          $$StoredPublicationVersionOperationsTableAnnotationComposer,
+          $$StoredPublicationVersionOperationsTableCreateCompanionBuilder,
+          $$StoredPublicationVersionOperationsTableUpdateCompanionBuilder,
+          (
+            StoredPublicationVersionOperation,
+            $$StoredPublicationVersionOperationsTableReferences,
+          ),
+          StoredPublicationVersionOperation,
+          PrefetchHooks Function({bool publicationId})
+        > {
+  $$StoredPublicationVersionOperationsTableTableManager(
+    _$LocalDatabase db,
+    $StoredPublicationVersionOperationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredPublicationVersionOperationsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredPublicationVersionOperationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredPublicationVersionOperationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> publicationId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String> payloadJson = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredPublicationVersionOperationsCompanion(
+                id: id,
+                publicationId: publicationId,
+                kind: kind,
+                state: state,
+                payloadJson: payloadJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String publicationId,
+                required String kind,
+                required String state,
+                required String payloadJson,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredPublicationVersionOperationsCompanion.insert(
+                id: id,
+                publicationId: publicationId,
+                kind: kind,
+                state: state,
+                payloadJson: payloadJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$StoredPublicationVersionOperationsTableReferences(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({publicationId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (publicationId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.publicationId,
+                                referencedTable:
+                                    $$StoredPublicationVersionOperationsTableReferences
+                                        ._publicationIdTable(db),
+                                referencedColumn:
+                                    $$StoredPublicationVersionOperationsTableReferences
+                                        ._publicationIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$StoredPublicationVersionOperationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredPublicationVersionOperationsTable,
+      StoredPublicationVersionOperation,
+      $$StoredPublicationVersionOperationsTableFilterComposer,
+      $$StoredPublicationVersionOperationsTableOrderingComposer,
+      $$StoredPublicationVersionOperationsTableAnnotationComposer,
+      $$StoredPublicationVersionOperationsTableCreateCompanionBuilder,
+      $$StoredPublicationVersionOperationsTableUpdateCompanionBuilder,
+      (
+        StoredPublicationVersionOperation,
+        $$StoredPublicationVersionOperationsTableReferences,
+      ),
+      StoredPublicationVersionOperation,
+      PrefetchHooks Function({bool publicationId})
+    >;
 
 class $LocalDatabaseManager {
   final _$LocalDatabase _db;
@@ -8699,4 +14633,32 @@ class $LocalDatabaseManager {
       );
   $$StoredAudioTracksTableTableManager get storedAudioTracks =>
       $$StoredAudioTracksTableTableManager(_db, _db.storedAudioTracks);
+  $$StoredPublicationVersionsTableTableManager get storedPublicationVersions =>
+      $$StoredPublicationVersionsTableTableManager(
+        _db,
+        _db.storedPublicationVersions,
+      );
+  $$StoredPublicationVersionHeadsTableTableManager
+  get storedPublicationVersionHeads =>
+      $$StoredPublicationVersionHeadsTableTableManager(
+        _db,
+        _db.storedPublicationVersionHeads,
+      );
+  $$StoredVersionProgressesTableTableManager get storedVersionProgresses =>
+      $$StoredVersionProgressesTableTableManager(
+        _db,
+        _db.storedVersionProgresses,
+      );
+  $$StoredAnnotationVersionBindingsTableTableManager
+  get storedAnnotationVersionBindings =>
+      $$StoredAnnotationVersionBindingsTableTableManager(
+        _db,
+        _db.storedAnnotationVersionBindings,
+      );
+  $$StoredPublicationVersionOperationsTableTableManager
+  get storedPublicationVersionOperations =>
+      $$StoredPublicationVersionOperationsTableTableManager(
+        _db,
+        _db.storedPublicationVersionOperations,
+      );
 }

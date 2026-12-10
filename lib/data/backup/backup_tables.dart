@@ -65,6 +65,31 @@ List<BackupTable> backupTables(LocalDatabase db) => [
   ),
   _BackupTable(db.storedReadingSessions, StoredReadingSession.fromJson, ['id']),
   _BackupTable(db.storedAudioTracks, StoredAudioTrack.fromJson, ['id']),
+  _BackupTable(
+    db.storedPublicationVersions,
+    StoredPublicationVersion.fromJson,
+    ['id'],
+  ),
+  _BackupTable(
+    db.storedPublicationVersionHeads,
+    StoredPublicationVersionHead.fromJson,
+    ['publicationId'],
+  ),
+  _BackupTable(
+    db.storedVersionProgresses,
+    StoredVersionProgressesData.fromJson,
+    ['publicationId', 'versionId'],
+  ),
+  _BackupTable(
+    db.storedAnnotationVersionBindings,
+    StoredAnnotationVersionBinding.fromJson,
+    ['id'],
+  ),
+  _BackupTable(
+    db.storedPublicationVersionOperations,
+    StoredPublicationVersionOperation.fromJson,
+    ['id'],
+  ),
 ];
 
 Map<String, List<Map<String, dynamic>>> validateBackupTables(
@@ -100,6 +125,15 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
     for (final row in input['stored_publications'] as List) {
       row.putIfAbsent('metadataJson', () => '{}');
       row.putIfAbsent('userMetadataJson', () => '{}');
+    }
+  }
+  if (manifest['schema'] < 16) {
+    for (final name in publicationVersionBackupTables) {
+      final existing = input[name];
+      if (existing != null && (existing is! List || existing.isNotEmpty)) {
+        throw const FormatException('Unexpected versions in legacy backup');
+      }
+      input[name] = <dynamic>[];
     }
   }
   if (input.length != definitions.length ||
@@ -224,6 +258,7 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
     'stored_collection_publications',
     'stored_reading_sessions',
     'stored_audio_tracks',
+    ...publicationVersionBackupTables,
   ]) {
     for (final row in normalized[name]!) {
       if (!books.contains(row['publicationId'])) {
@@ -235,5 +270,42 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
       }
     }
   }
+  final versions = {
+    for (final v in normalized['stored_publication_versions']!) v['id']: v,
+  };
+  for (final version in versions.values) {
+    final source = version['sourceLocation'] == null
+        ? null
+        : Uri.parse(version['sourceLocation'] as String);
+    if (!RegExp(r'^[a-f0-9]{64}$')
+            .hasMatch(version['sourceSha256'] as String) ||
+        (version['byteLength'] as int) < 1 ||
+        (version['sequence'] as int) < 0 ||
+        source?.userInfo.isNotEmpty == true ||
+        version['location'] != null &&
+            Uri.parse(version['location'] as String).scheme != 'file') {
+      throw const FormatException('Invalid backup version');
+    }
+  }
+  for (final name in [
+    'stored_publication_version_heads',
+    'stored_version_progresses',
+    'stored_annotation_version_bindings',
+  ]) {
+    for (final row in normalized[name]!) {
+      if (versions[row['versionId']]?['publicationId'] !=
+          row['publicationId']) {
+        throw const FormatException('Missing or foreign backup version');
+      }
+    }
+  }
   return normalized;
 }
+
+const publicationVersionBackupTables = [
+  'stored_publication_versions',
+  'stored_publication_version_heads',
+  'stored_version_progresses',
+  'stored_annotation_version_bindings',
+  'stored_publication_version_operations',
+];

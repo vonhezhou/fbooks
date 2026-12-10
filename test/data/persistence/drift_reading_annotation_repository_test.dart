@@ -1,3 +1,5 @@
+import '../../support/drop_publication_version_tables.dart';
+
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -77,6 +79,7 @@ void main() {
     await old.customStatement(
       'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
     );
+    await dropPublicationVersionTables(old);
     await old.customStatement('PRAGMA user_version = 8');
     await old.close();
     final database = LocalDatabase.forTesting(NativeDatabase(file));
@@ -94,7 +97,7 @@ void main() {
     expect(
       (await database.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      15,
+      16,
     );
     await database.close();
     final reopened = LocalDatabase.forTesting(NativeDatabase(file));

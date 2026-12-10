@@ -11,6 +11,8 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
+import 'package:fbooks/domain/publication/publication_version.dart';
+import 'package:fbooks/application/library/publication_versions.dart';
 import 'package:fbooks/domain/reading/comic_archive_file_name_encoding_repository.dart';
 import 'package:logging/logging.dart';
 import 'package:uuid/uuid.dart';
@@ -27,6 +29,7 @@ class LocalPublicationRepairer {
     this.publicationCoverStore,
     this.assetWriter,
     this.sharedIdentity,
+    this.versions,
     Uuid? uuid,
   }) : _uuid = uuid ?? const Uuid();
 
@@ -38,6 +41,7 @@ class LocalPublicationRepairer {
   final PublicationCoverStore? publicationCoverStore;
   final LocalPublicationAssetWriter? assetWriter;
   final SharedPublicationIdentity? sharedIdentity;
+  final PublicationVersions? versions;
   final Uuid _uuid;
 
   Future<Publication> repair({
@@ -51,6 +55,61 @@ class LocalPublicationRepairer {
       );
     } finally {
       await replacement.access?.release();
+    }
+  }
+
+  Future<Publication> _refreshVersionMetadata(Publication repaired) async {
+    final location = repaired.assets
+        .firstWhere((a) => a.kind.isReadableLocalFile)
+        .location;
+    final inspection = await publicationFormatInspector?.inspect(
+      format: repaired.format,
+      location: location,
+    );
+    if (inspection?.metadata case final metadata?) {
+      repaired = metadata.applyTo(repaired);
+    }
+    final oldCovers = repaired.assets
+        .where((a) => a.kind == PublicationAssetKind.coverImage)
+        .toList();
+    final covers = publicationCoverStore;
+    PublicationAsset? newCover;
+    var committed = false;
+    try {
+      if (covers != null) {
+        if (inspection?.cover case final payload?) {
+          newCover = await covers.save(publication: repaired, payload: payload);
+        }
+        repaired = covers.replace(repaired, newCover);
+      }
+      // 内容已由版本事务提交；元数据仍保持独立生命周期和用户覆盖。
+      await _repository.save(repaired);
+      committed = true;
+      if (covers != null) {
+        for (final old in oldCovers) {
+          if (old.kind.isManagedByFbooks &&
+              old.location != newCover?.location) {
+            try {
+              await _managedAssetStore.delete(old.location);
+            } catch (error) {
+              _logger.warning(
+                'Previous generated cover cleanup remains pending: ${error.runtimeType}',
+              );
+            }
+          }
+        }
+      }
+      return repaired;
+    } finally {
+      if (!committed && newCover != null) {
+        try {
+          await _managedAssetStore.delete(newCover.location);
+        } catch (error) {
+          _logger.warning(
+            'Unpublished version cover cleanup remains pending: ${error.runtimeType}',
+          );
+        }
+      }
     }
   }
 
@@ -91,6 +150,27 @@ class LocalPublicationRepairer {
       throw StateError(
         'The selected file already belongs to ${existing.title}',
       );
+    }
+
+    final versionService = versions;
+    if (versionService != null &&
+        supportsPublicationVersions(publication.format)) {
+      // 文件缺失且未纳管时，无法声称保留此前原件，继续原有缺失修复。
+      final current = await versionService.repository.head(publicationId);
+      final readable = publication.assets
+          .where((a) => a.kind.isReadableLocalFile)
+          .firstOrNull;
+      if (current != null ||
+          readable != null && await File.fromUri(readable.location).exists()) {
+        await versionService.ensureCurrent(publicationId);
+        await versionService.add(
+          publicationId: publicationId,
+          input: replacement,
+        );
+        return _refreshVersionMetadata(
+          (await _repository.findById(publicationId))!,
+        );
+      }
     }
 
     final assetIndex = publication.assets.indexWhere(

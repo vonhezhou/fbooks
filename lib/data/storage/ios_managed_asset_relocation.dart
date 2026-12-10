@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -53,6 +54,76 @@ Future<void> relocateIosManagedAssets(
           Variable(previous),
         ],
       );
+    }
+    final versionTable = await database
+        .customSelect(
+          "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'stored_publication_versions'",
+        )
+        .get();
+    if (versionTable.isNotEmpty) {
+      final versions = await database
+          .customSelect(
+            'SELECT id, location FROM stored_publication_versions WHERE location IS NOT NULL',
+          )
+          .get();
+      for (final row in versions) {
+        final previous = row.read<String>('location');
+        final next = await relocated(previous);
+        if (next == null) continue;
+        await database.customUpdate(
+          'UPDATE stored_publication_versions SET location = ? WHERE id = ? AND location = ?',
+          variables: [
+            Variable(next),
+            Variable(row.read<String>('id')),
+            Variable(previous),
+          ],
+        );
+      }
+      final operations = await database
+          .customSelect(
+            "SELECT id, payload_json FROM stored_publication_version_operations WHERE state IN ('prepared', 'cleanup')",
+          )
+          .get();
+      for (final operation in operations) {
+        final original = operation.read<String>('payload_json');
+        Map<String, dynamic> payload;
+        try {
+          payload = Map<String, dynamic>.from(jsonDecode(original) as Map);
+        } on Object {
+          // 未知／损坏的日志原文保留，不猜测或执行其中的文件动作。
+          continue;
+        }
+        var changed = false;
+        for (final key in [
+          'location',
+          'duplicateManagedLocation',
+          'unavailableLocation',
+          'previousLocation',
+        ]) {
+          final previous = payload[key];
+          if (previous is! String) continue;
+          var next = await relocated(previous);
+          if (next == null && key == 'location') {
+            final part = await relocated('$previous.part');
+            if (part != null) {
+              next = part.substring(0, part.length - '.part'.length);
+            }
+          }
+          if (next == null) continue;
+          payload[key] = next;
+          changed = true;
+        }
+        if (changed) {
+          await database.customUpdate(
+            'UPDATE stored_publication_version_operations SET payload_json = ? WHERE id = ? AND payload_json = ?',
+            variables: [
+              Variable(jsonEncode(payload)),
+              Variable(operation.read<String>('id')),
+              Variable(original),
+            ],
+          );
+        }
+      }
     }
     for (final table in ['stored_publications', 'stored_book_collections']) {
       final rows = await database

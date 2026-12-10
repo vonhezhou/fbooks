@@ -6,6 +6,8 @@ import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:fbooks/domain/reading/comic_archive_file_name_encoding_repository.dart';
 import 'package:logging/logging.dart';
+import 'package:fbooks/domain/publication/publication_version.dart';
+import 'package:fbooks/application/library/publication_versions.dart';
 
 final _logger = Logger('library.removal');
 
@@ -14,13 +16,17 @@ class LibraryPublicationRemover {
   LibraryPublicationRemover(
     this._repository,
     this._managedAssetStore,
-    this._comicArchiveFileNameEncodingRepository,
-  );
+    this._comicArchiveFileNameEncodingRepository, {
+    this.versions,
+    this.versionSessions,
+  });
 
   final PublicationRepository _repository;
   final ManagedAssetStore _managedAssetStore;
   final ComicArchiveFileNameEncodingRepository
   _comicArchiveFileNameEncodingRepository;
+  final PublicationVersionRepository? versions;
+  final PublicationVersionSessions? versionSessions;
 
   Future<PublicationRemovalResult> remove(
     PublicationId publicationId, {
@@ -31,10 +37,23 @@ class LibraryPublicationRemover {
       throw StateError('Publication $publicationId was not found');
     }
 
-    final filesToDelete = managedFilesToDelete(
-      publication,
-      deleteManagedFiles: deleteManagedFiles,
-    );
+    await versionSessions?.suspend(publicationId);
+
+    final filesToDelete = <Uri>[
+      ...managedFilesToDelete(
+        publication,
+        deleteManagedFiles: deleteManagedFiles,
+      ),
+    ];
+    if (publication.source.kind == LibrarySourceKind.local ||
+        deleteManagedFiles) {
+      filesToDelete.addAll([
+        for (final v
+            in await versions?.list(publicationId) ?? <PublicationVersion>[])
+          if (v.location != null && !filesToDelete.contains(v.location))
+            v.location!,
+      ]);
+    }
     await _repository.delete(publicationId);
     await _comicArchiveFileNameEncodingRepository.delete(publicationId);
 

@@ -1,3 +1,5 @@
+import '../../support/drop_publication_version_tables.dart';
+
 import 'package:fbooks/data/persistence/drift_reading_annotation_repository.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/data/persistence/drift_publication_repository.dart';
@@ -995,6 +997,7 @@ void main() {
       await old.customStatement(
         'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
       );
+      await dropPublicationVersionTables(old);
       await old.customStatement('PRAGMA user_version = 9');
       await old.customStatement(
         'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',
@@ -1017,7 +1020,7 @@ void main() {
         expect(
           (await migrated.customSelect('PRAGMA user_version').getSingle())
               .data['user_version'],
-          15,
+          16,
         );
       } finally {
         await migrated.close();

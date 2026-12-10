@@ -193,6 +193,11 @@ TXT 和打包文本从同一批输入字节解析、计算摘要，PDF 的摘要
 [验收](validation/annotation-resolution-20261210.json)包含 SQLite 14→15／重开、5687 项基线、补充 EPUB 来源契约和两端真机；
 手动平板／桌面、超大 PDF 性能及后续版本迁移不在本轮通过范围。
 
+ANN-02 的[版本仓储与安全更新](publication-versions.md)在 schema 16 中独立保留原件、当前指针、每版本进度、迁移绑定和恢复日志。
+版本原件不参与派生缓存回收；更新期间暂留旧原件，用户完成检查后确认清理，长期保留是可选项。
+原始批注保持不变，已确认迁移仅提供复核后的目标投影；进度按打开代次与固定来源写入。
+自动化及原生验收状态见[本轮记录](validation/publication-versions-20261210.json)，未验项目不由 ANN-01 的结果替代。
+
 ## Dependency direction
 
 ```text

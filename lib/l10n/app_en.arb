@@ -1054,5 +1054,46 @@
   "annotationPending": "Pending confirmation",
   "annotationUnlocatable": "Unable to locate",
   "annotationPendingDescription": "The original annotation is retained. Its position in this content has not been confirmed.",
-  "annotationUnlocatableDescription": "The content or position has changed. The original annotation is retained."
+  "annotationUnlocatableDescription": "The content or position has changed. The original annotation is retained.",
+  "versionReaderSuspended": "This book version has changed. Close and reopen the reader.",
+  "publicationVersions": "Versions and updates",
+  "versionAdd": "Add new version",
+  "versionStoragePolicy": "Old originals are kept during an update for annotation migration and recovery. After reviewing annotations, finish the update to clear them. Keeping old originals long term is optional. Original quotes and migration history are retained.",
+  "versionFinishUpdate": "Finish update and clear old originals",
+  "versionHistoryEmpty": "No version history yet. Adding a version first saves the current available original.",
+  "versionNumber": "Version {number}",
+  "versionCurrent": "Current reading version",
+  "versionOriginalMissing": "Original not retained",
+  "versionKeepOriginal": "Keep this original long term",
+  "versionUseOriginal": "Switch to this version",
+  "versionSwitchMessage": "The reading position will be saved and read-aloud stopped before switching. Each version has its own progress. Reopen existing readers afterward.",
+  "versionClearOriginals": "Clear old originals",
+  "versionCleanupMessage": "Clear {count} originals to free about {size}. Review annotations in the new version first. Original annotations, quotes and migration history remain, but the full text of these versions and a complete update rollback will no longer be available. This cannot be undone.",
+  "versionOperationFailed": "The operation did not complete. Close readers for this book, check the original, and reopen this page.",
+  "annotationMigrationChoose": "Create or migrate an annotation",
+  "annotationCreateNew": "Create new annotation",
+  "annotationMigrationPreview": "Confirm the new annotation position",
+  "annotationMigrationExplanation": "You selected this new position. The original annotation and quote will be preserved. Confirm to use this target; undo is available in the annotation menu.",
+  "annotationOriginalQuote": "Original quote",
+  "annotationTargetQuote": "Target quote",
+  "annotationConfirmMigration": "Confirm new position",
+  "annotationMigrationConfirmed": "New position confirmed; original quote retained",
+  "annotationUndoMigration": "Undo this migration",
+  "@versionNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@versionCleanupMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,3 +1,5 @@
+import '../../support/drop_publication_version_tables.dart';
+
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -42,6 +44,7 @@ void main() {
                 .customSelect('SELECT * FROM stored_reading_annotations')
                 .getSingle())
             .data;
+    await dropPublicationVersionTables(db);
     await db.customStatement('PRAGMA user_version = 14');
     await db.close();
     db = LocalDatabase.forTesting(NativeDatabase(file));
@@ -55,7 +58,7 @@ void main() {
     expect(
       (await db.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      15,
+      16,
     );
     const raw = ' {"version":99,"opaque":"原始证据"} ';
     await db.customStatement(

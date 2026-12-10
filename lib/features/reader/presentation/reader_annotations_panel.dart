@@ -88,6 +88,28 @@ class _ReaderAnnotationsPanelState
   ReadingAnnotationFilter _filter = const ReadingAnnotationFilter();
   bool get _busy => _deleting || _exporting || _opening;
 
+  Future<void> _undoMigration(String bindingId) async {
+    setState(() => _opening = true);
+    try {
+      final repository = ref.read(publicationVersionRepositoryProvider);
+      final head = await repository.head(widget.publicationId);
+      if (head == null) throw StateError('Version is unavailable');
+      await repository.revoke(bindingId, expectedGeneration: head.generation);
+      _resolutions.clear();
+      ref.invalidate(readingAnnotationsProvider(widget.publicationId));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).versionOperationFailed),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _opening = false);
+    }
+  }
+
   @override
   void didUpdateWidget(covariant ReaderAnnotationsPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -126,7 +148,7 @@ class _ReaderAnnotationsPanelState
       });
       if (resolution.isValid) {
         Navigator.of(context).pop();
-        widget.onSelected(annotation.locator);
+        widget.onSelected(resolution.targetLocator ?? annotation.locator);
       } else {
         await _edit(annotation);
       }
@@ -397,11 +419,20 @@ class _ReaderAnnotationsPanelState
                                   onSelected: (value) {
                                     if (value == 'edit') {
                                       _edit(annotation);
+                                    } else if (value == 'undo') {
+                                      _undoMigration(snapshot.data!.bindingId!);
                                     } else {
                                       _delete(annotation);
                                     }
                                   },
                                   itemBuilder: (context) => [
+                                    if (snapshot.data?.bindingId != null)
+                                      PopupMenuItem(
+                                        value: 'undo',
+                                        child: Text(
+                                          l10n.annotationUndoMigration,
+                                        ),
+                                      ),
                                     PopupMenuItem(
                                       value: 'edit',
                                       child: Text(l10n.edit),

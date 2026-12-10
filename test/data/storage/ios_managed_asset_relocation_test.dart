@@ -1,4 +1,10 @@
 import 'dart:io';
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+import 'package:fbooks/application/library/publication_versions.dart';
+import 'package:fbooks/data/persistence/drift_publication_version_repository.dart';
+import 'package:fbooks/data/storage/publication_version_files.dart';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -121,6 +127,122 @@ void main() {
   tearDown(() async {
     await database.close();
     await temporary.delete(recursive: true);
+  });
+
+  test('container relocation preserves version originals and rebases an interrupted staging journal before recovery', () async {
+    final original = await file('library/versions/current-version/source.epub');
+    final partial = await file(
+      'library/versions/staged-input/source.epub.part',
+    );
+    await seed([
+      asset('primary', PublicationAssetKind.managedFile, original.uri),
+    ]);
+    final digest = sha256.convert(await original.readAsBytes()).toString();
+    await database
+        .into(database.storedPublicationVersions)
+        .insert(
+          StoredPublicationVersionsCompanion.insert(
+            id: 'current-version',
+            publicationId: 'book',
+            format: 'epub',
+            sourceSha256: digest,
+            location: Value(original.uri.toString()),
+            fileName: 'Original',
+            byteLength: await original.length(),
+            createdAt: DateTime.utc(2026),
+          ),
+        );
+    await database
+        .into(database.storedPublicationVersionHeads)
+        .insert(
+          StoredPublicationVersionHeadsCompanion.insert(
+            publicationId: 'book',
+            versionId: 'current-version',
+            generation: 1,
+          ),
+        );
+    final previousTarget = partial.uri.toString().substring(
+      0,
+      partial.uri.toString().length - '.part'.length,
+    );
+    await database
+        .into(database.storedPublicationVersionOperations)
+        .insert(
+          StoredPublicationVersionOperationsCompanion.insert(
+            id: 'interrupted',
+            publicationId: 'book',
+            kind: 'publish',
+            state: 'prepared',
+            payloadJson: jsonEncode({
+              'versionId': 'staged-input',
+              'location': previousTarget,
+            }),
+            createdAt: DateTime.utc(2026),
+          ),
+        );
+    await database.customStatement(
+      'INSERT INTO stored_reading_annotations (id,publication_id,locator_type,locator_value,quote,color,note,created_at,updated_at,anchor_proof) VALUES (?,?,?,?,?,?,?,?,?,?)',
+      [
+        'preserved',
+        'book',
+        'opaque-future-locator',
+        ' {"unknown":true} ',
+        'original quote',
+        'blue',
+        'note',
+        0,
+        0,
+        ' {"version":99} ',
+      ],
+    );
+    final before =
+        (await database.select(database.storedReadingAnnotations).getSingle())
+            .toJson();
+    await move();
+    await reopen();
+    final stored = await database
+        .select(database.storedPublicationVersions)
+        .getSingle();
+    final expected = Uri.file(
+      path.join(newRoot.path, 'library/versions/current-version/source.epub'),
+    );
+    expect(stored.location, expected.toString());
+    expect(stored.sourceSha256, digest);
+    final operation = await database
+        .select(database.storedPublicationVersionOperations)
+        .getSingle();
+    expect(
+      (jsonDecode(operation.payloadJson) as Map)['location'],
+      Uri.file(
+        path.join(newRoot.path, 'library/versions/staged-input/source.epub'),
+      ).toString(),
+    );
+    final repository = DriftPublicationVersionRepository(database);
+    final files = LocalPublicationVersionFiles(
+      root: () async => Directory(path.join(newRoot.path, 'library/versions')),
+    );
+    final service = PublicationVersions(
+      repository: repository,
+      publications: DriftPublicationRepository(database),
+      files: files,
+      sessions: PublicationVersionSessions(),
+    );
+    await service.recover();
+    expect(
+      await File(
+        path.join(
+          newRoot.path,
+          'library/versions/staged-input/source.epub.part',
+        ),
+      ).exists(),
+      isFalse,
+    );
+    expect(await files.verify((await repository.list('book')).single), isTrue);
+    expect(
+      (await database.select(database.storedReadingAnnotations).getSingle())
+          .toJson(),
+      before,
+    );
   });
 
   test('database startup rebases owned assets and covers, preserving clocks and source hints', () async {

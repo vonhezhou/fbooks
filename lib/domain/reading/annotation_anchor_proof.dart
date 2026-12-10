@@ -60,10 +60,21 @@ enum AnnotationResolutionReason {
 }
 
 class AnnotationResolution {
-  const AnnotationResolution(this.state, {this.reason});
+  const AnnotationResolution(
+    this.state, {
+    this.reason,
+    this.targetLocator,
+    this.targetQuote,
+    this.targetProof,
+    this.bindingId,
+  });
   static const valid = AnnotationResolution(AnnotationResolutionState.valid);
   final AnnotationResolutionState state;
   final AnnotationResolutionReason? reason;
+  final ReadingLocator? targetLocator;
+  final String? targetQuote;
+  final String? targetProof;
+  final String? bindingId;
   bool get isValid => state == AnnotationResolutionState.valid;
 }
 

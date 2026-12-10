@@ -8,9 +8,18 @@ class AnnotationResolutionCancelled implements Exception {
 
 /// 绘制、跳转与导出共用；结果仅适用于所绑定的阅读会话。
 class AnnotationResolver {
-  const AnnotationResolver({required this.reader, required this.codec});
+  const AnnotationResolver({
+    required this.reader,
+    required this.codec,
+    this.bindingLookup,
+  });
   final AnnotationEvidenceReader reader;
   final AnnotationAnchorProofCodec codec;
+  final Future<({ReadingAnnotation annotation, String bindingId})?> Function(
+    ReadingAnnotation,
+    AnnotationSourceIdentity,
+  )?
+  bindingLookup;
 
   Future<AnnotationResolution> resolve(
     ReadingAnnotation annotation, {
@@ -23,6 +32,38 @@ class AnnotationResolver {
     }
 
     check();
+    final lookup = bindingLookup;
+    if (lookup != null) {
+      try {
+        final source = await reader.sourceIdentity();
+        check();
+        final target = source == null ? null : await lookup(annotation, source);
+        check();
+        if (target != null) {
+          final result = await AnnotationResolver(
+            reader: reader,
+            codec: codec,
+          ).resolve(target.annotation, isCancelled: isCancelled);
+          check();
+          return AnnotationResolution(
+            result.state,
+            reason: result.reason,
+            targetLocator: result.isValid ? target.annotation.locator : null,
+            targetQuote: target.annotation.quote,
+            targetProof: target.annotation.anchorProof,
+            bindingId: target.bindingId,
+          );
+        }
+      } on AnnotationResolutionCancelled {
+        rethrow;
+      } on Exception {
+        check();
+        return _pending(AnnotationResolutionReason.sourceUnavailable);
+      } on StateError {
+        check();
+        return _pending(AnnotationResolutionReason.sourceUnavailable);
+      }
+    }
     final raw = annotation.anchorProof;
     if (raw == null) return _pending(AnnotationResolutionReason.missingProof);
     final proof = codec.decode(raw);
