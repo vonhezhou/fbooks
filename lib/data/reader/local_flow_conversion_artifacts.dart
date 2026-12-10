@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:fbooks/data/reader/reader_sha256.dart';
 import 'package:crypto/crypto.dart';
 import 'package:logging/logging.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';

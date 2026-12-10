@@ -40,6 +40,7 @@ dependencies:
   archive: ^4.0.7
   characters: ^1.4.1
   crypto: ^3.0.8
+  jni: ^1.1.2
   csslib: ^1.0.2
   charset: ^2.0.1
   dart_big5: ^0.0.5

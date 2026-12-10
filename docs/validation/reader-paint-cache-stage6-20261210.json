@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-10",
+  "task": "PERF-02",
+  "status": "Original paragraph layers narrowly exceeded iOS reopen RSS; removal failed Android build max; retained recording with compositor cache hint candidate-v7 under final qualification",
+  "unchangedTargets": {
+    "maximumWindowBuildUs": 50000,
+    "rssMultiplierLimit": 1.05
+  },
+  "attempts": {
+    "candidate-v5": {
+      "iosWindowsOpeningRssPeakBytes": 286097408,
+      "controlRssPeakBytes": 272416768,
+      "rssMultiplier": 1.050219522463463,
+      "passed": false,
+      "failurePhase": "first same-process reopen",
+      "excessBytes": 59801.59999996424
+    },
+    "candidate-v6": {
+      "iosInitialOpeningRssPeakBytes": 274087936,
+      "androidReverseMaximumBuildUs": 73356,
+      "androidReverseRssPeakBytes": 380485632,
+      "rawOpening": "/private/tmp/fbooks-perf02-20261210/ios-v6-window-initial.json",
+      "rawReading": "/private/tmp/fbooks-perf02-20261210/android-reading-candidate-v6-reverse-windows/report.json"
+    },
+    "candidate-v7": {
+      "iosInitialOpeningRssPeakBytes": 277315584,
+      "androidReverseMaximumBuildUs": 34986,
+      "androidReverseRssPeakBytes": 376094720,
+      "rawOpening": "/private/tmp/fbooks-perf02-20261210/ios-v7-window-initial.json",
+      "rawReading": "/private/tmp/fbooks-perf02-20261210/android-reading-candidate-v7-reverse-windows/report.json"
+    }
+  },
+  "nativeDigestUnchanged": true,
+  "compositorApiEvidence": "Pinned Flutter 3.47.9 rendering/object.dart documents PaintingContext.setWillChangeHint; SDK was not modified",
+  "externalDocsLookup": "Context7 failed to fetch; used pinned local SDK source",
+  "limitations": [
+    "Each initial diagnostic includes first conversion and three same-process reopens; no P95 is inferred from those four observations",
+    "RSS changes alone do not identify a unique allocator or prove a leak"
+  ],
+  "historicalStage": true,
+  "finalQualification": "reader-performance-final-v8-20261210.json"
+}

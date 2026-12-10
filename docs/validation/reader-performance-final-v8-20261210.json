@@ -1,0 +1,834 @@
+{
+  "date": "2026-12-10",
+  "task": "PERF-02",
+  "candidate": "candidate-v8",
+  "status": "Completed within agreed PERF-02 scope",
+  "targets": {
+    "maximumWindowBuildUs": 50000,
+    "cacheNewProcessP95Us": 1000000,
+    "firstConversionUs": 10000000,
+    "rssMultiplierLimit": 1.05
+  },
+  "sourceQualification": {
+    "candidate-v8": {
+      "productionInputsMatch": true,
+      "mismatches": []
+    },
+    "candidate-v8-reverse": {
+      "productionInputsMatch": true,
+      "mismatches": []
+    },
+    "candidate-v8-image-ready": {
+      "productionInputsMatch": true,
+      "mismatches": []
+    }
+  },
+  "nativeDigestContract": {
+    "contract": {
+      "passed": true,
+      "cases": 18,
+      "nativeRequired": true
+    },
+    "pid": "23190",
+    "apkSha256": "2b46b19020fc939a1a656a17aff4309636a4c618078e93a92d817c5044ccdf0e",
+    "baselineLibraryReady": true,
+    "openingInputsSent": 0,
+    "performanceEligible": false
+  },
+  "opening": {
+    "android": {
+      "moby": {
+        "firstConversionUs": 7143094,
+        "sameProcessReadyUs": [
+          513967,
+          504391,
+          517387
+        ],
+        "newProcessReadyUs": [
+          598810,
+          604985,
+          610101,
+          607104,
+          619945,
+          608052,
+          609758,
+          609906,
+          613340,
+          599636,
+          603666,
+          596159,
+          614482,
+          597920,
+          592351,
+          592726,
+          613024,
+          613792,
+          618777,
+          602567
+        ],
+        "cacheReadyP95Us": 618777,
+        "cacheReadyMaxUs": 619945,
+        "candidateSampledRssPeakBytes": 356085760,
+        "controlSampledRssPeakBytes": 354230272,
+        "rssMultiplier": 1.0052380842256192,
+        "rasterImagesRequired": false,
+        "passed": true,
+        "raw": "/private/tmp/fbooks-perf02-20261210/android-opening-matrix-v8.json"
+      },
+      "local": {
+        "firstConversionUs": 8046894,
+        "sameProcessReadyUs": [
+          875815,
+          819504,
+          806037
+        ],
+        "newProcessReadyUs": [
+          952954,
+          931154,
+          937549,
+          953440,
+          947037,
+          945668,
+          943335,
+          948226,
+          935282,
+          922271,
+          944836,
+          911368,
+          907227,
+          960153,
+          928571,
+          950273,
+          928504,
+          929615,
+          927702,
+          935135
+        ],
+        "cacheReadyP95Us": 953440,
+        "cacheReadyMaxUs": 960153,
+        "candidateSampledRssPeakBytes": 381845504,
+        "controlSampledRssPeakBytes": 370032640,
+        "rssMultiplier": 1.0319238432588,
+        "rasterImagesRequired": false,
+        "passed": true,
+        "raw": "/private/tmp/fbooks-perf02-20261210/android-opening-matrix-v8.json"
+      },
+      "windows": {
+        "firstConversionUs": 1841518,
+        "sameProcessReadyUs": [
+          724969,
+          774539,
+          732112
+        ],
+        "newProcessReadyUs": [
+          748526,
+          787252,
+          744872,
+          772902,
+          779457,
+          767266,
+          807166,
+          813527,
+          853943,
+          885176,
+          864132,
+          838007,
+          913640,
+          872970,
+          864704,
+          929215,
+          934972,
+          851469,
+          870172,
+          904499
+        ],
+        "cacheReadyP95Us": 929215,
+        "cacheReadyMaxUs": 934972,
+        "candidateSampledRssPeakBytes": 423378944,
+        "controlSampledRssPeakBytes": 415686656,
+        "rssMultiplier": 1.018505015470114,
+        "rasterImagesRequired": false,
+        "passed": true,
+        "raw": "/private/tmp/fbooks-perf02-20261210/android-opening-matrix-v8.json"
+      },
+      "images-paged": {
+        "firstConversionUs": 1032595,
+        "sameProcessReadyUs": [
+          499036,
+          505282,
+          478727
+        ],
+        "newProcessReadyUs": [
+          556396,
+          531939,
+          557415,
+          565774,
+          569362,
+          570836,
+          554815,
+          548186,
+          589878,
+          533695,
+          558143,
+          566716,
+          558887,
+          571098,
+          558359,
+          549759,
+          558412,
+          576258,
+          542735,
+          555013
+        ],
+        "cacheReadyP95Us": 576258,
+        "cacheReadyMaxUs": 589878,
+        "candidateSampledRssPeakBytes": 400973824,
+        "controlSampledRssPeakBytes": 393441280,
+        "rssMultiplier": 1.019145281349227,
+        "rasterImagesRequired": true,
+        "passed": true,
+        "raw": "/private/tmp/fbooks-perf02-20261210/android-images-ready-opening.json"
+      }
+    },
+    "ios": {
+      "moby": {
+        "firstConversionUs": 4507288,
+        "sameProcessReadyUs": [
+          403326,
+          401075,
+          399288
+        ],
+        "newProcessReadyUs": [
+          481592,
+          462403,
+          464450,
+          475621,
+          487645,
+          489042,
+          466151,
+          489264,
+          476997,
+          491923,
+          467757,
+          463038,
+          465479,
+          494529,
+          500043,
+          483572,
+          477697,
+          475994,
+          467480,
+          488246
+        ],
+        "cacheReadyP95Us": 494529,
+        "cacheReadyMaxUs": 500043,
+        "candidateSampledRssPeakBytes": 200097792,
+        "controlSampledRssPeakBytes": 194985984,
+        "rssMultiplier": 1.0262162843458533,
+        "rasterImagesRequired": false,
+        "passed": true,
+        "raw": "/private/tmp/fbooks-perf02-20261210/ios-opening-matrix-v8.json"
+      },
+      "local": {
+        "firstConversionUs": 5730976,
+        "sameProcessReadyUs": [
+          878238,
+          783664,
+          786284
+        ],
+        "newProcessReadyUs": [
+          920102,
+          890639,
+          906968,
+          906640,
+          894286,
+          888835,
+          908531,
+          906305,
+          882227,
+          890673,
+          879176,
+          907966,
+          907799,
+          910321,
+          886966,
+          890221,
+          891288,
+          892912,
+          907543,
+          907273
+        ],
+        "cacheReadyP95Us": 910321,
+        "cacheReadyMaxUs": 920102,
+        "candidateSampledRssPeakBytes": 230096896,
+        "controlSampledRssPeakBytes": 231112704,
+        "rssMultiplier": 0.9956047072167872,
+        "rasterImagesRequired": false,
+        "passed": true,
+        "raw": "/private/tmp/fbooks-perf02-20261210/ios-opening-matrix-v8.json"
+      },
+      "windows": {
+        "firstConversionUs": 1227338,
+        "sameProcessReadyUs": [
+          492598,
+          472943,
+          487341
+        ],
+        "newProcessReadyUs": [
+          523764,
+          541279,
+          542663,
+          562747,
+          541521,
+          562487,
+          571212,
+          539719,
+          573737,
+          557640,
+          557613,
+          542089,
+          558852,
+          525084,
+          558297,
+          539879,
+          557632,
+          523823,
+          541913,
+          522831
+        ],
+        "cacheReadyP95Us": 571212,
+        "cacheReadyMaxUs": 573737,
+        "candidateSampledRssPeakBytes": 266027008,
+        "controlSampledRssPeakBytes": 272416768,
+        "rssMultiplier": 0.9765441751368257,
+        "rasterImagesRequired": false,
+        "passed": true,
+        "raw": "/private/tmp/fbooks-perf02-20261210/ios-opening-matrix-v8.json"
+      },
+      "images-paged": {
+        "firstConversionUs": 634685,
+        "sameProcessReadyUs": [
+          296663,
+          360841,
+          326955
+        ],
+        "newProcessReadyUs": [
+          356218,
+          377469,
+          369604,
+          373560,
+          373490,
+          406751,
+          378331,
+          357467,
+          360598,
+          358324,
+          368140,
+          375055,
+          352051,
+          355306,
+          377423,
+          370532,
+          379863,
+          375376,
+          379650,
+          372719
+        ],
+        "cacheReadyP95Us": 379863,
+        "cacheReadyMaxUs": 406751,
+        "candidateSampledRssPeakBytes": 265928704,
+        "controlSampledRssPeakBytes": 282247168,
+        "rssMultiplier": 0.9421837812735822,
+        "rasterImagesRequired": true,
+        "passed": true,
+        "raw": "/private/tmp/fbooks-perf02-20261210/ios-images-ready-opening.json"
+      }
+    }
+  },
+  "forwardReading": {
+    "android": {
+      "windows": {
+        "metrics": {
+          "frameCount": 3208,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 120.00000762939453,
+              "frameBudgetUs": 8333.332803514302,
+              "frameCount": 3208,
+              "buildP95Us": 5764,
+              "rasterP95Us": 2815,
+              "buildMaxUs": 20948,
+              "rasterMaxUs": 8256,
+              "buildOverBudgetCount": 61,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.019014962593516208,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "maximumBuildUs": 20948,
+        "controlRssPeakBytes": 389398528,
+        "candidateRssPeakBytes": 386154496,
+        "rssMultiplier": 0.9916691210501957,
+        "all31PositionsProofsAndGeometryExact": true,
+        "proofSequenceSha256": "b7076916171514e2ee00bbd540cfb472fd167eaf0bbdd52322469e59e274185b",
+        "raw": "/private/tmp/fbooks-perf02-20261210/android-reading-candidate-v8-windows/report.json",
+        "passed": true
+      },
+      "moby": {
+        "metrics": {
+          "frameCount": 3209,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 120.00000762939453,
+              "frameBudgetUs": 8333.332803514302,
+              "frameCount": 3209,
+              "buildP95Us": 5820,
+              "rasterP95Us": 2697,
+              "buildMaxUs": 14963,
+              "rasterMaxUs": 8837,
+              "buildOverBudgetCount": 51,
+              "rasterOverBudgetCount": 1,
+              "buildOverBudgetFraction": 0.015892801495793082,
+              "rasterOverBudgetFraction": 0.0003116235587410408,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "maximumBuildUs": 14963,
+        "controlRssPeakBytes": 368402432,
+        "candidateRssPeakBytes": 365793280,
+        "rssMultiplier": 0.9929176580462965,
+        "all31PositionsProofsAndGeometryExact": true,
+        "proofSequenceSha256": "353b65b789de1106584e94fb8009817cd61afa995e2d0c8b64adfd5b1e948a82",
+        "raw": "/private/tmp/fbooks-perf02-20261210/android-reading-candidate-v8-moby/report.json",
+        "passed": true
+      },
+      "local": {
+        "metrics": {
+          "frameCount": 3221,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 120.00000762939453,
+              "frameBudgetUs": 8333.332803514302,
+              "frameCount": 3221,
+              "buildP95Us": 5605,
+              "rasterP95Us": 2613,
+              "buildMaxUs": 13800,
+              "rasterMaxUs": 6468,
+              "buildOverBudgetCount": 45,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.013970816516609749,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "maximumBuildUs": 13800,
+        "controlRssPeakBytes": 382730240,
+        "candidateRssPeakBytes": 383172608,
+        "rssMultiplier": 1.0011558219178083,
+        "all31PositionsProofsAndGeometryExact": true,
+        "proofSequenceSha256": "2adfa86ce4360134e30caf1bf4772fe6738b7a238c6562b6c6239770249e46d4",
+        "raw": "/private/tmp/fbooks-perf02-20261210/android-reading-candidate-v8-local/report.json",
+        "passed": true
+      },
+      "images-paged": {
+        "metrics": {
+          "frameCount": 3239,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 120.00000762939453,
+              "frameBudgetUs": 8333.332803514302,
+              "frameCount": 3239,
+              "buildP95Us": 5708,
+              "rasterP95Us": 2709,
+              "buildMaxUs": 14549,
+              "rasterMaxUs": 5918,
+              "buildOverBudgetCount": 44,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.013584439641864773,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "maximumBuildUs": 14549,
+        "controlRssPeakBytes": 372494336,
+        "candidateRssPeakBytes": 371716096,
+        "rssMultiplier": 0.9979107333326003,
+        "all31PositionsProofsAndGeometryExact": true,
+        "proofSequenceSha256": "e51f1b3825a33e324597f7acd726563a6eb4547820be3038b4e3738642006efb",
+        "raw": "/private/tmp/fbooks-perf02-20261210/android-reading-candidate-v8-images-paged/report.json",
+        "passed": true
+      }
+    },
+    "ios": {
+      "windows": {
+        "metrics": {
+          "frameCount": 1681,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 60.0,
+              "frameBudgetUs": 16666.666666666668,
+              "frameCount": 1681,
+              "buildP95Us": 5005,
+              "rasterP95Us": 1282,
+              "buildMaxUs": 15972,
+              "rasterMaxUs": 2302,
+              "buildOverBudgetCount": 0,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.0,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "maximumBuildUs": 15972,
+        "controlRssPeakBytes": 224952320,
+        "candidateRssPeakBytes": 225083392,
+        "rssMultiplier": 1.0005826656955572,
+        "all31PositionsProofsAndGeometryExact": true,
+        "proofSequenceSha256": "3bf4ea1b3f0f3d02c3e32fe3530770d803f872b5b3e642ee382f580c3d81a10f",
+        "raw": "/private/tmp/fbooks-perf02-20261210/ios-reading-candidate-v8-windows/report.json",
+        "passed": true
+      },
+      "moby": {
+        "metrics": {
+          "frameCount": 1672,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 60.0,
+              "frameBudgetUs": 16666.666666666668,
+              "frameCount": 1672,
+              "buildP95Us": 5036,
+              "rasterP95Us": 1206,
+              "buildMaxUs": 7054,
+              "rasterMaxUs": 2365,
+              "buildOverBudgetCount": 0,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.0,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "maximumBuildUs": 7054,
+        "controlRssPeakBytes": 201687040,
+        "candidateRssPeakBytes": 204587008,
+        "rssMultiplier": 1.014378554021121,
+        "all31PositionsProofsAndGeometryExact": true,
+        "proofSequenceSha256": "e5ada71b308d3f2ae53b3903840e93b1ddfbc3682cdf1a8f42d8b035f6d1a104",
+        "raw": "/private/tmp/fbooks-perf02-20261210/ios-reading-candidate-v8-moby/report.json",
+        "passed": true
+      },
+      "local": {
+        "metrics": {
+          "frameCount": 1673,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 60.0,
+              "frameBudgetUs": 16666.666666666668,
+              "frameCount": 1673,
+              "buildP95Us": 4962,
+              "rasterP95Us": 1006,
+              "buildMaxUs": 9644,
+              "rasterMaxUs": 10937,
+              "buildOverBudgetCount": 0,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.0,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "maximumBuildUs": 9644,
+        "controlRssPeakBytes": 244350976,
+        "candidateRssPeakBytes": 243138560,
+        "rssMultiplier": 0.9950382191229717,
+        "all31PositionsProofsAndGeometryExact": true,
+        "proofSequenceSha256": "a6681cd77de8ba07c82c71db1161b4f00d2afd51472f34a49f622330e55b435c",
+        "raw": "/private/tmp/fbooks-perf02-20261210/ios-reading-candidate-v8-local/report.json",
+        "passed": true
+      },
+      "images-paged": {
+        "metrics": {
+          "frameCount": 1685,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 60.0,
+              "frameBudgetUs": 16666.666666666668,
+              "frameCount": 1685,
+              "buildP95Us": 4991,
+              "rasterP95Us": 1123,
+              "buildMaxUs": 7878,
+              "rasterMaxUs": 2468,
+              "buildOverBudgetCount": 0,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.0,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "maximumBuildUs": 7878,
+        "controlRssPeakBytes": 211304448,
+        "candidateRssPeakBytes": 211238912,
+        "rssMultiplier": 0.9996898503527952,
+        "all31PositionsProofsAndGeometryExact": true,
+        "proofSequenceSha256": "9ae4d5f5ba5d786e0fa182870d38b81fe632819bb3b28a4f149bd4aebadb53a9",
+        "raw": "/private/tmp/fbooks-perf02-20261210/ios-reading-candidate-v8-images-paged/report.json",
+        "passed": true
+      }
+    }
+  },
+  "reverseReading": {
+    "android": {
+      "comparisons": {
+        "positions": true,
+        "proofs": true,
+        "viewports": true
+      },
+      "positions": 31,
+      "gestures": 30,
+      "controlRssPeakBytes": 378761216,
+      "candidateRssPeakBytes": 377573376,
+      "rssMultiplier": 0.996863881649382,
+      "maximumBuildUs": 29336,
+      "allTargetsPassed": true,
+      "raw": "/private/tmp/fbooks-perf02-20261210/android-reading-candidate-v8-reverse-windows/report.json"
+    },
+    "ios": {
+      "comparisons": {
+        "positions": true,
+        "proofs": true,
+        "viewports": true
+      },
+      "positions": 31,
+      "gestures": 30,
+      "controlRssPeakBytes": 228065280,
+      "candidateRssPeakBytes": 226836480,
+      "rssMultiplier": 0.9946120689655172,
+      "maximumBuildUs": 13579,
+      "allTargetsPassed": true,
+      "raw": "/private/tmp/fbooks-perf02-20261210/ios-reading-candidate-v8-reverse-windows/report.json"
+    }
+  },
+  "counts": {
+    "finalCandidateOpeningSamples": 192,
+    "forwardNativeGestures": 240,
+    "reverseNativeGestures": 60,
+    "totalNativeGestures": 300,
+    "positionsAndProofsPerReadingScene": 31
+  },
+  "verification": {
+    "fullTests": 5653,
+    "fullTestLog": "/private/tmp/fbooks-perf02-v8-full-tests-20261210.log",
+    "probeGuardRelatedTests": 26,
+    "probeGuardTestLog": "/private/tmp/fbooks-perf02-image-readiness-guard-tests-v2-20261210.log",
+    "staticAnalysis": "passed",
+    "staticAnalysisLog": "/private/tmp/fbooks-perf02-v8-final-analyze-authorized-20261210.log",
+    "diffWhitespaceCheck": "passed"
+  },
+  "retainedFailures": [
+    "reader-window-identity-stage1-20261210.json",
+    "reader-reverse-window-stage4-20261210.json",
+    "reader-performance-final-stage5-20261210.json",
+    "reader-paint-cache-stage6-20261210.json",
+    {
+      "candidate": "candidate-v7",
+      "failure": "iOS images-paged new process 13 RSS exceeded 105%; full-size raster decode retained too much memory",
+      "raw": "/private/tmp/fbooks-perf02-20261210/ios-opening-matrix-v7-progress.json"
+    },
+    {
+      "failure": "iOS previous text-only visual control install relocated data container; guard rejected source path before cover tap",
+      "openingInputsSent": 0,
+      "raw": "/private/tmp/fbooks-perf02-20261210/ios-image-quality-control-image-ready/ready.json"
+    },
+    {
+      "failure": "Static analyzer tool telemetry write denied in sandbox; authorized environment completed analysis",
+      "classification": "environment",
+      "raw": "/private/tmp/fbooks-perf02-v8-final-analyze-20261210.log"
+    },
+    {
+      "failure": "Temporary aggregation initially compared position maps directly; fixed comparison to numeric start fields, no device inputs repeated",
+      "classification": "acceptance tooling"
+    }
+  ],
+  "limitations": [
+    "EPUB only: four pinned books, paged forward reading and one extra-long chapter reverse; no universal all-format or all-book performance claim",
+    "One first conversion per platform and sample: descriptive, not a tail-latency estimate",
+    "RSS is sampled; not an exact allocator high-water mark or proof of leak absence",
+    "All long frames and over-budget fractions remain in raw reports; passing P95 does not mean zero long frames",
+    "No new manual tablet or desktop visual/performance acceptance; multi-size automated coverage is not manual validation",
+    "Normal image opening group retained as historical evidence; final image conclusion uses matched strict decoded-image guard for both arms",
+    "Visual-only cover clicks and zero-input environmental failures excluded from opening performance samples"
+  ],
+  "visualQuality": {
+    "android": {
+      "control-image-ready": {
+        "sampleSha256": "0b3175b9a5790f4d51ba455f235745b4a13946b95f6d56fabf091c975ad04ddd",
+        "savedLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":334,\"end\":334}",
+        "nativeImage": {
+          "path": "/private/tmp/fbooks-perf02-20261210/visual-raster-android-control-image-ready/native.png",
+          "width": 1080,
+          "height": 2400,
+          "bytes": 373015,
+          "sha256": "3c7f66caa11db5a8bbba7fe477008fb87a93c6d8d020e95ada3a8b6677396feb"
+        },
+        "preview": {
+          "path": "/private/tmp/fbooks-perf02-20261210/android-raster-control-preview.jpg",
+          "longEdge": 1600,
+          "format": "JPEG",
+          "quality": 85,
+          "bytes": 321678
+        },
+        "nativeDetailCrop": {
+          "path": "/private/tmp/fbooks-perf02-20261210/android-raster-control-crop.png",
+          "format": "PNG",
+          "bytes": 261987
+        },
+        "visualOnlyNotPerformanceSample": true
+      },
+      "candidate-v8-image-ready": {
+        "sampleSha256": "0b3175b9a5790f4d51ba455f235745b4a13946b95f6d56fabf091c975ad04ddd",
+        "savedLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":334,\"end\":334}",
+        "nativeImage": {
+          "path": "/private/tmp/fbooks-perf02-20261210/visual-raster-android-candidate-v8-image-ready/native.png",
+          "width": 1080,
+          "height": 2400,
+          "bytes": 565182,
+          "sha256": "62931784efdb5315d8e63158b3586e9277c1bf29774731f296a1c897fc4c8f1d"
+        },
+        "preview": {
+          "path": "/private/tmp/fbooks-perf02-20261210/android-raster-candidate-preview.jpg",
+          "longEdge": 1600,
+          "format": "JPEG",
+          "quality": 85,
+          "bytes": 315317
+        },
+        "nativeDetailCrop": {
+          "path": "/private/tmp/fbooks-perf02-20261210/android-raster-candidate-crop.png",
+          "format": "PNG",
+          "bytes": 446762
+        },
+        "visualOnlyNotPerformanceSample": true
+      },
+      "assessment": {
+        "inspectedFullPreviewAndNativePixelDetail": true,
+        "layoutAndTextPreserved": true,
+        "rasterPatternEdgesVisible": true,
+        "pixelDifferencesExpectedFromDownsampling": true,
+        "scope": "Synthetic raster texture, native reading scale; no text inside this fixture image; no tablet/desktop/zoom sharpness claim"
+      }
+    },
+    "ios": {
+      "control-image-ready": {
+        "sampleSha256": "0b3175b9a5790f4d51ba455f235745b4a13946b95f6d56fabf091c975ad04ddd",
+        "savedLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":334,\"end\":334}",
+        "nativeImage": {
+          "path": "/private/tmp/fbooks-perf02-20261210/visual-raster-ios-control-image-ready/native.png",
+          "width": 1170,
+          "height": 2532,
+          "bytes": 1306731,
+          "sha256": "05cf6533ae833beb947b9a59a8acc9fb9589c06cd91a61062d8270a4d1e44e14"
+        },
+        "preview": {
+          "path": "/private/tmp/fbooks-perf02-20261210/ios-raster-control-preview.jpg",
+          "longEdge": 1600,
+          "format": "JPEG",
+          "quality": 85,
+          "bytes": 292060
+        },
+        "nativeDetailCrop": {
+          "path": "/private/tmp/fbooks-perf02-20261210/ios-raster-control-crop.png",
+          "format": "PNG",
+          "bytes": 581028
+        },
+        "visualOnlyNotPerformanceSample": true
+      },
+      "candidate-v8-image-ready": {
+        "sampleSha256": "0b3175b9a5790f4d51ba455f235745b4a13946b95f6d56fabf091c975ad04ddd",
+        "savedLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":334,\"end\":334}",
+        "nativeImage": {
+          "path": "/private/tmp/fbooks-perf02-20261210/visual-raster-ios-candidate-v8-image-ready/native.png",
+          "width": 1170,
+          "height": 2532,
+          "bytes": 1308803,
+          "sha256": "9b97ce91f11644f177b445e778938ede387dbef0a40d75ee0de2bb972262a22e"
+        },
+        "preview": {
+          "path": "/private/tmp/fbooks-perf02-20261210/ios-raster-candidate-preview.jpg",
+          "longEdge": 1600,
+          "format": "JPEG",
+          "quality": 85,
+          "bytes": 290466
+        },
+        "nativeDetailCrop": {
+          "path": "/private/tmp/fbooks-perf02-20261210/ios-raster-candidate-crop.png",
+          "format": "PNG",
+          "bytes": 582854
+        },
+        "visualOnlyNotPerformanceSample": true
+      },
+      "assessment": {
+        "inspectedFullPreviewAndNativePixelDetail": true,
+        "layoutAndTextPreserved": true,
+        "rasterPatternEdgesVisible": true,
+        "pixelDifferencesExpectedFromDownsampling": true,
+        "scope": "Synthetic raster texture, native reading scale; no text inside this fixture image; no tablet/desktop/zoom sharpness claim"
+      }
+    }
+  },
+  "allTargetsPassed": true,
+  "cleanup": {
+    "stay_on_while_plugged_in": {
+      "beforeCleanup": "15",
+      "restored": "0"
+    },
+    "screen_off_timeout": {
+      "beforeCleanup": "1800000",
+      "restored": "600000"
+    },
+    "androidPackageCleanup": "Success",
+    "iosPackageCleanup": {
+      "exitCode": 0,
+      "output": "App uninstalled.\n"
+    },
+    "usb-processCurrentCommand": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /private/tmp/fbooks-perf02-20261210/wda-usb.py",
+    "report-usb-processCurrentCommand": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /private/tmp/fbooks-perf02-20261210/report-usb.py",
+    "usb-processStopped": true,
+    "report-usb-processStopped": true,
+    "wdaHostRunnerStop": {
+      "pid": 7077,
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /private/tmp/fbooks-xctest-repair-20261210/service-refresh-driver.xctestrun -destination id=00008101-000110183612001E -resultBundlePath /private/tmp/fbooks-perf02-20261210/driver-candidate-v3-20261210.xcresult",
+      "signal": "SIGINT",
+      "testSuitePassClaim": false
+    },
+    "mainApplicationsPreserved": true,
+    "originalPagecurlRunnerUninstalled": false,
+    "remainingAdbForwards": [],
+    "usb-processRunningAfterCleanup": false,
+    "report-usb-processRunningAfterCleanup": false,
+    "raw": "/private/tmp/fbooks-perf02-20261210/perf02-device-cleanup.json"
+  },
+  "codeSnapshotScope": "Frozen candidate-v8 production snapshot before ANN-01; annotation changes have a separate qualification record",
+  "subsequentAnnotationQualification": "annotation-resolution-20261210.json"
+}

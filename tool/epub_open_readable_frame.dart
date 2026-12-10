@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart';
 
 import 'epub_open_performance_metrics.dart';
 import 'epub_paint_visibility.dart';
+import 'epub_raster_image_readiness.dart';
 
 List<Element> _elements(Element root) {
   final result = <Element>[];
@@ -29,6 +30,7 @@ EpubReadableFrame? observeEpubReadableFrame({
   required TextRange expectedSource,
   required int frameNumber,
   required int observedMonotonicUs,
+  bool requireRasterImages = false,
   void Function(Map<String, Object?>)? onReadableSettings,
   void Function(String reason)? onUnavailable,
   void Function(Map<String, Object?>)? onDiagnostic,
@@ -109,6 +111,17 @@ EpubReadableFrame? observeEpubReadableFrame({
     return unavailable('source-range-or-page-unresolved');
   }
   final descendants = _elements(element);
+  final imageReadiness = requireRasterImages
+      ? observeEpubRasterImages(element)
+      : null;
+  if (imageReadiness != null) {
+    diagnostic['rasterImageReadiness'] = imageReadiness;
+    if (imageReadiness['rasterImages'] == 0 ||
+        imageReadiness['pendingRasterImages'] != 0) {
+      return unavailable('raster-images-not-decoded');
+    }
+  }
+
   if (descendants.any(
     (child) => child.widget.key == const Key('flow-position-unavailable'),
   )) {
@@ -227,6 +240,7 @@ EpubReadableFrame? observeEpubReadableFrame({
             .any((container) => container.delegate?.value.hasContent == true);
         final preferences = renderer.preferences;
         onReadableSettings?.call({
+          'rasterImageReadiness': ?imageReadiness,
           'mode': preferences.mode.name,
           'doublePage': preferences.doublePage,
           'direction': preferences.direction.name,

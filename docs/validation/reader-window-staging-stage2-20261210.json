@@ -1,0 +1,340 @@
+{
+  "date": "2026-12-10",
+  "task": "PERF-02",
+  "status": "Forward-window comparison passed on both devices; Android local cache open P95 1164087 us exceeds target; PERF-02 remains in progress",
+  "implementation": [
+    "Preserve plain block identity by chapter scope, block identity and sibling occurrence",
+    "Retain paragraph paint layers",
+    "Retire outgoing prefix and append up to four incoming plain paragraphs at frame start, respecting active input and navigation generations",
+    "Partial-window previews, boundary navigation and selection consume the pending tail without skipping content"
+  ],
+  "sourceQualification": {
+    "productionFilesChanged": [
+      {
+        "path": "lib/features/reader/presentation/flow_reader_page.dart",
+        "control": "c7fc88dd514f8c70d1341695430dc78b66500c4786e744316c6dfc208c033d68",
+        "candidate": "38f87e624566b91079dc2c9af6d00beb0691aeef5ed8fc4619c631e61000c876"
+      },
+      {
+        "path": "lib/features/reader/presentation/flow_window_chapter_view.dart",
+        "control": "815b794d74bc34b564a777ff3b69bef9a028f1792ce1b371bae6e8e899fabcf1",
+        "candidate": "457296ae8dd0d3fc6db64d79210316040c5441eab8890758ea8cce22caa76dd1"
+      }
+    ],
+    "diagnosticInstrumentation": false,
+    "lockedDependenciesUnchanged": true,
+    "platformEngineHashesMatch": true
+  },
+  "reading": {
+    "android": {
+      "candidateBuildMaxUs": 30359,
+      "handoverTargetPassed": true,
+      "rssMultiplier": 0.9801194934152396,
+      "rssWithin105Percent": true,
+      "all31CanonicalPositionsAndGlyphProofsExact": true,
+      "nativeGestureGeometryExact": true,
+      "engineSha256": {
+        "control": "86b660128f3a3b6220c32d4d637f8198b2083f60c36c55ff025d3dba1a64d0f8",
+        "candidate-v2": "86b660128f3a3b6220c32d4d637f8198b2083f60c36c55ff025d3dba1a64d0f8"
+      },
+      "controlBuildMaxUs": 304106,
+      "candidateMetrics": {
+        "frameCount": 3216,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 120.00000762939453,
+            "frameBudgetUs": 8333.332803514302,
+            "frameCount": 3216,
+            "buildP95Us": 5663,
+            "rasterP95Us": 3131,
+            "buildMaxUs": 30359,
+            "rasterMaxUs": 7769,
+            "buildOverBudgetCount": 47,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.014614427860696517,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "controlSampledRssPeakBytes": 389398528,
+      "candidateSampledRssPeakBytes": 381657088,
+      "nativeGesturesPerVariant": 30,
+      "canonicalPositionsPerVariant": 31
+    },
+    "ios": {
+      "candidateBuildMaxUs": 15947,
+      "handoverTargetPassed": true,
+      "rssMultiplier": 0.9912600145666424,
+      "rssWithin105Percent": true,
+      "all31CanonicalPositionsAndGlyphProofsExact": true,
+      "nativeGestureGeometryExact": true,
+      "engineSha256": {
+        "control": "7b1c37cdae1f098913be2984433be52b72ae573128e8d2901d033690e0089939",
+        "candidate-v2": "7b1c37cdae1f098913be2984433be52b72ae573128e8d2901d033690e0089939"
+      },
+      "controlBuildMaxUs": 91331,
+      "candidateMetrics": {
+        "frameCount": 1681,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 1681,
+            "buildP95Us": 5059,
+            "rasterP95Us": 1305,
+            "buildMaxUs": 15947,
+            "rasterMaxUs": 2187,
+            "buildOverBudgetCount": 0,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "controlSampledRssPeakBytes": 224952320,
+      "candidateSampledRssPeakBytes": 222986240,
+      "nativeGesturesPerVariant": 30,
+      "canonicalPositionsPerVariant": 31
+    }
+  },
+  "verification": {
+    "staticAnalysis": "No issues found",
+    "directlyRelatedTestsPassed": 938,
+    "fullTestsPassed": 5636,
+    "stagingRegressionTests": 7,
+    "fullTestLog": "/private/tmp/fbooks-perf02-staging-full-tests-20261210.log",
+    "relatedTestLog": "/private/tmp/fbooks-perf02-staging-related-tests-20261210.log"
+  },
+  "retainedFailures": [
+    {
+      "kind": "stage1 target failure",
+      "record": "reader-window-identity-stage1-20261210.json"
+    },
+    {
+      "kind": "test harness",
+      "detail": "Calling only parent position callback did not update viewport; fixed harness to use actual pagination controller",
+      "log": "/private/tmp/fbooks-perf02-staging-tests-20261210.log"
+    },
+    {
+      "kind": "implementation timing",
+      "detail": "Post-frame publication let internal index grow before the visible frame, causing touch/preview regression; fixed by frame-start commits",
+      "log": "/private/tmp/fbooks-perf02-staging-tests-real-turn-20261210.log"
+    },
+    {
+      "kind": "build environment",
+      "detail": "Default mirror lacked locked engine; copied project package config retained previous SDK root. Resolved via existing official storage configuration and enforced lockfile, without changing SDK or dependencies"
+    },
+    {
+      "kind": "Android input environment",
+      "detail": "System logged failed input injection while restoring a dim display; zero accepted cover events and no reader work. Preserved failed group, enabled authorized powered stay-awake and started a new process group",
+      "path": "/private/tmp/fbooks-perf02-20261210/android-reading-windows-candidate-v2-01"
+    }
+  ],
+  "limits": [
+    "Measured 30 forward native turns per variant and device in the fixed long single-chapter EPUB; reverse-window maximum has not been measured or optimized in this stage",
+    "Staging applies only to paged forward one-window rebalance with more than four plain margin-free incoming paragraph blocks; source window boundaries and canonical coordinates are unchanged",
+    "First conversion, same-process reopen and 20-sample cache P95 plus other reading scenes remain pending",
+    "Sampled RSS is a lower bound; identical positions and glyph proofs do not establish arbitrary-document or complete pixel identity"
+  ],
+  "documentationAndSkillReview": {
+    "relatedDocumentationAuthorized": true,
+    "newSkillNeeded": false,
+    "reusableLesson": "Commit staged content at frame start and test partial-window input boundaries"
+  },
+  "evidence": {
+    "android-window-comparison-v2.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/android-window-comparison-v2.json",
+      "sha256": "82a0e756c601e05b9e6732e2ea5f912f99ddd2c358b9a2e89d912c54a601585a"
+    },
+    "ios-window-comparison-v2.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/ios-window-comparison-v2.json",
+      "sha256": "b1327cc4f0f751c5072aae8e4cbe22d1e5e6d56c5b51b30f6ed84207b9fd10db"
+    },
+    "candidate-v2-inputs.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/candidate-v2-inputs.json",
+      "sha256": "538b6d70ccbc5632ca4a055a034d935e1569791e12e44515be1a7c996a46aba3"
+    },
+    "windows-control.apk": {
+      "path": "/private/tmp/fbooks-perf02-20261210/windows-control.apk",
+      "sha256": "34ee3479cd30a895346e75c3de82a1acba5cc405d72f7e809705316e8bda1301"
+    },
+    "windows-candidate-v2.apk": {
+      "path": "/private/tmp/fbooks-perf02-20261210/windows-candidate-v2.apk",
+      "sha256": "785300205b06a08df4d2b5cd4346ad3e4112c05d87eea2a21a8eac8400e8a40c"
+    },
+    "windows-control-ios-manifest.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/windows-control-ios-manifest.json",
+      "sha256": "c5437298fe79fb2c876491efd5c8faa87e1429f6ae9624ecf89009aaf785d853"
+    },
+    "windows-candidate-v2-ios-manifest.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/windows-candidate-v2-ios-manifest.json",
+      "sha256": "0ca4ef60d59f9f14d492078f942b66375d037c314f6d38262a9d9a24c56a508e"
+    },
+    "diagnostic3-block-layout-summary.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/diagnostic3-block-layout-summary.json",
+      "sha256": "1d54bf289ab3081b699f087de28696061eb821b88bd902d7ea177654bd8003a9"
+    },
+    "diagnostic-drawing-boundary-results.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/diagnostic-drawing-boundary-results.json",
+      "sha256": "6c7527eb626480078b5a5c38363fbe0ad6fe42b12717d079706ebc3d523d5e0a"
+    },
+    "android-opening-matrix.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/android-opening-matrix.json",
+      "sha256": "c1c06bbb93aaeccb01ec846c44daac2c75c817d2d5fff85211602caf8b10b442"
+    },
+    "ios-opening-matrix.json": {
+      "path": "/private/tmp/fbooks-perf02-20261210/ios-opening-matrix.json",
+      "sha256": "d9d82118cc1bc061070e78fc8dc8e668ba43feabbec7da213bdcc40e92dcec88"
+    }
+  },
+  "opening": {
+    "android": {
+      "status": "All four matched opening scenes collected; local cache P95 target failed",
+      "controlledOpens": 192,
+      "rows": {
+        "moby": {
+          "control": {
+            "firstReadyUs": 6285433,
+            "cacheReadyP95Us": 603932,
+            "cacheReadyMaxUs": 619217,
+            "sampledRssPeakBytes": 354230272
+          },
+          "candidate-v2": {
+            "firstReadyUs": 6193760,
+            "cacheReadyP95Us": 677217,
+            "cacheReadyMaxUs": 692506,
+            "sampledRssPeakBytes": 356048896,
+            "rssMultiplier": 1.005134016327097,
+            "targetsPassed": true
+          }
+        },
+        "local": {
+          "control": {
+            "firstReadyUs": 8422198,
+            "cacheReadyP95Us": 1165236,
+            "cacheReadyMaxUs": 1182716,
+            "sampledRssPeakBytes": 370032640
+          },
+          "candidate-v2": {
+            "firstReadyUs": 8523772,
+            "cacheReadyP95Us": 1164087,
+            "cacheReadyMaxUs": 1177310,
+            "sampledRssPeakBytes": 370520064,
+            "rssMultiplier": 1.0013172459597077,
+            "targetsPassed": false
+          }
+        },
+        "windows": {
+          "control": {
+            "firstReadyUs": 2043640,
+            "cacheReadyP95Us": 908341,
+            "cacheReadyMaxUs": 913003,
+            "sampledRssPeakBytes": 415686656
+          },
+          "candidate-v2": {
+            "firstReadyUs": 1949557,
+            "cacheReadyP95Us": 921527,
+            "cacheReadyMaxUs": 933822,
+            "sampledRssPeakBytes": 435322880,
+            "rssMultiplier": 1.0472380426856907,
+            "targetsPassed": true
+          }
+        },
+        "images-paged": {
+          "control": {
+            "firstReadyUs": 909835,
+            "cacheReadyP95Us": 469560,
+            "cacheReadyMaxUs": 470827,
+            "sampledRssPeakBytes": 376614912
+          },
+          "candidate-v2": {
+            "firstReadyUs": 951403,
+            "cacheReadyP95Us": 510618,
+            "cacheReadyMaxUs": 512283,
+            "sampledRssPeakBytes": 378994688,
+            "rssMultiplier": 1.0063188576027493,
+            "targetsPassed": true
+          }
+        }
+      }
+    },
+    "ios": {
+      "status": "All four matched opening targets passed for candidate-v2",
+      "controlledOpens": 192,
+      "rows": {
+        "moby": {
+          "control": {
+            "firstReadyUs": 4505020,
+            "cacheReadyP95Us": 493655,
+            "cacheReadyMaxUs": 500498,
+            "sampledRssPeakBytes": 194985984
+          },
+          "candidate-v2": {
+            "firstReadyUs": 4461023,
+            "cacheReadyP95Us": 492510,
+            "cacheReadyMaxUs": 496473,
+            "sampledRssPeakBytes": 197705728,
+            "rssMultiplier": 1.0139484076968321,
+            "targetsPassed": true
+          }
+        },
+        "local": {
+          "control": {
+            "firstReadyUs": 5648657,
+            "cacheReadyP95Us": 909116,
+            "cacheReadyMaxUs": 910838,
+            "sampledRssPeakBytes": 231112704
+          },
+          "candidate-v2": {
+            "firstReadyUs": 5626790,
+            "cacheReadyP95Us": 909753,
+            "cacheReadyMaxUs": 915174,
+            "sampledRssPeakBytes": 232816640,
+            "rssMultiplier": 1.0073727491847442,
+            "targetsPassed": true
+          }
+        },
+        "windows": {
+          "control": {
+            "firstReadyUs": 1239812,
+            "cacheReadyP95Us": 561656,
+            "cacheReadyMaxUs": 566278,
+            "sampledRssPeakBytes": 272416768
+          },
+          "candidate-v2": {
+            "firstReadyUs": 1223820,
+            "cacheReadyP95Us": 574491,
+            "cacheReadyMaxUs": 579511,
+            "sampledRssPeakBytes": 273367040,
+            "rssMultiplier": 1.0034883021591388,
+            "targetsPassed": true
+          }
+        },
+        "images-paged": {
+          "control": {
+            "firstReadyUs": 549285,
+            "cacheReadyP95Us": 376430,
+            "cacheReadyMaxUs": 376694,
+            "sampledRssPeakBytes": 250773504
+          },
+          "candidate-v2": {
+            "firstReadyUs": 570042,
+            "cacheReadyP95Us": 374356,
+            "cacheReadyMaxUs": 377120,
+            "sampledRssPeakBytes": 258670592,
+            "rssMultiplier": 1.0314909185940153,
+            "targetsPassed": true
+          }
+        }
+      }
+    }
+  },
+  "historicalStage": true,
+  "finalQualification": "reader-performance-final-v8-20261210.json"
+}

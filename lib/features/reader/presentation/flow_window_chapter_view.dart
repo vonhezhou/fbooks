@@ -66,6 +66,9 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
   bool _changingPosition = false;
   Object? _error;
   VoidCallback? _readyBand;
+  FlowChapter? _pendingBand;
+  int _pendingDirection = 0;
+  VoidCallback? _finishBand;
 
   @override
   void initState() {
@@ -110,7 +113,30 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
     FlowChapter body;
     FlowTextIndex? projection;
     final next = direction < 0 ? _first - 1 : _last + 1;
-    if (!_whole && next >= 0 && next < widget.windows.ends.length) {
+    final pending = _pendingBand;
+    if (direction == _pendingDirection && pending != null) {
+      final blocks = direction > 0
+          ? pending.blocks.skip(_body!.blocks.length).toList()
+          : pending.blocks
+                .take(pending.blocks.length - _body!.blocks.length)
+                .toList();
+      body = FlowChapter(
+        index: pending.index,
+        title: pending.title,
+        sourceKey: pending.sourceKey,
+        text: flowBlocksText(blocks),
+        blocks: blocks,
+        embeddedFonts: pending.embeddedFonts,
+        layoutFeatures: pending.layoutFeatures,
+      );
+      projection = FlowTextIndex.window(
+        content: body,
+        chapterKey: widget.windows.chapterKey,
+        revision: widget.windows.revision,
+        start: direction > 0 ? _index!.end : widget.windows.start(_first),
+        chapterLength: widget.windows.characterCount,
+      );
+    } else if (!_whole && next >= 0 && next < widget.windows.ends.length) {
       final window = await widget.reader.loadWindow(
         widget.windows.chapterIndex,
         next,
@@ -211,6 +237,9 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
     _selectionExpansion?.cancel();
     final generation = ++_generation;
     _readyBand = null;
+    _pendingBand = null;
+    _pendingDirection = 0;
+    _finishBand = null;
     _loading = true;
     _changingPosition = restorePosition;
     try {
@@ -225,11 +254,17 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
         index = FlowTextIndex(body);
       } else {
         final pieces = <FlowChapterWindow>[];
-        for (var w = first; w <= last; w++) {
+        // 仓储仅保留三窗。反向先读新前窗会逐个淘汰仍在展示的重叠窗，
+        // 导致块身份全部重建；先命中重叠窗，最后读取新窗，再恢复源顺序。
+        final order = first < _first
+            ? [for (var w = last; w >= first; w--) w]
+            : [for (var w = first; w <= last; w++) w];
+        for (final w in order) {
           pieces.add(
             await widget.reader.loadWindow(widget.windows.chapterIndex, w),
           );
         }
+        pieces.sort((a, b) => a.window.compareTo(b.window));
         final chapter = pieces.first.content;
         body = FlowChapter(
           index: chapter.index,
@@ -247,6 +282,42 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
           start: widget.windows.start(first),
           chapterLength: widget.windows.characterCount,
         );
+        if (!mounted || generation != _generation) return;
+        final range = _position.textRange;
+        final forward = first == _first + 1 && last == _last + 1;
+        final backward = first == _first - 1 && last == _last - 1;
+        final incoming = backward ? pieces.first.content : pieces.last.content;
+        if (!restorePosition &&
+            !_whole &&
+            !widget.previewOnly &&
+            widget.preferences.mode != TextReadingMode.scroll &&
+            _body != null &&
+            (forward || backward) &&
+            pieces.length == 3 &&
+            incoming.blocks.length > 4 &&
+            incoming.blocks.every(
+              (block) =>
+                  block.kind == FlowBlockKind.paragraph &&
+                  !_hasFlowMargin(block),
+            ) &&
+            range != null &&
+            range.start >= widget.windows.start(first + (backward ? 1 : 0)) &&
+            range.start <
+                (backward
+                    ? widget.windows.ends[last]
+                    : widget.windows.start(last))) {
+          _stageBand(
+            pieces,
+            body,
+            index,
+            center,
+            first,
+            last,
+            generation,
+            forward ? 1 : -1,
+          );
+          return;
+        }
       }
       if (!mounted || generation != _generation) return;
       void apply() {
@@ -284,7 +355,104 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
     }
   }
 
+  void _stageBand(
+    List<FlowChapterWindow> pieces,
+    FlowChapter completeBody,
+    FlowTextIndex completeIndex,
+    int center,
+    int first,
+    int last,
+    int generation,
+    int direction,
+  ) {
+    final forward = direction > 0;
+    final incoming = (forward ? pieces.last : pieces.first).content.blocks;
+    final retained = (forward ? pieces.take(pieces.length - 1) : pieces.skip(1))
+        .expand((piece) => piece.content.blocks)
+        .toList();
+    var count = 0;
+    var initial = true;
+    var completed = false;
+    void publish({bool finish = false}) {
+      if (completed || !mounted || generation != _generation) return;
+      if (!finish && (_pointerDown || _scrolling || _selecting)) {
+        _readyBand = () =>
+            WidgetsBinding.instance.scheduleFrameCallback((_) => publish());
+        return;
+      }
+      if (finish) count = incoming.length;
+      final done = count == incoming.length;
+      final blocks = forward
+          ? [...retained, ...incoming.take(count)]
+          : [...incoming.skip(incoming.length - count), ...retained];
+      final body = done
+          ? completeBody
+          : FlowChapter(
+              index: completeBody.index,
+              title: completeBody.title,
+              sourceKey: completeBody.sourceKey,
+              text: flowBlocksText(blocks),
+              blocks: List.unmodifiable(blocks),
+              embeddedFonts: completeBody.embeddedFonts,
+              layoutFeatures: completeBody.layoutFeatures,
+            );
+      final index = done
+          ? completeIndex
+          : FlowTextIndex.window(
+              content: body,
+              chapterKey: widget.windows.chapterKey,
+              revision: widget.windows.revision,
+              start: forward
+                  ? completeIndex.start
+                  : completeIndex.end -
+                        FlowTextIndex.normalize(body.text).length,
+              chapterLength: widget.windows.characterCount,
+            );
+      setState(() {
+        _center = center;
+        _first = first;
+        _last = last;
+        _bodyGeneration = generation;
+        _body = body;
+        _index = index;
+        _extendedForSelection = false;
+        _error = null;
+        _loading = !done;
+        _changingPosition = false;
+        _pendingBand = done ? null : completeBody;
+        _pendingDirection = done ? 0 : direction;
+        _finishBand = done ? null : () => publish(finish: true);
+        if (initial) {
+          _request++;
+          initial = false;
+        }
+      });
+      if (done) {
+        completed = true;
+        _readyBand = null;
+      } else {
+        // 先退出另一侧旧窗，再从保留正文向外分帧排版新窗；不扩大三窗上限。
+        // 每次最多四段，触摸／选文期间仍沿用原有的交接守卫。
+        count = math.min(count + 4, incoming.length);
+        WidgetsBinding.instance.scheduleFrameCallback((_) => publish());
+      }
+    }
+
+    publish();
+  }
+
   Future<bool> _expandSelection(FlowSelectionBoundaryRequest request) async {
+    if (_pendingBand != null &&
+        request.isActive &&
+        request.range.start < request.range.end &&
+        _index!.validate(request.range) == TextRangeStatus.resolved &&
+        request.range.start >= _index!.start &&
+        request.range.end <= _index!.end) {
+      final pendingDirection = _pendingDirection;
+      _finishBand!();
+      // 部分窗口的剩余正文就是该方向需要的相邻内容，不能跳到再下一窗。
+      if (request.direction == pendingDirection) return true;
+    }
     final body = _body;
     final index = _index;
     if (!request.isActive ||
@@ -407,6 +575,11 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
   );
 
   void _boundary(int direction) {
+    if (direction == _pendingDirection && _pendingBand != null) {
+      _position = _at(direction > 0 ? _index!.end : _index!.start - 1);
+      unawaited(_load(_center, restorePosition: true));
+      return;
+    }
     if (_whole ||
         (direction < 0
             ? _first == 0

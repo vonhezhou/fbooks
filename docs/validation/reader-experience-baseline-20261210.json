@@ -1,0 +1,1261 @@
+{
+  "date": "2026-12-10",
+  "task": "PERF-01",
+  "status": "Baseline collection completed; PERF-02 started after user approved its targets on 2026-12-10",
+  "repair": {
+    "date": "2026-12-10",
+    "status": "repaired and real reading verified",
+    "deviceRebootRequired": false,
+    "actions": [
+      "SIGTERM to verified phone testmanagerd PID 12349",
+      "SIGTERM to verified user CoreDeviceService PID 962 on Mac"
+    ],
+    "newPhoneTestmanagerdPid": 12733,
+    "oldFailuresRetained": true,
+    "UIAutomationPermissionAlreadyConfirmedByUser": true,
+    "verification": {
+      "wdaReady": true,
+      "realXCTestSessionCreated": true,
+      "nativeWindowQueried": [
+        390,
+        844
+      ],
+      "realBookFirstOpen": true,
+      "sameProcessReopensCompleted": 3,
+      "newProcessCacheOpensCompleted": 3,
+      "allFourIosOpeningScenesValidated": true,
+      "controlledIosOpeningCount": 28,
+      "iosNativeReadingGestureCount": 120,
+      "allFourIosReadingScenesHardwareQualified": true
+    },
+    "rootCauseAssessment": "Developer testing service state was restored by refreshing phone testmanagerd and host CoreDeviceService together; which individual service was responsible is not established.",
+    "phoneAppsPairingAndDeveloperModeNotReset": true,
+    "repositoryModified": false,
+    "documentationAndSkillReview": {
+      "newSkillNeeded": false,
+      "proposedReusableRule": "Before rebooting or reinstalling, verify unlock, UI automation permission, pairing and DDI. With no active tests, refresh only verified test-service PIDs; prove recovery using an actual XCTest session and business input.",
+      "repositoryDocumentationNotEditedWithoutApproval": true
+    },
+    "evidence": {
+      "testmanager-refresh.json": {
+        "sha256": "d163a7490772d0fa7aff8278608f81e0bfcd8ad9afcf1d24504f694cf0ae6638"
+      },
+      "host-service-refresh.json": {
+        "sha256": "3703f75e30b6ecd09256f614fea595f8ab09b5d200a22e8fc8bce8c69c3c79bd"
+      },
+      "wda-restored.json": {
+        "sha256": "959d78ad452408613a42cadb74c3f2227003289b13b6ec3429308e4441449028"
+      },
+      "ios-moby-first-and-reopen/summary.json": {
+        "sha256": "d5bd30303bcc2f7010f7bfdb2876ae91556493820c4a46c534392b0da39c96eb"
+      }
+    },
+    "cleanup": {
+      "ownReaderUninstalled": true,
+      "originalDriverRetainedInstalled": true,
+      "ownedDriverSessionStopped": true,
+      "ownTunnelsStopped": true,
+      "otherAppMetadataComparedToPrecleanupExact": true,
+      "pairingAndDeveloperSettingsNotReset": true
+    },
+    "driverTerminationWasIntentionalCleanup": {
+      "pid": 12735,
+      "ownedSessionStoppedIntentionally": true,
+      "notATestSuitePassOrFailure": true
+    },
+    "rawXcodeSuiteCompletionNotClaimedAsPassed": true,
+    "repoStatusAtEnd": ""
+  },
+  "opening": {
+    "ios": {
+      "date": "2026-12-10",
+      "controlledOpeningCount": 28,
+      "samples": {
+        "moby": {
+          "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+          "firstConversion": {
+            "pid": 12738,
+            "readableUs": 4466133,
+            "interactiveObservedUs": 4493839,
+            "readyUs": 4493839,
+            "sampledRssPeakBytes": 170770432,
+            "processMaxRssBytes": 180600832,
+            "fullSavedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}"
+          },
+          "sameProcessReopens": [
+            {
+              "pid": 12738,
+              "readableUs": 368421,
+              "interactiveObservedUs": 383826,
+              "readyUs": 383826,
+              "sampledRssPeakBytes": 175931392,
+              "processMaxRssBytes": 197115904,
+              "fullSavedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}"
+            },
+            {
+              "pid": 12738,
+              "readableUs": 368591,
+              "interactiveObservedUs": 384104,
+              "readyUs": 384104,
+              "sampledRssPeakBytes": 182943744,
+              "processMaxRssBytes": 205160448,
+              "fullSavedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}"
+            },
+            {
+              "pid": 12738,
+              "readableUs": 368753,
+              "interactiveObservedUs": 384295,
+              "readyUs": 384295,
+              "sampledRssPeakBytes": 184614912,
+              "processMaxRssBytes": 205160448,
+              "fullSavedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}"
+            }
+          ],
+          "newProcessCache": [
+            {
+              "pid": 12741,
+              "readableUs": 424801,
+              "interactiveObservedUs": 431756,
+              "readyUs": 431756,
+              "sampledRssPeakBytes": 163315712,
+              "processMaxRssBytes": 183058432,
+              "fullSavedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}"
+            },
+            {
+              "pid": 12743,
+              "readableUs": 412382,
+              "interactiveObservedUs": 420250,
+              "readyUs": 420250,
+              "sampledRssPeakBytes": 166477824,
+              "processMaxRssBytes": 175063040,
+              "fullSavedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}"
+            },
+            {
+              "pid": 12745,
+              "readableUs": 428972,
+              "interactiveObservedUs": 438305,
+              "readyUs": 438305,
+              "sampledRssPeakBytes": 167968768,
+              "processMaxRssBytes": 180502528,
+              "fullSavedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}"
+            }
+          ]
+        },
+        "local": {
+          "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+          "firstConversion": {
+            "pid": 12748,
+            "readableUs": 5380473,
+            "interactiveObservedUs": 5395076,
+            "readyUs": 5395076,
+            "sampledRssPeakBytes": 193593344,
+            "processMaxRssBytes": 199458816,
+            "fullSavedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}"
+          },
+          "sameProcessReopens": [
+            {
+              "pid": 12748,
+              "readableUs": 704363,
+              "interactiveObservedUs": 719218,
+              "readyUs": 719218,
+              "sampledRssPeakBytes": 207519744,
+              "processMaxRssBytes": 216203264,
+              "fullSavedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}"
+            },
+            {
+              "pid": 12748,
+              "readableUs": 686417,
+              "interactiveObservedUs": 701847,
+              "readyUs": 701847,
+              "sampledRssPeakBytes": 204226560,
+              "processMaxRssBytes": 225771520,
+              "fullSavedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}"
+            },
+            {
+              "pid": 12748,
+              "readableUs": 687053,
+              "interactiveObservedUs": 702525,
+              "readyUs": 702525,
+              "sampledRssPeakBytes": 209190912,
+              "processMaxRssBytes": 225771520,
+              "fullSavedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}"
+            }
+          ],
+          "newProcessCache": [
+            {
+              "pid": 12751,
+              "readableUs": 761598,
+              "interactiveObservedUs": 766456,
+              "readyUs": 766456,
+              "sampledRssPeakBytes": 178503680,
+              "processMaxRssBytes": 190545920,
+              "fullSavedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}"
+            },
+            {
+              "pid": 12752,
+              "readableUs": 764508,
+              "interactiveObservedUs": 769258,
+              "readyUs": 769258,
+              "sampledRssPeakBytes": 179011584,
+              "processMaxRssBytes": 192004096,
+              "fullSavedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}"
+            },
+            {
+              "pid": 12753,
+              "readableUs": 744120,
+              "interactiveObservedUs": 748982,
+              "readyUs": 748982,
+              "sampledRssPeakBytes": 179044352,
+              "processMaxRssBytes": 199245824,
+              "fullSavedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}"
+            }
+          ]
+        },
+        "windows": {
+          "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+          "firstConversion": {
+            "pid": 12755,
+            "readableUs": 1238369,
+            "interactiveObservedUs": 1249367,
+            "readyUs": 1249367,
+            "sampledRssPeakBytes": 209108992,
+            "processMaxRssBytes": 223739904,
+            "fullSavedLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}"
+          },
+          "sameProcessReopens": [
+            {
+              "pid": 12755,
+              "readableUs": 498745,
+              "interactiveObservedUs": 503906,
+              "readyUs": 503906,
+              "sampledRssPeakBytes": 279445504,
+              "processMaxRssBytes": 279478272,
+              "fullSavedLocator": "{\"index\":0,\"offset\":66302,\"paragraph\":48,\"character\":1312,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}"
+            },
+            {
+              "pid": 12755,
+              "readableUs": 480238,
+              "interactiveObservedUs": 490821,
+              "readyUs": 490821,
+              "sampledRssPeakBytes": 293158912,
+              "processMaxRssBytes": 294109184,
+              "fullSavedLocator": "{\"index\":0,\"offset\":66302,\"paragraph\":48,\"character\":1312,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}"
+            },
+            {
+              "pid": 12755,
+              "readableUs": 498225,
+              "interactiveObservedUs": 501653,
+              "readyUs": 501653,
+              "sampledRssPeakBytes": 278085632,
+              "processMaxRssBytes": 294109184,
+              "fullSavedLocator": "{\"index\":0,\"offset\":66302,\"paragraph\":48,\"character\":1312,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}"
+            }
+          ],
+          "newProcessCache": [
+            {
+              "pid": 12758,
+              "readableUs": 544116,
+              "interactiveObservedUs": 552359,
+              "readyUs": 552359,
+              "sampledRssPeakBytes": 219480064,
+              "processMaxRssBytes": 223477760,
+              "fullSavedLocator": "{\"index\":0,\"offset\":66302,\"paragraph\":48,\"character\":1312,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}"
+            },
+            {
+              "pid": 12759,
+              "readableUs": 568490,
+              "interactiveObservedUs": 572442,
+              "readyUs": 572442,
+              "sampledRssPeakBytes": 221626368,
+              "processMaxRssBytes": 226869248,
+              "fullSavedLocator": "{\"index\":0,\"offset\":66302,\"paragraph\":48,\"character\":1312,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}"
+            },
+            {
+              "pid": 12760,
+              "readableUs": 511852,
+              "interactiveObservedUs": 520600,
+              "readyUs": 520600,
+              "sampledRssPeakBytes": 212959232,
+              "processMaxRssBytes": 222822400,
+              "fullSavedLocator": "{\"index\":0,\"offset\":66302,\"paragraph\":48,\"character\":1312,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}"
+            }
+          ]
+        },
+        "images-paged": {
+          "sampleSha256": "0b3175b9a5790f4d51ba455f235745b4a13946b95f6d56fabf091c975ad04ddd",
+          "firstConversion": {
+            "pid": 12762,
+            "readableUs": 573842,
+            "interactiveObservedUs": 590406,
+            "readyUs": 590406,
+            "sampledRssPeakBytes": 239583232,
+            "processMaxRssBytes": 254230528,
+            "fullSavedLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":52435,\"end\":52435}"
+          },
+          "sameProcessReopens": [
+            {
+              "pid": 12762,
+              "readableUs": 248093,
+              "interactiveObservedUs": 253841,
+              "readyUs": 253841,
+              "sampledRssPeakBytes": 219398144,
+              "processMaxRssBytes": 266174464,
+              "fullSavedLocator": "{\"index\":0,\"offset\":52181,\"paragraph\":214,\"character\":385,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":52435,\"end\":52435}"
+            },
+            {
+              "pid": 12762,
+              "readableUs": 244654,
+              "interactiveObservedUs": 249980,
+              "readyUs": 249980,
+              "sampledRssPeakBytes": 217972736,
+              "processMaxRssBytes": 266174464,
+              "fullSavedLocator": "{\"index\":0,\"offset\":52181,\"paragraph\":214,\"character\":385,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":52435,\"end\":52435}"
+            },
+            {
+              "pid": 12762,
+              "readableUs": 246374,
+              "interactiveObservedUs": 251937,
+              "readyUs": 251937,
+              "sampledRssPeakBytes": 218742784,
+              "processMaxRssBytes": 266174464,
+              "fullSavedLocator": "{\"index\":0,\"offset\":52181,\"paragraph\":214,\"character\":385,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":52435,\"end\":52435}"
+            }
+          ],
+          "newProcessCache": [
+            {
+              "pid": 12765,
+              "readableUs": 296968,
+              "interactiveObservedUs": 301681,
+              "readyUs": 301681,
+              "sampledRssPeakBytes": 212893696,
+              "processMaxRssBytes": 279429120,
+              "fullSavedLocator": "{\"index\":0,\"offset\":52181,\"paragraph\":214,\"character\":385,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":52435,\"end\":52435}"
+            },
+            {
+              "pid": 12766,
+              "readableUs": 298295,
+              "interactiveObservedUs": 302620,
+              "readyUs": 302620,
+              "sampledRssPeakBytes": 211730432,
+              "processMaxRssBytes": 277446656,
+              "fullSavedLocator": "{\"index\":0,\"offset\":52181,\"paragraph\":214,\"character\":385,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":52435,\"end\":52435}"
+            },
+            {
+              "pid": 12767,
+              "readableUs": 297625,
+              "interactiveObservedUs": 301055,
+              "readyUs": 301055,
+              "sampledRssPeakBytes": 213106688,
+              "processMaxRssBytes": 271990784,
+              "fullSavedLocator": "{\"index\":0,\"offset\":52181,\"paragraph\":214,\"character\":385,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":52435,\"end\":52435}"
+            }
+          ]
+        }
+      },
+      "noApprovedPerformanceThreshold": true,
+      "smallSamplesNotStableTailPercentiles": true
+    },
+    "android": {
+      "moby": {
+        "sourceSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "sourceBytes": 1628868,
+        "firstConversion": {
+          "path": "android-moby-first-and-reopen-activity-fixed/initial/report.json",
+          "sha256": "e893107cfff8ae23e074327a9db1888c08b325c8d425571c7bd38c462321cb1f",
+          "pid": 28879,
+          "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+          "readableUs": 6334669,
+          "interactiveObservedUs": 6344717,
+          "readyUs": 6344717,
+          "sampledRssPeakBytes": 335163392,
+          "processMaxRssBytes": 346816512,
+          "rssActualMaxGapUs": 58217
+        },
+        "sameProcessStats": {
+          "count": 3,
+          "readyUsValues": [
+            468373,
+            473043,
+            462175
+          ],
+          "readyUsMedian": 468373,
+          "readyUsMax": 473043,
+          "sampledRssPeakBytesMax": 346685440
+        },
+        "newProcessStats": {
+          "count": 3,
+          "readyUsValues": [
+            442936,
+            495418,
+            496837
+          ],
+          "readyUsMedian": 495418,
+          "readyUsMax": 496837,
+          "sampledRssPeakBytesMax": 310861824
+        }
+      },
+      "local": {
+        "sourceSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "sourceBytes": 6073156,
+        "firstConversion": {
+          "path": "android-local-first-and-reopen/initial/report.json",
+          "sha256": "ebf56409b3341658cc7ac2387c394e644f413efad54b559b1751807acd6387ad",
+          "pid": 11424,
+          "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+          "readableUs": 7239831,
+          "interactiveObservedUs": 7254160,
+          "readyUs": 7254160,
+          "sampledRssPeakBytes": 346935296,
+          "processMaxRssBytes": 360316928,
+          "rssActualMaxGapUs": 95402
+        },
+        "sameProcessStats": {
+          "count": 3,
+          "readyUsValues": [
+            815591,
+            792736,
+            832086
+          ],
+          "readyUsMedian": 815591,
+          "readyUsMax": 832086,
+          "sampledRssPeakBytesMax": 362348544
+        },
+        "newProcessStats": {
+          "count": 3,
+          "readyUsValues": [
+            871741,
+            877537,
+            869182
+          ],
+          "readyUsMedian": 871741,
+          "readyUsMax": 877537,
+          "sampledRssPeakBytesMax": 328798208
+        }
+      },
+      "windows": {
+        "sourceSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+        "sourceBytes": 15056,
+        "firstConversion": {
+          "path": "android-windows-first-and-reopen/initial/report.json",
+          "sha256": "8263fa4b1e5eded3fdf331f49fdb7403b7991d6f5a725dc1b66b8cfe77d72008",
+          "pid": 13462,
+          "savedLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}",
+          "readableUs": 1739829,
+          "interactiveObservedUs": 1739829,
+          "readyUs": 1739829,
+          "sampledRssPeakBytes": 369754112,
+          "processMaxRssBytes": 375140352,
+          "rssActualMaxGapUs": 147409
+        },
+        "sameProcessStats": {
+          "count": 3,
+          "readyUsValues": [
+            760086,
+            717297,
+            701297
+          ],
+          "readyUsMedian": 717297,
+          "readyUsMax": 760086,
+          "sampledRssPeakBytesMax": 417579008
+        },
+        "newProcessStats": {
+          "count": 3,
+          "readyUsValues": [
+            769334,
+            799490,
+            793097
+          ],
+          "readyUsMedian": 793097,
+          "readyUsMax": 799490,
+          "sampledRssPeakBytesMax": 409182208
+        }
+      },
+      "images-paged": {
+        "sourceSha256": "0b3175b9a5790f4d51ba455f235745b4a13946b95f6d56fabf091c975ad04ddd",
+        "sourceBytes": 275338,
+        "firstConversion": {
+          "path": "android-images-paged-first-and-reopen/initial/report.json",
+          "sha256": "7688f43861c06a53c11e18fd977c8a6ad690f6efd59a3091c0b4e24246eed1ad",
+          "pid": 14768,
+          "savedLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"182148-cb040033-4838aae5\",\"start\":52435,\"end\":52435}",
+          "readableUs": 832911,
+          "interactiveObservedUs": 846291,
+          "readyUs": 846291,
+          "sampledRssPeakBytes": 369696768,
+          "processMaxRssBytes": 393969664,
+          "rssActualMaxGapUs": 180456
+        },
+        "sameProcessStats": {
+          "count": 3,
+          "readyUsValues": [
+            376200,
+            412216,
+            444650
+          ],
+          "readyUsMedian": 412216,
+          "readyUsMax": 444650,
+          "sampledRssPeakBytesMax": 393216000
+        },
+        "newProcessStats": {
+          "count": 3,
+          "readyUsValues": [
+            402319,
+            430915,
+            428455
+          ],
+          "readyUsMedian": 428455,
+          "readyUsMax": 430915,
+          "sampledRssPeakBytesMax": 349437952
+        }
+      }
+    }
+  },
+  "reading": {
+    "ios": {
+      "moby": {
+        "completedGestures": 30,
+        "metrics": {
+          "frameCount": 1675,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 60.0,
+              "frameBudgetUs": 16666.666666666668,
+              "frameCount": 1675,
+              "buildP95Us": 4977,
+              "rasterP95Us": 1239,
+              "buildMaxUs": 7608,
+              "rasterMaxUs": 2436,
+              "buildOverBudgetCount": 0,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.0,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "sampledRssPeakBytes": 202358784,
+        "processMaxRssBytes": 225132544,
+        "hardwareQualified": true,
+        "existingFrameBudgetComparison": true,
+        "reportPath": "/private/tmp/fbooks-xctest-repair-20261210/ios-reading-moby/report.json",
+        "longestBuildFrame": {
+          "frameNumber": 1870,
+          "buildUs": 7608,
+          "rasterUs": 1157
+        },
+        "longestBuildGestureInterval": [
+          29
+        ],
+        "longestBuildWindowBeforeAfter": [
+          {
+            "before": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 36915,
+              "windowStart": 0,
+              "windowEnd": 36915,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter_054.xhtml#",
+                "revision": "36915-fff0784-6e2e3dd4",
+                "start": 22905,
+                "end": 22906
+              }
+            },
+            "after": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 36915,
+              "windowStart": 0,
+              "windowEnd": 36915,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter_054.xhtml#",
+                "revision": "36915-fff0784-6e2e3dd4",
+                "start": 23761,
+                "end": 23762
+              }
+            }
+          }
+        ],
+        "sameGestureIntervalDoesNotEstablishCpuCause": true,
+        "initialComplexProof": null,
+        "finalPosition": {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 24594,
+          "end": 24594
+        }
+      },
+      "local": {
+        "completedGestures": 30,
+        "metrics": {
+          "frameCount": 1675,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 60.0,
+              "frameBudgetUs": 16666.666666666668,
+              "frameCount": 1675,
+              "buildP95Us": 4931,
+              "rasterP95Us": 1014,
+              "buildMaxUs": 9875,
+              "rasterMaxUs": 10834,
+              "buildOverBudgetCount": 0,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.0,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "sampledRssPeakBytes": 240812032,
+        "processMaxRssBytes": 256507904,
+        "hardwareQualified": true,
+        "existingFrameBudgetComparison": true,
+        "reportPath": "/private/tmp/fbooks-xctest-repair-20261210/ios-reading-local/report.json",
+        "longestBuildFrame": {
+          "frameNumber": 1756,
+          "buildUs": 9875,
+          "rasterUs": 1351
+        },
+        "longestBuildGestureInterval": [
+          26
+        ],
+        "longestBuildWindowBeforeAfter": [
+          {
+            "before": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 20330,
+              "windowStart": 0,
+              "windowEnd": 20330,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter19.html#",
+                "revision": "20330-191befab-3ebfa5f7",
+                "start": 8101,
+                "end": 8102
+              }
+            },
+            "after": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 20330,
+              "windowStart": 0,
+              "windowEnd": 20330,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter19.html#",
+                "revision": "20330-191befab-3ebfa5f7",
+                "start": 8431,
+                "end": 8432
+              }
+            }
+          }
+        ],
+        "sameGestureIntervalDoesNotEstablishCpuCause": true,
+        "initialComplexProof": null,
+        "finalPosition": {
+          "chapterIndex": 19,
+          "chapterKey": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 9836,
+          "end": 9836
+        }
+      },
+      "windows": {
+        "completedGestures": 30,
+        "metrics": {
+          "frameCount": 1673,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 60.0,
+              "frameBudgetUs": 16666.666666666668,
+              "frameCount": 1673,
+              "buildP95Us": 5035,
+              "rasterP95Us": 1194,
+              "buildMaxUs": 90155,
+              "rasterMaxUs": 2432,
+              "buildOverBudgetCount": 1,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.0005977286312014345,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "sampledRssPeakBytes": 227082240,
+        "processMaxRssBytes": 245825536,
+        "hardwareQualified": true,
+        "existingFrameBudgetComparison": true,
+        "reportPath": "/private/tmp/fbooks-xctest-repair-20261210/ios-reading-windows/report.json",
+        "longestBuildFrame": {
+          "frameNumber": 156,
+          "buildUs": 90155,
+          "rasterUs": 2432
+        },
+        "longestBuildGestureInterval": [
+          1
+        ],
+        "longestBuildWindowBeforeAfter": [
+          {
+            "before": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 1599690,
+              "windowStart": 0,
+              "windowEnd": 95894,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter.xhtml#",
+                "revision": "1599690-46aa3ca3-a5ff2325",
+                "start": 63726,
+                "end": 63727
+              }
+            },
+            "after": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 1599690,
+              "windowStart": 31958,
+              "windowEnd": 127862,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter.xhtml#",
+                "revision": "1599690-46aa3ca3-a5ff2325",
+                "start": 63926,
+                "end": 63927
+              }
+            }
+          }
+        ],
+        "sameGestureIntervalDoesNotEstablishCpuCause": true,
+        "initialComplexProof": null,
+        "finalPosition": {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 83432,
+          "end": 83432
+        }
+      },
+      "images-paged": {
+        "completedGestures": 30,
+        "metrics": {
+          "frameCount": 1686,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 60.0,
+              "frameBudgetUs": 16666.666666666668,
+              "frameCount": 1686,
+              "buildP95Us": 4977,
+              "rasterP95Us": 1144,
+              "buildMaxUs": 7456,
+              "rasterMaxUs": 2990,
+              "buildOverBudgetCount": 0,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.0,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "sampledRssPeakBytes": 206077952,
+        "processMaxRssBytes": 241319936,
+        "hardwareQualified": true,
+        "existingFrameBudgetComparison": true,
+        "reportPath": "/private/tmp/fbooks-xctest-repair-20261210/ios-reading-images-paged/report.json",
+        "longestBuildFrame": {
+          "frameNumber": 1201,
+          "buildUs": 7456,
+          "rasterUs": 1388
+        },
+        "longestBuildGestureInterval": [
+          21
+        ],
+        "longestBuildWindowBeforeAfter": [
+          {
+            "before": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 182148,
+              "windowStart": 0,
+              "windowEnd": 56770,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter.xhtml#",
+                "revision": "182148-cb040033-4838aae5",
+                "start": 14478,
+                "end": 14479
+              }
+            },
+            "after": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 182148,
+              "windowStart": 0,
+              "windowEnd": 56770,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter.xhtml#",
+                "revision": "182148-cb040033-4838aae5",
+                "start": 15211,
+                "end": 15212
+              }
+            }
+          }
+        ],
+        "sameGestureIntervalDoesNotEstablishCpuCause": true,
+        "initialComplexProof": {
+          "tables": 1,
+          "decodedImages": 1,
+          "visibleDecodedPixels": 2097152,
+          "decodedImageInstances": 10,
+          "decodedPixelInstances": 20971520
+        },
+        "finalPosition": {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 21684,
+          "end": 21684
+        }
+      }
+    },
+    "android": {
+      "moby": {
+        "completedGestures": 30,
+        "metrics": {
+          "frameCount": 3174,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 120.00000762939453,
+              "frameBudgetUs": 8333.332803514302,
+              "frameCount": 3174,
+              "buildP95Us": 6016,
+              "rasterP95Us": 2674,
+              "buildMaxUs": 14226,
+              "rasterMaxUs": 9477,
+              "buildOverBudgetCount": 51,
+              "rasterOverBudgetCount": 1,
+              "buildOverBudgetFraction": 0.01606805293005671,
+              "rasterOverBudgetFraction": 0.000315059861373661,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "sampledRssPeakBytes": 365154304,
+        "processMaxRssBytes": 372002816,
+        "hardwareQualified": true,
+        "existingFrameBudgetComparison": true,
+        "reportPath": "/private/tmp/fbooks-perf01-20261209/android-reading-moby/report.json",
+        "longestBuildFrame": {
+          "frameNumber": 2312,
+          "buildUs": 14226,
+          "rasterUs": 2535
+        },
+        "longestBuildGestureInterval": [
+          15
+        ],
+        "longestBuildWindowBeforeAfter": [
+          {
+            "before": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 36915,
+              "windowStart": 0,
+              "windowEnd": 36915,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter_054.xhtml#",
+                "revision": "36915-fff0784-6e2e3dd4",
+                "start": 14068,
+                "end": 14069
+              }
+            },
+            "after": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 36915,
+              "windowStart": 0,
+              "windowEnd": 36915,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter_054.xhtml#",
+                "revision": "36915-fff0784-6e2e3dd4",
+                "start": 15125,
+                "end": 15126
+              }
+            }
+          }
+        ],
+        "sameGestureIntervalDoesNotEstablishCpuCause": true,
+        "initialComplexProof": null,
+        "finalPosition": {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 30120,
+          "end": 30120
+        }
+      },
+      "local": {
+        "completedGestures": 30,
+        "metrics": {
+          "frameCount": 3280,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 120.00000762939453,
+              "frameBudgetUs": 8333.332803514302,
+              "frameCount": 3280,
+              "buildP95Us": 5518,
+              "rasterP95Us": 2282,
+              "buildMaxUs": 13841,
+              "rasterMaxUs": 12026,
+              "buildOverBudgetCount": 33,
+              "rasterOverBudgetCount": 1,
+              "buildOverBudgetFraction": 0.010060975609756098,
+              "rasterOverBudgetFraction": 0.0003048780487804878,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "sampledRssPeakBytes": 372236288,
+        "processMaxRssBytes": 377667584,
+        "hardwareQualified": true,
+        "existingFrameBudgetComparison": true,
+        "reportPath": "/private/tmp/fbooks-perf01-20261209/android-reading-local/report.json",
+        "longestBuildFrame": {
+          "frameNumber": 1829,
+          "buildUs": 13841,
+          "rasterUs": 1378
+        },
+        "longestBuildGestureInterval": [
+          9
+        ],
+        "longestBuildWindowBeforeAfter": [
+          {
+            "before": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 20330,
+              "windowStart": 0,
+              "windowEnd": 20330,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter19.html#",
+                "revision": "20330-191befab-3ebfa5f7",
+                "start": 3172,
+                "end": 3173
+              }
+            },
+            "after": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 20330,
+              "windowStart": 0,
+              "windowEnd": 20330,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter19.html#",
+                "revision": "20330-191befab-3ebfa5f7",
+                "start": 3536,
+                "end": 3537
+              }
+            }
+          }
+        ],
+        "sameGestureIntervalDoesNotEstablishCpuCause": true,
+        "initialComplexProof": null,
+        "finalPosition": {
+          "chapterIndex": 19,
+          "chapterKey": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 12288,
+          "end": 12288
+        }
+      },
+      "windows": {
+        "completedGestures": 30,
+        "metrics": {
+          "frameCount": 3185,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 120.00000762939453,
+              "frameBudgetUs": 8333.332803514302,
+              "frameCount": 3185,
+              "buildP95Us": 5945,
+              "rasterP95Us": 2839,
+              "buildMaxUs": 136549,
+              "rasterMaxUs": 7920,
+              "buildOverBudgetCount": 62,
+              "rasterOverBudgetCount": 0,
+              "buildOverBudgetFraction": 0.01946624803767661,
+              "rasterOverBudgetFraction": 0.0,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "sampledRssPeakBytes": 389275648,
+        "processMaxRssBytes": 389275648,
+        "hardwareQualified": true,
+        "existingFrameBudgetComparison": true,
+        "reportPath": "/private/tmp/fbooks-perf01-20261209/android-reading-windows/report.json",
+        "longestBuildFrame": {
+          "frameNumber": 340,
+          "buildUs": 136549,
+          "rasterUs": 6579
+        },
+        "longestBuildGestureInterval": [
+          1
+        ],
+        "longestBuildWindowBeforeAfter": [
+          {
+            "before": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 1599690,
+              "windowStart": 0,
+              "windowEnd": 95894,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter.xhtml#",
+                "revision": "1599690-46aa3ca3-a5ff2325",
+                "start": 63726,
+                "end": 63727
+              }
+            },
+            "after": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 1599690,
+              "windowStart": 31958,
+              "windowEnd": 127862,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter.xhtml#",
+                "revision": "1599690-46aa3ca3-a5ff2325",
+                "start": 64256,
+                "end": 64257
+              }
+            }
+          }
+        ],
+        "sameGestureIntervalDoesNotEstablishCpuCause": true,
+        "initialComplexProof": null,
+        "finalPosition": {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 89300,
+          "end": 89300
+        }
+      },
+      "images-paged": {
+        "completedGestures": 30,
+        "metrics": {
+          "frameCount": 3251,
+          "refreshRateGroups": [
+            {
+              "refreshRateHz": 120.00000762939453,
+              "frameBudgetUs": 8333.332803514302,
+              "frameCount": 3251,
+              "buildP95Us": 5578,
+              "rasterP95Us": 2601,
+              "buildMaxUs": 14559,
+              "rasterMaxUs": 9748,
+              "buildOverBudgetCount": 49,
+              "rasterOverBudgetCount": 1,
+              "buildOverBudgetFraction": 0.015072285450630576,
+              "rasterOverBudgetFraction": 0.00030759766225776686,
+              "buildP95Passed": true,
+              "rasterP95Passed": true
+            }
+          ],
+          "allRefreshRateGroupsPassed": true
+        },
+        "sampledRssPeakBytes": 380329984,
+        "processMaxRssBytes": 395886592,
+        "hardwareQualified": true,
+        "existingFrameBudgetComparison": true,
+        "reportPath": "/private/tmp/fbooks-perf01-20261209/android-reading-images-paged-start8/report.json",
+        "longestBuildFrame": {
+          "frameNumber": 487,
+          "buildUs": 14559,
+          "rasterUs": 3655
+        },
+        "longestBuildGestureInterval": [
+          4
+        ],
+        "longestBuildWindowBeforeAfter": [
+          {
+            "before": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 182148,
+              "windowStart": 0,
+              "windowEnd": 56770,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter.xhtml#",
+                "revision": "182148-cb040033-4838aae5",
+                "start": 2342,
+                "end": 2343
+              }
+            },
+            "after": {
+              "positionResolved": true,
+              "sourceGlyphHit": true,
+              "selectionRegistered": true,
+              "navigationReady": true,
+              "sourceChapterLength": 182148,
+              "windowStart": 0,
+              "windowEnd": 56770,
+              "visibleSourceRange": {
+                "chapterKey": "epub:chapter.xhtml#",
+                "revision": "182148-cb040033-4838aae5",
+                "start": 3198,
+                "end": 3199
+              }
+            }
+          }
+        ],
+        "sameGestureIntervalDoesNotEstablishCpuCause": true,
+        "initialComplexProof": {
+          "tables": 1,
+          "decodedImages": 1,
+          "visibleDecodedPixels": 2097152,
+          "decodedImageInstances": 10,
+          "decodedPixelInstances": 20971520
+        },
+        "finalPosition": {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 24540,
+          "end": 24540
+        }
+      }
+    }
+  },
+  "sourceQualification": {
+    "frozenSourceDirectory": "/private/tmp/fbooks-perf01-20261209/project",
+    "frozenInputCount": 922,
+    "currentWorkspaceDifferences": [
+      "lib/features/speech/presentation/speech_player.dart",
+      "lib/features/audio/presentation/playback_chrome.dart"
+    ],
+    "currentMeasurementsUseFrozenCopy": true,
+    "sourcePatchManifestSha256": "9972acec1cd20affb3aac636f1aac38b6cadf2cc626f2f4091ff94f27fccca0f",
+    "dependencyLockMatchesCurrentRepository": true,
+    "noCausalComparisonWithHistoricalDifferentConditions": true
+  },
+  "limits": [
+    "Every platform/book opening group contains one first conversion, three same-process reopens and three cache opens in new processes. These are descriptive samples, not stable tail estimates.",
+    "Opening source position and continuous-reading scene source position are declared separately. Complex paged reading uses the independently documented start8; the old Android start52435 initial-scene failure remains preserved.",
+    "Readiness excludes hardware input queue before Dart dispatch, compositor presentation and scanout.",
+    "RSS is sampled process RSS including instrumentation/runtime allocations and may miss peaks during UI isolate stalls. Historical process high-water is separate.",
+    "Only these four EPUB samples and fixed 30-input paged scenes are covered, not every format, book or reader mode.",
+    "Frozen source hashes define this baseline. Live repository has two later unrelated audio/speech presentation differences.",
+    "No causal Android/iOS or historical performance improvement claim. All failed measurements and service attempts remain separate."
+  ],
+  "documentationAndSkillReview": {
+    "newSkillNeeded": false,
+    "proposedDocumentation": [
+      "Record scoped test-service recovery and actual native verification",
+      "Link both-platform baseline and retained failures from backlog; agree PERF-02 targets before optimization closure"
+    ],
+    "repositoryDocumentationRequiresUserApproval": false,
+    "userApprovedRelatedDocumentation": true
+  },
+  "evidence": {
+    "/private/tmp/fbooks-xctest-repair-20261210/ios-reading-moby/report.json": {
+      "sha256": "5af0e1b08764a4e7deaa26b1554ea5ac5c4ad7133c0658a5b7164a7a1938d2e5"
+    },
+    "/private/tmp/fbooks-xctest-repair-20261210/ios-reading-local/report.json": {
+      "sha256": "55034e694462efea9378c72042afb19b5449ffb4ae708d428af51c860d9fdf36"
+    },
+    "/private/tmp/fbooks-xctest-repair-20261210/ios-reading-windows/report.json": {
+      "sha256": "a384d82f564356f56ddf77a15c4ce11a9c955d9e2074df152b4779b38d83ccfe"
+    },
+    "/private/tmp/fbooks-xctest-repair-20261210/ios-reading-images-paged/report.json": {
+      "sha256": "a083feb96e1534861df7a4622544ec86fac03462b568193023e0399917e34b40"
+    },
+    "/private/tmp/fbooks-perf01-20261209/android-reading-moby/report.json": {
+      "sha256": "6b27fd2fa285512a9b9fa5bd84604bcf0c0398bb9bf78037c9fd2ada0e0db1c9"
+    },
+    "/private/tmp/fbooks-perf01-20261209/android-reading-local/report.json": {
+      "sha256": "ea18855b1514535da31c28860974f4e86cbcc1637716fbc9d1b2b8b74ff107c3"
+    },
+    "/private/tmp/fbooks-perf01-20261209/android-reading-windows/report.json": {
+      "sha256": "4ccaed750b57f3002c9a5bbcd3d6baa88a89adca633b8689038db9bc70e5d323"
+    },
+    "/private/tmp/fbooks-perf01-20261209/android-reading-images-paged-start8/report.json": {
+      "sha256": "27c84ed6d8b2a75e44944542761691de3184e4593aaad947900be8e55fe3a5bc"
+    }
+  },
+  "totalSuccessfulReadingInputs": 240,
+  "totalControlledOpeningSamples": 56,
+  "cleanup": {
+    "ownReaderUninstalled": true,
+    "originalDriverRetainedInstalled": true,
+    "ownedDriverSessionStopped": true,
+    "ownTunnelsStopped": true,
+    "otherAppMetadataComparedToPrecleanupExact": true,
+    "pairingAndDeveloperSettingsNotReset": true
+  },
+  "verificationCount": {
+    "androidControlledOpens": 28,
+    "iosControlledOpens": 28,
+    "androidNativeReadingInputs": 120,
+    "iosNativeReadingInputs": 120
+  },
+  "retainedFailureEvidence": [
+    "/private/tmp/fbooks-perf01-20261209/reader-experience-baseline-20261209.proposed.json",
+    "/private/tmp/fbooks-ios-retry-20261210/result.json",
+    "/private/tmp/fbooks-ios-reinstall-20261210/result.json",
+    "/private/tmp/fbooks-ios-foreground-20261210/result.json"
+  ],
+  "approvedPerf02Targets": {
+    "handoverBuildMaxUs": 50000,
+    "cacheOpenReadyP95Us": 1000000,
+    "firstConversionReadyMaxUs": 10000000,
+    "sampledRssPeakAllowedMultiplier": 1.05,
+    "cacheSamplesPerScene": 20,
+    "sameProcessReopensPerScene": 3,
+    "firstConversionTrialsPerScene": 1,
+    "nativeReadingInputsPerScene": 30,
+    "openingPercentileMethod": "nearest rank; report all raw values, maximum and failures",
+    "scope": "These four EPUB samples on the same Android and iPhone devices. Small first-conversion samples remain descriptive."
+  }
+}

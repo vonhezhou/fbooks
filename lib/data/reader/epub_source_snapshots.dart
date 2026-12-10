@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/data/reader/epub_flow_converter.dart';
 import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
+import 'package:fbooks/data/reader/reader_sha256.dart';
 
 /// 在转换期间保护有界磁盘输入快照，结束后清理本次文件。
 class EpubSourceSnapshots {
@@ -47,7 +49,8 @@ class EpubSourceSnapshots {
   }) async {
     final check = checkCancelled ?? () {};
     check();
-    if (maxArchiveBytes != null && await source.length() > maxArchiveBytes) {
+    final sourceLength = await source.length();
+    if (maxArchiveBytes != null && sourceLength > maxArchiveBytes) {
       throw const FormatException('EPUB archive budget exceeded');
     }
     final type = await FileSystemEntity.type(root.path, followLinks: false);
@@ -81,9 +84,13 @@ class EpubSourceSnapshots {
       directory = await root.createTemp('.input-');
       final snapshot = File('${directory.path}/source.epub');
       final result = _DigestSink();
-      final hash = sha256.startChunkedConversion(result);
+      final algorithm = readerSha256(
+        nativeEligible: sourceLength >= 1024 * 1024,
+      );
       final output = await snapshot.open(mode: FileMode.write);
+      ByteConversionSink? activeHash;
       try {
+        final hash = activeHash = algorithm.startChunkedConversion(result);
         var count = 0;
         await for (final chunk in source.openRead()) {
           check();
@@ -97,7 +104,11 @@ class EpubSourceSnapshots {
         hash.close();
         await output.flush();
       } finally {
-        await output.close();
+        try {
+          activeHash?.close();
+        } finally {
+          await output.close();
+        }
       }
       check();
       final digest = result.value!.toString();

@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:async';
 
-import 'package:crypto/crypto.dart';
+import 'package:fbooks/data/reader/reader_sha256.dart';
 import 'package:logging/logging.dart';
 import 'package:fbooks/data/reader/epub_flow_converter.dart';
 import 'package:fbooks/data/reader/epub_source_snapshots.dart';
@@ -164,22 +164,24 @@ class LocalEpubFlowConversion
     void Function() checkCancelled,
   ) async {
     checkCancelled();
-    if (await file.length() > EpubFlowConverter.maxArchiveBytes) {
+    final sourceLength = await file.length();
+    if (sourceLength > EpubFlowConverter.maxArchiveBytes) {
       throw const FormatException('EPUB archive budget exceeded');
     }
     var count = 0;
-    final digest = await sha256
-        .bind(
-          file.openRead().map((chunk) {
-            checkCancelled();
-            count += chunk.length;
-            if (count > EpubFlowConverter.maxArchiveBytes) {
-              throw const FormatException('EPUB archive budget exceeded');
-            }
-            return chunk;
-          }),
-        )
-        .first;
+    final digest =
+        await readerSha256(nativeEligible: sourceLength >= 1024 * 1024)
+            .bind(
+              file.openRead().map((chunk) {
+                checkCancelled();
+                count += chunk.length;
+                if (count > EpubFlowConverter.maxArchiveBytes) {
+                  throw const FormatException('EPUB archive budget exceeded');
+                }
+                return chunk;
+              }),
+            )
+            .first;
     checkCancelled();
     return digest.toString();
   }

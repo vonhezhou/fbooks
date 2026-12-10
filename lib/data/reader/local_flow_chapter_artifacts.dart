@@ -5,6 +5,7 @@ class _LocalFlowChapterArtifacts {
   _LocalFlowChapterArtifacts(this.store);
   final LocalFlowConversionArtifacts store;
   final _resourceCache = FlowChapterResourceCache();
+  bool _nativeDigests = false;
   Directory get root => store.root;
   static final _hash = RegExp(r'^[a-f0-9]{64}$');
 
@@ -157,13 +158,12 @@ class _LocalFlowChapterArtifacts {
     );
     _validateResources(resources);
     // 一次 worker 完成元数据探测，不构造正文；实际读取仍复核摘要与预算。
-    if (!await _snapshotFilesWithin(
-      snapshot.path,
-      [for (final index in windows) index?.ends.length ?? 0],
-      resources,
-    )) {
+    if (!await _snapshotFilesWithin(snapshot.path, [
+      for (final index in windows) index?.ends.length ?? 0,
+    ], resources)) {
       return null;
     }
+    _nativeDigests = index.document.chapters.length > 1;
     return FlowChapterConversionArtifact(
       key: key,
       result: result,
@@ -216,19 +216,29 @@ class _LocalFlowChapterArtifacts {
     for (var i = 0; i < windowCounts.length; i++) {
       final count = windowCounts[i];
       if (count == 0) {
-        if (!within(path.join('chapters', '$i.json'), FlowDocumentCodec.maxFileBytes)) {
+        if (!within(
+          path.join('chapters', '$i.json'),
+          FlowDocumentCodec.maxFileBytes,
+        )) {
           return false;
         }
       } else {
         for (var w = 0; w < count; w++) {
-          if (!within(path.join('chapters', '$i-$w.json'), FlowDocumentCodec.maxFileBytes)) {
+          if (!within(
+            path.join('chapters', '$i-$w.json'),
+            FlowDocumentCodec.maxFileBytes,
+          )) {
             return false;
           }
         }
       }
     }
     for (final entry in resources.entries) {
-      if (!within(path.join('resources', entry.key), entry.value, exact: true)) {
+      if (!within(
+        path.join('resources', entry.key),
+        entry.value,
+        exact: true,
+      )) {
         return false;
       }
     }
@@ -294,7 +304,9 @@ class _LocalFlowChapterArtifacts {
           chapter.sourceKey != header.sourceKey ||
           chapter.title != header.title ||
           text.length != header.estimatedCharacterCount ||
-          sha256.convert(utf8.encode(text)).toString() !=
+          readerSha256(nativeEligible: _nativeDigests && text.length >= 4096)
+                  .convert(utf8.encode(text))
+                  .toString() !=
               index.canonicalTextDigests[i] ||
           chapter.layoutFeatures.length != header.layoutFeatures.length ||
           !chapter.layoutFeatures.containsAll(header.layoutFeatures)) {
@@ -331,7 +343,11 @@ class _LocalFlowChapterArtifacts {
       ],
       maxBytes: FlowDocumentCodec.maxFileBytes,
     );
-    if (bytes == null || sha256.convert(bytes).toString() != digest) {
+    if (bytes == null ||
+        readerSha256(nativeEligible: _nativeDigests && bytes.length >= 8192)
+                .convert(bytes)
+                .toString() !=
+            digest) {
       throw const FormatException('Invalid chapter snapshot digest');
     }
     if (_snapshotLogger.isLoggable(Level.FINEST)) {

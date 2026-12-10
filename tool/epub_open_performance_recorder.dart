@@ -124,6 +124,9 @@ class EpubOpenPerformanceRecorder {
     try {
       Map<String, Object?>? settings;
       final proof = observeEpubReadableFrame(
+        requireRasterImages: const bool.fromEnvironment(
+          'FBOOKS_OPEN_REQUIRE_RASTER_IMAGES',
+        ),
         root: element,
         publicationId: publicationId,
         expectedSource: expectedSource,
@@ -256,6 +259,9 @@ class EpubOpenPerformanceRecorder {
               )
               .toList();
     return {
+      'rasterImageReadinessRequired': const bool.fromEnvironment(
+        'FBOOKS_OPEN_REQUIRE_RASTER_IMAGES',
+      ),
       'measurementAccepted': result != null,
       'failure': _failure?.toString(),
       'tap': tap == null

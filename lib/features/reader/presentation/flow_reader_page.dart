@@ -73,6 +73,7 @@ import 'package:fbooks/features/reader/presentation/reader_settings_surface.dart
 import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_list_image.dart';
@@ -2017,6 +2018,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
         chapter.blocks,
         widget.preferences,
         _linkRecognizerFor,
+        blockScope: (chapter.index, chapter.sourceKey),
         maxImageWidth: constraints.maxWidth - horizontalPadding * 2,
         maxImageHeight: (constraints.maxHeight - 96).clamp(48, double.infinity),
       )
@@ -2365,6 +2367,7 @@ List<Widget> _flowBlockWidgets(
   List<FlowBlock> blocks,
   TextReadingPreferences preferences,
   _FlowLinkRecognizer linkRecognizerFor, {
+  Object? blockScope,
   required double maxImageWidth,
   required double maxImageHeight,
 }) => blocks.any(_hasFlowMargin)
@@ -2394,14 +2397,58 @@ List<Widget> _flowBlockWidgets(
               ).single,
         ),
       ]
-    : _flowBlockWidgetsWithoutMargins(
-        context,
+    : _keyedFlowBlockWidgets(
+        blockScope,
         blocks,
-        preferences,
-        linkRecognizerFor,
-        maxImageWidth: maxImageWidth,
-        maxImageHeight: maxImageHeight,
+        _flowBlockWidgetsWithoutMargins(
+          context,
+          blocks,
+          preferences,
+          linkRecognizerFor,
+          maxImageWidth: maxImageWidth,
+          maxImageHeight: maxImageHeight,
+        ),
       );
+
+List<Widget> _keyedFlowBlockWidgets(
+  Object? scope,
+  List<FlowBlock> blocks,
+  List<Widget> children,
+) {
+  assert(blocks.length == children.length);
+  // 窗口退出前缀时保留重叠块的排版与图像状态；同级重复实例仍有独立身份。
+  final occurrences = Map<FlowBlock, int>.identity();
+  return [
+    for (final (index, block) in blocks.indexed)
+      KeyedSubtree(
+        key: ValueKey((
+          scope,
+          ObjectKey(block),
+          occurrences.update(block, (count) => count + 1, ifAbsent: () => 0),
+        )),
+        child: block.kind == FlowBlockKind.paragraph
+            ? _FlowParagraphPaintBoundary(child: children[index])
+            : children[index],
+      ),
+  ];
+}
+
+class _FlowParagraphPaintBoundary extends SingleChildRenderObjectWidget {
+  const _FlowParagraphPaintBoundary({required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderFlowParagraphPaintBoundary();
+}
+
+class _RenderFlowParagraphPaintBoundary extends RenderRepaintBoundary {
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    // 保留绘制记录以避免窗口交接重绘；大段落不额外建立位图缓存。
+    context.setWillChangeHint();
+    super.paint(context, offset);
+  }
+}
 
 List<Widget> _flowBlockWidgetsWithoutMargins(
   BuildContext context,
