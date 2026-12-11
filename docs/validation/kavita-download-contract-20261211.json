@@ -1,7 +1,7 @@
 {
   "version": "0.9.1.4",
   "operation": "GET Download/chapter",
-  "status": "download_implemented_native_recovery_pending_keychain",
+  "status": "download_and_desktop_offline_recovery_passed",
   "unauthorizedStatus": 401,
   "originalFileBytes": 275456,
   "sha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
@@ -9,9 +9,9 @@
   "contentType": "application/epub+zip",
   "contentLength": "275456",
   "progressFieldsUnchanged": true,
-  "scope": "Production EPUB download/offline database reconnect/repair; real native CBZ/PDF download/read; multi-file transport safety tested locally, target server multi-file transfer pending",
+  "scope": "KAV-02 original acquisition and desktop native offline recovery complete; page streaming and sync remain KAV-03/04",
   "task": "KAV-02",
-  "completed": false,
+  "completed": true,
   "productionCodeChanged": true,
   "sourceReview": {
     "DownloadController.cs": {
@@ -33,11 +33,9 @@
     "Download APIs require Download or Admin permissions; browsing permission alone does not imply download permission"
   ],
   "remaining": [
-    "Resolve isolated-host keychain access and finish native EPUB/new-process offline resume",
-    "Verify final native corrections and three responsive sizes; clean own acceptance resources",
-    "Real target-server multi-file transport contract",
-    "KAV-03 online page/EPUB resource and implicit-progress evaluation",
-    "KAV-04 sync and KAV-05 mobile/tablet acceptance"
+    "KAV-03 page-stream authentication choice, real image success/unauthorized and prefetch progress contracts",
+    "KAV-04 sync",
+    "KAV-05 mobile/tablet acceptance"
   ],
   "publicationUnit": "Existing model: independent original EPUB/CBZ/PDF publication, grouped by series",
   "verification": {
@@ -90,16 +88,41 @@
         "sha256": "bbd72f6bd790c24b2e7974b542e38b998fef4d15dbb0a19190421f07d8e7d6eb",
         "flow": "Browse, series, chapter original, Download and read, page 2, close",
         "locator": "pdf-page = 2"
+      },
+      {
+        "format": "EPUB",
+        "bytes": 275456,
+        "sha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+        "flow": "Formal Download and read, text/illustration page 2, close and new-process controlled-offline resume",
+        "locator": "text-range index 0/start 1675/end 1675/chapter epub:chapter.xhtml#",
+        "rawSavedAndRestoredEngineFramesByteEqual": true
       }
     ],
     "errorsReportedByInitialHost": [],
-    "restartBlocker": "Rebuilt ad-hoc host waits in SecItemCopyMatching; sampled stack saved locally; keychain prompt question pending",
+    "restartBlocker": "Historical only; resolved by user authorization",
     "notVerified": [
-      "EPUB native download/read",
-      "new native process controlled-offline resume",
-      "final native title/localization corrections",
-      "final native three-size visual inspection",
-      "Android/iOS/tablet native flows (KAV-05)"
+      "Android/iOS/tablet native flows (KAV-05)",
+      "Real target-server multi-file transport branch (covered by local real ZIP/SQLite tests)"
+    ],
+    "restartBlockerResolved": "User allowed system keychain access; subsequent isolated processes started normally",
+    "controlledOffline": {
+      "savedProcess": 86641,
+      "firstOfflineProcess": 94440,
+      "finalObserverProcess": 7487,
+      "allThreeBooksIdentitiesAssetsAndExactProgressEqual": true,
+      "httpRequests": 0,
+      "qualification": "Transport rejects all HTTP; network hardware remained available",
+      "actualContentVerified": [
+        "EPUB illustration and text page 2",
+        "CBZ orange page 2",
+        "PDF page 2"
+      ]
+    },
+    "finalProductionLibFilesMatch": 477,
+    "visualWindowWidths": [
+      390,
+      800,
+      1280
     ]
   },
   "failures": [
@@ -146,11 +169,38 @@
     {
       "classification": "environment",
       "detail": "AppleScript quit returned cancellation; subsequent report unavailable. New exact PID sampled at keychain read; no restart pass claimed"
+    },
+    {
+      "classification": "probe assumption",
+      "detail": "Post-SIGTERM ps returned 1 for exited PID; read-only confirmed exit, stop not repeated"
+    },
+    {
+      "classification": "diagnostic limitation",
+      "detail": "Read-only VM evaluation unavailable in AOT; isolated host added controls/semantic observation instead"
+    },
+    {
+      "classification": "native input observation",
+      "detail": "Immediate move/down reached root but some opens/closes did not navigate. Real close bounds confirmed; paced move/down passed. No product patch or unique-cause claim."
+    },
+    {
+      "classification": "native input guard",
+      "detail": "One later move rejected because isolated application was not frontmost; no input sent"
     }
   ],
   "resources": {
     "remoteFixtures": "Two self-owned CBZ/PDF fixture directories added to test libraries and automatically indexed; original EPUB unchanged",
-    "cleanup": "Self-owned remote fixtures, isolated native app records and credential still retained pending remaining acceptance; not claimed cleaned",
+    "cleanup": "Formal UI: 0 books, 0 sources, credential absent; exact own process stopped. Isolated container and evidence retained. Two remote self-owned test fixtures retained for KAV-03; original EPUB unchanged.",
     "privateEvidence": "Kept locally outside tracked files; no private endpoint, credentials or deployment paths included"
+  },
+  "pageStreamPreflight": {
+    "chapterInfoHeaderStatus": 200,
+    "progressHeaderStatus": 200,
+    "imageHeaderOnlyStatus": 400,
+    "requiredQueryField": "apiKey",
+    "nonSecretPlaceholderWithValidHeaderStatus": 401,
+    "unauthorizedAllInterfacesStatus": 401,
+    "successfulImageReadVerified": false,
+    "progressUnchangedQualification": "Only info and failed image requests; not evidence for successful prefetch",
+    "targetVersionHandlerSha256": "64b24bcdfe7ef367aae8ec9e145678ab0a8318e229bf6d3f35b55e4e69cebb84"
   }
 }

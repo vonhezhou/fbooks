@@ -8,7 +8,8 @@
 、[批注安全验收](../docs/validation/annotation-resolution-20261210.json)、[版本保留验收](../docs/validation/publication-versions-20261210.json)、[差异与批量迁移验收](../docs/validation/annotation-differences-20261210.json)、[CFI 互通验收](../docs/validation/epub-cfi-20261211.json)和[迁移恢复验收](../docs/annotation-migration-recovery.md)，下列仅保留未完成任务。
 
 KAV-01 的[内置 Kavita 发现与连接验收](../docs/validation/kavita-discovery-20261211.json)已完成，
-下载、在线阅读、同步和移动原生整体验收继续保留在 KAV-02～05。
+KAV-02 的[原件下载与离线恢复](../docs/validation/kavita-download-contract-20261211.json)已完成，
+在线页面流、同步和移动原生整体验收继续保留在 KAV-03～05。
 
 ## P3：服务、书源及格式扩展
 
@@ -20,13 +21,9 @@ Kavita 已确认先做内置来源，后续插件系统形成后再评估抽离�
 先实现[内置来源](../docs/kavita-source.md)，不将未来插件系统作为当前前置。
 先连接和内容获取，再做页面流与双向同步；兼容版本与未支持能力在实施时明确。
 
-- [ ] **KAV-02：下载、在线阅读与离线恢复（已实现下载，原生恢复待验）**。
-  [原件下载与阶段验收](../docs/kavita-source.md#kav-02-方案原件独立成书)已准备，
-  已确认沿用原件独立成书、系列聚合的现有模型；事务／取消回归与真实下载通过，
-  macOS CBZ／PDF 阅读通过，钥匙串阻塞下的冷恢复及 EPUB 原生流程待补。保留普通 OPDS 整本下载，复用已支持
-  格式及阅读器；覆盖取消、失败重试、缺失文件修复和离线续读，评估漫画／PDF 逐页
-  API 与 EPUB 内容接口，保留原始可读文件及格式专属 locator。
-- [ ] **KAV-03：OPDS-PS 适配**。页面模板、页数、远端位置、继续阅读入口及标题
+- [ ] **KAV-03：OPDS-PS 适配（页图认证边界待确认）**。
+  [目标版本取图要求查询参数密钥](../docs/kavita-source.md#kav-03-页流认证待确认)，
+  仅 Header 为 400、占位参数为 401，尚未发送真实密钥查询或宣称取图成功。页面模板、页数、远端位置、继续阅读入口及标题
   进度图标；区分页面流与整本下载，预加载不得上报为实际已读。核查目标版本取图
   接口是否隐式写进度，不能仅凭 `saveProgress` 参数说明认定没有副作用。
 - [ ] **KAV-04：双向阅读进度同步**。明确远端书籍 ID、漫画／PDF 页码基准及 EPUB
