@@ -26,6 +26,9 @@ Kavita 已确认先做内置来源，后续插件系统形成后再评估抽离�
 - [ ] **KAV-05：分层验收**。单测覆盖位置转换、权限认证、取消、冲突及恢复；实际
   使用的外部接口各做成功路径和一个错误路径契约冒烟，再补手机、平板和桌面正式
   流程。普通 OPDS 支持或只读 API 核查不等于 Kavita 已接入。
+  [iPhone 12 与平板模拟器关键流程](../docs/validation/kavita-mobile-native-20261211.json)已通过，
+  桌面与分层契约见 KAV-04；剩余 Android 真机。当前仅连接 API 23 的 vivo Y66，
+  低于项目最低 API 24，待重新连接并解锁 Redmi K70 Pro 或其他已授权的支持设备。
 
 接口依据：[官方 API](https://www.kavitareader.com/docs/api/)、
 [OPDS／OPDS-PS](https://wiki.kavitareader.com/guides/features/opds/)。

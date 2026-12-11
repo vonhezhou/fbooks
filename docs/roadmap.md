@@ -34,8 +34,8 @@ ANN-01 的[锚点证明与三态解析](annotation-resolution.md)及 schema 15 �
 连接与内容发现已完成[首期验收](validation/kavita-discovery-20261211.json)，
 原件获取及受控 CBZ 页流已完成[页流验收](validation/kavita-page-stream-20261211.json)，
 手动双向进度同步已完成[同步验收](validation/kavita-progress-sync-20261211.json)，
-接下来推进移动端整体流程。进度同步
-依赖可靠的位置与内容身份映射，详见[Kavita 任务](../tasks/reader-feature-backlog.md#kavita-服务器接入)。
+iPhone 12 与平板模拟器已完成[关键原生流程](validation/kavita-mobile-native-20261211.json)，
+Android 真机验收等待支持设备。进度同步依赖可靠的位置与内容身份映射，详见[Kavita 任务](../tasks/reader-feature-backlog.md#kavita-服务器接入)。
 
 ### 格式扩展
 

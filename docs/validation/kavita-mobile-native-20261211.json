@@ -1,0 +1,423 @@
+{
+  "date": "2026-12-11",
+  "task": "KAV-05",
+  "completed": false,
+  "status": "iPhone/iPad key flows passed; Android native acceptance pending supported device",
+  "productionCommit": "1d847caf47041ce7f5469ef989ca7c367f711d54",
+  "productionCodeChanged": false,
+  "schemaChanged": false,
+  "evidenceRoot": "/private/tmp/fbooks-kavita-mobile-20261211",
+  "isolation": {
+    "newBundle": "com.github.vonhezhou.fbooks.kavitaMobileAcceptance20261211",
+    "notInstalledBeforeRun": true,
+    "separateAppPrivateLibrary": true,
+    "physicalAppGroups": [],
+    "physicalShareExtensionExcluded": true,
+    "sourceConfiguredThroughFormalUi": true,
+    "productionLibFiles": 483,
+    "hostLibEqualsProduction": true
+  },
+  "verificationLayers": {
+    "business": "KAV-04 final full 5883, migration-related 169 and targeted 57 checks; no production changes since",
+    "realContracts": "KAV-04 production CBZ/PDF mapping and actual Reader/get-progress / Reader/progress success plus 401; no repeat of every business branch on each device",
+    "native": "Representative controlled CBZ source/online/download/manual sync/offline restart on phone and tablet; macOS in KAV-04"
+  },
+  "platforms": {
+    "iphone": {
+      "reports": {
+        "iphone-source-saved-report.json": "153d3fefb0d5086ff2b572a0e73322bdb18921a5c66da3a9121b2cbd10b89d40",
+        "iphone-connection-result-report.json": "f7a8803fbf4256a1e4b0ef635032cdde6e88a501a70c8dda5d3c32823feb79ca",
+        "iphone-online-closed-report.json": "2b2b9bf8a01c3740a6ff55bcf46bc108ac3ac2b14fcf093747c3e339d3d3009d",
+        "iphone-download-complete-report.json": "e6b7ad3fc911debe451a1359099ffcbc0360d044d5f8ed9da39bfa8d17cbe2e1",
+        "iphone-sync-cancelled-report.json": "06f764da1646af95acfe6f0fa6e52211bcdfb5c2277e0b78094152a71f638598",
+        "iphone-sync-uploaded-report.json": "0df12d42f40af07879cea0f20f9c6ffcc8e6145463290cbfd0cf2f5f1368e368",
+        "iphone-adopted-report.json": "eee40f23556b9bb412f6f5538fda5e1e32b2217161da836a2227c593fa48168b",
+        "iphone-offline-reader-report.json": "46f92504532821ac5652487ebb142749d42ee5e5d4a3429a43395a0dc7f415ec",
+        "iphone-offline-before-preview-report.json": "823b407f37f8f8ad339f9f780892603d9a9ee120b072c7632c75ebdde3da22de",
+        "iphone-offline-preview-failed-report.json": "25be1b96c25319fe23ff2bfb896f4ee37a4ad9a79a073a90e20fe8e909a973fa",
+        "iphone-cleanup-complete-report.json": "10d301443d87b55bce0a5d04f5ff15c254c7e7c104105e1e91ab985a5d1352ad"
+      },
+      "offlinePid": 14606,
+      "offlineRestoredProgress": {
+        "type": "comic-fingerprint",
+        "value": "{\"page\":1,\"chapter\":null,\"revision\":\"038899e96f70e07e13b66118831809e27abd64d5558b31d9eaf6c0a0b8b649fc\",\"fingerprint\":\"zip-crc32-v1:4176643294:1189\"}",
+        "progression": 1.0
+      },
+      "offlineHttpRequests": 0,
+      "confirmedProgressPosts": 1,
+      "artifact": {
+        "bundle": "com.github.vonhezhou.fbooks.kavitaMobileAcceptance20261211",
+        "frameworkSha256": "b2ad1c1d8b832e154780926aa78e0c7ad45abed72568bfc02de311cd5964ed16",
+        "platforms": [
+          "iPhoneOS"
+        ]
+      },
+      "cleanup": {
+        "books": 0,
+        "syncRecords": 0,
+        "configuredSources": 0,
+        "configuredCredentialPresence": false,
+        "appUninstalled": true
+      },
+      "device": "iPhone 12 physical",
+      "mode": "Profile",
+      "pids": [
+        14597,
+        14606
+      ],
+      "checks": [
+        "Formal Settings source creation, masked Auth Key entry, secure credential presence and Test connection HTTP 200",
+        "Formal Browse series/chapter/original, online page 1, native Next and Close save index 1 without Download or progress POST",
+        "Server record bytes unchanged around online page turn",
+        "Formal Download to device keeps same publication ID and locator; original SHA-256 exact",
+        "Cancel upload leaves no baseline and no progress call",
+        "Explicit upload changes remote 0 to 1 once",
+        "Formal local previous page then explicit adopt restores 0 to 1 with fingerprint; no extra server write",
+        "New process and formal card restore orange page 2 with retained baseline and zero HTTP calls under controlled denial",
+        "Offline reread to page 1 and failed preview preserve new local record and prior page-2 baseline exactly",
+        "Formal book/source removal, cascade cleanup, owned app uninstall; exact driver/USB processes stopped"
+      ],
+      "offlineFailedPreviewPreservesUnsyncedProgressAndBaseline": true,
+      "appInventory": {
+        "existingBundleSetEqual": true,
+        "allReportedMetadataEqualExcept": "Existing XCTest driver URL changed",
+        "privateUserLibraryBytesCompared": false
+      },
+      "driverCleanup": [
+        {
+          "pid": 79144,
+          "role": "owned iPhone driver"
+        },
+        {
+          "pid": 79619,
+          "role": "owned USB bridge"
+        },
+        {
+          "pid": 79618,
+          "role": "owned USB bridge"
+        }
+      ],
+      "driverExit": {
+        "exitCode": 75,
+        "suitePassNotClaimed": true
+      },
+      "osVersion": "27.2.1"
+    },
+    "tablet": {
+      "reports": {
+        "tablet-source-saved-report.json": "fc95e0e08dd00e3426d1dd5c98a1b38795fee8343b139d35b3c54015b242713c",
+        "tablet-connection-success-report.json": "41cf7fe5d12b94d2df71d59138944802fc79c954c2b2e0b5383cc9e61cd615cc",
+        "tablet-online-closed-report.json": "204dc89f615808f4416ba5b5d5daee4e04d747b063d77fc2ba9561928ecbc631",
+        "tablet-downloaded-report.json": "5d6385e553093073be61eef57089a9e76cf1ecfc891642a76f88ac629e3a5cd3",
+        "tablet-landscape-cancelled-report.json": "f83e954f8a2448b9b315f3d489b5e42ec1ee57887a1f1ced082e7247652b20f5",
+        "tablet-adopted-report.json": "d7614c421b91c3a7d022f9cd66c0cdb675d0fc661bfa5bb0e8662451797a89fa",
+        "tablet-uploaded-report.json": "80b1d21e7f5aaaec40fd38cacb06eaea9566702da291809c9b5a5ed310d60bc8",
+        "tablet-offline-reader-report.json": "5f0aee9d686f00c9d0b3993f66bc414a7e9af31c6f5a586ff0587077aec33361",
+        "tablet-cleanup-complete-report.json": "22dbc7728e4606b8af8e0d122133959ef36f48dde8aacc7e967d6577e2615c4e"
+      },
+      "offlinePid": 89984,
+      "offlineRestoredProgress": {
+        "type": "comic-fingerprint",
+        "value": "{\"page\":1,\"chapter\":null,\"revision\":\"038899e96f70e07e13b66118831809e27abd64d5558b31d9eaf6c0a0b8b649fc\",\"fingerprint\":\"zip-crc32-v1:4176643294:1189\"}",
+        "progression": 1.0
+      },
+      "offlineHttpRequests": 0,
+      "confirmedProgressPosts": 1,
+      "artifact": {
+        "bundle": "com.github.vonhezhou.fbooks.kavitaMobileAcceptance20261211",
+        "frameworkSha256": "eb565d1bccdd127cd3da19ff480576fda8c27e30ccfdf0825717393eed1d6a9e",
+        "platforms": [
+          "iPhoneSimulator"
+        ],
+        "kernelBlobSha256": "4241b5c5ac04c6e92e9c18aa3b620145f41421a0cb1e0999a8d441aaca2ba8e5"
+      },
+      "cleanup": {
+        "books": 0,
+        "syncRecords": 0,
+        "configuredSources": 0,
+        "configuredCredentialPresence": false,
+        "appUninstalled": true
+      },
+      "device": "Newly created iPad Pro 11-inch (M4) simulator",
+      "runtime": "iPadOS 26.5 simulator",
+      "physicalTablet": false,
+      "mode": "Debug",
+      "pids": [
+        88643,
+        89984
+      ],
+      "sizes": [
+        [
+          834,
+          1210
+        ],
+        [
+          1210,
+          834
+        ]
+      ],
+      "checks": [
+        "Formal source creation and Test connection HTTP 200",
+        "Online page 2 saved without original download or progress POST",
+        "Original download keeps same ID, locator and exact SHA-256",
+        "Portrait sync preview; native rotation retains confirmation dialog in landscape",
+        "Landscape cancel leaves no baseline or server write",
+        "Explicit adopt changes local 1 to 0 without server write",
+        "Return to portrait, formal local Next then explicit upload changes remote 0 to 1 once",
+        "New process and formal card restore page 2 with retained baseline and zero HTTP calls under controlled denial",
+        "Formal book/source removal and cascade cleanup; own app uninstall and driver stop; only newly created simulator deleted"
+      ],
+      "simulatorCleanup": {
+        "device": "22639D18-821C-4D88-A140-AE235618E861",
+        "createdByThisRun": true,
+        "exactIdAndNameGuarded": true,
+        "shutDown": true,
+        "deleted": true
+      },
+      "driverExit": {
+        "exitCode": 73,
+        "suitePassNotClaimed": true
+      }
+    }
+  },
+  "images": [
+    {
+      "stage": "iphone-online-page1-stable",
+      "source": "Actual native XCTest screenshot",
+      "rawPixels": [
+        1170,
+        2532
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 224823,
+      "selectedPixels": [
+        591,
+        1280
+      ],
+      "selectedFormat": ".jpg",
+      "selectedBytes": 18716,
+      "rawRetained": true
+    },
+    {
+      "stage": "iphone-sync-preview",
+      "source": "Actual native XCTest screenshot",
+      "rawPixels": [
+        1170,
+        2532
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 453087,
+      "selectedPixels": [
+        591,
+        1280
+      ],
+      "selectedFormat": ".jpg",
+      "selectedBytes": 83238,
+      "rawRetained": true
+    },
+    {
+      "stage": "iphone-offline-reader",
+      "source": "Actual native XCTest screenshot",
+      "rawPixels": [
+        1170,
+        2532
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 244021,
+      "selectedPixels": [
+        591,
+        1280
+      ],
+      "selectedFormat": ".jpg",
+      "selectedBytes": 24725,
+      "rawRetained": true
+    },
+    {
+      "stage": "iphone-offline-sync-failure",
+      "source": "Actual native XCTest screenshot",
+      "rawPixels": [
+        1170,
+        2532
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 437731,
+      "selectedPixels": [
+        591,
+        1280
+      ],
+      "selectedFormat": ".jpg",
+      "selectedBytes": 75653,
+      "rawRetained": true
+    },
+    {
+      "stage": "tablet-online-page1",
+      "source": "Actual native XCTest screenshot",
+      "rawPixels": [
+        1668,
+        2420
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 68023,
+      "selectedPixels": [
+        882,
+        1280
+      ],
+      "selectedFormat": ".jpg",
+      "selectedBytes": 26100,
+      "rawRetained": true
+    },
+    {
+      "stage": "tablet-sync-portrait",
+      "source": "Actual native XCTest screenshot",
+      "rawPixels": [
+        1668,
+        2420
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 171233,
+      "selectedPixels": [
+        882,
+        1280
+      ],
+      "selectedFormat": ".jpg",
+      "selectedBytes": 67148,
+      "rawRetained": true
+    },
+    {
+      "stage": "tablet-sync-landscape-dialog",
+      "source": "Actual native XCTest screenshot",
+      "rawPixels": [
+        2420,
+        1668
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 219858,
+      "selectedPixels": [
+        1280,
+        882
+      ],
+      "selectedFormat": ".jpg",
+      "selectedBytes": 70135,
+      "rawRetained": true
+    },
+    {
+      "stage": "tablet-offline-reader",
+      "source": "Actual native XCTest screenshot",
+      "rawPixels": [
+        1668,
+        2420
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 77233,
+      "selectedPixels": [
+        882,
+        1280
+      ],
+      "selectedFormat": ".jpg",
+      "selectedBytes": 31962,
+      "rawRetained": true
+    }
+  ],
+  "originalSha256": "28e7c92b4b0b0f168b86f250e64d81fd2958b453b971a6962a435505a9c6e7f5",
+  "remoteCleanup": {
+    "iphone": {
+      "chapter": 2,
+      "before": 1,
+      "restored": 0,
+      "timestampPreserved": false,
+      "qualification": "Only self-owned CBZ; no user EPUB modified"
+    },
+    "tablet": {
+      "chapter": 2,
+      "before": 1,
+      "restored": 0,
+      "timestampPreserved": false,
+      "qualification": "Only self-owned CBZ; no user EPUB modified"
+    },
+    "ownedSamplesRetainedForAndroid": true,
+    "userEpubProgressNotWritten": true
+  },
+  "qualifications": [
+    "Offline is a controlled HTTP boundary in an isolated observation entry, not physical network disconnection",
+    "All library/reading/sync actions use actual native XCTest/W3C touch with foreground, unlocked and fresh stable target guards; no business HTTP shortcut",
+    "Server cleanup restores only owned sample page number; modified timestamps and reading-session history are not claimed preserved",
+    "Representative native sample is CBZ; PDF native engine/page-coordinate service contract is in KAV-04, not a complete mobile format matrix",
+    "Configured credential-presence metric is false after formal removal; raw Keychain contents were not separately enumerated",
+    "Long-running XCTest controls were interrupted for cleanup; driver terminal codes are not full-suite passes",
+    "Transient launch-environment diagnostics were redacted; controlled documents omit private endpoint and credential data"
+  ],
+  "failuresPreserved": [
+    {
+      "classification": "本轮量具准备问题",
+      "evidence": [
+        "ios-build.log",
+        "ios-build-diagnostic.log"
+      ],
+      "reason": "Selective staging omitted pubspec curl.frag asset, asset target failed before Info.plist copy",
+      "resolution": "Copy declared production shader and rebuild officially; no generated-file patch"
+    },
+    {
+      "classification": "本轮模拟器准备问题",
+      "reason": "Guessed M4 device-type ID rejected without creating a simulator",
+      "resolution": "Use simctl returned M4-8GB ID; later delete only newly created simulator"
+    },
+    {
+      "classification": "本轮量具启动问题",
+      "evidence": [
+        "online-launch-private.json",
+        "online-authorized-launch.log",
+        "tablet-runner-log.txt"
+      ],
+      "reason": "Environment-based fixture source values absent at Dart entry, simulator stack proves null-check failure; initial iPhone also displayed local-network and wireless-data alerts",
+      "resolution": "Verify process alive and actual alerts; allow only required local-network/Wi-Fi scope; remove environment dependency and configure source via formal UI; no device reboot"
+    },
+    {
+      "classification": "本轮脚本编排问题",
+      "reason": "Premature build-completed and sign guards failed, but a shell chain reinstalled the same old isolated package",
+      "resolution": "No book actions or formal library existed then; preserve records; corrected subprocess orchestration stops on every failed check"
+    },
+    {
+      "classification": "原生量具元素缓存问题",
+      "evidence": [
+        "iphone-last-error.json",
+        "iphone-input-failure-observed-nodes.json"
+      ],
+      "reason": "Auth Key focus changed native TextField into SecureTextField, invalidating cached element before typing; URL succeeded, key remained empty",
+      "resolution": "Read actual state, do not repeat URL; use focused native keyboard; read masked key/name before Save"
+    },
+    {
+      "classification": "量具取样时序问题",
+      "evidence": [
+        "tablet-online-counter-ready-nodes.json",
+        "tablet-assertion-observed-report.json"
+      ],
+      "reason": "Generic node stability returned old counter 1 during animation; actual later saved index 1 and counter 2",
+      "resolution": "Keep failed observation; read actual state without a second Next; subsequent readiness waits for expected value under unchanged 5s deadline"
+    },
+    {
+      "classification": "量具截图时序问题",
+      "reason": "First phone screenshot captured route transition",
+      "resolution": "Keep original transition; qualify settled frames and later require consecutive matching screenshots"
+    }
+  ],
+  "remaining": {
+    "android": "Only vivo Y66/API 23 connected at final read, below project minimum API 24. No package installed or book actions sent; await Redmi K70 Pro or another authorized supported device",
+    "kav05Complete": false
+  },
+  "documentationAssessment": "Update source design, roadmap, active backlog and reusable staging/environment/semantic-readiness lessons; no new skill needed",
+  "deliveryAudit": {
+    "onlyDocumentationChanged": true,
+    "missingMarkdownLinks": 0,
+    "privateCredentialMatchesInControlledFiles": 0,
+    "privateEndpointMatchesInControlledFiles": 0,
+    "ownedControlPortsClosed": {
+      "18623": true,
+      "18774": true,
+      "18322": true,
+      "18775": true
+    },
+    "additionalDiagnosticFilesRedacted": [
+      "driver.xcresult/Staging/1_Test/Diagnostics/WebDriverAgentRunner-747DAB96-1475-40DA-98F8-F3483E1ADA8C-Configuration-Test Scheme Action-Iteration-1/WebDriverAgentRunner-188298CB-ADFA-4C7E-AF97-7201DAA20044/Session-WebDriverAgentRunner-2026-12-11_193456-8XnitL.log"
+    ]
+  }
+}
