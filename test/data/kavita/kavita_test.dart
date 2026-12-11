@@ -1,3 +1,5 @@
+import 'package:fbooks/application/kavita/kavita_credentials.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
@@ -37,7 +39,7 @@ void main() {
   late MemoryMansouTokens tokens;
   setUp(() async {
     tokens = MemoryMansouTokens();
-    await tokens.save(source.id, 'private-auth-key');
+    await tokens.save(source.id, bindKavitaToken(source, 'private-auth-key'));
   });
 
   test('分页名称搜索与书库过滤保留前缀，身份及 URL 不含密钥', () async {
@@ -104,7 +106,7 @@ void main() {
     );
   });
 
-  test('详情逐层核对远端身份，卷章只读且不生成下载入口', () async {
+  test('详情逐层核对身份，系列无下载入口且原件标题刷新保持', () async {
     var wrong = false;
     var volumeName = 'Volume 1';
     final transport = MockClient((r) async {
@@ -127,7 +129,19 @@ void main() {
             'seriesId': 3,
             'name': volumeName,
             'chapters': [
-              {'id': 8, 'volumeId': wrong ? 9 : 7, 'titleName': 'Chapter 1'},
+              {
+                'id': 8,
+                'volumeId': wrong ? 9 : 7,
+                'titleName': 'Chapter 1',
+                'files': [
+                  {
+                    'id': 9,
+                    'filePath': '/books/one.epub',
+                    'bytes': 100,
+                    'format': 3,
+                  },
+                ],
+              },
             ],
           },
         ];
@@ -152,6 +166,17 @@ void main() {
     expect(detail.chapters.single.title, 'Volume 1 · Chapter 1');
     expect(detail.acquisitions, isEmpty);
     expect(detail.canReadOnline, isFalse);
+    final original = detail.chapters.single.books.single;
+    expect(original.title, 'Chapter 1');
+    final refreshed = await client.details(
+      original,
+      MansouImportCancellation(),
+    );
+    expect(refreshed.title, original.title);
+    expect(
+      (await client.details(refreshed, MansouImportCancellation())).title,
+      original.title,
+    );
     for (final sentinel in ['-100000', '100000']) {
       volumeName = sentinel;
       final unnumbered = await client.details(book, MansouImportCancellation());
@@ -276,6 +301,7 @@ void main() {
       name: source.name,
       endpoint: Uri.parse('http://127.0.0.1:${server.port}/'),
     );
+    await tokens.save(local.id, bindKavitaToken(local, 'private-auth-key'));
     final cancellation = MansouImportCancellation();
     final pending = HttpKavitaClient(
       transport,
@@ -333,7 +359,7 @@ void main() {
       throwsA(isA<KavitaRequestException>()),
     );
     expect(sent, 0);
-    await tokens.save(source.id, 'key');
+    await tokens.save(source.id, bindKavitaToken(source, 'key'));
     await expectLater(
       client.libraries(source, MansouImportCancellation()),
       throwsA(
@@ -364,13 +390,13 @@ void main() {
       manager.save(saved.endpoint.toString(), 'replacement', previous: saved),
       throwsA(anything),
     );
-    expect(await tokens.load(saved.id), 'first-key');
+    expect(resolveKavitaToken(saved, await tokens.load(saved.id)), 'first-key');
     await db.customStatement('DROP TRIGGER fail_save');
     await db.customStatement(
       "CREATE TRIGGER fail_delete BEFORE DELETE ON stored_library_sources BEGIN SELECT RAISE(ABORT, 'test failure'); END",
     );
     await expectLater(manager.remove(saved), throwsA(anything));
-    expect(await tokens.load(saved.id), 'first-key');
+    expect(resolveKavitaToken(saved, await tokens.load(saved.id)), 'first-key');
     await db.customStatement('DROP TRIGGER fail_delete');
     await expectLater(
       manager.save(saved.endpoint.toString(), 'key'),
@@ -389,10 +415,121 @@ void main() {
       ),
     );
     await expectLater(manager.remove(saved), throwsStateError);
-    expect(await tokens.load(saved.id), 'first-key');
+    expect(resolveKavitaToken(saved, await tokens.load(saved.id)), 'first-key');
     await books.delete('protected');
     await manager.remove(saved);
     expect(await tokens.load(saved.id), isNull);
+  });
+
+  test('地址编辑后旧任务在 HTTP 前拒绝，不把新密钥发给旧服务器', () async {
+    final db = LocalDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
+    final manager = KavitaSourceManager(
+      DriftLibrarySourceRepository(db),
+      tokens,
+      DriftPublicationRepository(db),
+    );
+    final old = await manager.save('https://old.example/reader/', 'old-key');
+    final current = await manager.save(
+      'https://new.example/reader/',
+      'new-key',
+      previous: old,
+    );
+    var requests = 0;
+    final transport = MockClient((request) async {
+      requests++;
+      expect(request.url.host, 'new.example');
+      expect(request.headers['x-api-key'], 'new-key');
+      return http.Response('[]', 200);
+    });
+    addTearDown(transport.close);
+    final client = HttpKavitaClient(transport, tokens);
+    await expectLater(
+      client.libraries(old, MansouImportCancellation()),
+      throwsA(isA<KavitaRequestException>()),
+    );
+    await expectLater(
+      client.download(
+        CatalogBook(
+          source: old,
+          key: '1:2:3',
+          sourceKey: '1',
+          title: 'Old task',
+          format: PublicationFormat.epub,
+        ),
+        MansouImportCancellation(),
+      ),
+      throwsA(isA<KavitaRequestException>()),
+    );
+    expect(requests, 0);
+    expect(
+      await client.libraries(current, MansouImportCancellation()),
+      isEmpty,
+    );
+    expect(requests, 1);
+  });
+
+  test('旧密钥仅在来源 ID 仍证明原地址时兼容，未知地址不猜测补绑', () async {
+    final legacy = LibrarySource(
+      id: 'kavita:https://example.com/reader/',
+      kind: source.kind,
+      name: source.name,
+      endpoint: source.endpoint,
+    );
+    await tokens.save(legacy.id, 'legacy-key');
+    var requests = 0;
+    final transport = MockClient((request) async {
+      requests++;
+      expect(request.headers['x-api-key'], 'legacy-key');
+      return http.Response('[]', 200);
+    });
+    addTearDown(transport.close);
+    final client = HttpKavitaClient(transport, tokens);
+    expect(await client.libraries(legacy, MansouImportCancellation()), isEmpty);
+    await tokens.save(source.id, 'legacy-key');
+    await expectLater(
+      client.libraries(source, MansouImportCancellation()),
+      throwsA(isA<KavitaRequestException>()),
+    );
+    expect(requests, 1);
+  });
+
+  test('原件下载的真实响应体未结束时取消会中断连接', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    final started = Completer<void>();
+    server.listen((request) async {
+      request.response.add([1]);
+      await request.response.flush();
+      started.complete();
+    });
+    final local = LibrarySource(
+      id: 'download',
+      kind: source.kind,
+      name: source.name,
+      endpoint: Uri.parse('http://127.0.0.1:${server.port}/'),
+    );
+    await tokens.save(local.id, bindKavitaToken(local, 'download-key'));
+    final transport = http.Client();
+    addTearDown(transport.close);
+    final cancel = MansouImportCancellation();
+    final response = await HttpKavitaClient(transport, tokens).download(
+      CatalogBook(
+        source: local,
+        key: '1:2:3',
+        sourceKey: '1',
+        title: 'Book',
+        format: PublicationFormat.epub,
+      ),
+      cancel,
+    );
+    final expectation = expectLater(
+      response.bytes.drain<void>(),
+      throwsA(isA<MansouImportCancelled>()),
+    );
+    await started.future;
+    cancel.isCancelled = true;
+    await expectation;
   });
 
   test('拒绝 URL 内凭据、查询、片段与越界路径，缺少 Auth Key 不保存', () async {

@@ -1,3 +1,8 @@
+import 'package:fbooks/application/kavita/kavita_credentials.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/opds/opds_catalog.dart';
+import 'package:path/path.dart' as path;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -39,7 +44,7 @@ class HttpKavitaClient implements KavitaClient {
     int maxBytes = 8 * 1024 * 1024,
   }) async {
     cancellation.check();
-    final token = await tokens.load(source.id);
+    final token = resolveKavitaToken(source, await tokens.load(source.id));
     cancellation.check();
     if (token == null ||
         token.trim().isEmpty ||
@@ -80,6 +85,7 @@ class HttpKavitaClient implements KavitaClient {
       cancellation.check();
       throw TimeoutException('Kavita request timed out');
     } on http.ClientException {
+      cancellation.check();
       throw const KavitaConnectionException();
     } finally {
       timer.cancel();
@@ -236,7 +242,11 @@ class HttpKavitaClient implements KavitaClient {
     CatalogBook book,
     MansouImportCancellation cancellation,
   ) async {
-    final id = _id(book.key);
+    final keys = book.key.split(':');
+    if (keys.length != 1 && keys.length != 3) {
+      throw const FormatException('Invalid Kavita book identity');
+    }
+    final id = _id(keys.first);
     final row = await _json(
       book.source,
       'Series/$id',
@@ -281,9 +291,84 @@ class HttpKavitaClient implements KavitaClient {
                 .whereType<String>()
                 .where((value) => value.trim().isNotEmpty && value != '-100000')
                 .firstOrNull ??
-            book.title;
+            row['name'] as String;
+        final originals = chapter['files'] as List? ?? [];
+        final fileIds = <String>{};
+        final transportBytes = originals.fold<int>(0, (n, f) {
+          final size = f['bytes'];
+          if (size is! int || size <= 0) {
+            throw const FormatException('Invalid Kavita file size');
+          }
+          return n + size;
+        });
+        final files = <CatalogBook>[];
+        for (final file in originals) {
+          final fileId = _id(file['id']);
+          if (!fileIds.add(fileId)) {
+            throw const FormatException('Duplicate Kavita file');
+          }
+          final fileName = path.posix.basename(
+            (file['filePath'] as String).replaceAll('\\', '/'),
+          );
+          final format = PublicationFormatDetector.fromFileName(fileName);
+          if (!const {
+            PublicationFormat.epub,
+            PublicationFormat.pdf,
+            PublicationFormat.comicArchive,
+          }.contains(format)) {
+            continue;
+          }
+          if (file['format'] !=
+              switch (format!) {
+                PublicationFormat.epub => 3,
+                PublicationFormat.pdf => 4,
+                _ => 1,
+              }) {
+            continue;
+          }
+          files.add(
+            CatalogBook(
+              source: book.source,
+              key: '$id:$key:$fileId',
+              sourceKey: _id(row['libraryId']),
+              title: chapterTitle == row['name'] && originals.length == 1
+                  ? row['name'] as String
+                  : originals.length == 1
+                  ? chapterTitle
+                  : path.basenameWithoutExtension(fileName),
+              series: row['name'] as String,
+              seriesNumber: ['-100000', '100000'].contains(volumeName)
+                  ? null
+                  : volumeName,
+              format: format,
+              authors: [
+                for (final writer in metadata['writers'] as List? ?? [])
+                  writer['name'] as String,
+              ],
+              description: metadata['summary'] as String?,
+              cover: endpoint(book.source, 'Image/series-cover', {
+                'seriesId': id,
+              }),
+              acquisitions: [
+                OpdsAcquisition(
+                  href: endpoint(book.source, 'Download/chapter', {
+                    'chapterId': key,
+                  }),
+                  mediaType: PublicationFormatDetector.mediaTypeFor(format),
+                ),
+              ],
+              originalFile: CatalogOriginalFile(
+                fileName: fileName,
+                byteLength: file['bytes'] as int,
+                transportBytes: transportBytes,
+                packaged: originals.length != 1,
+              ),
+            ),
+          );
+        }
         chapters.add(
           CatalogChapter(
+            books: files,
             key: key,
             title: [
               if (volumeName.isNotEmpty &&
@@ -295,6 +380,16 @@ class HttpKavitaClient implements KavitaClient {
         );
       }
     }
+    if (keys.length == 3) {
+      final matches = chapters
+          .expand((c) => c.books)
+          .where((b) => b.key == book.key)
+          .toList();
+      if (matches.length != 1 || matches.single.format != book.format) {
+        throw const FormatException('Kavita original unavailable');
+      }
+      return matches.single;
+    }
     final result = _book(
       book.source,
       row,
@@ -305,6 +400,89 @@ class HttpKavitaClient implements KavitaClient {
       throw const FormatException('Unsupported Kavita format');
     }
     return result;
+  }
+
+  @override
+  Future<KavitaDownload> download(
+    CatalogBook book,
+    MansouImportCancellation cancellation,
+  ) async {
+    final keys = book.key.split(':');
+    if (keys.length != 3) {
+      throw const FormatException('A Kavita original is required');
+    }
+    for (final id in keys) {
+      _id(id);
+    }
+    cancellation.check();
+    final token = resolveKavitaToken(
+      book.source,
+      await tokens.load(book.source.id),
+    );
+    cancellation.check();
+    if (token == null ||
+        token.trim().isEmpty ||
+        token.contains('\r') ||
+        token.contains('\n')) {
+      throw const KavitaRequestException(401);
+    }
+    final abort = Completer<void>();
+    final request =
+        http.AbortableRequest(
+            'GET',
+            endpoint(book.source, 'Download/chapter', {'chapterId': keys[1]}),
+            abortTrigger: Future.any([
+              cancellation.whenCancelled,
+              abort.future,
+            ]),
+          )
+          ..followRedirects = false
+          ..headers['x-api-key'] = token;
+    try {
+      final response = await httpClient
+          .send(request)
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () {
+              if (!abort.isCompleted) abort.complete();
+              throw TimeoutException('Kavita download timed out');
+            },
+          );
+      if (response.statusCode != 200) {
+        await response.stream.listen(null).cancel();
+        throw KavitaRequestException(response.statusCode);
+      }
+      Stream<Uint8List> bytes() async* {
+        try {
+          await for (final chunk in response.stream.timeout(
+            const Duration(seconds: 30),
+          )) {
+            cancellation.check();
+            yield Uint8List.fromList(chunk);
+          }
+          cancellation.check();
+        } on http.RequestAbortedException {
+          cancellation.check();
+          throw const KavitaConnectionException();
+        } on http.ClientException {
+          cancellation.check();
+          throw const KavitaConnectionException();
+        } finally {
+          if (!abort.isCompleted) abort.complete();
+        }
+      }
+
+      return KavitaDownload(
+        bytes: bytes(),
+        contentLength: response.contentLength,
+      );
+    } on http.RequestAbortedException {
+      cancellation.check();
+      throw const KavitaConnectionException();
+    } on http.ClientException {
+      cancellation.check();
+      throw const KavitaConnectionException();
+    }
   }
 
   @override

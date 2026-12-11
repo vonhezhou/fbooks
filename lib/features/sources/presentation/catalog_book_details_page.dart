@@ -1,3 +1,4 @@
+import 'package:fbooks/application/kavita/kavita_client.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 
@@ -179,6 +180,23 @@ class _CatalogBookDetailsPageState
       await action();
     } on MansouImportCancelled {
       /* 取消保留书库元数据与服务器任务。 */
+    } on KavitaRequestException catch (error) {
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        setState(
+          () => _error = error.statusCode == 401
+              ? l10n.kavitaAuthenticationFailed
+              : error.statusCode == 403
+              ? l10n.kavitaDownloadDenied
+              : l10n.sourceSearchFailed,
+        );
+      }
+    } on KavitaOriginalChanged {
+      if (mounted) {
+        setState(
+          () => _error = AppLocalizations.of(context).kavitaOriginalChanged,
+        );
+      }
     } on OpdsDownloadCancelled {
       /* 取消后可重试传输。 */
     } catch (_) {
@@ -226,7 +244,29 @@ class _CatalogBookDetailsPageState
     await openReaderWorkspace(context, publication);
   }
 
+  Future<void> _kavita(CatalogBook book, {bool read = false}) async {
+    final cancellation = MansouImportCancellation();
+    _transfer = cancellation;
+    final publication = await ref
+        .read(trackedDownloadsProvider)
+        .kavita(
+          book,
+          cancellation,
+          onProgress: (value) {
+            if (mounted) setState(() => _fraction = value);
+          },
+        );
+    _invalidateFile(publication);
+    if (read && mounted && !cancellation.isCancelled) {
+      await openReaderWorkspace(context, publication);
+    }
+  }
+
   Future<void> _download(CatalogBook book) async {
+    if (book.source.kind == LibrarySourceKind.kavita) {
+      await _kavita(book);
+      return;
+    }
     if (book.source.kind == LibrarySourceKind.audiobookshelf) {
       final cancellation = MansouImportCancellation();
       _transfer = cancellation;
@@ -366,7 +406,8 @@ class _CatalogBookDetailsPageState
                               Text(book.source.name),
                               const SizedBox(height: 8),
                               Text(
-                                book.source.kind == LibrarySourceKind.kavita
+                                book.source.kind == LibrarySourceKind.kavita &&
+                                        book.originalFile == null
                                     ? l10n.kavitaDiscoveryOnly
                                     : downloaded
                                     ? l10n.sourceDownloaded
@@ -380,7 +421,8 @@ class _CatalogBookDetailsPageState
                       ],
                     ),
                     const SizedBox(height: 24),
-                    if (book.source.kind != LibrarySourceKind.kavita)
+                    if ((book.source.kind != LibrarySourceKind.kavita ||
+                        book.originalFile != null))
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
@@ -406,6 +448,15 @@ class _CatalogBookDetailsPageState
                               ),
                               child: Text(l10n.sourceOpenLibrary),
                             ),
+                          if (book.source.kind == LibrarySourceKind.kavita &&
+                              book.originalFile != null)
+                            FilledButton.icon(
+                              onPressed: _busy || snapshot.data == null
+                                  ? null
+                                  : () => _run(() => _kavita(book, read: true)),
+                              icon: const Icon(Icons.menu_book_outlined),
+                              label: Text(l10n.kavitaDownloadAndRead),
+                            ),
                           if (book.canReadOnline)
                             FilledButton.icon(
                               onPressed:
@@ -418,6 +469,7 @@ class _CatalogBookDetailsPageState
                               label: Text(l10n.onlineRead),
                             ),
                           if (!downloaded ||
+                              book.source.kind == LibrarySourceKind.kavita ||
                               book.source.kind ==
                                   LibrarySourceKind.audiobookshelf)
                             OutlinedButton.icon(
@@ -549,17 +601,31 @@ class _CatalogBookDetailsPageState
                   padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
                   sliver: SliverList.builder(
                     itemCount: book.chapters.length,
-                    itemBuilder: (context, index) => ListTile(
-                      title: Text(book.chapters[index].title),
-                      trailing: book.canReadOnline
-                          ? const Icon(Icons.chevron_right)
-                          : null,
-                      onTap: !book.canReadOnline || _busy
-                          ? null
-                          : () => _run(
-                              () => _read(book, chapter: book.chapters[index]),
-                            ),
-                    ),
+                    itemBuilder: (context, index) =>
+                        book.chapters[index].books.isNotEmpty
+                        ? ExpansionTile(
+                            title: Text(book.chapters[index].title),
+                            children: [
+                              for (final original in book.chapters[index].books)
+                                CatalogBookTile(book: original),
+                            ],
+                          )
+                        : ListTile(
+                            title: Text(book.chapters[index].title),
+                            trailing:
+                                book.canReadOnline ||
+                                    book.chapters[index].books.isNotEmpty
+                                ? const Icon(Icons.chevron_right)
+                                : null,
+                            onTap: !book.canReadOnline || _busy
+                                ? null
+                                : () => _run(
+                                    () => _read(
+                                      book,
+                                      chapter: book.chapters[index],
+                                    ),
+                                  ),
+                          ),
                   ),
                 ),
             ],

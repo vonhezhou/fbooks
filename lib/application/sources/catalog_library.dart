@@ -31,7 +31,10 @@ class CatalogLibrary {
   Future<Publication> _add(CatalogBook book) async {
     final existing = await _publications.findByAssetLocation(book.identity);
     if (existing != null) return existing;
-    for (final acquisition in book.acquisitions) {
+    for (final acquisition
+        in book.source.kind == LibrarySourceKind.kavita
+            ? const <OpdsAcquisition>[]
+            : book.acquisitions) {
       final acquired = await _publications.findByAssetLocation(
         acquisition.href,
       );
@@ -206,12 +209,14 @@ CatalogBook? catalogBookFromPublication(Publication publication) {
   return CatalogBook(
     source: publication.source,
     key:
-        publication.source.kind == LibrarySourceKind.audiobookshelf &&
+        (publication.source.kind == LibrarySourceKind.audiobookshelf ||
+                publication.source.kind == LibrarySourceKind.kavita) &&
             identity != null
         ? identity.pathSegments.last
         : acquisitions.first.location.toString(),
     sourceKey:
-        publication.source.kind == LibrarySourceKind.audiobookshelf &&
+        (publication.source.kind == LibrarySourceKind.audiobookshelf ||
+                publication.source.kind == LibrarySourceKind.kavita) &&
             identity != null
         ? identity.pathSegments[1]
         : null,

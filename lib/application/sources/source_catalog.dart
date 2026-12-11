@@ -20,6 +20,7 @@ class CatalogBook {
     this.audioTracks = const [],
     this.series,
     this.seriesNumber,
+    this.originalFile,
   });
 
   final LibrarySource source;
@@ -37,6 +38,7 @@ class CatalogBook {
   final List<CatalogAudioTrack> audioTracks;
   final String? series;
   final String? seriesNumber;
+  final CatalogOriginalFile? originalFile;
 
   bool get isComic => format == PublicationFormat.comicArchive;
   bool get canReadOnline => source.kind == LibrarySourceKind.mansou;
@@ -73,10 +75,29 @@ class CatalogAudioTrack {
   final OpdsAcquisition acquisition;
 }
 
+/// 目录项中可单独保存、拥有独立阅读记录的原件。
+class CatalogOriginalFile {
+  const CatalogOriginalFile({
+    required this.fileName,
+    required this.byteLength,
+    required this.transportBytes,
+    required this.packaged,
+  });
+  final String fileName;
+  final int byteLength;
+  final int transportBytes;
+  final bool packaged;
+}
+
 class CatalogChapter {
-  const CatalogChapter({required this.key, required this.title});
+  const CatalogChapter({
+    required this.key,
+    required this.title,
+    this.books = const [],
+  });
   final String key;
   final String title;
+  final List<CatalogBook> books;
 }
 
 class CatalogSearchGroup {

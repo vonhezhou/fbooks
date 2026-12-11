@@ -2611,11 +2611,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kavitaDuplicateServer => '此 Kavita 服务器已存在。';
 
   @override
-  String get kavitaDiscoveryOnly => '当前支持书目预览，阅读与下载将在后续接入。';
+  String get kavitaDiscoveryOnly => '选择章节中的原始文件，可下载到本地阅读。';
 
   @override
   String get kavitaAuthenticationFailed => '认证失败，请检查 Auth Key 和书库权限后重试。';
 
   @override
   String get kavitaSearchPrompt => '搜索作品名称';
+
+  @override
+  String get kavitaOriginalChanged => '服务器原件已变化，已保留现有阅读记录。请通过明确的版本更新流程处理。';
+
+  @override
+  String get kavitaDownloadAndRead => '下载并阅读';
+
+  @override
+  String get kavitaDownloadDenied => '当前账号无权下载此文件，请检查服务器的下载权限。';
 }

@@ -4966,7 +4966,7 @@ abstract class AppLocalizations {
   /// No description provided for @kavitaDiscoveryOnly.
   ///
   /// In en, this message translates to:
-  /// **'Catalog preview; reading and downloads will be added later.'**
+  /// **'Choose an original file in a chapter to download and read locally.'**
   String get kavitaDiscoveryOnly;
 
   /// No description provided for @kavitaAuthenticationFailed.
@@ -4980,6 +4980,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search publication titles'**
   String get kavitaSearchPrompt;
+
+  /// No description provided for @kavitaOriginalChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The server original has changed. Existing reading records are preserved. Use an explicit version update.'**
+  String get kavitaOriginalChanged;
+
+  /// No description provided for @kavitaDownloadAndRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Download and read'**
+  String get kavitaDownloadAndRead;
+
+  /// No description provided for @kavitaDownloadDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'This account cannot download this file. Check the server download permission.'**
+  String get kavitaDownloadDenied;
 }
 
 class _AppLocalizationsDelegate

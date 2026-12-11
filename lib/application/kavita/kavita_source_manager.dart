@@ -1,3 +1,4 @@
+import 'package:fbooks/application/kavita/kavita_credentials.dart';
 import 'package:fbooks/application/kavita/kavita_client.dart';
 import 'package:fbooks/application/mansou/mansou_token_repository.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -37,7 +38,7 @@ class KavitaSourceManager {
       throw KavitaSourceAlreadyExists();
     }
     final old = await tokens.load(source.id);
-    await tokens.save(source.id, token.trim());
+    await tokens.save(source.id, bindKavitaToken(source, token.trim()));
     try {
       await sources.save(source);
     } catch (_) {

@@ -1,3 +1,5 @@
+import 'package:fbooks/application/kavita/kavita_credentials.dart';
+
 import 'dart:convert';
 
 import 'package:fbooks/app/providers.dart';
@@ -33,7 +35,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       var fail = true;
       final tokens = MemoryMansouTokens();
-      await tokens.save(source.id, 'key');
+      await tokens.save(source.id, bindKavitaToken(source, 'key'));
       final transport = MockClient((r) async {
         if (fail) return http.Response('', 401);
         if (r.url.path.endsWith('/libraries')) {
@@ -230,7 +232,10 @@ void main() {
     await tester.pumpAndSettle();
     final saved = (await sources.listSources()).single;
     expect(saved.kind, LibrarySourceKind.kavita);
-    expect(await tokens.load(saved.id), 'test-auth-key');
+    expect(
+      resolveKavitaToken(saved, await tokens.load(saved.id)),
+      'test-auth-key',
+    );
     await tester.tap(find.text('My Kavita'));
     await tester.pumpAndSettle();
     expect(find.text('test-auth-key'), findsOneWidget);

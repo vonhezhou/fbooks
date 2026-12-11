@@ -56,6 +56,8 @@ This repository is a clean implementation with a working first reading slice:
 - render supported SVG illustrations in EPUB and managed text documents, including
   packaged raster resources and generated local SVG covers.
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
+- connect built-in Kavita libraries with a securely stored Auth Key, browse and search series,
+  and download individual EPUB/CBZ/PDF originals for local reading;
 - connect Audiobookshelf with a securely stored API token, browse book libraries,
   search and download supported MP3/M4A/M4B multi-track audiobooks for offline playback;
 - resume comics by page and text publications by chapter and scroll position;

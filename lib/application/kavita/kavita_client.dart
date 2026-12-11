@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/publication/publication.dart';
+
 import 'dart:typed_data';
 
 import 'package:fbooks/application/mansou/mansou_client.dart';
@@ -16,7 +18,25 @@ class KavitaPage {
   final int? next;
 }
 
+class KavitaDownload {
+  const KavitaDownload({required this.bytes, this.contentLength});
+  final Stream<Uint8List> bytes;
+  final int? contentLength;
+}
+
+abstract interface class KavitaImporter {
+  Future<Publication> acquire(
+    CatalogBook book,
+    MansouImportCancellation cancellation, {
+    void Function(double)? onProgress,
+  });
+}
+
 abstract interface class KavitaClient {
+  Future<KavitaDownload> download(
+    CatalogBook book,
+    MansouImportCancellation cancellation,
+  );
   Future<Uint8List> cover(
     LibrarySource source,
     Uri location,
@@ -80,4 +100,11 @@ class KavitaConnectionException implements Exception {
   const KavitaConnectionException();
   @override
   String toString() => 'Kavita connection failed';
+}
+
+class KavitaOriginalChanged implements Exception {
+  const KavitaOriginalChanged();
+  @override
+  String toString() =>
+      'Kavita original changed; explicit version update required';
 }

@@ -1,3 +1,4 @@
+import 'package:fbooks/data/kavita/local_kavita_importer.dart';
 import 'package:fbooks/application/kavita/kavita_client.dart';
 import 'package:fbooks/application/kavita/kavita_source_manager.dart';
 import 'package:fbooks/data/kavita/http_kavita_client.dart';
@@ -307,6 +308,19 @@ final kavitaSourceManagerProvider = Provider<KavitaSourceManager>(
     ref.watch(publicationRepositoryProvider),
   ),
 );
+final kavitaImporterProvider = Provider<KavitaImporter>(
+  (ref) => LocalKavitaImporter(
+    client: ref.watch(kavitaClientProvider),
+    database: ref.watch(localDatabaseProvider),
+    publications: ref.watch(publicationRepositoryProvider),
+    assets: ref.watch(managedAssetStoreProvider),
+    versions: ref.watch(publicationVersionRepositoryProvider),
+    versionFiles: ref.watch(publicationVersionsProvider).files,
+    inspector: ref.watch(publicationFormatInspectorProvider),
+    covers: ref.watch(publicationCoverStoreProvider),
+  ),
+);
+
 final kavitaCoverBytesProvider = FutureProvider.autoDispose
     .family<Uint8List, ({LibrarySource source, Uri location})>((ref, request) {
       final cancellation = MansouImportCancellation();
@@ -1590,6 +1604,7 @@ final trackedDownloadsProvider = Provider<TrackedDownloads>(
     opdsImporter: () => ref.read(opdsAcquisitionImporterProvider),
     mansouImporter: () => ref.read(mansouDownloadImporterProvider),
     audioImporter: () => ref.read(audiobookshelfImporterProvider),
+    kavitaImporter: () => ref.read(kavitaImporterProvider),
     urlImporter: () => ref.read(publicationUrlImporterProvider),
   ),
 );

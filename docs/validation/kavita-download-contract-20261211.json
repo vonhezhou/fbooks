@@ -1,7 +1,7 @@
 {
   "version": "0.9.1.4",
   "operation": "GET Download/chapter",
-  "status": "contract_probe_passed_publication_unit_decision_pending",
+  "status": "download_implemented_native_recovery_pending_keychain",
   "unauthorizedStatus": 401,
   "originalFileBytes": 275456,
   "sha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
@@ -9,10 +9,10 @@
   "contentType": "application/epub+zip",
   "contentLength": "275456",
   "progressFieldsUnchanged": true,
-  "scope": "Single-file EPUB fixture; multi-file archive contract reviewed from target-version source, not yet exercised",
+  "scope": "Production EPUB download/offline database reconnect/repair; real native CBZ/PDF download/read; multi-file transport safety tested locally, target server multi-file transfer pending",
   "task": "KAV-02",
   "completed": false,
-  "productionCodeChanged": false,
+  "productionCodeChanged": true,
   "sourceReview": {
     "DownloadController.cs": {
       "sha256": "21922bb6761f3f63c13b540f6bc5e42a268940633d1b08bc8cb6b72310f4e5f0",
@@ -33,9 +33,124 @@
     "Download APIs require Download or Admin permissions; browsing permission alone does not imply download permission"
   ],
   "remaining": [
-    "Confirm whether local publication identity follows original readable file or entire server series",
-    "Implement transfer cancellation, validation, transactional attach, retry and repair",
-    "Exercise multi-file transport archive safely and validate supported file list",
-    "Assess online page and EPUB resource APIs separately; no implicit-progress safety conclusion from controller alone"
-  ]
+    "Resolve isolated-host keychain access and finish native EPUB/new-process offline resume",
+    "Verify final native corrections and three responsive sizes; clean own acceptance resources",
+    "Real target-server multi-file transport contract",
+    "KAV-03 online page/EPUB resource and implicit-progress evaluation",
+    "KAV-04 sync and KAV-05 mobile/tablet acceptance"
+  ],
+  "publicationUnit": "Existing model: independent original EPUB/CBZ/PDF publication, grouped by series",
+  "verification": {
+    "analysis": "passed after final title and localization corrections",
+    "fullSuiteSnapshot": {
+      "passed": 5842,
+      "scope": "before supplemental task-retry assertion, title stabilization and directory text corrections"
+    },
+    "finalTargeted": {
+      "passed": 33,
+      "scope": "Kavita data, source/download widgets and tracked downloads"
+    },
+    "productionEpubContract": {
+      "downloadedOriginalSha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+      "originalBytes": 275456,
+      "reopenedDatabase": true,
+      "controlledOfflineNetworkCalls": 0,
+      "offlineReadTextEqual": true,
+      "repairIdentityAndDigestEqual": true,
+      "progressRowEqual": true,
+      "unauthorizedDownloadStatus": 401,
+      "qualification": "Production client/importer and flow reader; isolated real filesystem adapter; database reconnect, not native process restart"
+    }
+  },
+  "safety": [
+    "Authenticated metadata and download credentials bound to normalized endpoint in secure storage",
+    "Per-original identity rather than shared chapter download URL",
+    "Transactional publish, cancellation and cleanup, failed retry retains metadata",
+    "Missing-file repair preserves progress, annotations and version head",
+    "Remote digest change refuses silent replacement",
+    "Archive path, link, encryption, ambiguity, count and size guards",
+    "Cancellable isolate extraction and EPUB/CBZ preflight"
+  ],
+  "native": {
+    "platform": "macOS",
+    "entrypoint": "Isolated host using production FbooksApp and providers",
+    "productionLibFilesMatchedBeforeInitialBuild": 477,
+    "artifactsQualification": "Actual Flutter host engine frames, not OS compositor screenshots; no claim of complete AX coverage",
+    "passed": [
+      {
+        "format": "CBZ",
+        "bytes": 434,
+        "sha256": "28e7c92b4b0b0f168b86f250e64d81fd2958b453b971a6962a435505a9c6e7f5",
+        "flow": "Browse, series, chapter original, Download and read, page 2, close",
+        "locator": "comic-fingerprint with page index 1"
+      },
+      {
+        "format": "PDF",
+        "bytes": 862,
+        "sha256": "bbd72f6bd790c24b2e7974b542e38b998fef4d15dbb0a19190421f07d8e7d6eb",
+        "flow": "Browse, series, chapter original, Download and read, page 2, close",
+        "locator": "pdf-page = 2"
+      }
+    ],
+    "errorsReportedByInitialHost": [],
+    "restartBlocker": "Rebuilt ad-hoc host waits in SecItemCopyMatching; sampled stack saved locally; keychain prompt question pending",
+    "notVerified": [
+      "EPUB native download/read",
+      "new native process controlled-offline resume",
+      "final native title/localization corrections",
+      "final native three-size visual inspection",
+      "Android/iOS/tablet native flows (KAV-05)"
+    ]
+  },
+  "failures": [
+    {
+      "classification": "test fixture",
+      "detail": "Initial import fixture used const TextRange incorrectly; corrected, nine import tests passed"
+    },
+    {
+      "classification": "test assumption",
+      "detail": "Widget guessed library button text and task ordering; corrected to existing localization and status counts"
+    },
+    {
+      "classification": "probe compile",
+      "detail": "Temporary contract probe used plainText instead of FlowChapter.text; corrected and production contract passed"
+    },
+    {
+      "classification": "tool environment",
+      "detail": "Context7 fetch failed; target-version official source and locked local archive source used"
+    },
+    {
+      "classification": "native input measurement",
+      "detail": "Sidebar hover layout changed before click; reached collection rather than source, no download issued; paced movement corrected"
+    },
+    {
+      "classification": "preview tool",
+      "detail": "Pillow unavailable in host Python; switched private-address preview handling to sips crop; original frames retained"
+    },
+    {
+      "classification": "OCR guard",
+      "detail": "Download button text not matched because icon joined OCR; no action sent; visually verified button coordinate used"
+    },
+    {
+      "classification": "native input guard",
+      "detail": "Obscured pointer rejected; moved own window, verified selection then proceeded"
+    },
+    {
+      "classification": "product corrected",
+      "detail": "Series retained discovery-only text; updated to choose original file; final native visual pending"
+    },
+    {
+      "classification": "product corrected",
+      "detail": "Original title refresh depended on incoming title; now compares server series title, repeated-refresh regression passed"
+    },
+    {
+      "classification": "environment",
+      "detail": "AppleScript quit returned cancellation; subsequent report unavailable. New exact PID sampled at keychain read; no restart pass claimed"
+    }
+  ],
+  "resources": {
+    "remoteFixtures": "Two self-owned CBZ/PDF fixture directories added to test libraries and automatically indexed; original EPUB unchanged",
+    "cleanup": "Self-owned remote fixtures, isolated native app records and credential still retained pending remaining acceptance; not claimed cleaned",
+    "privateEvidence": "Kept locally outside tracked files; no private endpoint, credentials or deployment paths included"
+  }
 }

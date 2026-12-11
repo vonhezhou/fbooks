@@ -2758,7 +2758,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kavitaDiscoveryOnly =>
-      'Catalog preview; reading and downloads will be added later.';
+      'Choose an original file in a chapter to download and read locally.';
 
   @override
   String get kavitaAuthenticationFailed =>
@@ -2766,4 +2766,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kavitaSearchPrompt => 'Search publication titles';
+
+  @override
+  String get kavitaOriginalChanged =>
+      'The server original has changed. Existing reading records are preserved. Use an explicit version update.';
+
+  @override
+  String get kavitaDownloadAndRead => 'Download and read';
+
+  @override
+  String get kavitaDownloadDenied =>
+      'This account cannot download this file. Check the server download permission.';
 }

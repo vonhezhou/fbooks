@@ -1,3 +1,5 @@
+import 'package:fbooks/application/kavita/kavita_credentials.dart';
+import 'package:fbooks/application/kavita/kavita_client.dart';
 import 'package:fbooks/application/kavita/kavita_source_manager.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/providers.dart';
@@ -54,9 +56,15 @@ class _KavitaSourceEditorState extends ConsumerState<_KavitaSourceEditor> {
       final token = await ref
           .read(kavitaTokenRepositoryProvider)
           .load(widget.source!.id);
+      String? resolved;
+      try {
+        resolved = resolveKavitaToken(widget.source!, token);
+      } on KavitaRequestException {
+        /* 地址绑定不明时允许重新输入，不自动发送旧密钥。 */
+      }
       if (mounted) {
         setState(() {
-          _token.text = token ?? '';
+          _token.text = resolved ?? '';
           _loaded = true;
         });
       }

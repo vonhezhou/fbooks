@@ -1131,7 +1131,10 @@
   "kavitaSaveFailed": "Could not save the Kavita server.",
   "kavitaTokenRequired": "Auth Key is required.",
   "kavitaDuplicateServer": "This Kavita server already exists.",
-  "kavitaDiscoveryOnly": "Catalog preview; reading and downloads will be added later.",
+  "kavitaDiscoveryOnly": "Choose an original file in a chapter to download and read locally.",
   "kavitaAuthenticationFailed": "Authentication failed. Check the Auth Key and library permissions, then retry.",
-  "kavitaSearchPrompt": "Search publication titles"
+  "kavitaSearchPrompt": "Search publication titles",
+  "kavitaOriginalChanged": "The server original has changed. Existing reading records are preserved. Use an explicit version update.",
+  "kavitaDownloadAndRead": "Download and read",
+  "kavitaDownloadDenied": "This account cannot download this file. Check the server download permission."
 }

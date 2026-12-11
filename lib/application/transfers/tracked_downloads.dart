@@ -1,3 +1,5 @@
+import 'package:fbooks/application/kavita/kavita_client.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
@@ -20,7 +22,9 @@ class TrackedDownloads {
     required this.mansouImporter,
     required this.audioImporter,
     required this.urlImporter,
+    this.kavitaImporter,
   });
+  final KavitaImporter Function()? kavitaImporter;
   final TransferTasks tasks;
   final OpdsAcquisitionImporter Function() opdsImporter;
   final MansouDownloadImporter Function() mansouImporter;
@@ -162,6 +166,37 @@ class TrackedDownloads {
       operation: (id, retrying) {
         if (retrying) token = MansouImportCancellation();
         return audioImporter().acquire(
+          book,
+          token,
+          onProgress: (fraction) {
+            tasks.update(
+              id,
+              fraction == 1
+                  ? TransferStage.importing
+                  : TransferStage.transferring,
+              fraction: fraction,
+            );
+            onProgress?.call(fraction);
+          },
+        );
+      },
+    );
+  }
+
+  Future<Publication> kavita(
+    CatalogBook book,
+    MansouImportCancellation cancellation, {
+    void Function(double)? onProgress,
+  }) {
+    var token = cancellation;
+    return _run(
+      key: 'kavita:${book.identity}',
+      title: book.title,
+      cancel: () => token.isCancelled = true,
+      cancelled: () => token.isCancelled,
+      operation: (id, retrying) {
+        if (retrying) token = MansouImportCancellation();
+        return kavitaImporter!().acquire(
           book,
           token,
           onProgress: (fraction) {
