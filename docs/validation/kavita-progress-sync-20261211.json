@@ -1,0 +1,163 @@
+{
+  "task": "KAV-04",
+  "date": "2026-12-11",
+  "serverVersion": "0.9.1.4",
+  "decision": "Manual preview and explicit confirmation in either direction; no automatic upload, adoption or replay",
+  "implementation": {
+    "formats": [
+      "verified single-original CBZ",
+      "verified single-original PDF"
+    ],
+    "unsupported": [
+      "multi-original chapters",
+      "EPUB bookScrollId mapping",
+      "original or credential identity changes relative to baseline",
+      "originals or expanded CBZ over 256 MiB"
+    ],
+    "mapping": {
+      "comic": "zero-based page index; local last page does not invent server completed marker",
+      "pdf": "one-based page number; server unread maps to first page"
+    },
+    "identity": "Fresh remote original SHA-256, actual local original SHA-256 when present, source/original IDs, volume, page count and credential digest bound into an opaque identity; selected CBZ images checked independently",
+    "schema": {
+      "from": 16,
+      "to": 17,
+      "change": "Create stored_kavita_syncs only; explicit migration tested before version increment; publication FK and delete cascade verified"
+    },
+    "consistency": "Transactional local compare-and-write guards source, assets, version head, exact local progress and sync record; active reading blocks sync",
+    "recovery": "Persist upload intent and pre-operation local/remote snapshots before network write; reread before and after write; receipt loss/cancel/failure retains unconfirmed intent; manual preview required",
+    "backup": "Sync baselines and unconfirmed upload intents excluded; existing reading positions retained by existing backup flow",
+    "remoteConcurrencyLimit": "Target server does not use LastModifiedUtc as CAS; final read/write race remains and is disclosed"
+  },
+  "verification": {
+    "targeted": {
+      "passed": 57,
+      "log": "targeted-final.log"
+    },
+    "migrationRegression": {
+      "passed": 169,
+      "log": "migration-regression.log"
+    },
+    "full": {
+      "passed": 5883,
+      "log": "full-test-final-frozen.log",
+      "frozenFiles": 993,
+      "audit": "frozen-final-audit.json"
+    },
+    "analysis": "No issues found; analyze-delivery.log",
+    "realCbz": {
+      "serverVersion": "0.9.1.4",
+      "sampleChapter": 2,
+      "pageCount": 2,
+      "manualUploadVerified": true,
+      "manualAdoptVerified": true,
+      "readUnauthorized": 401,
+      "writeUnauthorized": 401,
+      "serverPositionRestored": true,
+      "serverRecordBytesPreserved": false,
+      "storedCredential": false,
+      "qualification": "Production resolver, HTTP and SQLite; owned CBZ only, no UI actions; server timestamp changes expected after restoring position"
+    },
+    "realPdf": {
+      "pages": 2,
+      "firstPage": 1,
+      "uploadVerified": true,
+      "serverPositionRestored": true,
+      "qualification": "Real PDFium and production resolver, HTTP and SQLite; owned PDF; no UI actions"
+    }
+  },
+  "native": {
+    "host": "Isolated macOS profile, production FbooksApp/providers/lib; read-only frame and state observation, business actions via guarded OS mouse",
+    "pids": [
+      73233,
+      76487
+    ],
+    "originalSha256": "28e7c92b4b0b0f168b86f250e64d81fd2958b453b971a6962a435505a9c6e7f5",
+    "flow": [
+      "Browse owned sample and download original",
+      "Read second page and save through visible Close",
+      "Preview local page 2 versus server page 1; no progress write",
+      "Confirm upload; single Reader/progress POST succeeds",
+      "Formally reread page 1 locally; preview reports local-only change",
+      "Confirm use server; local moves 0 to 1 with fingerprint, no extra server write",
+      "New process restores same page and durable baseline",
+      "Formal removal of book deletes sync record; formal source removal deletes credential"
+    ],
+    "windowWidths": [
+      390,
+      800,
+      1280
+    ],
+    "windowQualification": "macOS windows only; not phone/tablet native acceptance",
+    "imageQualification": "Actual Flutter engine frames, not OS compositor or full accessibility acceptance; local originals retained and smaller JPEG/PNG selected before model viewing",
+    "coldFrameSha256": "1b42349d01b38eb6744d04f11988b4c1f426be522642973543cbdbce7eb7c87d",
+    "coldFrameEqualsImmediate": true,
+    "cleanup": {
+      "books": 0,
+      "syncRecords": 0,
+      "sources": 0,
+      "credentialPresent": false,
+      "bothOwnedProcessesStopped": true,
+      "remotePositionRestored": {
+        "chapter": 2,
+        "beforePage": 1,
+        "restoredPage": 0,
+        "status": 200,
+        "timestampChangedExpected": true
+      },
+      "remoteTimestampPreserved": false
+    }
+  },
+  "failuresPreserved": [
+    {
+      "log": "build-runner.log",
+      "classification": "workflow path error",
+      "reason": "Incorrect flat project SDK path; generator never started",
+      "resolution": "Used verified nested project SDK; generated and tested migration"
+    },
+    {
+      "log": "targeted-v2.log",
+      "classification": "introduced implementation error",
+      "reason": "Temporary original lacked .cbz suffix, formal archive reader refused it",
+      "resolution": "Preserve controlled format suffix; same production archive tests pass"
+    },
+    {
+      "log": "targeted-v2.log",
+      "classification": "test finder error",
+      "reason": "Page and confirmation dialog had same upload label",
+      "resolution": "Scope finder to actual AlertDialog"
+    },
+    {
+      "log": "full-test-frozen.log",
+      "classification": "introduced incomplete test maintenance",
+      "reason": "8 current-version assertions expected 16 after intended schema 17 migration",
+      "resolution": "Update only current-version expectations; keep old fixture versions and all data assertions; 169 migration-related and 5883 final full tests pass"
+    },
+    {
+      "log": "pdf-contract.log",
+      "classification": "test environment",
+      "reason": "Flutter test host lacked default PDFium native asset",
+      "resolution": "Configure documented test-only module path to this build real PDFium; production code unchanged; PDF contract passes"
+    },
+    {
+      "classification": "native observation and input",
+      "reason": "One click on absent sidebar had no navigation; a hidden Close coordinate went to reader page navigation, and Next guard later rejected disabled button without input",
+      "resolution": "Use actual View library item route, show and visually check reader toolbar before formal Next/Close; actual saved locator used; no product root-cause claim"
+    },
+    {
+      "classification": "native OS guard",
+      "reason": "Adopt button center and reader center were reported obscured; no input sent",
+      "resolution": "Read current unchanged state and use unobscured area of same visible control; retain rejection outputs"
+    }
+  ],
+  "scopeRemaining": "KAV-05 full Android/iOS and tablet simulator flows; no claim of full mobile acceptance",
+  "documentationAssessment": "Updated source design, architecture, roadmap, README and active backlog; reusable suffix/dialog/migration lessons recorded; no new skill warranted",
+  "deliveryScan": {
+    "changedFiles": 34,
+    "rawCredentialMatches": 0,
+    "privateAddressMatches": 0,
+    "markdownLinksMissing": 0,
+    "frozenFilesUnchanged": 993,
+    "nativeLibMatchesFinal": true
+  }
+}

@@ -2632,4 +2632,85 @@ class AppLocalizationsZh extends AppLocalizations {
   String kavitaPageStream(int count, String page) {
     return '在线页数：$count · 服务器位置：$page';
   }
+
+  @override
+  String get kavitaSyncTitle => '同步阅读进度';
+
+  @override
+  String get kavitaSyncVerify => '预览进度';
+
+  @override
+  String get kavitaSyncHelp => '比较两端位置后选择同步方向，不会自动同步。核验会临时下载原件（最多 256 MiB）。';
+
+  @override
+  String get kavitaSyncRace => '确认期间其他客户端仍可能改变服务器位置。';
+
+  @override
+  String get kavitaSyncLocal => '本机';
+
+  @override
+  String get kavitaSyncRemote => '服务器';
+
+  @override
+  String get kavitaSyncNoLocal => '尚无已保存位置';
+
+  @override
+  String get kavitaSyncUnread => '未读';
+
+  @override
+  String get kavitaSyncComplete => '已读完';
+
+  @override
+  String get kavitaSyncUpload => '上传本机位置';
+
+  @override
+  String get kavitaSyncAdopt => '采用服务器位置';
+
+  @override
+  String get kavitaSyncUploadConfirm => '将服务器位置替换为上方显示的本机位置？这可能影响其他客户端。';
+
+  @override
+  String get kavitaSyncAdoptConfirm => '将本机已保存位置替换为上方显示的服务器位置？';
+
+  @override
+  String get kavitaSyncFirst => '首次同步，请选择保留哪端位置。';
+
+  @override
+  String get kavitaSyncSame => '两端位置一致。';
+
+  @override
+  String get kavitaSyncLocalChanged => '上次同步后仅本机位置变化。';
+
+  @override
+  String get kavitaSyncRemoteChanged => '上次同步后仅服务器位置变化。';
+
+  @override
+  String get kavitaSyncConflict => '两端位置均已变化，请选择保留哪端。';
+
+  @override
+  String get kavitaSyncPending => '上次上传结果尚未确认。请重新预览后选择方向，不会自动重试。';
+
+  @override
+  String get kavitaSyncSuccess => '进度同步成功。';
+
+  @override
+  String get kavitaSyncChanged => '来源、原件或进度已变化，请重新预览后确认。';
+
+  @override
+  String get kavitaSyncUnsupported =>
+      '此原件无法可靠映射。当前仅支持经核验的单原件 CBZ 和 PDF 章节；EPUB 位置保留在本机。';
+
+  @override
+  String get kavitaSyncFailure => '未能核实结果，已保存的本机进度仍保留。恢复连接后请重新预览，上传不会自动重试。';
+
+  @override
+  String get kavitaSyncBefore => '上次确认前的位置';
+
+  @override
+  String kavitaSyncPage(int page, int total) {
+    return '第 $page 页，共 $total 页';
+  }
+
+  @override
+  String get kavitaSyncUnbound => '此在线位置缺少可核验的原件基线。上传前请先下载原件，或确认采用服务器位置。';
 }

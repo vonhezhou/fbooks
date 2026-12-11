@@ -5004,6 +5004,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Online pages: {count} · Server position: {page}'**
   String kavitaPageStream(int count, String page);
+
+  /// No description provided for @kavitaSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync reading progress'**
+  String get kavitaSyncTitle;
+
+  /// No description provided for @kavitaSyncVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview progress'**
+  String get kavitaSyncVerify;
+
+  /// No description provided for @kavitaSyncHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare both positions, then choose a direction. Nothing syncs automatically. Verification temporarily downloads the original (up to 256 MiB).'**
+  String get kavitaSyncHelp;
+
+  /// No description provided for @kavitaSyncRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Other clients can still change the server position during confirmation.'**
+  String get kavitaSyncRace;
+
+  /// No description provided for @kavitaSyncLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get kavitaSyncLocal;
+
+  /// No description provided for @kavitaSyncRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get kavitaSyncRemote;
+
+  /// No description provided for @kavitaSyncNoLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved position'**
+  String get kavitaSyncNoLocal;
+
+  /// No description provided for @kavitaSyncUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get kavitaSyncUnread;
+
+  /// No description provided for @kavitaSyncComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get kavitaSyncComplete;
+
+  /// No description provided for @kavitaSyncUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload device position'**
+  String get kavitaSyncUpload;
+
+  /// No description provided for @kavitaSyncAdopt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use server position'**
+  String get kavitaSyncAdopt;
+
+  /// No description provided for @kavitaSyncUploadConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the server position with the device position shown above? This may affect other clients.'**
+  String get kavitaSyncUploadConfirm;
+
+  /// No description provided for @kavitaSyncAdoptConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace this device’s saved position with the server position shown above?'**
+  String get kavitaSyncAdoptConfirm;
+
+  /// No description provided for @kavitaSyncFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First sync: choose which position to keep.'**
+  String get kavitaSyncFirst;
+
+  /// No description provided for @kavitaSyncSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Both positions agree.'**
+  String get kavitaSyncSame;
+
+  /// No description provided for @kavitaSyncLocalChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this device has changed since the last sync.'**
+  String get kavitaSyncLocalChanged;
+
+  /// No description provided for @kavitaSyncRemoteChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the server has changed since the last sync.'**
+  String get kavitaSyncRemoteChanged;
+
+  /// No description provided for @kavitaSyncConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Both positions changed. Choose which to keep.'**
+  String get kavitaSyncConflict;
+
+  /// No description provided for @kavitaSyncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'A previous upload was not confirmed. Preview again before choosing a direction; it will not retry automatically.'**
+  String get kavitaSyncPending;
+
+  /// No description provided for @kavitaSyncSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress synced.'**
+  String get kavitaSyncSuccess;
+
+  /// No description provided for @kavitaSyncChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The source, original or progress changed. Preview again before confirming.'**
+  String get kavitaSyncChanged;
+
+  /// No description provided for @kavitaSyncUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This original cannot be mapped safely. Sync currently supports verified single-file CBZ and PDF chapters. EPUB positions remain on this device.'**
+  String get kavitaSyncUnsupported;
+
+  /// No description provided for @kavitaSyncFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify the result. Saved device progress is retained. Reconnect and preview again; no upload will retry automatically.'**
+  String get kavitaSyncFailure;
+
+  /// No description provided for @kavitaSyncBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before the last confirmation'**
+  String get kavitaSyncBefore;
+
+  /// No description provided for @kavitaSyncPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String kavitaSyncPage(int page, int total);
+
+  /// No description provided for @kavitaSyncUnbound.
+  ///
+  /// In en, this message translates to:
+  /// **'This online position has no verified original baseline. Download the original or use the server position before uploading.'**
+  String get kavitaSyncUnbound;
 }
 
 class _AppLocalizationsDelegate

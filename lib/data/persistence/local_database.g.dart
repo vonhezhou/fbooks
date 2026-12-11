@@ -1528,6 +1528,237 @@ class StoredReadingProgressesCompanion
   }
 }
 
+class $StoredKavitaSyncsTable extends StoredKavitaSyncs
+    with TableInfo<$StoredKavitaSyncsTable, StoredKavitaSync> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredKavitaSyncsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints:
+        'NOT NULL REFERENCES stored_publications(id) ON DELETE CASCADE',
+  );
+  static const VerificationMeta _recordJsonMeta = const VerificationMeta(
+    'recordJson',
+  );
+  @override
+  late final GeneratedColumn<String> recordJson = GeneratedColumn<String>(
+    'record_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [publicationId, recordJson];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_kavita_syncs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredKavitaSync> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('record_json')) {
+      context.handle(
+        _recordJsonMeta,
+        recordJson.isAcceptableOrUnknown(data['record_json']!, _recordJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {publicationId};
+  @override
+  StoredKavitaSync map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredKavitaSync(
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      recordJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_json'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredKavitaSyncsTable createAlias(String alias) {
+    return $StoredKavitaSyncsTable(attachedDatabase, alias);
+  }
+}
+
+class StoredKavitaSync extends DataClass
+    implements Insertable<StoredKavitaSync> {
+  final String publicationId;
+  final String recordJson;
+  const StoredKavitaSync({
+    required this.publicationId,
+    required this.recordJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['publication_id'] = Variable<String>(publicationId);
+    map['record_json'] = Variable<String>(recordJson);
+    return map;
+  }
+
+  StoredKavitaSyncsCompanion toCompanion(bool nullToAbsent) {
+    return StoredKavitaSyncsCompanion(
+      publicationId: Value(publicationId),
+      recordJson: Value(recordJson),
+    );
+  }
+
+  factory StoredKavitaSync.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredKavitaSync(
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      recordJson: serializer.fromJson<String>(json['recordJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'publicationId': serializer.toJson<String>(publicationId),
+      'recordJson': serializer.toJson<String>(recordJson),
+    };
+  }
+
+  StoredKavitaSync copyWith({String? publicationId, String? recordJson}) =>
+      StoredKavitaSync(
+        publicationId: publicationId ?? this.publicationId,
+        recordJson: recordJson ?? this.recordJson,
+      );
+  StoredKavitaSync copyWithCompanion(StoredKavitaSyncsCompanion data) {
+    return StoredKavitaSync(
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      recordJson: data.recordJson.present
+          ? data.recordJson.value
+          : this.recordJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredKavitaSync(')
+          ..write('publicationId: $publicationId, ')
+          ..write('recordJson: $recordJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(publicationId, recordJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredKavitaSync &&
+          other.publicationId == this.publicationId &&
+          other.recordJson == this.recordJson);
+}
+
+class StoredKavitaSyncsCompanion extends UpdateCompanion<StoredKavitaSync> {
+  final Value<String> publicationId;
+  final Value<String> recordJson;
+  final Value<int> rowid;
+  const StoredKavitaSyncsCompanion({
+    this.publicationId = const Value.absent(),
+    this.recordJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredKavitaSyncsCompanion.insert({
+    required String publicationId,
+    required String recordJson,
+    this.rowid = const Value.absent(),
+  }) : publicationId = Value(publicationId),
+       recordJson = Value(recordJson);
+  static Insertable<StoredKavitaSync> custom({
+    Expression<String>? publicationId,
+    Expression<String>? recordJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (publicationId != null) 'publication_id': publicationId,
+      if (recordJson != null) 'record_json': recordJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredKavitaSyncsCompanion copyWith({
+    Value<String>? publicationId,
+    Value<String>? recordJson,
+    Value<int>? rowid,
+  }) {
+    return StoredKavitaSyncsCompanion(
+      publicationId: publicationId ?? this.publicationId,
+      recordJson: recordJson ?? this.recordJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (recordJson.present) {
+      map['record_json'] = Variable<String>(recordJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredKavitaSyncsCompanion(')
+          ..write('publicationId: $publicationId, ')
+          ..write('recordJson: $recordJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $StoredReadingBookmarksTable extends StoredReadingBookmarks
     with TableInfo<$StoredReadingBookmarksTable, StoredReadingBookmark> {
   @override
@@ -8211,6 +8442,8 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
       $StoredPublicationsTable(this);
   late final $StoredReadingProgressesTable storedReadingProgresses =
       $StoredReadingProgressesTable(this);
+  late final $StoredKavitaSyncsTable storedKavitaSyncs =
+      $StoredKavitaSyncsTable(this);
   late final $StoredReadingBookmarksTable storedReadingBookmarks =
       $StoredReadingBookmarksTable(this);
   late final $StoredReadingAnnotationsTable storedReadingAnnotations =
@@ -8249,6 +8482,7 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
     storedLibrarySources,
     storedPublications,
     storedReadingProgresses,
+    storedKavitaSyncs,
     storedReadingBookmarks,
     storedReadingAnnotations,
     storedPublicationAssets,
@@ -8264,6 +8498,16 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
     storedAnnotationVersionBindings,
     storedPublicationVersionOperations,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'stored_publications',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('stored_kavita_syncs', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
 typedef $$StoredLibrarySourcesTableCreateCompanionBuilder =
@@ -8530,6 +8774,30 @@ final class $$StoredPublicationsTableReferences
     super.$_typedResult,
   );
 
+  static MultiTypedResultKey<$StoredKavitaSyncsTable, List<StoredKavitaSync>>
+  _storedKavitaSyncsRefsTable(_$LocalDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.storedKavitaSyncs,
+        aliasName: $_aliasNameGenerator(
+          db.storedPublications.id,
+          db.storedKavitaSyncs.publicationId,
+        ),
+      );
+
+  $$StoredKavitaSyncsTableProcessedTableManager get storedKavitaSyncsRefs {
+    final manager = $$StoredKavitaSyncsTableTableManager(
+      $_db,
+      $_db.storedKavitaSyncs,
+    ).filter((f) => f.publicationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _storedKavitaSyncsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<
     $StoredPublicationVersionsTable,
     List<StoredPublicationVersion>
@@ -8744,6 +9012,31 @@ class $$StoredPublicationsTableFilterComposer
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  Expression<bool> storedKavitaSyncsRefs(
+    Expression<bool> Function($$StoredKavitaSyncsTableFilterComposer f) f,
+  ) {
+    final $$StoredKavitaSyncsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.storedKavitaSyncs,
+      getReferencedColumn: (t) => t.publicationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredKavitaSyncsTableFilterComposer(
+            $db: $db,
+            $table: $db.storedKavitaSyncs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 
   Expression<bool> storedPublicationVersionsRefs(
     Expression<bool> Function($$StoredPublicationVersionsTableFilterComposer f)
@@ -9019,6 +9312,32 @@ class $$StoredPublicationsTableAnnotationComposer
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
+  Expression<T> storedKavitaSyncsRefs<T extends Object>(
+    Expression<T> Function($$StoredKavitaSyncsTableAnnotationComposer a) f,
+  ) {
+    final $$StoredKavitaSyncsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.storedKavitaSyncs,
+          getReferencedColumn: (t) => t.publicationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredKavitaSyncsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedKavitaSyncs,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
   Expression<T> storedPublicationVersionsRefs<T extends Object>(
     Expression<T> Function($$StoredPublicationVersionsTableAnnotationComposer a)
     f,
@@ -9175,6 +9494,7 @@ class $$StoredPublicationsTableTableManager
           (StoredPublication, $$StoredPublicationsTableReferences),
           StoredPublication,
           PrefetchHooks Function({
+            bool storedKavitaSyncsRefs,
             bool storedPublicationVersionsRefs,
             bool storedPublicationVersionHeadsRefs,
             bool storedVersionProgressesRefs,
@@ -9272,6 +9592,7 @@ class $$StoredPublicationsTableTableManager
               .toList(),
           prefetchHooksCallback:
               ({
+                storedKavitaSyncsRefs = false,
                 storedPublicationVersionsRefs = false,
                 storedPublicationVersionHeadsRefs = false,
                 storedVersionProgressesRefs = false,
@@ -9281,6 +9602,7 @@ class $$StoredPublicationsTableTableManager
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
+                    if (storedKavitaSyncsRefs) db.storedKavitaSyncs,
                     if (storedPublicationVersionsRefs)
                       db.storedPublicationVersions,
                     if (storedPublicationVersionHeadsRefs)
@@ -9294,6 +9616,27 @@ class $$StoredPublicationsTableTableManager
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
                     return [
+                      if (storedKavitaSyncsRefs)
+                        await $_getPrefetchedData<
+                          StoredPublication,
+                          $StoredPublicationsTable,
+                          StoredKavitaSync
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StoredPublicationsTableReferences
+                              ._storedKavitaSyncsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoredPublicationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).storedKavitaSyncsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.publicationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                       if (storedPublicationVersionsRefs)
                         await $_getPrefetchedData<
                           StoredPublication,
@@ -9420,6 +9763,7 @@ typedef $$StoredPublicationsTableProcessedTableManager =
       (StoredPublication, $$StoredPublicationsTableReferences),
       StoredPublication,
       PrefetchHooks Function({
+        bool storedKavitaSyncsRefs,
         bool storedPublicationVersionsRefs,
         bool storedPublicationVersionHeadsRefs,
         bool storedVersionProgressesRefs,
@@ -9653,6 +9997,290 @@ typedef $$StoredReadingProgressesTableProcessedTableManager =
       ),
       StoredReadingProgressesData,
       PrefetchHooks Function()
+    >;
+typedef $$StoredKavitaSyncsTableCreateCompanionBuilder =
+    StoredKavitaSyncsCompanion Function({
+      required String publicationId,
+      required String recordJson,
+      Value<int> rowid,
+    });
+typedef $$StoredKavitaSyncsTableUpdateCompanionBuilder =
+    StoredKavitaSyncsCompanion Function({
+      Value<String> publicationId,
+      Value<String> recordJson,
+      Value<int> rowid,
+    });
+
+final class $$StoredKavitaSyncsTableReferences
+    extends
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredKavitaSyncsTable,
+          StoredKavitaSync
+        > {
+  $$StoredKavitaSyncsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StoredPublicationsTable _publicationIdTable(_$LocalDatabase db) =>
+      db.storedPublications.createAlias(
+        $_aliasNameGenerator(
+          db.storedKavitaSyncs.publicationId,
+          db.storedPublications.id,
+        ),
+      );
+
+  $$StoredPublicationsTableProcessedTableManager get publicationId {
+    final $_column = $_itemColumn<String>('publication_id')!;
+
+    final manager = $$StoredPublicationsTableTableManager(
+      $_db,
+      $_db.storedPublications,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_publicationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$StoredKavitaSyncsTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredKavitaSyncsTable> {
+  $$StoredKavitaSyncsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get recordJson => $composableBuilder(
+    column: $table.recordJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StoredPublicationsTableFilterComposer get publicationId {
+    final $$StoredPublicationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableFilterComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StoredKavitaSyncsTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredKavitaSyncsTable> {
+  $$StoredKavitaSyncsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get recordJson => $composableBuilder(
+    column: $table.recordJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StoredPublicationsTableOrderingComposer get publicationId {
+    final $$StoredPublicationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.publicationId,
+      referencedTable: $db.storedPublications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoredPublicationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.storedPublications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StoredKavitaSyncsTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredKavitaSyncsTable> {
+  $$StoredKavitaSyncsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get recordJson => $composableBuilder(
+    column: $table.recordJson,
+    builder: (column) => column,
+  );
+
+  $$StoredPublicationsTableAnnotationComposer get publicationId {
+    final $$StoredPublicationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.publicationId,
+          referencedTable: $db.storedPublications,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$StoredPublicationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.storedPublications,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$StoredKavitaSyncsTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredKavitaSyncsTable,
+          StoredKavitaSync,
+          $$StoredKavitaSyncsTableFilterComposer,
+          $$StoredKavitaSyncsTableOrderingComposer,
+          $$StoredKavitaSyncsTableAnnotationComposer,
+          $$StoredKavitaSyncsTableCreateCompanionBuilder,
+          $$StoredKavitaSyncsTableUpdateCompanionBuilder,
+          (StoredKavitaSync, $$StoredKavitaSyncsTableReferences),
+          StoredKavitaSync,
+          PrefetchHooks Function({bool publicationId})
+        > {
+  $$StoredKavitaSyncsTableTableManager(
+    _$LocalDatabase db,
+    $StoredKavitaSyncsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredKavitaSyncsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StoredKavitaSyncsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StoredKavitaSyncsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> publicationId = const Value.absent(),
+                Value<String> recordJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredKavitaSyncsCompanion(
+                publicationId: publicationId,
+                recordJson: recordJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String publicationId,
+                required String recordJson,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredKavitaSyncsCompanion.insert(
+                publicationId: publicationId,
+                recordJson: recordJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$StoredKavitaSyncsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({publicationId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (publicationId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.publicationId,
+                                referencedTable:
+                                    $$StoredKavitaSyncsTableReferences
+                                        ._publicationIdTable(db),
+                                referencedColumn:
+                                    $$StoredKavitaSyncsTableReferences
+                                        ._publicationIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$StoredKavitaSyncsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredKavitaSyncsTable,
+      StoredKavitaSync,
+      $$StoredKavitaSyncsTableFilterComposer,
+      $$StoredKavitaSyncsTableOrderingComposer,
+      $$StoredKavitaSyncsTableAnnotationComposer,
+      $$StoredKavitaSyncsTableCreateCompanionBuilder,
+      $$StoredKavitaSyncsTableUpdateCompanionBuilder,
+      (StoredKavitaSync, $$StoredKavitaSyncsTableReferences),
+      StoredKavitaSync,
+      PrefetchHooks Function({bool publicationId})
     >;
 typedef $$StoredReadingBookmarksTableCreateCompanionBuilder =
     StoredReadingBookmarksCompanion Function({
@@ -14598,6 +15226,8 @@ class $LocalDatabaseManager {
         _db,
         _db.storedReadingProgresses,
       );
+  $$StoredKavitaSyncsTableTableManager get storedKavitaSyncs =>
+      $$StoredKavitaSyncsTableTableManager(_db, _db.storedKavitaSyncs);
   $$StoredReadingBookmarksTableTableManager get storedReadingBookmarks =>
       $$StoredReadingBookmarksTableTableManager(
         _db,

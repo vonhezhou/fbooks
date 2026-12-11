@@ -58,7 +58,7 @@ void main() {
     expect(
       (await db.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      16,
+      17,
     );
     const raw = ' {"version":99,"opaque":"原始证据"} ';
     await db.customStatement(

@@ -50,6 +50,15 @@ class StoredReadingProgresses extends Table {
   Set<Column<Object>> get primaryKey => {publicationId};
 }
 
+class StoredKavitaSyncs extends Table {
+  TextColumn get publicationId => text().customConstraint(
+    'NOT NULL REFERENCES stored_publications(id) ON DELETE CASCADE',
+  )();
+  TextColumn get recordJson => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {publicationId};
+}
+
 class StoredReadingBookmarks extends Table {
   TextColumn get id => text()();
   TextColumn get publicationId => text().references(StoredPublications, #id)();
@@ -255,6 +264,7 @@ class StoredReadingStatisticsStates extends Table {
     StoredLibrarySources,
     StoredPublications,
     StoredReadingProgresses,
+    StoredKavitaSyncs,
     StoredReadingBookmarks,
     StoredReadingAnnotations,
     StoredPublicationAssets,
@@ -317,13 +327,13 @@ class LocalDatabase extends _$LocalDatabase {
   );
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 15 || to > 16) {
+      if (from < 1 || from > 16 || to > 17) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -407,6 +417,9 @@ class LocalDatabase extends _$LocalDatabase {
         await migrator.createTable(storedVersionProgresses);
         await migrator.createTable(storedAnnotationVersionBindings);
         await migrator.createTable(storedPublicationVersionOperations);
+      }
+      if (from < 17 && to >= 17) {
+        await migrator.createTable(storedKavitaSyncs);
       }
     },
     beforeOpen: (details) async {

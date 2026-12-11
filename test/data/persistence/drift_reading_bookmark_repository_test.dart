@@ -86,7 +86,7 @@ void main() {
       expect(
         (await migrated.customSelect('PRAGMA user_version').getSingle())
             .data['user_version'],
-        16,
+        17,
       );
       await migrated.close();
       final reopened = LocalDatabase.forTesting(NativeDatabase(file));

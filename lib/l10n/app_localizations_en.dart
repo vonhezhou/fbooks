@@ -2782,4 +2782,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String kavitaPageStream(int count, String page) {
     return 'Online pages: $count · Server position: $page';
   }
+
+  @override
+  String get kavitaSyncTitle => 'Sync reading progress';
+
+  @override
+  String get kavitaSyncVerify => 'Preview progress';
+
+  @override
+  String get kavitaSyncHelp =>
+      'Compare both positions, then choose a direction. Nothing syncs automatically. Verification temporarily downloads the original (up to 256 MiB).';
+
+  @override
+  String get kavitaSyncRace =>
+      'Other clients can still change the server position during confirmation.';
+
+  @override
+  String get kavitaSyncLocal => 'This device';
+
+  @override
+  String get kavitaSyncRemote => 'Server';
+
+  @override
+  String get kavitaSyncNoLocal => 'No saved position';
+
+  @override
+  String get kavitaSyncUnread => 'Unread';
+
+  @override
+  String get kavitaSyncComplete => 'Completed';
+
+  @override
+  String get kavitaSyncUpload => 'Upload device position';
+
+  @override
+  String get kavitaSyncAdopt => 'Use server position';
+
+  @override
+  String get kavitaSyncUploadConfirm =>
+      'Replace the server position with the device position shown above? This may affect other clients.';
+
+  @override
+  String get kavitaSyncAdoptConfirm =>
+      'Replace this device’s saved position with the server position shown above?';
+
+  @override
+  String get kavitaSyncFirst => 'First sync: choose which position to keep.';
+
+  @override
+  String get kavitaSyncSame => 'Both positions agree.';
+
+  @override
+  String get kavitaSyncLocalChanged =>
+      'Only this device has changed since the last sync.';
+
+  @override
+  String get kavitaSyncRemoteChanged =>
+      'Only the server has changed since the last sync.';
+
+  @override
+  String get kavitaSyncConflict =>
+      'Both positions changed. Choose which to keep.';
+
+  @override
+  String get kavitaSyncPending =>
+      'A previous upload was not confirmed. Preview again before choosing a direction; it will not retry automatically.';
+
+  @override
+  String get kavitaSyncSuccess => 'Progress synced.';
+
+  @override
+  String get kavitaSyncChanged =>
+      'The source, original or progress changed. Preview again before confirming.';
+
+  @override
+  String get kavitaSyncUnsupported =>
+      'This original cannot be mapped safely. Sync currently supports verified single-file CBZ and PDF chapters. EPUB positions remain on this device.';
+
+  @override
+  String get kavitaSyncFailure =>
+      'Could not verify the result. Saved device progress is retained. Reconnect and preview again; no upload will retry automatically.';
+
+  @override
+  String get kavitaSyncBefore => 'Before the last confirmation';
+
+  @override
+  String kavitaSyncPage(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get kavitaSyncUnbound =>
+      'This online position has no verified original baseline. Download the original or use the server position before uploading.';
 }

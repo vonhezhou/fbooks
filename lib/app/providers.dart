@@ -1,3 +1,6 @@
+import 'package:fbooks/application/kavita/kavita_progress_sync.dart';
+import 'package:fbooks/data/kavita/kavita_progress_target_resolver.dart';
+import 'package:fbooks/data/persistence/drift_kavita_sync_store.dart';
 import 'package:fbooks/data/kavita/local_kavita_importer.dart';
 import 'package:fbooks/data/kavita/kavita_comic_session.dart';
 import 'package:fbooks/application/kavita/kavita_client.dart';
@@ -647,6 +650,24 @@ final opdsAcquisitionImporterProvider = Provider<OpdsAcquisitionImporter>((
     ref.watch(remoteAssetFetcherProvider),
     ref.watch(managedAssetStoreProvider),
     credentialsRepository: ref.watch(opdsCredentialsRepositoryProvider),
+  );
+});
+
+final kavitaProgressSyncProvider = Provider<KavitaProgressSync>((ref) {
+  final client = ref.watch(kavitaClientProvider);
+  return KavitaProgressSync(
+    DriftKavitaSyncStore(
+      ref.watch(localDatabaseProvider),
+      hasReaders: ref.watch(publicationVersionSessionsProvider).hasReaders,
+    ),
+    VerifiedKavitaProgressTargetResolver(
+      client,
+      ArchiveComicReaderSessionFactory(
+        ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+      ),
+      ref.watch(kavitaTokenRepositoryProvider),
+    ),
+    client as KavitaProgressClient,
   );
 });
 

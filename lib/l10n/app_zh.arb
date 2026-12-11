@@ -1109,5 +1109,41 @@
   "kavitaDownloadAndRead": "下载并阅读",
   "kavitaDownloadDenied": "当前账号无权下载此文件，请检查服务器的下载权限。",
 "kavitaPageStream": "在线页数：{count} · 服务器位置：{page}",
-"@kavitaPageStream": {"description": "Kavita server page-stream metadata; local progress takes precedence.", "placeholders": {"count": {"type": "int"}, "page": {"type": "String"}}}
+"@kavitaPageStream": {"description": "Kavita server page-stream metadata; local progress takes precedence.", "placeholders": {"count": {"type": "int"}, "page": {"type": "String"}}},
+  "kavitaSyncTitle": "同步阅读进度",
+  "kavitaSyncVerify": "预览进度",
+  "kavitaSyncHelp": "比较两端位置后选择同步方向，不会自动同步。核验会临时下载原件（最多 256 MiB）。",
+  "kavitaSyncRace": "确认期间其他客户端仍可能改变服务器位置。",
+  "kavitaSyncLocal": "本机",
+  "kavitaSyncRemote": "服务器",
+  "kavitaSyncNoLocal": "尚无已保存位置",
+  "kavitaSyncUnread": "未读",
+  "kavitaSyncComplete": "已读完",
+  "kavitaSyncUpload": "上传本机位置",
+  "kavitaSyncAdopt": "采用服务器位置",
+  "kavitaSyncUploadConfirm": "将服务器位置替换为上方显示的本机位置？这可能影响其他客户端。",
+  "kavitaSyncAdoptConfirm": "将本机已保存位置替换为上方显示的服务器位置？",
+  "kavitaSyncFirst": "首次同步，请选择保留哪端位置。",
+  "kavitaSyncSame": "两端位置一致。",
+  "kavitaSyncLocalChanged": "上次同步后仅本机位置变化。",
+  "kavitaSyncRemoteChanged": "上次同步后仅服务器位置变化。",
+  "kavitaSyncConflict": "两端位置均已变化，请选择保留哪端。",
+  "kavitaSyncPending": "上次上传结果尚未确认。请重新预览后选择方向，不会自动重试。",
+  "kavitaSyncSuccess": "进度同步成功。",
+  "kavitaSyncChanged": "来源、原件或进度已变化，请重新预览后确认。",
+  "kavitaSyncUnsupported": "此原件无法可靠映射。当前仅支持经核验的单原件 CBZ 和 PDF 章节；EPUB 位置保留在本机。",
+  "kavitaSyncFailure": "未能核实结果，已保存的本机进度仍保留。恢复连接后请重新预览，上传不会自动重试。",
+  "kavitaSyncBefore": "上次确认前的位置",
+  "kavitaSyncPage": "第 {page} 页，共 {total} 页",
+  "@kavitaSyncPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kavitaSyncUnbound": "此在线位置缺少可核验的原件基线。上传前请先下载原件，或确认采用服务器位置。"
 }

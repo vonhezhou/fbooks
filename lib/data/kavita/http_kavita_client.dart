@@ -1,7 +1,9 @@
+import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/kavita/kavita_credentials.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/opds/opds_catalog.dart';
 import 'package:fbooks/data/kavita/kavita_page_stream.dart';
+import 'package:fbooks/application/kavita/kavita_progress_sync.dart';
 import 'package:path/path.dart' as path;
 
 import 'dart:async';
@@ -16,7 +18,7 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:http/http.dart' as http;
 
-class HttpKavitaClient implements KavitaClient {
+class HttpKavitaClient implements KavitaClient, KavitaProgressClient {
   const HttpKavitaClient(this.httpClient, this.tokens);
   final http.Client httpClient;
   final MansouTokenRepository tokens;
@@ -44,6 +46,7 @@ class HttpKavitaClient implements KavitaClient {
     Map<String, Object?>? body,
     int maxBytes = 8 * 1024 * 1024,
     Uri Function(String token)? authenticatedUri,
+    String? expectedCredential,
   }) async {
     cancellation.check();
     final token = resolveKavitaToken(source, await tokens.load(source.id));
@@ -53,6 +56,10 @@ class HttpKavitaClient implements KavitaClient {
         token.contains('\r') ||
         token.contains('\n')) {
       throw const KavitaRequestException(401);
+    }
+    if (expectedCredential != null &&
+        sha256.convert(utf8.encode(token)).toString() != expectedCredential) {
+      throw const KavitaSyncChanged();
     }
     final abort = Completer<void>();
     final timer = Timer(const Duration(seconds: 30), () => abort.complete());
@@ -391,6 +398,12 @@ class HttpKavitaClient implements KavitaClient {
                 byteLength: file['bytes'] as int,
                 transportBytes: transportBytes,
                 packaged: originals.length != 1,
+                singleFile: originals.length == 1,
+                volumeId: int.parse(_id(volume['id'])),
+                pageCount:
+                    file['pages'] is int && file['pages'] == chapter['pages']
+                    ? file['pages'] as int
+                    : null,
               ),
             ),
           );
@@ -512,6 +525,70 @@ class HttpKavitaClient implements KavitaClient {
       throw const FormatException('Invalid Kavita page image');
     }
     return response.bytes;
+  }
+
+  @override
+  Future<KavitaRemoteProgress> readProgress(
+    Publication publication,
+    KavitaProgressTarget target,
+    MansouImportCancellation cancellation,
+  ) async {
+    final response = await _request(
+      publication.source,
+      endpoint(publication.source, 'Reader/get-progress', {
+        'chapterId': '${target.chapter}',
+      }),
+      cancellation,
+      expectedCredential: target.credentialDigest,
+    );
+    final row = _decode(response.bytes) as Map<String, dynamic>;
+    final page = row['pageNum'];
+    final empty =
+        page == 0 &&
+        row['volumeId'] == 0 &&
+        row['seriesId'] == 0 &&
+        row['libraryId'] == 0;
+    if (page is! int ||
+        page < 0 ||
+        page > target.pages ||
+        row['chapterId'] != target.chapter ||
+        (!empty &&
+            (row['volumeId'] != target.volume ||
+                row['seriesId'] != target.series ||
+                row['libraryId'] != target.library)) ||
+        row['lastModifiedUtc'] is! String ||
+        (row['bookScrollId'] != null && row['bookScrollId'] is! String)) {
+      throw const FormatException('Invalid Kavita progress');
+    }
+    return KavitaRemoteProgress(
+      page,
+      row['lastModifiedUtc'] as String,
+      scrollId: row['bookScrollId'] as String?,
+    );
+  }
+
+  @override
+  Future<void> writeProgress(
+    Publication publication,
+    KavitaProgressTarget target,
+    int page,
+    MansouImportCancellation cancellation,
+  ) async {
+    RangeError.checkValueInInterval(page, 0, target.pages);
+    await _request(
+      publication.source,
+      endpoint(publication.source, 'Reader/progress'),
+      cancellation,
+      expectedCredential: target.credentialDigest,
+      body: {
+        'libraryId': target.library,
+        'seriesId': target.series,
+        'volumeId': target.volume,
+        'chapterId': target.chapter,
+        'pageNum': page,
+        'bookScrollId': null,
+      },
+    );
   }
 
   @override

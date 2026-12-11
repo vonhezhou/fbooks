@@ -1138,5 +1138,41 @@
   "kavitaDownloadAndRead": "Download and read",
   "kavitaDownloadDenied": "This account cannot download this file. Check the server download permission.",
 "kavitaPageStream": "Online pages: {count} · Server position: {page}",
-"@kavitaPageStream": {"description": "Kavita server page-stream metadata; local progress takes precedence.", "placeholders": {"count": {"type": "int"}, "page": {"type": "String"}}}
+"@kavitaPageStream": {"description": "Kavita server page-stream metadata; local progress takes precedence.", "placeholders": {"count": {"type": "int"}, "page": {"type": "String"}}},
+  "kavitaSyncTitle": "Sync reading progress",
+  "kavitaSyncVerify": "Preview progress",
+  "kavitaSyncHelp": "Compare both positions, then choose a direction. Nothing syncs automatically. Verification temporarily downloads the original (up to 256 MiB).",
+  "kavitaSyncRace": "Other clients can still change the server position during confirmation.",
+  "kavitaSyncLocal": "This device",
+  "kavitaSyncRemote": "Server",
+  "kavitaSyncNoLocal": "No saved position",
+  "kavitaSyncUnread": "Unread",
+  "kavitaSyncComplete": "Completed",
+  "kavitaSyncUpload": "Upload device position",
+  "kavitaSyncAdopt": "Use server position",
+  "kavitaSyncUploadConfirm": "Replace the server position with the device position shown above? This may affect other clients.",
+  "kavitaSyncAdoptConfirm": "Replace this device’s saved position with the server position shown above?",
+  "kavitaSyncFirst": "First sync: choose which position to keep.",
+  "kavitaSyncSame": "Both positions agree.",
+  "kavitaSyncLocalChanged": "Only this device has changed since the last sync.",
+  "kavitaSyncRemoteChanged": "Only the server has changed since the last sync.",
+  "kavitaSyncConflict": "Both positions changed. Choose which to keep.",
+  "kavitaSyncPending": "A previous upload was not confirmed. Preview again before choosing a direction; it will not retry automatically.",
+  "kavitaSyncSuccess": "Progress synced.",
+  "kavitaSyncChanged": "The source, original or progress changed. Preview again before confirming.",
+  "kavitaSyncUnsupported": "This original cannot be mapped safely. Sync currently supports verified single-file CBZ and PDF chapters. EPUB positions remain on this device.",
+  "kavitaSyncFailure": "Could not verify the result. Saved device progress is retained. Reconnect and preview again; no upload will retry automatically.",
+  "kavitaSyncBefore": "Before the last confirmation",
+  "kavitaSyncPage": "Page {page} of {total}",
+  "@kavitaSyncPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kavitaSyncUnbound": "This online position has no verified original baseline. Download the original or use the server position before uploading."
 }

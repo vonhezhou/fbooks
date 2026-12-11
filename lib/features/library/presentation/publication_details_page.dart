@@ -1,3 +1,4 @@
+import 'package:fbooks/features/kavita/presentation/kavita_progress_sync_page.dart';
 import 'package:fbooks/features/library/presentation/publication_file_menu.dart';
 import 'package:fbooks/features/library/presentation/publication_metadata_editor.dart';
 import 'package:fbooks/domain/publication/publication_metadata.dart';
@@ -301,6 +302,7 @@ class _PublicationDetailsContent extends StatelessWidget {
             author,
             const SizedBox(height: 24),
             readingAction,
+            KavitaSyncButton(publication: publication),
             const SizedBox(height: 28),
             Text(
               AppLocalizations.of(context).aboutBook,
@@ -352,6 +354,7 @@ class _PublicationDetailsContent extends StatelessWidget {
                           author,
                           const SizedBox(height: 28),
                           SizedBox(width: 220, child: readingAction),
+                          KavitaSyncButton(publication: publication),
                         ],
                       ),
                     ),

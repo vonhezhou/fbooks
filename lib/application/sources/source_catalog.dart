@@ -101,11 +101,16 @@ class CatalogOriginalFile {
     required this.byteLength,
     required this.transportBytes,
     required this.packaged,
+    this.pageCount,
+    this.volumeId,
+    this.singleFile = false,
   });
   final String fileName;
   final int byteLength;
   final int transportBytes;
   final bool packaged;
+  final int? pageCount, volumeId;
+  final bool singleFile;
 }
 
 class CatalogChapter {
