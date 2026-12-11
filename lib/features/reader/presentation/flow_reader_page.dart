@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/epub_cfi_dialog.dart';
 import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 import 'package:fbooks/application/reader/flow_book_selection_band.dart';
 import 'package:fbooks/features/reader/presentation/flow_selection_boundary.dart';
@@ -701,6 +702,13 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
+          if (ref.watch(epubCfiAvailableProvider(widget.publicationId)).value ==
+              true)
+            ReaderToolbarAction(
+              label: l10n.epubCfiTitle,
+              icon: Icons.link,
+              onPressed: _showCfiLocation,
+            ),
           if (widget.session case FlowCompatibilityReadingSession(
             compatibilityReason: final reason?,
           ))
@@ -1384,6 +1392,30 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   }
 
   void _goToSearchHit(BookSearchHit hit) => _goToTextLocator(hit.locator);
+
+  Future<void> _showCfiLocation() async {
+    final session = widget.session;
+    final repository = ref.read(publicationRepositoryProvider);
+    final factory = ref.read(epubCfiMappingFactoryProvider);
+    final locator = await showDialog<ReadingLocator>(
+      context: context,
+      builder: (context) => EpubCfiDialog(
+        open: () async {
+          final publication = await repository.findById(widget.publicationId);
+          if (publication == null) throw StateError('Publication unavailable');
+          return factory(
+            publication,
+            session,
+            isCancelled: () => !mounted || !identical(widget.session, session),
+          );
+        },
+      ),
+    );
+    if (!mounted || !identical(widget.session, session) || locator == null) {
+      return;
+    }
+    _goToTextLocator(locator);
+  }
 
   void _goToTextLocator(ReadingLocator position, {bool showControls = true}) {
     _linkRequest++;

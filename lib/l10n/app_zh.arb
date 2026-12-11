@@ -1088,5 +1088,11 @@
   "annDifferencesNone": "没有需要迁移的批注。",
   "@annDifferencesProgress": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}},
   "@annDifferencesSummary": {"placeholders": {"restored": {"type": "int"}, "valid": {"type": "int"}, "pending": {"type": "int"}, "missing": {"type": "int"}}},
-  "annDifferencesPreviousDecision": "此版本已有确认或撤销记录。请明确选择新位置后再确认更改。"
+  "annDifferencesPreviousDecision": "此版本已有确认或撤销记录。请明确选择新位置后再确认更改。",
+  "epubCfiTitle": "CFI 定位",
+  "epubCfiInput": "粘贴 EPUB CFI",
+  "epubCfiValidate": "验证并预览",
+  "epubCfiJump": "跳转到此处",
+  "epubCfiHint": "请核对预览正文与目标书籍版本，确认后再跳转。",
+  "epubCfiFailure": "无法在当前书籍中可靠转换此位置。"
 }

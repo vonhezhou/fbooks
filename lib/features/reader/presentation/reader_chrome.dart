@@ -219,8 +219,12 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                           ),
                           ...leadingActions,
                           if (effectiveActions.isNotEmpty &&
-                              MediaQuery.sizeOf(context).width <
-                                  (playback == null ? 800 : 1000))
+                              (MediaQuery.sizeOf(context).width <
+                                      (playback == null ? 800 : 1000) ||
+                                  MediaQuery.sizeOf(context).width <
+                                      480 +
+                                          effectiveActions.length *
+                                              kMinInteractiveDimension))
                             PopupMenuButton<ReaderToolbarAction>(
                               tooltip: AppLocalizations.of(context)
                                   .readingActions,

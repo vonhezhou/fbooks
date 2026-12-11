@@ -4884,6 +4884,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A previous migration or undo is retained for this version. Select a new position to confirm another change.'**
   String get annDifferencesPreviousDecision;
+
+  /// No description provided for @epubCfiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CFI location'**
+  String get epubCfiTitle;
+
+  /// No description provided for @epubCfiInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste EPUB CFI'**
+  String get epubCfiInput;
+
+  /// No description provided for @epubCfiValidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Validate and preview'**
+  String get epubCfiValidate;
+
+  /// No description provided for @epubCfiJump.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to this text'**
+  String get epubCfiJump;
+
+  /// No description provided for @epubCfiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify that this text belongs to the intended book version before continuing.'**
+  String get epubCfiHint;
+
+  /// No description provided for @epubCfiFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'This location cannot be mapped reliably in the current book.'**
+  String get epubCfiFailure;
 }
 
 class _AppLocalizationsDelegate

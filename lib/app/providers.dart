@@ -1,3 +1,6 @@
+import 'package:fbooks/application/reader/annotation_cfi_export.dart';
+import 'package:fbooks/application/reader/epub_cfi_mapping.dart';
+import 'package:fbooks/data/reader/local_epub_cfi_mapping.dart';
 import 'package:fbooks/application/library/publication_versions.dart';
 import 'package:fbooks/application/library/annotation_difference_migration.dart';
 import 'package:fbooks/application/reader/annotation_difference_source.dart';
@@ -1197,8 +1200,28 @@ final flowAnnotationResolutionsProvider = FutureProvider.autoDispose
       return Map.unmodifiable(result);
     });
 
+final epubCfiAvailableProvider = FutureProvider.autoDispose
+    .family<bool, PublicationId>(
+      (ref, id) async =>
+          (await ref.watch(publicationRepositoryProvider).findById(id))
+              ?.format ==
+          PublicationFormat.epub,
+    );
+
+final epubCfiMappingFactoryProvider = Provider<EpubCfiMappingFactory>(
+  (ref) =>
+      LocalEpubCfiMapping(snapshots: ref.watch(epubSourceSnapshotsProvider))
+          .open,
+);
+
 final annotationExportWriterProvider = Provider<AnnotationExportWriter>(
-  (ref) => FilePickerAnnotationExportWriter(),
+  (ref) => FilePickerAnnotationExportWriter(
+    cfiSupplement: AnnotationCfiExport(
+      sessions: ref.watch(flowReadingSessionFactoryProvider),
+      mappings: ref.watch(epubCfiMappingFactoryProvider),
+      codec: ref.watch(annotationAnchorProofCodecProvider),
+    ).call,
+  ),
 );
 final exportReadingAnnotationsProvider = Provider<ExportReadingAnnotations>(
   (ref) => ExportReadingAnnotations(

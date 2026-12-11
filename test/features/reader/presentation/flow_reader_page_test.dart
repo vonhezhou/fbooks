@@ -581,7 +581,7 @@ void main() {
             await tester.pump(kDoubleTapTimeout);
             await tester.pumpAndSettle();
             if (fallback) {
-              if (width < 800) {
+              if (find.byTooltip('Compatibility layout').evaluate().isEmpty) {
                 await tester.tap(find.byTooltip('Reading actions'));
                 await tester.pumpAndSettle();
                 await tester.tap(find.text('Compatibility layout'));

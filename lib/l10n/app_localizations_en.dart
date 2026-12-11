@@ -2714,4 +2714,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get annDifferencesPreviousDecision =>
       'A previous migration or undo is retained for this version. Select a new position to confirm another change.';
+
+  @override
+  String get epubCfiTitle => 'CFI location';
+
+  @override
+  String get epubCfiInput => 'Paste EPUB CFI';
+
+  @override
+  String get epubCfiValidate => 'Validate and preview';
+
+  @override
+  String get epubCfiJump => 'Go to this text';
+
+  @override
+  String get epubCfiHint =>
+      'Verify that this text belongs to the intended book version before continuing.';
+
+  @override
+  String get epubCfiFailure =>
+      'This location cannot be mapped reliably in the current book.';
 }

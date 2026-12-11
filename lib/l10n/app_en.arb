@@ -1117,5 +1117,11 @@
   "annDifferencesNone": "There are no annotations to migrate.",
   "@annDifferencesProgress": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}},
   "@annDifferencesSummary": {"placeholders": {"restored": {"type": "int"}, "valid": {"type": "int"}, "pending": {"type": "int"}, "missing": {"type": "int"}}},
-  "annDifferencesPreviousDecision": "A previous migration or undo is retained for this version. Select a new position to confirm another change."
+  "annDifferencesPreviousDecision": "A previous migration or undo is retained for this version. Select a new position to confirm another change.",
+  "epubCfiTitle": "CFI location",
+  "epubCfiInput": "Paste EPUB CFI",
+  "epubCfiValidate": "Validate and preview",
+  "epubCfiJump": "Go to this text",
+  "epubCfiHint": "Verify that this text belongs to the intended book version before continuing.",
+  "epubCfiFailure": "This location cannot be mapped reliably in the current book."
 }

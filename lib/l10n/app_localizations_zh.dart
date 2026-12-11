@@ -2570,4 +2570,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get annDifferencesPreviousDecision => '此版本已有确认或撤销记录。请明确选择新位置后再确认更改。';
+
+  @override
+  String get epubCfiTitle => 'CFI 定位';
+
+  @override
+  String get epubCfiInput => '粘贴 EPUB CFI';
+
+  @override
+  String get epubCfiValidate => '验证并预览';
+
+  @override
+  String get epubCfiJump => '跳转到此处';
+
+  @override
+  String get epubCfiHint => '请核对预览正文与目标书籍版本，确认后再跳转。';
+
+  @override
+  String get epubCfiFailure => '无法在当前书籍中可靠转换此位置。';
 }

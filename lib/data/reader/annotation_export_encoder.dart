@@ -24,6 +24,7 @@ AnnotationExportFile encodeAnnotations(
   List<ReadingAnnotation> annotations,
   AnnotationExportFormat format, {
   Map<String, AnnotationResolution> resolutions = const {},
+  Map<String, Object?> cfis = const {},
 }) {
   if (annotations.any(
     (annotation) => annotation.publicationId != publication.id,
@@ -58,11 +59,13 @@ AnnotationExportFile encodeAnnotations(
                 'updatedAt': annotation.updatedAt.toUtc().toIso8601String(),
                 'locator': _locator(annotation),
                 'anchorProof': annotation.anchorProof,
+                if (cfis.containsKey(annotation.id))
+                  'epubCfi': cfis[annotation.id],
                 'resolution': _resolution(resolutions[annotation.id]),
               },
           ],
         })
-      : _markdown(publication, annotations, resolutions);
+      : _markdown(publication, annotations, resolutions, cfis);
   return AnnotationExportFile(
     fileName: '$name-annotations.$extension',
     extension: extension,
@@ -79,6 +82,7 @@ String _markdown(
   Publication publication,
   List<ReadingAnnotation> annotations,
   Map<String, AnnotationResolution> resolutions,
+  Map<String, Object?> cfis,
 ) {
   final output = StringBuffer('# ${_inline(publication.title)}\n\n');
   if (publication.authors.isNotEmpty) {
@@ -111,7 +115,7 @@ String _markdown(
       output.writeln('\n${_codeBlock(annotation.note, 'text')}');
     }
     output.writeln(
-      '\n${_codeBlock(const JsonEncoder.withIndent('  ').convert({'id': annotation.id, 'color': annotation.color.name, 'createdAt': annotation.createdAt.toUtc().toIso8601String(), 'updatedAt': annotation.updatedAt.toUtc().toIso8601String(), 'locator': _locator(annotation), 'anchorProof': annotation.anchorProof, 'resolution': _resolution(resolution)}), 'json')}',
+      '\n${_codeBlock(const JsonEncoder.withIndent('  ').convert({'id': annotation.id, 'color': annotation.color.name, 'createdAt': annotation.createdAt.toUtc().toIso8601String(), 'updatedAt': annotation.updatedAt.toUtc().toIso8601String(), 'locator': _locator(annotation), 'anchorProof': annotation.anchorProof, if (cfis.containsKey(annotation.id)) 'epubCfi': cfis[annotation.id], 'resolution': _resolution(resolution)}), 'json')}',
     );
   }
   return output.toString().trimRight();
