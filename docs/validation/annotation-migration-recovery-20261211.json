@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-11",
+  "task": "ANN-05",
+  "completed": false,
+  "status": "host_verified_native_pending",
+  "productionCommit": "65a930e",
+  "productionCodeChanged": false,
+  "schemaChanged": false,
+  "checks": {
+    "newRecoveryCases": 3,
+    "freshProcessContractCases": 1,
+    "staticAnalysis": "passed",
+    "finalFullSuite": {
+      "passed": true,
+      "count": 5812,
+      "log": "/private/tmp/fbooks-ann05-full-tests-final-20261211.log",
+      "sha256": "1d91b4dd95318db4f377ef66f0276b9f03786d764acad0d3b0c933d18bb36b8c"
+    }
+  },
+  "contracts": [
+    "Independent SQLite read snapshot prevents writer commit: SQLITE_BUSY leaves no bindings or operation; fresh plan commits after reader releases and competing old plan conflicts",
+    "SQLite trigger rejects operation log after binding inserts: whole batch rolls back; removing controlled fault permits full commit and strict quote resolution from reopened database",
+    "Real cross-chapter EPUB migration, included-book backup and relocated restored files retain CFI, source SHA, quotes and original evidence; fresh Flutter test subprocess reconstructs caches and checks again"
+  ],
+  "failures": [
+    {
+      "stage": "initial cases",
+      "classification": "test_harness",
+      "observed": [
+        "Uncontrolled nested writer setup returned SQLITE_BUSY at COMMIT",
+        "Reopened fixture retained a closed publication repository"
+      ],
+      "resolution": "Deterministically hold a reader snapshot and assert rollback; reconstruct repositories after reopening; no production fix, skip, timeout increase or hidden retry"
+    },
+    {
+      "stage": "initial analysis",
+      "classification": "test_harness",
+      "observed": [
+        "Unnecessary transitive sqlite3 import",
+        "Missing await before releasing resources in try/finally"
+      ],
+      "resolution": "Use existing drift/native export and awaited shared recovery helper; final analysis passed"
+    }
+  ],
+  "observations": [
+    "Drift debug multiple-instance warning retained; separate NativeDatabase executors intentionally share one temporary file",
+    "Batch metrics use a unique temporary directory for each run; previous dated measurements are not overwritten",
+    "SQLite constraint injection proves atomic rollback, not disk-full or power-loss behavior",
+    "Fresh subprocess reading is distinct from native product force-close/restart"
+  ],
+  "remaining": [
+    "ANN-04 native CFI flows on both locked physical devices",
+    "ANN-05 tablet/desktop manual review, confirm/undo, original jump and old-version reading",
+    "Native product restart flow"
+  ],
+  "logs": [
+    {
+      "path": "/private/tmp/fbooks-ann05-recovery-20261211.log",
+      "sha256": "e81b372cb2f8a21cabd30b3202c6780e88557d3c06c578a96569084c9f313cf1"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann05-recovery-v2-20261211.log",
+      "sha256": "dea677ed83249573da868ad5e1d39f5287d383b4e7e123ca01d2e6bb458e998a"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann05-recovery-v3-20261211.log",
+      "sha256": "72013ffb2d0783017ee4aef70d710dc9d68d7c926579aa770433d1232f5e91fb"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann05-recovery-fresh-process-20261211.log",
+      "sha256": "8d2a5b2045050aa62d04f2ed7058ecd38fd65352623f5c329973a9d3010bc1be"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann05-analysis-20261211.log",
+      "sha256": "addf94f784424f01ecd507fa54fc225253504ea9b91b38d114c98678d5cfe9c8"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann05-analysis-v2-20261211.log",
+      "sha256": "186d6fecaa25a25925f9289d008758b80f8b5b5b82542c26e3bd430d3bb4007b"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann05-full-tests-20261211.log",
+      "sha256": "eeb04a3ed618e26b42015dfd7197db6cb9fb7909485409bd0ce478f676c6aa05"
+    }
+  ],
+  "inputs": {
+    "test/data/persistence/annotation_migration_recovery_test.dart": "c5adc8ca4a473149556569e7ed67afdac1b6951f01dd2e154e6e0a2e8efb7b44",
+    "test/data/persistence/annotation_difference_migration_test.dart": "975a4fec4e4c3e815334a76034674f00c6d85ac9b3ff4b11ed47418877a53e3b",
+    "test/support/annotation_cfi_recovery_contract.dart": "304afecbfb74fefa38275ca532d88c54469f1a9d74335e59bd1e71887e3125e8",
+    "test/support/annotation_migration_restart_probe.dart": "09c96e2017b98d1b56d5ed93765ab1a6429e9457d291f92bfc1ac4a6c86d5831"
+  },
+  "experienceAssessment": "Recovery contracts and verification entry points are documented; no new skill or global rule is needed.",
+  "batchMetrics": {
+    "path": "/var/folders/j5/tjsg54y91hbbp2bnh5bcvt880000gn/T/fbooks-annotation-batch-metrics-Nrftb6/metrics.json",
+    "sha256": "afafc8085249a041b9b9ea190b69a38a53a0f81e1a3f72cd87ccd5374fcb0165",
+    "values": {
+      "count": 500,
+      "restored": 300,
+      "pendingConfirmation": 200,
+      "unlocatable": 0,
+      "misplaced": 0,
+      "computedChapters": 1,
+      "prepareMs": 930,
+      "commitMs": 503,
+      "baselineRssBytes": 351174656,
+      "sampledPeakRssBytes": 365166592,
+      "rssSampleIntervalMs": 10,
+      "scope": "Host Flutter test process; real TXT fixed inputs and SQLite; sampled RSS, not OS lifetime peak"
+    }
+  },
+  "freshProcess": {
+    "path": "/var/folders/j5/tjsg54y91hbbp2bnh5bcvt880000gn/T/fbooks-ann05-fresh-process-7SkBX7/result.log",
+    "sha256": "ef88f3ac3d5c70abbc72b47abb0071f8d8bd9927dde4eab9c8184fd5d52718ce",
+    "passed": true
+  }
+}

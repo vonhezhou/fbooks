@@ -339,8 +339,12 @@ void main() {
         'rssSampleIntervalMs': 10,
         'scope': 'Host Flutter test process; real TXT fixed inputs and SQLite; sampled RSS, not OS lifetime peak',
       };
-      await File('/private/tmp/fbooks-ann03-batch-metrics-20261210.json')
-          .writeAsString(jsonEncode(metrics));
+      final metricsDirectory = await Directory.systemTemp.createTemp(
+        'fbooks-annotation-batch-metrics-',
+      );
+      final metricsFile = File('${metricsDirectory.path}/metrics.json');
+      await metricsFile.writeAsString(jsonEncode(metrics));
+      stdout.writeln('Annotation batch metrics: ${metricsFile.path}');
       // 保留实测值，不能将本机样本比例外推到真实书籍。
       // 验收数值已写独立 JSON，避免把运行日志当作唯一依据。
     } finally {
