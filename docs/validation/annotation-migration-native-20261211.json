@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-11",
+  "task": "ANN-05",
+  "completed": true,
+  "productionCommit": "8064aff",
+  "productionCodeChanged": false,
+  "schemaChanged": false,
+  "evidenceRoot": "/private/tmp/fbooks-ann05-20261211",
+  "platforms": {
+    "tablet": {
+      "platform": "iPadOS 26.5 simulator",
+      "device": "DFE37BF0-309B-430C-8DCF-AF9C83A8D7FB",
+      "physicalTablet": false,
+      "sizes": [
+        [
+          834,
+          1210
+        ],
+        [
+          1210,
+          834
+        ]
+      ],
+      "checks": [
+        "formal add version and retain originals",
+        "automatic unchanged restore and changed quote review",
+        "batch undo retains history",
+        "native long press revised and strict part-to-revised comparison",
+        "manual confirmation produces one exact target highlight",
+        "new process retains versions, annotations, active and revoked bindings",
+        "landscape reflow preserves canonical highlight",
+        "manual undo removes active target without removing history",
+        "source version reading and original annotation jump",
+        "original quote, note, proof and locator remain byte-exact"
+      ],
+      "runtimeErrors": [],
+      "reports": {
+        "tablet-initial-report.json": "f7533a031ab373fd4e70e733dfd9fd34c0624f1df2f088d44d040d790db318ca",
+        "tablet-automatic-report.json": "7ead5942fdabd656424959538cb91837e46a5386980adc91979ee79d54ad4835",
+        "tablet-after-undo-report.json": "624c0813c811e3ad9c3459f16e56840bf704e366c41eb23c691e7bfdc085f1ed",
+        "tablet-manual-saved-report.json": "af6002cc28946f8737cc2285e745b2138b84ef5c10ddc4eaefcc9b26c6a3eec3",
+        "tablet-pre-cold-report.json": "af6002cc28946f8737cc2285e745b2138b84ef5c10ddc4eaefcc9b26c6a3eec3",
+        "tablet-cold-reader-report.json": "05dd177d9ead17e54a2939a0d72c1f3b3056b9231d808a708543a711a9452670",
+        "tablet-landscape-report.json": "8b36fe8e9f5e5814dc252e0a0c792e2c8a24d10f1a770a3171d56a6f412dbde8",
+        "tablet-after-manual-undo-report.json": "7e53ea7519f43491a1bf4ed90b7c60d5c39aa3f80998e43a7f4ed4dc7f23a1b4",
+        "tablet-old-reader-report.json": "d5804002568c75fe4dd47a6d569c46f14b628fbf57c5d98810bfa49bc2f3b84f",
+        "tablet-final-report.json": "466dd627253b56a492e120ebdb7f855ac0f7d86b4e8c5cbdd2b12491ee2e4ed0"
+      }
+    },
+    "desktop": {
+      "platform": "macOS native Profile host",
+      "sizes": [
+        [
+          800,
+          600
+        ],
+        [
+          1280,
+          800
+        ]
+      ],
+      "checks": [
+        "formal add version; unchanged restore and changed pending",
+        "batch undo preserves history",
+        "native right-click selection and strict part-to-revised confirmation",
+        "resize with confirmation open",
+        "new process preserves versions and binding history",
+        "manual undo; old version reading; original annotation jump",
+        "byte-exact original quote, note, proof and locator"
+      ],
+      "runtimeErrors": [],
+      "reports": {
+        "desktop-initial-report.json": "d8617b5ec93c87024b378d911a178a45716157e0a0e4cd0d280454f44917322a",
+        "desktop-review-wide-report.json": "9c44f062427dce941bcc73113443965349587e35caaa6a4818b8028b00a85d85",
+        "desktop-after-undo-report.json": "57598ef55139d49a172de6c1a26696f5dcec1ab94bc83f6705ae412dc3d4705f",
+        "desktop-manual-saved-report.json": "ba656e7300484c21673c0c0835327f7e39e8460dbf17488675490d7136151e81",
+        "desktop-pre-cold-report.json": "ba656e7300484c21673c0c0835327f7e39e8460dbf17488675490d7136151e81",
+        "desktop-cold-verified-report.json": "ba358eb696ad5b0eb0109b68bdff8d59f2f74e00f8f2f784a96aff765718d3ff",
+        "desktop-after-manual-undo-report.json": "85e29812f8a5e54280fc86400e566ddd620517157097fd29c898bb578cbbc806",
+        "desktop-old-current-report.json": "3c8ec27691ebffc31cd487d334cc8beabae55826de2f5f50c28def9873173996",
+        "desktop-final-report.json": "5f62599d8f9fb20587374ac536fefff8b01957f92e899bdf07e70daec252352f"
+      },
+      "visualSource": "Actual macOS Flutter host window frame; OS compositor screenshot unavailable",
+      "coldPids": [
+        94685,
+        97063
+      ]
+    }
+  },
+  "checks": {
+    "fullSuite": {
+      "passed": true,
+      "count": 5813,
+      "log": "/private/tmp/fbooks-ann05-20261211/final-full-tests.log",
+      "sha256": "baf243807487264d9a159aa088caee8a859bd0d20bc5a936108771ac6f637376"
+    },
+    "finalAnalysis": {
+      "passed": true,
+      "log": "/private/tmp/fbooks-ann05-20261211/final-analysis-v2.log",
+      "sha256": "186d6fecaa25a25925f9289d008758b80f8b5b5b82542c26e3bd430d3bb4007b"
+    },
+    "resizeNavigation": {
+      "passed": true,
+      "count": 6,
+      "log": "/private/tmp/fbooks-ann05-20261211/resize-navigation-final.log",
+      "sha256": "78a67e793afee24dd8feefc4c8f159fc15070da71756ea4bfcab64307dd18eed"
+    }
+  },
+  "qualifications": [
+    "Tablet is iPadOS simulator, explicitly authorized instead of physical tablet",
+    "Native hosts use isolated fixture bootstrap with production lib code; no product library modified",
+    "macOS visual review uses actual native Flutter engine window frames and CG mouse events; OS screenshot permission still unavailable after user authorization; Flutter AX children unavailable",
+    "Native restart means process termination/relaunch, not device power loss",
+    "PDF contract and phone native flows rely on separately linked existing evidence; this UI fixture does not rerun them",
+    "Initial macOS resize/open-latest observation did not settle as expected; cause unconfirmed, no production fix claimed. New resize-navigation regression passed; later native wide confirmation and cold restart passed",
+    "One tablet close-animation observation was early; settled read verified without replaying input",
+    "Final invariant script initially assumed initial version head existed; rejected before cleanup, corrected to compare original proof source digest"
+  ],
+  "cleanup": {
+    "tablet": {
+      "ownSimulatorDeleted": true,
+      "physicalDevicesUntouched": true
+    },
+    "desktopOwnedProcessTerminated": true,
+    "isolatedDesktopContainerAndArtifacts": "retained locally as evidence"
+  },
+  "experienceAssessment": "Document stable-frame/report ordering; no new skill needed"
+}

@@ -4,24 +4,8 @@
 优先级及依赖见 [roadmap](../docs/roadmap.md)。原有待讨论、待环境和延期条件继续有效，
 新增规划不等同于自动启动实现。完成记录见[历史归档](reader-feature-backlog-archive-20261209.md)。
 
-已完成的 PERF-01／02、ANN-01、ANN-02、ANN-03 和 ANN-04 分别归档于[性能验收](../docs/validation/reader-performance-final-v8-20261210.json)
-、[批注安全验收](../docs/validation/annotation-resolution-20261210.json)、[版本保留验收](../docs/validation/publication-versions-20261210.json)、[差异与批量迁移验收](../docs/validation/annotation-differences-20261210.json)和[CFI 互通验收](../docs/validation/epub-cfi-20261211.json)，下列仅保留未完成任务。
-
-## P2：内容更新与数据安全
-
-### 书籍版本管理与批注安全迁移
-
-ANN-01 的[统一解析与可空证明](../docs/annotation-resolution.md)已完成。ANN-02 的[版本保护与手动安全迁移](../docs/publication-versions.md)、ANN-03 的[差异映射与批量迁移](../docs/validation/annotation-differences-20261210.json)及 ANN-04 的[CFI 文本互通](../docs/epub-cfi.md)已完成；ANN-05 继续覆盖各阶段剩余验收。目标是内容更新后，
-未受修改影响的批注继续可用，修改和歧义不会静默误挂；现有同版本定位和转换兼容
-校验不等同于跨书籍版本迁移。
-
-- [ ] **ANN-05：迁移验收与数据恢复（验收中）**。新增[连接竞争、故障回滚及新进程 CFI 恢复验收](../docs/annotation-migration-recovery.md)，原生与人工剩余范围继续保留。先用受控正文做匹配、消歧及范围转换单测，
-  再验证真实存储的事务、并发、取消、失败及撤销；重启、备份和恢复后，新旧版本、
-  确认状态和迁移关系保持。覆盖新增前言、段内增删、选文修改／删除、章节改名／
-  重排、重复句、空白语义差异、跨章批注，以及字体／窗口／模式变化与缓存重建。
-  用数百条批注样本记录恢复、待确认、无法定位及误挂数量、时间和内存；受控样本
-  要求无误挂，不因整章修订让未修改范围成批失效，不预先承诺真实书籍恢复比例。
-  手机、平板和桌面补预览、对照、确认／撤销、失效提示、原文跳转及旧版查看。
+已完成的 PERF-01／02、ANN-01、ANN-02、ANN-03、ANN-04 和 ANN-05 分别归档于[性能验收](../docs/validation/reader-performance-final-v8-20261210.json)
+、[批注安全验收](../docs/validation/annotation-resolution-20261210.json)、[版本保留验收](../docs/validation/publication-versions-20261210.json)、[差异与批量迁移验收](../docs/validation/annotation-differences-20261210.json)、[CFI 互通验收](../docs/validation/epub-cfi-20261211.json)和[迁移恢复验收](../docs/annotation-migration-recovery.md)，下列仅保留未完成任务。
 
 ## P3：服务、书源及格式扩展
 

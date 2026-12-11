@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
@@ -65,6 +67,51 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('撤销后缩放仍能从差异页打开最新版本阅读器', (tester) async {
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final fixture = AnnotationDifferenceFixture();
+    await tester.runAsync(() async {
+      await fixture.init();
+      await fixture.seed();
+    });
+    addTearDown(fixture.close);
+    final observer = _PagePushObserver();
+    await _show(tester, fixture, navigatorObservers: [observer]);
+    final undo = find.byKey(const Key('annotation-differences-undo'));
+    await _settle(tester, () => undo.evaluate().isNotEmpty);
+    await tester.runAsync(() => tester.tap(undo));
+    await _settle(
+      tester,
+      () => find.textContaining('This batch was undone.').evaluate().isNotEmpty,
+    );
+    tester.view.physicalSize = const Size(1280, 800);
+    await tester.pumpAndSettle();
+    final entry = find.text('Open latest version to select a new position');
+    await tester.runAsync(() async {
+      await tester.tap(entry);
+      final deadline = DateTime.now().add(const Duration(seconds: 5));
+      while (observer.pushed.length < 2) {
+        if (DateTime.now().isAfter(deadline)) {
+          fail('Latest-reader route was not pushed after resize');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
+    final route = observer.pushed.last as MaterialPageRoute<void>;
+    final page = route.builder(
+      tester.element(find.byType(AnnotationDifferencesPage)),
+    );
+    expect(page, isA<ReaderWorkspacePage>());
+    expect((page as ReaderWorkspacePage).publication.id, 'book');
+    expect(page.publication.assets, isNotEmpty);
+    // 这里只验收跨页接线；正文、平台插件与持久化有各自的真实契约覆盖。
+    await tester.pumpWidget(const SizedBox());
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('变更引文保留新旧对照并提供正文手动选择入口', (tester) async {
     final fixture = AnnotationDifferenceFixture();
@@ -177,6 +224,7 @@ Future<void> _show(
   WidgetTester tester,
   AnnotationDifferenceFixture fixture, {
   AnnotationDifferenceMigration? migration,
+  List<NavigatorObserver> navigatorObservers = const [],
 }) async {
   final publication = await tester.runAsync(
     () => fixture.books.findById('book'),
@@ -199,6 +247,7 @@ Future<void> _show(
           ),
         ],
         child: MaterialApp(
+          navigatorObservers: navigatorObservers,
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -226,4 +275,12 @@ Future<void> _settle(WidgetTester tester, bool Function() ready) async {
     await tester.pump();
   }
   await tester.pumpAndSettle();
+}
+
+class _PagePushObserver extends NavigatorObserver {
+  final pushed = <Route<dynamic>>[];
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    pushed.add(route);
+  }
 }

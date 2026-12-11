@@ -1,8 +1,8 @@
 {
   "date": "2026-12-11",
   "task": "ANN-05",
-  "completed": false,
-  "status": "host_verified_native_pending",
+  "completed": true,
+  "status": "completed_with_recorded_platform_qualifications",
   "productionCommit": "65a930e",
   "productionCodeChanged": false,
   "schemaChanged": false,
@@ -15,6 +15,17 @@
       "count": 5812,
       "log": "/private/tmp/fbooks-ann05-full-tests-final-20261211.log",
       "sha256": "1d91b4dd95318db4f377ef66f0276b9f03786d764acad0d3b0c933d18bb36b8c"
+    },
+    "latestFullSuite": {
+      "passed": true,
+      "count": 5813,
+      "log": "/private/tmp/fbooks-ann05-20261211/final-full-tests.log",
+      "sha256": "baf243807487264d9a159aa088caee8a859bd0d20bc5a936108771ac6f637376"
+    },
+    "latestAnalysis": {
+      "passed": true,
+      "log": "/private/tmp/fbooks-ann05-20261211/final-analysis-v2.log",
+      "sha256": "186d6fecaa25a25925f9289d008758b80f8b5b5b82542c26e3bd430d3bb4007b"
     }
   },
   "contracts": [
@@ -48,10 +59,7 @@
     "SQLite constraint injection proves atomic rollback, not disk-full or power-loss behavior",
     "Fresh subprocess reading is distinct from native product force-close/restart"
   ],
-  "remaining": [
-    "ANN-05 tablet/desktop manual review, confirm/undo, original jump and old-version reading",
-    "Native product restart flow"
-  ],
+  "remaining": [],
   "logs": [
     {
       "path": "/private/tmp/fbooks-ann05-recovery-20261211.log",
@@ -88,7 +96,7 @@
     "test/support/annotation_cfi_recovery_contract.dart": "304afecbfb74fefa38275ca532d88c54469f1a9d74335e59bd1e71887e3125e8",
     "test/support/annotation_migration_restart_probe.dart": "09c96e2017b98d1b56d5ed93765ab1a6429e9457d291f92bfc1ac4a6c86d5831"
   },
-  "experienceAssessment": "Recovery contracts and verification entry points are documented; no new skill or global rule is needed.",
+  "experienceAssessment": "Native evidence and platform limitations documented; stable frame/report ordering added to lessons; no new skill needed",
   "batchMetrics": {
     "path": "/var/folders/j5/tjsg54y91hbbp2bnh5bcvt880000gn/T/fbooks-annotation-batch-metrics-Nrftb6/metrics.json",
     "sha256": "afafc8085249a041b9b9ea190b69a38a53a0f81e1a3f72cd87ccd5374fcb0165",
@@ -116,5 +124,6 @@
     "evidence": "epub-cfi-20261211.json",
     "status": "two physical devices confirmed new PID, same second-chapter canonical locator and reverified original annotation CFI after termination/relaunch",
     "qualification": "Does not replace complete cross-version migration/backup native restart matrix"
-  }
+  },
+  "nativeAcceptance": "annotation-migration-native-20261211.json"
 }

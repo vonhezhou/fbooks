@@ -8,7 +8,7 @@
 | 优先级 | 阶段目标 | 关键依赖 | 执行入口 |
 | --- | --- | --- | --- |
 | 已完成 P1 | 收敛真实开书、持续阅读与重开体验 | 本轮约定范围完成，保留全部历史失败及边界 | [性能归档](validation/reader-performance-final-v8-20261210.json) |
-| P2 | 内容更新后批注可靠可用，原始证据可恢复 | 先安全状态与版本保护，再迁移和位置互通 | [版本与批注任务](../tasks/reader-feature-backlog.md#书籍版本管理与批注安全迁移) |
+| 已完成 P2 | 内容更新后批注可靠可用，原始证据可恢复 | 先安全状态与版本保护，再迁移和位置互通 | [迁移恢复验收](annotation-migration-recovery.md) |
 | P3 | 扩大可用服务、书源与输入范围 | 先可读闭环，再扩展协议及同步；保留选型条件 | [来源与格式任务](../tasks/reader-feature-backlog.md#p3服务书源及格式扩展) |
 | P4 | 补环境相关能力及长期扩展 | 环境、样本或方案明确后再启动，竖排仍排最后 | [延期任务](../tasks/reader-feature-backlog.md#p4待环境与长期延期) |
 
@@ -25,8 +25,8 @@ PERF-02 已按约定范围完成[最终验收](validation/reader-performance-fin
 
 ### 书籍版本管理与批注安全迁移
 
-ANN-01 的[锚点证明与三态解析](annotation-resolution.md)及 schema 15 已完成，[验收](validation/annotation-resolution-20261210.json)覆盖两端真机与持久化回归。ANN-02 的[版本保留与迁移模型](publication-versions.md)已完成，[验收](validation/publication-versions-20261210.json)覆盖双端关键闭环及 5723 项全量测试；ANN-03 的自动差异映射与批量迁移也已完成，主机与双端关键闭环通过，见[验收记录](validation/annotation-differences-20261210.json)。ANN-04 的[EPUB CFI 文本互通](epub-cfi.md)也已完成双端原生预览、确认跳章及冷恢复验收，保留旧 locator、版本身份与严格引文校验；ANN-05 继续覆盖剩余恢复和跨设备界面验收。这是未来内容变更与位置同步的
-基础，具体方案与验收见[版本与批注任务](../tasks/reader-feature-backlog.md#书籍版本管理与批注安全迁移)。
+ANN-01 的[锚点证明与三态解析](annotation-resolution.md)及 schema 15 已完成，[验收](validation/annotation-resolution-20261210.json)覆盖两端真机与持久化回归。ANN-02 的[版本保留与迁移模型](publication-versions.md)已完成，[验收](validation/publication-versions-20261210.json)覆盖双端关键闭环及 5723 项全量测试；ANN-03 的自动差异映射与批量迁移也已完成，主机与双端关键闭环通过，见[验收记录](validation/annotation-differences-20261210.json)。ANN-04 的[EPUB CFI 文本互通](epub-cfi.md)也已完成双端原生预览、确认跳章及冷恢复验收，保留旧 locator、版本身份与严格引文校验；ANN-05 已补齐存储竞争、事务回滚、备份／新进程恢复及平板模拟器／桌面原生关键流程，平台限制和历史观察见[恢复验收](annotation-migration-recovery.md)。这是未来内容变更与位置同步的
+基础，具体方案与验收见[迁移恢复验收](annotation-migration-recovery.md)。
 
 ### Kavita 服务器接入
 
