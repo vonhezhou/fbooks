@@ -2499,4 +2499,75 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get annotationUndoMigration => '撤销此迁移';
+
+  @override
+  String get annDifferencesTitle => '检查并迁移批注';
+
+  @override
+  String get annDifferencesExplanation =>
+      '唯一且未修改的选文会自动恢复；修改或歧义内容需由你确认。原批注和引文始终保留。';
+
+  @override
+  String annDifferencesProgress(int completed, int total) {
+    return '正在检查批注：$completed / $total';
+  }
+
+  @override
+  String get annDifferencesSaving => '正在保存已验证的位置…';
+
+  @override
+  String annDifferencesSummary(
+    int restored,
+    int valid,
+    int pending,
+    int missing,
+  ) {
+    return '已恢复：$restored · 已有效：$valid · 待确认：$pending · 无法定位：$missing';
+  }
+
+  @override
+  String get annDifferencesCancelled => '已取消检查，未保存迁移。';
+
+  @override
+  String get annDifferencesRestored => '已自动恢复';
+
+  @override
+  String get annDifferencesUndo => '撤销本批自动迁移';
+
+  @override
+  String get annDifferencesUndone => '已撤销本批迁移，原批注和迁移历史仍保留。';
+
+  @override
+  String get annDifferencesOpenReader => '打开最新版，选择新的批注位置';
+
+  @override
+  String get annDifferencesManualHelp =>
+      '在正文中选择新位置，点“高亮”或“添加笔记”，再选择原批注，核对新旧引文后确认。';
+
+  @override
+  String get annDifferencesCurrentContext => '当前版本对照内容';
+
+  @override
+  String get annDifferencesSourceQuote => '来源版本中的引文';
+
+  @override
+  String get annDifferencesTruncated => '此处仅展示部分内容，可打开最新版查看全文。';
+
+  @override
+  String get annDifferencesChapterAmbiguous => '无法唯一确定对应的章节或页面。';
+
+  @override
+  String get annDifferencesChanged => '选文已修改、删除，或存在多个可能的位置。';
+
+  @override
+  String get annDifferencesBudget => '此段内容需要人工检查后确认位置。';
+
+  @override
+  String get annDifferencesOrder => '选文跨章节或页面的顺序已改变，请重新选择范围确认。';
+
+  @override
+  String get annDifferencesNone => '没有需要迁移的批注。';
+
+  @override
+  String get annDifferencesPreviousDecision => '此版本已有确认或撤销记录。请明确选择新位置后再确认更改。';
 }

@@ -396,9 +396,38 @@ class DriftPublicationVersionRepository
       ];
 
   @override
-  Future<void> confirm(
-    AnnotationMigrationPreview preview,
-  ) => database.transaction(() async {
+  Future<void> confirm(AnnotationMigrationPreview preview) =>
+      database.transaction(() => _confirm(preview));
+
+  @override
+  Future<void> confirmBatch(
+    List<AnnotationMigrationPreview> previews,
+    PublicationVersionOperation operation, {
+    void Function()? checkCancelled,
+  }) => database.transaction(() async {
+    final entries = List<AnnotationMigrationPreview>.of(previews);
+    if (entries.isEmpty ||
+        operation.kind != 'annotation-difference' ||
+        operation.state != 'committed' ||
+        entries.any(
+          (p) => p.binding.publicationId != operation.publicationId,
+        ) ||
+        entries.map((p) => p.binding.annotationId).toSet().length !=
+            entries.length ||
+        entries.map((p) => p.generation).toSet().length > 1 ||
+        entries.map((p) => p.binding.versionId).toSet().length > 1) {
+      throw const FormatException('Invalid annotation migration batch');
+    }
+    for (final preview in entries) {
+      checkCancelled?.call();
+      await _confirm(preview);
+    }
+    checkCancelled?.call();
+    await recordOperation(operation);
+    checkCancelled?.call();
+  });
+
+  Future<void> _confirm(AnnotationMigrationPreview preview) async {
     final b = preview.binding;
     final current = await _check(b.publicationId, preview.generation);
     if (current?.versionId != b.versionId ||
@@ -448,30 +477,54 @@ class DriftPublicationVersionRepository
             createdAt: b.createdAt,
           ),
         );
-  });
+  }
 
   @override
   Future<void> revoke(String bindingId, {required int expectedGeneration}) =>
-      database.transaction(() async {
-        final row = await (database.select(
-          database.storedAnnotationVersionBindings,
-        )..where((b) => b.id.equals(bindingId))).getSingle();
-        final current = await _check(row.publicationId, expectedGeneration);
-        if (current?.versionId != row.versionId) {
-          throw const PublicationVersionConflict();
-        }
-        if (!activeAnnotationBindings(await bindings(row.publicationId))
-            .any((b) => b.id == bindingId)) {
-          throw const PublicationVersionConflict();
-        }
-        await (database.update(
-          database.storedAnnotationVersionBindings,
-        )..where((b) => b.id.equals(bindingId) & b.revokedAt.isNull())).write(
-          StoredAnnotationVersionBindingsCompanion(
-            revokedAt: Value(DateTime.now()),
-          ),
-        );
-      });
+      database.transaction(() => _revoke(bindingId, expectedGeneration));
+
+  @override
+  Future<void> revokeBatch(
+    List<String> bindingIds, {
+    required int expectedGeneration,
+  }) => database.transaction(() async {
+    final ids = List<String>.of(bindingIds);
+    if (ids.isEmpty || ids.toSet().length != ids.length) {
+      throw const FormatException('Invalid migration undo batch');
+    }
+    final rows = await (database.select(database.storedAnnotationVersionBindings)
+          ..where((b) => b.id.isIn(ids)))
+        .get();
+    if (rows.length != ids.length ||
+        rows.map((r) => r.publicationId).toSet().length != 1 ||
+        rows.map((r) => r.versionId).toSet().length != 1) {
+      throw const PublicationVersionConflict();
+    }
+    for (final id in ids) {
+      await _revoke(id, expectedGeneration);
+    }
+  });
+
+  Future<void> _revoke(String bindingId, int expectedGeneration) async {
+    final row = await (database.select(
+      database.storedAnnotationVersionBindings,
+    )..where((b) => b.id.equals(bindingId))).getSingle();
+    final current = await _check(row.publicationId, expectedGeneration);
+    if (current?.versionId != row.versionId) {
+      throw const PublicationVersionConflict();
+    }
+    if (!activeAnnotationBindings(await bindings(row.publicationId))
+        .any((b) => b.id == bindingId)) {
+      throw const PublicationVersionConflict();
+    }
+    await (database.update(
+      database.storedAnnotationVersionBindings,
+    )..where((b) => b.id.equals(bindingId) & b.revokedAt.isNull())).write(
+      StoredAnnotationVersionBindingsCompanion(
+        revokedAt: Value(DateTime.now()),
+      ),
+    );
+  }
 }
 
 List<AnnotationVersionBinding> activeAnnotationBindings(

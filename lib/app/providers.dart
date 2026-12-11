@@ -1,4 +1,7 @@
 import 'package:fbooks/application/library/publication_versions.dart';
+import 'package:fbooks/application/library/annotation_difference_migration.dart';
+import 'package:fbooks/application/reader/annotation_difference_source.dart';
+import 'package:fbooks/data/reader/local_annotation_difference_source.dart';
 import 'package:fbooks/data/persistence/drift_publication_version_repository.dart';
 import 'package:fbooks/data/storage/publication_version_files.dart';
 import 'package:fbooks/data/reader/publication_version_structure.dart';
@@ -639,6 +642,26 @@ final publicationVersionsProvider = Provider<PublicationVersions>(
     discardDuplicateManagedFile: ref.watch(managedAssetStoreProvider).delete,
   ),
 );
+
+final annotationDifferenceSourceFactoryProvider =
+    Provider<AnnotationDifferenceSourceFactory>(
+      (ref) => LocalAnnotationDifferenceSources(
+        ref.watch(flowReadingSessionFactoryProvider),
+      ).open,
+    );
+
+final annotationDifferenceMigrationProvider =
+    Provider<AnnotationDifferenceMigration>(
+      (ref) => AnnotationDifferenceMigration(
+        versions: ref.watch(publicationVersionRepositoryProvider),
+        publications: ref.watch(publicationRepositoryProvider),
+        annotations: ref.watch(readingAnnotationRepositoryProvider),
+        files: ref.watch(publicationVersionsProvider).files,
+        openSource: ref.watch(annotationDifferenceSourceFactoryProvider),
+        codec: ref.watch(annotationAnchorProofCodecProvider),
+        bindingLookup: ref.watch(annotationVersionBindingLookupProvider),
+      ),
+    );
 
 final comicReadingPreferencesRepositoryProvider =
     Provider<ComicReadingPreferencesRepository>(

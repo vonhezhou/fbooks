@@ -4,9 +4,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/native.dart';
+import 'package:drift/drift.dart' show BooleanExpressionOperators;
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/annotation_difference_migration.dart';
 import 'package:fbooks/application/library/publication_versions.dart';
 import 'package:fbooks/application/reader/annotation_resolver.dart';
 import 'package:fbooks/application/reader/flow_annotation_evidence_reader.dart';
@@ -18,6 +20,7 @@ import 'package:fbooks/data/persistence/drift_reading_annotation_repository.dart
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/data/reader/local_flow_reading_session.dart';
+import 'package:fbooks/data/reader/local_annotation_difference_source.dart';
 import 'package:fbooks/data/reader/pdf_annotation_evidence_reader.dart';
 import 'package:fbooks/data/reader/pdf_annotation_ranges.dart';
 import 'package:fbooks/data/reader/pdf_reading_source.dart';
@@ -74,7 +77,10 @@ Publication _publication(
   ],
 );
 
-Future<Map<String, Object?>> _pdfContract(Directory root) async {
+Future<Map<String, Object?>> _pdfContract(
+  Directory root, {
+  bool differences = false,
+}) async {
   final directory = await root.createTemp('pdf-versions-$pid-');
   final source = await File('${directory.path}/old.pdf')
       .writeAsBytes(annotationSafetyPdf('a part is selected'));
@@ -141,6 +147,33 @@ Future<Map<String, Object?>> _pdfContract(Directory root) async {
         updatedAt: DateTime.now(),
       );
       await annotations.save(annotation);
+      if (differences) {
+        final stableStart = text.fullText.indexOf('is selected');
+        final stableLocator = pdfSelectionLocator([
+          PdfPageTextRange(
+            pageText: text,
+            start: stableStart,
+            end: stableStart + 11,
+          ),
+        ]);
+        final stable = (await resolver.capture(
+          publicationId: 'pdf-version',
+          locator: stableLocator,
+        ))!;
+        await annotations.save(
+          ReadingAnnotation(
+            id: 'pdf-unchanged',
+            publicationId: 'pdf-version',
+            locator: stableLocator,
+            quote: stable.quote,
+            anchorProof: stable.anchorProof,
+            color: AnnotationColor.green,
+            note: 'Preserve unchanged PDF selection',
+            createdAt: DateTime.now(),
+            updatedAt: DateTime.now(),
+          ),
+        );
+      }
     } finally {
       await document.dispose();
       await first.close();
@@ -158,6 +191,48 @@ Future<Map<String, Object?>> _pdfContract(Directory root) async {
       ),
     );
     final current = (await repository.head('pdf-version'))!;
+    if (differences) {
+      final migration = AnnotationDifferenceMigration(
+        versions: repository,
+        publications: books,
+        annotations: annotations,
+        files: files,
+        openSource: LocalAnnotationDifferenceSources(
+          LocalFlowReadingSessionFactory(),
+        ).open,
+        codec: _codec,
+      );
+      final plan = await migration.prepare(
+        publicationId: 'pdf-version',
+        sourceVersionId: old.versionId,
+      );
+      _check(
+        plan.automatic.length == 1 &&
+            plan.entries
+                    .where(
+                      (e) =>
+                          e.state ==
+                          AnnotationDifferenceState.needsConfirmation,
+                    )
+                    .length ==
+                1,
+        'PDF difference classification did not preserve changed and unchanged selections',
+      );
+      _check(
+        plan.automatic.single.binding.quote == 'is selected',
+        'PDF automatic target quote changed',
+      );
+      await migration.applyUnchanged(plan);
+      _check(
+        (await repository.bindings('pdf-version')).length == 1,
+        'PDF automatic binding was not committed',
+      );
+      await migration.undoUnchanged(plan);
+      _check(
+        (await repository.bindings('pdf-version')).single.revokedAt != null,
+        'PDF batch undo lost history',
+      );
+    }
     var rejected = false;
     try {
       await versions.add(
@@ -259,6 +334,7 @@ Future<Map<String, Object?>> _pdfContract(Directory root) async {
       'retainedOriginalVerified': true,
       'explicitCleanup': true,
       'sourceSha256': target.sha256,
+      if (differences) 'automaticDifferenceAndBatchUndo': true,
     };
   } finally {
     await db.close();
@@ -284,12 +360,14 @@ List<Element> _elements(Element element) {
   return result;
 }
 
-Future<void> main() async {
+Future<void> main() => runPublicationVersionsProbe();
+
+Future<void> runPublicationVersionsProbe({bool differences = false}) async {
   WidgetsFlutterBinding.ensureInitialized();
   final root = await Directory(
     await isolatedNativeEpubProbePath(
       (await getApplicationSupportDirectory()).path,
-      'ann02-native-20261210',
+      differences ? 'ann03-native-20261210' : 'ann02-native-20261210',
     ),
   ).create(recursive: true);
   final errors = <String>[];
@@ -297,11 +375,23 @@ Future<void> main() async {
     errors.add(details.exceptionAsString());
     FlutterError.presentError(details);
   };
-  final pdf = await _pdfContract(root);
+  final pdf = await _pdfContract(root, differences: differences);
   final old = File('${root.path}/original.txt');
   final updated = File('${root.path}/updated.txt');
-  if (!await old.exists()) await old.writeAsString(_original);
-  if (!await updated.exists()) await updated.writeAsString(_updated);
+  if (!await old.exists()) {
+    await old.writeAsString(
+      differences
+          ? _original.replaceFirst('. The original', '.\nThe original')
+          : _original,
+    );
+  }
+  if (!await updated.exists()) {
+    await updated.writeAsString(
+      differences
+          ? _updated.replaceFirst('. The original', '.\nThe original')
+          : _updated,
+    );
+  }
   final db = LocalDatabase.forTesting(
     NativeDatabase(File('${root.path}/library.sqlite')),
   );
@@ -340,6 +430,42 @@ Future<void> main() async {
           updatedAt: now,
         ),
       );
+      if (differences) {
+        const stableQuote = 'The original quote and note must survive.';
+        final stableStart = index.text.indexOf(
+          FlowTextIndex.normalize(stableQuote),
+        );
+        final stableLocator = TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 0,
+          chapterId: 'text:body',
+          textRange: index.range(
+            stableStart,
+            stableStart + FlowTextIndex.normalize(stableQuote).length,
+          ),
+        );
+        final stableProof = (await AnnotationResolver(
+          reader: FlowAnnotationEvidenceReader(session),
+          codec: _codec,
+        ).capture(publicationId: _id, locator: stableLocator))!;
+        _check(
+          stableProof.quote == stableQuote,
+          'Unchanged fixture quote was not captured',
+        );
+        await annotations.save(
+          ReadingAnnotation(
+            id: 'unchanged-note',
+            publicationId: _id,
+            locator: stableLocator,
+            quote: stableProof.quote,
+            anchorProof: stableProof.anchorProof,
+            color: AnnotationColor.green,
+            note: 'Automatically restore only verified unchanged text',
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+      }
     } finally {
       await session.close();
     }
@@ -462,6 +588,21 @@ Future<void> main() async {
           .first
           .devicePixelRatio,
       'errors': errors,
+      if (differences)
+        'differenceOperations': [
+          for (final operation
+              in await (db.select(db.storedPublicationVersionOperations)..where(
+                    (o) =>
+                        o.publicationId.equals(_id) &
+                        o.kind.equals('annotation-difference'),
+                  ))
+                  .get())
+            {
+              'id': operation.id,
+              'state': operation.state,
+              'payload': jsonDecode(operation.payloadJson),
+            },
+        ],
     };
   }
 
@@ -485,7 +626,9 @@ Future<void> main() async {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => Scaffold(
-            appBar: AppBar(title: const Text('ANN-02 fixture')),
+            appBar: AppBar(
+              title: Text(differences ? 'ANN-03 fixture' : 'ANN-02 fixture'),
+            ),
             body: Column(
               children: [
                 TextButton(

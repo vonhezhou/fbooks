@@ -1066,5 +1066,27 @@
         "type": "String"
       }
     }
-  }
+  },
+  "annDifferencesTitle": "检查并迁移批注",
+  "annDifferencesExplanation": "唯一且未修改的选文会自动恢复；修改或歧义内容需由你确认。原批注和引文始终保留。",
+  "annDifferencesProgress": "正在检查批注：{completed} / {total}",
+  "annDifferencesSaving": "正在保存已验证的位置…",
+  "annDifferencesSummary": "已恢复：{restored} · 已有效：{valid} · 待确认：{pending} · 无法定位：{missing}",
+  "annDifferencesCancelled": "已取消检查，未保存迁移。",
+  "annDifferencesRestored": "已自动恢复",
+  "annDifferencesUndo": "撤销本批自动迁移",
+  "annDifferencesUndone": "已撤销本批迁移，原批注和迁移历史仍保留。",
+  "annDifferencesOpenReader": "打开最新版，选择新的批注位置",
+  "annDifferencesManualHelp": "在正文中选择新位置，点“高亮”或“添加笔记”，再选择原批注，核对新旧引文后确认。",
+  "annDifferencesCurrentContext": "当前版本对照内容",
+  "annDifferencesSourceQuote": "来源版本中的引文",
+  "annDifferencesTruncated": "此处仅展示部分内容，可打开最新版查看全文。",
+  "annDifferencesChapterAmbiguous": "无法唯一确定对应的章节或页面。",
+  "annDifferencesChanged": "选文已修改、删除，或存在多个可能的位置。",
+  "annDifferencesBudget": "此段内容需要人工检查后确认位置。",
+  "annDifferencesOrder": "选文跨章节或页面的顺序已改变，请重新选择范围确认。",
+  "annDifferencesNone": "没有需要迁移的批注。",
+  "@annDifferencesProgress": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}},
+  "@annDifferencesSummary": {"placeholders": {"restored": {"type": "int"}, "valid": {"type": "int"}, "pending": {"type": "int"}, "missing": {"type": "int"}}},
+  "annDifferencesPreviousDecision": "此版本已有确认或撤销记录。请明确选择新位置后再确认更改。"
 }

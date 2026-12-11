@@ -1,4 +1,5 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/features/library/presentation/annotation_differences_page.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_version.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
@@ -294,6 +295,25 @@ class _PublicationVersionsPageState
                                 spacing: 12,
                                 runSpacing: 8,
                                 children: [
+                                  TextButton(
+                                    key: ValueKey(
+                                      'publication-migrate-${version.id}',
+                                    ),
+                                    onPressed: _busy
+                                        ? null
+                                        : () => Navigator.push<void>(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) =>
+                                                  AnnotationDifferencesPage(
+                                                    publication:
+                                                        widget.publication,
+                                                    sourceVersion: version,
+                                                  ),
+                                            ),
+                                          ),
+                                    child: Text(l10n.annDifferencesTitle),
+                                  ),
                                   TextButton(
                                     onPressed: _busy
                                         ? null

@@ -4759,6 +4759,131 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo this migration'**
   String get annotationUndoMigration;
+
+  /// No description provided for @annDifferencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and migrate annotations'**
+  String get annDifferencesTitle;
+
+  /// No description provided for @annDifferencesExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique, unchanged selections are restored automatically. Changed or ambiguous selections need your review. Original annotations and quotes are retained.'**
+  String get annDifferencesExplanation;
+
+  /// No description provided for @annDifferencesProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking annotations: {completed} / {total}'**
+  String annDifferencesProgress(int completed, int total);
+
+  /// No description provided for @annDifferencesSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving verified positions…'**
+  String get annDifferencesSaving;
+
+  /// No description provided for @annDifferencesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored: {restored} · Already valid: {valid} · Needs review: {pending} · Unable to locate: {missing}'**
+  String annDifferencesSummary(
+    int restored,
+    int valid,
+    int pending,
+    int missing,
+  );
+
+  /// No description provided for @annDifferencesCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis cancelled. No migration was saved.'**
+  String get annDifferencesCancelled;
+
+  /// No description provided for @annDifferencesRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically restored'**
+  String get annDifferencesRestored;
+
+  /// No description provided for @annDifferencesUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo this batch of automatic migrations'**
+  String get annDifferencesUndo;
+
+  /// No description provided for @annDifferencesUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'This batch was undone. Original annotations and migration history are retained.'**
+  String get annDifferencesUndone;
+
+  /// No description provided for @annDifferencesOpenReader.
+  ///
+  /// In en, this message translates to:
+  /// **'Open latest version to select a new position'**
+  String get annDifferencesOpenReader;
+
+  /// No description provided for @annDifferencesManualHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the new text in the reader, choose Highlight or Add note, then choose the original annotation and confirm the comparison.'**
+  String get annDifferencesManualHelp;
+
+  /// No description provided for @annDifferencesCurrentContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Current text for comparison'**
+  String get annDifferencesCurrentContext;
+
+  /// No description provided for @annDifferencesSourceQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote in the source version'**
+  String get annDifferencesSourceQuote;
+
+  /// No description provided for @annDifferencesTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Excerpt shown. Open the latest version to review the full text.'**
+  String get annDifferencesTruncated;
+
+  /// No description provided for @annDifferencesChapterAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'The corresponding chapter or page could not be determined uniquely.'**
+  String get annDifferencesChapterAmbiguous;
+
+  /// No description provided for @annDifferencesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The selection changed, was removed, or has more than one possible position.'**
+  String get annDifferencesChanged;
+
+  /// No description provided for @annDifferencesBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'This section needs manual review before its position can be confirmed.'**
+  String get annDifferencesBudget;
+
+  /// No description provided for @annDifferencesOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'The order of this selection changed across chapters or pages. Select a new range to confirm it.'**
+  String get annDifferencesOrder;
+
+  /// No description provided for @annDifferencesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no annotations to migrate.'**
+  String get annDifferencesNone;
+
+  /// No description provided for @annDifferencesPreviousDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'A previous migration or undo is retained for this version. Select a new position to confirm another change.'**
+  String get annDifferencesPreviousDecision;
 }
 
 class _AppLocalizationsDelegate

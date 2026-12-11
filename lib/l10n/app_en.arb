@@ -1095,5 +1095,27 @@
         "type": "String"
       }
     }
-  }
+  },
+  "annDifferencesTitle": "Review and migrate annotations",
+  "annDifferencesExplanation": "Unique, unchanged selections are restored automatically. Changed or ambiguous selections need your review. Original annotations and quotes are retained.",
+  "annDifferencesProgress": "Checking annotations: {completed} / {total}",
+  "annDifferencesSaving": "Saving verified positions…",
+  "annDifferencesSummary": "Restored: {restored} · Already valid: {valid} · Needs review: {pending} · Unable to locate: {missing}",
+  "annDifferencesCancelled": "Analysis cancelled. No migration was saved.",
+  "annDifferencesRestored": "Automatically restored",
+  "annDifferencesUndo": "Undo this batch of automatic migrations",
+  "annDifferencesUndone": "This batch was undone. Original annotations and migration history are retained.",
+  "annDifferencesOpenReader": "Open latest version to select a new position",
+  "annDifferencesManualHelp": "Select the new text in the reader, choose Highlight or Add note, then choose the original annotation and confirm the comparison.",
+  "annDifferencesCurrentContext": "Current text for comparison",
+  "annDifferencesSourceQuote": "Quote in the source version",
+  "annDifferencesTruncated": "Excerpt shown. Open the latest version to review the full text.",
+  "annDifferencesChapterAmbiguous": "The corresponding chapter or page could not be determined uniquely.",
+  "annDifferencesChanged": "The selection changed, was removed, or has more than one possible position.",
+  "annDifferencesBudget": "This section needs manual review before its position can be confirmed.",
+  "annDifferencesOrder": "The order of this selection changed across chapters or pages. Select a new range to confirm it.",
+  "annDifferencesNone": "There are no annotations to migrate.",
+  "@annDifferencesProgress": {"placeholders": {"completed": {"type": "int"}, "total": {"type": "int"}}},
+  "@annDifferencesSummary": {"placeholders": {"restored": {"type": "int"}, "valid": {"type": "int"}, "pending": {"type": "int"}, "missing": {"type": "int"}}},
+  "annDifferencesPreviousDecision": "A previous migration or undo is retained for this version. Select a new position to confirm another change."
 }

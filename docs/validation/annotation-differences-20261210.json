@@ -1,0 +1,1885 @@
+{
+  "date": "2026-12-10",
+  "task": "ANN-03",
+  "status": "passed_within_declared_scope",
+  "completed": true,
+  "authorization": "User approved unique unchanged ranges automatically restoring, ambiguous/changed selections requiring confirmation, and related doc writeback",
+  "previousCommit": "e106da4",
+  "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+  "schema": 16,
+  "schemaChanged": false,
+  "productionInputs": {
+    "inputs": {
+      "assets/images/default_audiobook_cover.jpg": "68809f4d6c3005ac5adfbbff002b47bc1e5561f5ed23ae0e75a28d06874a3a36",
+      "assets/images/default_audiobook_cover_ink.jpg": "b97b70d86442794df65f9c9eb0d8b192f975aca437458fe97369cda9e05f2aa1",
+      "assets/images/default_book_cover.png": "cf05006d0c71abc0360fff304d8050412ab4c8666116118f81aa7770241a25ca",
+      "assets/images/default_book_cover_color.jpg": "a1bd59c3991529979db1d9fded10f3cd122ccea58883b29bebb1a43ca5433dc2",
+      "launcher_icon/fbooks_icon.png": "78b38fa8d0342382e969bd160fcb14b229cf8712ffeef7bdb82bc0e91c309250",
+      "lib/app/application_scope.dart": "f8eb761c25c13411f943d3c6cbb72b619c80072eac904a0c3fdef7ec1921304d",
+      "lib/app/fbooks_app.dart": "bfd49cabbf54edd56d4fc63f39e01af1fbf0617ca02a057f380ec94a71742b0f",
+      "lib/app/logging/app_logging.dart": "8c32d71f3c2fd2e310178eb9193cfa487bf5d716d1fe92c6aefa4f828dea682d",
+      "lib/app/logging/app_provider_observer.dart": "b0709ab8e92a0e5adc199e40747f5c952892ad497d326e777f0b7337ada02f0d",
+      "lib/app/page_layout.dart": "b31da04000551b539765f0794ff306b779ff94f7a145edf8d4988594917d41e4",
+      "lib/app/providers.dart": "7ad3e15661857f19d43772b437e83887094371a6fa11b2c4255063a08af2d5a7",
+      "lib/app/theme.dart": "5ef5a753847ecbc117197d311f8e646ad3abc5748b5a8b4dae1aab222f789d7a",
+      "lib/app/window/window_caption.dart": "10d0ef1d8a598e37b8af1fa335d7e08cfa9d5a553aca49f35b4cb469762fa7c4",
+      "lib/app/window/window_controller.dart": "31395264b005352afab5c7ebe02b6e2aa2781ac7202e1fccdac84155db737ff1",
+      "lib/application/audio/audio_book_batch_importer.dart": "6a5bcf701aee7c35f547d7c1f9f7b8187db191e7024e712332a89e44c53324eb",
+      "lib/application/audio/audio_controller.dart": "367076b7b96f8aeb4e486cf2038003946cb129e4640c35321f2c9a2c70324bd6",
+      "lib/application/audio/audio_import_plan.dart": "46a952186796492aa17290ef0b68bc51fe1ccdfb58d386f329ff3769de89702a",
+      "lib/application/audio/audio_metadata.dart": "f8aaf7ee75a42d9fe2c1cdb6aa47cfbb1d6dda0f20bc23ceac08e9297d0c3b9b",
+      "lib/application/audio/audio_metadata_refresh.dart": "bcc507918f1c80196923d6c5f4bbda1c802a341320a1250d126b11dbc451dbe4",
+      "lib/application/audio/audio_publication_importer.dart": "3573d082bd44a7a352e22b24dd001baf296753006ed5cf8b890534685b1983a7",
+      "lib/application/audio/audio_publication_tracks.dart": "62cd77e6638f9ba09cfbacee6e913db4ef7eed90bc747ff0200ea4d83b177a41",
+      "lib/application/audio/audio_series.dart": "f9c4362585169544e5ef55478ee876910f85cd6d0e9730427e11c093604bab51",
+      "lib/application/audio/local_audio_importer.dart": "ebe5ee6e853adaa314c94b82214b94f1140eb51339b69e76f2b14d7e6538ce87",
+      "lib/application/audio/media_overlay_controller.dart": "f2d04bc2b80820157cbe05b70cde1b4bdb22d3fae4c42d7590c95f2c4c5431aa",
+      "lib/application/audiobookshelf/audiobookshelf_client.dart": "73fbe780c04a61113ff1aba18ea7725d773cefdfcfa4aacc95bd47085e2368c1",
+      "lib/application/audiobookshelf/audiobookshelf_source_manager.dart": "17d3c96b8984c23383b19d9bf9d1e277fbc634049f966bdbf6d76b3f290375a8",
+      "lib/application/backup/library_backup.dart": "81fd255c159ff1e60c12162ff7fd5904576d6b565fbef40417e8d2e8715ef6e5",
+      "lib/application/credentials/credential_storage_exception.dart": "84607ca4570e81f20b168ac774d584bf58b6cf45afa8f07e2f636609b5ea49aa",
+      "lib/application/library/annotation_difference_migration.dart": "e615958099ce6ae9019941ac60cee866933f8c4d185a51b899ff8a623562b5d0",
+      "lib/application/library/library_display_entries.dart": "d360684b3966c463ac7f16b5d685a07e712988c9c415c97d1915beb795b0edf0",
+      "lib/application/library/library_publication_remover.dart": "6b86e3f043815157127b6a8702cec732b4e3f9a705560fe6781dd4d5ea1f3a7d",
+      "lib/application/library/local_publication_drop_importer.dart": "e5512ff81370ad4de468c3b6ff2ac7683960af5178a32946f5b5afca583a4e01",
+      "lib/application/library/local_publication_importer.dart": "a5f35f46e02e224fadd0bd0859b1d5e92ee08693f01671a617015bafb56794a4",
+      "lib/application/library/local_publication_repairer.dart": "f31c339f331b6bd33ab7c702cace20b9fbd07ce921e5fd3d86bcbcfd79913fe6",
+      "lib/application/library/publication_cover_store.dart": "15358a762670adec4fb2f58538f147ed63873f9328b7a0937b24a53eb9272271",
+      "lib/application/library/publication_file_actions.dart": "c077cd919525709dbb68e3126dba822d7f08f2bfe83ff00478cf9722bf5b2082",
+      "lib/application/library/publication_format_inspector.dart": "7a23c3285a78bfda8a1ec452f9db4b305cd4b63fb81d76d3fc98452e0f650c64",
+      "lib/application/library/publication_import_coordinator.dart": "28fa9b909d6da73bf05b2d0e83e6a1b7a869b40d685426be344d92d8922f7bdd",
+      "lib/application/library/publication_series.dart": "f7c4ad7dd4870ad256476a8e250b09d96a3a97e4d37d7f677ee8f6936871ec52",
+      "lib/application/library/publication_url_importer.dart": "3f2dbb2ad2708524bc1287f2f7401e59f9728a0f230fb2d975db3a3f488c6945",
+      "lib/application/library/publication_versions.dart": "032001b25dbb5025d000002d41d8e5209ce81a8e690672e63e1afc5c14ff6bc8",
+      "lib/application/library/shared_publication_identity.dart": "9494d04a635b48bb981d110187b4ab2e66a38dd65c6544311b6c26b0750fb487",
+      "lib/application/library/system_file_open.dart": "8432c501c015be25e967d870af0512f8e2a5f5cac09c7815895c773f223870ef",
+      "lib/application/library/wifi_transfer.dart": "f969a88761c80ac16a015dc9b125f965efc18d098c3453a0073e63d09e0852ac",
+      "lib/application/managed_asset_store.dart": "6614fbb721231a1efcb7c342ebb08ea0eaa8bacf4dd3e49d8d0962dd44bcf561",
+      "lib/application/mansou/mansou_client.dart": "90c0c706ec3a54cb39f7d923899e8c5ee3710c7552e258cac8c446d3d6573c41",
+      "lib/application/mansou/mansou_download_importer.dart": "96f1f2184b1a09975f21cc45b34b21e220f9ebca745845a22c9c4ba29d65dfcc",
+      "lib/application/mansou/mansou_source_administration.dart": "82d237d310a13d99632f7355267824a1cc5bd97f0e33944807eed50b70d3e461",
+      "lib/application/mansou/mansou_source_manager.dart": "8d9249fb8814add83742c26f7a122bcb40fb9e548e68bf9016f7d8dab6023452",
+      "lib/application/mansou/mansou_token_repository.dart": "6aae220d17c9cec52d31349c020dfd4069bdb0b9ebea4dbdf8a0c8b7a227ec4b",
+      "lib/application/opds/opds_acquisition_importer.dart": "eab12582a192fc03c69a9285b8ecea55ee6d4769a62182e4a0d4edd7edac3441",
+      "lib/application/opds/opds_catalog.dart": "4dcaa9b46aeb675b12d7987419f20b5a3cd62eb43d38327db7bb1a5b5e2bc176",
+      "lib/application/opds/opds_catalog_client.dart": "bd7a39ec90ed81d9fe962a1f1b87b813381b41944aac3dfdef618f9f6a747837",
+      "lib/application/opds/opds_catalog_request.dart": "a37be97f22bc9201c7ae91ec7040efd09e9b19f712370d5aca74582acb2bdc46",
+      "lib/application/opds/opds_credentials.dart": "11d1b1cbeef8785530d35e5e9e8f7ed748f9665edbe45643e2027276cb82882f",
+      "lib/application/opds/opds_credentials_repository.dart": "8589b50d1e607b917ec1d673c8e0a36d5d667fbaa911610ddb38cc977500847d",
+      "lib/application/opds/opds_source_manager.dart": "c0015caa353f27419d0519f89d2c98dfd7cd3fd6c705b9c82d71401eee847c01",
+      "lib/application/opds/opds_url_credentials.dart": "1077e91ad6babaacb805ea86ae62fde07153f273c7fb05bc9199502f4586c38d",
+      "lib/application/reader/annotation_difference_source.dart": "50ebee477f3528b43b041b503d2f9caaa636c5ae7d1e2ac96f02f4b23943aa3c",
+      "lib/application/reader/annotation_resolver.dart": "14fe13101e09df3d055794d647afd5d3a3b066a4a2e5aec7533db78362d36803",
+      "lib/application/reader/book_text_search.dart": "9b4ebbd2f826a0925cc03af5e864ffb1e48d7ab0fe9264356af4788d330e5832",
+      "lib/application/reader/comic_page_index.dart": "fd7de8bb74474fd0c1f22a1f9efb7ffd53239c9d6911b05d8912aed2b09a311a",
+      "lib/application/reader/comic_position_resolver.dart": "c97c18a388b2f3d27013befcb63c2c88d4bc368d91d28ea523a58af1bf0291fc",
+      "lib/application/reader/comic_reader_session.dart": "3913a30e950883f6c409cb403e3d6dd653ae2c4be24d8b61cdcea143378c265c",
+      "lib/application/reader/comic_spread_index.dart": "f381d2d4348d592437d1536b34b7e9784d30f0f165dbfd5eddb31a4b21b00748",
+      "lib/application/reader/converted_flow_reading_session.dart": "3d892d1d6e3f4c1dfa001f2718c2eabd761fc7694cd465ece02f4cdc2bae26ae",
+      "lib/application/reader/flow_annotation_evidence_reader.dart": "5cf16654c7a633fbccc0e09ce7ffcb469a9bca3aedb8f4cda0d382d233733ab8",
+      "lib/application/reader/flow_annotation_parts.dart": "eda6bb54d87c9a1e8315a937e286bbcff971aff29805f80037252d7198a46cd8",
+      "lib/application/reader/flow_book_selection_band.dart": "fefa404352c2da1f55d1496cfdb39e76294705681a74512060782e79148fa3b1",
+      "lib/application/reader/flow_chapter_windows.dart": "29e876ed1ccbdf2e53a5be94da86753d825d01bf94934d738a29f24a6d208832",
+      "lib/application/reader/flow_collapsed_border.dart": "300a44225f9c10c8ec0ab692d2912e7eb1360f8d9bc30086a6314410e61aaa29",
+      "lib/application/reader/flow_collapsed_border_grid.dart": "b2a06d467d099eb11a8dabb298161678e3173d7a0bcf11137554d9b6370e15cd",
+      "lib/application/reader/flow_collapsed_border_metrics.dart": "a9f568af92d42df7ae4e4750adb548bc8e0a86546c218edd5cf7a727cbad1033",
+      "lib/application/reader/flow_collapsed_table_layout.dart": "b04d0b136f93586348eccafa1d5b63a5da73f2254e08d4f9f7628d39888aa2cd",
+      "lib/application/reader/flow_complex_counter.dart": "252ca1645f92193df1581e593d2acb1dbe8719e1cf76e236567beb0e5c372453",
+      "lib/application/reader/flow_counter_algorithm.dart": "9ef2f3817354094e205a6150b09fb5c01ee1e14f512bba6879d697fac47fff93",
+      "lib/application/reader/flow_counter_registry.dart": "2252a528911f0f4ecbf65329bf6be4efef125f88b9a413454844415d4b474722",
+      "lib/application/reader/flow_counter_style.dart": "02c750faa591f5dcd3de0a5e6bb074be47ffb3f49d196a8b7bf8f04d54f2ccad",
+      "lib/application/reader/flow_counter_style_name.dart": "0c60cd1a79c571399b0e2cc59a6e57b839aea906376b5702a659a19ab3f3ab33",
+      "lib/application/reader/flow_counter_symbol_style.dart": "6f47f2d727c2afcb2373524958ab6a841b0534ef7203489a289e3e060cb19682",
+      "lib/application/reader/flow_counter_symbols.dart": "9e1a72410f8382941a23ee75921ffdad0613a64e15eb3cb2ba95d05cbfb5ecce",
+      "lib/application/reader/flow_counter_system.dart": "c8a125aacf0d18575d47e144485da2160d13d159a0a9370222dbb91cc1153263",
+      "lib/application/reader/flow_css.dart": "789628f8799c1b6668654e45a3e1684edd8db33bcafc4a1369daf62b95014137",
+      "lib/application/reader/flow_css_attribute_case.dart": "099b6f21a09397acb9615c02d8170526e74a38921bb20706ab10ca34dd398291",
+      "lib/application/reader/flow_css_attribute_selector.dart": "fe372cc5e9d9d137853dab5f452baa1efc8d4f9f6878d7fa5d9816a434e9c13d",
+      "lib/application/reader/flow_css_attribute_value.dart": "af94e7af96747b3e09215b9f1d060581352429729a10d7583e7cc6ad83face02",
+      "lib/application/reader/flow_css_background.dart": "b3dee447eed04e586012b7502128b4b32b99da9723a62d8de90d9523d33fddb0",
+      "lib/application/reader/flow_css_background_geometry.dart": "d3e34de39ab9bee59e0ea407077527bd6d113f81369993b6b2c160a3fdfa3fd6",
+      "lib/application/reader/flow_css_background_value.dart": "76c533fa3f817f67b3cfec02d8f619e00480b8acc7d76bfef905a4520afeb2e1",
+      "lib/application/reader/flow_css_box_edge_value.dart": "572b482faea4defe3b4140addc2e8c3cb6d4f90698b5913a53996534c9b6f089",
+      "lib/application/reader/flow_css_box_edges.dart": "47cd3c3bf6486808da760faa31561354d070c92ce35aba159679dd975e760643",
+      "lib/application/reader/flow_css_choice_selector.dart": "142860b2299cc6cdcdb6dedf69867e09c82230b0f54a79b2fcccbf3ebee9c068",
+      "lib/application/reader/flow_css_color.dart": "a552d92d0179ec9148ec394e5a884fb9df1b2669e6895c9cca478b82eb67abfa",
+      "lib/application/reader/flow_css_counter_rule.dart": "64f2f9b76d29a05db39b86b557afedb98a0d5cdccae0da2908b3ac569fee1bb5",
+      "lib/application/reader/flow_css_declaration_support.dart": "88517590c53925936fac6040152e0434c86d56dd81999d93361d5d423976c120",
+      "lib/application/reader/flow_css_decoration.dart": "3c3e31755a4f3b8cdbccdcab28a6a9b11ce87c6ec5df61497dccf7e1af1de72e",
+      "lib/application/reader/flow_css_decoration_value.dart": "726edc7d826fbdbc97192f7dd710e96e097e451add4fb308627d4cb8f9bc24ab",
+      "lib/application/reader/flow_css_direction.dart": "93328ffd2985bf2637f9b423615a2d5f3f9c2a23ffbff84cbcd6bf3bda67f375",
+      "lib/application/reader/flow_css_direction_value.dart": "8b5968775bd834c23f29fcc75b4f14a0b7d13c600c339d975496e1da284f89ed",
+      "lib/application/reader/flow_css_empty_cells.dart": "92182b2ba8025fcd1aee3341a6ecea09abe587c24466cf47daf5ef6f9f1da126",
+      "lib/application/reader/flow_css_font_family.dart": "385c3bb3ca59e26a3b59d4045ef264a179533a3440f651c82eec43b91b4e7548",
+      "lib/application/reader/flow_css_font_family_value.dart": "c5408374d491622799a12bc858f3f455b66a7521388b790199d0773aea578668",
+      "lib/application/reader/flow_css_font_shorthand.dart": "5b6c051d8bbc54fd1553ee62f433f21b5c708f2be16edae07f7bcc0427b93854",
+      "lib/application/reader/flow_css_font_source_value.dart": "e41479dda7b2449f5c4892461785136c43dcc3e7466664e2f75801b30bfa7650",
+      "lib/application/reader/flow_css_font_style.dart": "a1b33380961bbba9731267b9a54dab351ca9655a4f18b10628b16c411f2908ea",
+      "lib/application/reader/flow_css_font_style_value.dart": "2b8e1b15ade5cccd1be92ea5733ca42515b5c599632830558141045236f8be79",
+      "lib/application/reader/flow_css_font_weight.dart": "37f78e2912e73686424aae1c6bc7ebf05ffcb8a449ab4a863e9472b502fcbff3",
+      "lib/application/reader/flow_css_font_weight_value.dart": "20471d8a1be6954e8cd1c8b067ec52b4bdb532cdb93bd657bcdc7861a918ca78",
+      "lib/application/reader/flow_css_identifier.dart": "79a174b3799ed3c48b507d70b14518c75807ff6f0e2ffba54fb478c7ca7f9aeb",
+      "lib/application/reader/flow_css_identifier_selector.dart": "f25cda27e60777bade39d43574e488b64eebb24e1a2b38b6567875aee9595fbc",
+      "lib/application/reader/flow_css_image_value.dart": "25ffe22b58823f12886a71bec4385cc7b0418f3360720f46c685576dc07088c1",
+      "lib/application/reader/flow_css_length.dart": "4601dad7fe58ec676e73f1e46fc7abe5b7de82b1045a58b966e4098b9f5ed7f8",
+      "lib/application/reader/flow_css_list_defaults.dart": "699c2e0b2965000ddcdb449908298e94a3337da29dff9a658dbdf7ae0356d3ea",
+      "lib/application/reader/flow_css_margin.dart": "285c349dca43e4f55c0017227b37b6c29096607dabf33c28ba53043ea21eb725",
+      "lib/application/reader/flow_css_media.dart": "e58a46cf1f02bbb16c8c4820ddda2686d00a73dc404087c368b6d6206bdc86f7",
+      "lib/application/reader/flow_css_namespace_selector.dart": "25536b6b86abbc925e849429e43cb070d4835582b1de9cdf330d3761927dea16",
+      "lib/application/reader/flow_css_negation_selector.dart": "b9f92cb34eab75a174fc1bf0717d81b5338127b7c89b305db70a07a227096118",
+      "lib/application/reader/flow_css_nth_formula.dart": "7a5dd486f30a3a4d3daf7e636258df29fae7df4da261cde21f5a978d9d37f1a2",
+      "lib/application/reader/flow_css_nth_selector.dart": "9d5973aa88ba422142961fdda86fe19de23de4343544f61cb457fd8503aa5fb2",
+      "lib/application/reader/flow_css_numeric_terms.dart": "8b4d22350942a113752eaa21fb50e445c7d3120c5a28875902d2a16fb16d97ac",
+      "lib/application/reader/flow_css_padding.dart": "0d17547a3d7bab70ff6f7b7524d7bc5271d97992ecd9f0678e3a18d3afc9680b",
+      "lib/application/reader/flow_css_presentation_value.dart": "88afc2b0e780cafad9ee06a877e16c88a5fbeb0c442f40978019860c3d7aa298",
+      "lib/application/reader/flow_css_printer.dart": "8ad3c5d7965972290a10f1fe75924a380e98f2a5d8273e4aa5caff33c8d66ea5",
+      "lib/application/reader/flow_css_selector_match.dart": "93ac2b74e2c365499e4b3a468abed4930435ecbc3950da91a3ac4d1c51ac5efa",
+      "lib/application/reader/flow_css_selector_source.dart": "3f8df5140fde9ddd1ac97e6fe4ba0ab622b80f99847829b4fec2b3de7404bfd3",
+      "lib/application/reader/flow_css_selector_support.dart": "b897b3e7f91557a5c7b7f0a867403c52b7a894361835505bb2c214a76b0b0f6c",
+      "lib/application/reader/flow_css_string.dart": "8a58ed6a0ce5e73a23b46c4c12eabb78babf45b1fcd0cbc10acfd23456b605cc",
+      "lib/application/reader/flow_css_supports.dart": "027d9d477dd49cee2a383b2111a3816b5635a7ed02e57826af0cc1b9549e8d33",
+      "lib/application/reader/flow_css_supports_source.dart": "ba6a5ec409e4ce8bcb68c77f8df570239b4c2169e3f905957ee9932df3451a35",
+      "lib/application/reader/flow_css_table_border_model.dart": "f6eb8accd8085a2b0e9cc011ec709eeeb624d3819abc22d2e8797fca36ebfb03",
+      "lib/application/reader/flow_css_table_dimensions.dart": "2645c44ac6c42b69cdde7a9bba263048c73425c8b419f6326921c5c218dd61e5",
+      "lib/application/reader/flow_css_table_spacing.dart": "dbfade143dce0bd075c4b8aded45d91745932b86e065b16f073c9339954a9694",
+      "lib/application/reader/flow_css_table_value.dart": "adbf5be079b06f14bf5b7a4967655f81f689a462d77d7b67382e881f448f1c5c",
+      "lib/application/reader/flow_css_text_decoration.dart": "902e697fde3e590b55d1e8bb3963a558a4d1e5f73640d951fe89da03179475e0",
+      "lib/application/reader/flow_css_text_decoration_value.dart": "247aa0359ba54da246e6bad0dbd19da9c0be0e809316a24a19c7084f195f3837",
+      "lib/application/reader/flow_formula_codec.dart": "680f4b1627c6d07e521b364e3c470758f12a400bbd7f084f82adb58a68822a00",
+      "lib/application/reader/flow_link_resolver.dart": "459537fb264758ae896b11c8b8de7c414747e8e3825c5e4746545ec848c39e84",
+      "lib/application/reader/flow_list_marker.dart": "5a87622ebe1a944cf33d2489ba34b03dc5465d856f7dae9d68df4585b7986b3c",
+      "lib/application/reader/flow_margin_collapse.dart": "45fe12437017c2d625795bedca2da5930c9dad720fa2b31e9986ee13a3ddc94f",
+      "lib/application/reader/flow_page_index.dart": "4a57169fe387478702b2b85f8e85d818ada053051f153cdc20a6f73d6dcf3b4b",
+      "lib/application/reader/flow_reading_direction.dart": "85b54f470c1a62792c993402876bd892bbb35015698e6b4596dc3f68faf0b8f3",
+      "lib/application/reader/flow_reading_migration.dart": "1c25622a5254837decdd41b2f5e59e8bdc48b23924ad1a80a937697801bd0762",
+      "lib/application/reader/flow_reading_session.dart": "4cb5423aad716787bc3f91a63ca298b15fe6a3e1dad05c6ce92d8bb1d5a7832c",
+      "lib/application/reader/flow_table_caption_group.dart": "3a28210ac78a7fc2c80c6e2bbd92d4c9aff7b4acf3db377470ef045fa846073e",
+      "lib/application/reader/flow_table_grid.dart": "790657a96f468ab38f2263b3d626d68694dc43914096c551caf5b7d6e3ee4398",
+      "lib/application/reader/flow_text_index.dart": "4921afa6decb41763125037f70827e60b98e5d234ede373d72b81002a1189942",
+      "lib/application/reader/publication_content_info.dart": "c1b7588f389b7b2c802f35e73d0d2b6dcf32b46a5829fef590922b060d010290",
+      "lib/application/reader/reading_annotation_export.dart": "c88f3c30215d240e8e869a696dcc847bb7876de48f08403a01e2f962ef5c2f3b",
+      "lib/application/reader/vertical_comic_page_position.dart": "9a158aa830ada8c6c28d3885a5e42f3f6e4c42cfb4e04a920dd0a826e6c97020",
+      "lib/application/sources/catalog_library.dart": "845fbce0341adaaa98a640bce08a965d618aeb68d733324106a38575055e9cbc",
+      "lib/application/sources/opds_catalog_books.dart": "7151c9d5db5576ca20e8691007e1d21dd5eda17f7c629e71225503c642439c3c",
+      "lib/application/sources/search_history_repository.dart": "0c2335b3eb5a6c1f5f91439d7f206fa04be58784788c7ae5b73f516f6c40949c",
+      "lib/application/sources/search_scope_repository.dart": "db5e7d2496b1b5de4a0662ec7af5fb2a016382c7899bd07f70997d07ac41909a",
+      "lib/application/sources/source_catalog.dart": "be718d00fedcf0b0d52616bbc7c73d11813a83556a3fd662fbf0711745dd0d43",
+      "lib/application/sources/source_catalog_registry.dart": "a07946f4eaf6c0e14cc4b575d01da7161e920b7c50ec2fd883d9ae934ef2d67d",
+      "lib/application/speech/speech_controller.dart": "9740cd597a6204d6df809d847f0a3835dff451d48a808a59566dd5d0425c3d83",
+      "lib/application/speech/speech_passage.dart": "4f0394bd8aec4b5fcfca911f280172426f23ca99f0704943d1f2b77b661c6265",
+      "lib/application/statistics/reading_statistics_clock.dart": "f5de63aa12d41774b7ac53517900ab267bba5e2c6c4d1991ab5f2cee1f67f93e",
+      "lib/application/statistics/reading_statistics_coordinator.dart": "6969f5046bab78cd31abc9962db3f9ba9b11b1206592441f7fbbe1fe99d7dbdb",
+      "lib/application/statistics/reading_statistics_writer.dart": "7943f1de999371d3fc4d32ea3572ae1a8dd68aa13d98f97f6354e896f0be4598",
+      "lib/application/statistics/reading_timer.dart": "38986418459c402ba125bba402394cac1fcec018a470426b2c537c7f74ef2464",
+      "lib/application/transfers/tracked_downloads.dart": "9cfe9f6f242230799a79f79e1a47f0064682dbae4e71c1fb435c86b01f7b88c5",
+      "lib/application/transfers/transfer_tasks.dart": "2afee32d3cdd8c3af10f6e3fb9d7891cdacd1cdd6603f23a965552fce0ac6596",
+      "lib/application/transfers/wifi_import_worker.dart": "7c8a70ea0f2abbecf57a03379e7e65910e584958b245fc989d528467e7bc476a",
+      "lib/data/audio/audio_duration_loader.dart": "6c393075ca110361862e46ed1773101bef1285ec1bf1934df0d5633581dff152",
+      "lib/data/audio/audio_publication_inspector.dart": "ab6ce81d3393c9ad4f208169c7a59b53212dfd8122cdaf72c0bc6ec0f2681c01",
+      "lib/data/audio/drift_audio_organization_repository.dart": "ad1c0f4871267e1d54b21e92eaefdbd82c7b5958383362e673caa2d47e4ba78d",
+      "lib/data/audio/drift_audio_track_repository.dart": "309d343f2b59d3d05067db7949904e333a88d5c18f2f1a87fdeb19318ddf4d26",
+      "lib/data/audio/embedded_audio_metadata_reader.dart": "d55da47bb498e1cd772f1bcec7f96cf8030ffc19a4a2d8345c5968e586040fab",
+      "lib/data/audio/file_picker_audio_picker.dart": "124d8c45b5856d91af80ab33a4f4897ce9e0d3088945c29dd5f04316d8f9e4fb",
+      "lib/data/audio/just_audio_engine.dart": "71d737328e2bf5dd4c57ddfb16a54c152d03a8c960cf4fbf90d1cd2f66609f3f",
+      "lib/data/audio/mp4_audio_chapter_reader.dart": "4a400fe4de4414c3c72f294fb3b2bff44f3b19e1078a468d1131af34d67a1df9",
+      "lib/data/audio/shared_preferences_audio_selection.dart": "1c9d10ec8df0c284d688909b8d5920806f36740d808c24cbadcc7f6c0dee2ff5",
+      "lib/data/audio/shared_preferences_media_overlay_progress.dart": "fd3e8b70b16ed101c0de18fed87aa6690faa436400459b9d9922da99a51a21f4",
+      "lib/data/audiobookshelf/http_audiobookshelf_client.dart": "ae9376ecb33c3e4b5c7d42c7f1b80e2704a611a999d9b5a082d691b8346d881c",
+      "lib/data/audiobookshelf/local_audiobookshelf_importer.dart": "c5879d23b28d1f418efe9cb085b508b08167a7e53e8e4b20075822ba1c7df1ad",
+      "lib/data/audiobookshelf/secure_audiobookshelf_token_repository.dart": "33b8fb62973a6b07f05d5b2cfebe513e6a1e8470adda32ad426a0e8e48a1ef7d",
+      "lib/data/backup/backup_archive.dart": "19c0114674cd9944876786fa1e2c8ef2408ac73eb3f47dd310f3835fa56c9421",
+      "lib/data/backup/backup_preferences.dart": "a78151ab6eea4ae9cc67e4bae94b614c9d58c6ce8120efa6559ed664063171c9",
+      "lib/data/backup/backup_tables.dart": "a2bd1a3f93245f3d369139718d54fdb4ba9a555a0da9615ca3eacfb6e928816a",
+      "lib/data/backup/local_library_backup.dart": "fddd3960a0961e8ae8c341ed83521877d81735f5933b16d22e63a0cc0dc3f3fb",
+      "lib/data/backup/platform_backup_file_exchange.dart": "7de72f2295b1827489086a01d8c58a9f676ddb8f701b324a6846ac04d25ead4c",
+      "lib/data/fonts/font_validation.dart": "755519f8063f21fdf71ce5048bdc0e2d6e8d9c2d38f33989cf8cd1df6376f8b1",
+      "lib/data/fonts/local_reader_font_repository.dart": "1dc82c5fc00d6fc70b176849406e8c933116b3b87791451f4aa025aa8b4b8688",
+      "lib/data/fonts/runtime_font_loader.dart": "8a772fa77bff48e681f28a638766e6d946a1042f32453e4482ea10205b948554",
+      "lib/data/import/android_document_folder_picker.dart": "ceca186209bc72edb285db13d23e8b28ef8a74591383e6bc779668c3a6c90e43",
+      "lib/data/import/desktop_publication_drop_importer.dart": "ecdf8bc285e98bbf6c8f7a59e84a74e5c497c481e457d65e4ce994ac6a59a644",
+      "lib/data/import/file_picker_document_folder_picker.dart": "aa1c4fe410bc1daf73533a389ae5054bd24db0ca5d4b8fcf617173fbebdf2da8",
+      "lib/data/import/file_picker_local_publication_picker.dart": "50f4b487af421a802330e7dc082b5142a3742028693f15ef4427e307e6ead59c",
+      "lib/data/import/file_shared_publication_identity.dart": "5b06dfd1ea55e5ee441456bb009281be97335f56d8151e296a9924b808dcbc2d",
+      "lib/data/import/http_publication_url_importer.dart": "d63c6a4012e0538c57af95a5be09deed913aefec1d3282b7f7369306bc562825",
+      "lib/data/import/http_web_article_clipper.dart": "a0ed42e964be27d44ecb12776159500b24136ef6cb0f5f94242e0e4778c88948",
+      "lib/data/import/image_folder_picker.dart": "522fd85cdb3566c910d04c6b1bdcda6671594a874782aace2960f320cccaa428",
+      "lib/data/import/ios_document_folder_picker.dart": "c17de4910273c45963f8f99a0cf862c1938ee2e938a9f2cd4f0eca62eacccf93",
+      "lib/data/import/local_document_asset_writer.dart": "422430b4c600a5313bafa29fef015ed87a8874a37c09bd886ece73ccef4c6583",
+      "lib/data/import/local_wifi_transfer.dart": "bd5ae3d99368487d7290a62c558c229f76c337713682a22ba360ebdb402082ea",
+      "lib/data/import/system_file_open_source.dart": "a7f2fb19a961189e775b0c566c83e6d9a6376fd1a3287ca911b4450e96a4a5b8",
+      "lib/data/import/web_article.dart": "b5ad1b47929a9c761324d01f16c6ce6050127b7a2d7511769fddef14612f67dd",
+      "lib/data/import/wifi_upload_page.dart": "39edd2fea0a76385927c110d6936d150e08992deb1854d609ea37c11d0992097",
+      "lib/data/library/local_publication_file_exporter.dart": "126ca8ffbb5abc2c4144c73f80be769ce047d3f44d7c5b3fe2940f814110a72d",
+      "lib/data/library/platform_publication_file_actions.dart": "13ea4a80d2a5c950a8e4f041b2e3b87cc80dfbb0c6e433d7cc8167bc36193c12",
+      "lib/data/mansou/http_mansou_client.dart": "32b5d114507bb1d1d67a7e358ea357d8c7ebed18c0e0715a197ca0471088c7ef",
+      "lib/data/mansou/http_mansou_source_administration.dart": "a6ad8257f7522a227c980fdf9aa2ab2686bb7a55f4092a456c024a07d204b2fb",
+      "lib/data/mansou/secure_mansou_token_repository.dart": "c11e82ec6d6a80035607a98042dc28e2f1e64434ea26070995d9efcef072dca3",
+      "lib/data/opds/http_opds_catalog_client.dart": "2087c25667b4773f7db1109ab76e38a1630e4478f429b936cb30823e9171b597",
+      "lib/data/opds/http_remote_asset_fetcher.dart": "118ca7d4abcfd296642cb2310001dccd25b6c6966ec76b04f45fbc148911f4f7",
+      "lib/data/persistence/annotation_anchor_proof_codec.dart": "c2d1b32affe050dc8a0c253922fa95cd4b43f13d3605ed3065ce233fca7d1b8b",
+      "lib/data/persistence/drift_book_collection_repository.dart": "7baf7eddcc849bca3296f7713391d62cf5bf0f923e428ac5357c5e601563d9f3",
+      "lib/data/persistence/drift_library_source_repository.dart": "678c0ed0f883a09ab7b496221019871e5d46bbc7f437f13992de5e08c4d8bbce",
+      "lib/data/persistence/drift_publication_metadata_repository.dart": "6798a03b1e4bce9f5530194bdcb70262797e01fc9234e1e0b0dd6ec498bb36d1",
+      "lib/data/persistence/drift_publication_repository.dart": "e92d12d68b081fe4730ca13558b928d797f4f06f90096433afadbfd8c69dc697",
+      "lib/data/persistence/drift_publication_version_repository.dart": "383531a8b6f7fd403459db52165ac0a951a54ab2bb1cb1e0dc4aff1ab814bf19",
+      "lib/data/persistence/drift_reading_annotation_repository.dart": "b2895e5de5687917569c2ae6eaf75bfb8b37e5592067b03f57bb458ea760a913",
+      "lib/data/persistence/drift_reading_bookmark_repository.dart": "985c1c4c844b0b39eb60b3b58dd5f57374027ebe452d79a4492d6f461e7d701a",
+      "lib/data/persistence/drift_reading_progress_repository.dart": "03a6ff1e601017f839af6b37311c52ee97eb2ca6faf49421c8adc7ad8b9da3bb",
+      "lib/data/persistence/local_database.dart": "d6b0568a565ebb88d47b13c4d33c3e188de60b346b421326edd0d0f010bd585d",
+      "lib/data/persistence/local_database.g.dart": "610a1933df322a4d4f9bdc964101c73ae901c1703ed75c026b4cc5753ef12ca6",
+      "lib/data/persistence/opds_credential_migration.dart": "7f2437a65d528ea03e430bac1b3ead73f9c3085a92114b242671ae80fcd96fa2",
+      "lib/data/persistence/publication_metadata_codec.dart": "e5c0a394fb0dc1c20910c4ce02f912f9d9dc15a1c3eaf4702f84b9127c7df838",
+      "lib/data/persistence/reading_locator_codec.dart": "4869e737fee58b16e6aefe007e73232c47bcb5a0cc45682812c8022940d22808",
+      "lib/data/persistence/source_preparation_gate.dart": "a39dbe736f1c1c35ce4b6b4427e0a272538f01e48e19e44c1d88ea7ccbe86922",
+      "lib/data/preferences/secure_opds_credentials_repository.dart": "31b9f50991c0dea2040999a19a3861f8a3fe12ced5f79fb4c1bc3dbb3c9e8f8f",
+      "lib/data/preferences/shared_preferences_app_settings_repository.dart": "f9b8ae00fd5099fda1ee270c507955025d7f2c6477361a82a4e398dd110d27d5",
+      "lib/data/preferences/shared_preferences_comic_archive_file_name_encoding_repository.dart": "dd96db1088d60464555bf501f321f5f9494a4ba0106582bbd2d07cf354ba73c1",
+      "lib/data/preferences/shared_preferences_comic_reading_preferences_repository.dart": "bb469f7fd6266b2a26d211361f52c450a6f9f0afe5297d065c87f4a849279b3f",
+      "lib/data/preferences/shared_preferences_page_reading_override_repository.dart": "4fcc8ba04b62bc2a0f797d76f889e77f17b3b3487a0b5e71d54980f1bcd2e881",
+      "lib/data/preferences/shared_preferences_pdf_reading_preferences_repository.dart": "d40dffe9a0923b8058ce380fce98ae0c2029553d5a7b76329b18888876675623",
+      "lib/data/preferences/shared_preferences_reader_assistance_repository.dart": "485dfd03d79e86a07a9d6f15092ad4a84a8a386348718ca5bfcf51df9bfccf5d",
+      "lib/data/preferences/shared_preferences_reader_display_preferences_repository.dart": "fade9af55468f151d9c2be7ea057aa7962a8eda12ac2fd4259388088319c40ba",
+      "lib/data/preferences/shared_preferences_reading_statistics_repository.dart": "ef910258f3a8c5e52d8b1d7f56546238d64570039ec3f6b58b63cebbce9c3912",
+      "lib/data/preferences/shared_preferences_text_reading_override_repository.dart": "4f72364c80d043ca09273b8aec28e1282d411c0c4368697fdddba2a320cb1429",
+      "lib/data/preferences/shared_preferences_text_reading_preferences_repository.dart": "15a35abfe241d0f8816f95b21c1b419d8f9bc3ce01f8e4476c48ff08679ead62",
+      "lib/data/preferences/text_reading_preferences_codec.dart": "c5bab2096871416c15348bed753e28b26e36025b50f2161b12095f361f17a19d",
+      "lib/data/reader/annotation_export_encoder.dart": "d0ba07cd6637b0b3f02a6f426778b4df04f0e90280e7c84d8f027855817777c1",
+      "lib/data/reader/archive_comic_publication_inspector.dart": "2dafe2f7148acdd9a44bfb90d72231825ea7013def7eca00d7aea32e8f3308f7",
+      "lib/data/reader/archive_comic_reader_session.dart": "120894702532395e7b1641f1843be832cc331667dbec570deac24cbe323a9d7d",
+      "lib/data/reader/archive_text_decoder.dart": "5cb373df34f05e264569864a8ed60377728a715e7d635521491b74f1c32b893a",
+      "lib/data/reader/converting_flow_reading_session.dart": "5c6ad9b33944d8a442837adcbd5935b8509154de1f0a5fd493ea3342b857f14e",
+      "lib/data/reader/epub_book_opener.dart": "e09de44d5ad1f99a3b662a74ebbe284b3c079dea48810556be2acf043ebdae87",
+      "lib/data/reader/epub_flow_compatibility.dart": "fccc951fc9aef912d43886c2b8582d6dd0f1ed56bc604f075ca083fc5aff7a67",
+      "lib/data/reader/epub_flow_converter.dart": "98a92631cb084c603faeefdeb8bf526d9d24c9c2379bd9b3f4e423fa6f3df870",
+      "lib/data/reader/epub_font_obfuscation.dart": "979018b8dc65f212f0cd6f39d4f7a411cdfc825fa685e14c14fb35afd5eea949",
+      "lib/data/reader/epub_layout_features.dart": "923d034e71feb1a8f0091acfba54246555a04b896999ca5380a41eab287baff1",
+      "lib/data/reader/epub_media_overlays.dart": "d35d163aee7bb339658840ef9fa543072f93dbc87f6ec43d0165499c94b3e502",
+      "lib/data/reader/epub_publication_inspector.dart": "b01257e9e57846ddf8b15cc1f50f1c3f40db7df9f492ffd3d4a2ee1b11889ffc",
+      "lib/data/reader/epub_reading_direction.dart": "fe8c9b68b15c55803808a63986f6ba8c8e92c0c777ae84090223f173eae36721",
+      "lib/data/reader/epub_resource_path.dart": "4a6ea909eea25eda70bb77786736fa4b4becd5b119c807a088343e62d6944b2e",
+      "lib/data/reader/epub_source_snapshots.dart": "3d529f201e32f0903064444159334d19060893037664c4262d9eeb68ca155986",
+      "lib/data/reader/epub_style_resolver.dart": "13d3cbdd168b679ec225f5a8566bb08ee00312fb99edab6d085d7821dede8ca6",
+      "lib/data/reader/fb2_flow_book.dart": "975aa331a8ea390f50d4d2c7354ff3eac07e69d72d4d65556b2656ca8bbb6bdb",
+      "lib/data/reader/fb2_publication_inspector.dart": "33cbefebb39aeafe62be9762c2d8e983990f8da474d11acd5612050be14867c4",
+      "lib/data/reader/file_picker_annotation_export_writer.dart": "abc4b72c4366278604f81a2c173249e9460a073572ca65a7a66923771efbedc5",
+      "lib/data/reader/flow_conversion_cache_guard.dart": "dda59ff4edc7fea8af6f82f5bf490d4569e3fb0c51ac6d067bd6c66981d10597",
+      "lib/data/reader/flow_document_codec.dart": "2c0af9d82abfec995622bd486c48cc34e0c218a9381a447ae4fb450d95dcd7c9",
+      "lib/data/reader/flow_html_content.dart": "5b3fceff8cc374ebf9098e0a62f92689b87cff411271d30e0957f63b08a089bd",
+      "lib/data/reader/flow_html_table_span.dart": "3ac1f3e90d7430419f91e01b2e27553fd4d7e28cb6286ac16234cb6e906538ba",
+      "lib/data/reader/flow_snapshot_bytes.dart": "1850730c562fc7c288e2ac8fc54c821c994b3de522fa37b8887a4fb26af79a0e",
+      "lib/data/reader/html_flow_book.dart": "48d29c9cd47c349e4f3c89ed013195a046bbc1afa6af9b2b498095f3ffd9963e",
+      "lib/data/reader/legacy_codecs.dart": "da94f3a71f331d1b4be16ef16f8eab98e5c083a41076c738958b5dc3d9bd0dbe",
+      "lib/data/reader/local_annotation_difference_source.dart": "d433f794a3b8a92c1dcbc859160d00346c574127ca31ffd126b6d94cd550dd37",
+      "lib/data/reader/local_document_bundle.dart": "19d4683875f31345dbdcb38ae4eb4d64bd8f0eb6e2f29f6221a5f24e8eac9f02",
+      "lib/data/reader/local_document_publication_inspector.dart": "def425a1f890aea245da06e3b614a9ab691ee7ba1c2d170c866209a6b3904587",
+      "lib/data/reader/local_epub_flow_conversion.dart": "75011b8648e293315e7b4ff6bcbea92b65f22355188fca1e99b109ad84c39262",
+      "lib/data/reader/local_flow_chapter_artifacts.dart": "94c97296309621035bb436b7bb346df3177dbdbd3e739529cfddd583ab563632",
+      "lib/data/reader/local_flow_conversion_artifacts.dart": "562dc33876bbdbc786c8c3e4b6bbcea81a6b656cd5b2a8d331795b7b69b121e8",
+      "lib/data/reader/local_flow_reading_session.dart": "84d697ddb31c8ba37589e12f22d87d706a444030382ecd41750b39b2a3a4d04f",
+      "lib/data/reader/local_svg_image.dart": "a05e0e159d969625effa1077a696f9d0960b19f0657e7598f462e22478757dc0",
+      "lib/data/reader/markdown_flow_book.dart": "006408cb1c6cc0b7f03d5f5209e3186727029cb79c9eef6ad42aecc309bb6d81",
+      "lib/data/reader/markup_document.dart": "a5f5bf105461cfd3e6ef5c7a4c191833baa1fb58d0320000469bea274704f48a",
+      "lib/data/reader/mathml_formula.dart": "1ce219fabfa0a6cb0cf63b19a21ac845fee581fd434ec26dbc88587377019e59",
+      "lib/data/reader/mobi_flow_book.dart": "0d13440567dab4c2b73a5d229f623a57dbf11b33cc80be4fb4ff177441d3e1b3",
+      "lib/data/reader/mobi_parser.dart": "245d6cb5842fbe067e760d193dd15eedf4d2c7529f5cacf3a56eb156f3f1c88b",
+      "lib/data/reader/mobi_publication_inspector.dart": "06445680d7af0988f88dead4401adb476dfbf03436a24425ed7e494a541d2e93",
+      "lib/data/reader/packaged_flow_reading_session.dart": "c11a20e1aa8303b889720df02a5ccf26406da301886cf226db54d2e8bc8e0059",
+      "lib/data/reader/pdf_annotation_evidence_reader.dart": "dd1124b36ac3e8a570c7bda46105b0a8e00b444a139a8b0255014cab8a5e5124",
+      "lib/data/reader/pdf_annotation_ranges.dart": "91f56260d17140374f03ebd1c51ced809cc51902151ed2896789fa32a66deb5c",
+      "lib/data/reader/pdf_book_search_source.dart": "e680145040bc87fce00cc4ee7c9e88f0629097370ff732a63dfa5f7416802b58",
+      "lib/data/reader/pdf_publication_inspector.dart": "5d63e9473536d5ea7b0d00624359232daec516161d6f36d9fed0078b7db4b476",
+      "lib/data/reader/pdf_reading_source.dart": "07110c129971bf5b9525b2c97fa8f11d6092b1f18ca2e0a595aadeee63c4f23a",
+      "lib/data/reader/platform_reader_hardware_keys.dart": "f4a539404ba5f8def8f632100fa1f772f6d9e5d6d40b40d0354703eabe26c2ca",
+      "lib/data/reader/publication_version_structure.dart": "3041511b2985289763c2cc04d49c1153c4922da56a1a479d27996f4787f3717b",
+      "lib/data/reader/reader_sha256.dart": "0e2dc48269bd3a6e52696eab31138b9ad2d2fb12f8e99fe59776855a5d8f60e1",
+      "lib/data/reader/strict_codec.dart": "3cfb228861c811f174f952d38c7f33a95cb3e06410e05ad2e6c8076ad3feab68",
+      "lib/data/reader/text_publication_inspector.dart": "a26a244c4e0a5c07ed094c2256b0759f78acf3e43759c9bed675464205ba31f8",
+      "lib/data/sources/audiobookshelf_source_catalog.dart": "8af1cc1ad8fa9b9198edb828c1c1c9bf51f703617b9ec13cbb18832f699cab1d",
+      "lib/data/sources/http_mansou_catalog.dart": "89d962698195cafe77234767c5a28b0c74b5000d321ade3737fda74b6d523f3a",
+      "lib/data/sources/http_opds_source_catalog.dart": "b68be622d46d9f12e4fc650b053dbc2ab34535ded585b0fe1317dad1e0a11880",
+      "lib/data/sources/local_library_catalog.dart": "d1ce35f1ef34cbf768c2bf23b8f3de592015b751abbb947eb1737ca5963b2ab7",
+      "lib/data/sources/mansou_reading_sessions.dart": "7cab09b421743d28ec0cca5123c780540b59a32bd873295a11bfbabcd19b0c65",
+      "lib/data/sources/shared_preferences_search_history_repository.dart": "a7da74225ee8c3bedf229560bbd004826f0472a064e1c3c82cf8fda851dfdf5c",
+      "lib/data/sources/shared_preferences_search_scope_repository.dart": "91242fbd71ad5037b317ff9952b580d311fb91ef359c3ec266c8e109ae23940c",
+      "lib/data/speech/shared_preferences_speech_repository.dart": "833521932a1fbf8e166285f699d2a43a12f9514496eec71d341600c987eed95d",
+      "lib/data/speech/system_speech_engine.dart": "8526337d9ea1eba23d7bdc0315d3f62c2665c4f11bc1787af8ec6493d06d348d",
+      "lib/data/speech/system_speech_media.dart": "dc67dfaee032fe10521ed412cd9499bbee9fa0f59bf2ff0bcac6d5f3927c94b9",
+      "lib/data/statistics/drift_reading_statistics_repository.dart": "096c0e85c3525341e7b287c4e59341c58202706b4900d3b6ff76b4393f919020",
+      "lib/data/storage/ios_managed_asset_relocation.dart": "8a28f03f58a57e8191b31ba913a89a107150fe308eeab25124761228840d5724",
+      "lib/data/storage/managed_asset_store.dart": "1570161490c24b73c3b07fa29452e3b6ec41874ee9a1ffa9b71bfd0fdc5bf33f",
+      "lib/data/storage/publication_version_files.dart": "876fb7a75a814da0e4c5535417db76a565a356a0ca5cd0b88521b57a2b89e910",
+      "lib/data/storage/secure_credential_storage.dart": "17438e043f5e04594947e135cd345214e6a6804bcd046bf75309fdfb5941df5a",
+      "lib/data/transfers/disk_capacity.dart": "bfda5402096ea89c36c6532c85926cee708e11abc7b6a917db3c67f2ed5d7143",
+      "lib/domain/audio/audio_chapter.dart": "5e54f2ce669966d4b9badb1356a4832c729da430a71d7e8bb4c730d287cfb8f1",
+      "lib/domain/audio/audio_organization_repository.dart": "b72bb04f867e0880445b36faef4ff645011526942b00fc35e68a2297148ce586",
+      "lib/domain/audio/audio_playback.dart": "196bfab455b55615098ac89e748752017ef7b39fe590a407f9f0614245e1c5ad",
+      "lib/domain/audio/media_overlay.dart": "4e6dfc6c4b20995e0a37b4b7a6d855a04ea5cd616365d68ad9e9a18ccffe8b66",
+      "lib/domain/collection/book_collection.dart": "328b75e673dd1bb3534d6da10cf1db6f63f31787b820e06d79bbf418ed018dce",
+      "lib/domain/collection/book_collection_repository.dart": "0800456b69f8f52ffe4af2f29339285d27b3931f8e134df706bc9583ffab8e0c",
+      "lib/domain/library/library_source.dart": "5a131cc9b3e0843ca2b16d0f810e3479f793960bf5b4b499186085344de28a4d",
+      "lib/domain/library/library_source_repository.dart": "940badcc8d6692b73c05ddd123b9f8d5f19645ac948848897f46e69d25a44bb8",
+      "lib/domain/publication/publication.dart": "810596e19bbc11e5d19ab2371b11ee32ebf59f65b8b8b520ebe8d71d71e946b8",
+      "lib/domain/publication/publication_asset.dart": "1fe1505acc268faea7368452ec14c80258b1c899a6ad2075ba27145b65292da3",
+      "lib/domain/publication/publication_id.dart": "c751ba506b1bc76fd3ca98be42041da3494bce8b940c61d2e11d61b03edaa88c",
+      "lib/domain/publication/publication_metadata.dart": "b89594578ecdd609626100ceaf1af3bfad1c550ebec4b73e1acf613dc9689549",
+      "lib/domain/publication/publication_metadata_repository.dart": "cfdca400750ef784c58712323241cf3788a7a859e0aec82edd8886b036ed67fb",
+      "lib/domain/publication/publication_repository.dart": "2ba70cc59b662a0ec4704723be37f315b7eb584bd10b6a01433fc9d2f318dc81",
+      "lib/domain/publication/publication_version.dart": "db1ef41b1e137172350ff606d3581e84518371932d601bb10467711ea9eed8c8",
+      "lib/domain/reading/annotation_anchor_proof.dart": "f658149f66c76a0e92a6019ffa3aa0ddafd8e5062760feac6b0294a40eb3d709",
+      "lib/domain/reading/comic_archive_file_name_encoding.dart": "2b8e55af0b13318fa3de63da9c3d562d1063967c09540dd5b03d39a17e5a8bd3",
+      "lib/domain/reading/comic_archive_file_name_encoding_repository.dart": "ffbe245ec7cee8ab6d3b2f079a7a0ec6851f4bdfc6a192ca0187f674a9c43f60",
+      "lib/domain/reading/comic_document.dart": "c5b6ed095f1a2a9fe66131a0a73164fe53fa4a3f7a1f1ff45758cff66751c32d",
+      "lib/domain/reading/comic_reading_preferences.dart": "25b14703fac7fdb7a44465794fff58b3ab46a6cc783e535f4aa4d249a0044e56",
+      "lib/domain/reading/comic_reading_preferences_repository.dart": "f1d4dce095a972f73c9cc705815b62fe72f4dace41ec767f9198505cc8e84f6f",
+      "lib/domain/reading/content_difference.dart": "e08ec25123a61ffc38e868a19a97a3942b21d60b9bec938d1291be4d6e0ef3c5",
+      "lib/domain/reading/converted_flow_book.dart": "bb370f8877846472f943a9d66b6c130dba70cd2212990dc7d90c16dbf6625cc1",
+      "lib/domain/reading/flow_background_image.dart": "6824c2b3b45c0f8f717bef0f46de059358c8f08ee573f3627e5ee15405df857c",
+      "lib/domain/reading/flow_box_decoration.dart": "bbb97253c68babc12218668ff06a9ee59a35fa211c122e62a8d09245e23eaee0",
+      "lib/domain/reading/flow_box_insets.dart": "a427aa5265eec09dcda06cadb8ac5b3fb9f68ed9e0ffb31d53bc2d34d8e48eb6",
+      "lib/domain/reading/flow_box_margin.dart": "8305976c3eddf3693753b8302da8f5e7526b48ba7c0020b50bb0b6f46c3b1aa5",
+      "lib/domain/reading/flow_chapter_window.dart": "c12ef6aeda3d1fbec79b48baa57167e9b936c402ae870c21d613814e1a17be9a",
+      "lib/domain/reading/flow_conversion_artifact.dart": "86574110cf3eeb67fc691a32f8c3fb890810d078fc7edd250699a52e24166a32",
+      "lib/domain/reading/flow_document.dart": "d622dc4014f33dccc33c6e230df99862fb0f5799351e9f1d2e4231a4f9ff29ed",
+      "lib/domain/reading/flow_formula.dart": "8c575a0a4ab7fa93a9a45073e71da42c98b15b14389db43f209547e2a4f66fcf",
+      "lib/domain/reading/flow_layout_feature.dart": "fda9f5eb947ac1969419c74e8b0996be0a2c7ace0e3c2847f48962e51689742c",
+      "lib/domain/reading/flow_link.dart": "314bbea082352df5ed2c27fc1a2323b6c26aa32ee3b42f96d8bacb88b43c215e",
+      "lib/domain/reading/flow_reading_direction.dart": "3d88af221f0bebe2622a99905acca6f1dc507305527ffe759fddd79ae3021201",
+      "lib/domain/reading/flow_text_decoration_line.dart": "bed7f2601e91194da92ecdfe34b2113a009ea363d19df96923461b47aa59e841",
+      "lib/domain/reading/pdf_reading_preferences.dart": "cfcbdb7c62a7fbd3611773da37702b065074e70fc397b29f56952b3f46fd413e",
+      "lib/domain/reading/reader_assistance_preferences.dart": "17809e2a2bbb0b334d564f93e8af386930d1ffc34c360b21437200c6c8eeca49",
+      "lib/domain/reading/reader_display_preferences.dart": "8d96da8dc1703901bef48a29a9918ea71563cde7e14304333d6f331b559f4e97",
+      "lib/domain/reading/reader_font.dart": "388f3f9890866924cbcda9f7089000c3082df95a4157119b319abbc791e28f1a",
+      "lib/domain/reading/reader_hardware_keys.dart": "e5d93e2115fea0c1330a8df433bafe2a0aaf893a329c6f8b5750434815f761c0",
+      "lib/domain/reading/reading_annotation.dart": "5722fcb617fd126fb38c46efb6a397791d4754af34b7b2191015af375c7efe7e",
+      "lib/domain/reading/reading_bookmark.dart": "0896d19418af2d8ccd54c74c15b1e37e83a52f70c482ff3aade455f5b271091e",
+      "lib/domain/reading/reading_highlight.dart": "238c5aa23b5309dcdd736081d5a7f12cbb0efa51b50b69f925f9539179973628",
+      "lib/domain/reading/reading_locator.dart": "0c553461bf029b2552031288d08bb67b2744db357b43614d3b5757f09cbdcdae",
+      "lib/domain/reading/reading_mode.dart": "9ccf10e73a53bcd1fb632da44e8415f2ba879531a217843398e5b208e2c17375",
+      "lib/domain/reading/reading_preference_override_repository.dart": "49804c0e0c27b32337449261a911c3fb70f8f85f2caea295f3ac0951e79a4525",
+      "lib/domain/reading/reading_progress.dart": "f438df8f7163eea6c6b4ba01741a82ad157000baaa21cf977b44ec5363c64473",
+      "lib/domain/reading/reading_progress_repository.dart": "e496ff23a6c2fa296b04ea632bf34af25f13041d9f97164b39247fc26904d030",
+      "lib/domain/reading/text_reading_preferences.dart": "516cf425acf15350ccee187d6b18ea754650c984e96bf460b14da0f7b59ba4dd",
+      "lib/domain/reading/text_reading_preferences_repository.dart": "3fe7aba89b21d28c98e0714e94de4434fe504f0b5def2bea4534e6a9695db0e8",
+      "lib/domain/settings/app_settings.dart": "fbbecae1676d855ce8ce1ab951faf7b07205870ddf93e89b98e311819d77961d",
+      "lib/domain/settings/app_settings_repository.dart": "5f0926673c5a40449a92765c58d085139b73ed85f9e7f21bb74de24220f8bc40",
+      "lib/domain/speech/speech_playback.dart": "179613649216d9b74db557b1e372af2812220f1947355ecab71737599a041e4c",
+      "lib/domain/statistics/reading_statistics.dart": "62e44e5d695f02f5388a253431e8dbc668630ff416141d9eb8c5a013ad740697",
+      "lib/features/audio/presentation/audio_book_page.dart": "428f68213d209dc44c27de550cc02b31d8fd9a093b7071206c25c3ab818a9f0e",
+      "lib/features/audio/presentation/audio_import_dialog.dart": "8f5dc4d647452a751a0baa541689d25a4d610d0f1a2dddf467cf06ee069ce0a5",
+      "lib/features/audio/presentation/audio_organization_page.dart": "1b15a4861bfdd9d79aa93ad87c6879e4e0b6ead21ba1d9a07cefe7c3e41f9aca",
+      "lib/features/audio/presentation/audio_player.dart": "32d07865ad8699a8191f7e0b5a1560b770b1d3f5f0893b6eaf383a7c69f9eda5",
+      "lib/features/audio/presentation/audio_series_page.dart": "84e790d490c97e1bb018b94e230cd9c850a34395810aa07d5494d20449f181d8",
+      "lib/features/audio/presentation/media_overlay_player.dart": "9b1f7f9a4b4c3e925595a59fc1a30893ffd8f42dafb10f57c56dfaa9b9f37052",
+      "lib/features/audio/presentation/playback_chrome.dart": "3bb9f9ada81d9cfac61db488b12a88d17598f06a81fcde7dcab2102382278e65",
+      "lib/features/audiobookshelf/presentation/audiobookshelf_source_editor.dart": "ef5b11210ebb20bfe5e8b4193b7b34d5a687438ff605a934f328b838654255ba",
+      "lib/features/audiobookshelf/presentation/audiobookshelf_source_page.dart": "4170d2a21b13958a8402a61c3229b415f174a5bc421d105a91d72a53c51e2b25",
+      "lib/features/collections/presentation/collection_label.dart": "0a1b495fff35fa5de99bc54f6e644c19ce96f2e2785f903a837d8879d577f250",
+      "lib/features/collections/presentation/collection_membership_manager.dart": "77226845acdab9d6bd9d7d04d415ea6f7950dd07a0eeb1301744ade9c0896bce",
+      "lib/features/collections/presentation/collections_page.dart": "9bc9530081f414fa5d6bb6db2eaf5bc4fa05730af76bd4a7ff0aabd86e61416d",
+      "lib/features/library/presentation/annotation_differences_page.dart": "b8aa03c53edb011eb69e73de6836acf4908566138c02b5f8e417fc43418bf87b",
+      "lib/features/library/presentation/default_cover_scope.dart": "c4ba91f3985c82d5671003ea6b9540fee2e78cf2bb0fc72db9fc6107942045c4",
+      "lib/features/library/presentation/library_landing_page.dart": "fbfc8897ecf06ae8a01340388901731e27d7b6bf43e59a98b705309e259f58f4",
+      "lib/features/library/presentation/library_navigation.dart": "177ad14be92fb6fdeab873f38d6eb1bcf28cca650c0050653df371e4a1d1e40d",
+      "lib/features/library/presentation/publication_browser_controls.dart": "24235755c2203a4d914bbfcd2cfa750faa37e9121aa023620674c9f907182222",
+      "lib/features/library/presentation/publication_card_grid_delegate.dart": "549dd7451ae1ea569be1cc09b88439eb883be6635c9bdcd112fa4f7705a7f94a",
+      "lib/features/library/presentation/publication_cover.dart": "6fca435511b813d8c4e86f63586d7f37d30e7b95c0f242e1b1e09853c9a66c8a",
+      "lib/features/library/presentation/publication_details_page.dart": "6782fb460bd1cd5740c0f1605d5ed201d3ae50c6e1bf06fad5ef611a8934763f",
+      "lib/features/library/presentation/publication_drop_target.dart": "2be862e341f9184e128bd6f3e5228024182e04cbe1f24eeeb8b72c6be817d96c",
+      "lib/features/library/presentation/publication_file_menu.dart": "b01b32b0d230ba5dd3d7055327bf9881a08af8b77f5b5a95d0776e388ff10628",
+      "lib/features/library/presentation/publication_group_entry.dart": "f5152f8602fdd3ce26ffa219123f5b20f08b8ab35740d7751ff498d3a366da91",
+      "lib/features/library/presentation/publication_list.dart": "1f1d70ab3696279e18bf3ca5357d729227827584a017dcdd79baa39a932e8d88",
+      "lib/features/library/presentation/publication_metadata_editor.dart": "a8ab280dbf2e5916118b40639e8fd591a459af0ae32c3a5b382a934963c79688",
+      "lib/features/library/presentation/publication_versions_page.dart": "beca7735b45cbb94502a3c28998f53afe97bbf4284da2bbe5ea009cb1ff2f8bf",
+      "lib/features/library/presentation/system_file_open_host.dart": "4cee9e91fd4d966189e190253cbdbb5ea9e738ae65a8d29dbdfb19372e34854e",
+      "lib/features/library/presentation/url_import_dialog.dart": "5312abf0e263b30111f94e6019297b77748097b1d2ad08ad512ef958f120f19b",
+      "lib/features/library/presentation/wifi_transfer_dialog.dart": "0e2c8202a151deab408038c01ee817e1fc010b47c4b5f948f23b305b0b8cf71f",
+      "lib/features/mansou/presentation/mansou_downloads_page.dart": "b067ab08448b94c225929efa566bc366e9424b967f7814a7be2e39508aa1cfb9",
+      "lib/features/mansou/presentation/mansou_source_administration_page.dart": "2a46042d177cb78f353c63369f0727a7bb391033a0720b60e31e5a678fd7746f",
+      "lib/features/mansou/presentation/mansou_source_editor.dart": "8d1290b5c308627eabd18164e388da43c8e77fb0d1e2f3665eb8ffec31267c09",
+      "lib/features/mansou/presentation/mansou_sources_section.dart": "916ee0389544d5c3bf8a5c9373cd9867ee4fa8b9bbcc30cb5921eef9c859b4ff",
+      "lib/features/navigation/presentation/not_found_page.dart": "2b90bea6d15e55bd7fcd200133b036538ae90232d71627e55c032261408f7515",
+      "lib/features/opds/presentation/opds_catalog_page.dart": "2cb38582ccca10fff65cbdc58dc6991fee06a4b929106265cc4d44c741fea301",
+      "lib/features/opds/presentation/opds_source_actions.dart": "9eb0719a79d02a9c7898dddf9fdd1fc618031c0c1958cb31efd76a931e19c6f2",
+      "lib/features/plugins/presentation/plugins_page.dart": "3e5e15bcc6ab94328bca30b2a3a98b3b7baf434b64b17812547f0fbf2a26afaa",
+      "lib/features/reader/presentation/annotation_colors.dart": "93d3fbfda9d6e146c21fd66dcf94630fde88a12f4dfce796c4c367ae4138b052",
+      "lib/features/reader/presentation/annotation_migration_dialog.dart": "d314da4ffae3a44fcff082c8a03479404adc83bc62268a84134a1176f443fb67",
+      "lib/features/reader/presentation/comic_curl_pages.dart": "0c1e44cfa616ac9ea5a3c33b3add2cccf325c864afc0e0e7828ff93338ab8c4d",
+      "lib/features/reader/presentation/comic_reader_page.dart": "6a593d25336afc002ba53df71203b24f94ca378a13df2bbba4ee097c4f300802",
+      "lib/features/reader/presentation/flow_block_margin_view.dart": "9905ff8763e948766a9edc6c7baeb9b4e194a02e1e3da984d12832438b5fc711",
+      "lib/features/reader/presentation/flow_book_selection_view.dart": "0ac830c0caf221a46cc0934a2b356beb57fe9869105d3ac13bddbe70c9bdbf4f",
+      "lib/features/reader/presentation/flow_border_pattern.dart": "600ca23f07cf2fd0bb05e7c877252e5cf14a4e167eb7a4c665f12722a2c16ba1",
+      "lib/features/reader/presentation/flow_collapsed_table_box.dart": "d85b2480fc0246fd39062c9e7c0c820667549b56a72dee5185c2b8df39b833af",
+      "lib/features/reader/presentation/flow_content_viewport.dart": "73c3d04fe40afda5e817ea44be8eda9b77a472e040d6c963177bcdc1f5013484",
+      "lib/features/reader/presentation/flow_footnote_dialog.dart": "3fe2dad6ad741ecb868ac43dc5ed56a47a1b3a5bcd323593193605df7b5c99fa",
+      "lib/features/reader/presentation/flow_layout_notice.dart": "ebb668cdac467517fb177a89135685a5a421db41cf7686a94ea8c9855eb50492",
+      "lib/features/reader/presentation/flow_margin_layout.dart": "fbb29cab3b4d9709cab16d300a647a053880da4357a52ca2d9aea095d89b7d26",
+      "lib/features/reader/presentation/flow_paragraph_selection.dart": "ca6fce4ff0780f68cee7e96cb3b372da4e6ca074221c40fb48fb006c363b1770",
+      "lib/features/reader/presentation/flow_pattern_border.dart": "358e289a695003cfb3b07e7d9f232f9490b10a5c79481d17d61219df13c43877",
+      "lib/features/reader/presentation/flow_reader_page.dart": "5fbb34ae02bebe464e0396764d988c15fcda3e2ee034b1e0a6b60550a3d5bae4",
+      "lib/features/reader/presentation/flow_selection_boundary.dart": "1ae298f7f4240dba06e82c033841634efc20c2d1f2c18fd05144d7a7df59cd5d",
+      "lib/features/reader/presentation/flow_spread_selection.dart": "4631df84518f58998327ac3b1720687724039a8c4c2818324d06e0f1fcc3d818",
+      "lib/features/reader/presentation/flow_table_border_painter.dart": "92723da72f8952c5536d17db5721e162cea7f50d31c12804975dca446074c4dd",
+      "lib/features/reader/presentation/flow_table_caption_layout.dart": "64873fc87555541711edf4dd797ca1084cd8c3220d8c3aba1fe8bb02ba6b5dbb",
+      "lib/features/reader/presentation/flow_table_layout.dart": "4d1b64a01b26ab42fa2369e5cb096b0bf34428b07c6123aa0ac7a6111b5bc6dd",
+      "lib/features/reader/presentation/flow_table_selection.dart": "c771399927e4f15de583c5da223ddfabb290b1d0e27daae9026ebcdff0823f1b",
+      "lib/features/reader/presentation/flow_text_decoration.dart": "c8a0657e9b84aa5c347f45d04de5ca1f4bb381ad9b76fb5a80636aec0f380e7a",
+      "lib/features/reader/presentation/flow_text_selection.dart": "5181b32c026d2edfdaf57b6fbf67162f811f51e0cd8b385b12c3a334d1500dab",
+      "lib/features/reader/presentation/flow_window_chapter_view.dart": "ae543e0f99df24acc73e0e577c7098d5cfc452cad8d3484f8230a87f771f5167",
+      "lib/features/reader/presentation/page_curl/curl_drag.dart": "f66dda1db267c51fd2ee67434416e795f81495af29f99047347f66d1152bb492",
+      "lib/features/reader/presentation/page_curl/curl_geometry.dart": "9510c8559773889c0ed5423ecdf5e9c6ee4c2f226edcb50f5a1d03a017e08b80",
+      "lib/features/reader/presentation/page_curl/curl_motion.dart": "2da5fd96e688f03974e80b65374788e0b9938c2a852e0384579487d931e27ecd",
+      "lib/features/reader/presentation/page_curl/curl_painter.dart": "05e6e7d96ea6e6ff8aefc2377732c1363096ba1786f250d24db9bd89c2c76e5e",
+      "lib/features/reader/presentation/page_curl/curl_shader_painter.dart": "8cc5acf76d3fdade326c1e32b4074213db79ceace80e469f9b4bc47188980f22",
+      "lib/features/reader/presentation/page_curl/curl_surface.dart": "c6465bfab2c7cc33d5065128797e6df659918775561c0028459adffc096d788e",
+      "lib/features/reader/presentation/page_curl/depth_sort.dart": "50c73cb06fa34f352e384bd0813c33d0361025943d5d18824d4010234020b858",
+      "lib/features/reader/presentation/page_curl/page_curl_viewport.dart": "179965bcfe03c159428de16ad1bbd2d8dd55d62b5a7740749a2131bc63662bfb",
+      "lib/features/reader/presentation/pdf_annotations_layer.dart": "c878bfb2daada892f6261f7b9e8b135044ad1ac38ea5a8798cdfd393356c5089",
+      "lib/features/reader/presentation/pdf_curl_pages.dart": "fd718d0f1e35f0ccd235be9622d97d8c819ddd425b3a81aee5c7674b83e86bed",
+      "lib/features/reader/presentation/pdf_reader_page.dart": "c9b7c1eaa3531ca51e2c2ca2932ac42dda95c92c75f9ae3e5c0599e13c2e18d7",
+      "lib/features/reader/presentation/pdf_selection_edge_scroll.dart": "89909e1a7a7277fe15f03e431cd80b04f08f2677814c09debe2ebeb950ba4161",
+      "lib/features/reader/presentation/reader_annotations_panel.dart": "a13a32b721f174133acb01fc89f578ad1f16dad9958dacae0c6c7b05fdda3c2f",
+      "lib/features/reader/presentation/reader_assistance.dart": "e2563aabb90f4800c3eb9816c4d8121cb7759071767d64194a00c304176de815",
+      "lib/features/reader/presentation/reader_background_image.dart": "b5dc50275dd1bb447d8db5d2400bf069414c1c7dde71cee78022bb60daf659b2",
+      "lib/features/reader/presentation/reader_bookmarks_panel.dart": "2a9e3e27be29e18dc3de07e158427ad0ecd83f0969b577bae5ea4bcc9e1a0349",
+      "lib/features/reader/presentation/reader_chrome.dart": "43d15355632a2affcf6d61de931d0ca94139083ea77a8651324104a0f87f3a26",
+      "lib/features/reader/presentation/reader_contents_panel.dart": "13df1bb9b0305bb2b162aac0edfba9e34a5d1f3d39d8485457354f833214973d",
+      "lib/features/reader/presentation/reader_counter_marker.dart": "a063d06fa326223dc5cb1f370d54e22e4ffe8b4abec4a900c489c823a760ffa7",
+      "lib/features/reader/presentation/reader_font_settings.dart": "5880cd33c5116c084f0e5283d2b75db57d53b870c5e893b90e5fa65974077719",
+      "lib/features/reader/presentation/reader_formula.dart": "c6423a7ef8aeba6f1105947b284bd0f46b34b10e629c732a05a7e741984e8ba9",
+      "lib/features/reader/presentation/reader_html_background.dart": "4ff6e1202f3a896ed0a4d6911640f3fcf7b9f12e3003cb3a083341f92871f512",
+      "lib/features/reader/presentation/reader_html_list_image.dart": "eed2f525c2e01c933ff810c96ce4897050278c39163bcffec0b23bd1194964c8",
+      "lib/features/reader/presentation/reader_html_list_numbering.dart": "0f61afc588cae894688de5c02fea6794e291688b9b3a6fd9b199237cbed82809",
+      "lib/features/reader/presentation/reader_image.dart": "ae68c44676c7a1ee59211a6be613229ee42c605c59859431bbcfdf8f7cb9259b",
+      "lib/features/reader/presentation/reader_list_image_marker.dart": "5eb482e3b57b784b88d6927e128b0e355564ba3c8a8464e42be70efef102fb46",
+      "lib/features/reader/presentation/reader_pair_navigation.dart": "09f1b542b4328f30e7eb8a622066c825ebb5684df98293b49e92a8f0930456a8",
+      "lib/features/reader/presentation/reader_pane_scope.dart": "f95bf383f3a005c6ad9652db069b9650bb58a405649c71c9e5435e36761e2558",
+      "lib/features/reader/presentation/reader_search_panel.dart": "ad6b10c54b9d4c4c20c5039e641d613122a289cf05a9f4ec1c3a3348f65059a1",
+      "lib/features/reader/presentation/reader_settings_surface.dart": "199f5e8a8684f03f5cf43e74105fe5af80ed04c8deede93d926255c248ef2fd2",
+      "lib/features/reader/presentation/reader_statistics.dart": "ccbb88913292de3d839bedab8164a47369bf359e3f2bf205d364d137a606ec61",
+      "lib/features/reader/presentation/reader_workspace_page.dart": "9303c03afc2d022c2d2a5f9c56f856454c09ca48a5b4dae4a8a264c549e6485e",
+      "lib/features/search/presentation/search_page.dart": "d0efcb244d1a2bc1a9a748fe8596c318621797380df7baadeceec27d602c7d84",
+      "lib/features/settings/presentation/backup_settings.dart": "564b5dd284c45cfa12eb68190a936247512009938504013b6e2173a4ae094c4b",
+      "lib/features/settings/presentation/default_cover_settings.dart": "66e5f1ce5571d0d1b6475b7f79c78dea0c1e96641fe8df2b813e67b66e5b733d",
+      "lib/features/settings/presentation/reading_statistics_settings.dart": "31e36c00067c644f2120834b8bfd2078af7245daa530dca9770e985a17c54a07",
+      "lib/features/settings/presentation/settings_page.dart": "35b74192ff20a1e76b1045e335992f2c80643f5a9885c68a93b02598a42d42dc",
+      "lib/features/shared/presentation/fbooks_dialog.dart": "5152884ebe53750c3a73d25a5fb5dafbe1bf0179c64a7b29e8cfaab43676c94c",
+      "lib/features/sources/presentation/browse_page.dart": "46f41748d61c3207d0217c33b0fb38c6b39e6685ccd9afdaa17f1cd3630755d5",
+      "lib/features/sources/presentation/catalog_book_details_page.dart": "95ce6033a17fb447e96942ddf9eb34f4dd71efa473a757fd1b0501b6f8dc51d6",
+      "lib/features/sources/presentation/sources_page.dart": "403171804ab9b3e7235341cf07eeebae737a19246084062fb1ef6c821d12f68d",
+      "lib/features/speech/presentation/speech_player.dart": "154f2b1aea9748c787f569ca51ddff0651aa0b8ce03e56b63aa10f6c9e85b01e",
+      "lib/features/transfers/presentation/transfer_tasks_page.dart": "2f66bdba51b11b9c0eeb7110ee0fbd49e21a044ca08fab12d02499a45f87ee9c",
+      "lib/gen/assets.gen.dart": "c3ab6a44d13943a7ea17e788fbfe5f4fc9770c79c8f183c06fe97c906b798c47",
+      "lib/l10n/app_en.arb": "5c58943fd6afc1c636dadb995d633bda3dd21a3e0f334e5ade97678e2e3574af",
+      "lib/l10n/app_localizations.dart": "236ce58672f34f576574797feb3018dfa3fa66fc365ba861742fc7a8681b88dd",
+      "lib/l10n/app_localizations_en.dart": "5b3c1ea5be2b2c87d9311b1e6c81a031a157dc620923bff0f36b11491408df52",
+      "lib/l10n/app_localizations_zh.dart": "dd816688f3e0702b8504e34977c0bf7529be2d33b67a991a90f5dc58820b1bbb",
+      "lib/l10n/app_zh.arb": "d24a9c02373484eedbe4ebd63727813af84864e182b8d61ad057890d50b0ef31",
+      "lib/main.dart": "c8e6f6630db80d3bd9455a20785594308ae8dca527095bd349838bd87aa36d63",
+      "pubspec.lock": "496b5d56998c6592e3df398577364135b0634e1ed41b67f9eb4a6c0d85e7cc05",
+      "pubspec.yaml": "4f602a88d2366d89a7f3ea62ab0d5f27bd3a8357a805032d3b409afb8ce34fcd",
+      "tool/epub_native_probe_paths.dart": "d8391097fca0cf2332aaec81b8453e4a61df19791769b0ab1fd261f3a159e615",
+      "tool/probe_annotation_differences.dart": "b54a2748a465a8fcf3eb09806ce2f2df44f2f5b495469a2933b9c9f5d3c9c742",
+      "tool/probe_annotation_safety.dart": "313859fe005c973a97570679b47c7142b1be6ea0ac672c0d62f3b4aead2bef62",
+      "tool/probe_publication_versions.dart": "e01362ed0d484cc9b0a5ae1e288f4a1fff7f537d5566a18a301f290d7346f9c7"
+    }
+  },
+  "implementation": [
+    "Strong fixed-original identities and streaming per-chapter catalogs",
+    "Unique chapter/paragraph correspondence before UTF-16 character difference",
+    "All optimal character alignments plus repeated-quote guard; no first/maximum-score guessed binding",
+    "Per-chapter shared sparse mappings and bounded worker-isolate computation; processed chapter texts not retained in the plan",
+    "All segments strictly verified; reversed cross-chapter/page selections require explicit reselection",
+    "Atomic batch commit with head generation, original snapshots, active binding CAS and persisted source/target proofs",
+    "Analysis cancellation writes nothing; cancellation/conflict inside transaction rolls back all bindings and operation provenance",
+    "User confirmation/undo history is not overridden by future automatic analysis",
+    "Three-size review UI, new/old comparison, explicit manual selection and atomic batch undo"
+  ],
+  "automated": {
+    "analysis": {
+      "passed": true,
+      "log": "/private/tmp/fbooks-ann03-final-chain-analysis-20261210.log"
+    },
+    "fullSuite": {
+      "passed": true,
+      "count": 5759,
+      "log": "/private/tmp/fbooks-ann03-full-tests-20261210.log",
+      "qualification": "Before the one additional chained-Provider regression; no production inputs changed afterward"
+    },
+    "additionalChainedProviderContract": {
+      "passed": true,
+      "count": 1,
+      "log": "/private/tmp/fbooks-ann03-chained-migration-20261210.log"
+    },
+    "storageAndBackupContracts": {
+      "passed": true,
+      "count": 17,
+      "log": "/private/tmp/fbooks-ann03-backup-contract-20261210.log"
+    },
+    "threeSizeWidgets": {
+      "passed": true,
+      "count": 5,
+      "logicalSizes": [
+        [
+          360,
+          800
+        ],
+        [
+          800,
+          1000
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "log": "/private/tmp/fbooks-ann03-three-size-ui-qualified-20261210.log"
+    },
+    "controlledBatch": {
+      "count": 500,
+      "restored": 300,
+      "pendingConfirmation": 200,
+      "unlocatable": 0,
+      "misplaced": 0,
+      "computedChapters": 1,
+      "prepareMs": 1064,
+      "commitMs": 470,
+      "baselineRssBytes": 356810752,
+      "sampledPeakRssBytes": 369213440,
+      "rssSampleIntervalMs": 10,
+      "scope": "Host Flutter test process; real TXT fixed inputs and SQLite; sampled RSS, not OS lifetime peak"
+    }
+  },
+  "native": {
+    "ios": {
+      "passed": true,
+      "model": "iPhone 12",
+      "artifacts": {
+        "bundle": "com.github.vonhezhou.fbooks.perf02BaselineIOS20261210",
+        "app": "/private/tmp/fbooks-ann03-20261210/ann03-ios.app",
+        "signedAndVerified": true,
+        "shareExtensionExcludedFromIsolatedHost": true,
+        "profileSha256": "b010651dec4a70a93fc06a78b4679d3a83e5850c4e8affbeced17ea2e28cda69",
+        "executableSha256": "59635ab931c287a7dd85a89f2441497bb2ae9c93d9d70a0288f4adb3f4238e6f",
+        "appFrameworkSha256": "c87473e1bb23e2d6e8279609f78a8a7b2f3349c325c8aa9fe0e0e3403a6de62d"
+      },
+      "initial": {
+        "pid": 13902,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": null,
+        "versions": [],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "valid",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "valid",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          }
+        ],
+        "bindings": [],
+        "painted": [],
+        "word": null,
+        "wordCenter": null,
+        "devicePixelRatio": 3.0,
+        "errors": [],
+        "differenceOperations": []
+      },
+      "afterAutomaticRestore": {
+        "pid": 13902,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "929bf008-a5e3-4bea-9e57-a6c791e0b95f",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": true,
+            "retained": false,
+            "bytes": 117,
+            "exists": true
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "valid",
+            "bindingId": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+            "targetQuote": "The original quote and note must survive.",
+            "targetLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":37,\"end\":72}"
+          }
+        ],
+        "bindings": [
+          {
+            "id": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+            "annotationId": "unchanged-note",
+            "versionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796907722000,\"updatedAt\":1796907722000}",
+            "revokedAt": null
+          }
+        ],
+        "painted": [],
+        "word": null,
+        "wordCenter": null,
+        "devicePixelRatio": 3.0,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "e34e5baa-c16b-456e-b687-f3bb309b7052",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "929bf008-a5e3-4bea-9e57-a6c791e0b95f",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "afterAutomaticColdRestore": {
+        "pid": 13907,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "929bf008-a5e3-4bea-9e57-a6c791e0b95f",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": true,
+            "retained": false,
+            "bytes": 117,
+            "exists": true
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "valid",
+            "bindingId": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+            "targetQuote": "The original quote and note must survive.",
+            "targetLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":37,\"end\":72}"
+          }
+        ],
+        "bindings": [
+          {
+            "id": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+            "annotationId": "unchanged-note",
+            "versionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796907722000,\"updatedAt\":1796907722000}",
+            "revokedAt": null
+          }
+        ],
+        "painted": [
+          {
+            "id": "unchanged-note",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":37,\"end\":72}"
+          }
+        ],
+        "word": "revised",
+        "wordCenter": {
+          "x": 77.50595003575084,
+          "y": 166.70000076293945
+        },
+        "devicePixelRatio": 3.0,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "e34e5baa-c16b-456e-b687-f3bb309b7052",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "929bf008-a5e3-4bea-9e57-a6c791e0b95f",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "afterUndoAndRepeatReview": {
+        "pid": 13907,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "929bf008-a5e3-4bea-9e57-a6c791e0b95f",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": true,
+            "retained": false,
+            "bytes": 117,
+            "exists": true
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          }
+        ],
+        "bindings": [
+          {
+            "id": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+            "annotationId": "unchanged-note",
+            "versionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796907722000,\"updatedAt\":1796907722000}",
+            "revokedAt": "2026-12-10T21:08:29.000"
+          }
+        ],
+        "painted": [],
+        "word": null,
+        "wordCenter": null,
+        "devicePixelRatio": 3.0,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "e34e5baa-c16b-456e-b687-f3bb309b7052",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "929bf008-a5e3-4bea-9e57-a6c791e0b95f",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "finalColdAfterManualAndCleanup": {
+        "pid": 13911,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "929bf008-a5e3-4bea-9e57-a6c791e0b95f",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": false,
+            "retained": false,
+            "bytes": 117,
+            "exists": false
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "valid",
+            "bindingId": "d9b1d671-6c9d-4cb4-8e26-6e8e53e50409",
+            "targetQuote": "revised",
+            "targetLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":12,\"end\":19}"
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          }
+        ],
+        "bindings": [
+          {
+            "id": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+            "annotationId": "unchanged-note",
+            "versionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796907722000,\"updatedAt\":1796907722000}",
+            "revokedAt": "2026-12-10T21:08:29.000"
+          },
+          {
+            "id": "d9b1d671-6c9d-4cb4-8e26-6e8e53e50409",
+            "annotationId": "original-note",
+            "versionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+            "quote": "revised",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":12,\\\"end\\\":19}\"},\"quote\":\"revised\"}]}",
+            "originalJson": "{\"id\":\"original-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\",\"quote\":\"part\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":1,\\\\\\\"end\\\\\\\":5}\\\"},\\\"quote\\\":\\\"part\\\"}]}\",\"color\":\"yellow\",\"note\":\"Preserve this original note\",\"createdAt\":1796907722000,\"updatedAt\":1796907722000}",
+            "revokedAt": null
+          }
+        ],
+        "painted": [
+          {
+            "id": "original-note",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":12,\"end\":19}"
+          }
+        ],
+        "word": "revised",
+        "wordCenter": {
+          "x": 80.16770286709067,
+          "y": 166.70000076293945
+        },
+        "devicePixelRatio": 3.0,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "e34e5baa-c16b-456e-b687-f3bb309b7052",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "929bf008-a5e3-4bea-9e57-a6c791e0b95f",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "46ae7b54-cbbc-42d3-88f6-7951b0a551ac",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "60c1f6f3-d7da-4dd7-8668-ce6fc07f8db2",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "checks": [
+        "Changed note never automatically painted",
+        "Only unchanged note automatically restored and painted",
+        "Raw original rows exact throughout",
+        "Automatic migration and provenance survive new PID",
+        "Single-note undo after cold restart retained; repeat analysis does not restore it",
+        "Changed note explicitly selected through native longpress and formally confirmed",
+        "Old original cleanup preserves original annotations, undo history and difference provenance",
+        "Final new PID preserves manual target and revoked automatic binding"
+      ],
+      "pdfContract": {
+        "passed": true,
+        "successAndInvalidInput": true,
+        "immutableOriginalAnnotation": true,
+        "independentMigrationAndUndo": true,
+        "retainedOriginalVerified": true,
+        "explicitCleanup": true,
+        "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+        "automaticDifferenceAndBatchUndo": true
+      },
+      "evidenceDirectory": "/private/tmp/fbooks-ann03-20261210"
+    },
+    "android": {
+      "passed": true,
+      "model": "Redmi K70 Pro",
+      "completedDate": "2026-12-11",
+      "artifacts": {
+        "package": "com.github.vonhezhou.fbooks.perf02Baseline20261210",
+        "activity": "com.github.vonhezhou.fbooks.MainActivity",
+        "sha256": "60ca8d16f831f29159a890fac9446481044068c558a2108675e128755146830c",
+        "bytes": 63889186
+      },
+      "initial": {
+        "pid": 27857,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": null,
+        "versions": [],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "valid",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "valid",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          }
+        ],
+        "bindings": [],
+        "painted": [],
+        "word": null,
+        "wordCenter": null,
+        "devicePixelRatio": 2.625,
+        "errors": [],
+        "differenceOperations": []
+      },
+      "afterAutomaticRestore": {
+        "pid": 27857,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "38f7ef3e-f332-40de-931e-579870fedc0e",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": true,
+            "retained": false,
+            "bytes": 117,
+            "exists": true
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "valid",
+            "bindingId": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+            "targetQuote": "The original quote and note must survive.",
+            "targetLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":37,\"end\":72}"
+          }
+        ],
+        "bindings": [
+          {
+            "id": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+            "annotationId": "unchanged-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": null
+          }
+        ],
+        "painted": [],
+        "word": null,
+        "wordCenter": null,
+        "devicePixelRatio": 2.625,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "56320e46-4654-4c6c-8c56-6fc9d7a363cc",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "38f7ef3e-f332-40de-931e-579870fedc0e",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "76c30c04-b6de-4fde-8e27-86c539ac8218"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "afterAutomaticColdRestore": {
+        "pid": 30151,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "38f7ef3e-f332-40de-931e-579870fedc0e",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": true,
+            "retained": false,
+            "bytes": 117,
+            "exists": true
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "valid",
+            "bindingId": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+            "targetQuote": "The original quote and note must survive.",
+            "targetLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":37,\"end\":72}"
+          }
+        ],
+        "bindings": [
+          {
+            "id": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+            "annotationId": "unchanged-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": null
+          }
+        ],
+        "painted": [
+          {
+            "id": "unchanged-note",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":37,\"end\":72}"
+          }
+        ],
+        "word": "revised",
+        "wordCenter": {
+          "x": 167.62733365637916,
+          "y": 159.31904647463844
+        },
+        "devicePixelRatio": 2.625,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "56320e46-4654-4c6c-8c56-6fc9d7a363cc",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "38f7ef3e-f332-40de-931e-579870fedc0e",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "76c30c04-b6de-4fde-8e27-86c539ac8218"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "afterUndoAndRepeatReview": {
+        "pid": 30151,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "38f7ef3e-f332-40de-931e-579870fedc0e",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": true,
+            "retained": false,
+            "bytes": 117,
+            "exists": true
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          }
+        ],
+        "bindings": [
+          {
+            "id": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+            "annotationId": "unchanged-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": "2026-12-11T08:47:37.000"
+          }
+        ],
+        "painted": [],
+        "word": null,
+        "wordCenter": null,
+        "devicePixelRatio": 2.625,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "56320e46-4654-4c6c-8c56-6fc9d7a363cc",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "38f7ef3e-f332-40de-931e-579870fedc0e",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "76c30c04-b6de-4fde-8e27-86c539ac8218"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "correctedManualTarget": {
+        "pid": 30151,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "38f7ef3e-f332-40de-931e-579870fedc0e",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": true,
+            "retained": false,
+            "bytes": 117,
+            "exists": true
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "valid",
+            "bindingId": "278dd0cc-77c8-4a3e-8d45-3430c3b32af2",
+            "targetQuote": "revised",
+            "targetLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":12,\"end\":19}"
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          }
+        ],
+        "bindings": [
+          {
+            "id": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+            "annotationId": "unchanged-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": "2026-12-11T08:47:37.000"
+          },
+          {
+            "id": "798af364-de91-4617-bcc4-6904d8b82787",
+            "annotationId": "original-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "passage",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":19,\\\"end\\\":26}\"},\"quote\":\"passage\"}]}",
+            "originalJson": "{\"id\":\"original-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\",\"quote\":\"part\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":1,\\\\\\\"end\\\\\\\":5}\\\"},\\\"quote\\\":\\\"part\\\"}]}\",\"color\":\"yellow\",\"note\":\"Preserve this original note\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": "2026-12-11T08:51:02.000"
+          },
+          {
+            "id": "278dd0cc-77c8-4a3e-8d45-3430c3b32af2",
+            "annotationId": "original-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "revised",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":12,\\\"end\\\":19}\"},\"quote\":\"revised\"}]}",
+            "originalJson": "{\"id\":\"original-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\",\"quote\":\"part\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":1,\\\\\\\"end\\\\\\\":5}\\\"},\\\"quote\\\":\\\"part\\\"}]}\",\"color\":\"yellow\",\"note\":\"Preserve this original note\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": null
+          }
+        ],
+        "painted": [
+          {
+            "id": "original-note",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":12,\"end\":19}"
+          }
+        ],
+        "word": "revised",
+        "wordCenter": {
+          "x": 69.60368347167969,
+          "y": 159.31904647463844
+        },
+        "devicePixelRatio": 2.625,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "56320e46-4654-4c6c-8c56-6fc9d7a363cc",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "38f7ef3e-f332-40de-931e-579870fedc0e",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "76c30c04-b6de-4fde-8e27-86c539ac8218"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "finalColdAfterManualAndCleanup": {
+        "pid": 32730,
+        "schema": 16,
+        "pdfContract": {
+          "passed": true,
+          "successAndInvalidInput": true,
+          "immutableOriginalAnnotation": true,
+          "independentMigrationAndUndo": true,
+          "retainedOriginalVerified": true,
+          "explicitCleanup": true,
+          "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+          "automaticDifferenceAndBatchUndo": true
+        },
+        "head": {
+          "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+          "generation": 2
+        },
+        "versions": [
+          {
+            "id": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "sha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+            "available": true,
+            "retained": false,
+            "bytes": 141,
+            "exists": true
+          },
+          {
+            "id": "38f7ef3e-f332-40de-931e-579870fedc0e",
+            "sha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+            "available": false,
+            "retained": false,
+            "bytes": 117,
+            "exists": false
+          }
+        ],
+        "annotations": [
+          {
+            "id": "original-note",
+            "quote": "part",
+            "note": "Preserve this original note",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\"},\"quote\":\"part\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":1,\"end\":5}",
+            "state": "valid",
+            "bindingId": "278dd0cc-77c8-4a3e-8d45-3430c3b32af2",
+            "targetQuote": "revised",
+            "targetLocator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":12,\"end\":19}"
+          },
+          {
+            "id": "unchanged-note",
+            "quote": "The original quote and note must survive.",
+            "note": "Automatically restore only verified unchanged text",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"99-94ac44fc-596ea7ba\",\"start\":16,\"end\":51}",
+            "state": "unlocatable",
+            "bindingId": null,
+            "targetQuote": null,
+            "targetLocator": null
+          }
+        ],
+        "bindings": [
+          {
+            "id": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+            "annotationId": "unchanged-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "The original quote and note must survive.",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+            "originalJson": "{\"id\":\"unchanged-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\",\"quote\":\"The original quote and note must survive.\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":16,\\\\\\\"end\\\\\\\":51}\\\"},\\\"quote\\\":\\\"The original quote and note must survive.\\\"}]}\",\"color\":\"green\",\"note\":\"Automatically restore only verified unchanged text\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": "2026-12-11T08:47:37.000"
+          },
+          {
+            "id": "798af364-de91-4617-bcc4-6904d8b82787",
+            "annotationId": "original-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "passage",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":19,\\\"end\\\":26}\"},\"quote\":\"passage\"}]}",
+            "originalJson": "{\"id\":\"original-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\",\"quote\":\"part\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":1,\\\\\\\"end\\\\\\\":5}\\\"},\\\"quote\\\":\\\"part\\\"}]}\",\"color\":\"yellow\",\"note\":\"Preserve this original note\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": "2026-12-11T08:51:02.000"
+          },
+          {
+            "id": "278dd0cc-77c8-4a3e-8d45-3430c3b32af2",
+            "annotationId": "original-note",
+            "versionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+            "quote": "revised",
+            "proof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":12,\\\"end\\\":19}\"},\"quote\":\"revised\"}]}",
+            "originalJson": "{\"id\":\"original-note\",\"publicationId\":\"ann02-fixture\",\"locatorType\":\"text-range\",\"locatorValue\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":1,\\\"end\\\":5}\",\"quote\":\"part\",\"anchorProof\":\"{\\\"version\\\":1,\\\"publicationId\\\":\\\"ann02-fixture\\\",\\\"source\\\":{\\\"scope\\\":\\\"original-file\\\",\\\"algorithm\\\":\\\"sha256\\\",\\\"digest\\\":\\\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\\\"},\\\"parts\\\":[{\\\"locator\\\":{\\\"type\\\":\\\"text-range\\\",\\\"value\\\":\\\"{\\\\\\\"index\\\\\\\":0,\\\\\\\"offset\\\\\\\":0,\\\\\\\"paragraph\\\\\\\":null,\\\\\\\"character\\\\\\\":null,\\\\\\\"chapter\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"version\\\\\\\":1,\\\\\\\"key\\\\\\\":\\\\\\\"text:body\\\\\\\",\\\\\\\"revision\\\\\\\":\\\\\\\"99-94ac44fc-596ea7ba\\\\\\\",\\\\\\\"start\\\\\\\":1,\\\\\\\"end\\\\\\\":5}\\\"},\\\"quote\\\":\\\"part\\\"}]}\",\"color\":\"yellow\",\"note\":\"Preserve this original note\",\"createdAt\":1796949846000,\"updatedAt\":1796949846000}",
+            "revokedAt": null
+          }
+        ],
+        "painted": [
+          {
+            "id": "original-note",
+            "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"text:body\",\"version\":1,\"key\":\"text:body\",\"revision\":\"121-60ccb5af-db61373d\",\"start\":12,\"end\":19}"
+          }
+        ],
+        "word": "revised",
+        "wordCenter": {
+          "x": 115.39731717790876,
+          "y": 159.31904647463844
+        },
+        "devicePixelRatio": 2.625,
+        "errors": [],
+        "differenceOperations": [
+          {
+            "id": "56320e46-4654-4c6c-8c56-6fc9d7a363cc",
+            "state": "committed",
+            "payload": {
+              "version": 1,
+              "algorithm": "unique-paragraph-all-optimal-lcs-v1",
+              "sourceVersionId": "38f7ef3e-f332-40de-931e-579870fedc0e",
+              "sourceSha256": "92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4",
+              "targetVersionId": "cdfb736a-a599-4467-bc2c-75945d306e51",
+              "targetSha256": "0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391",
+              "generation": 2,
+              "bindingIds": [
+                "76c30c04-b6de-4fde-8e27-86c539ac8218"
+              ],
+              "mappings": [
+                {
+                  "annotationId": "unchanged-note",
+                  "bindingId": "76c30c04-b6de-4fde-8e27-86c539ac8218",
+                  "sourceProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"92edad7548d8eb9bfdb356ba21101e9e38e84aa0446b50480aedf17d15beb9a4\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"99-94ac44fc-596ea7ba\\\",\\\"start\\\":16,\\\"end\\\":51}\"},\"quote\":\"The original quote and note must survive.\"}]}",
+                  "targetProof": "{\"version\":1,\"publicationId\":\"ann02-fixture\",\"source\":{\"scope\":\"original-file\",\"algorithm\":\"sha256\",\"digest\":\"0f5da0fb0378879afbda659ca61d51bffea2afd61f998c67cb1fdac171921391\"},\"parts\":[{\"locator\":{\"type\":\"text-range\",\"value\":\"{\\\"index\\\":0,\\\"offset\\\":0,\\\"paragraph\\\":null,\\\"character\\\":null,\\\"chapter\\\":\\\"text:body\\\",\\\"version\\\":1,\\\"key\\\":\\\"text:body\\\",\\\"revision\\\":\\\"121-60ccb5af-db61373d\\\",\\\"start\\\":37,\\\"end\\\":72}\"},\"quote\":\"The original quote and note must survive.\"}]}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "checks": [
+        "Real PDF SDK automatic difference and batch undo contract passed",
+        "Changed note never automatically painted; unchanged note restored and painted",
+        "Observed initial record fields id/quote/note/proof/locator exact throughout",
+        "Automatic migration and provenance survive new PID",
+        "Single-note undo after cold restart retained; repeat analysis creates no new binding or operation",
+        "Native manual preview strictly verified part to revised before corrected confirmation",
+        "Previous mis-selected passage binding formally revoked and retained as failure history",
+        "Explicit cleanup leaves current original, all annotations/undo history/provenance",
+        "Final new PID preserves corrected target, prior undo/failure history and actual highlight"
+      ],
+      "pdfContract": {
+        "passed": true,
+        "successAndInvalidInput": true,
+        "immutableOriginalAnnotation": true,
+        "independentMigrationAndUndo": true,
+        "retainedOriginalVerified": true,
+        "explicitCleanup": true,
+        "sourceSha256": "6a6afc896fbb767ff23f6816bcd68ef0755de06b95db2713fddad32c22159648",
+        "automaticDifferenceAndBatchUndo": true
+      },
+      "evidenceDirectory": "/private/tmp/fbooks-ann03-20261210",
+      "installResumeLog": "/private/tmp/fbooks-ann03-20261210/android-install-resume-20261211.log"
+    }
+  },
+  "cleanup": {
+    "iosWdaSessionClosed": true,
+    "iosDedicatedPackageUninstalled": true,
+    "androidSettingsRestored": {
+      "stay_on_while_plugged_in": "0",
+      "screen_off_timeout": "600000"
+    },
+    "androidIndependentPackageAbsent": true,
+    "androidInstalledANN03": false,
+    "androidForwardCreated": false,
+    "androidBusinessInputsSent": false,
+    "ownProcessesStopRequested": [
+      57725,
+      57740,
+      57769
+    ],
+    "ownDriverAndTunnelsExited": true,
+    "xctestExit": 75,
+    "xctestMeaning": "Intentionally stopped after completed iOS business acceptance; not counted as XCTest suite pass",
+    "androidResume": {
+      "passed": true,
+      "settingsRestored": {
+        "stay_on_while_plugged_in": "0",
+        "screen_off_timeout": "600000"
+      },
+      "ownForwardRemoved": true,
+      "ownXmlRemoved": true,
+      "dedicatedPackageUninstalled": true,
+      "mainPackageNotOperated": true
+    },
+    "passed": true
+  },
+  "retainedFailures": [
+    {
+      "classification": "introduced and fixed",
+      "phase": "domain/storage regression",
+      "cause": "Global character LCS could assemble a longer match across newly duplicated paragraphs and misattach a note",
+      "resolution": "Establish structural paragraph correspondence first; refuse multi-paragraph ambiguity; repeated quote within changed paragraph requires confirmation",
+      "raw": "/private/tmp/fbooks-ann03-difference-storage-20261210.log"
+    },
+    {
+      "classification": "introduced and fixed",
+      "phase": "initial analysis",
+      "cause": "Four missing brace lint findings",
+      "resolution": "Explicit blocks",
+      "raw": "/private/tmp/fbooks-ann03-initial-analysis-20261210.log"
+    },
+    {
+      "classification": "test scheduling",
+      "phase": "three-size UI, 5 failures",
+      "cause": "Real filesystem/isolate work started under Widget FakeAsync",
+      "resolution": "Start external I/O in runAsync without enlarging deadline",
+      "raw": "/private/tmp/fbooks-ann03-three-size-ui-20261210.log"
+    },
+    {
+      "classification": "test selector",
+      "phase": "UI diagnostic, 1 failure",
+      "cause": "SelectableText introduces additional Scrollables; default scroll selector was ambiguous",
+      "resolution": "Select actual root list Scrollable",
+      "raw": "/private/tmp/fbooks-ann03-ui-zone-diagnostic-20261210.log"
+    },
+    {
+      "classification": "test visibility assertion",
+      "phase": "phone UI, 1 failure",
+      "cause": "Undo already persisted, but lazy list notification was offscreen",
+      "resolution": "Observe pending state and scroll to the notification; do not repeat undo",
+      "raw": "/private/tmp/fbooks-ann03-three-size-ui-fixed-20261210.log"
+    },
+    {
+      "classification": "introduced and fixed",
+      "phase": "final analysis",
+      "cause": "Probe missing Drift BooleanExpressionOperators import; metric output used print",
+      "resolution": "Import named extension; persist metrics JSON without print",
+      "raw": "/private/tmp/fbooks-ann03-final-analysis-20261210.log"
+    },
+    {
+      "classification": "environment, resolved on explicit user readiness",
+      "phase": "Android installation",
+      "cause": "INSTALL_FAILED_USER_RESTRICTED: Install canceled by user",
+      "resolution": "No app/book input sent; awaiting user readiness to allow next single installation; not retried",
+      "resolvedDate": "2026-12-11",
+      "resumeResult": "One new installation attempt succeeded after user readiness; original rejection retained"
+    },
+    {
+      "classification": "acceptance bootstrap",
+      "phase": "iOS session discovery",
+      "cause": "Fresh WDA had no sessionId; initial script assumed an existing session",
+      "resolution": "Create own session explicitly; do not restart driver"
+    },
+    {
+      "classification": "system permission sheets",
+      "phase": "iOS initial frontmost guard",
+      "cause": "Springboard owned local-network and wireless-data prompts; another read occurred during sheet transition",
+      "resolution": "Read actual prompt, deny isolated-host network access, continue via USB; guards prevented book input"
+    },
+    {
+      "classification": "cleanup assertion",
+      "phase": "Android package absence",
+      "cause": "pm path returns 1 for an absent package, raising before cleanup JSON write; settings were already restored",
+      "resolution": "Verify exact package absence via pm list packages; verify already-restored settings without replaying writes"
+    },
+    {
+      "classification": "acceptance precondition",
+      "date": "2026-12-11",
+      "phase": "Android first cold-start open",
+      "cause": "Focused window guard rejected the immediate read after am start; no open-book input sent",
+      "resolution": "Observe actual home page then send previously unsent open action; final cold start used am start -W",
+      "raw": "/private/tmp/fbooks-ann03-20261210/android-cold-home-observed.xml"
+    },
+    {
+      "classification": "acceptance mis-selection, corrected",
+      "date": "2026-12-11",
+      "phase": "Android manual target",
+      "cause": "Diagnostic wordCenter led to native selection passage instead of planned revised; preview was not asserted before the initial confirmation",
+      "resolution": "Preserve wrong binding and failed assertion, formally revoke it; use fresh OS crop to select revised, assert exact original/target preview before corrected confirmation",
+      "raw": {
+        "wrongConfirmed": "/private/tmp/fbooks-ann03-20261210/android-manual-confirmed.json",
+        "wrongTargetRevoked": "/private/tmp/fbooks-ann03-20261210/android-wrong-target-undone.json",
+        "observedCrop": "/private/tmp/fbooks-ann03-20261210/android-correct-word-crop.png",
+        "correctedPreview": "/private/tmp/fbooks-ann03-20261210/android-correct-preview-verified.xml",
+        "correctedTarget": "/private/tmp/fbooks-ann03-20261210/android-manual-corrected.json"
+      },
+      "qualification": "Product preview reflected actual passage selection. Underlying diagnostic center offset was not investigated; it is not treated as a confirmed product selection defect or an accurate input coordinate."
+    },
+    {
+      "classification": "acceptance control-state assertion",
+      "date": "2026-12-11",
+      "phase": "Android close/cleanup",
+      "cause": "Unconditional center tap hid already visible controls; Close selector rejected input, so cleanup had not run and a following cleanup assertion failed",
+      "resolution": "Retain not-yet-cleaned observation; read actual controls, show once, formally close, verify cleanup prompt and confirm once",
+      "raw": "/private/tmp/fbooks-ann03-20261210/android-cleanup-not-run-observation.json"
+    }
+  ],
+  "boundaries": [
+    "Original two UI notes are seeded from trusted fixture; system picker is a controlled external boundary, formal production version/reader/migration UI executes actual operations",
+    "Native PDF SDK tests a changed and an unchanged selection, automatic batch commit/undo, invalid input and original retention; this is not a full PDF selection UI matrix",
+    "Tablet/desktop are Widget interaction sizes, not manual native acceptance",
+    "Complex multiple modified paragraph regions, duplicate quotes without reliable structural identity and exceeded budgets stay pending; no real-book recovery ratio promised",
+    "500-note measurements are host test process sampled RSS and elapsed time; not phone performance or OS lifetime peak",
+    "No ANN-04 CFI implementation yet; remaining cross-stage ANN-05 coverage is not marked complete",
+    "Both phone native flows passed within declared controlled-fixture scope; ANN-04 and remaining ANN-05 cross-stage coverage are still unfinished"
+  ],
+  "visualEvidence": {
+    "review": {
+      "original": "/private/tmp/fbooks-ann03-20261210/ios-review.png",
+      "optimized": "/private/tmp/fbooks-ann03-20261210/ios-review-small.jpg",
+      "originalBytes": 692435,
+      "resizedPngBytes": 1099196,
+      "optimizedBytes": 218282,
+      "longEdge": 1600,
+      "reviewed": true,
+      "qualification": "Original retained; selected readable JPEG by actual bytes before upload"
+    },
+    "androidReview": {
+      "original": "/private/tmp/fbooks-ann03-20261210/android-review.png",
+      "optimized": "/private/tmp/fbooks-ann03-20261210/android-review-small.jpg",
+      "originalBytes": 327015,
+      "resizedPngBytes": 386792,
+      "optimizedBytes": 233383,
+      "longEdge": 1600,
+      "reviewed": true,
+      "qualification": "Original retained; readable JPEG chosen by actual bytes before upload"
+    }
+  },
+  "completedDate": "2026-12-11",
+  "completedBacklogDefinition": "- [ ] **ANN-03：内容差异映射与批量迁移**。2026-12-10 已批准[方案与文档回写](../docs/publication-versions.md#ann-03已批准的差异映射与批量迁移方案)。先确定章节对应，再比较段落顺序和文本\n  变化，结合上下文与来源身份处理前文增删、章节改名及重排；每章共享差异结果，\n  不为每条批注重复扫描整书。明确对应的未修改范围自动恢复；修改、删除及无法\n  消歧的重复候选展示新旧对照，交用户确认，不按旧序号、首个同句或最高分猜测绑定。\n  跨章批注必须验证全部分段，保留原引文及迁移来源。"
+}

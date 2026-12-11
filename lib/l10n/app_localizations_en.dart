@@ -2634,4 +2634,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get annotationUndoMigration => 'Undo this migration';
+
+  @override
+  String get annDifferencesTitle => 'Review and migrate annotations';
+
+  @override
+  String get annDifferencesExplanation =>
+      'Unique, unchanged selections are restored automatically. Changed or ambiguous selections need your review. Original annotations and quotes are retained.';
+
+  @override
+  String annDifferencesProgress(int completed, int total) {
+    return 'Checking annotations: $completed / $total';
+  }
+
+  @override
+  String get annDifferencesSaving => 'Saving verified positions…';
+
+  @override
+  String annDifferencesSummary(
+    int restored,
+    int valid,
+    int pending,
+    int missing,
+  ) {
+    return 'Restored: $restored · Already valid: $valid · Needs review: $pending · Unable to locate: $missing';
+  }
+
+  @override
+  String get annDifferencesCancelled =>
+      'Analysis cancelled. No migration was saved.';
+
+  @override
+  String get annDifferencesRestored => 'Automatically restored';
+
+  @override
+  String get annDifferencesUndo => 'Undo this batch of automatic migrations';
+
+  @override
+  String get annDifferencesUndone =>
+      'This batch was undone. Original annotations and migration history are retained.';
+
+  @override
+  String get annDifferencesOpenReader =>
+      'Open latest version to select a new position';
+
+  @override
+  String get annDifferencesManualHelp =>
+      'Select the new text in the reader, choose Highlight or Add note, then choose the original annotation and confirm the comparison.';
+
+  @override
+  String get annDifferencesCurrentContext => 'Current text for comparison';
+
+  @override
+  String get annDifferencesSourceQuote => 'Quote in the source version';
+
+  @override
+  String get annDifferencesTruncated =>
+      'Excerpt shown. Open the latest version to review the full text.';
+
+  @override
+  String get annDifferencesChapterAmbiguous =>
+      'The corresponding chapter or page could not be determined uniquely.';
+
+  @override
+  String get annDifferencesChanged =>
+      'The selection changed, was removed, or has more than one possible position.';
+
+  @override
+  String get annDifferencesBudget =>
+      'This section needs manual review before its position can be confirmed.';
+
+  @override
+  String get annDifferencesOrder =>
+      'The order of this selection changed across chapters or pages. Select a new range to confirm it.';
+
+  @override
+  String get annDifferencesNone => 'There are no annotations to migrate.';
+
+  @override
+  String get annDifferencesPreviousDecision =>
+      'A previous migration or undo is retained for this version. Select a new position to confirm another change.';
 }

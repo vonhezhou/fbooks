@@ -136,7 +136,18 @@ abstract interface class PublicationVersionRepository {
   });
   Future<String> annotationStamp(String publicationId, String annotationId);
   Future<void> confirm(AnnotationMigrationPreview preview);
+
+  /// 同一书的全部绑定与差异依据在一个事务提交，任一冲突全部回滚。
+  Future<void> confirmBatch(
+    List<AnnotationMigrationPreview> previews,
+    PublicationVersionOperation operation, {
+    void Function()? checkCancelled,
+  });
   Future<void> revoke(String bindingId, {required int expectedGeneration});
+  Future<void> revokeBatch(
+    List<String> bindingIds, {
+    required int expectedGeneration,
+  });
   Future<List<AnnotationVersionBinding>> bindings(String publicationId);
 }
 

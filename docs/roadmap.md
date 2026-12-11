@@ -1,6 +1,6 @@
 # Fbooks roadmap
 
-更新：2026-12-10。本文维护阶段方向和跨阶段依赖；具体任务、验收细节及执行状态
+更新：2026-12-11。本文维护阶段方向和跨阶段依赖；具体任务、验收细节及执行状态
 统一维护在[阅读器剩余清单](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
@@ -25,7 +25,7 @@ PERF-02 已按约定范围完成[最终验收](validation/reader-performance-fin
 
 ### 书籍版本管理与批注安全迁移
 
-ANN-01 的[锚点证明与三态解析](annotation-resolution.md)及 schema 15 已完成，[验收](validation/annotation-resolution-20261210.json)覆盖两端真机与持久化回归。ANN-02 的[版本保留与迁移模型](publication-versions.md)已完成，[验收](validation/publication-versions-20261210.json)覆盖双端关键闭环及 5723 项全量测试；下一步通过 ANN-03 自动差异映射提升内容更新后的批注可用性。这是未来内容变更与位置同步的
+ANN-01 的[锚点证明与三态解析](annotation-resolution.md)及 schema 15 已完成，[验收](validation/annotation-resolution-20261210.json)覆盖两端真机与持久化回归。ANN-02 的[版本保留与迁移模型](publication-versions.md)已完成，[验收](validation/publication-versions-20261210.json)覆盖双端关键闭环及 5723 项全量测试；ANN-03 的自动差异映射与批量迁移也已完成，主机与双端关键闭环通过，见[验收记录](validation/annotation-differences-20261210.json)。这是未来内容变更与位置同步的
 基础，具体方案与验收见[版本与批注任务](../tasks/reader-feature-backlog.md#书籍版本管理与批注安全迁移)。
 
 ### Kavita 服务器接入
