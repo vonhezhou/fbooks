@@ -1123,5 +1123,15 @@
   "epubCfiValidate": "Validate and preview",
   "epubCfiJump": "Go to this text",
   "epubCfiHint": "Verify that this text belongs to the intended book version before continuing.",
-  "epubCfiFailure": "This location cannot be mapped reliably in the current book."
+  "epubCfiFailure": "This location cannot be mapped reliably in the current book.",
+  "kavitaAddServer": "Add Kavita server",
+  "kavitaApiToken": "Auth Key",
+  "kavitaTokenHelp": "Enter an Auth Key from Kavita user settings.",
+  "kavitaLibraries": "Libraries",
+  "kavitaSaveFailed": "Could not save the Kavita server.",
+  "kavitaTokenRequired": "Auth Key is required.",
+  "kavitaDuplicateServer": "This Kavita server already exists.",
+  "kavitaDiscoveryOnly": "Catalog preview; reading and downloads will be added later.",
+  "kavitaAuthenticationFailed": "Authentication failed. Check the Auth Key and library permissions, then retry.",
+  "kavitaSearchPrompt": "Search publication titles"
 }

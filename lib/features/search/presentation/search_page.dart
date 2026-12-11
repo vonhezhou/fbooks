@@ -540,7 +540,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                         if (value.isEmpty) _showHistory = true;
                       }),
                       decoration: InputDecoration(
-                        hintText: l10n.searchPrompt,
+                        hintText:
+                            widget.source?.kind == LibrarySourceKind.kavita
+                            ? l10n.kavitaSearchPrompt
+                            : l10n.searchPrompt,
                         prefixIcon: const Icon(Icons.search),
                         suffixIcon: _query.text.isEmpty
                             ? null
@@ -686,7 +689,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           child: _submitted.isEmpty || _showHistory
               ? history.when(
                   data: (queries) => queries.isEmpty
-                      ? Center(child: Text(l10n.searchPrompt))
+                      ? Center(
+                          child: Text(
+                            widget.source?.kind == LibrarySourceKind.kavita
+                                ? l10n.kavitaSearchPrompt
+                                : l10n.searchPrompt,
+                          ),
+                        )
                       : ListView(
                           padding: EdgeInsets.symmetric(
                             horizontal: pageHorizontalPadding(context),

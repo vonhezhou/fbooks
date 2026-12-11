@@ -4920,6 +4920,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This location cannot be mapped reliably in the current book.'**
   String get epubCfiFailure;
+
+  /// No description provided for @kavitaAddServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Kavita server'**
+  String get kavitaAddServer;
+
+  /// No description provided for @kavitaApiToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Auth Key'**
+  String get kavitaApiToken;
+
+  /// No description provided for @kavitaTokenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an Auth Key from Kavita user settings.'**
+  String get kavitaTokenHelp;
+
+  /// No description provided for @kavitaLibraries.
+  ///
+  /// In en, this message translates to:
+  /// **'Libraries'**
+  String get kavitaLibraries;
+
+  /// No description provided for @kavitaSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the Kavita server.'**
+  String get kavitaSaveFailed;
+
+  /// No description provided for @kavitaTokenRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Auth Key is required.'**
+  String get kavitaTokenRequired;
+
+  /// No description provided for @kavitaDuplicateServer.
+  ///
+  /// In en, this message translates to:
+  /// **'This Kavita server already exists.'**
+  String get kavitaDuplicateServer;
+
+  /// No description provided for @kavitaDiscoveryOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog preview; reading and downloads will be added later.'**
+  String get kavitaDiscoveryOnly;
+
+  /// No description provided for @kavitaAuthenticationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Check the Auth Key and library permissions, then retry.'**
+  String get kavitaAuthenticationFailed;
+
+  /// No description provided for @kavitaSearchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Search publication titles'**
+  String get kavitaSearchPrompt;
 }
 
 class _AppLocalizationsDelegate

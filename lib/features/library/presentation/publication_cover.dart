@@ -242,6 +242,19 @@ class _SourceCover extends ConsumerWidget {
   final Widget Function() fallback;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (source.kind == LibrarySourceKind.kavita) {
+      return ref
+          .watch(kavitaCoverBytesProvider((source: source, location: location)))
+          .when(
+            data: (bytes) => Image.memory(
+              bytes,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => fallback(),
+            ),
+            loading: fallback,
+            error: (_, _) => fallback(),
+          );
+    }
     if (source.kind == LibrarySourceKind.opds &&
         location.toString().contains(OpdsUrlCredentials.marker)) {
       return ref

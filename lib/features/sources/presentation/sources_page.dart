@@ -1,3 +1,5 @@
+import 'package:fbooks/features/kavita/presentation/kavita_source_editor.dart';
+import 'package:fbooks/features/kavita/presentation/kavita_source_page.dart';
 import 'package:fbooks/features/mansou/presentation/mansou_source_administration_page.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_source_editor.dart';
@@ -37,6 +39,7 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
           children: [
             for (final entry in [
               (LibrarySourceKind.opds, Icons.cloud_outlined, 'OPDS'),
+              (LibrarySourceKind.kavita, Icons.menu_book_outlined, 'Kavita'),
               (LibrarySourceKind.mansou, Icons.dns_outlined, 'Mansou'),
               (
                 LibrarySourceKind.audiobookshelf,
@@ -61,6 +64,8 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
         await showOpdsSourceEditor(context);
       case LibrarySourceKind.audiobookshelf:
         await showAudiobookshelfSourceEditor(context);
+      case LibrarySourceKind.kavita:
+        await showKavitaSourceEditor(context);
       case LibrarySourceKind.mansou:
         await showMansouSourceEditor(context);
       case null:
@@ -173,6 +178,8 @@ Future<void> openSource(
   MaterialPageRoute<void>(
     builder: (context) => source.kind == LibrarySourceKind.opds
         ? OpdsCatalogPage(source: source, embedded: embedded)
+        : source.kind == LibrarySourceKind.kavita
+        ? KavitaSourcePage(source: source, embedded: embedded)
         : source.kind == LibrarySourceKind.audiobookshelf
         ? AudiobookshelfSourcePage(source: source, embedded: embedded)
         : MansouSourcePage(source: source),
@@ -205,7 +212,9 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
       return;
     }
     if (action == 'edit') {
-      if (source.kind == LibrarySourceKind.opds) {
+      if (source.kind == LibrarySourceKind.kavita) {
+        await showKavitaSourceEditor(context, source: source);
+      } else if (source.kind == LibrarySourceKind.opds) {
         await showOpdsSourceEditor(context, source: source);
       } else if (source.kind == LibrarySourceKind.audiobookshelf) {
         await showAudiobookshelfSourceEditor(context, source: source);
@@ -220,7 +229,11 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
     });
     try {
       if (action == 'test') {
-        if (source.kind == LibrarySourceKind.opds) {
+        if (source.kind == LibrarySourceKind.kavita) {
+          await ref
+              .read(kavitaClientProvider)
+              .libraries(source, MansouImportCancellation());
+        } else if (source.kind == LibrarySourceKind.opds) {
           final credentials = await ref
               .read(opdsCredentialsRepositoryProvider)
               .load(source.id);
@@ -262,7 +275,9 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
           ),
         );
         if (confirmed == true) {
-          if (source.kind == LibrarySourceKind.audiobookshelf) {
+          if (source.kind == LibrarySourceKind.kavita) {
+            await ref.read(kavitaSourceManagerProvider).remove(source);
+          } else if (source.kind == LibrarySourceKind.audiobookshelf) {
             await ref.read(audiobookshelfSourceManagerProvider).remove(source);
           } else {
             await ref.read(mansouSourceManagerProvider).remove(source);
@@ -307,6 +322,8 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
                   ? 'OPDS'
                   : source.kind == LibrarySourceKind.audiobookshelf
                   ? 'Audiobookshelf'
+                  : source.kind == LibrarySourceKind.kavita
+                  ? 'Kavita'
                   : 'Mansou'} · ${source.endpoint?.host ?? ''}',
             ),
             onTap: _busy ? null : () => _action('edit'),

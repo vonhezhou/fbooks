@@ -128,7 +128,8 @@ class _BrowseSources extends ConsumerWidget {
                       (source) =>
                           source.endpoint != null &&
                           (source.kind == LibrarySourceKind.opds ||
-                              source.kind == LibrarySourceKind.audiobookshelf),
+                              source.kind == LibrarySourceKind.audiobookshelf ||
+                              source.kind == LibrarySourceKind.kavita),
                     )
                     .toList();
                 if (browsable.isEmpty) {
@@ -163,6 +164,8 @@ class _BrowseSources extends ConsumerWidget {
                           leading: Icon(
                             source.kind == LibrarySourceKind.opds
                                 ? Icons.cloud_outlined
+                                : source.kind == LibrarySourceKind.kavita
+                                ? Icons.menu_book_outlined
                                 : Icons.headphones,
                           ),
                           title: Text(source.name),

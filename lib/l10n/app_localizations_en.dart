@@ -2734,4 +2734,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get epubCfiFailure =>
       'This location cannot be mapped reliably in the current book.';
+
+  @override
+  String get kavitaAddServer => 'Add Kavita server';
+
+  @override
+  String get kavitaApiToken => 'Auth Key';
+
+  @override
+  String get kavitaTokenHelp => 'Enter an Auth Key from Kavita user settings.';
+
+  @override
+  String get kavitaLibraries => 'Libraries';
+
+  @override
+  String get kavitaSaveFailed => 'Could not save the Kavita server.';
+
+  @override
+  String get kavitaTokenRequired => 'Auth Key is required.';
+
+  @override
+  String get kavitaDuplicateServer => 'This Kavita server already exists.';
+
+  @override
+  String get kavitaDiscoveryOnly =>
+      'Catalog preview; reading and downloads will be added later.';
+
+  @override
+  String get kavitaAuthenticationFailed =>
+      'Authentication failed. Check the Auth Key and library permissions, then retry.';
+
+  @override
+  String get kavitaSearchPrompt => 'Search publication titles';
 }

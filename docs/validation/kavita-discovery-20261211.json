@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-11",
+  "task": "KAV-01",
+  "completed": true,
+  "serverVersion": "0.9.1.4",
+  "implementation": "built-in source adapter; plugin extraction deferred until a plugin system exists",
+  "schemaChanged": false,
+  "dependenciesChanged": false,
+  "capabilities": [
+    "secure source configuration, edit, remove and connection test",
+    "authorized libraries, paginated title discovery and title search",
+    "series metadata, cover and read-only volume/chapter identities",
+    "empty results, authentication error, request failure and cancellation recovery"
+  ],
+  "checks": {
+    "analysis": "passed",
+    "fullSuite": {
+      "passed": true,
+      "count": 5827,
+      "qualification": "Before final source-specific search prompt adjustment; subsequent focused search suite and analysis passed"
+    },
+    "focusedSourceSuite": {
+      "passed": true,
+      "count": 37
+    },
+    "finalKavitaAndSearchSuite": {
+      "passed": true,
+      "count": 40
+    },
+    "liveContracts": {
+      "serverVersion": "0.9.1.4",
+      "libraries": 2,
+      "firstPageBooks": 0,
+      "searchBooks": 1,
+      "chapters": 1,
+      "coverBytes": 41442,
+      "progressFieldsUnchanged": true,
+      "contracts": [
+        {
+          "interface": "GET Library/libraries",
+          "success": true,
+          "unauthorizedRejected": true
+        },
+        {
+          "interface": "POST Series/all-v2",
+          "success": true,
+          "unauthorizedRejected": true
+        },
+        {
+          "interface": "GET Series/1",
+          "success": true,
+          "unauthorizedRejected": true
+        },
+        {
+          "interface": "GET Series/metadata",
+          "success": true,
+          "unauthorizedRejected": true
+        },
+        {
+          "interface": "GET Series/volumes",
+          "success": true,
+          "unauthorizedRejected": true
+        },
+        {
+          "interface": "GET Image/series-cover",
+          "success": true,
+          "unauthorizedRejected": true
+        }
+      ]
+    }
+  },
+  "native": {
+    "platform": "macOS independent Profile host",
+    "sizes": [
+      [
+        800,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "checks": [
+      "empty comic library visible",
+      "actual mouse hover/stable-frame/click selects ebook library",
+      "native book details and real cover",
+      "unnumbered chapter omits internal volume sentinel",
+      "native resize and manual visual review at three widths",
+      "keyboard query Complex returns correct series through production registry",
+      "source connection test displays success",
+      "formal source removal deletes isolated secure key and leaves zero local publications"
+    ],
+    "visualSource": "Actual native Flutter host window frame, not OS compositor screenshot",
+    "runtimeErrors": [],
+    "cleanup": {
+      "sourceRemoved": true,
+      "credentialRemoved": true,
+      "publicationCount": 0,
+      "ownedProcessTerminated": true,
+      "isolatedContainerAndArtifactsRetained": true
+    },
+    "reports": {
+      "final-comics": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-comics-report.json",
+        "sha256": "b1b9f64693bae582bdc06c384ba8bcbec58c32dd44554de2be37843b54d8bd92"
+      },
+      "final-library-menu": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-library-menu-report.json",
+        "sha256": "20811749455f12058a3bee5d53825529a1e902edadd943da9154e75593e493ef"
+      },
+      "final-menu-hover": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-menu-hover-report.json",
+        "sha256": "20811749455f12058a3bee5d53825529a1e902edadd943da9154e75593e493ef"
+      },
+      "final-books": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-books-report.json",
+        "sha256": "914d90784019349711b5f3052a8c3628c1f11b9931ab64e25b088fb4129eb85d"
+      },
+      "final-details-tablet": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-details-tablet-report.json",
+        "sha256": "44be774af84f40b1bed09079c5aa7ba3482285bb4caab9f6492b1cb7eec07a66"
+      },
+      "final-details-phone": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-details-phone-report.json",
+        "sha256": "44be774af84f40b1bed09079c5aa7ba3482285bb4caab9f6492b1cb7eec07a66"
+      },
+      "final-details-desktop": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-details-desktop-report.json",
+        "sha256": "44be774af84f40b1bed09079c5aa7ba3482285bb4caab9f6492b1cb7eec07a66"
+      },
+      "final-search-result": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-search-result-report.json",
+        "sha256": "846d30dfe0be620aa1e2ac4e71086ba873b718558c63afb6f6003d22902cfbc0"
+      },
+      "final-connection-result": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-connection-result-report.json",
+        "sha256": "826a324757a4c51e57b2e42b25a0a740f305cc1570b2846f957af6332aab29bc"
+      },
+      "final-cleanup": {
+        "path": "/private/tmp/fbooks-kavita-contract-20261211/final-cleanup-report.json",
+        "sha256": "a619ae7553d06c52da1a284a3b6119888c4cb6b88855e9b3019b807cb4d198e9"
+      }
+    },
+    "captures": {
+      "final-details-phone": {
+        "source": "Actual macOS host Flutter engine frame, not OS window compositor screenshot",
+        "rawBytes": 171692,
+        "jpegBytes": 55650,
+        "selected": "/private/tmp/fbooks-kavita-contract-20261211/final-details-phone-small.jpg",
+        "pid": 48547,
+        "window": {
+          "Height": 844,
+          "Width": 390,
+          "X": 560,
+          "Y": 264
+        }
+      },
+      "final-details-tablet": {
+        "source": "Actual macOS host Flutter engine frame, not OS window compositor screenshot",
+        "rawBytes": 186806,
+        "jpegBytes": 62597,
+        "selected": "/private/tmp/fbooks-kavita-contract-20261211/final-details-tablet-small.jpg",
+        "pid": 48547,
+        "window": {
+          "Height": 900,
+          "Width": 800,
+          "X": 560,
+          "Y": 264
+        }
+      },
+      "final-details-desktop": {
+        "source": "Actual macOS host Flutter engine frame, not OS window compositor screenshot",
+        "rawBytes": 199738,
+        "jpegBytes": 39480,
+        "selected": "/private/tmp/fbooks-kavita-contract-20261211/final-details-desktop-small.jpg",
+        "pid": 48547,
+        "window": {
+          "Height": 800,
+          "Width": 1280,
+          "X": 560,
+          "Y": 264
+        }
+      }
+    },
+    "nativeCodeSnapshot": {
+      "path": "/private/tmp/fbooks-kavita-contract-20261211/native-final-production-code.json",
+      "sha256": "bea323b623e88d02aec93a949e1da69a4beb726c6135c68edf35533a0b9f9085"
+    },
+    "laterDeliveryDelta": {
+      "files": [
+        "lib/l10n/app_localizations.dart",
+        "lib/l10n/app_localizations_zh.dart",
+        "lib/l10n/app_localizations_en.dart",
+        "lib/features/search/presentation/search_page.dart"
+      ],
+      "scope": "Only Kavita-specific title-search hint and generated translations; final three-size widget navigation/search and existing search suite passed; native operations were not replayed for this static wording change"
+    }
+  },
+  "failuresAndObservations": [
+    {
+      "classification": "implementation",
+      "stage": "initial URL unit case",
+      "observed": "Dart URI normalization consumed encoded dot segments before validation",
+      "resolution": "Reject raw dot path before parsing; regression passed"
+    },
+    {
+      "classification": "test_harness",
+      "stage": "initial widget suite",
+      "observed": "Mock HTTP events needed runAsync; remove confirmation keeps background progress animation active",
+      "resolution": "Drain actual async events and wait modal transition instead of waiting every animation; no timeout increase or skipped tests"
+    },
+    {
+      "classification": "implementation",
+      "stage": "initial live title search",
+      "observed": "Contains comparator returned HTTP 500",
+      "resolution": "Target v0.9.1.4 source requires Matches=7 for SeriesName; fixed mapping and regression"
+    },
+    {
+      "classification": "test_harness",
+      "stage": "live fixture selection",
+      "observed": "File folder name differed from server metadata title, yielding empty search",
+      "resolution": "Use actual returned series name rather than guessed title"
+    },
+    {
+      "classification": "acceptance_harness_environment",
+      "stage": "first native bootstrap",
+      "observed": "macOS sandbox denied external temporary database path before business UI",
+      "resolution": "Use independent application container; pass credentials only in launch environment"
+    },
+    {
+      "classification": "unconfirmed_native_input_observation",
+      "stage": "first immediate pointer move/down library choice",
+      "observed": "Expected library did not change; no framework errors",
+      "resolution": "Read-only settled state retained; keyboard path passed. Final pointer-move then stable-frame and click passed; cause of earlier observation not proved. Three-size widget mouse switching also passed; no production fix claimed for this observation"
+    },
+    {
+      "classification": "implementation_presentation",
+      "stage": "native visual review",
+      "observed": "Unnumbered volume leaked internal -100000 marker",
+      "resolution": "Official parser constants verified; omit internal volume markers while retaining IDs, regression and final native visuals passed"
+    },
+    {
+      "classification": "acceptance_harness",
+      "stage": "OCR input guard",
+      "observed": "Guessed search placeholder had no exact match, no input sent; local Vision invocation without native execution permissions failed",
+      "resolution": "Use actual observed field coordinates and run Vision in native execution environment; preserve original failures"
+    }
+  ],
+  "limitations": [
+    "No physical Android/iOS or native tablet run in this KAV-01 increment; KAV-05 retains cross-platform native flow acceptance",
+    "Desktop window widths are size checks, not physical phone or tablet claims",
+    "Live instance uses root URL; reverse proxy prefix covered by unit contract, not deployed proxy",
+    "No supported-version matrix beyond tested 0.9.1.4",
+    "No downloads, online reader or remote progress sync enabled; KAV-02 through KAV-04 remain",
+    "Sampled progress invariants are pagesRead, totalReads and latestReadDate; no claim all server state is byte-identical",
+    "Raw screenshots and native stdout remain private local artifacts; VM service URLs or credentials not copied into tracked evidence"
+  ],
+  "logs": {
+    "analysis-delivery.log": {
+      "path": "/private/tmp/fbooks-kavita-contract-20261211/analysis-delivery.log",
+      "sha256": "412be9e23397a21820d4da4ca3b916ab1d7ccaa9ef401db8ff45385ee3921cfc"
+    },
+    "full-tests-release.log": {
+      "path": "/private/tmp/fbooks-kavita-contract-20261211/full-tests-release.log",
+      "sha256": "0c31824c9f2287a5412d5a1a82a880f5fec85680ddc7bd014b0db9566c16a96e"
+    },
+    "search-final.log": {
+      "path": "/private/tmp/fbooks-kavita-contract-20261211/search-final.log",
+      "sha256": "4fab0b2531aca5643c3424d544455e6307235cf0db912122a8f7c724db079c48"
+    },
+    "focused-final.log": {
+      "path": "/private/tmp/fbooks-kavita-contract-20261211/focused-final.log",
+      "sha256": "0fd588d6c2268d729685b7d350643879bcb81e806e10d46952b99b7f03742fa2"
+    },
+    "live-contract-release.log": {
+      "path": "/private/tmp/fbooks-kavita-contract-20261211/live-contract-release.log",
+      "sha256": "1dc6fac1a7df8f9b80293c0c4e6afca4ee7200be08f9d0bdc7c3792ad80d7c30"
+    },
+    "native-build-v4.log": {
+      "path": "/private/tmp/fbooks-kavita-contract-20261211/native-build-v4.log",
+      "sha256": "bbf1952b088bcd38940599e60e3bfef3ef4c9074a3e3051be3b43299b05c6130"
+    }
+  },
+  "experienceAssessment": "Document target-version enum semantics and actual fixture identities; no new skill needed"
+}

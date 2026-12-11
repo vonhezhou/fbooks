@@ -7,19 +7,19 @@
 已完成的 PERF-01／02、ANN-01、ANN-02、ANN-03、ANN-04 和 ANN-05 分别归档于[性能验收](../docs/validation/reader-performance-final-v8-20261210.json)
 、[批注安全验收](../docs/validation/annotation-resolution-20261210.json)、[版本保留验收](../docs/validation/publication-versions-20261210.json)、[差异与批量迁移验收](../docs/validation/annotation-differences-20261210.json)、[CFI 互通验收](../docs/validation/epub-cfi-20261211.json)和[迁移恢复验收](../docs/annotation-migration-recovery.md)，下列仅保留未完成任务。
 
+KAV-01 的[内置 Kavita 发现与连接验收](../docs/validation/kavita-discovery-20261211.json)已完成，
+下载、在线阅读、同步和移动原生整体验收继续保留在 KAV-02～05。
+
 ## P3：服务、书源及格式扩展
 
-以下顺序为后续选题建议，尚未启动实现。Kavita 的实现形式、新格式的执行位置等
-决策仍在实施前讨论；Mansou 后续阶段继续保留原 P3 优先级。
+Kavita 已确认先做内置来源，后续插件系统形成后再评估抽离；其余项目按顺序选题。
+新格式的执行位置等决策仍在实施前讨论；Mansou 后续阶段保留原 P3 优先级。
 
 ### Kavita 服务器接入
 
-仍为待启动规划，插件形式或代码内置留到实施时讨论，不预先绑定方案。
+先实现[内置来源](../docs/kavita-source.md)，不将未来插件系统作为当前前置。
 先连接和内容获取，再做页面流与双向同步；兼容版本与未支持能力在实施时明确。
 
-- [ ] **KAV-01：连接与内容发现**。服务器、Auth Key 安全存储、连接测试、书库／
-  作品／卷章、搜索、分页、封面和详情；保留反向代理路径前缀与远端身份，凭据和
-  带密钥 URL 不进入普通数据库、日志或备份。
 - [ ] **KAV-02：下载、在线阅读与离线恢复**。保留普通 OPDS 整本下载，复用已支持
   格式及阅读器；覆盖取消、失败重试、缺失文件修复和离线续读，评估漫画／PDF 逐页
   API 与 EPUB 内容接口，保留原始可读文件及格式专属 locator。

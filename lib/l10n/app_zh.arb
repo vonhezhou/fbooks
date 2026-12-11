@@ -1094,5 +1094,15 @@
   "epubCfiValidate": "验证并预览",
   "epubCfiJump": "跳转到此处",
   "epubCfiHint": "请核对预览正文与目标书籍版本，确认后再跳转。",
-  "epubCfiFailure": "无法在当前书籍中可靠转换此位置。"
+  "epubCfiFailure": "无法在当前书籍中可靠转换此位置。",
+  "kavitaAddServer": "添加 Kavita 服务器",
+  "kavitaApiToken": "Auth Key",
+  "kavitaTokenHelp": "填写 Kavita 用户设置中的 Auth Key。",
+  "kavitaLibraries": "书库",
+  "kavitaSaveFailed": "无法保存 Kavita 服务器。",
+  "kavitaTokenRequired": "请填写 Auth Key。",
+  "kavitaDuplicateServer": "此 Kavita 服务器已存在。",
+  "kavitaDiscoveryOnly": "当前支持书目预览，阅读与下载将在后续接入。",
+  "kavitaAuthenticationFailed": "认证失败，请检查 Auth Key 和书库权限后重试。",
+  "kavitaSearchPrompt": "搜索作品名称"
 }

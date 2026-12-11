@@ -1,3 +1,8 @@
+import 'package:fbooks/application/kavita/kavita_client.dart';
+import 'package:fbooks/application/kavita/kavita_source_manager.dart';
+import 'package:fbooks/data/kavita/http_kavita_client.dart';
+import 'package:fbooks/data/kavita/secure_kavita_token_repository.dart';
+import 'package:fbooks/data/sources/kavita_source_catalog.dart';
 import 'package:fbooks/application/reader/annotation_cfi_export.dart';
 import 'package:fbooks/application/reader/epub_cfi_mapping.dart';
 import 'package:fbooks/data/reader/local_epub_cfi_mapping.dart';
@@ -286,6 +291,31 @@ final mansouCatalogProvider = Provider<HttpMansouCatalog>(
   ),
 );
 
+final kavitaTokenRepositoryProvider = Provider<MansouTokenRepository>(
+  (ref) => SecureKavitaTokenRepository(),
+);
+final kavitaClientProvider = Provider<KavitaClient>(
+  (ref) => HttpKavitaClient(
+    ref.watch(mansouHttpClientProvider),
+    ref.watch(kavitaTokenRepositoryProvider),
+  ),
+);
+final kavitaSourceManagerProvider = Provider<KavitaSourceManager>(
+  (ref) => KavitaSourceManager(
+    ref.watch(librarySourceRepositoryProvider),
+    ref.watch(kavitaTokenRepositoryProvider),
+    ref.watch(publicationRepositoryProvider),
+  ),
+);
+final kavitaCoverBytesProvider = FutureProvider.autoDispose
+    .family<Uint8List, ({LibrarySource source, Uri location})>((ref, request) {
+      final cancellation = MansouImportCancellation();
+      ref.onDispose(() => cancellation.isCancelled = true);
+      return ref
+          .watch(kavitaClientProvider)
+          .cover(request.source, request.location, cancellation);
+    }, retry: (_, _) => null);
+
 final audiobookshelfTokenRepositoryProvider = Provider<MansouTokenRepository>(
   (ref) => SecureAudiobookshelfTokenRepository(),
 );
@@ -329,6 +359,9 @@ final mansouSourceAdministrationProvider = Provider<MansouSourceAdministration>(
 final sourceCatalogAdaptersProvider =
     Provider<Map<LibrarySourceKind, SourceCatalogAdapter>>(
       (ref) => Map.unmodifiable({
+        LibrarySourceKind.kavita: KavitaSourceCatalog(
+          ref.watch(kavitaClientProvider),
+        ),
         LibrarySourceKind.local: LocalLibraryCatalog(
           ref.watch(publicationRepositoryProvider),
         ),

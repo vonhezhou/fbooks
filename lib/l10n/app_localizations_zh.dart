@@ -2588,4 +2588,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get epubCfiFailure => '无法在当前书籍中可靠转换此位置。';
+
+  @override
+  String get kavitaAddServer => '添加 Kavita 服务器';
+
+  @override
+  String get kavitaApiToken => 'Auth Key';
+
+  @override
+  String get kavitaTokenHelp => '填写 Kavita 用户设置中的 Auth Key。';
+
+  @override
+  String get kavitaLibraries => '书库';
+
+  @override
+  String get kavitaSaveFailed => '无法保存 Kavita 服务器。';
+
+  @override
+  String get kavitaTokenRequired => '请填写 Auth Key。';
+
+  @override
+  String get kavitaDuplicateServer => '此 Kavita 服务器已存在。';
+
+  @override
+  String get kavitaDiscoveryOnly => '当前支持书目预览，阅读与下载将在后续接入。';
+
+  @override
+  String get kavitaAuthenticationFailed => '认证失败，请检查 Auth Key 和书库权限后重试。';
+
+  @override
+  String get kavitaSearchPrompt => '搜索作品名称';
 }

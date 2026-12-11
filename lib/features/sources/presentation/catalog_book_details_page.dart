@@ -77,7 +77,9 @@ class _CatalogBookDetailsPageState
   void initState() {
     super.initState();
     _load();
-    unawaited(_restoreTask());
+    if (widget.book.source.kind != LibrarySourceKind.kavita) {
+      unawaited(_restoreTask());
+    }
   }
 
   void _load() {
@@ -364,7 +366,9 @@ class _CatalogBookDetailsPageState
                               Text(book.source.name),
                               const SizedBox(height: 8),
                               Text(
-                                downloaded
+                                book.source.kind == LibrarySourceKind.kavita
+                                    ? l10n.kavitaDiscoveryOnly
+                                    : downloaded
                                     ? l10n.sourceDownloaded
                                     : book.canReadOnline
                                     ? l10n.sourceOnlineAvailable
@@ -376,63 +380,65 @@ class _CatalogBookDetailsPageState
                       ],
                     ),
                     const SizedBox(height: 24),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        if (publication == null)
-                          OutlinedButton(
-                            onPressed: _busy
-                                ? null
-                                : () => _run(() async {
-                                    await _add(book);
-                                  }),
-                            child: Text(l10n.addToLibrary),
-                          )
-                        else
-                          OutlinedButton(
-                            onPressed: () => Navigator.push(
-                              context,
-                              MaterialPageRoute<void>(
-                                builder: (_) => PublicationDetailsPage(
-                                  publication: publication,
+                    if (book.source.kind != LibrarySourceKind.kavita)
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          if (publication == null)
+                            OutlinedButton(
+                              onPressed: _busy
+                                  ? null
+                                  : () => _run(() async {
+                                      await _add(book);
+                                    }),
+                              child: Text(l10n.addToLibrary),
+                            )
+                          else
+                            OutlinedButton(
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (_) => PublicationDetailsPage(
+                                    publication: publication,
+                                  ),
                                 ),
                               ),
+                              child: Text(l10n.sourceOpenLibrary),
                             ),
-                            child: Text(l10n.sourceOpenLibrary),
-                          ),
-                        if (book.canReadOnline)
-                          FilledButton.icon(
-                            onPressed:
-                                _busy ||
-                                    snapshot.data == null ||
-                                    book.chapters.isEmpty
-                                ? null
-                                : () => _run(() => _read(book)),
-                            icon: const Icon(Icons.menu_book_outlined),
-                            label: Text(l10n.onlineRead),
-                          ),
-                        if (!downloaded ||
-                            book.source.kind ==
-                                LibrarySourceKind.audiobookshelf)
-                          OutlinedButton.icon(
-                            onPressed:
-                                _busy ||
-                                    snapshot.data == null ||
-                                    (book.source.kind ==
-                                            LibrarySourceKind.audiobookshelf &&
-                                        book.audioTracks.isEmpty)
-                                ? null
-                                : () => _run(() => _download(book)),
-                            icon: const Icon(Icons.download_outlined),
-                            label: Text(
-                              book.canReadOnline
-                                  ? l10n.serverDownload
-                                  : l10n.downloadToDevice,
+                          if (book.canReadOnline)
+                            FilledButton.icon(
+                              onPressed:
+                                  _busy ||
+                                      snapshot.data == null ||
+                                      book.chapters.isEmpty
+                                  ? null
+                                  : () => _run(() => _read(book)),
+                              icon: const Icon(Icons.menu_book_outlined),
+                              label: Text(l10n.onlineRead),
                             ),
-                          ),
-                      ],
-                    ),
+                          if (!downloaded ||
+                              book.source.kind ==
+                                  LibrarySourceKind.audiobookshelf)
+                            OutlinedButton.icon(
+                              onPressed:
+                                  _busy ||
+                                      snapshot.data == null ||
+                                      (book.source.kind ==
+                                              LibrarySourceKind
+                                                  .audiobookshelf &&
+                                          book.audioTracks.isEmpty)
+                                  ? null
+                                  : () => _run(() => _download(book)),
+                              icon: const Icon(Icons.download_outlined),
+                              label: Text(
+                                book.canReadOnline
+                                    ? l10n.serverDownload
+                                    : l10n.downloadToDevice,
+                              ),
+                            ),
+                        ],
+                      ),
                     if (_busy) ...[
                       const SizedBox(height: 12),
                       LinearProgressIndicator(value: _fraction),
@@ -526,7 +532,8 @@ class _CatalogBookDetailsPageState
                         onPressed: () => setState(_load),
                         child: Text(l10n.sourceSearchFailed),
                       ),
-                    if (book.canReadOnline) ...[
+                    if (book.canReadOnline ||
+                        book.source.kind == LibrarySourceKind.kavita) ...[
                       const SizedBox(height: 16),
                       Text(
                         l10n.sourceChapters,
@@ -536,15 +543,18 @@ class _CatalogBookDetailsPageState
                   ],
                 ),
               ),
-              if (book.canReadOnline)
+              if (book.canReadOnline ||
+                  book.source.kind == LibrarySourceKind.kavita)
                 SliverPadding(
                   padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
                   sliver: SliverList.builder(
                     itemCount: book.chapters.length,
                     itemBuilder: (context, index) => ListTile(
                       title: Text(book.chapters[index].title),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: _busy
+                      trailing: book.canReadOnline
+                          ? const Icon(Icons.chevron_right)
+                          : null,
+                      onTap: !book.canReadOnline || _busy
                           ? null
                           : () => _run(
                               () => _read(book, chapter: book.chapters[index]),
