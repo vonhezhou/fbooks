@@ -2777,4 +2777,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kavitaDownloadDenied =>
       'This account cannot download this file. Check the server download permission.';
+
+  @override
+  String kavitaPageStream(int count, String page) {
+    return 'Online pages: $count · Server position: $page';
+  }
 }

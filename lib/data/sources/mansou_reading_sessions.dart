@@ -13,7 +13,8 @@ import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress_repository.dart';
 
-class SourceComicSessionFactory implements ComicReaderSessionFactory {
+class SourceComicSessionFactory
+    implements CancellableComicReaderSessionFactory {
   SourceComicSessionFactory(
     this._local,
     this._catalog,

@@ -665,11 +665,12 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     }
     _hasRestoredPosition = true;
     final locator = progress?.locator;
-    if (locator is! ComicPageLocator) {
-      return;
-    }
-
-    final resolved = resolveComicPosition(widget.session.document, locator);
+    final document = widget.session.document;
+    if (document.pages.isEmpty) return;
+    if (locator is! ComicPageLocator && document.initialPageIndex == 0) return;
+    final resolved = locator is ComicPageLocator
+        ? resolveComicPosition(document, locator)
+        : document.initialPageIndex.clamp(0, document.pages.length - 1);
     _positionRecoveryFailed = resolved == null;
     final pageIndex = resolved ?? 0;
     WidgetsBinding.instance.addPostFrameCallback((_) {

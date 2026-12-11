@@ -32,7 +32,8 @@ ANN-01 的[锚点证明与三态解析](annotation-resolution.md)及 schema 15 �
 
 已确认先做[内置 Kavita 来源](kavita-source.md)，插件系统形成后再评估抽离。
 连接与内容发现已完成[首期验收](validation/kavita-discovery-20261211.json)，
-接下来完成内容获取，再推进页面流和双向进度同步。进度同步
+原件获取及受控 CBZ 页流已完成[页流验收](validation/kavita-page-stream-20261211.json)，
+接下来推进双向进度同步与移动端整体流程。进度同步
 依赖可靠的位置与内容身份映射，详见[Kavita 任务](../tasks/reader-feature-backlog.md#kavita-服务器接入)。
 
 ### 格式扩展

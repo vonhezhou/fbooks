@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/library/library_source_repository.dart';
 
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/opds/opds_catalog.dart';
@@ -11,15 +12,26 @@ import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class CatalogLibrary {
-  CatalogLibrary(this._publications, {this._catalog});
+  CatalogLibrary(
+    this._publications, {
+    this._catalog,
+    this.transaction,
+    this._sources,
+  });
   final PublicationRepository _publications;
   final SourceCatalog? _catalog;
+  final LibrarySourceRepository? _sources;
+  final Future<Publication> Function(Future<Publication> Function())?
+  transaction;
   final _saving = <Uri, Future<Publication>>{};
 
   Future<Publication> add(CatalogBook book) async {
     final active = _saving[book.identity];
     if (active != null) return active;
-    final operation = _add(book);
+    final operation =
+        book.source.kind == LibrarySourceKind.kavita && transaction != null
+        ? transaction!(() => _add(book))
+        : _add(book);
     _saving[book.identity] = operation;
     try {
       return await operation;
@@ -29,8 +41,39 @@ class CatalogLibrary {
   }
 
   Future<Publication> _add(CatalogBook book) async {
+    if (book.source.kind == LibrarySourceKind.kavita && _sources != null) {
+      final current = (await _sources.listSources())
+          .where((source) => source.id == book.source.id)
+          .firstOrNull;
+      if (current?.kind != book.source.kind ||
+          current?.endpoint != book.source.endpoint) {
+        throw StateError('Kavita source changed before adding original');
+      }
+    }
     final existing = await _publications.findByAssetLocation(book.identity);
-    if (existing != null) return existing;
+    if (existing != null) {
+      // 旧元数据可补在线入口，保留当前原件、覆盖元数据及阅读记录。
+      if (book.source.kind == LibrarySourceKind.kavita &&
+          book.canReadOnline &&
+          !existing.assets.any(
+            (a) => a.kind == PublicationAssetKind.remoteContent,
+          )) {
+        final updated = existing.withAssets([
+          ...existing.assets,
+          PublicationAsset(
+            id: '${existing.id}:remote',
+            publicationId: existing.id,
+            kind: PublicationAssetKind.remoteContent,
+            location: book.identity.replace(
+              queryParameters: {'sourceKey': book.sourceKey!, 'key': book.key},
+            ),
+          ),
+        ]);
+        await _publications.save(updated);
+        return updated;
+      }
+      return existing;
+    }
     for (final acquisition
         in book.source.kind == LibrarySourceKind.kavita
             ? const <OpdsAcquisition>[]
@@ -41,7 +84,9 @@ class CatalogLibrary {
       if (acquired?.source.id == book.source.id) return acquired!;
     }
     Publication? legacy;
-    if (book.canReadOnline && _catalog != null) {
+    if (book.source.kind == LibrarySourceKind.mansou &&
+        book.canReadOnline &&
+        _catalog != null) {
       List<MansouDownload> tasks;
       try {
         tasks = await _catalog.existingDownloads(book);
@@ -170,6 +215,9 @@ CatalogBook? remoteBook(Publication publication) {
   final params = asset.location.queryParameters;
   return CatalogBook(
     source: publication.source,
+    onlinePages:
+        publication.source.kind == LibrarySourceKind.kavita &&
+        publication.format == PublicationFormat.comicArchive,
     key: params['key']!,
     sourceKey: params['sourceKey'],
     title: publication.title,

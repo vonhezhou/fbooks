@@ -21,6 +21,8 @@ class CatalogBook {
     this.series,
     this.seriesNumber,
     this.originalFile,
+    this.onlinePages = false,
+    this.pageStream,
   });
 
   final LibrarySource source;
@@ -39,16 +41,22 @@ class CatalogBook {
   final String? series;
   final String? seriesNumber;
   final CatalogOriginalFile? originalFile;
+  final bool onlinePages;
+  final CatalogPageStream? pageStream;
 
   bool get isComic => format == PublicationFormat.comicArchive;
-  bool get canReadOnline => source.kind == LibrarySourceKind.mansou;
+  bool get canReadOnline =>
+      source.kind == LibrarySourceKind.mansou ||
+      (source.kind == LibrarySourceKind.kavita && onlinePages);
   Uri get identity => Uri(
     scheme: 'fbooks-source',
     host: source.kind.name,
     pathSegments: [
       source.id,
       sourceKey ?? '',
-      canReadOnline ? (isComic ? 'comic' : 'novel') : format.name,
+      source.kind == LibrarySourceKind.mansou
+          ? (isComic ? 'comic' : 'novel')
+          : format.name,
       key,
     ],
   );
@@ -62,6 +70,17 @@ class CatalogBook {
     publishedAt: publishedAt,
     tags: tags,
   );
+}
+
+class CatalogPageStream {
+  const CatalogPageStream({
+    required this.pageCount,
+    this.lastRead,
+    this.progressIcon,
+  });
+  final int pageCount;
+  final int? lastRead;
+  final String? progressIcon;
 }
 
 class CatalogAudioTrack {

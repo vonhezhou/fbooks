@@ -1136,5 +1136,7 @@
   "kavitaSearchPrompt": "Search publication titles",
   "kavitaOriginalChanged": "The server original has changed. Existing reading records are preserved. Use an explicit version update.",
   "kavitaDownloadAndRead": "Download and read",
-  "kavitaDownloadDenied": "This account cannot download this file. Check the server download permission."
+  "kavitaDownloadDenied": "This account cannot download this file. Check the server download permission.",
+"kavitaPageStream": "Online pages: {count} · Server position: {page}",
+"@kavitaPageStream": {"description": "Kavita server page-stream metadata; local progress takes precedence.", "placeholders": {"count": {"type": "int"}, "page": {"type": "String"}}}
 }

@@ -33,6 +33,11 @@ abstract interface class KavitaImporter {
 }
 
 abstract interface class KavitaClient {
+  Future<Uint8List> readPage(
+    CatalogBook book,
+    int pageIndex,
+    MansouImportCancellation cancellation,
+  );
   Future<KavitaDownload> download(
     CatalogBook book,
     MansouImportCancellation cancellation,

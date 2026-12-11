@@ -1,4 +1,5 @@
 import 'package:fbooks/data/kavita/local_kavita_importer.dart';
+import 'package:fbooks/data/kavita/kavita_comic_session.dart';
 import 'package:fbooks/application/kavita/kavita_client.dart';
 import 'package:fbooks/application/kavita/kavita_source_manager.dart';
 import 'package:fbooks/data/kavita/http_kavita_client.dart';
@@ -431,6 +432,9 @@ final catalogLibraryProvider = Provider<CatalogLibrary>(
   (ref) => CatalogLibrary(
     ref.watch(publicationRepositoryProvider),
     catalog: ref.watch(sourceCatalogProvider),
+    sources: ref.watch(librarySourceRepositoryProvider),
+    transaction: (operation) =>
+        ref.read(localDatabaseProvider).transaction(operation),
   ),
 );
 
@@ -931,13 +935,16 @@ final localPublicationRepairerProvider = Provider<LocalPublicationRepairer>(
 );
 
 final comicReaderSessionFactoryProvider = Provider<ComicReaderSessionFactory>(
-  (ref) => SourceComicSessionFactory(
-    ArchiveComicReaderSessionFactory(
-      ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+  (ref) => KavitaComicSessionFactory(
+    SourceComicSessionFactory(
+      ArchiveComicReaderSessionFactory(
+        ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+      ),
+      ref.watch(sourceCatalogProvider),
+      ref.watch(mansouCatalogProvider),
+      ref.watch(readingProgressRepositoryProvider),
     ),
-    ref.watch(sourceCatalogProvider),
-    ref.watch(mansouCatalogProvider),
-    ref.watch(readingProgressRepositoryProvider),
+    ref.watch(kavitaClientProvider),
   ),
 );
 
@@ -995,7 +1002,7 @@ final comicReaderSessionProvider = FutureProvider.autoDispose
       }
       cancellation.check();
       final factory = ref.watch(comicReaderSessionFactoryProvider);
-      final session = await (factory is SourceComicSessionFactory
+      final session = await (factory is CancellableComicReaderSessionFactory
           ? factory.open(publication, cancellation: cancellation)
           : factory.open(publication));
       if (cancellation.isCancelled) {

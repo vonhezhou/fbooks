@@ -1107,5 +1107,7 @@
   "kavitaSearchPrompt": "搜索作品名称",
   "kavitaOriginalChanged": "服务器原件已变化，已保留现有阅读记录。请通过明确的版本更新流程处理。",
   "kavitaDownloadAndRead": "下载并阅读",
-  "kavitaDownloadDenied": "当前账号无权下载此文件，请检查服务器的下载权限。"
+  "kavitaDownloadDenied": "当前账号无权下载此文件，请检查服务器的下载权限。",
+"kavitaPageStream": "在线页数：{count} · 服务器位置：{page}",
+"@kavitaPageStream": {"description": "Kavita server page-stream metadata; local progress takes precedence.", "placeholders": {"count": {"type": "int"}, "page": {"type": "String"}}}
 }

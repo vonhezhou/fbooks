@@ -1,0 +1,149 @@
+{
+  "task": "KAV-03",
+  "date": "2026-12-11",
+  "completed": true,
+  "serverVersion": "0.9.1.4",
+  "scope": "Built-in Kavita OPDS-PS metadata and proven single-original CBZ page streaming; PDF/EPUB retain original readers, generic OPDS remains whole-file acquisition",
+  "authorization": "User approved ephemeral credential-bearing request URLs; server/proxy URL logging boundary accepted",
+  "implementation": {
+    "identity": "Existing per-original source/series/chapter/file identity retained; online capability does not change format identity",
+    "eligible": "Exactly one CBZ original per chapter; file and chapter page counts agree",
+    "metadata": "Atom/OPDS-PS namespaces; unique chapter/template; exact origin, path, query fields and count/range checks; only credential-free count/position/icon returned",
+    "credentialBoundary": "Secure storage remains bound to endpoint; temporary OPDS credential path and Reader image apiKey query exist only during request; no redirects or raw URL exceptions",
+    "safeImageBackend": "Reader/image; raw OPDS image endpoint is deliberately not requested",
+    "cache": "At most three page-index keyed Futures, same-page de-duplication, failure eviction, session-close cancellation",
+    "localFirst": "Available original uses existing local reader; missing original preserves repair flow rather than silently losing fingerprint position",
+    "progress": "Remote initial page used only without local progress; loading/prefetch does not save local progress; actual turns save ComicPageLocator locally; no remote writes",
+    "persistence": "Transactional source-presence check and original metadata upgrade preserve user overrides, identity, assets and progress; deleted source cannot be revived by late add"
+  },
+  "sourceRisk": {
+    "file": "Kavita.Server/Controllers/OPDSController.cs",
+    "release": "v0.9.1.4",
+    "sha256": "03d3650a6582be9074575adf5de996c618661795b4f7cc87c6724d1aa2cf1a56",
+    "finding": "!Panels || !saveProgress enters SaveReadingProgress, including false; do not rely on parameter label",
+    "qualification": "Source review only for unsafe endpoint; not requested to reproduce mutation. Actual Reader/image safety independently tested."
+  },
+  "productionContract": {
+    "serverVersion": "0.9.1.4",
+    "pageCount": 2,
+    "titleProgressIcon": "⭘",
+    "originalIdentityPreserved": true,
+    "imagesSha256": [
+      "8f3528ae0e447c58051658490d13d631799642a8a55840f8629f13cfec7006ad",
+      "8dd28506d83599fdf7fc74bc473df455597d16cb55ffa2897c9ae27d4ba2d1c4"
+    ],
+    "uniquePageRequests": 2,
+    "remoteProgressBytesEqual": true,
+    "opdsUnauthorized": 401,
+    "imageUnauthorized": 401,
+    "storedAssetsContainCredential": false,
+    "unsafeOpdsImageEndpointUsed": false,
+    "qualification": "Production client, OPDS parser and session; real HTTP, in-memory SQLite, no UI actions"
+  },
+  "verification": {
+    "analysis": "No issues found",
+    "fullSuite": {
+      "passed": 5856,
+      "frozenLibAndTestFiles": 984,
+      "hashesUnchangedAtCompletion": true
+    },
+    "postFullChange": "Only constructor initializing-formal lint; same API and behavior; final analyze and 13 direct catalog/stream tests passed",
+    "directBusinessTests": 8,
+    "threeSizeWidgetTests": 3,
+    "readerInteraction": "Remote initial page and existing local-page priority; no progress writes on restore/prefetch",
+    "credentialScan": [
+      {
+        "scope": "isolated_app_container",
+        "files": 55,
+        "bytes": 2741162,
+        "rawCredentialHits": 0,
+        "unreadableFiles": 0
+      },
+      {
+        "scope": "local_stream_evidence",
+        "files": 254,
+        "bytes": 9075243,
+        "rawCredentialHits": 0,
+        "unreadableFiles": 0
+      }
+    ]
+  },
+  "native": {
+    "platform": "macOS, isolated production FbooksApp and providers",
+    "onlinePid": 36379,
+    "offlinePid": 38737,
+    "finalNativeLibFilesMatch": 479,
+    "formalFlows": [
+      "Browse → series → chapter original → Read online",
+      "Actual page 1 and page 2 → close",
+      "Same original Download to device without new publication",
+      "New process with all HTTP rejected → library cover → exact second page"
+    ],
+    "beforeOriginalDownload": "One publication with remoteContent and no managed original; no Download/chapter request",
+    "onlineProgress": {
+      "type": "comic-page",
+      "value": "1",
+      "progression": 1.0
+    },
+    "downloadedOriginalSha256": "28e7c92b4b0b0f168b86f250e64d81fd2958b453b971a6962a435505a9c6e7f5",
+    "identityAssetsAndProgressEqualInColdProcess": true,
+    "offlineHttpCalls": 0,
+    "rawOnlineAndOfflineEngineFramesByteEqual": true,
+    "remoteProgressBytesEqualAcrossLoadTurnDownloadCleanup": true,
+    "visualWindowWidths": [
+      390,
+      800,
+      1280
+    ],
+    "reportedErrors": [],
+    "qualification": "Actual Flutter host engine frames and guarded CG HID actions; no OS compositor screenshot or full AX claim; window widths are not mobile/tablet native acceptance"
+  },
+  "failures": [
+    {
+      "classification": "test fixture",
+      "detail": "Seven first-run cases failed before product parser because mock response used Latin-1 for Unicode icon; explicit UTF-8 fixed fixture"
+    },
+    {
+      "classification": "test fixture",
+      "detail": "Old SQLite user override fixture incorrectly used source repository; corrected to dedicated metadata repository; preservation regression passed"
+    },
+    {
+      "classification": "workflow mixed compilation",
+      "detail": "Source race test added during full run read new sources parameter against cached old library; invalid full run retained (5848 successes and one load failure), then froze 984 files and full 5856 passed"
+    },
+    {
+      "classification": "tool usage",
+      "detail": "dart fix accepts one path; initial two-path dry run exited 64, followed by separate scoped previews/apply"
+    },
+    {
+      "classification": "static checks",
+      "detail": "Unused test imports, braces and constructor initializing-formal lint corrected; final no issues"
+    },
+    {
+      "classification": "native guard",
+      "detail": "Obscured initial series target and later source menu target rejected before input; current route re-read and visible alternative used"
+    },
+    {
+      "classification": "OCR guard",
+      "detail": "Settings JPEG label not matched; no action sent. Raw label inspected with private address filtering; actual source-management route confirmed only after right-side entry worked"
+    }
+  ],
+  "cleanup": {
+    "formalUI": {
+      "books": 0,
+      "sources": 0,
+      "credentialPresent": false
+    },
+    "ownExactProcessStopped": true,
+    "isolatedContainerAndEvidenceRetained": true,
+    "remoteFixtures": "Existing self-owned CBZ/PDF fixtures retained for KAV-04 contracts; preexisting EPUB unchanged"
+  },
+  "notClaimed": [
+    "Other Kavita versions",
+    "Generic OPDS-PS sources",
+    "Merged multi-file chapter online mapping",
+    "PDF/EPUB converted to comic-page streams",
+    "Remote bidirectional sync (KAV-04)",
+    "Phone/tablet native whole-flow acceptance (KAV-05)"
+  ]
+}

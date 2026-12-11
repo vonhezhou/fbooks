@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/comic_document.dart';
 
@@ -13,4 +14,13 @@ abstract interface class ComicReaderSession {
 
 abstract interface class ComicReaderSessionFactory {
   Future<ComicReaderSession> open(Publication publication);
+}
+
+abstract interface class CancellableComicReaderSessionFactory
+    implements ComicReaderSessionFactory {
+  @override
+  Future<ComicReaderSession> open(
+    Publication publication, {
+    MansouImportCancellation? cancellation,
+  });
 }

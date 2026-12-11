@@ -37,6 +37,34 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  for (final localPage in <int?>[null, 0]) {
+    testWidgets('远端初始页仅在没有本地进度时使用 local=$localPage', (tester) async {
+      final progress = _ReadingProgressRepository(
+        localPage == null
+            ? null
+            : ReadingProgress(
+                publicationId: 'bobby',
+                locator: ComicPageLocator(localPage),
+                updatedAt: DateTime(2026),
+              ),
+      );
+      await _pumpReader(
+        tester,
+        progress: progress,
+        session: const _RemoteInitialComicSession(),
+        showControls: true,
+      );
+      expect(
+        _pagePosition(localPage == null ? '3 / 3' : '1 / 3'),
+        findsOneWidget,
+      );
+      expect(progress.saved, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets(
     'reopened comic waits for fresh progress before restoring a cached page',
     (tester) async {
@@ -1718,4 +1746,16 @@ class _DelayedPrecedingComicSession extends _FingerprintComicSession {
     if (delayPreceding && pageIndex < 3) await precedingReady.future;
     return images[pageIndex];
   }
+}
+
+class _RemoteInitialComicSession extends _ComicReaderSession {
+  const _RemoteInitialComicSession();
+  @override
+  ComicDocument get document => ComicDocument(
+    publicationId: 'bobby',
+    initialPageIndex: 2,
+    pages: [
+      for (var i = 0; i < 3; i++) ComicPageDescriptor(index: i, name: '$i.png'),
+    ],
+  );
 }

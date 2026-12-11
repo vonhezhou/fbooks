@@ -4998,6 +4998,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This account cannot download this file. Check the server download permission.'**
   String get kavitaDownloadDenied;
+
+  /// Kavita server page-stream metadata; local progress takes precedence.
+  ///
+  /// In en, this message translates to:
+  /// **'Online pages: {count} · Server position: {page}'**
+  String kavitaPageStream(int count, String page);
 }
 
 class _AppLocalizationsDelegate

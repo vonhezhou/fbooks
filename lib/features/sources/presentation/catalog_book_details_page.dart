@@ -396,7 +396,10 @@ class _CatalogBookDetailsPageState
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                book.title,
+                                [
+                                  book.pageStream?.progressIcon,
+                                  book.title,
+                                ].whereType<String>().join(' '),
                                 style: Theme.of(context)
                                     .textTheme
                                     .headlineSmall,
@@ -404,6 +407,15 @@ class _CatalogBookDetailsPageState
                               const SizedBox(height: 8),
                               Text(book.authors.join(', ')),
                               Text(book.source.name),
+                              if (book.pageStream case final stream?)
+                                Text(
+                                  AppLocalizations.of(context).kavitaPageStream(
+                                    stream.pageCount,
+                                    stream.lastRead == null
+                                        ? '—'
+                                        : '${(stream.lastRead! + 1).clamp(1, stream.pageCount)}',
+                                  ),
+                                ),
                               const SizedBox(height: 8),
                               Text(
                                 book.source.kind == LibrarySourceKind.kavita &&
@@ -462,11 +474,17 @@ class _CatalogBookDetailsPageState
                               onPressed:
                                   _busy ||
                                       snapshot.data == null ||
-                                      book.chapters.isEmpty
+                                      (book.chapters.isEmpty &&
+                                          book.source.kind !=
+                                              LibrarySourceKind.kavita)
                                   ? null
                                   : () => _run(() => _read(book)),
                               icon: const Icon(Icons.menu_book_outlined),
-                              label: Text(l10n.onlineRead),
+                              label: Text(
+                                book.pageStream?.lastRead == null
+                                    ? l10n.onlineRead
+                                    : l10n.continueReading,
+                              ),
                             ),
                           if (!downloaded ||
                               book.source.kind == LibrarySourceKind.kavita ||
@@ -484,7 +502,7 @@ class _CatalogBookDetailsPageState
                                   : () => _run(() => _download(book)),
                               icon: const Icon(Icons.download_outlined),
                               label: Text(
-                                book.canReadOnline
+                                book.source.kind == LibrarySourceKind.mansou
                                     ? l10n.serverDownload
                                     : l10n.downloadToDevice,
                               ),

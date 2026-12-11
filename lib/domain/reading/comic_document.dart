@@ -7,11 +7,13 @@ class ComicDocument {
     this.chapters = const [],
     this.chapterId,
     this.revision,
+    this.initialPageIndex = 0,
   });
 
   final PublicationId publicationId;
   final List<ComicPageDescriptor> pages;
   final String? revision;
+  final int initialPageIndex;
   final List<ComicChapterDescriptor> chapters;
   final String? chapterId;
 }

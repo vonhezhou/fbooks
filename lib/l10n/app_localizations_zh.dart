@@ -2627,4 +2627,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kavitaDownloadDenied => '当前账号无权下载此文件，请检查服务器的下载权限。';
+
+  @override
+  String kavitaPageStream(int count, String page) {
+    return '在线页数：$count · 服务器位置：$page';
+  }
 }

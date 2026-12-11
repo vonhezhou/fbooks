@@ -1,6 +1,7 @@
 import 'package:fbooks/application/kavita/kavita_credentials.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/opds/opds_catalog.dart';
+import 'package:fbooks/data/kavita/kavita_page_stream.dart';
 import 'package:path/path.dart' as path;
 
 import 'dart:async';
@@ -42,6 +43,7 @@ class HttpKavitaClient implements KavitaClient {
     MansouImportCancellation cancellation, {
     Map<String, Object?>? body,
     int maxBytes = 8 * 1024 * 1024,
+    Uri Function(String token)? authenticatedUri,
   }) async {
     cancellation.check();
     final token = resolveKavitaToken(source, await tokens.load(source.id));
@@ -57,7 +59,7 @@ class HttpKavitaClient implements KavitaClient {
     try {
       final request = http.AbortableRequest(
         body == null ? 'GET' : 'POST',
-        uri,
+        authenticatedUri?.call(token) ?? uri,
         abortTrigger: Future.any([cancellation.whenCancelled, abort.future]),
       )..followRedirects = false;
       request.headers['x-api-key'] = token;
@@ -326,6 +328,31 @@ class HttpKavitaClient implements KavitaClient {
               }) {
             continue;
           }
+          final eligible =
+              originals.length == 1 &&
+              format == PublicationFormat.comicArchive &&
+              file['pages'] is int &&
+              (file['pages'] as int) > 0 &&
+              file['pages'] == chapter['pages'];
+          final selected =
+              keys.length == 3 && keys[1] == key && keys[2] == fileId;
+          CatalogPageStream? stream;
+          if (selected && eligible) {
+            try {
+              stream = await _pageStream(
+                book.source,
+                id,
+                _id(volume['id']),
+                key,
+                _id(row['libraryId']),
+                chapter['pages'],
+                cancellation,
+              );
+            } on KavitaRequestException catch (error) {
+              // OPDS 未开放时仍允许原件下载，不伪称该账号具备页流能力。
+              if (error.statusCode != 403 && error.statusCode != 404) rethrow;
+            }
+          }
           files.add(
             CatalogBook(
               source: book.source,
@@ -341,6 +368,8 @@ class HttpKavitaClient implements KavitaClient {
                   ? null
                   : volumeName,
               format: format,
+              onlinePages: eligible && (!selected || stream != null),
+              pageStream: stream,
               authors: [
                 for (final writer in metadata['writers'] as List? ?? [])
                   writer['name'] as String,
@@ -400,6 +429,89 @@ class HttpKavitaClient implements KavitaClient {
       throw const FormatException('Unsupported Kavita format');
     }
     return result;
+  }
+
+  Future<CatalogPageStream> _pageStream(
+    LibrarySource source,
+    String series,
+    String volume,
+    String chapter,
+    String library,
+    Object? pages,
+    MansouImportCancellation cancellation,
+  ) async {
+    final response = await _request(
+      source,
+      endpoint(source, 'opds'),
+      cancellation,
+      authenticatedUri: (token) => endpoint(
+        source,
+        'opds/${Uri.encodeComponent(token)}/series/$series/volume/$volume/chapter/$chapter',
+      ),
+    );
+    cancellation.check();
+    final token = resolveKavitaToken(source, await tokens.load(source.id));
+    cancellation.check();
+    if (token == null) throw const KavitaRequestException(401);
+    return parseKavitaPageStream(
+      response.bytes,
+      chapter: chapter,
+      expectedPages: pages,
+      expectedTemplate: endpoint(
+        source,
+        'opds/${Uri.encodeComponent(token)}/image',
+        {
+          'libraryId': library,
+          'seriesId': series,
+          'volumeId': volume,
+          'chapterId': chapter,
+          'pageNumber': '{pageNumber}',
+        },
+      ),
+    );
+  }
+
+  @override
+  Future<Uint8List> readPage(
+    CatalogBook book,
+    int pageIndex,
+    MansouImportCancellation cancellation,
+  ) async {
+    final stream = book.pageStream;
+    if (!book.onlinePages ||
+        book.format != PublicationFormat.comicArchive ||
+        stream == null ||
+        book.key.split(':').length != 3) {
+      throw const FormatException('Kavita page stream unavailable');
+    }
+    RangeError.checkValueInInterval(
+      pageIndex,
+      0,
+      stream.pageCount - 1,
+      'pageIndex',
+    );
+    final chapter = _id(book.key.split(':')[1]);
+    for (final key in book.key.split(':')) {
+      _id(key);
+    }
+    final uri = endpoint(book.source, 'Reader/image', {
+      'chapterId': chapter,
+      'page': '$pageIndex',
+    });
+    // 目标版 OPDS/image 的 saveProgress=false 仍进入保存分支；只走实测无写入的 Reader/image。
+    final response = await _request(
+      book.source,
+      uri,
+      cancellation,
+      maxBytes: 32 * 1024 * 1024,
+      authenticatedUri: (token) => uri.replace(
+        queryParameters: {...uri.queryParameters, 'apiKey': token},
+      ),
+    );
+    if (!isKavitaPageImage(response.bytes, response.headers['content-type'])) {
+      throw const FormatException('Invalid Kavita page image');
+    }
+    return response.bytes;
   }
 
   @override

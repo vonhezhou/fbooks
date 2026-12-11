@@ -110,6 +110,26 @@ class Publication {
   List<String> get tags =>
       userMetadata.resolve(PublicationMetadataField.tags, _tags);
   final List<PublicationAsset> assets;
+  Publication withAssets(List<PublicationAsset> value) => Publication(
+    id: id,
+    source: source,
+    title: _title,
+    authors: _authors,
+    format: format,
+    description: _description,
+    coverUri: coverUri,
+    publishedAt: _publishedAt,
+    tags: _tags,
+    assets: value,
+    addedAt: addedAt,
+    lastReadAt: lastReadAt,
+    publisher: _publisher,
+    language: _language,
+    identifier: _identifier,
+    series: _series,
+    seriesNumber: _seriesNumber,
+    userMetadata: userMetadata,
+  );
   final DateTime? addedAt;
   final DateTime? lastReadAt;
 }
