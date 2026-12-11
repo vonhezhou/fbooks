@@ -49,7 +49,6 @@
     "Fresh subprocess reading is distinct from native product force-close/restart"
   ],
   "remaining": [
-    "ANN-04 native CFI flows on both locked physical devices",
     "ANN-05 tablet/desktop manual review, confirm/undo, original jump and old-version reading",
     "Native product restart flow"
   ],
@@ -112,5 +111,10 @@
     "path": "/var/folders/j5/tjsg54y91hbbp2bnh5bcvt880000gn/T/fbooks-ann05-fresh-process-7SkBX7/result.log",
     "sha256": "ef88f3ac3d5c70abbc72b47abb0071f8d8bd9927dde4eab9c8184fd5d52718ce",
     "passed": true
+  },
+  "relatedCfiNativeRecovery": {
+    "evidence": "epub-cfi-20261211.json",
+    "status": "two physical devices confirmed new PID, same second-chapter canonical locator and reverified original annotation CFI after termination/relaunch",
+    "qualification": "Does not replace complete cross-version migration/backup native restart matrix"
   }
 }

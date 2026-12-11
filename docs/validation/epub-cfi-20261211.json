@@ -1,8 +1,8 @@
 {
   "date": "2026-12-11",
   "task": "ANN-04",
-  "status": "implementation_verified_native_pending",
-  "completed": false,
+  "status": "passed_within_declared_text_subset",
+  "completed": true,
   "authorization": "User approved ANN-04 plan and related documentation writeback",
   "schemaChanged": false,
   "host": {
@@ -23,7 +23,7 @@
         900
       ]
     ],
-    "nativePhysicalDevices": "pending",
+    "nativePhysicalDevices": "passed: Android Redmi K70 Pro and iPhone 12",
     "tabletDesktopManual": "not_run",
     "staticAnalysisLog": "/private/tmp/fbooks-ann04-analysis-v2-20261211.log"
   },
@@ -101,10 +101,6 @@
       "sha256": "7cc5fc0c8b9cc688bcaf1e80b1aa507a155c994aee7bb9b02313ac41f1a53666"
     }
   ],
-  "devices": {
-    "android": "connected; locked/dozing; unlock requested; no install or book operation sent",
-    "iPhone12": "connected; passcodeRequired true; no install or book operation sent"
-  },
   "productionInputs": {
     "lib/app/application_scope.dart": "f8eb761c25c13411f943d3c6cbb72b619c80072eac904a0c3fdef7ec1921304d",
     "lib/app/fbooks_app.dart": "bfd49cabbf54edd56d4fc63f39e01af1fbf0617ca02a057f380ec94a71742b0f",
@@ -576,7 +572,7 @@
   },
   "artifacts": {
     "android": {
-      "path": "/private/tmp/fbooks-ann04-20261211/candidate/build/app/outputs/flutter-apk/app-profile.apk",
+      "path": "/private/tmp/fbooks-ann04-20261211/first-range-profile.apk",
       "bytes": 148716278,
       "sha256": "ed07a4e9c9378e058caec374b1a96a2f0c2daa7590c114467749b10f46fa2e54"
     },
@@ -598,7 +594,295 @@
     "iosSourceComparison": {
       "sameProductionLib": true,
       "differences": []
+    },
+    "secondChapterAndroid": {
+      "path": "/private/tmp/fbooks-ann04-20261211/candidate/build/app/outputs/flutter-apk/app-profile.apk",
+      "bytes": 198411955,
+      "sha256": "2427bb33bd9b1da4324a489e4f36aef8cf163ee9533965a15055eaaf00f5567e"
+    },
+    "secondChapterIos": {
+      "bundle": "com.github.vonhezhou.fbooks.perf02BaselineIOS20261210",
+      "app": "/private/tmp/fbooks-ann04-20261211/ann04-jump-ios.app",
+      "signedAndVerified": true,
+      "shareExtensionExcludedFromIsolatedHost": true,
+      "profileSha256": "b010651dec4a70a93fc06a78b4679d3a83e5850c4e8affbeced17ea2e28cda69",
+      "executableSha256": "912df37709716b01db9928485729498f6ecb34c8e667f52537a9e6d7776025d0",
+      "appFrameworkSha256": "6df8402f57e512f5dffc1b22ab27dbe7ae9ade7a57d3f4aa1cf29166a1afb24f"
     }
   },
-  "experienceAssessment": "原始 EPUB XML 坐标、OPF 相对章节键和严格投影规则已写入专属文档；本轮无需新增技能或通用规则。"
+  "experienceAssessment": "原始 EPUB XML 坐标、OPF 相对章节键和严格投影规则已写入专属文档；本轮无需新增技能或通用规则。",
+  "completedDate": "2026-12-11",
+  "devicePreparationHistory": {
+    "android": "connected; locked/dozing; unlock requested; no install or book operation sent",
+    "iPhone12": "connected; passcodeRequired true; no install or book operation sent"
+  },
+  "native": {
+    "safetyCases": {
+      "phase": "single-page safety checks",
+      "exportIdenticalAcrossDevices": true,
+      "devices": {
+        "android": {
+          "previewCorrect": true,
+          "previewKeptPosition": true,
+          "cancelKeptPosition": true,
+          "badCfiRefused": true,
+          "editInvalidatedPreview": true,
+          "pid": 18760,
+          "mappingCalls": [
+            {
+              "input": "epubcfi(/8[spine]/2[first]!/4/2[p]/1,:0,:19)",
+              "quote": "CFI verified native",
+              "confirm": false,
+              "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:first.xhtml#\",\"version\":1,\"key\":\"epub:first.xhtml#\",\"revision\":\"58-c13bc881-84358295\",\"start\":0,\"end\":17}"
+            },
+            {
+              "input": "epubcfi(/8/2!/4/2/1:99999)",
+              "error": "EPUB CFI mapping: invalidLocation"
+            },
+            {
+              "input": "epubcfi(/8[spine]/2[first]!/4/2[p]/1,:0,:19)",
+              "quote": "CFI verified native",
+              "confirm": false,
+              "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:first.xhtml#\",\"version\":1,\"key\":\"epub:first.xhtml#\",\"revision\":\"58-c13bc881-84358295\",\"start\":0,\"end\":17}"
+            }
+          ]
+        },
+        "ios": {
+          "previewCorrect": true,
+          "previewKeptPosition": true,
+          "cancelKeptPosition": true,
+          "badCfiRefused": true,
+          "editInvalidatedPreview": true,
+          "pid": 14312,
+          "mappingCalls": [
+            {
+              "input": "epubcfi(/8[spine]/2[first]!/4/2[p]/1,:0,:19)",
+              "quote": "CFI verified native",
+              "confirm": false,
+              "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:first.xhtml#\",\"version\":1,\"key\":\"epub:first.xhtml#\",\"revision\":\"58-c13bc881-84358295\",\"start\":0,\"end\":17}"
+            },
+            {
+              "input": "epubcfi(/8/2!/4/2/1:99999)",
+              "error": "EPUB CFI mapping: invalidLocation"
+            },
+            {
+              "input": "epubcfi(/8[spine]/2[first]!/4/2[p]/1,:0,:19)",
+              "quote": "CFI verified native",
+              "confirm": false,
+              "locator": "{\"index\":0,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:first.xhtml#\",\"version\":1,\"key\":\"epub:first.xhtml#\",\"revision\":\"58-c13bc881-84358295\",\"start\":0,\"end\":17}"
+            }
+          ]
+        }
+      }
+    },
+    "secondChapterJumpAndColdRecovery": {
+      "android": {
+        "pidBefore": 22681,
+        "pidAfter": 28937,
+        "secondChapterJump": true,
+        "confirmedSourceAndQuoteAgain": true,
+        "coldRestoredExactLocator": true,
+        "exportAndOriginalProofRechecked": true,
+        "locator": {
+          "index": 1,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:second.xhtml#",
+          "version": 1,
+          "key": "epub:second.xhtml#",
+          "revision": "62-1c52d206-d357df56",
+          "start": 0,
+          "end": 0
+        }
+      },
+      "ios": {
+        "pidBefore": 14321,
+        "pidAfter": 14323,
+        "secondChapterJump": true,
+        "confirmedSourceAndQuoteAgain": true,
+        "coldRestoredExactLocator": true,
+        "exportAndOriginalProofRechecked": true,
+        "locator": {
+          "index": 1,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:second.xhtml#",
+          "version": 1,
+          "key": "epub:second.xhtml#",
+          "revision": "62-1c52d206-d357df56",
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    "scope": "Formal reading UI and Provider assembly in isolated hosts, original EPUB XML mapping, native keyboard/taps and read-only reports; production library untouched",
+    "laterRegression": {
+      "commit": "a4dddb3",
+      "tests": 5812,
+      "additionalFreshProcessContract": 1,
+      "staticAnalysis": "passed"
+    },
+    "visualEvidence": {
+      "android": {
+        "raw": {
+          "path": "/private/tmp/fbooks-ann04-20261211/android-jump-preview-raw.png",
+          "pixels": [
+            1080,
+            2400
+          ],
+          "bytes": 222473,
+          "format": "png"
+        },
+        "crop": [
+          144,
+          235,
+          936,
+          1348
+        ],
+        "variants": {
+          "android-jump-preview-crop.png": 117220,
+          "android-jump-preview-crop.jpg": 118746
+        },
+        "chosen": "/private/tmp/fbooks-ann04-20261211/android-jump-preview-crop.png",
+        "chosenSha256": "e3330779dc1e22e6da57bb31f38ac18ff9bd9f6ac5ea1aa5c3d6851a843f0f1f",
+        "visuallyReviewed": true,
+        "finding": "Target sentence and all actions readable; keyboard-visible preview body scrolls when the excerpt exceeds available height"
+      },
+      "ios": {
+        "raw": {
+          "path": "/private/tmp/fbooks-ann04-20261211/ios-jump-preview-raw.png",
+          "pixels": [
+            1170,
+            2532
+          ],
+          "bytes": 462053,
+          "format": "png"
+        },
+        "crop": [
+          168,
+          261,
+          1005,
+          1509
+        ],
+        "variants": {
+          "ios-jump-preview-crop.png": 286685,
+          "ios-jump-preview-crop.jpg": 118791
+        },
+        "chosen": "/private/tmp/fbooks-ann04-20261211/ios-jump-preview-crop.jpg",
+        "chosenSha256": "261c5240140e3f8edabd6383a740a97ec81996ea4e0d930849f84f8e7529a14c",
+        "visuallyReviewed": true,
+        "finding": "Target sentence and all actions readable; keyboard-visible preview body scrolls when the excerpt exceeds available height"
+      }
+    },
+    "cleanup": {
+      "wda-usb.py": {
+        "pid": 55693,
+        "terminated": true,
+        "absent": true
+      },
+      "report-usb.py": {
+        "pid": 55694,
+        "terminated": true,
+        "absent": true
+      },
+      "xcodebuild": {
+        "pid": 55680,
+        "interrupted": true,
+        "absent": true
+      },
+      "androidForwardRemoved": "tcp:18768",
+      "iosAppAbsent": true,
+      "androidAppAbsent": true
+    }
+  },
+  "retainedNativeHarnessObservations": [
+    {
+      "stage": "iPhone second-chapter toolbar observation",
+      "cause": "Source read preceded completion of the existing toolbar animation; menu button not yet visible",
+      "handling": "Kept failed observation; read stable controls and resumed at the not-yet-sent menu step; did not repeat center tap or any CFI input"
+    },
+    {
+      "stage": "iPhone first cold report request",
+      "cause": "Read-only loopback report connection reset before new app server became ready",
+      "handling": "Kept startup observation; native tree confirmed second chapter, then read ready report from same new PID; no second launch or business operation"
+    },
+    {
+      "stage": "harness preparation",
+      "cause": "Python syntax error caught before any device action; optional py_compile cache path was not writable",
+      "handling": "Corrected source, kept preflight results; native actions used direct script execution, without changing system cache permissions"
+    }
+  ],
+  "completedBacklogDefinition": "ANN-04: Bidirectional original EPUB XML node/character, CFI and local text range mapping, explicit non-lossless rejection, old locator retained; CFI does not replace source identity, quote validation or migration.",
+  "nativeEvidenceFiles": [
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/probe_epub_cfi.dart",
+      "sha256": "830369d0cd645966f875b7c8f7bca4db24cb88f525193993dac599cebb2923d1"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/probe_epub_cfi_jump.dart",
+      "sha256": "f9e2c2c01bbbdbc91e10580fc8a193ba3883a300c9250f812f76616b1c1eee02"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/cfi-cases.py",
+      "sha256": "abbdcefab8433e2a5a8dafea15e4fcabbc77c851728fb3fdfa9293b865cbb089"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/cfi-jump.py",
+      "sha256": "f6a21c2f4ea0d70b593aa594c594ac8207021adcd89d67b4a64b98aa1d4b8e5e"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/cfi-jump-ios-resume.py",
+      "sha256": "03a3ce88fdaca4b9efb6a196d7ea24e83cd81e8a0ab52f3216192eb2861f583d"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/android-cancel-error-edit.log",
+      "sha256": "13baec21e58d4d7d4690cebb5525ee13e7c3bd9c8145093bcbb5dffe5fa9f72e"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/ios-cancel-error-edit.log",
+      "sha256": "2b8c40114e7a71b0d7594b43d458a9ba520016c797220586bf1f6135cdaf25c1"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/ios-jump-preview.log",
+      "sha256": "61d6a0b0843ae156040510b06db71775e7020e8c32f59dbdaf5e25e92c625530"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/ios-jump-preview-resume.log",
+      "sha256": "e7141151579a5e8c43d4c0b32ef4e736f535e5cd87d719225fe84a1ec213d5ca"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/android-jump-preview.log",
+      "sha256": "73b655c8bdf64fd5033c73ac5a043fec551a2665578a5d218e9c9a11b80c5075"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/ios-cold-launch.log",
+      "sha256": "02b03505f43dd8479628f6d35cdc0b95eb7c04143bea4e97e9e5cbc373a8866d"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/android-cold-launch.log",
+      "sha256": "73d3f79b80f7ee6c58c4765ffd1a56cf09ee5980afa7ee3146d888cfc46425fe"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/cleanup-verified.json",
+      "sha256": "d2147dde2dbe7b7841ca9499510c0eaaf215f3a1ed8d585ac5c4899d9c141e32"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/android-after-jump.xml",
+      "sha256": "96c44f58aeefcc93dcf7a47a590b5ec2bbe058f260bbcd487b8932c9a08f6602"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/ios-after-jump.xml",
+      "sha256": "658876ca19e28f796a18c834fb91c6bb8c65a617843414e6c6bdbe16f17a3259"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/android-cold-reader.xml",
+      "sha256": "8bc87eb966bfc696978b922fa97c7ed9dc4a939c821f4dc7e19c0862e04a44e5"
+    },
+    {
+      "path": "/private/tmp/fbooks-ann04-20261211/ios-cold-reader.xml",
+      "sha256": "352c1e02be0f8a41a7f1f63ffb29ce5f91b07af6fd10935d295bb419da54333f"
+    }
+  ]
 }
