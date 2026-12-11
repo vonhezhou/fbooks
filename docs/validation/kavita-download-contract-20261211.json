@@ -1,0 +1,41 @@
+{
+  "version": "0.9.1.4",
+  "operation": "GET Download/chapter",
+  "status": "contract_probe_passed_publication_unit_decision_pending",
+  "unauthorizedStatus": 401,
+  "originalFileBytes": 275456,
+  "sha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+  "matchesKnownOriginal": true,
+  "contentType": "application/epub+zip",
+  "contentLength": "275456",
+  "progressFieldsUnchanged": true,
+  "scope": "Single-file EPUB fixture; multi-file archive contract reviewed from target-version source, not yet exercised",
+  "task": "KAV-02",
+  "completed": false,
+  "productionCodeChanged": false,
+  "sourceReview": {
+    "DownloadController.cs": {
+      "sha256": "21922bb6761f3f63c13b540f6bc5e42a268940633d1b08bc8cb6b72310f4e5f0",
+      "release": "v0.9.1.4"
+    },
+    "ReaderController.cs": {
+      "sha256": "28728eb616bdac914c56a529336f2f624cd9892b6ef965221efe4173ce8b4c9f",
+      "release": "v0.9.1.4"
+    },
+    "BookController.cs": {
+      "sha256": "87fadd5790b4b2568286070d1374224251e66e1b754f2794ff3f6e93b1537ce8",
+      "release": "v0.9.1.4"
+    }
+  },
+  "observedContracts": [
+    "Single non-image chapter file is returned as the original readable file",
+    "Multiple-file chapters or volumes are packaged as transport ZIP; this does not identify a CBZ comic",
+    "Download APIs require Download or Admin permissions; browsing permission alone does not imply download permission"
+  ],
+  "remaining": [
+    "Confirm whether local publication identity follows original readable file or entire server series",
+    "Implement transfer cancellation, validation, transactional attach, retry and repair",
+    "Exercise multi-file transport archive safely and validate supported file list",
+    "Assess online page and EPUB resource APIs separately; no implicit-progress safety conclusion from controller alone"
+  ]
+}
