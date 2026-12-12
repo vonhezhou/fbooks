@@ -1,6 +1,6 @@
 # Fbooks roadmap
 
-更新：2026-12-11。本文维护阶段方向和跨阶段依赖；具体任务、验收细节及执行状态
+更新：2026-12-12。本文维护阶段方向和跨阶段依赖；具体任务、验收细节及执行状态
 统一维护在[阅读器剩余清单](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
@@ -35,7 +35,9 @@ ANN-01 的[锚点证明与三态解析](annotation-resolution.md)及 schema 15 �
 原件获取及受控 CBZ 页流已完成[页流验收](validation/kavita-page-stream-20261211.json)，
 手动双向进度同步已完成[同步验收](validation/kavita-progress-sync-20261211.json)，
 iPhone 12 与平板模拟器已完成[关键原生流程](validation/kavita-mobile-native-20261211.json)，
-Android 真机验收等待支持设备。进度同步依赖可靠的位置与内容身份映射，详见[Kavita 任务](../tasks/reader-feature-backlog.md#kavita-服务器接入)。
+[Redmi 真机关键流程](validation/kavita-android-native-20261212.json)也已完成，分层验收收尾。
+进度同步依赖可靠的位置与内容身份映射，支持范围、并发窗口及初始未定因诊断见
+[来源设计](kavita-source.md)与上述记录。
 
 ### 格式扩展
 

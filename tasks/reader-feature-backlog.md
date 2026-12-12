@@ -1,38 +1,26 @@
 # 阅读器剩余任务
 
-更新：2026-12-11。本文是具体任务、验收细节和执行状态的唯一来源；阶段目标、
+更新：2026-12-12。本文是具体任务、验收细节和执行状态的唯一来源；阶段目标、
 优先级及依赖见 [roadmap](../docs/roadmap.md)。原有待讨论、待环境和延期条件继续有效，
 新增规划不等同于自动启动实现。完成记录见[历史归档](reader-feature-backlog-archive-20261209.md)。
 
 已完成的 PERF-01／02、ANN-01、ANN-02、ANN-03、ANN-04 和 ANN-05 分别归档于[性能验收](../docs/validation/reader-performance-final-v8-20261210.json)
 、[批注安全验收](../docs/validation/annotation-resolution-20261210.json)、[版本保留验收](../docs/validation/publication-versions-20261210.json)、[差异与批量迁移验收](../docs/validation/annotation-differences-20261210.json)、[CFI 互通验收](../docs/validation/epub-cfi-20261211.json)和[迁移恢复验收](../docs/annotation-migration-recovery.md)，下列仅保留未完成任务。
 
+<a id="kavita-服务器接入"></a>
+
 KAV-01 的[内置 Kavita 发现与连接验收](../docs/validation/kavita-discovery-20261211.json)已完成，
 KAV-02 的[原件下载与离线恢复](../docs/validation/kavita-download-contract-20261211.json)已完成，
 KAV-03 的[受控 CBZ 页流](../docs/validation/kavita-page-stream-20261211.json)已完成，
 KAV-04 的[手动双向进度同步](../docs/validation/kavita-progress-sync-20261211.json)已完成，
-移动原生整体验收继续保留在 KAV-05。
+KAV-05 的分层与代表原生流程已完成：[iPhone／平板](../docs/validation/kavita-mobile-native-20261211.json)、
+[Redmi 真机](../docs/validation/kavita-android-native-20261212.json)，桌面及真实接口见 KAV-04。
+Android 冷启动发现的零宽网格问题已修复，5884 项全量通过；初始两条未定因诊断及未覆盖范围保留在验收记录。
 
 ## P3：服务、书源及格式扩展
 
 Kavita 已确认先做内置来源，后续插件系统形成后再评估抽离；其余项目按顺序选题。
 新格式的执行位置等决策仍在实施前讨论；Mansou 后续阶段保留原 P3 优先级。
-
-### Kavita 服务器接入
-
-先实现[内置来源](../docs/kavita-source.md)，不将未来插件系统作为当前前置。
-先连接和内容获取，再做页面流与双向同步；兼容版本与未支持能力在实施时明确。
-
-- [ ] **KAV-05：分层验收**。单测覆盖位置转换、权限认证、取消、冲突及恢复；实际
-  使用的外部接口各做成功路径和一个错误路径契约冒烟，再补手机、平板和桌面正式
-  流程。普通 OPDS 支持或只读 API 核查不等于 Kavita 已接入。
-  [iPhone 12 与平板模拟器关键流程](../docs/validation/kavita-mobile-native-20261211.json)已通过，
-  桌面与分层契约见 KAV-04；剩余 Android 真机。当前仅连接 API 23 的 vivo Y66，
-  低于项目最低 API 24，待重新连接并解锁 Redmi K70 Pro 或其他已授权的支持设备。
-
-接口依据：[官方 API](https://www.kavitareader.com/docs/api/)、
-[OPDS／OPDS-PS](https://wiki.kavitareader.com/guides/features/opds/)。
-私有环境及凭据继续使用本机环境文件。
 
 ### Mansou 后续管理与外部书源插件
 

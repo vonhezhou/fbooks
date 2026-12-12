@@ -419,5 +419,11 @@
     "additionalDiagnosticFilesRedacted": [
       "driver.xcresult/Staging/1_Test/Diagnostics/WebDriverAgentRunner-747DAB96-1475-40DA-98F8-F3483E1ADA8C-Configuration-Test Scheme Action-Iteration-1/WebDriverAgentRunner-188298CB-ADFA-4C7E-AF97-7201DAA20044/Session-WebDriverAgentRunner-2026-12-11_193456-8XnitL.log"
     ]
+  },
+  "followUp": {
+    "date": "2026-12-12",
+    "android": "kavita-android-native-20261212.json",
+    "kav05CompletedInFollowUp": true,
+    "historicalPendingAndFailuresRetained": true
   }
 }

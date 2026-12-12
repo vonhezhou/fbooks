@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-12",
+  "task": "KAV-05",
+  "completed": true,
+  "status": "Android representative native flows passed; cold-start grid defect fixed; unclassified initial diagnostics retained",
+  "baselineCommit": "ce90fb59",
+  "evidenceRoot": "/private/tmp/fbooks-kavita-android-20261212",
+  "device": {
+    "model": "Redmi K70 Pro",
+    "serialSuffix": "d160",
+    "api": 36,
+    "physical": true
+  },
+  "isolation": {
+    "package": "com.github.vonhezhou.fbooks.kavita_acceptance_20261212",
+    "mode": "Debug",
+    "separateLibrary": true,
+    "productionLibEqualsHost": true,
+    "sourceViaFormalUi": true,
+    "productionAppNotReinstalled": true
+  },
+  "artifacts": {
+    "initial": {
+      "package": "com.github.vonhezhou.fbooks.kavita_acceptance_20261212",
+      "sha256": "cf67f9b172b76999df2efda0e7b52d8005edcb840b0bedd686e8110495c5ed90",
+      "minSdk": 24,
+      "mode": "Debug",
+      "productionDartFilesIdentical": 481
+    },
+    "fixed": {
+      "sha256": "1104676cb27325c064624db63c644feeb3a1c54330b2ce05f9111a3c8cec2da9",
+      "mode": "Debug",
+      "change": "nonnegative grid extent; full diagnostic entry",
+      "productionLibEqualsHost": true
+    }
+  },
+  "reports": {
+    "connection-final.json": "88be55fa4d9019a3228f1459a8d57e3a9962098129f36c5590bb90d5040bde62",
+    "online-closed.json": "0cd67f0b0f21a4e6b773ae4e4da297f90bf9751d07c96c5ee4d1e6c1d8b94997",
+    "download-complete.json": "86ce3fe69341defb5583486b467a68f5fcc3ec4ee93ac8646a56ecf3cb1dcbdb",
+    "sync-cancelled.json": "10f50c8be3f937fb60b9bd888383b35884831a5e20b790c22b3cb73d03d7eaf6",
+    "sync-uploaded.json": "839ea597250ac279a6d72f539e41196cf3366c57073bb78175f56b96ea87c643",
+    "before-adopt.json": "e94344a121f63bd41ead8473d77c25a61a36480d8b58b447efd592fda0f82076",
+    "adopted.json": "537853533c5704aec55383b1760602c86a9335ffb0c9922e340001b4089b7edb",
+    "offline-fixed-restart.json": "a3ce5db934066cd8ac532ab35b38321c91ee703ce6ebea26ce47428fc9fcfd42",
+    "offline-reader.json": "a2bee509f88834c899e992d8f8ffb3324f2fe351914841c9e3a9f0da8db42725",
+    "offline-before-preview.json": "d4454e07c1145c6abec2965542c63286b1a16a246806df217d45c8cd88c55dbe",
+    "offline-preview-failed.json": "adb283016746243359858c41f59645df209c3a820dafc43083b9f450c8e1ba9e",
+    "book-cleaned.json": "d54b90219b492de4663972b66484f14a80e9af9d2b7d1f81981abcec10bfc97e",
+    "cleanup-complete.json": "4160b85b59c1671bc3e3bd8ebcc882888cd9d65278342cedc42009d74cbf08e7"
+  },
+  "checks": {
+    "connection200": true,
+    "onlineServerRecordBytesUnchanged": true,
+    "onlineLocator": {
+      "type": "comic-page",
+      "value": "1",
+      "progression": 1.0
+    },
+    "sameBookAndLocatorAfterDownload": true,
+    "originalSha256": "28e7c92b4b0b0f168b86f250e64d81fd2958b453b971a6962a435505a9c6e7f5",
+    "cancelNoBaselineOrProgressPost": true,
+    "confirmedUploadPosts": 1,
+    "adoptLocalPage": 1,
+    "adoptNoExtraProgressPost": true,
+    "offlinePid": 22789,
+    "offlineHttpRequests": 0,
+    "offlineRestoredProgress": {
+      "type": "comic-fingerprint",
+      "value": "{\"page\":1,\"chapter\":null,\"revision\":\"038899e96f70e07e13b66118831809e27abd64d5558b31d9eaf6c0a0b8b649fc\",\"fingerprint\":\"zip-crc32-v1:4176643294:1189\"}",
+      "progression": 1.0
+    },
+    "offlineFailureBooksAndBaselineExact": true,
+    "removalCascadesSync": true
+  },
+  "gridFix": {
+    "classification": "已有产品布局问题",
+    "rootCause": "Zero-width warm-up viewport minus fixed column spacing produced negative childCrossAxisExtent",
+    "file": "lib/features/library/presentation/publication_card_grid_delegate.dart",
+    "change": "Clamp usable cross-axis extent to nonnegative, matching Flutter standard delegate",
+    "beforeFixRegressionFailed": true,
+    "beforeFixEvidence": "grid-before-fix.log",
+    "nativeFailureEvidence": "offline-full-diagnostic.json",
+    "fixedColdStartErrors": [],
+    "directTestsPassed": 5,
+    "fullTestsPassed": 5884,
+    "staticAnalysis": "No issues found",
+    "normalWidthGeometryVerified": true
+  },
+  "failuresPreserved": [
+    {
+      "classification": "设备安装授权",
+      "error": "INSTALL_FAILED_USER_RESTRICTED",
+      "resolution": "User allowed next installation; no package or book action before success"
+    },
+    {
+      "classification": "初始诊断未定因",
+      "evidence": "connection-observed.json",
+      "errors": [
+        "FlutterError",
+        "FlutterError"
+      ],
+      "resolution": "Initial observer retained types only. Detailed diagnostic replay of edit, keyboard, draft, save and final create did not reproduce. No claim of root cause or repair; core flows passed separately."
+    },
+    {
+      "classification": "已有产品布局问题",
+      "error": "SliverGrid childCrossAxisExtent negative, followed by null layout geometry",
+      "resolution": "Regression fails on unchanged host; minimal nonnegative extent fix, direct/full tests and real cold start pass"
+    },
+    {
+      "classification": "量具准备／诊断能力",
+      "errors": [
+        "Sandbox ADB denied",
+        "aapt field syntax mismatch before install",
+        "PIL unavailable before screenshot upload",
+        "VM expression compiler unavailable",
+        "Initial Flutter attach used host port as device port",
+        "One host progress read failed without HTTP detail"
+      ],
+      "resolution": "Use authorized native commands, actual aapt syntax, sips, full diagnostic observer rebuild, true device VM port. First progress failure retained; later independent read returned 200. No business action replayed."
+    }
+  ],
+  "cleanup": {
+    "isolatedAppUninstalled": true,
+    "thirdPartyPackagePathsExact": true,
+    "versionsNotSeparatelyCompared": true,
+    "screenSettingsRestored": true,
+    "ownedForwardPortsRemoved": [
+      18776,
+      18777
+    ],
+    "temporaryUiDumpRemoved": true
+  },
+  "serverCleanup": {
+    "chapter": 2,
+    "before": 1,
+    "restored": 0,
+    "timestampPreserved": false,
+    "qualification": "Only self-owned CBZ; no user EPUB modified"
+  },
+  "images": [
+    {
+      "stage": "online-page1",
+      "source": "adb exec-out screencap -p",
+      "rawPixels": [
+        1080,
+        2400
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 23169,
+      "selectedPixels": [
+        576,
+        1280
+      ],
+      "selectedFormat": "JPEG",
+      "selectedBytes": 19492,
+      "rawRetained": true
+    },
+    {
+      "stage": "offline-reader",
+      "source": "adb exec-out screencap -p",
+      "rawPixels": [
+        1080,
+        2400
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 36854,
+      "selectedPixels": [
+        576,
+        1280
+      ],
+      "selectedFormat": "JPEG",
+      "selectedBytes": 26350,
+      "rawRetained": true
+    },
+    {
+      "stage": "offline-sync-failure",
+      "source": "adb exec-out screencap -p",
+      "rawPixels": [
+        1080,
+        2400
+      ],
+      "rawFormat": "PNG",
+      "rawBytes": 165522,
+      "selectedPixels": [
+        576,
+        1280
+      ],
+      "selectedFormat": "JPEG",
+      "selectedBytes": 79616,
+      "rawRetained": true
+    }
+  ],
+  "qualifications": [
+    "Representative CBZ native flow; not complete mobile format matrix. PDF real original and native engine mapping in KAV-04.",
+    "Controlled HTTP denial in isolated observer; no claim of physical device network disconnection.",
+    "Kavita online/download/upload/adopt checked before unrelated grid fix; final code changes only grid usable width, with actual post-fix offline cold start.",
+    "Initial two FlutterError diagnostics remain unclassified; no visible business failure was established and no repair claimed.",
+    "Source credential presence only checks configured sources; no separate raw secure-store enumeration.",
+    "Third-party package paths compared, not full user-library bytes or per-app version metadata.",
+    "Reinstall clears code_cache: diagnostic reinstall read offline=false, so not counted as offline. Marker re-established after final install and report asserted offline=true.",
+    "No schema, protocol, reading direction or default reading mode changes. Tablet/desktop native flows retained from earlier records; no repeated native layout matrix for nonnegative width clamp."
+  ],
+  "related": [
+    "kavita-mobile-native-20261211.json",
+    "kavita-progress-sync-20261211.json"
+  ],
+  "documentationAssessment": "Update active backlog, source design and roadmap; retain initial unknown diagnostics and document minimal runtime evidence. Existing skills sufficient."
+}

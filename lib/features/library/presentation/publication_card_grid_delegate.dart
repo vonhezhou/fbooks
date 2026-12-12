@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/rendering.dart';
 
 /// Sizes a publication card from its cover's ratio plus a fixed metadata area.
@@ -35,8 +37,11 @@ class PublicationCardGridDelegate extends SliverGridDelegate {
 
   @override
   SliverGridLayout getLayout(SliverConstraints constraints) {
-    final usableCrossAxisExtent =
-        constraints.crossAxisExtent - crossAxisSpacing * (crossAxisCount - 1);
+    // 冷启动首帧可能还没有视口宽度，间距不能产生负数卡片尺寸。
+    final usableCrossAxisExtent = math.max(
+      0.0,
+      constraints.crossAxisExtent - crossAxisSpacing * (crossAxisCount - 1),
+    );
     final childCrossAxisExtent = usableCrossAxisExtent / crossAxisCount;
     final childMainAxisExtent = mainAxisExtentFor(childCrossAxisExtent);
 
