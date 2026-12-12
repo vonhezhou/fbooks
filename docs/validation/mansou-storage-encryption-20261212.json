@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-12",
+  "stage": "SRC-02 server encryption prerequisite",
+  "decision": "User approved server-side encryption before client account login.",
+  "serverCommit": "f5d39e3924016a4787bfc3884919aca6c039d4b6",
+  "serverEvidence": "doc/verification/2026-12-12-storage-encryption.json",
+  "serverGuide": "doc/storage-encryption.md",
+  "schemaVersion": 12,
+  "encryptionFormatVersion": 1,
+  "candidateImage": {
+    "tag": "mansou:encrypted-storage-0b9810a7170c-20261212",
+    "id": "sha256:6c5c0e97864311a26a12312b42c8da4992d71f2b7a4b69006016efe79ddfb28a",
+    "baseline": "sha256:98e6e85b8dcd2bf51ef44add95b74f1f4253033e0cb791efee23c3806be419f5",
+    "node": "v22.23.5",
+    "payloadSha256": "0b9810a7170cfa737eee1a1cfc7dea1dec8813ccd0fe448c72956dc0da7296aa"
+  },
+  "verified": {
+    "build": true,
+    "typecheck": true,
+    "lint": true,
+    "testsPassed": 729,
+    "nonDestructiveMigrationAndRotation": true,
+    "backupRestoreAndWrongKeyRejection": true,
+    "novel120ChapterRecovery": true,
+    "linuxCandidateRealHttpAndPluginWorker": true,
+    "wrongLoginPreservesAccount": true,
+    "processRestartAndLogout": true,
+    "missingRotationKeyBlocksStartup": true,
+    "sharedContainerIdImageStartedAtUnchanged": true,
+    "ownedTestContainersCleaned": true
+  },
+  "pending": [
+    "Approval for shared-service downtime and database migration",
+    "Generate and separately back up deployment key",
+    "Migrate and validate actual shared database; switch image and key mount",
+    "Fbooks source account, Cookie, dynamic settings and callbacks"
+  ],
+  "boundaries": [
+    "Column encryption protects database-only disclosure, not whole filesystem or compromised server processes.",
+    "Historical plaintext files and backups require separate handling.",
+    "Actual shared database migration has not been rehearsed or performed.",
+    "SRC-02 remains incomplete."
+  ],
+  "documentationAndSkillsReview": {
+    "relatedDocsUpdated": true,
+    "newSkillRequired": false
+  }
+}
