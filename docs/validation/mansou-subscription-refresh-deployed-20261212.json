@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-12",
+  "task": "SRC-01 scoped prerequisite and client verification",
+  "sliceCompleted": true,
+  "src01Completed": false,
+  "sourceCommit": "d0d872f4313e9f7e1adfe8b9d9dd94e4c21d984d",
+  "actualDeployedSourceBase": "b5539442efba44ebff3c3a00c7d60484f7bad3fd",
+  "deployedSourceAuditFiles": 414,
+  "runtimeImage": "sha256:98e6e85b8dcd2bf51ef44add95b74f1f4253033e0cb791efee23c3806be419f5",
+  "runtimeNode": "22.23.5",
+  "deployment": {
+    "passed": true,
+    "health": true,
+    "newContract": true,
+    "containerConfigurationExact": true,
+    "otherContainersUnchangedAtSwitch": true,
+    "preservedComicSources": 33,
+    "preservedNovelSources": 320,
+    "preservedComicTasks": 1,
+    "preservedNovelTasks": 2,
+    "authTableDigestsExact": true,
+    "existingFileHashesExact": true,
+    "enabledComicsLoaded": true,
+    "schemaVersion": 11,
+    "consistentBackupSha256": "9a248bae59cd2fa827060226888975cdd0a76e4bacbc8fe37292ece139a6205f",
+    "previousImageRetained": true,
+    "existingMcpPreserved": true,
+    "protectedStateRecheckedAfterClientContracts": true,
+    "sharedExistingSubscriptionsNotRefreshed": true
+  },
+  "client": {
+    "port": "MansouComicSubscriptionsClient",
+    "implementation": "HttpMansouComicSubscriptions",
+    "provider": "mansouComicSubscriptionsClientProvider",
+    "successRequiresRequestedEnabledTarget": true,
+    "duplicateOrMalformedMetadataRejected": true,
+    "http200TargetErrorIsFailure": true,
+    "errorCarriesCachedCountAndUpdatedAt": true,
+    "otherSubscriptionsErrorsDoNotFailTarget": true,
+    "connectionTokenIsolation": true,
+    "cancelledResultRejected": true,
+    "noAutomaticReplayOrGlobalFallback": true,
+    "errorToStringOmitsUpstreamDetail": true,
+    "productionSchemaOrPersistenceChanged": false,
+    "uiEntryAdded": false
+  },
+  "validation": {
+    "earlierCombinedTestsPassed": 16,
+    "fullTestsPassed": 5894,
+    "staticAnalysis": "No issues found",
+    "unitBoundary": "HTTP and credential storage only; production parsing/selection/cancellation and Provider wiring exercised",
+    "isolatedRealContract": {
+      "passed": true,
+      "success": true,
+      "http200ErrorRecognized": true,
+      "oldCountAndUpdatedAtRetained": true,
+      "sameTargetRetryClearsError": true,
+      "missing404": true,
+      "productionClient": true
+    },
+    "sharedRealContract": {
+      "passed": true,
+      "deployedListReadable": true,
+      "missing404": true,
+      "repositoryExact": true,
+      "existingSubscriptionsNotRefreshed": true
+    },
+    "nativeUiNotRun": "No UI/host changes; this slice verifies server deployment and production client protocol, not SRC-01 native management flows",
+    "authQualification": "401 and connection-specific credentials covered by client mock regression and existing server auth tests; actual deployed/isolated smoke is auth-none",
+    "previousSnapshotFullTestsPassed": 5893,
+    "directTestsBeforeFinalEmptyErrorGuard": 9,
+    "clientUnitCasesInFinalFullSuite": 10,
+    "finalEmptyErrorGuard": "A present empty-string error is also failure; new business regression included in final 5894-pass snapshot",
+    "realContractQualification": "Real smoke predates final empty-error strictness only. Tested request/response shapes and 503/non-error paths unchanged; new empty-string branch verified in final unit/full suite, not repeated on real service."
+  },
+  "cleanup": {
+    "ownedContainerExactId": true,
+    "exitCode": 0,
+    "containerRemoved": true,
+    "tmpfsDataDiscarded": true,
+    "ownedFixtureRemoved": true,
+    "sharedDataNeverMounted": true,
+    "ownedForward18879Closed": true,
+    "ownedRawTcp18880Closed": true
+  },
+  "failuresPreserved": [
+    {
+      "classification": "部署基线识别问题",
+      "reason": "Image tag named f7d6e95 but all 414 tracked deployed source files match b553944 and runtime MCP module exists",
+      "resolution": "Deploy actual b553944 plus d0d872f patch; preserve existing MCP. Earlier f7-only candidate superseded, never deployed."
+    },
+    {
+      "classification": "部署环境漂移，严格守卫拒绝",
+      "reason": "node:22 moved runtime NODE_VERSION 22.23.5 to 22.24.0; healthy candidate rejected by exact configuration guard",
+      "evidence": "deployment-private.log",
+      "resolution": "Automatic rollback to old image; healthy and protected state exact. Overlay only changed compiled repository/route/contract files on original runtime, retaining exact environment; second deployment passes."
+    },
+    {
+      "classification": "量具静态检查提示",
+      "reason": "use_null_aware_elements in new test fixture map",
+      "resolution": "Mechanical null-aware syntax fix after full suite finished; static analysis and direct nine tests pass. Production snapshot unchanged."
+    },
+    {
+      "classification": "隔离网络环境问题",
+      "reason": "Docker-published loopback port closed before HTTP headers, internal health200; no initial write sent",
+      "evidence": "fbooks-live-contract.log",
+      "resolution": "Same isolated production instance via raw TCP SSH relay; no synthetic HTTP response. Published-port success not claimed."
+    },
+    {
+      "classification": "量具地址前置错误",
+      "reason": "Test used private configured /api/v1/ endpoint as LibrarySource base without normalizeMansouEndpoint; duplicate API path404",
+      "resolution": "Use existing production normalization; final shared client list and exact repository preservation pass."
+    },
+    {
+      "classification": "隔离夹具准备错误",
+      "reason": "New fixture subscription reused default subscription URL; server returned400 and read-only check confirmed none created",
+      "resolution": "Use isolated self-owned default target, delete it at end, then remove entire tmpfs container. Failed group retained."
+    }
+  ],
+  "evidenceRoot": "/private/tmp/fbooks-mansou-stage2-20261212",
+  "logDigests": {
+    "deployment-private.log": "22a79fc02aa3bb1a19ae3d713e00422709aad2cdf535ee63c9670ca8e156afc7",
+    "deployment-pinned-private.log": "84494bbe1d513db9e085bba57ec974a18ed37382d6d18bbf1400d95a4720b4b6",
+    "pinned-build.log": "f07f65126cdc547b79577c975ac31673a2a12d5eabb74870d943688618daf5d3",
+    "fbooks-full.log": "13015a450a9ab70b16cdc8965ab2f6cdadc1aca4b55745941a9e3789e940c15a",
+    "fbooks-targeted-final.log": "db2d44dcba1ccabd354eb043e9a13f03b5eb5b250faf74216f8b385c790777e9",
+    "fbooks-live-contract-final.log": "ac8a31f54729d9f408d88f02b1b2a435c30bc71b0333c16455971ad71a4428ea",
+    "fbooks-live-contract.log": "1296c0285228015633dbd6cc609659c5f084da17f2751ca14b97344815fc85fe",
+    "fbooks-live-contract-raw-tcp.log": "270329cd8ce6b71f260698f47398c6738f9946fa9985944911e0595211922d94",
+    "fbooks-full-final.log": "c9704ba1ef6e3c854ffc97c30cb100f72940c84cf76209d649e612074bd7bcfd"
+  },
+  "remaining": [
+    "SRC-01 install/update/uninstall, novel import/deletion, full subscription maintenance and native management acceptance remain",
+    "Typed comic subscription list/targeted refresh is not a completed management screen"
+  ],
+  "documentationAssessment": "Correct deployment baseline and pending status, update layered validation and reusable runtime/endpoint lessons; no new skill required.",
+  "sharedRouteProof": {
+    "status": 404,
+    "code": "SOURCE_NOT_FOUND",
+    "actualSubscriptionRouteConfirmed": true
+  },
+  "clientSourceSha256": {
+    "lib/application/mansou/mansou_comic_subscriptions.dart": "e9dc207eb8265aa47a0cd079dbe4754b7ae8d15664e90c62f55d3568f2d5c439",
+    "lib/data/mansou/http_mansou_comic_subscriptions.dart": "86e2f8d7cf304f86f0688fdb443ced34d79aad5659cb9a253eb003dab7cdcc89",
+    "lib/app/providers.dart": "feab44cd7e60bbd9abfccf5ea28ebb601dd606040d351c99da14718992725c2a",
+    "test/data/mansou/http_mansou_comic_subscriptions_test.dart": "440a6a33a212c1e19ceca651fab1ae68c4d14b7f750e04c6b6a4f648791c5d9c"
+  }
+}

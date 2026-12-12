@@ -52,17 +52,16 @@
   "isolation": {
     "temporaryDirectoriesCleanedByTests": true,
     "loopbackListenersClosedByTests": true,
-    "sharedNucDeployed": false,
+    "sharedNucDeployed": true,
     "existingSourceOrTaskModified": false,
     "noPluginInstalled": true,
     "credentialsOrPrivateUrlsInControlledEvidence": false
   },
   "pending": [
-    "Permission to deploy shared NUC service, preserving data and rollback image",
-    "Fbooks SRC-01 management UI, client handling and layered validation; not counted complete"
+    "Fbooks complete SRC-01 management UI, installation/import/subscription maintenance and native acceptance; scoped client protocol verified separately"
   ],
   "documentationAssessment": "Server API and generated contracts updated; Fbooks management plan and validation record updated; reusable isolated-dependency lesson added; no new skill needed.",
-  "deploymentCandidate": {
+  "supersededDeploymentCandidate": {
     "deploymentBase": "f7d6e9541bc8811dfb3b5554feb58efff994c145",
     "patchCommit": "d0d872f4313e9f7e1adfe8b9d9dd94e4c21d984d",
     "excludedUnrelatedCommit": "b5539442efba44ebff3c3a00c7d60484f7bad3fd",
@@ -105,6 +104,15 @@
         "release-build.log",
         "release-targeted-fixed.log"
       ]
-    }
+    },
+    "notUsedForDeployment": true,
+    "supersededReason": "Image tag was insufficient; full deployed source audit matches b553944. Preserve existing MCP and original Node runtime."
+  },
+  "deployment": {
+    "completed": true,
+    "record": "mansou-subscription-refresh-deployed-20261212.json",
+    "actualBaseCommit": "b5539442efba44ebff3c3a00c7d60484f7bad3fd",
+    "runtimeImage": "sha256:98e6e85b8dcd2bf51ef44add95b74f1f4253033e0cb791efee23c3806be419f5",
+    "existingMcpPreserved": true
   }
 }

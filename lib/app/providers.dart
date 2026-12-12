@@ -37,9 +37,11 @@ import 'package:fbooks/application/opds/opds_url_credentials.dart';
 import 'package:fbooks/data/persistence/opds_credential_migration.dart';
 
 import 'package:fbooks/application/mansou/mansou_source_administration.dart';
+import 'package:fbooks/application/mansou/mansou_comic_subscriptions.dart';
 import 'package:fbooks/application/reader/flow_reading_migration.dart';
 import 'package:fbooks/data/reader/converting_flow_reading_session.dart';
 import 'package:fbooks/data/mansou/http_mansou_source_administration.dart';
+import 'package:fbooks/data/mansou/http_mansou_comic_subscriptions.dart';
 import 'package:fbooks/data/import/image_folder_picker.dart';
 import 'package:fbooks/application/library/publication_file_actions.dart';
 import 'package:fbooks/data/library/local_publication_file_exporter.dart';
@@ -367,6 +369,10 @@ final audiobookshelfImporterProvider = Provider<AudiobookshelfImporter>(
 final mansouSourceAdministrationClientProvider =
     Provider<MansouSourceAdministrationClient>(
       (ref) => HttpMansouSourceAdministration(ref.watch(mansouCatalogProvider)),
+    );
+final mansouComicSubscriptionsClientProvider =
+    Provider<MansouComicSubscriptionsClient>(
+      (ref) => HttpMansouComicSubscriptions(ref.watch(mansouCatalogProvider)),
     );
 final mansouSourceAdministrationProvider = Provider<MansouSourceAdministration>(
   (ref) => MansouSourceAdministration(
