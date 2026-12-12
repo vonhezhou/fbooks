@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-12",
+  "task": "SRC-01",
+  "completed": true,
+  "implementationCommit": "9e08fd5",
+  "scope": "Representative native phone, tablet-size Android emulator and macOS flows, combined with prior unit/widget and real HTTP contracts.",
+  "priorValidation": "mansou-source-maintenance-20261212.json",
+  "productionInputs": {
+    "commit": "9e08fd5",
+    "libFiles": 490,
+    "allFilesExact": true,
+    "pubspecExact": true,
+    "lockExact": true
+  },
+  "android": {
+    "device": "Dedicated read-only Android API36 emulator; no phone actions",
+    "package": "com.github.vonhezhou.fbooks.src01_acceptance_20261212",
+    "apkSha256": "6235fc68facd3095aa9de9a01cfb1e9654378b0edc9b715749b1a787d0b9c134",
+    "phonePixels": [
+      1080,
+      2400
+    ],
+    "phoneDensity": 420,
+    "nativeFlows": [
+      "Settings: create unique none-mode source and open maintenance through administration",
+      "Built-in comic and novel removal disabled",
+      "Refresh owned default repository and install original comic 1.0.0",
+      "Real upstream script503 maps to server HTTP500; installed1.0.0 retained and further writes blocked until re-read",
+      "Restore upstream, explicitly re-read and update original comic to2.0.0",
+      "Malformed JSON refused before network; complete707-character input via native ACTION_SET_TEXT verified",
+      "Novel import:1 accepted and1 rejected, displayed missing-download-rules reason",
+      "Comic subscription create/edit/targeted refresh/delete; installed plugin retained",
+      "Novel subscription create/edit/refresh/delete; subscribed rules removed",
+      "Real novel index503 maps to HTTP422; rules retained; restore/read/retry original subscription",
+      "Mixed comic/novel remove selected sources: only two owned targets, built-in rows excluded",
+      "Local EPUB imported through system picker; native page1→2, closed and persisted",
+      "PID3266→14830: books, asset identities, SHA256 and exact text-range locator preserved",
+      "Remove local Mansou configuration; local EPUB resumed with original table text and geometry"
+    ],
+    "preservation": {
+      "novelSourcesDifferences": [
+        "[0].quality.checkedAt",
+        "[1].quality.checkedAt",
+        "[2].quality.checkedAt"
+      ],
+      "novelOnlyReadTimeChanged": true,
+      "failedComicUpdateStoredIdentityVersionAndScriptExact": true,
+      "comparedComicFields": [
+        "key",
+        "version",
+        "script_path",
+        "script_url",
+        "hash",
+        "installed_at",
+        "updated_at"
+      ]
+    },
+    "localBook": {
+      "sha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+      "beforeAfterAndColdAndResumeExact": true,
+      "savedLocator": {
+        "type": "text-range",
+        "chapter": "epub:chapter.xhtml#",
+        "revision": "182148-a710746f-7e9bafa5",
+        "start": 783,
+        "end": 783
+      }
+    },
+    "flutterErrors": [],
+    "cleanup": {
+      "onlyOwnedPackageRemoved": true,
+      "absentPackageReturns1Observed": true,
+      "mansouConfigRemovedThroughUI": true,
+      "localBookAndLocatorExactAfterResume": true,
+      "forwardAndReverseRemoved": true,
+      "ownReadOnlyEmulatorStopped": true,
+      "phoneActionsSent": false
+    }
+  },
+  "tablet": {
+    "kind": "Same dedicated Android emulator with OS display overrides, no physical tablet",
+    "pixels": [
+      [
+        1600,
+        2560
+      ],
+      [
+        2560,
+        1600
+      ]
+    ],
+    "density": 240,
+    "verified": [
+      "Actual sidebar navigation and saved source",
+      "Installed and available lists, subscriptions",
+      "Native add-subscription form and cancel",
+      "Portrait and landscape rendered layouts"
+    ],
+    "humanInspected": [
+      "tablet-installed.jpg",
+      "tablet-subscription-form.jpg"
+    ],
+    "originalPhoneDisplayRestored": true
+  },
+  "macos": {
+    "package": "com.github.vonhezhou.fbooks.src01Acceptance20261212",
+    "windows": [
+      [
+        1280,
+        760
+      ],
+      [
+        600,
+        760
+      ]
+    ],
+    "verified": [
+      "Production desktop window initialization",
+      "System-driven accessibility tree and native navigation",
+      "Real system paste and formal source save; source count1",
+      "Settings to administration to maintenance",
+      "Three maintenance sections and add-subscription form/cancel",
+      "Wide content width and narrow form wrap",
+      "Formal local source removal back to empty private library"
+    ],
+    "humanInspected": [
+      "mac-wide-installed-frame.jpg",
+      "mac-wide-subscription-dialog.jpg",
+      "mac-narrow-form-stable.jpg"
+    ],
+    "visualEvidence": "Frames rendered by running native app, not operating-system window screenshots",
+    "systemWindowScreenshot": "screencapture could not create image; not verified",
+    "flutterErrors": [],
+    "cleanup": {
+      "sourceRemovedThroughUI": true,
+      "emptyPrivateLibrary": true,
+      "flutterErrors": [],
+      "exactOwnedProcessTerminated": true,
+      "operatingSystemScreenshots": "unavailable; app rendered frames used and identified"
+    }
+  },
+  "failuresRetained": [
+    {
+      "classification": "environment",
+      "case": "Redmi prior package installation refused",
+      "error": "INSTALL_FAILED_USER_RESTRICTED",
+      "resolution": "User preferred emulator; no phone retry or phone action in follow-up"
+    },
+    {
+      "classification": "environment",
+      "case": "First emulator exit134",
+      "evidence": "Host crash in grpc callback after netsim socket closure",
+      "resolution": "New read-only group with WiFiPacketStream/Uwb/Nfc disabled; all native business writes performed in new group",
+      "causalityLimit": "No claim of a general emulator fix"
+    },
+    {
+      "classification": "harness",
+      "case": "Old Android activity class, UI labels and transition guards",
+      "resolution": "Resolve actual activity, inspect actual dialogs, continue without repeating committed writes"
+    },
+    {
+      "classification": "harness",
+      "case": "Long keyboard JSON missing final3 characters; attempted cursor repair inserted at middle",
+      "resolution": "Malformed input rejected locally; full native accessibility replacement read back exactly before first import"
+    },
+    {
+      "classification": "harness",
+      "case": "Deprecated UIAutomator reports OK after missing android.test.RepetitiveTest abort",
+      "resolution": "Explicit system android.test.base.jar plus require actual method status/no exception and full value readback"
+    },
+    {
+      "classification": "harness",
+      "case": "Desktop copied host omitted generated SPM paths and window initialization",
+      "resolution": "Prepare generated package/plugin paths and call production initializeDesktopWindow; dependency lock unchanged"
+    },
+    {
+      "classification": "harness-sequence-dependent native crash",
+      "case": "Artificial ensureSemantics held before native accessibility enabled",
+      "nativeSymbol": "flutter::AccessibilityBridge::CreateRemoveReparentedNodesUpdate()",
+      "signal": "SIGSEGV",
+      "resolution": "Desktop entry matches production: native platform enables semantics; full tree and same Settings transition plus later maintenance flows succeed",
+      "limits": "No engine change and no claim that arbitrary accessibility sequences are fixed"
+    },
+    {
+      "classification": "harness",
+      "case": "AppKit frontmost cache, AX-only field value and system IME, early observations and obscured pointer",
+      "resolution": "Fresh OS frontmost PID guard; native system Cmd+A/Cmd+V with pasteboard restoration; actual rendered values and persisted source checked; AX icon actions matched to visible native geometry; initial pointer refusal retained"
+    },
+    {
+      "classification": "visual-observation",
+      "case": "Initial narrow dialog frame captured during fade",
+      "resolution": "Keep initial capture, require3consecutive identical actual frame digests and inspect stable capture"
+    },
+    {
+      "classification": "environment",
+      "case": "System window capture unavailable",
+      "impact": "OS-level desktop screenshot unverified; native app rendered frames explicitly identified"
+    }
+  ],
+  "server": {
+    "kind": "Current deployed immutable image in owned network-none/tmpfs container; original upstream fixtures",
+    "sharedDataNeverMounted": true,
+    "sharedInstanceNotDeployedOrWritten": true,
+    "cleanup": {
+      "builtinOnlyBeforeCleanup": true,
+      "onlyOwnedContainerRemoved": true,
+      "exitCode": 0,
+      "temporaryDataDiscarded": true,
+      "fixtureRemoved": true,
+      "sharedContainerIdImageAndStartExact": true,
+      "sharedDataNeverMounted": true
+    }
+  },
+  "ports": {
+    "ports": [
+      18882,
+      18894,
+      18896
+    ],
+    "allClosed": true
+  },
+  "limits": [
+    "No current iOS native run; Android phone and tablet-size emulator are the representative mobile native scope.",
+    "No physical tablet, community-upstream availability or shared-server LAN claim.",
+    "Busy-download/partial-failure/cancellation branches covered by prior mocks; real HTTP contract scope is prior evidence.",
+    "Desktop OS-level screenshot capture unavailable; arbitrary accessibility activation sequences not certified."
+  ],
+  "validationPolicy": "No product changes after9e08fd5; reuse exact5916-test/static baseline. Only evidence/task/README/lessons edits in this follow-up.",
+  "privateEvidenceRoot": "/private/tmp/fbooks-src01-native-20261212",
+  "skillsAssessment": "Existing native validation and Flutter skills sufficient; no new skill created."
+}

@@ -153,5 +153,7 @@
     "Isolated real-server fixtures do not establish shared-server LAN or community-upstream availability.",
     "No shared service deployment or shared source changes in this iteration."
   ],
-  "documentationAndSkillsAssessment": "Task status and validation evidence updated under existing authorization; existing skills sufficient, no new skill."
+  "documentationAndSkillsAssessment": "Task status and validation evidence updated under existing authorization; existing skills sufficient, no new skill.",
+  "followup": "mansou-source-maintenance-native-20261212.json",
+  "snapshotNote": "This initial snapshot remains incomplete; representative native follow-up completes SRC-01 with explicit platform limits."
 }

@@ -77,6 +77,9 @@ This repository is a clean implementation with a working first reading slice:
 - search the library, searchable OPDS catalogs, and Mansou comic/novel sources.
 - manage enabled and favorite Mansou server sources, including disabled or limited
   sources, filters, batch changes and partial-failure retries with explicit targets.
+- install, update and remove Mansou comic plugins, import and remove novel JSON rules,
+  and maintain comic/novel subscriptions with explicit server targets and built-in protection;
+  representative native acceptance and platform limits are recorded in [the backlog](tasks/reader-feature-backlog.md).
 - read Mansou chapters online or create server downloads and import CBZ/EPUB
   exports for offline reading, retaining chapter identities when available.
 

@@ -26,11 +26,10 @@ Kavita 已确认先做内置来源，后续插件系统形成后再评估抽离�
 
 详细能力与失败恢复要求见[Mansou 管理待办](mansou-source-management.md)。
 
-- [ ] **SRC-01：Mansou 第二阶段**。漫画源安装／更新／卸载、小说规则导入／删除及
-  两类订阅维护；遵循服务端保护、隔离写入、明确目标及部分失败原目标重试，
-  展示失败原因。按订阅刷新接口的部署与正式客户端协议已完成[前置验收](../docs/validation/mansou-subscription-refresh-deployed-20261212.json)，
-  管理界面与其余操作已实现并完成[分层验证](../docs/validation/mansou-source-maintenance-20261212.json)；
-  Android 安装被系统拒绝，原生验收待手机允许安装，整项保持未完成。
+SRC-01 已完成安装、导入与订阅维护的[分层验证](../docs/validation/mansou-source-maintenance-20261212.json)
+及[代表原生验收](../docs/validation/mansou-source-maintenance-native-20261212.json)：Android 手机／平板模拟尺寸、桌面宽窄窗口通过；
+iOS 本轮未补、桌面系统截图及初始量具失败边界保留。下列仅保留后续阶段。
+
 - [ ] **SRC-02：Mansou 第三阶段**。按服务能力接入源账号、Cookie、动态设置及确认
   回调，区分服务器与源账号认证；需可用服务能力和隔离测试账号。
 - [ ] **SRC-03：外部书源插件**。明确配置协议、凭据、失败状态、可用性策略及运行时
