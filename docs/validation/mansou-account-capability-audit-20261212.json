@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-12",
+  "task": "SRC-02",
+  "state": "Capability audit complete; credential-storage policy decision required before source-account implementation",
+  "serverRepositoryCommit": "d0d872f4313e9f7e1adfe8b9d9dd94e4c21d984d",
+  "capabilities": {
+    "comic": [
+      "password and cookie login when advertised",
+      "WebView explicitly unavailable/unsupported",
+      "Cookie import/list/clear",
+      "input/select/switch/callback setting schema",
+      "callback events: message/dialog; null response cancels dialog"
+    ],
+    "novel": [
+      "loginSupported and dynamically declared text/password fields",
+      "optional methods for native provider",
+      "HTTP login and logout; no automatic preservation of submitted login password by generic novel login endpoint"
+    ]
+  },
+  "verifiedPersistence": {
+    "comicPassword": {
+      "behavior": "Successful password login saves [username,password] as plugin_data account JSON without application-layer encryption",
+      "references": [
+        "packages/plugin-runtime/src/adapters/venera/adapter.ts:240",
+        "packages/plugin-runtime/src/host/dataStore.ts:25",
+        "packages/storage/src/index.ts:72"
+      ]
+    },
+    "comicCookies": {
+      "behavior": "source_cookies jar_json stores serialized cookie values without application-layer encryption",
+      "reference": "packages/storage/src/index.ts:177"
+    },
+    "novelSessions": {
+      "behavior": "Session cookie jar, headers and script data can persist; not returned by list/rule export",
+      "reference": "apps/server/src/services/novels/sessionStore.ts:24"
+    }
+  },
+  "recommendation": {
+    "choice": "Protect server sensitive persistence before opening client source-account login",
+    "scope": [
+      "Preserve current HTTP contract and plugin-visible values",
+      "Server-side authenticated encryption for account/cookie/session and relevant opaque plugin settings/data, with key stored separately from database",
+      "Explicit non-destructive legacy-data migration and recovery validation; missing/wrong key fails safely",
+      "Fbooks keeps login passwords/cookies only in current form memory, never in Drift, normal preferences, backups or diagnostic logs",
+      "Source-specific credentials remain distinct from server Bearer token; operations show target source/server and shared scope",
+      "Disabled/unavailable capabilities remain unavailable; callbacks show actual server events and explicit cancel response",
+      "Server deployment requires review of completed validation and concrete rollback plan before deployment approval"
+    ]
+  },
+  "alternatives": [
+    {
+      "choice": "Reuse existing server plaintext persistence",
+      "advantage": "Smaller client-only change, no server migration",
+      "consequence": "Database copies can expose saved account passwords and cookies; client-only secure storage cannot prevent this"
+    },
+    {
+      "choice": "Defer account login and implement dynamic settings only",
+      "advantage": "Can advance independent UI/protocol work",
+      "consequence": "Does not complete SRC-02; arbitrary plugin settings may also contain secrets"
+    }
+  ],
+  "noCredentialOrSharedSourceMutation": true,
+  "productCodeChanged": false,
+  "skillsAssessment": "Existing architecture/unit/widget/native workflows sufficient; no new skill needed."
+}
