@@ -2874,4 +2874,147 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kavitaSyncUnbound =>
       'This online position has no verified original baseline. Download the original or use the server position before uploading.';
+
+  @override
+  String get mansouMaintenance => 'Install and subscriptions';
+
+  @override
+  String get mansouInstalled => 'Installed sources';
+
+  @override
+  String get mansouAvailable => 'Available comic sources';
+
+  @override
+  String get mansouSubscriptions => 'Subscriptions';
+
+  @override
+  String get mansouImportRules => 'Import novel JSON';
+
+  @override
+  String get mansouInstall => 'Install';
+
+  @override
+  String get mansouInstallVersion => 'Install this version';
+
+  @override
+  String get mansouRemoveSources => 'Remove selected sources';
+
+  @override
+  String get mansouSelectFiltered => 'Select filtered results';
+
+  @override
+  String get mansouAddSubscription => 'Add subscription';
+
+  @override
+  String get mansouEditSubscription => 'Edit subscription';
+
+  @override
+  String get mansouRemoveSubscription => 'Remove subscription';
+
+  @override
+  String get mansouRefreshSubscription => 'Refresh this subscription';
+
+  @override
+  String get mansouSubscriptionName => 'Subscription name';
+
+  @override
+  String get mansouSubscriptionUrl => 'Subscription URL';
+
+  @override
+  String get mansouSubscriptionCdn => 'Script CDN base URL (optional)';
+
+  @override
+  String get mansouSubscriptionEnabled => 'Enable subscription';
+
+  @override
+  String mansouMaintenanceConfirm(String server, String targets) {
+    return 'Server: $server\nTargets:\n$targets';
+  }
+
+  @override
+  String get mansouInstallWarning =>
+      'The plugin runs on this server. Install only sources you trust.';
+
+  @override
+  String get mansouRemoteRemoveWarning =>
+      'Removes sources from this server and affects other clients. Imported local books and reading positions are retained. Busy downloads or built-in sources may prevent removal.';
+
+  @override
+  String get mansouComicSubscriptionRemoveWarning =>
+      'Removes this index subscription. Installed plugins remain on the server.';
+
+  @override
+  String get mansouNovelSubscriptionRemoveWarning =>
+      'Removes this subscription and its rules from the server. Imported local books and positions are retained.';
+
+  @override
+  String get mansouNovelRefreshWarning =>
+      'Updates this subscription’s server rules. Rules missing from the new index may be removed. Imported local books remain available.';
+
+  @override
+  String get mansouMutationUnknown =>
+      'The result could not be confirmed. Refresh to check the server before trying again; nothing retries automatically.';
+
+  @override
+  String get mansouOperationComplete => 'Server operation completed.';
+
+  @override
+  String get mansouMaintenanceLoadFailed =>
+      'Could not load current server state. The previous list is retained; refresh before making changes.';
+
+  @override
+  String get mansouBuiltinProtected =>
+      'Built-in source: disable it instead of removing it.';
+
+  @override
+  String get mansouDownloadBusy =>
+      'Pause or cancel this source’s server downloads before removal.';
+
+  @override
+  String get mansouInvalidOperation =>
+      'The server rejected these parameters or this source state.';
+
+  @override
+  String get mansouUnsupportedRule =>
+      'These rules are not supported by the server.';
+
+  @override
+  String get mansouSourceMissing =>
+      'This source or subscription no longer exists. Refresh the list.';
+
+  @override
+  String mansouImportSummary(int imported, int rejected) {
+    return '$imported imported; $rejected rejected.';
+  }
+
+  @override
+  String get mansouRuleBrowser =>
+      'Browser-dependent download rules are unsupported.';
+
+  @override
+  String get mansouRuleMissingDownload =>
+      'Required download rules are missing.';
+
+  @override
+  String get mansouRuleUnsupportedDownload => 'Download rules are unsupported.';
+
+  @override
+  String get mansouRulesJson => 'Novel rules JSON (up to 8 MiB)';
+
+  @override
+  String get mansouSubscriptionIssue =>
+      'This subscription reports an index or rule warning. Preview its sources and refresh explicitly.';
+
+  @override
+  String get mansouNoUpdates => 'Already at this version';
+
+  @override
+  String mansouVersionDetails(String available, String installed) {
+    return 'Available: $available · Installed: $installed';
+  }
+
+  @override
+  String mansouSourceCount(int count) {
+    return '$count sources';
+  }
 }

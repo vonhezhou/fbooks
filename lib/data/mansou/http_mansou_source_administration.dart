@@ -162,6 +162,10 @@ MansouManagedSource _parse(
   final health = item['health'] is Map ? item['health']['status'] : null;
   final quality = item['quality'] is Map ? item['quality'] as Map : const {};
   return MansouManagedSource(
+    canRemove: kind == MansouManagedSourceKind.comic
+        ? item['canUninstall'] == true
+        : item['provider'] != 'zlibrary',
+    availableVersion: item['availableVersion'] as String?,
     key: (kind: kind, id: id as String),
     name: name,
     enabled: enabled,

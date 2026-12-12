@@ -73,9 +73,10 @@ class MansouExport {
 }
 
 class MansouRequestException implements Exception {
-  const MansouRequestException(this.statusCode);
+  const MansouRequestException(this.statusCode, {this.code});
 
   final int statusCode;
+  final String? code;
 
   @override
   String toString() => 'Mansou request failed (HTTP $statusCode)';

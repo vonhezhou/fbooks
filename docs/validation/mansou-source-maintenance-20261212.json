@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-12",
+  "task": "SRC-01",
+  "completed": false,
+  "implementation": "complete; native acceptance pending",
+  "scope": [
+    "comic available/install/update/uninstall",
+    "novel JSON import and single/batch deletion",
+    "comic and novel subscription CRUD and targeted refresh",
+    "built-in protection, receipt identity checks, original-target retry, cancellation uncertainty"
+  ],
+  "changes": {
+    "schema": false,
+    "dependencies": false,
+    "repositoryPlatformProjects": false
+  },
+  "validation": {
+    "staticAnalysis": "No issues found",
+    "fullTests": 5916,
+    "relatedTests": 49,
+    "widgetAndVisualCaptureTests": 12,
+    "widgetImages": {
+      "count": 18,
+      "widths": [
+        390,
+        800,
+        1280
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "pages": [
+        "Installed",
+        "Available",
+        "Subscriptions"
+      ],
+      "humanInspected": [
+        "390 light Subscriptions",
+        "800 dark Installed",
+        "1280 light Available"
+      ],
+      "nativeAcceptance": false
+    },
+    "realContract": {
+      "passedScope": true,
+      "initialGuardFailureRetained": true,
+      "resumedWithoutReplayingCommittedActions": true,
+      "installVersion1": true,
+      "updateVersion2": true,
+      "failedInstallRetainsVersion": true,
+      "builtinRemovalRejected": true,
+      "comicSubscriptionCrud": true,
+      "novelImportAndRejection": true,
+      "novelBatchRemoval": true,
+      "novelSubscriptionCrud": true,
+      "failedNovelRefreshRetainsRulesAndAllOtherFields": true,
+      "onlyReadClockExcluded": true,
+      "originalBuiltinIdentityCountRestored": 2
+    },
+    "authentication": {
+      "passed": true,
+      "realUnauthorizedEndpoints": 16,
+      "unauthenticatedMutationAccepted": false
+    }
+  },
+  "initialFailures": [
+    {
+      "classification": "measurement",
+      "case": "failed novel refresh preserves source state",
+      "cause": "quality.checkedAt is generated on read (sourceQuality.ts:451)",
+      "resolution": "Only this proven read timestamp excluded; every other field exact. Continued from committed state without replay. Original failed assertion retained."
+    },
+    {
+      "classification": "test harness",
+      "case": "mock Unicode response, dialog finder and settled geometry",
+      "resolution": "UTF-8 bytes response; dialog-scoped button finder; wait for layout. Initial logs retained."
+    },
+    {
+      "classification": "visual harness",
+      "case": "AppBar title rendered with Ahem",
+      "resolution": "Preview theme title font fixed; original captures retained; product theme unchanged."
+    },
+    {
+      "classification": "environment",
+      "case": "Android independent package installation",
+      "error": "INSTALL_FAILED_USER_RESTRICTED",
+      "impact": "No new native source or book operations sent; phone installation permission required."
+    }
+  ],
+  "androidArtifact": {
+    "package": "com.github.vonhezhou.fbooks.src01_acceptance_20261212",
+    "sha256": "6235fc68facd3095aa9de9a01cfb1e9654378b0edc9b715749b1a787d0b9c134",
+    "minSdk": 24,
+    "mode": "Debug",
+    "built": true,
+    "installed": false,
+    "productionLibExact": true,
+    "credentialMetricScopedTo": "configured Mansou sources only, not raw keystore enumeration",
+    "entrySha256": "b3aed6b0bed46f7f2350a02a24e06cd0f3d38a18c4aded4adc99d1c8d548260a"
+  },
+  "androidInstallation": {
+    "error": "INSTALL_FAILED_USER_RESTRICTED",
+    "isolatedPackageAbsent": true,
+    "nativeBookOrSourceActionsSent": false,
+    "thirdPartyPackagePathsExact": true,
+    "screenSettingsWrittenByRun": false,
+    "screenSettingsObservedUnchanged": true,
+    "waitingForPhoneInstallPermission": true
+  },
+  "cleanup": {
+    "containers": [
+      {
+        "mode": "none",
+        "exactIdChecked": true,
+        "exitCode": 0,
+        "removed": true,
+        "tmpfsDiscarded": true,
+        "networkEgressNone": true
+      },
+      {
+        "mode": "required",
+        "exactIdChecked": true,
+        "exitCode": 0,
+        "removed": true,
+        "tmpfsDiscarded": true,
+        "networkEgressNone": true
+      }
+    ],
+    "fixtureRemoved": true,
+    "sharedDataNeverMounted": true,
+    "installedFixtureScriptsRemovedBeforeContainerCleanup": true,
+    "ownedProxyPortsClosed": [
+      18882,
+      18883
+    ]
+  },
+  "privateEvidenceRoot": "/private/tmp/fbooks-src01-20261212",
+  "evidenceFiles": [
+    "full-test.log",
+    "analyze-clean-final.log",
+    "related-final.log",
+    "fbooks-src01-visual-final.log",
+    "images.json",
+    "live-contract-initial.log",
+    "live-contract-continuation.log",
+    "refresh-failure-observed-diff.json",
+    "android-build-observer-final.log",
+    "android-install-blocked.json"
+  ],
+  "limits": [
+    "Phone, tablet and desktop native flows not verified in this iteration.",
+    "Isolated real-server fixtures do not establish shared-server LAN or community-upstream availability.",
+    "No shared service deployment or shared source changes in this iteration."
+  ],
+  "documentationAndSkillsAssessment": "Task status and validation evidence updated under existing authorization; existing skills sufficient, no new skill."
+}

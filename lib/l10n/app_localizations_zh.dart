@@ -2713,4 +2713,135 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kavitaSyncUnbound => '此在线位置缺少可核验的原件基线。上传前请先下载原件，或确认采用服务器位置。';
+
+  @override
+  String get mansouMaintenance => '安装与订阅';
+
+  @override
+  String get mansouInstalled => '已安装源';
+
+  @override
+  String get mansouAvailable => '可安装漫画源';
+
+  @override
+  String get mansouSubscriptions => '订阅';
+
+  @override
+  String get mansouImportRules => '导入小说规则 JSON';
+
+  @override
+  String get mansouInstall => '安装';
+
+  @override
+  String get mansouInstallVersion => '安装此版本';
+
+  @override
+  String get mansouRemoveSources => '删除所选服务器源';
+
+  @override
+  String get mansouSelectFiltered => '选择全部筛选结果';
+
+  @override
+  String get mansouAddSubscription => '添加订阅';
+
+  @override
+  String get mansouEditSubscription => '编辑订阅';
+
+  @override
+  String get mansouRemoveSubscription => '删除订阅';
+
+  @override
+  String get mansouRefreshSubscription => '刷新此订阅';
+
+  @override
+  String get mansouSubscriptionName => '订阅名称';
+
+  @override
+  String get mansouSubscriptionUrl => '订阅地址';
+
+  @override
+  String get mansouSubscriptionCdn => '脚本 CDN 基地址（可选）';
+
+  @override
+  String get mansouSubscriptionEnabled => '启用订阅';
+
+  @override
+  String mansouMaintenanceConfirm(String server, String targets) {
+    return '服务器：$server\n目标：\n$targets';
+  }
+
+  @override
+  String get mansouInstallWarning => '插件将在该服务器上运行，请仅安装可信来源。';
+
+  @override
+  String get mansouRemoteRemoveWarning =>
+      '从该服务器移除书源，会影响其他客户端。本地已导入书籍和阅读位置保留；下载繁忙或内置源会阻止移除。';
+
+  @override
+  String get mansouComicSubscriptionRemoveWarning => '移除该索引订阅，服务器已安装的插件保留。';
+
+  @override
+  String get mansouNovelSubscriptionRemoveWarning =>
+      '删除该服务器订阅及其规则；本地已导入书籍和阅读位置保留。';
+
+  @override
+  String get mansouNovelRefreshWarning =>
+      '按订阅更新服务器规则，新列表中缺失的规则可能移除；本地已导入书籍仍可使用。';
+
+  @override
+  String get mansouMutationUnknown => '尚无法确认结果，请先刷新核对服务器再操作；不会自动重试。';
+
+  @override
+  String get mansouOperationComplete => '服务器操作已完成。';
+
+  @override
+  String get mansouMaintenanceLoadFailed => '无法读取服务器当前状态，已保留旧列表；修改前请刷新。';
+
+  @override
+  String get mansouBuiltinProtected => '内置源无法删除，请改为停用。';
+
+  @override
+  String get mansouDownloadBusy => '请先暂停或取消该源的服务器下载，再移除。';
+
+  @override
+  String get mansouInvalidOperation => '服务器拒绝了参数或当前书源状态。';
+
+  @override
+  String get mansouUnsupportedRule => '服务器暂不支持这些规则。';
+
+  @override
+  String get mansouSourceMissing => '该书源或订阅已不存在，请刷新列表。';
+
+  @override
+  String mansouImportSummary(int imported, int rejected) {
+    return '已导入 $imported 个，拒绝 $rejected 个。';
+  }
+
+  @override
+  String get mansouRuleBrowser => '下载规则依赖浏览器，暂不支持。';
+
+  @override
+  String get mansouRuleMissingDownload => '缺少必要的下载规则。';
+
+  @override
+  String get mansouRuleUnsupportedDownload => '下载规则暂不支持。';
+
+  @override
+  String get mansouRulesJson => '小说规则 JSON（最多 8 MiB）';
+
+  @override
+  String get mansouSubscriptionIssue => '该订阅有索引或规则提示，请核对书源并按需刷新。';
+
+  @override
+  String get mansouNoUpdates => '已是该版本';
+
+  @override
+  String mansouVersionDetails(String available, String installed) {
+    return '可用：$available · 已安装：$installed';
+  }
+
+  @override
+  String mansouSourceCount(int count) {
+    return '$count 个源';
+  }
 }

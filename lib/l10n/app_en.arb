@@ -1174,5 +1174,82 @@
       }
     }
   },
-  "kavitaSyncUnbound": "This online position has no verified original baseline. Download the original or use the server position before uploading."
+  "kavitaSyncUnbound": "This online position has no verified original baseline. Download the original or use the server position before uploading.",
+  "mansouMaintenance": "Install and subscriptions",
+  "mansouInstalled": "Installed sources",
+  "mansouAvailable": "Available comic sources",
+  "mansouSubscriptions": "Subscriptions",
+  "mansouImportRules": "Import novel JSON",
+  "mansouInstall": "Install",
+  "mansouInstallVersion": "Install this version",
+  "mansouRemoveSources": "Remove selected sources",
+  "mansouSelectFiltered": "Select filtered results",
+  "mansouAddSubscription": "Add subscription",
+  "mansouEditSubscription": "Edit subscription",
+  "mansouRemoveSubscription": "Remove subscription",
+  "mansouRefreshSubscription": "Refresh this subscription",
+  "mansouSubscriptionName": "Subscription name",
+  "mansouSubscriptionUrl": "Subscription URL",
+  "mansouSubscriptionCdn": "Script CDN base URL (optional)",
+  "mansouSubscriptionEnabled": "Enable subscription",
+  "mansouMaintenanceConfirm": "Server: {server}\nTargets:\n{targets}",
+  "@mansouMaintenanceConfirm": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "targets": {
+        "type": "String"
+      }
+    }
+  },
+  "mansouInstallWarning": "The plugin runs on this server. Install only sources you trust.",
+  "mansouRemoteRemoveWarning": "Removes sources from this server and affects other clients. Imported local books and reading positions are retained. Busy downloads or built-in sources may prevent removal.",
+  "mansouComicSubscriptionRemoveWarning": "Removes this index subscription. Installed plugins remain on the server.",
+  "mansouNovelSubscriptionRemoveWarning": "Removes this subscription and its rules from the server. Imported local books and positions are retained.",
+  "mansouNovelRefreshWarning": "Updates this subscription’s server rules. Rules missing from the new index may be removed. Imported local books remain available.",
+  "mansouMutationUnknown": "The result could not be confirmed. Refresh to check the server before trying again; nothing retries automatically.",
+  "mansouOperationComplete": "Server operation completed.",
+  "mansouMaintenanceLoadFailed": "Could not load current server state. The previous list is retained; refresh before making changes.",
+  "mansouBuiltinProtected": "Built-in source: disable it instead of removing it.",
+  "mansouDownloadBusy": "Pause or cancel this source’s server downloads before removal.",
+  "mansouInvalidOperation": "The server rejected these parameters or this source state.",
+  "mansouUnsupportedRule": "These rules are not supported by the server.",
+  "mansouSourceMissing": "This source or subscription no longer exists. Refresh the list.",
+  "mansouImportSummary": "{imported} imported; {rejected} rejected.",
+  "@mansouImportSummary": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "rejected": {
+        "type": "int"
+      }
+    }
+  },
+  "mansouRuleBrowser": "Browser-dependent download rules are unsupported.",
+  "mansouRuleMissingDownload": "Required download rules are missing.",
+  "mansouRuleUnsupportedDownload": "Download rules are unsupported.",
+  "mansouRulesJson": "Novel rules JSON (up to 8 MiB)",
+  "mansouSubscriptionIssue": "This subscription reports an index or rule warning. Preview its sources and refresh explicitly.",
+  "mansouNoUpdates": "Already at this version",
+  "mansouVersionDetails": "Available: {available} · Installed: {installed}",
+  "@mansouVersionDetails": {
+    "placeholders": {
+      "available": {
+        "type": "String"
+      },
+      "installed": {
+        "type": "String"
+      }
+    }
+  },
+  "mansouSourceCount": "{count} sources",
+  "@mansouSourceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

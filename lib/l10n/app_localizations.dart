@@ -5160,6 +5160,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This online position has no verified original baseline. Download the original or use the server position before uploading.'**
   String get kavitaSyncUnbound;
+
+  /// No description provided for @mansouMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Install and subscriptions'**
+  String get mansouMaintenance;
+
+  /// No description provided for @mansouInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed sources'**
+  String get mansouInstalled;
+
+  /// No description provided for @mansouAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available comic sources'**
+  String get mansouAvailable;
+
+  /// No description provided for @mansouSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get mansouSubscriptions;
+
+  /// No description provided for @mansouImportRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Import novel JSON'**
+  String get mansouImportRules;
+
+  /// No description provided for @mansouInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get mansouInstall;
+
+  /// No description provided for @mansouInstallVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Install this version'**
+  String get mansouInstallVersion;
+
+  /// No description provided for @mansouRemoveSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove selected sources'**
+  String get mansouRemoveSources;
+
+  /// No description provided for @mansouSelectFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Select filtered results'**
+  String get mansouSelectFiltered;
+
+  /// No description provided for @mansouAddSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subscription'**
+  String get mansouAddSubscription;
+
+  /// No description provided for @mansouEditSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit subscription'**
+  String get mansouEditSubscription;
+
+  /// No description provided for @mansouRemoveSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove subscription'**
+  String get mansouRemoveSubscription;
+
+  /// No description provided for @mansouRefreshSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh this subscription'**
+  String get mansouRefreshSubscription;
+
+  /// No description provided for @mansouSubscriptionName.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription name'**
+  String get mansouSubscriptionName;
+
+  /// No description provided for @mansouSubscriptionUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription URL'**
+  String get mansouSubscriptionUrl;
+
+  /// No description provided for @mansouSubscriptionCdn.
+  ///
+  /// In en, this message translates to:
+  /// **'Script CDN base URL (optional)'**
+  String get mansouSubscriptionCdn;
+
+  /// No description provided for @mansouSubscriptionEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable subscription'**
+  String get mansouSubscriptionEnabled;
+
+  /// No description provided for @mansouMaintenanceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Server: {server}\nTargets:\n{targets}'**
+  String mansouMaintenanceConfirm(String server, String targets);
+
+  /// No description provided for @mansouInstallWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The plugin runs on this server. Install only sources you trust.'**
+  String get mansouInstallWarning;
+
+  /// No description provided for @mansouRemoteRemoveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes sources from this server and affects other clients. Imported local books and reading positions are retained. Busy downloads or built-in sources may prevent removal.'**
+  String get mansouRemoteRemoveWarning;
+
+  /// No description provided for @mansouComicSubscriptionRemoveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes this index subscription. Installed plugins remain on the server.'**
+  String get mansouComicSubscriptionRemoveWarning;
+
+  /// No description provided for @mansouNovelSubscriptionRemoveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes this subscription and its rules from the server. Imported local books and positions are retained.'**
+  String get mansouNovelSubscriptionRemoveWarning;
+
+  /// No description provided for @mansouNovelRefreshWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates this subscription’s server rules. Rules missing from the new index may be removed. Imported local books remain available.'**
+  String get mansouNovelRefreshWarning;
+
+  /// No description provided for @mansouMutationUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The result could not be confirmed. Refresh to check the server before trying again; nothing retries automatically.'**
+  String get mansouMutationUnknown;
+
+  /// No description provided for @mansouOperationComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Server operation completed.'**
+  String get mansouOperationComplete;
+
+  /// No description provided for @mansouMaintenanceLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load current server state. The previous list is retained; refresh before making changes.'**
+  String get mansouMaintenanceLoadFailed;
+
+  /// No description provided for @mansouBuiltinProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in source: disable it instead of removing it.'**
+  String get mansouBuiltinProtected;
+
+  /// No description provided for @mansouDownloadBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause or cancel this source’s server downloads before removal.'**
+  String get mansouDownloadBusy;
+
+  /// No description provided for @mansouInvalidOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejected these parameters or this source state.'**
+  String get mansouInvalidOperation;
+
+  /// No description provided for @mansouUnsupportedRule.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules are not supported by the server.'**
+  String get mansouUnsupportedRule;
+
+  /// No description provided for @mansouSourceMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This source or subscription no longer exists. Refresh the list.'**
+  String get mansouSourceMissing;
+
+  /// No description provided for @mansouImportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{imported} imported; {rejected} rejected.'**
+  String mansouImportSummary(int imported, int rejected);
+
+  /// No description provided for @mansouRuleBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser-dependent download rules are unsupported.'**
+  String get mansouRuleBrowser;
+
+  /// No description provided for @mansouRuleMissingDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Required download rules are missing.'**
+  String get mansouRuleMissingDownload;
+
+  /// No description provided for @mansouRuleUnsupportedDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download rules are unsupported.'**
+  String get mansouRuleUnsupportedDownload;
+
+  /// No description provided for @mansouRulesJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Novel rules JSON (up to 8 MiB)'**
+  String get mansouRulesJson;
+
+  /// No description provided for @mansouSubscriptionIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'This subscription reports an index or rule warning. Preview its sources and refresh explicitly.'**
+  String get mansouSubscriptionIssue;
+
+  /// No description provided for @mansouNoUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Already at this version'**
+  String get mansouNoUpdates;
+
+  /// No description provided for @mansouVersionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Available: {available} · Installed: {installed}'**
+  String mansouVersionDetails(String available, String installed);
+
+  /// No description provided for @mansouSourceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sources'**
+  String mansouSourceCount(int count);
 }
 
 class _AppLocalizationsDelegate

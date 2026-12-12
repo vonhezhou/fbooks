@@ -66,10 +66,35 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
             },
           );
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        await response.stream.drain<void>().timeout(
+        // 仅保留可安全映射的业务码；不把服务器消息、URL 或凭据带入诊断。
+        final bytes = BytesBuilder(copy: false);
+        var complete = true;
+        await for (final chunk in response.stream.timeout(
           const Duration(seconds: 30),
-        );
-        throw MansouRequestException(response.statusCode);
+        )) {
+          if (bytes.length + chunk.length > 65536) {
+            complete = false;
+            break;
+          }
+          bytes.add(chunk);
+        }
+        String? code;
+        if (complete) {
+          try {
+            final body = jsonDecode(utf8.decode(bytes.takeBytes()));
+            final value = body is Map && body['error'] is Map
+                ? (body['error'] as Map)['code']
+                : null;
+            if (value is String &&
+                RegExp(r'^[A-Z][A-Z0-9_]{0,79}$').hasMatch(value)) {
+              code = value;
+            }
+          } on FormatException {
+            // HTML 错误页等仍按真实 HTTP 状态反馈。
+          }
+        }
+        cancellation?.check();
+        throw MansouRequestException(response.statusCode, code: code);
       }
       return response;
     } on http.RequestAbortedException {

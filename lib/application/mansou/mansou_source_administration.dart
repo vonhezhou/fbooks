@@ -26,6 +26,8 @@ class MansouManagedSource {
     this.health = MansouSourceHealth.unknown,
     this.quality,
     this.qualityScore,
+    this.canRemove = false,
+    this.availableVersion,
   });
   final MansouManagedSourceKey key;
   final String name;
@@ -38,6 +40,8 @@ class MansouManagedSource {
   final MansouSourceHealth health;
   final String? quality;
   final int? qualityScore;
+  final bool canRemove;
+  final String? availableVersion;
 }
 
 abstract interface class MansouSourceAdministrationClient {

@@ -4,6 +4,7 @@ import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/mansou/mansou_source_administration.dart';
 import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/features/mansou/presentation/mansou_source_maintenance_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -163,6 +164,21 @@ class _AdministrationState
       appBar: fbooksAppBar(
         title: Text(l10n.mansouManageSources),
         actions: [
+          IconButton(
+            tooltip: l10n.mansouMaintenance,
+            onPressed: !_canEdit
+                ? null
+                : () async {
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            MansouSourceMaintenancePage(source: widget.source),
+                      ),
+                    );
+                    if (mounted) await _load();
+                  },
+            icon: const Icon(Icons.extension_outlined),
+          ),
           IconButton(
             tooltip: l10n.retry,
             onPressed: _busy || _loading ? null : _load,
