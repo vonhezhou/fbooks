@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-12",
+  "task": "SRC-01 prerequisite",
+  "completedScope": "Mansou server per-subscription comic-index refresh",
+  "src01Completed": false,
+  "serverCommit": "d0d872f4313e9f7e1adfe8b9d9dd94e4c21d984d",
+  "endpoint": "POST /api/v1/source-repository/{id}/refresh",
+  "response": "SourceRepository; inspect requested subscription.error even on HTTP 200",
+  "semantics": [
+    "Only enabled existing subscription requested by stable ID is fetched",
+    "No plugin installation or update",
+    "Unrelated subscription settings, caches and errors unchanged",
+    "Upstream network, HTTP or format failure retains target cached sources and updatedAt, persists error",
+    "Explicit retry fetches same target and clears its error after success",
+    "Missing/removed 404 SOURCE_NOT_FOUND; disabled 400 VALIDATION_ERROR; no upstream request or state write",
+    "Existing serialization prevents late refresh from reviving a removed subscription",
+    "Existing global refresh and web entry retain behavior"
+  ],
+  "validation": {
+    "runtime": "Node 22.23.5 / pnpm 12.3.4",
+    "targetedTests": 45,
+    "testFiles": [
+      "sourceSubscription.test.ts",
+      "sourceRepository.test.ts",
+      "multiSubscription.test.ts",
+      "auth.test.ts"
+    ],
+    "businessBoundary": "Controlled upstream fetch, real temporary repository persistence; target isolation, invalid targets, retry and concurrent deletion",
+    "httpContract": "Real loopback Fastify endpoint plus separate real loopback upstream server; success, upstream503/cache-preserving error result, missing404; no shared service writes",
+    "auth": "Existing production buildApp hook through injection: missing credentials401, authenticated Session missing CSRF403",
+    "serverTypecheck": true,
+    "workspaceBuild": true,
+    "changedSourceLint": true,
+    "changedCodeFormatting": true,
+    "generatedContractCheck": true,
+    "fullWorkspaceTestsNotRun": "Selected direct repository, subscription, identity and auth regressions; no unrelated novel/worker or community source matrix needed",
+    "flutterTestsNotRun": "Fbooks changes are documentation only"
+  },
+  "sourceArtifact": {
+    "commit": "d0d872f4313e9f7e1adfe8b9d9dd94e4c21d984d",
+    "archiveSha256": "62c1cee60178db82f76bd960085fe39402dc4cfa45353653c9aad6372d9e2f75",
+    "archiveBytes": 698392,
+    "trackedSourceOnly": true,
+    "deployed": false
+  },
+  "evidence": {
+    "root": "/private/tmp/fbooks-mansou-stage2-20261212",
+    "targetedLogSha256": "5a7babb5454df17867c7aaed5b6d851e6456e7f08bcc11506ec46fa9b024999a",
+    "buildLogSha256": "99d1c31f55444e55ac88cda4720cb5bc32038c5720fa3dba991cd78a54b4c682",
+    "releaseTargetedLogSha256": "65bc658afcb637358266b65d9ef5e22b1bf3c20f29fa50b647c2efd025c7c6df"
+  },
+  "isolation": {
+    "temporaryDirectoriesCleanedByTests": true,
+    "loopbackListenersClosedByTests": true,
+    "sharedNucDeployed": false,
+    "existingSourceOrTaskModified": false,
+    "noPluginInstalled": true,
+    "credentialsOrPrivateUrlsInControlledEvidence": false
+  },
+  "pending": [
+    "Permission to deploy shared NUC service, preserving data and rollback image",
+    "Fbooks SRC-01 management UI, client handling and layered validation; not counted complete"
+  ],
+  "documentationAssessment": "Server API and generated contracts updated; Fbooks management plan and validation record updated; reusable isolated-dependency lesson added; no new skill needed.",
+  "deploymentCandidate": {
+    "deploymentBase": "f7d6e9541bc8811dfb3b5554feb58efff994c145",
+    "patchCommit": "d0d872f4313e9f7e1adfe8b9d9dd94e4c21d984d",
+    "excludedUnrelatedCommit": "b5539442efba44ebff3c3a00c7d60484f7bad3fd",
+    "patchedFiles": [
+      "apps/server/src/repositories/sourceRepository.ts",
+      "apps/server/src/routes/sourceRepository.ts",
+      "apps/server/test/auth.test.ts",
+      "apps/server/test/sourceSubscription.test.ts",
+      "doc/api.md",
+      "packages/contracts/openapi.yaml",
+      "packages/contracts/src/api.generated.ts",
+      "packages/contracts/src/openapi.generated.ts"
+    ],
+    "patchSha256": "cb30b5746163b6aca20a66375452fcb32e55ab28ae73cf5c68d744576a025cf4",
+    "sharedServiceModified": false,
+    "archive": "mansou-deployment-targeted-refresh.tar.gz",
+    "archiveSha256": "7d5c7bc525b427802aa0864341f22d63214cb3c056ef971d5f8e31a97bb6d577",
+    "archiveBytes": 688587,
+    "trackedFiles": 410,
+    "allOtherFilesMatchDeploymentBase": true,
+    "releaseTests": 45,
+    "releaseWorkspaceBuild": true,
+    "generatedContractCheck": true,
+    "baseIdentification": "Current shared image tag identifies f7d6e95; immutable image and start time unchanged on read-only audit",
+    "deploymentPlan": {
+      "scope": "Replace only Mansou service image after backup; preserve its existing data and authentication configuration",
+      "beforeSwitch": "Keep original image/config, back up persistent state and record current sources/tasks",
+      "checks": "Health and read-only metadata/identity checks; no global subscription refresh or existing plugin/task mutation",
+      "rollback": "Restore original service image/config if health or preservation checks fail",
+      "sharedServiceNotYetModified": true
+    },
+    "preparationFailure": {
+      "error": "ERR_PNPM_UNSAFE_TASK_RUN_STATE_PATH",
+      "testsRan": false,
+      "resolution": "Remove temporary dependency symlinks, restore main dependencies from frozen lockfile offline (+72 cached), install independent release dependencies; independent build and tests pass",
+      "evidence": [
+        "release-targeted.log",
+        "restore-main-deps.log",
+        "release-install.log",
+        "release-build.log",
+        "release-targeted-fixed.log"
+      ]
+    }
+  }
+}
