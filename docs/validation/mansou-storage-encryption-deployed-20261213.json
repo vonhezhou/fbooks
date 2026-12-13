@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-13",
+  "task": "SRC-02 encryption prerequisite",
+  "status": "deployed-with-limitations",
+  "serverCommit": "f5d39e3",
+  "candidateImage": "sha256:6c5c0e97864311a26a12312b42c8da4992d71f2b7a4b69006016efe79ddfb28a",
+  "schemaVersion": 12,
+  "encryptedRecords": 757,
+  "checks": {
+    "health": true,
+    "migrationBeforeStartupAllLogicalTableDigestsExact": true,
+    "postStartupProtectedStateExactAndKnownRefreshesValidated": true,
+    "authTableDigestsExact": true,
+    "existingFilesExact": true,
+    "nodeVersionPreserved": true,
+    "existingMcpPreserved": true,
+    "environmentOnlyAddedKeyPath": true,
+    "portsAndExistingMountsExact": true,
+    "keyReadOnlyMounted": true,
+    "otherContainersUnchanged": true,
+    "unknownRoute404": true
+  },
+  "keyBackup": {
+    "separateMachine": true,
+    "restrictedPrivateDirectory": true,
+    "gitIgnored": true
+  },
+  "newContainerColdStartupVerified": true,
+  "temporaryDatabaseCopiesRemoved": true,
+  "offlineBackupRetained": true,
+  "limits": [
+    "ComicWalker failed source initialization with PLUGIN_NETWORK_ERROR; script and enabled state preserved, not retried.",
+    "Unknown source account query returns existing HTTP 500; not fixed or reported as 404.",
+    "Initial 30-second health observation failed; later service became healthy without restart/redeployment.",
+    "Host published-port loopback failed; Mac external health and container HTTP contracts pass.",
+    "WAL readonly-directory rehearsal failed; private snapshot directory permits auxiliary files while database stays readonly; source SHA preserved.",
+    "Fbooks source account and settings UI still pending."
+  ],
+  "serverEvidence": "doc/verification/2026-12-13-storage-encryption-deployed.json",
+  "skillsAssessment": "No new skill required; related documentation updated."
+}
