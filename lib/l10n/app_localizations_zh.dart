@@ -2844,4 +2844,95 @@ class AppLocalizationsZh extends AppLocalizations {
   String mansouSourceCount(int count) {
     return '$count 个源';
   }
+
+  @override
+  String get mansouSourceAccount => '书源账号';
+
+  @override
+  String get mansouAccountShared =>
+      '这是当前 Mansou 服务器上的共享书源账号，与服务器 API Token 不同；操作会影响其他客户端。本机不保存密码或 Cookie 值，服务器可能保存这些信息，请确认已启用存储加密。';
+
+  @override
+  String get mansouSourceLogin => '登录书源';
+
+  @override
+  String get mansouSourceLogout => '退出并清除会话';
+
+  @override
+  String get mansouSourceLoggedIn => '已登录此书源';
+
+  @override
+  String get mansouSourceLoggedOut => '未登录此书源';
+
+  @override
+  String get mansouLoginMethod => '登录方式';
+
+  @override
+  String get mansouPasswordLogin => '账号密码';
+
+  @override
+  String get mansouCookieLogin => 'Cookie 登录';
+
+  @override
+  String get mansouLoginUnsupported => '此书源未提供可用的登录方式。';
+
+  @override
+  String get mansouWebviewUnsupported => '此书源的网页交互登录尚不受支持。';
+
+  @override
+  String get mansouAccountFieldRequired => '请填写此项。';
+
+  @override
+  String get mansouSourceLoginFailed => '书源登录失败，请检查输入或书源服务状态。';
+
+  @override
+  String get mansouAccountStateUnknown => '无法确认书源账号状态，请刷新后重试。';
+
+  @override
+  String mansouAccountQuota(int used, int limit, int remaining) {
+    return '今日已用 $used / $limit 次，剩余 $remaining 次';
+  }
+
+  @override
+  String get mansouSourceCookies => 'Cookie 管理';
+
+  @override
+  String get mansouCookieMetadataOnly =>
+      '这里只展示 Cookie 名称和域名。清理 Cookie 不会执行书源账号退出。';
+
+  @override
+  String get mansouCookieUrl => 'Cookie 对应的网站地址';
+
+  @override
+  String get mansouCookieText => 'Cookie 内容';
+
+  @override
+  String get mansouNoCookies => '没有已保存的 Cookie。';
+
+  @override
+  String get mansouImportCookies => '导入 Cookie';
+
+  @override
+  String get mansouClearCookies => '清理 Cookie';
+
+  @override
+  String get mansouSourceSettings => '书源设置';
+
+  @override
+  String get mansouResetSettings => '恢复书源默认设置';
+
+  @override
+  String get mansouRunSetting => '执行';
+
+  @override
+  String get mansouNoSettings => '此书源没有可配置项。';
+
+  @override
+  String get mansouSettingsInvalid => '设置未通过书源校验，请检查输入。';
+
+  @override
+  String get mansouSettingExpired => '确认操作已过期，请重新执行源操作。';
+
+  @override
+  String get mansouAccountRequestFailed => '书源账号请求失败。';
 }

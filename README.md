@@ -80,6 +80,9 @@ This repository is a clean implementation with a working first reading slice:
 - install, update and remove Mansou comic plugins, import and remove novel JSON rules,
   and maintain comic/novel subscriptions with explicit server targets and built-in protection;
   representative native acceptance and platform limits are recorded in [the backlog](tasks/reader-feature-backlog.md).
+- manage shared Mansou source accounts with advertised password/Cookie login, Cookie
+  import/clearing, dynamic settings and explicit callback confirmations; source secrets
+  are not persisted locally, while the trusted server may retain them.
 - read Mansou chapters online or create server downloads and import CBZ/EPUB
   exports for offline reading, retaining chapter identities when available.
 

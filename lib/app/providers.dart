@@ -1,3 +1,7 @@
+import 'package:fbooks/application/mansou/mansou_source_settings.dart';
+import 'package:fbooks/data/mansou/http_mansou_source_settings.dart';
+import 'package:fbooks/application/mansou/mansou_source_account.dart';
+import 'package:fbooks/data/mansou/http_mansou_source_account.dart';
 import 'package:fbooks/application/kavita/kavita_progress_sync.dart';
 import 'package:fbooks/data/kavita/kavita_progress_target_resolver.dart';
 import 'package:fbooks/data/persistence/drift_kavita_sync_store.dart';
@@ -366,6 +370,14 @@ final audiobookshelfImporterProvider = Provider<AudiobookshelfImporter>(
     metadataReader: ref.watch(audioMetadataReaderProvider),
     covers: ref.watch(publicationCoverStoreProvider),
   ),
+);
+
+final mansouSourceSettingsClientProvider = Provider<MansouSourceSettingsClient>(
+  (ref) => HttpMansouSourceSettings(ref.watch(mansouCatalogProvider)),
+);
+
+final mansouSourceAccountClientProvider = Provider<MansouSourceAccountClient>(
+  (ref) => HttpMansouSourceAccount(ref.watch(mansouCatalogProvider)),
 );
 
 final mansouSourceAdministrationClientProvider =

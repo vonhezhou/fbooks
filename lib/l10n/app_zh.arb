@@ -1222,5 +1222,47 @@
         "type": "int"
       }
     }
-  }
+  },
+  "mansouSourceAccount": "书源账号",
+  "mansouAccountShared": "这是当前 Mansou 服务器上的共享书源账号，与服务器 API Token 不同；操作会影响其他客户端。本机不保存密码或 Cookie 值，服务器可能保存这些信息，请确认已启用存储加密。",
+  "mansouSourceLogin": "登录书源",
+  "mansouSourceLogout": "退出并清除会话",
+  "mansouSourceLoggedIn": "已登录此书源",
+  "mansouSourceLoggedOut": "未登录此书源",
+  "mansouLoginMethod": "登录方式",
+  "mansouPasswordLogin": "账号密码",
+  "mansouCookieLogin": "Cookie 登录",
+  "mansouLoginUnsupported": "此书源未提供可用的登录方式。",
+  "mansouWebviewUnsupported": "此书源的网页交互登录尚不受支持。",
+  "mansouAccountFieldRequired": "请填写此项。",
+  "mansouSourceLoginFailed": "书源登录失败，请检查输入或书源服务状态。",
+  "mansouAccountStateUnknown": "无法确认书源账号状态，请刷新后重试。",
+  "mansouAccountQuota": "今日已用 {used} / {limit} 次，剩余 {remaining} 次",
+  "@mansouAccountQuota": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "mansouSourceCookies": "Cookie 管理",
+  "mansouCookieMetadataOnly": "这里只展示 Cookie 名称和域名。清理 Cookie 不会执行书源账号退出。",
+  "mansouCookieUrl": "Cookie 对应的网站地址",
+  "mansouCookieText": "Cookie 内容",
+  "mansouNoCookies": "没有已保存的 Cookie。",
+  "mansouImportCookies": "导入 Cookie",
+  "mansouClearCookies": "清理 Cookie",
+  "mansouSourceSettings": "书源设置",
+  "mansouResetSettings": "恢复书源默认设置",
+  "mansouRunSetting": "执行",
+  "mansouNoSettings": "此书源没有可配置项。",
+  "mansouSettingsInvalid": "设置未通过书源校验，请检查输入。",
+  "mansouSettingExpired": "确认操作已过期，请重新执行源操作。",
+  "mansouAccountRequestFailed": "书源账号请求失败。"
 }

@@ -1,3 +1,5 @@
+import 'package:fbooks/features/mansou/presentation/mansou_source_settings_page.dart';
+import 'package:fbooks/features/mansou/presentation/mansou_source_account_page.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
@@ -466,6 +468,48 @@ class _AdministrationState
                               ),
                             ),
                           ),
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: TextButton.icon(
+                              key: ValueKey(('account', item.key)),
+                              onPressed:
+                                  !_canEdit ||
+                                      (!item.enabled &&
+                                          item.key.kind ==
+                                              MansouManagedSourceKind.comic)
+                                  ? null
+                                  : () => Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => MansouSourceAccountPage(
+                                          server: widget.source,
+                                          source: item,
+                                        ),
+                                      ),
+                                    ),
+                              icon: const Icon(Icons.person_outline),
+                              label: Text(l10n.mansouSourceAccount),
+                            ),
+                          ),
+                          if (item.key.kind == MansouManagedSourceKind.comic)
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: TextButton.icon(
+                                key: ValueKey(('settings', item.key)),
+                                onPressed: !_canEdit || !item.enabled
+                                    ? null
+                                    : () => Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) =>
+                                              MansouSourceSettingsPage(
+                                                server: widget.source,
+                                                source: item,
+                                              ),
+                                        ),
+                                      ),
+                                icon: const Icon(Icons.tune),
+                                label: Text(l10n.mansouSourceSettings),
+                              ),
+                            ),
                           if (_errors.containsKey(item.key))
                             Padding(
                               padding: const EdgeInsetsDirectional.only(

@@ -3017,4 +3017,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String mansouSourceCount(int count) {
     return '$count sources';
   }
+
+  @override
+  String get mansouSourceAccount => 'Source account';
+
+  @override
+  String get mansouAccountShared =>
+      'This source account is shared on this Mansou server, separate from its API token. Changes affect other clients. Passwords and Cookie values are not saved on this device; the server may store them. Confirm that its sensitive storage is encrypted.';
+
+  @override
+  String get mansouSourceLogin => 'Sign in to source';
+
+  @override
+  String get mansouSourceLogout => 'Sign out and clear session';
+
+  @override
+  String get mansouSourceLoggedIn => 'Signed in to this source';
+
+  @override
+  String get mansouSourceLoggedOut => 'Not signed in to this source';
+
+  @override
+  String get mansouLoginMethod => 'Sign-in method';
+
+  @override
+  String get mansouPasswordLogin => 'Username and password';
+
+  @override
+  String get mansouCookieLogin => 'Cookie sign-in';
+
+  @override
+  String get mansouLoginUnsupported =>
+      'This source provides no usable sign-in method.';
+
+  @override
+  String get mansouWebviewUnsupported =>
+      'Interactive web sign-in is not supported for this source.';
+
+  @override
+  String get mansouAccountFieldRequired => 'This field is required.';
+
+  @override
+  String get mansouSourceLoginFailed =>
+      'Source sign-in failed. Check your inputs or the source service.';
+
+  @override
+  String get mansouAccountStateUnknown =>
+      'Source account state is unknown. Refresh before retrying.';
+
+  @override
+  String mansouAccountQuota(int used, int limit, int remaining) {
+    return 'Today: $used / $limit used, $remaining remaining';
+  }
+
+  @override
+  String get mansouSourceCookies => 'Cookie management';
+
+  @override
+  String get mansouCookieMetadataOnly =>
+      'Only Cookie names and domains are shown. Clearing Cookies does not sign out the source account.';
+
+  @override
+  String get mansouCookieUrl => 'Website address for these Cookies';
+
+  @override
+  String get mansouCookieText => 'Cookie content';
+
+  @override
+  String get mansouNoCookies => 'No saved Cookies.';
+
+  @override
+  String get mansouImportCookies => 'Import Cookies';
+
+  @override
+  String get mansouClearCookies => 'Clear Cookies';
+
+  @override
+  String get mansouSourceSettings => 'Source settings';
+
+  @override
+  String get mansouResetSettings => 'Restore source defaults';
+
+  @override
+  String get mansouRunSetting => 'Run';
+
+  @override
+  String get mansouNoSettings => 'This source has no configurable settings.';
+
+  @override
+  String get mansouSettingsInvalid =>
+      'Source settings validation failed. Check your inputs.';
+
+  @override
+  String get mansouSettingExpired =>
+      'This confirmation has expired. Run the source action again.';
+
+  @override
+  String get mansouAccountRequestFailed => 'Source account request failed.';
 }

@@ -1251,5 +1251,47 @@
         "type": "int"
       }
     }
-  }
+  },
+  "mansouSourceAccount": "Source account",
+  "mansouAccountShared": "This source account is shared on this Mansou server, separate from its API token. Changes affect other clients. Passwords and Cookie values are not saved on this device; the server may store them. Confirm that its sensitive storage is encrypted.",
+  "mansouSourceLogin": "Sign in to source",
+  "mansouSourceLogout": "Sign out and clear session",
+  "mansouSourceLoggedIn": "Signed in to this source",
+  "mansouSourceLoggedOut": "Not signed in to this source",
+  "mansouLoginMethod": "Sign-in method",
+  "mansouPasswordLogin": "Username and password",
+  "mansouCookieLogin": "Cookie sign-in",
+  "mansouLoginUnsupported": "This source provides no usable sign-in method.",
+  "mansouWebviewUnsupported": "Interactive web sign-in is not supported for this source.",
+  "mansouAccountFieldRequired": "This field is required.",
+  "mansouSourceLoginFailed": "Source sign-in failed. Check your inputs or the source service.",
+  "mansouAccountStateUnknown": "Source account state is unknown. Refresh before retrying.",
+  "mansouAccountQuota": "Today: {used} / {limit} used, {remaining} remaining",
+  "@mansouAccountQuota": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "mansouSourceCookies": "Cookie management",
+  "mansouCookieMetadataOnly": "Only Cookie names and domains are shown. Clearing Cookies does not sign out the source account.",
+  "mansouCookieUrl": "Website address for these Cookies",
+  "mansouCookieText": "Cookie content",
+  "mansouNoCookies": "No saved Cookies.",
+  "mansouImportCookies": "Import Cookies",
+  "mansouClearCookies": "Clear Cookies",
+  "mansouSourceSettings": "Source settings",
+  "mansouResetSettings": "Restore source defaults",
+  "mansouRunSetting": "Run",
+  "mansouNoSettings": "This source has no configurable settings.",
+  "mansouSettingsInvalid": "Source settings validation failed. Check your inputs.",
+  "mansouSettingExpired": "This confirmation has expired. Run the source action again.",
+  "mansouAccountRequestFailed": "Source account request failed."
 }

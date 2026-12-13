@@ -1,6 +1,6 @@
 # Fbooks roadmap
 
-更新：2026-12-12。本文维护阶段方向和跨阶段依赖；具体任务、验收细节及执行状态
+更新：2026-12-13。本文维护阶段方向和跨阶段依赖；具体任务、验收细节及执行状态
 统一维护在[阅读器剩余清单](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
@@ -38,6 +38,13 @@ iPhone 12 与平板模拟器已完成[关键原生流程](validation/kavita-mobi
 [Redmi 真机关键流程](validation/kavita-android-native-20261212.json)也已完成，分层验收收尾。
 进度同步依赖可靠的位置与内容身份映射，支持范围、并发窗口及初始未定因诊断见
 [来源设计](kavita-source.md)与上述记录。
+
+### Mansou 书源账号与设置
+
+服务端敏感存储加密已于 2026-12-13 [部署并验证](validation/mansou-storage-encryption-deployed-20261213.json)，
+客户端已实现源账号、Cookie、动态设置及交互回调，完整 5941 项测试与隔离真实契约通过，
+见[本轮验收](validation/mansou-source-accounts-20261213.json)。iPhone／iPad 模拟器关键流程通过；
+桌面原生交互因 Mac 锁屏待验，SRC-02 保持未完成，解锁后从桌面验证接续。
 
 ### 格式扩展
 

@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-13",
+  "task": "SRC-02",
+  "status": "implemented-mobile-validated-desktop-awaiting-unlock",
+  "serverPrerequisite": "mansou-storage-encryption-deployed-20261213.json",
+  "implementation": [
+    "Comic advertised password/Cookie login and logout",
+    "Novel dynamic login fields and optional Cookie method",
+    "Cookie metadata-only listing, import and confirmed clear",
+    "Typed input/select/switch settings, dirty-value save and confirmed reset",
+    "Source callback messages/dialogs and explicit null cancellation",
+    "Separate server Bearer identity, source account and shared-server warning",
+    "No source credentials in local database, preferences or backups; inputs cleared after login attempts/method switch; controllers disposed on exit",
+    "Failed account mutations re-read actual state; unknown refresh state never retains signed-in controls",
+    "Advertised zero-field login is permitted; unsupported methods remain blocked",
+    "Novel server field labels are preserved independently from stable request keys"
+  ],
+  "checks": {
+    "analyze": true,
+    "fullTestsPassed": 5941,
+    "directTests": 25,
+    "zeroInputDataAndWidgetTests": true,
+    "realHttpAndWorkerContracts": {
+      "passed": true,
+      "realHttp": true,
+      "realWorker": true,
+      "comicPasswordAndCookieLogin": true,
+      "comicFailedLoginPreservesAccount": true,
+      "cookieMetadataImportClear": true,
+      "typedSettingsSaveReset": true,
+      "callbackExplicitCancelAndExpiredResponse": true,
+      "novelDynamicLoginAndLogout": true,
+      "novelFailedLoginClearsSessionReflected": true,
+      "successAndErrorContracts": true,
+      "sharedServiceUntouched": true
+    },
+    "serverAtRest": {
+      "passed": true,
+      "formatVersion": 1,
+      "verifiedSensitiveRecords": 10,
+      "submittedPasswordsAbsentFromDatabase": true,
+      "submittedCookiesAbsentFromDatabase": true,
+      "httpLogOmitsSubmittedPassword": true
+    },
+    "finalGeneratedCopyWidgetRegressions": 12,
+    "novelServerLabelAndStableRequestKeyWidgetRegression": true
+  },
+  "native": {
+    "phone": {
+      "device": "iPhone 17 simulator",
+      "runtime": "iOS 26.5",
+      "wrongAndSuccessfulComicLogin": true,
+      "inputsCleared": true,
+      "cookieImportAndConfirmedClear": true,
+      "numericAndSwitchSaveReadBack": true,
+      "callbackCancelAndApply": true,
+      "confirmedLogout": true,
+      "correctedObserverFrameworkErrors": 0
+    },
+    "tablet": {
+      "device": "iPad Pro 11-inch M4 dedicated simulator",
+      "runtime": "iOS 26.5",
+      "novelLoginAndConfirmedLogout": true,
+      "portraitAndLandscape": true,
+      "settingsRecoveredInAnotherAppProcess": true,
+      "softwareKeyboardObservedByXCTestAndSystemScreenshot": true,
+      "correctedObserverFrameworkErrors": 0
+    },
+    "desktop": {
+      "buildPassed": true,
+      "appLaunched": true,
+      "initialWindowRendered": true,
+      "nativeInteraction": "not-verified",
+      "reason": "CGSession screenLocked=true; front application loginwindow. Foreground guard prevented keyboard/mouse posting.",
+      "userUnlockRequested": true
+    },
+    "androidNative": "not-run-this-stage",
+    "artifactBoundary": "Representative native runs precede the final zero-input guard removal, novel server-label correction and shared-storage wording clarification. These final branches/copy are covered by unit/widget tests and final full5941/analyze checks; no claim of native zero-input or final-copy screenshot coverage."
+  },
+  "nativeFrames": [
+    {
+      "file": "phone-login-resumed/successful-login.png",
+      "sha256": "e5e546b46e1c40713ff15d4b8a6c6569003ab191bdc061838eb6ad4a944b10d5",
+      "bytes": 50672
+    },
+    {
+      "file": "phone-settings/settings-saved.png",
+      "sha256": "cf854a12866a02916070a2e38b6e125121a0a94443e5ff42ef4a27a4e150ca12",
+      "bytes": 44250
+    },
+    {
+      "file": "phone-cookies/cookies-cleared.png",
+      "sha256": "1dece479674b8ed63744907a5cc310a9e407b1a2c83f027c5f05964dbba6e5fc",
+      "bytes": 51337
+    },
+    {
+      "file": "phone-finish-resumed/callback-applied.png",
+      "sha256": "92f12e2381f46a62870d1cc551a99d60904736d9f377970a5d08fff398b8493e",
+      "bytes": 45351
+    },
+    {
+      "file": "tablet/novel-account-portrait.png",
+      "sha256": "1a93ba86311ede4e4a8e65a44642bdfac85c5439745789f710500ccbc98ef552",
+      "bytes": 46977
+    },
+    {
+      "file": "tablet/novel-account-landscape.png",
+      "sha256": "eb7fa3d14c8cc3da7f61ea2c8bfd7286ce825ba316066280b602ccf1ac2f4cf9",
+      "bytes": 46379
+    },
+    {
+      "file": "tablet-settings/settings-keyboard-native-1280.jpg",
+      "sha256": "39fe1c91f9142ef73280c6da6bc449a321376dfb509a2bf413afe1cf101fc3aa",
+      "bytes": 115421
+    }
+  ],
+  "imageHandling": {
+    "phoneFrames": "Actual running native app drawing frames at logical 402x874; PNG chosen after measured JPEG comparison.",
+    "tabletKeyboard": "Actual simulator system screenshot resized to long edge1280, JPEG quality85 selected after actual size comparison.",
+    "originalsRetainedLocally": true
+  },
+  "failuresAndResolution": [
+    {
+      "classification": "test-code",
+      "cases": [
+        "http_mansou_source_account_test compilation",
+        "mansou_source_account_page_test compilation"
+      ],
+      "reason": "Incorrect matcher name and TextFormField property lookup",
+      "resolution": "Corrected matcher and read actual nested TextField; no product behavior changed."
+    },
+    {
+      "classification": "test-boundary-and-ui",
+      "cases": [
+        "settings widget pumpAndSettle",
+        "settings callback dialog"
+      ],
+      "reason": "HTTP async stream in widget boundary; busy animation kept running while awaiting dialog",
+      "resolution": "External client fake for widget tests; separate HTTP contracts retained. Progress stops while awaiting user confirmation."
+    },
+    {
+      "classification": "test-instrumentation",
+      "cases": [
+        "settings validation feedback",
+        "masked setting assertion"
+      ],
+      "reason": "Tapped stale disabled button before rebuild; text finder sees underlying EditableText even when masked.",
+      "resolution": "Advance one rebuild before tapping; assert sanitized error text and masking separately. Feedback is placed by submit controls."
+    },
+    {
+      "classification": "fixture",
+      "reason": "Script filename differed from source key and split Cookie namespace.",
+      "resolution": "Preserved failing fixture evidence and used a new fixture with matching identity."
+    },
+    {
+      "classification": "contract-expectation",
+      "reason": "Reset returns empty overrides with defaults in schema.",
+      "resolution": "Read effective schema default, resumed only uncompleted novel checks; did not replay successful comic mutations."
+    },
+    {
+      "classification": "native-observer",
+      "reason": "ModalRoute.of during global element traversal registered inherited dependencies and caused assertion.",
+      "resolution": "Preserved full stack, removed dependency-registering observation, verified new-process runs without framework errors. No SDK or product fix."
+    },
+    {
+      "classification": "native-instrumentation",
+      "reason": "simctl option syntax, pre-listener startup, stale transition nodes and translated callback labels.",
+      "resolution": "Checked local CLI help and actual native labels/rectangles, resumed from observed state without replaying successful operations."
+    },
+    {
+      "classification": "environment",
+      "reason": "Sandbox tool-cache access and different default pub host for isolated build.",
+      "resolution": "Used approved tool permissions and explicit existing lockfile host with offline enforce-lockfile; no dependency upgrades."
+    },
+    {
+      "classification": "environment-unresolved",
+      "reason": "Desktop system locked.",
+      "resolution": "No native event posted; user unlock pending."
+    }
+  ],
+  "cleanup": {
+    "ownedIpadShutdownAndDeleted": true,
+    "ownedIphoneAppUninstalled": true,
+    "existingIphoneSimulatorKept": true,
+    "ownedWdaStopRequested": true,
+    "ownedMacAppClosed": true,
+    "desktopInteractionBlockedBySystemLock": true,
+    "fixtureV1DataRemoved": true,
+    "fixtureV1KeyRemoved": true,
+    "fixtureV2DataRemoved": true,
+    "fixtureV2KeyRemoved": true,
+    "fixturePortClosed": true,
+    "phoneTabletObserverPortClosed": true,
+    "desktopObserverPortClosed": true,
+    "wdaPortClosed": true
+  },
+  "sharedService": {
+    "sharedServiceContainerUnchangedSinceAuthorizedDeployment": true,
+    "healthy": true,
+    "clientAcceptanceUsedOnlyLocalFixture": true
+  },
+  "limits": [
+    "Desktop interaction and width/narrow-window visual acceptance still pending.",
+    "Current deployed ComicWalker initialization network failure and unknown-source auth HTTP500 remain server limitations.",
+    "No real third-party user credentials or community account login tested.",
+    "The client cannot attest remote at-rest encryption; operators must use the trusted encrypted server."
+  ],
+  "documentationAndSkillsReview": {
+    "relatedDocsUpdated": true,
+    "newSkillRequired": false,
+    "lessonsUpdated": true,
+    "reason": "Existing architecture/widget workflows suffice; reusable source-identity, reset and side-effect-free observer rules are documented."
+  }
+}

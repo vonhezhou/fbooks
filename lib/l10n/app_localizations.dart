@@ -5400,6 +5400,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} sources'**
   String mansouSourceCount(int count);
+
+  /// No description provided for @mansouSourceAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Source account'**
+  String get mansouSourceAccount;
+
+  /// No description provided for @mansouAccountShared.
+  ///
+  /// In en, this message translates to:
+  /// **'This source account is shared on this Mansou server, separate from its API token. Changes affect other clients. Passwords and Cookie values are not saved on this device; the server may store them. Confirm that its sensitive storage is encrypted.'**
+  String get mansouAccountShared;
+
+  /// No description provided for @mansouSourceLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to source'**
+  String get mansouSourceLogin;
+
+  /// No description provided for @mansouSourceLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out and clear session'**
+  String get mansouSourceLogout;
+
+  /// No description provided for @mansouSourceLoggedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in to this source'**
+  String get mansouSourceLoggedIn;
+
+  /// No description provided for @mansouSourceLoggedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in to this source'**
+  String get mansouSourceLoggedOut;
+
+  /// No description provided for @mansouLoginMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in method'**
+  String get mansouLoginMethod;
+
+  /// No description provided for @mansouPasswordLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Username and password'**
+  String get mansouPasswordLogin;
+
+  /// No description provided for @mansouCookieLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Cookie sign-in'**
+  String get mansouCookieLogin;
+
+  /// No description provided for @mansouLoginUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This source provides no usable sign-in method.'**
+  String get mansouLoginUnsupported;
+
+  /// No description provided for @mansouWebviewUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive web sign-in is not supported for this source.'**
+  String get mansouWebviewUnsupported;
+
+  /// No description provided for @mansouAccountFieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get mansouAccountFieldRequired;
+
+  /// No description provided for @mansouSourceLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Source sign-in failed. Check your inputs or the source service.'**
+  String get mansouSourceLoginFailed;
+
+  /// No description provided for @mansouAccountStateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Source account state is unknown. Refresh before retrying.'**
+  String get mansouAccountStateUnknown;
+
+  /// No description provided for @mansouAccountQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {used} / {limit} used, {remaining} remaining'**
+  String mansouAccountQuota(int used, int limit, int remaining);
+
+  /// No description provided for @mansouSourceCookies.
+  ///
+  /// In en, this message translates to:
+  /// **'Cookie management'**
+  String get mansouSourceCookies;
+
+  /// No description provided for @mansouCookieMetadataOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only Cookie names and domains are shown. Clearing Cookies does not sign out the source account.'**
+  String get mansouCookieMetadataOnly;
+
+  /// No description provided for @mansouCookieUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Website address for these Cookies'**
+  String get mansouCookieUrl;
+
+  /// No description provided for @mansouCookieText.
+  ///
+  /// In en, this message translates to:
+  /// **'Cookie content'**
+  String get mansouCookieText;
+
+  /// No description provided for @mansouNoCookies.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved Cookies.'**
+  String get mansouNoCookies;
+
+  /// No description provided for @mansouImportCookies.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Cookies'**
+  String get mansouImportCookies;
+
+  /// No description provided for @mansouClearCookies.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cookies'**
+  String get mansouClearCookies;
+
+  /// No description provided for @mansouSourceSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Source settings'**
+  String get mansouSourceSettings;
+
+  /// No description provided for @mansouResetSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore source defaults'**
+  String get mansouResetSettings;
+
+  /// No description provided for @mansouRunSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get mansouRunSetting;
+
+  /// No description provided for @mansouNoSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'This source has no configurable settings.'**
+  String get mansouNoSettings;
+
+  /// No description provided for @mansouSettingsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Source settings validation failed. Check your inputs.'**
+  String get mansouSettingsInvalid;
+
+  /// No description provided for @mansouSettingExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This confirmation has expired. Run the source action again.'**
+  String get mansouSettingExpired;
+
+  /// No description provided for @mansouAccountRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Source account request failed.'**
+  String get mansouAccountRequestFailed;
 }
 
 class _AppLocalizationsDelegate
