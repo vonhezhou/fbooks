@@ -52,7 +52,8 @@ iOS 本轮未补、桌面系统截图及初始量具失败边界保留。下列�
   [源码选型与基础能力评估](../docs/comic-container-evaluation.md)及
   [4 项 CBT 探针](../docs/validation/comic-container-evaluation-20261214.json)：CBT 可复用现有 Dart 依赖，
   CBR 有本机原生库候选但存在旧 RAR solid、加密及大字典限制，CB7 继续延期。
-  待用户确认 CBR 使用需求及本机跨端 PoC 范围；未新增产品入口或正式依赖，原生构建／资源／取消验收尚未执行。
+  [CBR 三端探针](../docs/comic-container-evaluation.md#第二阶段-cbr-本机验证)已完成。旧 RAR 存储成员损坏漏检，64 MiB 字典可申请两块同等缓冲区。
+  建议暂缓 CBR，CBT 可单独决定；正式资源上限与完整性验收未通过，未开放入口。
 
 ### 远程文件来源
 

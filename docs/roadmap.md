@@ -60,7 +60,8 @@ schema 18 显式迁移、备份隔离及完整 5964 项测试通过；[手机／
 或额外跨端解析维护成本。FMT-01 评估结束，FMT-02 已取消，新增原型与接入改动已撤销；
 不开放对应入口、不部署转换服务。历史 calibre 研究仅保留参考，不自动重启该方向。
 漫画容器已完成[本机路线的源码与基础探针评估](comic-container-evaluation.md)：
-CBT 可复用现有 Dart 库，CBR 原生候选有明确兼容限制；是否进入跨端 PoC 待确认，
+CBT 可复用现有 Dart 库。CBR 已在 macOS 和双端模拟器完成本机读取探针，
+旧 RAR 存储成员损坏漏检，原生内存仍需独立限额，建议暂缓接入。
 CB7 继续延期，当前仍不开放 CBR／CBT／CB7 入口。
 Mansou 后续管理、外部插件
 和 Audiobookshelf 扩展也按各自条件选题，统一见[服务与格式任务](../tasks/reader-feature-backlog.md#p3服务书源及格式扩展)。
