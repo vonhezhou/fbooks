@@ -1,7 +1,7 @@
 {
   "date": "2026-12-13",
   "task": "SRC-02",
-  "status": "implemented-mobile-validated-desktop-awaiting-unlock",
+  "status": "completed-with-desktop-supplement",
   "serverPrerequisite": "mansou-storage-encryption-deployed-20261213.json",
   "implementation": [
     "Comic advertised password/Cookie login and logout",
@@ -72,10 +72,16 @@
       "initialWindowRendered": true,
       "nativeInteraction": "not-verified",
       "reason": "CGSession screenLocked=true; front application loginwindow. Foreground guard prevented keyboard/mouse posting.",
-      "userUnlockRequested": true
+      "userUnlockRequested": true,
+      "followup": {
+        "date": "2026-12-14",
+        "nativeInteraction": "representative-validated",
+        "evidence": "mansou-source-accounts-desktop-20261214.json",
+        "historicalLockPreserved": true
+      }
     },
     "androidNative": "not-run-this-stage",
-    "artifactBoundary": "Representative native runs precede the final zero-input guard removal, novel server-label correction and shared-storage wording clarification. These final branches/copy are covered by unit/widget tests and final full5941/analyze checks; no claim of native zero-input or final-copy screenshot coverage."
+    "artifactBoundary": "Representative native runs precede the final zero-input guard removal, novel server-label correction and shared-storage wording clarification. These final branches/copy are covered by unit/widget tests and final full5941/analyze checks; no claim of native zero-input or final-copy screenshot coverage. The 2026-12-14 desktop supplement rebuilt the final product code and inspected final shared-storage wording; the mobile history and native zero-input/novel-label limits remain."
   },
   "nativeFrames": [
     {
@@ -200,7 +206,7 @@
     "clientAcceptanceUsedOnlyLocalFixture": true
   },
   "limits": [
-    "Desktop interaction and width/narrow-window visual acceptance still pending.",
+    "Historical desktop lock resolved by 2026-12-14 supplement; OS window screenshot remains unavailable, actual native app drawing frames inspected.",
     "Current deployed ComicWalker initialization network failure and unknown-source auth HTTP500 remain server limitations.",
     "No real third-party user credentials or community account login tested.",
     "The client cannot attest remote at-rest encryption; operators must use the trusted encrypted server."
@@ -210,5 +216,6 @@
     "newSkillRequired": false,
     "lessonsUpdated": true,
     "reason": "Existing architecture/widget workflows suffice; reusable source-identity, reset and side-effect-free observer rules are documented."
-  }
+  },
+  "desktopSupplement": "mansou-source-accounts-desktop-20261214.json"
 }

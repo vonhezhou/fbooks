@@ -44,7 +44,8 @@ iPhone 12 与平板模拟器已完成[关键原生流程](validation/kavita-mobi
 服务端敏感存储加密已于 2026-12-13 [部署并验证](validation/mansou-storage-encryption-deployed-20261213.json)，
 客户端已实现源账号、Cookie、动态设置及交互回调，完整 5941 项测试与隔离真实契约通过，
 见[本轮验收](validation/mansou-source-accounts-20261213.json)。iPhone／iPad 模拟器关键流程通过；
-桌面原生交互因 Mac 锁屏待验，SRC-02 保持未完成，解锁后从桌面验证接续。
+2026-12-14 已补[桌面原生代表验收](validation/mansou-source-accounts-desktop-20261214.json)，
+账号、设置、Cookie 宽窄布局及实际状态回读通过，SRC-02 完成；系统截图及额外标签采样限制保留。
 
 ### 格式扩展
 

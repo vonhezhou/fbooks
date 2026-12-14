@@ -1,6 +1,6 @@
 # 阅读器剩余任务
 
-更新：2026-12-12。本文是具体任务、验收细节和执行状态的唯一来源；阶段目标、
+更新：2026-12-14。本文是具体任务、验收细节和执行状态的唯一来源；阶段目标、
 优先级及依赖见 [roadmap](../docs/roadmap.md)。原有待讨论、待环境和延期条件继续有效，
 新增规划不等同于自动启动实现。完成记录见[历史归档](reader-feature-backlog-archive-20261209.md)。
 
@@ -30,9 +30,9 @@ SRC-01 已完成安装、导入与订阅维护的[分层验证](../docs/validati
 及[代表原生验收](../docs/validation/mansou-source-maintenance-native-20261212.json)：Android 手机／平板模拟尺寸、桌面宽窄窗口通过；
 iOS 本轮未补、桌面系统截图及初始量具失败边界保留。下列仅保留后续阶段。
 
-- [ ] **SRC-02：Mansou 第三阶段**。按服务能力接入源账号、Cookie、动态设置及确认
+- [x] **SRC-02：Mansou 第三阶段**。按服务能力接入源账号、Cookie、动态设置及确认
   回调，区分服务器与源账号认证；需可用服务能力和隔离测试账号。已完成[能力与存储审计](../docs/validation/mansou-account-capability-audit-20261212.json)，
-  已确认先补服务端认证加密再接登录；[加密实现与验收](../docs/validation/mansou-storage-encryption-20261212.json)已完成，并于 2026-12-13 [部署与冷启动核验](../docs/validation/mansou-storage-encryption-deployed-20261213.json)。757 条敏感记录已迁移；ComicWalker 初始化网络失败及既有未知源账号 500 保留为限制。客户端账号／Cookie／动态设置及回调[已实现并完成手机、平板模拟器代表验收](../docs/validation/mansou-source-accounts-20261213.json)，完整5941项测试通过；桌面原生交互因Mac锁屏待解锁，本项保持未完成。
+  已确认先补服务端认证加密再接登录；[加密实现与验收](../docs/validation/mansou-storage-encryption-20261212.json)已完成，并于 2026-12-13 [部署与冷启动核验](../docs/validation/mansou-storage-encryption-deployed-20261213.json)。757 条敏感记录已迁移；ComicWalker 初始化网络失败及既有未知源账号 500 保留为限制。客户端账号／Cookie／动态设置及回调[已实现并完成手机、平板模拟器代表验收](../docs/validation/mansou-source-accounts-20261213.json)，完整5941项测试通过；2026-12-14 已补[桌面宽窄窗口代表验收](../docs/validation/mansou-source-accounts-desktop-20261214.json)：登录、设置保存回读、回调取消、Cookie 元数据及确认退出通过，本项完成。系统窗口截图仍不可用，使用真实原生应用绘制帧；追加小说标签原生采样受前台守卫阻挡，保留组件证据，不扩称全部平台分支通过。
 - [ ] **SRC-03：外部书源插件**。明确配置协议、凭据、失败状态、可用性策略及运行时
   加载边界；现有内置适配器注册不算外部插件完成。
 

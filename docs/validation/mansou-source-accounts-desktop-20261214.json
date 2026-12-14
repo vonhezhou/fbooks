@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-14",
+  "task": "SRC-02",
+  "status": "representative-desktop-acceptance-completed",
+  "productCommit": "4b9fc515",
+  "productCodeChanged": false,
+  "previousEvidence": "mansou-source-accounts-20261213.json",
+  "environment": {
+    "platform": "macOS",
+    "host": "independent native app with unique bundle identifier",
+    "service": "isolated production Mansou HTTP/worker fixture with synthetic source accounts",
+    "sharedServiceUntouched": true,
+    "windowSizes": [
+      [
+        1280,
+        900
+      ],
+      [
+        600,
+        900
+      ]
+    ]
+  },
+  "checks": {
+    "nativeMouseAndUnicodeLogin": true,
+    "loginInputsCleared": true,
+    "typedSettingsPersisted": {
+      "count": 7,
+      "enabled": true,
+      "choice": 2
+    },
+    "countEditPreservedOtherStoredValues": true,
+    "callbackCancelRespondedHTTP200": true,
+    "dialogClosedInForegroundFrame": true,
+    "cookieMetadataOnlyPage": true,
+    "confirmedLogout": true,
+    "serverReadbackLoggedIn": false,
+    "accountSettingsAndCookieWideNarrowVisuals": true,
+    "frameworkErrors": 0,
+    "baselineAnalyzeAndFull5941Tests": "reused unchanged product commit; no Flutter rerun for documentation-only supplement"
+  },
+  "frames": [
+    {
+      "file": "desktop-login-20261214/wide-signed-in.jpg",
+      "bytes": 75466,
+      "sha256": "b80ca290eef6f734685fdc6420cb5d67ba8cfb69bff9e07fc66cf98802a05993"
+    },
+    {
+      "file": "desktop-login-20261214/narrow-account.jpg",
+      "bytes": 64013,
+      "sha256": "a583c864d61a2f3683590fa149b9723275767c7922e9e83c5b669faad380f2ee"
+    },
+    {
+      "file": "desktop-finish-20261214/wide-settings.jpg",
+      "bytes": 73220,
+      "sha256": "8fbe74a8057d0bec748105732c682b1736a4355b5c20b3ca2df7a86dcb071391"
+    },
+    {
+      "file": "desktop-finish-20261214/narrow-settings.jpg",
+      "bytes": 61800,
+      "sha256": "fd0f7383810657267b1412b7f724ea69e690115ace5cffb6c5c0c3fe2a1b3066"
+    },
+    {
+      "file": "desktop-cookies-20261214/wide-cookies.jpg",
+      "bytes": 77116,
+      "sha256": "6490d02743f9ee9135c459cfca8d1b274c2e7b89c6d85dd168f0105077963ae5"
+    },
+    {
+      "file": "desktop-cookies-20261214/narrow-cookies.jpg",
+      "bytes": 67581,
+      "sha256": "79b0551cbb90a3146c8a11303304815d1d2e7b9bb43cd1d099dbc4f5f09f457b"
+    },
+    {
+      "file": "desktop-complete-20261214/narrow-signed-out.jpg",
+      "bytes": 65277,
+      "sha256": "2da1ddc67ad0d832c6b4292a9d2f1115c5d696ca654d32953138cb5a0d433824"
+    }
+  ],
+  "imageHandling": {
+    "source": "actual running native app drawing frames, not OS window screenshots",
+    "dimensions": "600x900 and 1280x900 logical pixels",
+    "selection": "JPEG quality85 selected after measuring PNG/JPEG bytes; originals retained locally",
+    "systemScreenshot": "screencapture exit1; OS screenshot remains unverified"
+  },
+  "failuresAndResolution": [
+    {
+      "classification": "environment",
+      "reason": "Historical screen lock and sandbox visibility prevented interaction.",
+      "resolution": "User unlocked; native actions ran with required host permissions, retaining foreground guards."
+    },
+    {
+      "classification": "native-instrumentation",
+      "reason": "Initial mobile Back coordinates and cross-process foreground/geometry changes blocked or misdirected input; first settings save omitted Count and changed Domain.",
+      "resolution": "Retained failed run. Matched actual desktop geometry; native AX field focus plus real Unicode keyboard persisted Count7 without changing other existing keys. Earlier Domain mutation remains a fixture-only input failure, not a successful Domain test."
+    },
+    {
+      "classification": "native-observer",
+      "reason": "Callback cancel already returned200 while background observer still exposed the previous dialog frame.",
+      "resolution": "Activated and sampled within one helper lifecycle; actual foreground frame confirmed closure, without resending cancel."
+    },
+    {
+      "classification": "environment-unresolved",
+      "reason": "Additional novel-label-only sampling hit foreground guard; native novel-label screenshot not completed.",
+      "resolution": "No product fix inferred; existing novel server-label widget regression and prior tablet account workflow retained. No further login mutation sent."
+    }
+  ],
+  "limits": [
+    "Representative coverage, not every branch on every platform.",
+    "No native zero-field login专项; unit/widget regression remains the evidence.",
+    "Android native not rerun in this stage.",
+    "No real community user credentials used.",
+    "Previously recorded ComicWalker initialization and unknown-source500 limitations remain."
+  ],
+  "cleanup": {
+    "ownedMacAppClosed": true,
+    "fixtureV2DataRemoved": true,
+    "fixtureV2KeyRemoved": true,
+    "desktopObserverPortClosed": true,
+    "fixturePortClosed": true
+  },
+  "documentationAndSkillsReview": {
+    "relatedDocsUpdated": true,
+    "newSkillRequired": false,
+    "lessonsUpdated": true,
+    "reason": "Existing workflows suffice; capture/action foreground lifecycle and post-success readback rule refined."
+  }
+}

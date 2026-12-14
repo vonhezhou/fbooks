@@ -1824,8 +1824,9 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   顺序处理，取消传 `buttonIndex:null`，已消费或过期确认不自动重放。回调更新合并服务端
   结果并保留未保存草稿；错误只映射安全提示，不传播正文或原始异常。
 - [2026-12-13 账号与设置验收](validation/mansou-source-accounts-20261213.json)记录完整
-  5941 项测试、隔离真实契约、iPhone／iPad 模拟器关键交互及历史失败；桌面原生交互因
-  Mac 系统锁屏尚未验证，SRC-02 不标记整体完成。新阶段未运行 Android 原生专项。
+  5941 项测试、隔离真实契约、iPhone／iPad 模拟器关键交互及历史失败；
+  [2026-12-14 桌面补证](validation/mansou-source-accounts-desktop-20261214.json)完成宽窄窗口代表交互及视觉验收，
+  SRC-02 收尾。系统截图失败及额外小说标签原生采样受前台守卫中断的限制保留；新阶段未运行 Android 原生专项。
 - [独立required服务与Android原生契约](validation/mansou-required-auth-local-android-native-20261203.json)
   另以本机真实构建/新数据目录/回环监听验证Bearer认证下的小说和漫画夹具管理，
   无凭据/无效/撤销Token401及拒绝写入状态保护。专属Android模拟器正式main验证
