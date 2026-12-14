@@ -55,6 +55,11 @@ This repository is a clean implementation with a working first reading slice:
   clipped articles using bundled offline fonts.
 - render supported SVG illustrations in EPUB and managed text documents, including
   packaged raster resources and generated local SVG covers.
+- add a read-only WebDAV folder in Settings → Sources → WebDAV. Enter the final HTTPS
+  directory URL and a Basic account with a password or app password. The certificate
+  must be trusted by the system. Redirects are disabled. Browse one directory at a time
+  and select a supported file to import a local copy. Removing the copy leaves the server
+  file intact. See [WebDAV compatibility](docs/architecture.md#webdav).
 - browse SMB network shares on Android, iOS and macOS and import individual supported
   book and audio files for offline use. Enter a server hostname or IPv4 address, a share
   name and an account in Settings → Sources. SMB3 encryption is required by default.
@@ -106,7 +111,7 @@ for completed capabilities and pending real-device acceptance.
 
 The confirmed navigation order is Library, Collections, Browse, Search, and Settings.
 Source management lives in Settings, with a shortcut from Browse. Browse hosts
-supported catalogs and SMB shares and retains directory navigation across
+supported catalogs, SMB shares and WebDAV folders and retains directory navigation across
 tabs. Files, folders, links, and Wi-Fi transfers share the library’s Add books
 entry. The library toolbar opens Transfers, with All, Downloads and Wi-Fi tabs.
 Wi-Fi browser batches upload and import each book before continuing; closing the

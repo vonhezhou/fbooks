@@ -1,8 +1,9 @@
 import 'package:fbooks/data/kavita/kavita_original_files.dart';
-import 'package:fbooks/application/smb/smb_source.dart';
-import 'package:fbooks/application/smb/smb_importer.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
+import 'package:fbooks/application/remote_files/remote_file_importer.dart';
 import 'package:fbooks/data/smb/native_smb_client.dart';
-import 'package:fbooks/data/smb/secure_smb_credentials.dart';
+import 'package:fbooks/data/webdav/webdav_client.dart';
+import 'package:fbooks/data/remote_files/secure_file_credentials.dart';
 import 'package:fbooks/application/plugins/plugin_source_manager.dart';
 import 'package:fbooks/data/plugins/http_plugin_catalog.dart';
 import 'package:fbooks/data/plugins/local_plugin_importer.dart';
@@ -313,29 +314,50 @@ final mansouCatalogProvider = Provider<HttpMansouCatalog>(
   ),
 );
 
-final smbClientProvider = Provider<SmbClient>((ref) => NativeSmbClient());
+final smbClientProvider = Provider<RemoteFileClient>(
+  (ref) => NativeSmbClient(),
+);
 final smbCredentialsProvider = Provider<MansouTokenRepository>(
-  (ref) => SecureSmbCredentials(),
+  (ref) => SecureFileCredentials('smb'),
 );
-final smbSourcesProvider = Provider<SmbSources>(
-  (ref) => SmbSources(
-    ref.watch(librarySourceRepositoryProvider),
-    ref.watch(smbCredentialsProvider),
-    ref.watch(smbClientProvider),
-  ),
+final webdavClientProvider = Provider<RemoteFileClient>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return WebdavClient(client);
+});
+final webdavCredentialsProvider = Provider<MansouTokenRepository>(
+  (ref) => SecureFileCredentials('webdav'),
 );
-final smbImporterProvider = Provider<SmbImporter>(
-  (ref) => SmbImporter(
-    validate: validateDownloadedOriginal,
-    sources: ref.watch(smbSourcesProvider),
-    books: ref.watch(publicationRepositoryProvider),
-    importer: ref.watch(localPublicationImporterProvider),
-    repairer: ref.watch(localPublicationRepairerProvider),
-    identity: const FileSharedPublicationIdentity(),
-    coordinator: ref.watch(publicationImportCoordinatorProvider),
-    freeBytes: ref.watch(availableStorageBytesProvider),
-  ),
-);
+final remoteFileSourcesProvider =
+    Provider.family<RemoteFileSources, LibrarySourceKind>(
+      (ref, kind) => RemoteFileSources(
+        kind: kind,
+        ref.watch(librarySourceRepositoryProvider),
+        ref.watch(
+          kind == LibrarySourceKind.smb
+              ? smbCredentialsProvider
+              : webdavCredentialsProvider,
+        ),
+        ref.watch(
+          kind == LibrarySourceKind.smb
+              ? smbClientProvider
+              : webdavClientProvider,
+        ),
+      ),
+    );
+final remoteFileImporterProvider =
+    Provider.family<RemoteFileImporter, LibrarySourceKind>(
+      (ref, kind) => RemoteFileImporter(
+        validate: validateDownloadedOriginal,
+        sources: ref.watch(remoteFileSourcesProvider(kind)),
+        books: ref.watch(publicationRepositoryProvider),
+        importer: ref.watch(localPublicationImporterProvider),
+        repairer: ref.watch(localPublicationRepairerProvider),
+        identity: const FileSharedPublicationIdentity(),
+        coordinator: ref.watch(publicationImportCoordinatorProvider),
+        freeBytes: ref.watch(availableStorageBytesProvider),
+      ),
+    );
 final kavitaTokenRepositoryProvider = Provider<MansouTokenRepository>(
   (ref) => SecureKavitaTokenRepository(),
 );
@@ -1723,7 +1745,7 @@ final trackedDownloadsProvider = Provider<TrackedDownloads>(
     opdsImporter: () => ref.read(opdsAcquisitionImporterProvider),
     mansouImporter: () => ref.read(mansouDownloadImporterProvider),
     audioImporter: () => ref.read(audiobookshelfImporterProvider),
-    smbImporter: () => ref.read(smbImporterProvider),
+    remoteFileImporter: (kind) => ref.read(remoteFileImporterProvider(kind)),
     kavitaImporter: () => ref.read(kavitaImporterProvider),
     pluginImporter: (book, token, progress) => ref
         .read(pluginImporterProvider)

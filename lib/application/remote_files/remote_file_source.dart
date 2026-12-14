@@ -8,14 +8,46 @@ import 'package:fbooks/domain/library/library_source_repository.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:uuid/uuid.dart';
 
-bool validSmbSegment(String value) =>
+bool validRemoteSegment(String value) =>
     value.isNotEmpty &&
     !value.endsWith('.') &&
     !value.endsWith(' ') &&
-    !RegExp(r'[\x00-\x1f\\/:*?"<>|]').hasMatch(value);
+    !RegExp(r'[\x00-\x1f\x7f\\/:*?"<>|]').hasMatch(value);
 
-bool supportedSmbFile(String name) {
-  if (!validSmbSegment(name)) return false;
+Uri webdavEndpoint(String input) {
+  final uri = Uri.parse(input);
+  final segments = uri.pathSegments.toList();
+  if (segments.isNotEmpty && segments.last.isEmpty) segments.removeLast();
+  if (uri.scheme != 'https' ||
+      uri.host.isEmpty ||
+      uri.userInfo.isNotEmpty ||
+      uri.hasQuery ||
+      uri.hasFragment ||
+      uri.port < 1 ||
+      uri.port > 65535 ||
+      input.contains('\\') ||
+      !segments.every(validRemoteSegment) ||
+      RegExp(
+        r'(?:^|/)(?:\.|%2e){1,2}(?:/|$)',
+        caseSensitive: false,
+      ).hasMatch(input)) {
+    throw const FormatException('Invalid HTTPS directory');
+  }
+  return segments.isEmpty
+      ? uri.replace(path: '/')
+      : uri.replace(pathSegments: [...segments, '']);
+}
+
+Uri checkedFileEndpoint(LibrarySourceKind kind, Uri uri) {
+  if (kind == LibrarySourceKind.smb) return checkedSmbEndpoint(uri);
+  if (kind == LibrarySourceKind.webdav && webdavEndpoint(uri.toString()) == uri) {
+    return uri;
+  }
+  throw const FormatException('Invalid file source');
+}
+
+bool supportedRemoteFile(String name) {
+  if (!validRemoteSegment(name)) return false;
   final format = PublicationFormatDetector.fromFileName(name);
   return format != null &&
       format != PublicationFormat.html &&
@@ -24,7 +56,7 @@ bool supportedSmbFile(String name) {
 
 Uri smbEndpoint(String host, String share, {required bool signedOnly}) {
   if (!RegExp(r'^[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$').hasMatch(host) ||
-      !validSmbSegment(share)) {
+      !validRemoteSegment(share)) {
     throw const FormatException('Invalid SMB server or share');
   }
   return Uri(
@@ -47,45 +79,54 @@ Uri checkedSmbEndpoint(Uri uri) {
   return uri;
 }
 
-class SmbEntry {
-  SmbEntry(List<String> segments, {this.size, this.modified, this.fileId})
-    : segments = List.unmodifiable(segments) {
-    if (segments.isEmpty || !segments.every(validSmbSegment)) {
-      throw const FormatException('Invalid SMB path');
+class RemoteFileEntry {
+  RemoteFileEntry(
+    List<String> segments, {
+    this.size,
+    this.modified,
+    this.fileId,
+    this.etag,
+  }) : segments = List.unmodifiable(segments) {
+    if (segments.isEmpty || !segments.every(validRemoteSegment)) {
+      throw const FormatException('Invalid remote path');
     }
   }
   final List<String> segments;
   final int? size;
   final DateTime? modified;
   final int? fileId;
+  final String? etag;
   String get name => segments.last;
   bool get directory => size == null;
   String get path => segments.join('/');
   Uri identity(LibrarySource source) => Uri(
-    scheme: 'fbooks-smb',
+    scheme: 'fbooks-${source.kind.name}',
     host: 'source',
     pathSegments: [
       source.id,
-      checkedSmbEndpoint(source.endpoint!).pathSegments.single,
+      ...checkedFileEndpoint(
+        source.kind,
+        source.endpoint!,
+      ).pathSegments.where((s) => s.isNotEmpty),
       ...segments,
     ],
   );
 }
 
-class SmbLogin {
-  SmbLogin(this.user, this.password) {
+class RemoteFileLogin {
+  RemoteFileLogin(this.user, this.password) {
     if (user.trim().isEmpty ||
         password.isEmpty ||
         user.contains('\x00') ||
         password.contains('\x00')) {
-      throw const FormatException('SMB account required');
+      throw const FormatException('Account required');
     }
   }
   final String user;
   final String password;
 }
 
-enum SmbFailure {
+enum RemoteFileFailure {
   credentials,
   unavailable,
   changed,
@@ -94,41 +135,48 @@ enum SmbFailure {
   duplicate,
 }
 
-abstract interface class SmbClient {
-  Future<List<SmbEntry>> list(
+abstract interface class RemoteFileClient {
+  Future<List<RemoteFileEntry>> list(
     Uri endpoint,
-    SmbLogin login,
+    RemoteFileLogin login,
     List<String> directory,
     MansouImportCancellation cancellation,
   );
   Future<void> download(
     Uri endpoint,
-    SmbLogin login,
-    SmbEntry entry,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
     String destination,
     MansouImportCancellation cancellation,
     void Function(int) progress,
   );
 }
 
-class SmbSources {
-  SmbSources(this.repository, this.credentials, this.client);
+class RemoteFileSources {
+  RemoteFileSources(
+    this.repository,
+    this.credentials,
+    this.client, {
+    required this.kind,
+  });
+  final LibrarySourceKind kind;
   final LibrarySourceRepository repository;
   final MansouTokenRepository credentials;
-  final SmbClient client;
+  final RemoteFileClient client;
 
-  Future<SmbLogin> login(LibrarySource source) async {
-    if (source.kind != LibrarySourceKind.smb) throw SmbFailure.credentials;
+  Future<RemoteFileLogin> login(LibrarySource source) async {
+    if (source.kind != kind) throw RemoteFileFailure.credentials;
     final value = await credentials.load(source.id);
-    if (value == null) throw SmbFailure.credentials;
+    if (value == null) throw RemoteFileFailure.credentials;
     final data = jsonDecode(value) as Map<String, dynamic>;
-    if (data['endpoint'] != checkedSmbEndpoint(source.endpoint!).toString()) {
-      throw SmbFailure.credentials;
+    if (data['endpoint'] !=
+        checkedFileEndpoint(kind, source.endpoint!).toString()) {
+      throw RemoteFileFailure.credentials;
     }
-    return SmbLogin(data['user'] as String, data['password'] as String);
+    return RemoteFileLogin(data['user'] as String, data['password'] as String);
   }
 
-  Future<List<SmbEntry>> browse(
+  Future<List<RemoteFileEntry>> browse(
     LibrarySource source,
     List<String> path,
     MansouImportCancellation token,
@@ -140,14 +188,18 @@ class SmbSources {
 
   Future<LibrarySource> save(
     Uri endpoint,
-    SmbLogin account,
+    RemoteFileLogin account,
     String name, {
     LibrarySource? previous,
   }) async {
-    checkedSmbEndpoint(endpoint);
+    checkedFileEndpoint(kind, endpoint);
+    if (kind == LibrarySourceKind.webdav && account.user.contains(':')) {
+      throw RemoteFileFailure.credentials;
+    }
     final all = await repository.listSources();
     if (previous != null &&
-        (previous.kind != LibrarySourceKind.smb ||
+        (previous.kind != kind ||
+            previous.endpoint?.port != endpoint.port ||
             previous.endpoint?.host != endpoint.host ||
             previous.endpoint?.path != endpoint.path ||
             !all.any(
@@ -156,23 +208,26 @@ class SmbSources {
                   s.endpoint == previous.endpoint &&
                   s.kind == previous.kind,
             ))) {
-      throw SmbFailure.changed;
+      throw RemoteFileFailure.changed;
     }
     if (all.any(
       (s) =>
-          s.kind == LibrarySourceKind.smb &&
+          s.kind == kind &&
+          s.endpoint?.port == endpoint.port &&
           s.id != previous?.id &&
           s.endpoint?.host == endpoint.host &&
           s.endpoint?.path == endpoint.path,
     )) {
-      throw SmbFailure.duplicate;
+      throw RemoteFileFailure.duplicate;
     }
     final source = LibrarySource(
-      id: previous?.id ?? 'smb:${const Uuid().v4()}',
-      kind: LibrarySourceKind.smb,
+      id: previous?.id ?? '${kind.name}:${const Uuid().v4()}',
+      kind: kind,
       endpoint: endpoint,
       name: name.trim().isEmpty
-          ? '${endpoint.host} / ${endpoint.pathSegments.single}'
+          ? (kind == LibrarySourceKind.webdav
+                ? endpoint.toString()
+                : '${endpoint.host} / ${endpoint.pathSegments.single}')
           : name.trim(),
     );
     await _change(
@@ -187,7 +242,7 @@ class SmbSources {
   }
 
   Future<void> remove(LibrarySource source) async {
-    if (source.kind != LibrarySourceKind.smb) throw SmbFailure.changed;
+    if (source.kind != kind) throw RemoteFileFailure.changed;
     await _change(source, null);
   }
 

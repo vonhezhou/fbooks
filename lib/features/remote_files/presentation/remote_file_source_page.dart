@@ -2,7 +2,7 @@ import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
-import 'package:fbooks/application/smb/smb_source.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -18,30 +18,44 @@ bool get smbSupported =>
       TargetPlatform.macOS,
     }.contains(defaultTargetPlatform);
 
-String smbError(AppLocalizations l, Object error) => switch (error) {
-  SmbFailure.credentials => l.smbCredentials,
-  SmbFailure.changed => l.smbChanged,
-  SmbFailure.duplicate => l.smbDuplicate,
-  SmbFailure.space => l.smbSpace,
-  SmbFailure.unavailable => l.smbUnavailable,
+String fileSourceError(
+  AppLocalizations l,
+  Object error,
+  LibrarySourceKind kind,
+) => switch (error) {
+  RemoteFileFailure.credentials => l.smbCredentials,
+  RemoteFileFailure.changed => l.smbChanged,
+  RemoteFileFailure.duplicate => l.smbDuplicate,
+  RemoteFileFailure.space => l.smbSpace,
+  RemoteFileFailure.unavailable =>
+    kind == LibrarySourceKind.webdav ? l.davUnavailable : l.smbUnavailable,
   MansouImportCancelled() => l.downloadCancelled,
   _ => l.smbImportFailed,
 };
 
-Future<void> showSmbEditor(BuildContext context, {LibrarySource? source}) =>
-    showDialog<void>(context: context, builder: (_) => _Editor(source));
+Future<void> showFileSourceEditor(
+  BuildContext context, {
+  required LibrarySourceKind kind,
+  LibrarySource? source,
+}) => showDialog<void>(context: context, builder: (_) => _Editor(kind, source));
 
 class _Editor extends ConsumerStatefulWidget {
-  const _Editor(this.source);
+  const _Editor(this.kind, this.source);
+  final LibrarySourceKind kind;
   final LibrarySource? source;
   @override
   ConsumerState<_Editor> createState() => _EditorState();
 }
 
 class _EditorState extends ConsumerState<_Editor> {
-  late final host = TextEditingController(text: widget.source?.endpoint?.host);
+  bool get dav => widget.kind == LibrarySourceKind.webdav;
+  late final host = TextEditingController(
+    text: dav
+        ? widget.source?.endpoint?.toString()
+        : widget.source?.endpoint?.host,
+  );
   late final share = TextEditingController(
-    text: widget.source?.endpoint?.pathSegments.single,
+    text: dav ? null : widget.source?.endpoint?.pathSegments.single,
   );
   late final name = TextEditingController(text: widget.source?.name);
   final user = TextEditingController();
@@ -68,16 +82,18 @@ class _EditorState extends ConsumerState<_Editor> {
       error = null;
     });
     try {
-      final endpoint = smbEndpoint(
-        host.text.trim(),
-        share.text.trim(),
-        signedOnly: signed,
-      );
+      final endpoint = dav
+          ? webdavEndpoint(host.text.trim())
+          : smbEndpoint(
+              host.text.trim(),
+              share.text.trim(),
+              signedOnly: signed,
+            );
       await ref
-          .read(smbSourcesProvider)
+          .read(remoteFileSourcesProvider(widget.kind))
           .save(
             endpoint,
-            SmbLogin(user.text.trim(), password.text),
+            RemoteFileLogin(user.text.trim(), password.text),
             name.text,
             previous: widget.source,
           );
@@ -88,9 +104,9 @@ class _EditorState extends ConsumerState<_Editor> {
         setState(() {
           busy = false;
           error = e is FormatException
-              ? l.smbInvalid
-              : e is SmbFailure
-              ? smbError(l, e)
+              ? (dav ? l.davInvalid : l.smbInvalid)
+              : e is RemoteFileFailure
+              ? fileSourceError(l, e, widget.kind)
               : l.catalogSaveFailed;
         });
       }
@@ -120,14 +136,19 @@ class _EditorState extends ConsumerState<_Editor> {
     return PopScope(
       canPop: !busy,
       child: FbooksDialog(
-        title: Text(l.smbShare),
+        title: Text(dav ? "WebDAV" : l.smbShare),
         canClose: !busy,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             field(name, l.sourceName),
-            field(host, l.smbHost, fixed: widget.source != null),
-            field(share, l.smbShareName, fixed: widget.source != null),
+            field(
+              host,
+              dav ? l.davAddress : l.smbHost,
+              fixed: widget.source != null,
+            ),
+            if (!dav)
+              field(share, l.smbShareName, fixed: widget.source != null),
             if (widget.source != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -135,13 +156,16 @@ class _EditorState extends ConsumerState<_Editor> {
               ),
             field(user, l.username),
             field(password, l.password, secret: true),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              value: signed,
-              onChanged: busy ? null : (v) => setState(() => signed = v),
-              title: Text(l.smbLegacy),
-              subtitle: Text(signed ? l.smbLegacyHelp : l.smbEncrypted),
-            ),
+            if (dav)
+              Text(l.davHelp)
+            else
+              SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                value: signed,
+                onChanged: busy ? null : (v) => setState(() => signed = v),
+                title: Text(l.smbLegacy),
+                subtitle: Text(signed ? l.smbLegacyHelp : l.smbEncrypted),
+              ),
             if (error != null)
               Text(
                 error!,
@@ -167,8 +191,8 @@ String _size(int bytes) {
   return '${(bytes / 1048576).toStringAsFixed(2)} MiB';
 }
 
-class SmbSourcePage extends ConsumerStatefulWidget {
-  const SmbSourcePage({
+class RemoteFileSourcePage extends ConsumerStatefulWidget {
+  const RemoteFileSourcePage({
     super.key,
     required this.source,
     this.directory = const [],
@@ -178,14 +202,14 @@ class SmbSourcePage extends ConsumerStatefulWidget {
   final List<String> directory;
   final bool embedded;
   @override
-  ConsumerState<SmbSourcePage> createState() => _SmbPageState();
+  ConsumerState<RemoteFileSourcePage> createState() => _FilePageState();
 }
 
-class _SmbPageState extends ConsumerState<SmbSourcePage> {
+class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
   final busy = <String>{};
   final ready = <String>{};
   MansouImportCancellation? request;
-  late Future<List<SmbEntry>> rows;
+  late Future<List<RemoteFileEntry>> rows;
   @override
   void initState() {
     super.initState();
@@ -196,7 +220,7 @@ class _SmbPageState extends ConsumerState<SmbSourcePage> {
     request?.isCancelled = true;
     final token = request = MansouImportCancellation();
     rows = ref
-        .read(smbSourcesProvider)
+        .read(remoteFileSourcesProvider(widget.source.kind))
         .browse(widget.source, widget.directory, token);
   }
 
@@ -206,16 +230,16 @@ class _SmbPageState extends ConsumerState<SmbSourcePage> {
     super.dispose();
   }
 
-  Future<void> download(SmbEntry entry) async {
+  Future<void> download(RemoteFileEntry entry) async {
     setState(() => busy.add(entry.path));
     final l = AppLocalizations.of(context);
     String message;
     try {
-      await ref.read(trackedDownloadsProvider).smb(widget.source, entry);
+      await ref.read(trackedDownloadsProvider).remoteFile(widget.source, entry);
       ready.add(entry.path);
       message = l.smbReady;
     } catch (e) {
-      message = smbError(l, e);
+      message = fileSourceError(l, e, widget.source.kind);
     }
     if (!mounted) return;
     setState(() => busy.remove(entry.path));
@@ -244,7 +268,7 @@ class _SmbPageState extends ConsumerState<SmbSourcePage> {
         ],
       ),
       body: SafeArea(
-        child: FutureBuilder<List<SmbEntry>>(
+        child: FutureBuilder<List<RemoteFileEntry>>(
           future: rows,
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
@@ -257,7 +281,9 @@ class _SmbPageState extends ConsumerState<SmbSourcePage> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(smbError(l, snapshot.error!)),
+                      Text(
+                        fileSourceError(l, snapshot.error!, widget.source.kind),
+                      ),
                       TextButton(
                         onPressed: () => setState(load),
                         child: Text(l.retry),
@@ -311,7 +337,7 @@ class _SmbPageState extends ConsumerState<SmbSourcePage> {
                       : () => item.directory
                             ? Navigator.of(context).push(
                                 MaterialPageRoute<void>(
-                                  builder: (_) => SmbSourcePage(
+                                  builder: (_) => RemoteFileSourcePage(
                                     source: widget.source,
                                     directory: item.segments,
                                     embedded: widget.embedded,

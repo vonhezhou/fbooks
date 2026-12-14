@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:fbooks/application/mansou/mansou_client.dart';
-import 'package:fbooks/application/smb/smb_source.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
 
-class FixtureShare implements SmbClient {
+class FixtureShare implements RemoteFileClient {
   List<int> payload = [1, 2, 3];
   int reads = 0;
   String? destination;
@@ -11,27 +11,27 @@ class FixtureShare implements SmbClient {
   Future<void> Function()? afterWrite;
 
   @override
-  Future<List<SmbEntry>> list(
+  Future<List<RemoteFileEntry>> list(
     Uri endpoint,
-    SmbLogin login,
+    RemoteFileLogin login,
     List<String> directory,
     MansouImportCancellation cancellation,
   ) async {
     if (failure case final error?) throw error;
     return directory.isEmpty
         ? [
-            SmbEntry(['中文目录']),
+            RemoteFileEntry(['中文目录']),
           ]
         : [
-            SmbEntry([...directory, 'Book.txt'], size: 3),
+            RemoteFileEntry([...directory, 'Book.txt'], size: 3),
           ];
   }
 
   @override
   Future<void> download(
     Uri endpoint,
-    SmbLogin login,
-    SmbEntry entry,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
     String destination,
     MansouImportCancellation cancellation,
     void Function(int) progress,

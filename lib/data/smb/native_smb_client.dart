@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:dart_smb2/dart_smb2.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
-import 'package:fbooks/application/smb/smb_source.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
 
-class NativeSmbClient implements SmbClient {
+class NativeSmbClient implements RemoteFileClient {
   Future<T> _run<T>(
     Uri endpoint,
-    SmbLogin login,
+    RemoteFileLogin login,
     MansouImportCancellation cancellation,
     Future<T> Function(Smb2Pool, Smb2CancelToken) action,
   ) async {
@@ -41,9 +41,9 @@ class NativeSmbClient implements SmbClient {
       cancellation.check();
       throw switch (e.type) {
         Smb2ErrorType.auth ||
-        Smb2ErrorType.accessDenied => SmbFailure.credentials,
-        Smb2ErrorType.notFound => SmbFailure.changed,
-        _ => SmbFailure.unavailable,
+        Smb2ErrorType.accessDenied => RemoteFileFailure.credentials,
+        Smb2ErrorType.notFound => RemoteFileFailure.changed,
+        _ => RemoteFileFailure.unavailable,
       };
     }
   }
@@ -56,17 +56,17 @@ class NativeSmbClient implements SmbClient {
     List<String> parts,
     Smb2CancelToken token,
   ) async {
-    if (!parts.every(validSmbSegment)) throw SmbFailure.invalidFile;
+    if (!parts.every(validRemoteSegment)) throw RemoteFileFailure.invalidFile;
     for (int i = 1; i <= parts.length; i++) {
       final stat = await pool.stat(parts.take(i).join('/'), cancelToken: token);
-      if (!stat.isDirectory || _link(stat)) throw SmbFailure.changed;
+      if (!stat.isDirectory || _link(stat)) throw RemoteFileFailure.changed;
     }
   }
 
   @override
-  Future<List<SmbEntry>> list(
+  Future<List<RemoteFileEntry>> list(
     Uri endpoint,
-    SmbLogin login,
+    RemoteFileLogin login,
     List<String> directory,
     MansouImportCancellation cancellation,
   ) => _run(endpoint, login, cancellation, (pool, token) async {
@@ -75,12 +75,12 @@ class NativeSmbClient implements SmbClient {
       directory.join('/'),
       cancelToken: token,
     );
-    final entries = <SmbEntry>[
+    final entries = <RemoteFileEntry>[
       for (final row in rows)
-        if (validSmbSegment(row.name) &&
+        if (validRemoteSegment(row.name) &&
             !_link(row.stat) &&
-            (row.isDirectory || supportedSmbFile(row.name)))
-          SmbEntry(
+            (row.isDirectory || supportedRemoteFile(row.name)))
+          RemoteFileEntry(
             [...directory, row.name],
             size: row.isDirectory ? null : row.size,
             modified: row.stat.modified,
@@ -99,8 +99,8 @@ class NativeSmbClient implements SmbClient {
   @override
   Future<void> download(
     Uri endpoint,
-    SmbLogin login,
-    SmbEntry entry,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
     String destination,
     MansouImportCancellation cancellation,
     void Function(int) progress,
@@ -118,7 +118,7 @@ class NativeSmbClient implements SmbClient {
         (entry.fileId != 0 &&
             before.fileId != 0 &&
             before.fileId != entry.fileId)) {
-      throw SmbFailure.changed;
+      throw RemoteFileFailure.changed;
     }
     var received = 0;
     final file = await File(destination).open(mode: FileMode.writeOnly);
@@ -130,7 +130,7 @@ class NativeSmbClient implements SmbClient {
       )) {
         cancellation.check();
         received += bytes.length;
-        if (received > before.size) throw SmbFailure.changed;
+        if (received > before.size) throw RemoteFileFailure.changed;
         await file.writeFrom(bytes);
         progress(received);
       }
@@ -145,7 +145,7 @@ class NativeSmbClient implements SmbClient {
         after.modified != before.modified ||
         after.changed != before.changed ||
         after.fileId != before.fileId) {
-      throw SmbFailure.changed;
+      throw RemoteFileFailure.changed;
     }
   });
 }

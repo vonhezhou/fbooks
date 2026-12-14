@@ -1243,7 +1243,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sourceNoResults => '没有找到相关作品';
 
   @override
-  String get sourceAddHelp => '添加 OPDS 目录、Mansou 或 Audiobookshelf 服务器';
+  String get sourceAddHelp => '添加书目、书库服务器或网络文件夹';
 
   @override
   String get sourceLocal => '本机文件';
@@ -2136,7 +2136,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get browseSourceChanged => '书源配置已变更，请重新打开书源继续浏览。';
 
   @override
-  String get browseNoSources => '添加 OPDS 或 Audiobookshelf 书源，即可浏览目录。';
+  String get browseNoSources => '在来源管理中添加书目、书库服务器或网络文件夹，即可浏览。';
 
   @override
   String get importLocalFiles => '本地文件';
@@ -2957,6 +2957,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pluginAuthFailed => '认证失败，请编辑连接凭据后重试。';
+
+  @override
+  String get davAddress => 'HTTPS 目录地址';
+
+  @override
+  String get davInvalid => '请填写 HTTPS 目录地址，账号和密码请分开填写。';
+
+  @override
+  String get davHelp => '使用账号和密码或应用专用密码。只读访问，需系统信任的证书，不跟随重定向。';
+
+  @override
+  String get davUnavailable => '连接失败，请检查目录地址、证书和网络。';
 
   @override
   String get smbShare => 'SMB 网络共享';

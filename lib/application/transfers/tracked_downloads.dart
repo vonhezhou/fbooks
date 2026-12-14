@@ -1,5 +1,5 @@
-import 'package:fbooks/application/smb/smb_source.dart';
-import 'package:fbooks/application/smb/smb_importer.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
+import 'package:fbooks/application/remote_files/remote_file_importer.dart';
 import 'package:fbooks/application/kavita/kavita_client.dart';
 
 import 'dart:async';
@@ -24,7 +24,7 @@ class TrackedDownloads {
     required this.mansouImporter,
     required this.audioImporter,
     required this.urlImporter,
-    this.smbImporter,
+    this.remoteFileImporter,
     this.kavitaImporter,
     this.pluginImporter,
   });
@@ -34,7 +34,7 @@ class TrackedDownloads {
     void Function(double)?,
   )?
   pluginImporter;
-  final SmbImporter Function()? smbImporter;
+  final RemoteFileImporter Function(LibrarySourceKind)? remoteFileImporter;
   final KavitaImporter Function()? kavitaImporter;
   final TransferTasks tasks;
   final OpdsAcquisitionImporter Function() opdsImporter;
@@ -91,7 +91,7 @@ class TrackedDownloads {
     return execute(false);
   }
 
-  Future<Publication> smb(LibrarySource source, SmbEntry entry) {
+  Future<Publication> remoteFile(LibrarySource source, RemoteFileEntry entry) {
     var token = MansouImportCancellation();
     return _run(
       key: entry.identity(source).toString(),
@@ -103,7 +103,7 @@ class TrackedDownloads {
           token = MansouImportCancellation();
           tasks.setCancellation(id, () => token.isCancelled = true);
         }
-        return smbImporter!().acquire(
+        return remoteFileImporter!(source.kind).acquire(
           source,
           entry,
           token,

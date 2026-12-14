@@ -151,7 +151,7 @@ void main() {
         );
         expect(
           find.text(
-            'Add an OPDS or Audiobookshelf source to browse its library.',
+            'Add a catalog, book server or network folder in Sources to start browsing.',
           ),
           findsOneWidget,
         );

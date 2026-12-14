@@ -1,4 +1,4 @@
-import 'package:fbooks/features/smb/presentation/smb_source_page.dart';
+import 'package:fbooks/features/remote_files/presentation/remote_file_source_page.dart';
 import 'package:fbooks/features/plugins/presentation/plugin_source_editor.dart';
 import 'package:fbooks/features/plugins/presentation/plugin_source_page.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
@@ -47,6 +47,7 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
                 Icons.extension_outlined,
                 l10n.pluginSource,
               ),
+              (LibrarySourceKind.webdav, Icons.cloud_outlined, 'WebDAV'),
               if (smbSupported)
                 (
                   LibrarySourceKind.smb,
@@ -71,10 +72,11 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
         ),
       ),
     );
-    if (!context.mounted) return;
+    if (!context.mounted || kind == null) return;
     switch (kind) {
       case LibrarySourceKind.smb:
-        await showSmbEditor(context);
+      case LibrarySourceKind.webdav:
+        await showFileSourceEditor(context, kind: kind);
       case LibrarySourceKind.plugin:
         await showPluginSourceEditor(context);
       case LibrarySourceKind.local:
@@ -87,8 +89,6 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
         await showKavitaSourceEditor(context);
       case LibrarySourceKind.mansou:
         await showMansouSourceEditor(context);
-      case null:
-        break;
     }
   }
 
@@ -195,8 +195,8 @@ Future<void> openSource(
   bool embedded = false,
 }) => Navigator.of(context).push(
   MaterialPageRoute<void>(
-    builder: (context) => source.kind == LibrarySourceKind.smb
-        ? SmbSourcePage(source: source, embedded: embedded)
+    builder: (context) => source.kind.isFileSource
+        ? RemoteFileSourcePage(source: source, embedded: embedded)
         : source.kind == LibrarySourceKind.plugin
         ? PluginSourcePage(source: source, embedded: embedded)
         : source.kind == LibrarySourceKind.opds
@@ -235,8 +235,8 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
       return;
     }
     if (action == 'edit') {
-      if (source.kind == LibrarySourceKind.smb) {
-        await showSmbEditor(context, source: source);
+      if (source.kind.isFileSource) {
+        await showFileSourceEditor(context, kind: source.kind, source: source);
       } else if (source.kind == LibrarySourceKind.plugin) {
         await showPluginSourceEditor(context, source: source);
       } else if (source.kind == LibrarySourceKind.kavita) {
@@ -256,9 +256,9 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
     });
     try {
       if (action == 'test') {
-        if (source.kind == LibrarySourceKind.smb) {
+        if (source.kind.isFileSource) {
           await ref
-              .read(smbSourcesProvider)
+              .read(remoteFileSourcesProvider(source.kind))
               .browse(source, const [], MansouImportCancellation());
         } else if (source.kind == LibrarySourceKind.plugin) {
           await ref
@@ -314,8 +314,10 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
           ),
         );
         if (confirmed == true) {
-          if (source.kind == LibrarySourceKind.smb) {
-            await ref.read(smbSourcesProvider).remove(source);
+          if (source.kind.isFileSource) {
+            await ref
+                .read(remoteFileSourcesProvider(source.kind))
+                .remove(source);
           } else if (source.kind == LibrarySourceKind.plugin) {
             await ref.read(pluginSourceManagerProvider).remove(source);
           } else if (source.kind == LibrarySourceKind.kavita) {
@@ -332,8 +334,8 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
       if (mounted) {
         setState(
           () => _message = action == 'test'
-              ? source.kind == LibrarySourceKind.smb
-                    ? smbError(l10n, error)
+              ? source.kind.isFileSource
+                    ? fileSourceError(l10n, error, source.kind)
                     : l10n.sourceSearchFailed
               : l10n.sourceRemoveFailed,
         );
@@ -371,8 +373,8 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
                   ? 'Kavita'
                   : source.kind == LibrarySourceKind.plugin
                   ? l10n.pluginSource
-                  : source.kind == LibrarySourceKind.smb
-                  ? l10n.smbShare
+                  : source.kind.isFileSource
+                  ? (source.kind == LibrarySourceKind.webdav ? 'WebDAV' : l10n.smbShare)
                   : 'Mansou'} · ${source.endpoint?.host ?? ''}',
             ),
             onTap: _busy ? null : () => _action('edit'),

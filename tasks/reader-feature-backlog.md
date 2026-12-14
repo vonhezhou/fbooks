@@ -68,10 +68,11 @@ iOS 本轮未补、桌面系统截图及初始量具失败边界保留。下列�
   数据库拒绝写入后的清理与重试。真实 Samba 验证只读接口，Android 手机模拟器、
   iPad 模拟器和 macOS 用模拟共享验证目录浏览、导入及共享不可用时重启续读。
   [分层验收记录](../docs/validation/smb-recovery-20261214.json)包含页码、渲染颜色和下载次数。
-- [ ] **DAV-01：HTTPS WebDAV 评估与接入**。SMB 闭环后评估实际 NAS／自建服务需求，
-  确认目录、路径编码、认证、证书与服务端兼容范围；按选定范围接入同一只读浏览、
-  下载和托管导入流程。复用 SMB 的数据保护与分层验收要求，不将 HTTP 基础复用
-  视为 WebDAV 已兼容；凭据隔离，取消及失败可恢复。
+- [x] **DAV-01：HTTPS WebDAV 只读接入**。支持系统信任证书和 Basic 账号或应用密码，
+  逐层目录、单文件下载及离线托管。与 SMB 共用去重、取消、重试与修复流程，凭据分开。
+  [验收记录](../docs/validation/webdav-20261214.json)覆盖本机 Apache HTTPS 契约、
+  Android 手机模拟器、iPad 模拟器和 macOS 的模拟 HTTP 交互及重启续读。
+  [兼容范围](../docs/architecture.md#webdav)列出路径、长度和版本检查限制。
 
 ### 其他来源扩展
 

@@ -1290,8 +1290,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceNoResults => 'No matching publications';
 
   @override
-  String get sourceAddHelp =>
-      'Add an OPDS catalog, a Mansou server, or an Audiobookshelf server';
+  String get sourceAddHelp => 'Add a catalog, book server or network folder';
 
   @override
   String get sourceLocal => 'Local files';
@@ -2236,7 +2235,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get browseNoSources =>
-      'Add an OPDS or Audiobookshelf source to browse its library.';
+      'Add a catalog, book server or network folder in Sources to start browsing.';
 
   @override
   String get importLocalFiles => 'Local files';
@@ -3138,6 +3137,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pluginAuthFailed =>
       'Authentication failed. Edit the connection credentials and retry.';
+
+  @override
+  String get davAddress => 'HTTPS directory URL';
+
+  @override
+  String get davInvalid =>
+      'Enter an HTTPS directory URL without credentials, query or fragment.';
+
+  @override
+  String get davHelp =>
+      'Use your account and password or app password. Read-only access requires a trusted certificate. Redirects are blocked.';
+
+  @override
+  String get davUnavailable =>
+      'Connection failed. Check the directory URL, certificate and network.';
 
   @override
   String get smbShare => 'SMB network share';

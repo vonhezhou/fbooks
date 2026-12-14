@@ -15,8 +15,8 @@ import 'package:fbooks/application/library/local_publication_repairer.dart';
 import 'package:fbooks/application/library/publication_import_coordinator.dart';
 import 'package:fbooks/application/managed_asset_store.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
-import 'package:fbooks/application/smb/smb_source.dart';
-import 'package:fbooks/application/smb/smb_importer.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
+import 'package:fbooks/application/remote_files/remote_file_importer.dart';
 import 'package:fbooks/data/import/file_shared_publication_identity.dart';
 import 'package:fbooks/data/persistence/drift_publication_repository.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
@@ -52,8 +52,8 @@ class _Store implements ManagedAssetStore {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final endpoint = smbEndpoint('NAS', '共享', signedOnly: false);
-  final login = SmbLogin('reader', 'private');
-  final item = SmbEntry(['书', 'A.txt'], size: 3);
+  final login = RemoteFileLogin('reader', 'private');
+  final item = RemoteFileEntry(['书', 'A.txt'], size: 3);
   test('rejects unsafe segments, credential URLs and folder-only formats', () {
     for (final bad in [
       '',
@@ -66,7 +66,7 @@ void main() {
       'a.',
       'b ',
     ]) {
-      expect(() => SmbEntry([bad]), throwsFormatException);
+      expect(() => RemoteFileEntry([bad]), throwsFormatException);
     }
     for (final bad in [
       'smb://u:p@nas/books',
@@ -76,14 +76,19 @@ void main() {
     ]) {
       expect(() => checkedSmbEndpoint(Uri.parse(bad)), throwsFormatException);
     }
-    expect(supportedSmbFile('chapter.html'), isFalse);
-    expect(supportedSmbFile('book.fb2.zip'), isTrue);
-    expect(supportedSmbFile('book.cbr'), isFalse);
+    expect(supportedRemoteFile('chapter.html'), isFalse);
+    expect(supportedRemoteFile('book.fb2.zip'), isTrue);
+    expect(supportedRemoteFile('book.cbr'), isFalse);
   });
   test('stored account bound to endpoint and mode, credentials roll back with source', () async {
     final repo = FakeLibrarySourceRepository();
     final tokens = MemoryMansouTokens();
-    final sources = SmbSources(repo, tokens, FixtureShare());
+    final sources = RemoteFileSources(
+      repo,
+      tokens,
+      FixtureShare(),
+      kind: LibrarySourceKind.smb,
+    );
     final s = await sources.save(endpoint, login, 'Home');
     expect(s.endpoint!.userInfo, isEmpty);
     expect(s.id, isNot(contains('reader')));
@@ -93,12 +98,15 @@ void main() {
       name: s.name,
       endpoint: endpoint.replace(scheme: 'smb+signed'),
     );
-    await expectLater(sources.login(stale), throwsA(SmbFailure.credentials));
+    await expectLater(
+      sources.login(stale),
+      throwsA(RemoteFileFailure.credentials),
+    );
     repo.failSave = true;
     await expectLater(
       sources.save(
         endpoint,
-        SmbLogin('reader', 'changed'),
+        RemoteFileLogin('reader', 'changed'),
         'Home',
         previous: s,
       ),
@@ -112,43 +120,69 @@ void main() {
     await sources.remove(s);
     expect(tokens.values, isEmpty);
   });
-  test(
-    'backup keeps only a canonical endpoint and rejects injected credentials',
-    () async {
-      final db = LocalDatabase.forTesting(NativeDatabase.memory());
-      addTearDown(db.close);
-      final manager = SmbSources(
-        DriftLibrarySourceRepository(db),
-        MemoryMansouTokens(),
-        FixtureShare(),
-      );
-      await manager.save(endpoint, login, 'NAS');
-      final definitions = backupTables(db);
-      final tables = {for (final t in definitions) t.name: await t.read(db)};
-      final manifest = {
-        'app': 'fbooks',
-        'schema': db.schemaVersion,
-        'tables': tables,
-      };
-      final serialized = jsonEncode(
-        validateBackupTables(manifest, definitions, db.schemaVersion),
-      );
-      expect(serialized, isNot(contains(login.password)));
-      expect(serialized, isNot(contains(login.user)));
-      tables['stored_library_sources']!.single['endpoint'] =
-          'smb://user:password@nas/books';
-      expect(
-        () => validateBackupTables(manifest, definitions, db.schemaVersion),
-        throwsFormatException,
-      );
-    },
-  );
+  for (final kind in [LibrarySourceKind.smb, LibrarySourceKind.webdav]) {
+    test(
+      '${kind.name} backup keeps only a canonical endpoint and rejects injected credentials',
+      () async {
+        final db = LocalDatabase.forTesting(NativeDatabase.memory());
+        addTearDown(db.close);
+        final manager = RemoteFileSources(
+          DriftLibrarySourceRepository(db),
+          MemoryMansouTokens(),
+          FixtureShare(),
+          kind: kind,
+        );
+        final address = kind == LibrarySourceKind.webdav
+            ? webdavEndpoint('https://nas:9443/Books/')
+            : endpoint;
+        final source = await manager.save(address, login, 'NAS');
+        expect(item.identity(source).scheme, 'fbooks-${kind.name}');
+        if (kind == LibrarySourceKind.webdav) {
+          final stale = LibrarySource(
+            id: source.id,
+            name: source.name,
+            kind: kind,
+            endpoint: address.replace(port: 9444),
+          );
+          await expectLater(
+            manager.login(stale),
+            throwsA(RemoteFileFailure.credentials),
+          );
+          await expectLater(
+            manager.save(stale.endpoint!, login, 'NAS', previous: source),
+            throwsA(RemoteFileFailure.changed),
+          );
+        }
+
+        final definitions = backupTables(db);
+        final tables = {for (final t in definitions) t.name: await t.read(db)};
+        final manifest = {
+          'app': 'fbooks',
+          'schema': db.schemaVersion,
+          'tables': tables,
+        };
+        final serialized = jsonEncode(
+          validateBackupTables(manifest, definitions, db.schemaVersion),
+        );
+        expect(serialized, isNot(contains(login.password)));
+        expect(serialized, isNot(contains(login.user)));
+        tables['stored_library_sources']!.single['endpoint'] =
+            kind == LibrarySourceKind.webdav
+            ? 'https://user:password@nas/books/'
+            : 'smb://user:password@nas/books';
+        expect(
+          () => validateBackupTables(manifest, definitions, db.schemaVersion),
+          throwsFormatException,
+        );
+      },
+    );
+  }
   group('offline managed imports', () {
     late LocalDatabase db;
-    late SmbImporter importer;
+    late RemoteFileImporter importer;
     late FixtureShare share;
     late LibrarySource source;
-    late SmbSources sources;
+    late RemoteFileSources sources;
     late DriftPublicationRepository books;
     late Directory dir;
     late MansouImportCancellation token;
@@ -163,15 +197,16 @@ void main() {
       final store = _Store(dir);
       books = DriftPublicationRepository(db);
       share = FixtureShare();
-      sources = SmbSources(
+      sources = RemoteFileSources(
         FakeLibrarySourceRepository(),
         MemoryMansouTokens(),
         share,
+        kind: LibrarySourceKind.smb,
       );
       source = await sources.save(endpoint, login, 'Example');
       token = MansouImportCancellation();
       const identity = FileSharedPublicationIdentity();
-      importer = SmbImporter(
+      importer = RemoteFileImporter(
         validate: validateDownloadedOriginal,
         sources: sources,
         books: books,
@@ -188,7 +223,7 @@ void main() {
         freeBytes: (_) async => 100,
       );
     });
-    Future<Publication> get([SmbEntry? e]) => importer.acquire(
+    Future<Publication> get([RemoteFileEntry? e]) => importer.acquire(
       source,
       e ?? item,
       token,
@@ -207,16 +242,16 @@ void main() {
         addTearDown(tasks.close);
         final tracker = TrackedDownloads(
           tasks: tasks,
-          smbImporter: () => importer,
+          remoteFileImporter: (_) => importer,
           opdsImporter: () => throw UnimplementedError(),
           mansouImporter: () => throw UnimplementedError(),
           audioImporter: () => throw UnimplementedError(),
           urlImporter: () => throw UnimplementedError(),
         );
-        share.failure = SmbFailure.unavailable;
+        share.failure = RemoteFileFailure.unavailable;
         await expectLater(
-          tracker.smb(source, item),
-          throwsA(SmbFailure.unavailable),
+          tracker.remoteFile(source, item),
+          throwsA(RemoteFileFailure.unavailable),
         );
         final id = tasks.tasks.single.id;
         expect(tasks.canRetry(id), isTrue);
@@ -239,7 +274,7 @@ void main() {
       final book = await get();
       expect((await get()).id, book.id);
       expect(share.reads, 1);
-      final other = SmbEntry(['B.txt'], size: 3);
+      final other = RemoteFileEntry(['B.txt'], size: 3);
       expect((await get(other)).id, book.id);
       expect(
         (await books.findByAssetLocation(other.identity(source)))?.id,
@@ -257,7 +292,7 @@ void main() {
         final original = await get();
         await local(original).delete();
         share.payload = [4, 5, 6];
-        await expectLater(get(), throwsA(SmbFailure.changed));
+        await expectLater(get(), throwsA(RemoteFileFailure.changed));
         expect(await dir.list().isEmpty, isTrue);
         share.payload = [1, 2, 3];
         final repaired = await get();
@@ -269,10 +304,10 @@ void main() {
       'partial, failed, and cancelled reads clean staging, retry works',
       () async {
         share.payload = [1];
-        await expectLater(get(), throwsA(SmbFailure.changed));
+        await expectLater(get(), throwsA(RemoteFileFailure.changed));
         share.payload = [1, 2, 3];
-        share.failure = SmbFailure.unavailable;
-        await expectLater(get(), throwsA(SmbFailure.unavailable));
+        share.failure = RemoteFileFailure.unavailable;
+        await expectLater(get(), throwsA(RemoteFileFailure.unavailable));
         share.failure = null;
         share.afterWrite = () async {
           token.isCancelled = true;
@@ -288,13 +323,13 @@ void main() {
     test(
       'authentication failure during download allows a corrected login',
       () async {
-        share.failure = SmbFailure.credentials;
-        await expectLater(get(), throwsA(SmbFailure.credentials));
+        share.failure = RemoteFileFailure.credentials;
+        await expectLater(get(), throwsA(RemoteFileFailure.credentials));
         expect(await File(share.destination!).parent.exists(), isFalse);
         expect(await books.listPublications(), isEmpty);
         await sources.save(
           endpoint,
-          SmbLogin('reader', 'corrected'),
+          RemoteFileLogin('reader', 'corrected'),
           source.name,
           previous: source,
         );
@@ -306,7 +341,7 @@ void main() {
       'database rejection cleans only the new file and permits retry',
       () async {
         final first = await get();
-        final next = SmbEntry(['next.txt'], size: 3);
+        final next = RemoteFileEntry(['next.txt'], size: 3);
         share.payload = [4, 5, 6];
         await db.customStatement('''
         CREATE TEMP TRIGGER reject_import BEFORE INSERT ON stored_publications
@@ -331,7 +366,7 @@ void main() {
     );
     test('invalid comic cannot publish a file or metadata', () async {
       await expectLater(
-        get(SmbEntry(['bad.cbz'], size: 3)),
+        get(RemoteFileEntry(['bad.cbz'], size: 3)),
         throwsFormatException,
       );
       expect(await dir.list().isEmpty, isTrue);
@@ -339,8 +374,8 @@ void main() {
     });
     test('insufficient staging space stops before any request', () async {
       await expectLater(
-        get(SmbEntry(['too-big.txt'], size: 51)),
-        throwsA(SmbFailure.space),
+        get(RemoteFileEntry(['too-big.txt'], size: 51)),
+        throwsA(RemoteFileFailure.space),
       );
       expect(share.reads, 0);
     });
@@ -348,7 +383,7 @@ void main() {
       'removed credentials invalidate a late transfer before publication',
       () async {
         share.afterWrite = () => sources.remove(source);
-        await expectLater(get(), throwsA(SmbFailure.credentials));
+        await expectLater(get(), throwsA(RemoteFileFailure.credentials));
         expect(await books.listPublications(), isEmpty);
       },
     );

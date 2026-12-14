@@ -5,15 +5,15 @@ import 'package:fbooks/application/library/local_publication_repairer.dart';
 import 'package:fbooks/application/library/publication_import_coordinator.dart';
 import 'package:fbooks/application/library/shared_publication_identity.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
-import 'package:fbooks/application/smb/smb_source.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:uuid/uuid.dart';
 
-class SmbImporter {
-  SmbImporter({
+class RemoteFileImporter {
+  RemoteFileImporter({
     required this.sources,
     required this.books,
     required this.importer,
@@ -25,7 +25,7 @@ class SmbImporter {
   });
   final Future<void> Function(PublicationFormat, File, MansouImportCancellation)
   validate;
-  final SmbSources sources;
+  final RemoteFileSources sources;
   final PublicationRepository books;
   final LocalPublicationImporter importer;
   final LocalPublicationRepairer repairer;
@@ -44,15 +44,15 @@ class SmbImporter {
 
   Future<Publication> acquire(
     LibrarySource source,
-    SmbEntry entry,
+    RemoteFileEntry entry,
     MansouImportCancellation token, {
     required void Function(int) progress,
     required void Function() committing,
   }) async {
     token.check();
     final size = entry.size;
-    if (size == null || size <= 0 || !supportedSmbFile(entry.name)) {
-      throw SmbFailure.invalidFile;
+    if (size == null || size <= 0 || !supportedRemoteFile(entry.name)) {
+      throw RemoteFileFailure.invalidFile;
     }
     final origin = entry.identity(source);
     final known = await books.findByAssetLocation(origin);
@@ -61,10 +61,14 @@ class SmbImporter {
       return known;
     }
     final account = await sources.login(source);
-    final dir = await Directory.systemTemp.createTemp('fbooks-smb-');
+    final dir = await Directory.systemTemp.createTemp(
+      'fbooks-${source.kind.name}-',
+    );
     try {
       final available = await freeBytes(dir.path);
-      if (available != null && size > available ~/ 2) throw SmbFailure.space;
+      if (available != null && size > available ~/ 2) {
+        throw RemoteFileFailure.space;
+      }
       // 暂存路径只取受支持的扩展名，远端名称仅用于显示和元数据。
       final ext = entry.name.toLowerCase().endsWith('.fb2.zip')
           ? 'fb2.zip'
@@ -80,7 +84,7 @@ class SmbImporter {
         progress,
       );
       token.check();
-      if (await file.length() != size) throw SmbFailure.changed;
+      if (await file.length() != size) throw RemoteFileFailure.changed;
       final format = PublicationFormatDetector.fromFileName(entry.name)!;
       if (const {
         PublicationFormat.epub,
@@ -90,22 +94,22 @@ class SmbImporter {
         await validate(format, file, token);
       }
       final content = await identity.identify(file.uri);
-      if (content == null) throw SmbFailure.invalidFile;
+      if (content == null) throw RemoteFileFailure.invalidFile;
       return await coordinator.run(() async {
         token.check();
         final current = await sources.login(source);
         if (current.user != account.user ||
             current.password != account.password) {
-          throw SmbFailure.changed;
+          throw RemoteFileFailure.changed;
         }
         final previous = await books.findByAssetLocation(origin);
-        if (previous?.id != known?.id) throw SmbFailure.changed;
+        if (previous?.id != known?.id) throw RemoteFileFailure.changed;
         final match = await books.findByAssetLocation(content);
         final book = previous ?? match;
         if (book != null) {
           if (book.source.kind != LibrarySourceKind.local ||
               book.format != format) {
-            throw SmbFailure.changed;
+            throw RemoteFileFailure.changed;
           }
           if (await _available(book)) {
             token.check();
@@ -133,7 +137,7 @@ class SmbImporter {
                       v.id == head.versionId &&
                       v.sha256 == content.pathSegments.last,
                 );
-          if (!matches) throw SmbFailure.changed;
+          if (!matches) throw RemoteFileFailure.changed;
           token.check();
           committing();
           return repairer.repair(
@@ -155,7 +159,7 @@ class SmbImporter {
             contentIdentity: content,
           ),
         ], groupAudioByMetadata: false);
-        if (result.imported.isEmpty) throw SmbFailure.invalidFile;
+        if (result.imported.isEmpty) throw RemoteFileFailure.invalidFile;
         return result.imported.single;
       });
     } finally {

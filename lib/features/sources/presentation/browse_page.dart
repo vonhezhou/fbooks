@@ -1,4 +1,4 @@
-import 'package:fbooks/features/smb/presentation/smb_source_page.dart';
+import 'package:fbooks/features/remote_files/presentation/remote_file_source_page.dart';
 import 'package:fbooks/application/opds/opds_url_credentials.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/providers.dart';
@@ -128,7 +128,8 @@ class _BrowseSources extends ConsumerWidget {
                     .where(
                       (source) =>
                           source.endpoint != null &&
-                          ((smbSupported &&
+                          (source.kind == LibrarySourceKind.webdav ||
+                              (smbSupported &&
                                   source.kind == LibrarySourceKind.smb) ||
                               source.kind == LibrarySourceKind.plugin ||
                               source.kind == LibrarySourceKind.opds ||
@@ -166,7 +167,7 @@ class _BrowseSources extends ConsumerWidget {
                       Card(
                         child: ListTile(
                           leading: Icon(
-                            source.kind == LibrarySourceKind.smb
+                            source.kind.isFileSource
                                 ? Icons.folder_shared_outlined
                                 : source.kind == LibrarySourceKind.opds
                                 ? Icons.cloud_outlined

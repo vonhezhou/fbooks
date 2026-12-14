@@ -75,7 +75,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                 .where(
                   (item) =>
                       item.kind != LibrarySourceKind.local &&
-                      item.kind != LibrarySourceKind.smb,
+                      !item.kind.isFileSource,
                 )
                 .toList() ??
             []

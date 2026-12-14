@@ -2,7 +2,18 @@
 ///
 /// A [LibrarySource] describes where the publication was discovered. It does
 /// not describe how it is stored locally; that is an infrastructure concern.
-enum LibrarySourceKind { local, opds, mansou, audiobookshelf, kavita, plugin, smb }
+enum LibrarySourceKind {
+  local,
+  opds,
+  mansou,
+  audiobookshelf,
+  kavita,
+  plugin,
+  smb,
+  webdav;
+
+  bool get isFileSource => this == smb || this == webdav;
+}
 
 class LibrarySource {
   const LibrarySource({

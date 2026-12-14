@@ -194,10 +194,18 @@ void main() {
       LibrarySourceKind.plugin,
     });
     expect(
-      container.read(smbSourcesProvider).client,
+      container.read(remoteFileSourcesProvider(LibrarySourceKind.smb)).client,
       same(container.read(smbClientProvider)),
     );
     expect(container.read(smbCredentialsProvider), isNot(same(tokens)));
+    final dav = container.read(
+      remoteFileSourcesProvider(LibrarySourceKind.webdav),
+    );
+    expect(dav.client, same(container.read(webdavClientProvider)));
+    expect(
+      dav.credentials,
+      isNot(same(container.read(smbCredentialsProvider))),
+    );
     const local = LibrarySource(
       id: 'local',
       kind: LibrarySourceKind.local,

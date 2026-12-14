@@ -1,0 +1,140 @@
+{
+  "task": "DAV-01",
+  "date": "2026-12-14",
+  "status": "passed",
+  "tests": {
+    "analyze": "clean",
+    "related": 34,
+    "fullSuite": 5989,
+    "widgetWidths": [
+      360,
+      800,
+      1280
+    ],
+    "coverage": [
+      "Canonical HTTPS, encoded names and direct-child containment",
+      "Multi-status properties, strong ETag and size checks",
+      "HTTP failures, redirects blocked, cancellation",
+      "Credential binding, backup validation and SMB recovery regression"
+    ]
+  },
+  "contract": {
+    "server": "Temporary loopback Apache mod_dav over TLS",
+    "methodsAndStatus": [
+      "PROPFIND 401",
+      "PROPFIND 401",
+      "GET 404",
+      "PROPFIND 207",
+      "PROPFIND 207",
+      "GET 200"
+    ],
+    "checks": [
+      "Untrusted certificate rejected",
+      "Test-only CA trusted by isolated client",
+      "Basic authentication and missing file errors",
+      "Nested Unicode directory and escaped filename",
+      "Repeated managed import deduplicated",
+      "Source removed, database reopened with client closed, TXT contents matched"
+    ],
+    "storage": "Isolated Drift and in-memory credential store"
+  },
+  "nativeMethod": "Isolated debug apps using the WebDAV client with simulated HTTP responses and a synthetic six-page CBZ. Flutter pointer events enter the directory and import the book. Open reader workspace, advance one page, terminate process and reopen with HTTP fixture returning 503. Compare the saved zero-based index and rendered center pixel.",
+  "platforms": {
+    "macOS": {
+      "logicalSize": [
+        800.0,
+        600.0
+      ],
+      "distinctProcesses": true,
+      "downloadCalls": [
+        1,
+        0
+      ],
+      "savedPageIndex": 1,
+      "reopenedPageIndex": 1,
+      "centerRgb": [
+        [
+          35,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ]
+      ]
+    },
+    "iPad simulator": {
+      "logicalSize": [
+        820.0,
+        1180.0
+      ],
+      "distinctProcesses": true,
+      "downloadCalls": [
+        1,
+        0
+      ],
+      "savedPageIndex": 1,
+      "reopenedPageIndex": 1,
+      "centerRgb": [
+        [
+          35,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ]
+      ]
+    },
+    "Android API 36 emulator": {
+      "logicalSize": [
+        411.4,
+        914.3
+      ],
+      "distinctProcesses": true,
+      "downloadCalls": [
+        1,
+        0
+      ],
+      "savedPageIndex": 1,
+      "reopenedPageIndex": 1,
+      "centerRgb": [
+        [
+          35,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ]
+      ]
+    }
+  },
+  "limits": [
+    "No physical devices or live NAS vendor matrix",
+    "No system network changes",
+    "No upload, remote delete or sync",
+    "Without a strong ETag, size alone cannot detect a same-length replacement before download"
+  ]
+}

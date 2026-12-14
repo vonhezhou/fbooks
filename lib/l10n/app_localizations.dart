@@ -2345,7 +2345,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourceAddHelp.
   ///
   /// In en, this message translates to:
-  /// **'Add an OPDS catalog, a Mansou server, or an Audiobookshelf server'**
+  /// **'Add a catalog, book server or network folder'**
   String get sourceAddHelp;
 
   /// No description provided for @sourceLocal.
@@ -4073,7 +4073,7 @@ abstract class AppLocalizations {
   /// No description provided for @browseNoSources.
   ///
   /// In en, this message translates to:
-  /// **'Add an OPDS or Audiobookshelf source to browse its library.'**
+  /// **'Add a catalog, book server or network folder in Sources to start browsing.'**
   String get browseNoSources;
 
   /// No description provided for @importLocalFiles.
@@ -5616,6 +5616,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authentication failed. Edit the connection credentials and retry.'**
   String get pluginAuthFailed;
+
+  /// No description provided for @davAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTPS directory URL'**
+  String get davAddress;
+
+  /// No description provided for @davInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an HTTPS directory URL without credentials, query or fragment.'**
+  String get davInvalid;
+
+  /// No description provided for @davHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your account and password or app password. Read-only access requires a trusted certificate. Redirects are blocked.'**
+  String get davHelp;
+
+  /// No description provided for @davUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed. Check the directory URL, certificate and network.'**
+  String get davUnavailable;
 
   /// No description provided for @smbShare.
   ///
