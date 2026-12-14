@@ -1,0 +1,91 @@
+{
+  "task": "ENV-03",
+  "date": "2026-12-14",
+  "base": "9996b1c",
+  "status": "preflight-passed-long-run-deferred",
+  "scope": "Real-device playback under battery saver with the screen locked",
+  "setup": {
+    "productDartFilesCompared": 512,
+    "mismatches": 0,
+    "targetedControllerTestsPassed": 41,
+    "isolatedPackage": "com.github.vonhezhou.fbooks.env03",
+    "engines": [
+      "local audiobook",
+      "EPUB Media Overlays",
+      "system TTS"
+    ],
+    "fixture": "2040-second silent AAC, 17 two-minute SMIL cues, synthetic Chinese paragraphs for TTS",
+    "fixtureSha256": "2b34b6332e70d3488c46ffec5c81a199877899db352d36067c0812b58dc232f3"
+  },
+  "protocol": {
+    "preflightSecondsPerEngine": 6,
+    "plannedSecondsPerEngine": 1860,
+    "minimumContinuousLockedSeconds": 1800,
+    "checks": [
+      "Battery power, power saver, screen and lifecycle evidence at each sample",
+      "Same process, playing state and advancing clock or TTS completion and passage offsets",
+      "Pause then compare the persisted checkpoint before stopping"
+    ],
+    "maximumSampleGapMs": 30000,
+    "units": "Audio and EPUB in milliseconds, TTS in text offsets. EPUB stored position includes the cue start."
+  },
+  "devices": {
+    "Redmi K70 Pro": {
+      "setupHistory": "First installation returned INSTALL_FAILED_USER_RESTRICTED Subsequent launch succeeded.",
+      "preflight": {
+        "audio": {
+          "paused": 5840,
+          "stored": 5840
+        },
+        "epub": {
+          "paused": 5836,
+          "stored": 5836
+        },
+        "tts": {
+          "paused": 18,
+          "stored": 18,
+          "utterances": 2
+        }
+      },
+      "preflightSha256": "576c3daf92fe1c7e6ab221d4742a7a17f7d64ea2e86ab624eb52981c14a046c5",
+      "recoveredRecords": 21,
+      "unchangedSincePreflight": true,
+      "longRunStarts": 0,
+      "probeStopped": true
+    },
+    "iPhone 12 mini (iPhone13,1)": {
+      "setupHistory": "Automatic signing unavailable. Installed using the existing matching development profile. First launch refused while locked. Subsequent launch succeeded.",
+      "preflight": {
+        "audio": {
+          "paused": 4876,
+          "stored": 4876
+        },
+        "epub": {
+          "paused": 4042,
+          "stored": 4042
+        },
+        "tts": {
+          "paused": 18,
+          "stored": 18,
+          "utterances": 2
+        }
+      },
+      "preflightSha256": "bb06bbf19aac51a2509c6b72f0fd716000c7bd1976e3c110898776b6e5595b99",
+      "recoveredRecords": 21,
+      "unchangedSincePreflight": true,
+      "longRunStarts": 0,
+      "probeStopped": true
+    }
+  },
+  "limitations": [
+    "Dedicated temporary test entry point, separate database and preferences",
+    "No real call, headset, audible output quality or battery life claim",
+    "No long-duration result yet"
+  ],
+  "recovery": [
+    "Both files matched their pre-disconnect SHA-256. Only the foreground preflight with external power and power saver off was recorded.",
+    "The mini was opened during the intended test window. No evidence attributes the absent start records on either device to this action.",
+    "The user ended the attempt early. No background duration or interruption can be inferred. Both isolated apps remain installed.",
+    "For a future run, verify a new starting event with seconds=1860 and an advancing tick on each device before disconnecting. Confirm the power state and locked interval from the recovered records."
+  ]
+}
