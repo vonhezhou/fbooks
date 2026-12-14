@@ -89,7 +89,8 @@ class SourceCatalogRegistry implements SourceCatalog {
   void _checkBook(CatalogBook book, LibrarySource source) {
     if (book.source.id != source.id ||
         book.source.kind != source.kind ||
-        book.source.endpoint != source.endpoint) {
+        book.source.endpoint != source.endpoint ||
+        book.source.pluginManifest != source.pluginManifest) {
       throw StateError('Catalog returned a book from another source');
     }
   }
@@ -106,7 +107,8 @@ class SourceCatalogRegistry implements SourceCatalog {
       cancellation.check();
       if (group.source.id != source.id ||
           group.source.kind != source.kind ||
-          group.source.endpoint != source.endpoint) {
+          group.source.endpoint != source.endpoint ||
+          group.source.pluginManifest != source.pluginManifest) {
         throw StateError('Catalog returned a group from another source');
       }
       final books = <CatalogBook>[];

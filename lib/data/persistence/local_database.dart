@@ -14,6 +14,7 @@ class StoredLibrarySources extends Table {
   TextColumn get kind => text()();
   TextColumn get name => text()();
   TextColumn get endpoint => text().nullable()();
+  TextColumn get pluginManifest => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
 
   @override
@@ -327,13 +328,13 @@ class LocalDatabase extends _$LocalDatabase {
   );
 
   @override
-  int get schemaVersion => 17;
+  int get schemaVersion => 18;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 16 || to > 17) {
+      if (from < 1 || from > 17 || to > 18) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -417,6 +418,12 @@ class LocalDatabase extends _$LocalDatabase {
         await migrator.createTable(storedVersionProgresses);
         await migrator.createTable(storedAnnotationVersionBindings);
         await migrator.createTable(storedPublicationVersionOperations);
+      }
+      if (from < 18 && to >= 18) {
+        await migrator.addColumn(
+          storedLibrarySources,
+          storedLibrarySources.pluginManifest,
+        );
       }
       if (from < 17 && to >= 17) {
         await migrator.createTable(storedKavitaSyncs);

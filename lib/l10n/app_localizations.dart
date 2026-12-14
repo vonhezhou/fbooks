@@ -5574,6 +5574,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Source account request failed.'**
   String get mansouAccountRequestFailed;
+
+  /// No description provided for @pluginSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source plugin'**
+  String get pluginSource;
+
+  /// No description provided for @pluginImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose plugin JSON'**
+  String get pluginImport;
+
+  /// No description provided for @pluginDefinition.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin definition'**
+  String get pluginDefinition;
+
+  /// No description provided for @pluginPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm plugin permissions'**
+  String get pluginPermissions;
+
+  /// No description provided for @pluginPermissionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only install definitions you trust. These servers may receive catalog requests; only the connection server receives its Bearer Token. Scripts and redirects are not supported. Updating requires a newer version of the same plugin.'**
+  String get pluginPermissionHelp;
+
+  /// No description provided for @pluginInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save plugin. Check the definition, permissions, version and credentials.'**
+  String get pluginInvalid;
+
+  /// No description provided for @pluginAuthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Edit the connection credentials and retry.'**
+  String get pluginAuthFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -74,7 +74,7 @@ void main() {
       await tester.runAsync(() => recoverPendingBackups(container));
       await tester.runAsync(
         () => database.customStatement(
-          'INSERT INTO stored_library_sources VALUES (?,?,?,?,?)',
+          'INSERT INTO stored_library_sources (id,kind,name,endpoint,created_at) VALUES (?,?,?,?,?)',
           ['local', 'local', 'Recovered library', null, 7],
         ),
       );
@@ -117,7 +117,7 @@ void main() {
     expect(databaseCreations, 1);
     expect(close.calls, 0);
     await applicationDatabase.customStatement(
-      'INSERT INTO stored_library_sources VALUES (?,?,?,?,?)',
+      'INSERT INTO stored_library_sources (id,kind,name,endpoint,created_at) VALUES (?,?,?,?,?)',
       ['local', 'local', 'Recoverable library', null, 7],
     );
     final source = await applicationDatabase

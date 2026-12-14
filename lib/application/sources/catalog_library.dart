@@ -29,7 +29,11 @@ class CatalogLibrary {
     final active = _saving[book.identity];
     if (active != null) return active;
     final operation =
-        book.source.kind == LibrarySourceKind.kavita && transaction != null
+        [
+              LibrarySourceKind.kavita,
+              LibrarySourceKind.plugin,
+            ].contains(book.source.kind) &&
+            transaction != null
         ? transaction!(() => _add(book))
         : _add(book);
     _saving[book.identity] = operation;
@@ -41,13 +45,18 @@ class CatalogLibrary {
   }
 
   Future<Publication> _add(CatalogBook book) async {
-    if (book.source.kind == LibrarySourceKind.kavita && _sources != null) {
+    if ([
+          LibrarySourceKind.kavita,
+          LibrarySourceKind.plugin,
+        ].contains(book.source.kind) &&
+        _sources != null) {
       final current = (await _sources.listSources())
           .where((source) => source.id == book.source.id)
           .firstOrNull;
       if (current?.kind != book.source.kind ||
-          current?.endpoint != book.source.endpoint) {
-        throw StateError('Kavita source changed before adding original');
+          current?.endpoint != book.source.endpoint ||
+          current?.pluginManifest != book.source.pluginManifest) {
+        throw StateError('Catalog source changed before adding original');
       }
     }
     final existing = await _publications.findByAssetLocation(book.identity);
@@ -75,7 +84,10 @@ class CatalogLibrary {
       return existing;
     }
     for (final acquisition
-        in book.source.kind == LibrarySourceKind.kavita
+        in [
+              LibrarySourceKind.kavita,
+              LibrarySourceKind.plugin,
+            ].contains(book.source.kind)
             ? const <OpdsAcquisition>[]
             : book.acquisitions) {
       final acquired = await _publications.findByAssetLocation(
@@ -139,7 +151,12 @@ class CatalogLibrary {
               },
             ),
           ),
-        for (var index = 0; index < book.acquisitions.length; index++)
+        for (
+          var index = 0;
+          book.source.kind != LibrarySourceKind.plugin &&
+              index < book.acquisitions.length;
+          index++
+        )
           PublicationAsset(
             id: '$id:acquisition:$index',
             publicationId: id,

@@ -127,7 +127,8 @@ class _BrowseSources extends ConsumerWidget {
                     .where(
                       (source) =>
                           source.endpoint != null &&
-                          (source.kind == LibrarySourceKind.opds ||
+                          (source.kind == LibrarySourceKind.plugin ||
+                              source.kind == LibrarySourceKind.opds ||
                               source.kind == LibrarySourceKind.audiobookshelf ||
                               source.kind == LibrarySourceKind.kavita),
                     )

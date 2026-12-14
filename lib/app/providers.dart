@@ -1,3 +1,7 @@
+import 'package:fbooks/application/plugins/plugin_source_manager.dart';
+import 'package:fbooks/data/plugins/http_plugin_catalog.dart';
+import 'package:fbooks/data/plugins/local_plugin_importer.dart';
+import 'package:fbooks/data/plugins/secure_plugin_token_repository.dart';
 import 'package:fbooks/application/mansou/mansou_source_settings.dart';
 import 'package:fbooks/data/mansou/http_mansou_source_settings.dart';
 import 'package:fbooks/application/mansou/mansou_source_account.dart';
@@ -405,9 +409,37 @@ final mansouSourceAdministrationProvider = Provider<MansouSourceAdministration>(
   ),
 );
 
+final pluginTokenRepositoryProvider = Provider<MansouTokenRepository>(
+  (ref) => SecurePluginTokenRepository(),
+);
+final pluginCatalogProvider = Provider<HttpPluginCatalog>(
+  (ref) => HttpPluginCatalog(
+    ref.watch(opdsHttpClientProvider),
+    ref.watch(pluginTokenRepositoryProvider),
+    () => ref.read(librarySourceRepositoryProvider).listSources(),
+  ),
+);
+final pluginSourceManagerProvider = Provider<PluginSourceManager>(
+  (ref) => PluginSourceManager(
+    ref.watch(librarySourceRepositoryProvider),
+    ref.watch(pluginTokenRepositoryProvider),
+    ref.watch(publicationRepositoryProvider),
+    (action) => ref.read(localDatabaseProvider).transaction(action),
+  ),
+);
+final pluginImporterProvider = Provider<LocalPluginImporter>(
+  (ref) => LocalPluginImporter(
+    ref.watch(pluginCatalogProvider),
+    ref.watch(localDatabaseProvider),
+    ref.watch(publicationRepositoryProvider),
+    ref.watch(managedAssetStoreProvider),
+  ),
+);
+
 final sourceCatalogAdaptersProvider =
     Provider<Map<LibrarySourceKind, SourceCatalogAdapter>>(
       (ref) => Map.unmodifiable({
+        LibrarySourceKind.plugin: ref.watch(pluginCatalogProvider),
         LibrarySourceKind.kavita: KavitaSourceCatalog(
           ref.watch(kavitaClientProvider),
         ),
@@ -1664,6 +1696,9 @@ final trackedDownloadsProvider = Provider<TrackedDownloads>(
     mansouImporter: () => ref.read(mansouDownloadImporterProvider),
     audioImporter: () => ref.read(audiobookshelfImporterProvider),
     kavitaImporter: () => ref.read(kavitaImporterProvider),
+    pluginImporter: (book, token, progress) => ref
+        .read(pluginImporterProvider)
+        .acquire(book, token, onProgress: progress),
     urlImporter: () => ref.read(publicationUrlImporterProvider),
   ),
 );

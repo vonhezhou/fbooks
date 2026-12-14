@@ -361,17 +361,26 @@ class LocalLibraryBackup implements LibraryBackup {
           final conflict =
               local != null &&
               (local['kind'] != row['kind'] ||
-                  local['endpoint'] != row['endpoint']);
+                  local['endpoint'] != row['endpoint'] ||
+                  local['pluginManifest'] != row['pluginManifest']);
           final identity = sha256
               .convert(
-                utf8.encode(jsonEncode([id, row['kind'], row['endpoint']])),
+                utf8.encode(
+                  jsonEncode([
+                    id,
+                    row['kind'],
+                    row['endpoint'],
+                    if (row['pluginManifest'] != null) row['pluginManifest'],
+                  ]),
+                ),
               )
               .toString();
           final target = conflict ? 'restored-$identity' : id;
           final matching = existingSources[target];
           if (matching != null &&
               (matching['kind'] != row['kind'] ||
-                  matching['endpoint'] != row['endpoint'])) {
+                  matching['endpoint'] != row['endpoint'] ||
+                  matching['pluginManifest'] != row['pluginManifest'])) {
             throw const FormatException('Backup source identity conflict');
           }
           sources[id] = target;

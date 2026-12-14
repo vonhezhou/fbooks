@@ -78,7 +78,10 @@ class _CatalogBookDetailsPageState
   void initState() {
     super.initState();
     _load();
-    if (widget.book.source.kind != LibrarySourceKind.kavita) {
+    if (![
+      LibrarySourceKind.kavita,
+      LibrarySourceKind.plugin,
+    ].contains(widget.book.source.kind)) {
       unawaited(_restoreTask());
     }
   }
@@ -263,6 +266,20 @@ class _CatalogBookDetailsPageState
   }
 
   Future<void> _download(CatalogBook book) async {
+    if (book.source.kind == LibrarySourceKind.plugin) {
+      final token = _transfer = MansouImportCancellation();
+      final publication = await ref
+          .read(trackedDownloadsProvider)
+          .plugin(
+            book,
+            token,
+            onProgress: (value) {
+              if (mounted) setState(() => _fraction = value);
+            },
+          );
+      _invalidateFile(publication);
+      return;
+    }
     if (book.source.kind == LibrarySourceKind.kavita) {
       await _kavita(book);
       return;

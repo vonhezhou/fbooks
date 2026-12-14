@@ -2935,4 +2935,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mansouAccountRequestFailed => '书源账号请求失败。';
+
+  @override
+  String get pluginSource => '书源插件';
+
+  @override
+  String get pluginImport => '选择插件 JSON 文件';
+
+  @override
+  String get pluginDefinition => '插件定义';
+
+  @override
+  String get pluginPermissions => '确认插件权限';
+
+  @override
+  String get pluginPermissionHelp =>
+      '仅安装可信的插件定义。列出的服务器可接收目录请求，Bearer Token 仅发送给连接服务器。不执行脚本，不跟随重定向；更新须为同一插件的更高版本。';
+
+  @override
+  String get pluginInvalid => '无法保存插件，请检查定义、网络权限、版本和凭据。';
+
+  @override
+  String get pluginAuthFailed => '认证失败，请编辑连接凭据后重试。';
 }

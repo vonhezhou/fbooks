@@ -47,6 +47,17 @@ class $StoredLibrarySourcesTable extends StoredLibrarySources
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _pluginManifestMeta = const VerificationMeta(
+    'pluginManifest',
+  );
+  @override
+  late final GeneratedColumn<String> pluginManifest = GeneratedColumn<String>(
+    'plugin_manifest',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -59,7 +70,14 @@ class $StoredLibrarySourcesTable extends StoredLibrarySources
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [id, kind, name, endpoint, createdAt];
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    name,
+    endpoint,
+    pluginManifest,
+    createdAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -99,6 +117,15 @@ class $StoredLibrarySourcesTable extends StoredLibrarySources
         endpoint.isAcceptableOrUnknown(data['endpoint']!, _endpointMeta),
       );
     }
+    if (data.containsKey('plugin_manifest')) {
+      context.handle(
+        _pluginManifestMeta,
+        pluginManifest.isAcceptableOrUnknown(
+          data['plugin_manifest']!,
+          _pluginManifestMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -132,6 +159,10 @@ class $StoredLibrarySourcesTable extends StoredLibrarySources
         DriftSqlType.string,
         data['${effectivePrefix}endpoint'],
       ),
+      pluginManifest: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plugin_manifest'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -151,12 +182,14 @@ class StoredLibrarySource extends DataClass
   final String kind;
   final String name;
   final String? endpoint;
+  final String? pluginManifest;
   final DateTime createdAt;
   const StoredLibrarySource({
     required this.id,
     required this.kind,
     required this.name,
     this.endpoint,
+    this.pluginManifest,
     required this.createdAt,
   });
   @override
@@ -167,6 +200,9 @@ class StoredLibrarySource extends DataClass
     map['name'] = Variable<String>(name);
     if (!nullToAbsent || endpoint != null) {
       map['endpoint'] = Variable<String>(endpoint);
+    }
+    if (!nullToAbsent || pluginManifest != null) {
+      map['plugin_manifest'] = Variable<String>(pluginManifest);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
     return map;
@@ -180,6 +216,9 @@ class StoredLibrarySource extends DataClass
       endpoint: endpoint == null && nullToAbsent
           ? const Value.absent()
           : Value(endpoint),
+      pluginManifest: pluginManifest == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pluginManifest),
       createdAt: Value(createdAt),
     );
   }
@@ -194,6 +233,7 @@ class StoredLibrarySource extends DataClass
       kind: serializer.fromJson<String>(json['kind']),
       name: serializer.fromJson<String>(json['name']),
       endpoint: serializer.fromJson<String?>(json['endpoint']),
+      pluginManifest: serializer.fromJson<String?>(json['pluginManifest']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
   }
@@ -205,6 +245,7 @@ class StoredLibrarySource extends DataClass
       'kind': serializer.toJson<String>(kind),
       'name': serializer.toJson<String>(name),
       'endpoint': serializer.toJson<String?>(endpoint),
+      'pluginManifest': serializer.toJson<String?>(pluginManifest),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
   }
@@ -214,12 +255,16 @@ class StoredLibrarySource extends DataClass
     String? kind,
     String? name,
     Value<String?> endpoint = const Value.absent(),
+    Value<String?> pluginManifest = const Value.absent(),
     DateTime? createdAt,
   }) => StoredLibrarySource(
     id: id ?? this.id,
     kind: kind ?? this.kind,
     name: name ?? this.name,
     endpoint: endpoint.present ? endpoint.value : this.endpoint,
+    pluginManifest: pluginManifest.present
+        ? pluginManifest.value
+        : this.pluginManifest,
     createdAt: createdAt ?? this.createdAt,
   );
   StoredLibrarySource copyWithCompanion(StoredLibrarySourcesCompanion data) {
@@ -228,6 +273,9 @@ class StoredLibrarySource extends DataClass
       kind: data.kind.present ? data.kind.value : this.kind,
       name: data.name.present ? data.name.value : this.name,
       endpoint: data.endpoint.present ? data.endpoint.value : this.endpoint,
+      pluginManifest: data.pluginManifest.present
+          ? data.pluginManifest.value
+          : this.pluginManifest,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -239,13 +287,15 @@ class StoredLibrarySource extends DataClass
           ..write('kind: $kind, ')
           ..write('name: $name, ')
           ..write('endpoint: $endpoint, ')
+          ..write('pluginManifest: $pluginManifest, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, kind, name, endpoint, createdAt);
+  int get hashCode =>
+      Object.hash(id, kind, name, endpoint, pluginManifest, createdAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -254,6 +304,7 @@ class StoredLibrarySource extends DataClass
           other.kind == this.kind &&
           other.name == this.name &&
           other.endpoint == this.endpoint &&
+          other.pluginManifest == this.pluginManifest &&
           other.createdAt == this.createdAt);
 }
 
@@ -263,6 +314,7 @@ class StoredLibrarySourcesCompanion
   final Value<String> kind;
   final Value<String> name;
   final Value<String?> endpoint;
+  final Value<String?> pluginManifest;
   final Value<DateTime> createdAt;
   final Value<int> rowid;
   const StoredLibrarySourcesCompanion({
@@ -270,6 +322,7 @@ class StoredLibrarySourcesCompanion
     this.kind = const Value.absent(),
     this.name = const Value.absent(),
     this.endpoint = const Value.absent(),
+    this.pluginManifest = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -278,6 +331,7 @@ class StoredLibrarySourcesCompanion
     required String kind,
     required String name,
     this.endpoint = const Value.absent(),
+    this.pluginManifest = const Value.absent(),
     required DateTime createdAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -289,6 +343,7 @@ class StoredLibrarySourcesCompanion
     Expression<String>? kind,
     Expression<String>? name,
     Expression<String>? endpoint,
+    Expression<String>? pluginManifest,
     Expression<DateTime>? createdAt,
     Expression<int>? rowid,
   }) {
@@ -297,6 +352,7 @@ class StoredLibrarySourcesCompanion
       if (kind != null) 'kind': kind,
       if (name != null) 'name': name,
       if (endpoint != null) 'endpoint': endpoint,
+      if (pluginManifest != null) 'plugin_manifest': pluginManifest,
       if (createdAt != null) 'created_at': createdAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -307,6 +363,7 @@ class StoredLibrarySourcesCompanion
     Value<String>? kind,
     Value<String>? name,
     Value<String?>? endpoint,
+    Value<String?>? pluginManifest,
     Value<DateTime>? createdAt,
     Value<int>? rowid,
   }) {
@@ -315,6 +372,7 @@ class StoredLibrarySourcesCompanion
       kind: kind ?? this.kind,
       name: name ?? this.name,
       endpoint: endpoint ?? this.endpoint,
+      pluginManifest: pluginManifest ?? this.pluginManifest,
       createdAt: createdAt ?? this.createdAt,
       rowid: rowid ?? this.rowid,
     );
@@ -335,6 +393,9 @@ class StoredLibrarySourcesCompanion
     if (endpoint.present) {
       map['endpoint'] = Variable<String>(endpoint.value);
     }
+    if (pluginManifest.present) {
+      map['plugin_manifest'] = Variable<String>(pluginManifest.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -351,6 +412,7 @@ class StoredLibrarySourcesCompanion
           ..write('kind: $kind, ')
           ..write('name: $name, ')
           ..write('endpoint: $endpoint, ')
+          ..write('pluginManifest: $pluginManifest, ')
           ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -8516,6 +8578,7 @@ typedef $$StoredLibrarySourcesTableCreateCompanionBuilder =
       required String kind,
       required String name,
       Value<String?> endpoint,
+      Value<String?> pluginManifest,
       required DateTime createdAt,
       Value<int> rowid,
     });
@@ -8525,6 +8588,7 @@ typedef $$StoredLibrarySourcesTableUpdateCompanionBuilder =
       Value<String> kind,
       Value<String> name,
       Value<String?> endpoint,
+      Value<String?> pluginManifest,
       Value<DateTime> createdAt,
       Value<int> rowid,
     });
@@ -8555,6 +8619,11 @@ class $$StoredLibrarySourcesTableFilterComposer
 
   ColumnFilters<String> get endpoint => $composableBuilder(
     column: $table.endpoint,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pluginManifest => $composableBuilder(
+    column: $table.pluginManifest,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8593,6 +8662,11 @@ class $$StoredLibrarySourcesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get pluginManifest => $composableBuilder(
+    column: $table.pluginManifest,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -8619,6 +8693,11 @@ class $$StoredLibrarySourcesTableAnnotationComposer
 
   GeneratedColumn<String> get endpoint =>
       $composableBuilder(column: $table.endpoint, builder: (column) => column);
+
+  GeneratedColumn<String> get pluginManifest => $composableBuilder(
+    column: $table.pluginManifest,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -8671,6 +8750,7 @@ class $$StoredLibrarySourcesTableTableManager
                 Value<String> kind = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String?> endpoint = const Value.absent(),
+                Value<String?> pluginManifest = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => StoredLibrarySourcesCompanion(
@@ -8678,6 +8758,7 @@ class $$StoredLibrarySourcesTableTableManager
                 kind: kind,
                 name: name,
                 endpoint: endpoint,
+                pluginManifest: pluginManifest,
                 createdAt: createdAt,
                 rowid: rowid,
               ),
@@ -8687,6 +8768,7 @@ class $$StoredLibrarySourcesTableTableManager
                 required String kind,
                 required String name,
                 Value<String?> endpoint = const Value.absent(),
+                Value<String?> pluginManifest = const Value.absent(),
                 required DateTime createdAt,
                 Value<int> rowid = const Value.absent(),
               }) => StoredLibrarySourcesCompanion.insert(
@@ -8694,6 +8776,7 @@ class $$StoredLibrarySourcesTableTableManager
                 kind: kind,
                 name: name,
                 endpoint: endpoint,
+                pluginManifest: pluginManifest,
                 createdAt: createdAt,
                 rowid: rowid,
               ),

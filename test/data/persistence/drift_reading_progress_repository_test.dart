@@ -108,7 +108,7 @@ void main() {
     expect(
       (await database.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      17,
+      18,
     );
   });
   test(
@@ -127,6 +127,9 @@ void main() {
             raw.execute(
               'CREATE TABLE stored_publications (id TEXT PRIMARY KEY)',
             );
+            raw.execute(
+              'CREATE TABLE stored_library_sources (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, endpoint TEXT, created_at INTEGER NOT NULL)',
+            );
             raw.execute('PRAGMA user_version = 6');
           },
         ),
@@ -135,7 +138,7 @@ void main() {
       expect(
         (await migrated.customSelect('PRAGMA user_version').getSingle())
             .data['user_version'],
-        17,
+        18,
       );
       final repository = DriftReadingProgressRepository(migrated);
       final progress = (await repository.load('legacy'))!;

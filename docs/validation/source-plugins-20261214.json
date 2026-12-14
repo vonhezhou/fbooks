@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-14",
+  "task": "SRC-03",
+  "status": "first-declarative-phase-completed",
+  "scope": "Installable HTTP/JSON source definitions; no client scripts; independent source connections, permissions and credentials; EPUB/CBZ/PDF/TXT originals",
+  "protocol": "../source-plugins.md",
+  "schema": {
+    "from": 17,
+    "to": 18,
+    "change": "nullable plugin_manifest on stored_library_sources",
+    "explicitMigration": true,
+    "historicalSourceAndBookRecordsPreserved": true
+  },
+  "checks": {
+    "analyze": true,
+    "fullTestsPassed": 5964,
+    "newTests": 23,
+    "relatedTestsPassed": 215,
+    "httpContracts": "isolated real loopback server: browse/search/details/download each success and error; no third-party credentials",
+    "businessCoverage": [
+      "strict schema and mapping validation",
+      "query encoding and single-pass template substitution",
+      "exact-origin permissions and redirect rejection",
+      "Bearer only to connection origin; no CDN credential forwarding",
+      "missing/changed/removed source and late cancellation rejection",
+      "bounded JSON and file responses; chunked cancellation and incomplete file rejection",
+      "independent connections and safe version updates",
+      "credential compensation and source removal protection",
+      "file staging rollback and late source-change rejection",
+      "duplicate import preserves local publication",
+      "backup restore conflicts preserve current definition and credentials",
+      "nullable-column migration and corrected historical fixtures",
+      "permission cancellation has no stored connection",
+      "390/800/1280 component authentication recovery, pagination and search"
+    ]
+  },
+  "native": {
+    "artifact": "independent bundle wrapping formal FbooksApp; final product Dart files hash-identical to full-test snapshot; desktop host reuses formal keychain bridge",
+    "phone": {
+      "device": "iPhone 17 simulator",
+      "runtime": "iOS26.5",
+      "formalSettingsAndBrowseNavigation": true,
+      "nativePermissionCancelAndConfirm": true,
+      "nativePluginInstallAndFileDownload": true,
+      "runtimeDownloadUrlAbsentFromStoredAssets": true,
+      "nativeTextReader": true,
+      "newProcessOffline": {
+        "serverPortClosed": true,
+        "newProcess": true,
+        "nativeBodyPresent": true,
+        "canonicalLocatorExact": true,
+        "originalSha256Exact": true,
+        "noServerRequestsAfterShutdown": true,
+        "frameworkErrors": []
+      },
+      "savedCanonicalLocator": {
+        "chapter": "text:body",
+        "revision": "2950-e68cd1af-bb9489d5",
+        "start": 490,
+        "end": 490
+      },
+      "ownedBookFileSourceAndCredentialRemovedThroughUI": true
+    },
+    "tablet": {
+      "device": "dedicated iPad Pro11 M4 simulator",
+      "runtime": "iOS26.5",
+      "viewportPortrait": [
+        834,
+        1210
+      ],
+      "viewportLandscape": [
+        1210,
+        834
+      ],
+      "nativePluginInstall": true,
+      "portraitLandscapeCatalog": true,
+      "nativeEmptySearchAndClearRecovery": true,
+      "nativeFileDownload": true,
+      "frameworkErrors": 0
+    },
+    "desktop": {
+      "platform": "macOS",
+      "viewportWide": [
+        1280,
+        900
+      ],
+      "viewportNarrow": [
+        600,
+        900
+      ],
+      "nativePermissionConfirmAndInstall": true,
+      "wideNarrowSourceAndCatalog": true,
+      "nativeDetailsAndDownload": true,
+      "formalKeychainWriteAndExactOwnedItemDelete": true,
+      "frameworkErrors": 0
+    },
+    "sharedServerModified": false,
+    "androidNative": "not-run-this-stage"
+  },
+  "nativeFrames": [
+    {
+      "file": "mac-exclusive/wide-permissions.jpg",
+      "bytes": 76345,
+      "sha256": "020526310bd47811d5e181c99b85e76195c5a8e256f36109f59d0b6ce73efd6c"
+    },
+    {
+      "file": "mac-exclusive/wide-editor-filled.jpg",
+      "bytes": 95757,
+      "sha256": "5f3ce317b3213d8287babc0922d64c29c3e9602363accb39c54047c61cca540f"
+    },
+    {
+      "file": "mac-confirmed/narrow-installed.jpg",
+      "bytes": 21571,
+      "sha256": "b5aaf8461a1afb585e38298c1ae7c795947991472456bb746dc1458e75e6464d"
+    },
+    {
+      "file": "mac-confirmed/wide-installed.jpg",
+      "bytes": 34431,
+      "sha256": "32081fae9c624c3ef06b6680b07a41dc2a1496e96b3a62d7e3099c2a466e079f"
+    },
+    {
+      "file": "mac-browse-wide/wide-details.jpg",
+      "bytes": 37989,
+      "sha256": "569a83847bda889cc9c7010c27ebe2abb295ec4861cf71c41339eabf1688bdd2"
+    },
+    {
+      "file": "mac-browse-wide/wide-catalog.jpg",
+      "bytes": 41071,
+      "sha256": "ce869eae01dcf0a95dadac0799cc9f086f9fcf6d108eebca9c131584bfd8bd03"
+    },
+    {
+      "file": "mac-browse-wide/narrow-catalog.jpg",
+      "bytes": 24165,
+      "sha256": "9e716cef86a7c78ad0c40123d93cee0ceb6c2881f8f82ed283416d68df242a57"
+    },
+    {
+      "file": "mac-browse-wide/wide-downloaded.jpg",
+      "bytes": 36172,
+      "sha256": "9d14642364a086addaa2a7c1469ae9769e56f3dbe46f8af99f9acd9bac7a6e33"
+    },
+    {
+      "file": "phone-native-input/permissions.jpg",
+      "bytes": 52354,
+      "sha256": "2ed3289d861eb963635efca015a7ff4f6b74cef6885d858d66cd45f1dd9945a7"
+    },
+    {
+      "file": "phone-installed/installed.png",
+      "bytes": 17552,
+      "sha256": "178ef158bd561a785aded175317d6a9b866f16744094b51acf943baa48776047"
+    },
+    {
+      "file": "phone-browse/catalog.jpg",
+      "bytes": 20887,
+      "sha256": "74bfa4d7ade0f857048964a32bbab67ca683346c9a53c07396494d01eaac6df4"
+    },
+    {
+      "file": "phone-browse/details-before.jpg",
+      "bytes": 25000,
+      "sha256": "f1df0fcbb58741cb09b9c3395301973b21403b87b884dba2ece7344cfd2192dd"
+    },
+    {
+      "file": "phone-downloaded/downloaded.jpg",
+      "bytes": 22788,
+      "sha256": "04ca65e21cf1f5183c3f4a7bc2b7884ba145bdd8e1344468e4abbef266331119"
+    },
+    {
+      "file": "tablet-install/portrait-installed.png",
+      "bytes": 21051,
+      "sha256": "2feb64b2695172a0ade41d00c835600f1361038dbb811b524fc9f9702fc7cfac"
+    },
+    {
+      "file": "tablet-install/portrait-permissions.jpg",
+      "bytes": 73559,
+      "sha256": "16de8104e3050f65417d8ee1a10eb2d2a82eb11d6c50f9be55acb27fe20705e2"
+    },
+    {
+      "file": "tablet-browse-resumed/landscape-catalog.jpg",
+      "bytes": 36397,
+      "sha256": "4eb7a95e0fa76339a2e0d1ef3a966435784668fbe884a03e134f8d7592ca2958"
+    },
+    {
+      "file": "tablet-browse-resumed/portrait-catalog.png",
+      "bytes": 29651,
+      "sha256": "fba4f137bbcbd80f39730f86d8173d4b43f52d4ff6fc9a6ee52e2306513c883c"
+    },
+    {
+      "file": "tablet-search-download/landscape-search-recovered.jpg",
+      "bytes": 36397,
+      "sha256": "4eb7a95e0fa76339a2e0d1ef3a966435784668fbe884a03e134f8d7592ca2958"
+    },
+    {
+      "file": "tablet-search-download/landscape-downloaded.jpg",
+      "bytes": 32430,
+      "sha256": "0b45839f2aa571cc6794dae09cac46ab7a634a9b136b2a2caa2cce8e3710a7fa"
+    },
+    {
+      "file": "tablet-search-download/landscape-empty-search.png",
+      "bytes": 34010,
+      "sha256": "a8e406843b43734eb9686ba1a10f036808ef81bd9249b2dbc0bd9b8d7644d728"
+    },
+    {
+      "file": "phone-cold-offline/offline-restored.jpg",
+      "bytes": 97253,
+      "sha256": "073a52f38a5d42537780e102d69aedf8e4f0dc3f1701c95a5465d86d50069048"
+    }
+  ],
+  "imageHandling": {
+    "source": "actual native app drawing frames, not OS window screenshots",
+    "selection": "PNG vs JPEG85 measured before model inspection; selected smaller usable copy",
+    "dimensions": "phone402x874, tablet834x1210/1210x834, desktop600x900/1280x900",
+    "originalsRetainedLocally": true
+  },
+  "failuresAndResolution": [
+    {
+      "classification": "introduced-integration",
+      "case": "initial full suite app shell and Kavita widget tests",
+      "cause": "eager plugin adapter registration instantiated default database and triggered unavailable platform I/O in unrelated widget tests",
+      "resolution": "source repository loaded only on plugin request; direct regression then fresh full5964 and analyze passed; initial full run retained as failed and superseded"
+    },
+    {
+      "classification": "migration-fixture",
+      "case": "historical database and backup tests",
+      "cause": "current database downgraded without removing newly introduced column; sparse historical fixtures omitted original source table; raw INSERT omitted column list",
+      "resolution": "represent actual historical schema, keep old records and explicit migration, update only current version assertions; no production duplicate-column fallback"
+    },
+    {
+      "classification": "introduced-ui",
+      "case": "permission confirmation component tests",
+      "cause": "busy progress animation continued while waiting for user decision",
+      "resolution": "progress shown only for real save; permission cancel/confirm tests passed in three sizes"
+    },
+    {
+      "classification": "test-storage",
+      "case": "failed plugin download cleanup test",
+      "cause": "test sink addStream error followed by close masked original HTTP failure",
+      "resolution": "test fake uses real chunk writes and preserves original failure; cleanup and retry passed"
+    },
+    {
+      "classification": "native-input",
+      "cause": "clipped fields behind keyboard had zero native bounds; old coordinate target appended synthetic Token to endpoint; later draft append duplicated JSON",
+      "resolution": "no save sent for invalid drafts; scroll actual form until nonzero visible native rectangle, clear and compare values; final installation/cancellation/persistence validated"
+    },
+    {
+      "classification": "desktop-environment-and-instrumentation",
+      "cause": "window bottom outside1920x1080 screen; foreground changed to Codex/Edge; copied helper retained old path; compact sidebar hides text",
+      "resolution": "retained guard failures, fixed exact owned path, moved owned window into visible area, user granted brief desktop exclusivity; resumed from actual state and completed native install/download without replay"
+    },
+    {
+      "classification": "native-observer",
+      "cause": "body guard read only Text widgets and missed RichText body; toolbar auto-hidden after idle",
+      "resolution": "actual system semantics plus native drawing frame prove body; read current toolbar state before displaying and closing; no repeated page turn"
+    },
+    {
+      "classification": "native-driver",
+      "cause": "initial session capabilities were not pinned in WDA expected shape; backgrounded phone unavailable; tablet HTTP port collided with existing MJPEG port",
+      "resolution": "explicit bundle capability and active-app identity guard before input; separate18126/18127 ports for tablet; strict pinned-session close and cold recovery passed"
+    },
+    {
+      "classification": "test-startup-and-cleanup",
+      "cause": "first observer read before listener ready; sidebar query during route transition; cleanup assumed SQLite lived under Application Support",
+      "resolution": "read actual ready state/unique native bounds; inspect actual Documents database and validate sole synthetic source/book before deleting exact files; completed actions not replayed"
+    },
+    {
+      "classification": "environment",
+      "cause": "initial SDK telemetry write and local socket bind blocked by sandbox; Context7 supplemental lookups failed",
+      "resolution": "authorized local tool permissions, pinned offline dependencies and existing repository API contracts; no package upgrades or shared SDK edits"
+    }
+  ],
+  "cleanup": {
+    "ownedPhoneAppUninstalled": true,
+    "ownedPhoneBookAndCredentialRemovedThroughUI": true,
+    "ownedTabletDeleted": true,
+    "ownedMacDatabaseRemoved": true,
+    "ownedMacOriginalRemoved": true,
+    "ownedMacCredentialDeleted": true,
+    "phoneObserverClosed": true,
+    "desktopObserverClosed": true,
+    "phoneWdaClosed": true,
+    "tabletWdaClosed": true,
+    "fixtureClosed": true
+  },
+  "limits": [
+    "Protocol v1 uses static relative routes and encoded query placeholders; no client script/HTML scraping runtime, path interpolation, custom headers, online pages or chapter-body adapters.",
+    "Representative native file used TXT; EPUB/CBZ/PDF reuse existing original validators/readers and full regressions, not a native per-format matrix.",
+    "Native installer exercised pasted definition; OS file picker branch not exercised natively.",
+    "No third-party live account/server or Android native run in this stage.",
+    "Missing originals with version history are not silently fetched as replacements; existing explicit local/version recovery is required.",
+    "No plugin signing, automatic marketplace/subscription update or dependency/runtime installation in v1.",
+    "UI frames are native app drawing captures; no OS screenshot claim."
+  ],
+  "documentationAndSkillsReview": {
+    "relatedDocsUpdated": true,
+    "lessonsUpdated": true,
+    "newSkillRequired": false,
+    "reason": "Existing architecture and validation workflows suffice; optional DI, visible native fields and independent driver identity/ports refined in lessons."
+  }
+}

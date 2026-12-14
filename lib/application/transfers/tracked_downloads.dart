@@ -23,7 +23,14 @@ class TrackedDownloads {
     required this.audioImporter,
     required this.urlImporter,
     this.kavitaImporter,
+    this.pluginImporter,
   });
+  final Future<Publication> Function(
+    CatalogBook,
+    MansouImportCancellation,
+    void Function(double)?,
+  )?
+  pluginImporter;
   final KavitaImporter Function()? kavitaImporter;
   final TransferTasks tasks;
   final OpdsAcquisitionImporter Function() opdsImporter;
@@ -179,6 +186,33 @@ class TrackedDownloads {
             onProgress?.call(fraction);
           },
         );
+      },
+    );
+  }
+
+  Future<Publication> plugin(
+    CatalogBook book,
+    MansouImportCancellation cancellation, {
+    void Function(double)? onProgress,
+  }) {
+    var token = cancellation;
+    return _run(
+      key: 'plugin:${book.identity}',
+      title: book.title,
+      cancel: () => token.isCancelled = true,
+      cancelled: () => token.isCancelled,
+      operation: (id, retrying) {
+        if (retrying) token = MansouImportCancellation();
+        return pluginImporter!(book, token, (fraction) {
+          tasks.update(
+            id,
+            fraction == 1
+                ? TransferStage.importing
+                : TransferStage.transferring,
+            fraction: fraction,
+          );
+          onProgress?.call(fraction);
+        });
       },
     );
   }

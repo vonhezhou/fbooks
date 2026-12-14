@@ -3114,4 +3114,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mansouAccountRequestFailed => 'Source account request failed.';
+
+  @override
+  String get pluginSource => 'Source plugin';
+
+  @override
+  String get pluginImport => 'Choose plugin JSON';
+
+  @override
+  String get pluginDefinition => 'Plugin definition';
+
+  @override
+  String get pluginPermissions => 'Confirm plugin permissions';
+
+  @override
+  String get pluginPermissionHelp =>
+      'Only install definitions you trust. These servers may receive catalog requests; only the connection server receives its Bearer Token. Scripts and redirects are not supported. Updating requires a newer version of the same plugin.';
+
+  @override
+  String get pluginInvalid =>
+      'Unable to save plugin. Check the definition, permissions, version and credentials.';
+
+  @override
+  String get pluginAuthFailed =>
+      'Authentication failed. Edit the connection credentials and retry.';
 }

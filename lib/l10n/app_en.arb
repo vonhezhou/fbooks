@@ -1293,5 +1293,12 @@
   "mansouNoSettings": "This source has no configurable settings.",
   "mansouSettingsInvalid": "Source settings validation failed. Check your inputs.",
   "mansouSettingExpired": "This confirmation has expired. Run the source action again.",
-  "mansouAccountRequestFailed": "Source account request failed."
+  "mansouAccountRequestFailed": "Source account request failed.",
+  "pluginSource": "Source plugin",
+  "pluginImport": "Choose plugin JSON",
+  "pluginDefinition": "Plugin definition",
+  "pluginPermissions": "Confirm plugin permissions",
+  "pluginPermissionHelp": "Only install definitions you trust. These servers may receive catalog requests; only the connection server receives its Bearer Token. Scripts and redirects are not supported. Updating requires a newer version of the same plugin.",
+  "pluginInvalid": "Unable to save plugin. Check the definition, permissions, version and credentials.",
+  "pluginAuthFailed": "Authentication failed. Edit the connection credentials and retry."
 }

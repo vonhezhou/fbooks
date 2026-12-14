@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 Future<void> seed(LocalDatabase db) async {
   await db.customStatement(
-    "INSERT INTO stored_library_sources VALUES ('local','local','Local',NULL,0)",
+    "INSERT INTO stored_library_sources (id,kind,name,endpoint,created_at) VALUES ('local','local','Local',NULL,0)",
   );
   await db.customStatement(
     "INSERT INTO stored_publications (id,source_id,title,format,created_at,updated_at) VALUES ('book','local','Book','text',0,0)",
@@ -132,6 +132,9 @@ void main() {
       'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',
     );
     await dropPublicationVersionTables(old);
+    await old.customStatement(
+      'ALTER TABLE stored_library_sources DROP COLUMN plugin_manifest',
+    );
     await old.customStatement('PRAGMA user_version=10');
     await old.close();
     final migrated = LocalDatabase.forTesting(NativeDatabase(file));
@@ -148,7 +151,7 @@ void main() {
     expect(
       (await migrated.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      17,
+      18,
     );
   });
 }

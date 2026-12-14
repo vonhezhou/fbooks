@@ -214,6 +214,9 @@ void main() {
       'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
     );
     await dropPublicationVersionTables(old);
+    await old.customStatement(
+      'ALTER TABLE stored_library_sources DROP COLUMN plugin_manifest',
+    );
     await old.customStatement('PRAGMA user_version=13');
     await old.customStatement(
       'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',

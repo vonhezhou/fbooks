@@ -60,7 +60,7 @@ class FailingPreferences implements SharedPreferences {
 
 Future<void> seed(LocalDatabase db, File book, {String id = 'book'}) async {
   await db.customStatement(
-    "INSERT OR IGNORE INTO stored_library_sources VALUES ('local','local','Local',NULL,0)",
+    "INSERT OR IGNORE INTO stored_library_sources (id,kind,name,endpoint,created_at) VALUES ('local','local','Local',NULL,0)",
   );
   await db.customStatement(
     'INSERT INTO stored_publications (id,source_id,title,format,created_at,updated_at) VALUES (?, ?, ?, ?, 0, 0)',
@@ -998,6 +998,9 @@ void main() {
         'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
       );
       await dropPublicationVersionTables(old);
+      await old.customStatement(
+        'ALTER TABLE stored_library_sources DROP COLUMN plugin_manifest',
+      );
       await old.customStatement('PRAGMA user_version = 9');
       await old.customStatement(
         'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',
@@ -1020,7 +1023,7 @@ void main() {
         expect(
           (await migrated.customSelect('PRAGMA user_version').getSingle())
               .data['user_version'],
-          17,
+          18,
         );
       } finally {
         await migrated.close();

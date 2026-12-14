@@ -2,7 +2,7 @@
 ///
 /// A [LibrarySource] describes where the publication was discovered. It does
 /// not describe how it is stored locally; that is an infrastructure concern.
-enum LibrarySourceKind { local, opds, mansou, audiobookshelf, kavita }
+enum LibrarySourceKind { local, opds, mansou, audiobookshelf, kavita, plugin }
 
 class LibrarySource {
   const LibrarySource({
@@ -10,10 +10,14 @@ class LibrarySource {
     required this.kind,
     required this.name,
     this.endpoint,
+    this.pluginManifest,
   });
 
   final String id;
   final LibrarySourceKind kind;
   final String name;
   final Uri? endpoint;
+
+  /// 已安装的声明式插件定义；凭据单独保存在安全存储。
+  final String? pluginManifest;
 }

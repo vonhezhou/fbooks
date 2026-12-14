@@ -51,7 +51,7 @@ const oldId = 'opds:$oldRoot';
 
 Future<void> seed(LocalDatabase db, String file) async {
   await db.customStatement(
-    'INSERT INTO stored_library_sources VALUES (?,?,?,?,?)',
+    'INSERT INTO stored_library_sources (id,kind,name,endpoint,created_at) VALUES (?,?,?,?,?)',
     [oldId, 'opds', 'My books', currentRoot, 7],
   );
   await db.customStatement(
@@ -490,7 +490,7 @@ void main() {
       final release = Completer<void>();
       final restore = db.restoreWithPreparedSources(() async {
         await db.customStatement(
-          'INSERT INTO stored_library_sources VALUES (?,?,?,?,?)',
+          'INSERT INTO stored_library_sources (id,kind,name,endpoint,created_at) VALUES (?,?,?,?,?)',
           [oldId, 'opds', 'Imported', currentRoot, 77],
         );
         inserted.complete();
@@ -534,7 +534,7 @@ void main() {
       await expectLater(
         db.restoreWithPreparedSources(() async {
           await db.customStatement(
-            'INSERT INTO stored_library_sources VALUES (?,?,?,?,?)',
+            'INSERT INTO stored_library_sources (id,kind,name,endpoint,created_at) VALUES (?,?,?,?,?)',
             [oldId, 'opds', 'Imported', currentRoot, 77],
           );
           throw StateError('restore failed after committing metadata');

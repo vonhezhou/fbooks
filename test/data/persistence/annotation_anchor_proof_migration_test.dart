@@ -45,6 +45,9 @@ void main() {
                 .getSingle())
             .data;
     await dropPublicationVersionTables(db);
+    await db.customStatement(
+      'ALTER TABLE stored_library_sources DROP COLUMN plugin_manifest',
+    );
     await db.customStatement('PRAGMA user_version = 14');
     await db.close();
     db = LocalDatabase.forTesting(NativeDatabase(file));
@@ -58,7 +61,7 @@ void main() {
     expect(
       (await db.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      17,
+      18,
     );
     const raw = ' {"version":99,"opaque":"原始证据"} ';
     await db.customStatement(

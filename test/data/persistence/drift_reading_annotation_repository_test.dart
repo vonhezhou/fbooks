@@ -80,6 +80,9 @@ void main() {
       'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
     );
     await dropPublicationVersionTables(old);
+    await old.customStatement(
+      'ALTER TABLE stored_library_sources DROP COLUMN plugin_manifest',
+    );
     await old.customStatement('PRAGMA user_version = 8');
     await old.close();
     final database = LocalDatabase.forTesting(NativeDatabase(file));
@@ -97,7 +100,7 @@ void main() {
     expect(
       (await database.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      17,
+      18,
     );
     await database.close();
     final reopened = LocalDatabase.forTesting(NativeDatabase(file));

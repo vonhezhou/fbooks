@@ -339,6 +339,9 @@ void main() {
       NativeDatabase.memory(
         setup: (rawDatabase) {
           rawDatabase
+            ..execute(
+              'CREATE TABLE stored_library_sources (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, endpoint TEXT, created_at INTEGER NOT NULL)',
+            )
             ..execute('''
               CREATE TABLE stored_publications (
                 id TEXT NOT NULL PRIMARY KEY,

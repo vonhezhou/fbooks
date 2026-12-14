@@ -1,6 +1,6 @@
 # Fbooks roadmap
 
-更新：2026-12-13。本文维护阶段方向和跨阶段依赖；具体任务、验收细节及执行状态
+更新：2026-12-14。本文维护阶段方向和跨阶段依赖；具体任务、验收细节及执行状态
 统一维护在[阅读器剩余清单](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
@@ -46,6 +46,13 @@ iPhone 12 与平板模拟器已完成[关键原生流程](validation/kavita-mobi
 见[本轮验收](validation/mansou-source-accounts-20261213.json)。iPhone／iPad 模拟器关键流程通过；
 2026-12-14 已补[桌面原生代表验收](validation/mansou-source-accounts-desktop-20261214.json)，
 账号、设置、Cookie 宽窄布局及实际状态回读通过，SRC-02 完成；系统截图及额外标签采样限制保留。
+
+### 声明式外部书源插件
+
+已确认首期采用[HTTP/JSON 插件](source-plugins.md)，复杂脚本继续交给 Mansou。
+安装、网络权限确认、独立凭据、目录／搜索、详情和 EPUB／CBZ／PDF／TXT 下载已实现，
+schema 18 显式迁移、备份隔离及完整 5964 项测试通过；[手机／平板模拟器及桌面代表原生验收](validation/source-plugins-20261214.json)完成，
+包含关闭服务后的新进程本地精确续读，SRC-03 首期收尾。脚本、原件历史修复与未覆盖范围见协议和验收记录。
 
 ### 格式扩展
 

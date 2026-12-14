@@ -95,7 +95,17 @@ class DriftPublicationRepository implements PublicationRepository {
       )..where((row) => row.id.equals(publication.id))).getSingleOrNull();
       final now = DateTime.now();
       final sourceMetadata = publication.withoutMetadataOverrides();
-      await DriftLibrarySourceRepository(_database).save(publication.source);
+      if (publication.source.kind == LibrarySourceKind.plugin) {
+        final configured =
+            await (_database.select(_database.storedLibrarySources)
+                  ..where((row) => row.id.equals(publication.source.id)))
+                .getSingleOrNull();
+        if (configured?.kind != LibrarySourceKind.plugin.name) {
+          throw StateError('Plugin source removed');
+        }
+      } else {
+        await DriftLibrarySourceRepository(_database).save(publication.source);
+      }
 
       await _database
           .into(_database.storedPublications)
@@ -312,6 +322,7 @@ class DriftPublicationRepository implements PublicationRepository {
         id: source.id,
         kind: LibrarySourceKind.values.byName(source.kind),
         name: source.name,
+        pluginManifest: source.pluginManifest,
         endpoint: source.endpoint == null ? null : Uri.parse(source.endpoint!),
       ),
       title: publication.title,

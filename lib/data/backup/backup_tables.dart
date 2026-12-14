@@ -1,3 +1,5 @@
+import 'package:fbooks/application/plugins/source_plugin.dart';
+
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
@@ -136,6 +138,11 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
       input[name] = <dynamic>[];
     }
   }
+  if (manifest['schema'] < 18) {
+    for (final row in input['stored_library_sources'] as List) {
+      row.putIfAbsent('pluginManifest', () => null);
+    }
+  }
   if (input.length != definitions.length ||
       definitions.any((table) => !input.containsKey(table.name))) {
     throw const FormatException('Invalid backup tables');
@@ -155,7 +162,16 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
     }
   }
   for (final row in normalized['stored_library_sources']!) {
-    LibrarySourceKind.values.byName(row['kind'] as String);
+    final kind = LibrarySourceKind.values.byName(row['kind'] as String);
+    if (kind == LibrarySourceKind.plugin) {
+      final plugin = SourcePlugin.parse(row['pluginManifest'] as String);
+      if (plugin.endpoint(row['endpoint'] as String).toString() !=
+          row['endpoint']) {
+        throw const FormatException('Invalid plugin backup endpoint');
+      }
+    } else if (row['pluginManifest'] != null) {
+      throw const FormatException('Unexpected plugin definition');
+    }
   }
   for (final row in normalized['stored_publications']!) {
     PublicationFormat.values.byName(row['format'] as String);

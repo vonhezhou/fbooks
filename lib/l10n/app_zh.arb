@@ -1264,5 +1264,12 @@
   "mansouNoSettings": "此书源没有可配置项。",
   "mansouSettingsInvalid": "设置未通过书源校验，请检查输入。",
   "mansouSettingExpired": "确认操作已过期，请重新执行源操作。",
-  "mansouAccountRequestFailed": "书源账号请求失败。"
+  "mansouAccountRequestFailed": "书源账号请求失败。",
+  "pluginSource": "书源插件",
+  "pluginImport": "选择插件 JSON 文件",
+  "pluginDefinition": "插件定义",
+  "pluginPermissions": "确认插件权限",
+  "pluginPermissionHelp": "仅安装可信的插件定义。列出的服务器可接收目录请求，Bearer Token 仅发送给连接服务器。不执行脚本，不跟随重定向；更新须为同一插件的更高版本。",
+  "pluginInvalid": "无法保存插件，请检查定义、网络权限、版本和凭据。",
+  "pluginAuthFailed": "认证失败，请编辑连接凭据后重试。"
 }

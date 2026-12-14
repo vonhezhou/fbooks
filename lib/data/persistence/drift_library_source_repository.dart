@@ -28,6 +28,7 @@ class DriftLibrarySourceRepository implements LibrarySourceRepository {
       kind: source.kind.name,
       name: source.name,
       endpoint: Value(source.endpoint?.toString()),
+      pluginManifest: Value(source.pluginManifest),
       createdAt: DateTime.now(),
     );
     await _database
@@ -46,6 +47,7 @@ class DriftLibrarySourceRepository implements LibrarySourceRepository {
       id: source.id,
       kind: LibrarySourceKind.values.byName(source.kind),
       name: source.name,
+      pluginManifest: source.pluginManifest,
       endpoint: source.endpoint == null ? null : Uri.parse(source.endpoint!),
     );
   }
