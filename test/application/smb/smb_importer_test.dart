@@ -207,20 +207,22 @@ void main() {
       token = MansouImportCancellation();
       const identity = FileSharedPublicationIdentity();
       importer = RemoteFileImporter(
-        validate: validateDownloadedOriginal,
-        sources: sources,
-        books: books,
-        importer: LocalPublicationImporter(books, store),
-        repairer: LocalPublicationRepairer(
-          books,
-          store,
-          sharedIdentity: identity,
-          comicArchiveFileNameEncodingRepository:
-              SharedPreferencesComicArchiveFileNameEncodingRepository(),
+        sources,
+        ManagedFileImport(
+          validate: validateDownloadedOriginal,
+          books: books,
+          importer: LocalPublicationImporter(books, store),
+          repairer: LocalPublicationRepairer(
+            books,
+            store,
+            sharedIdentity: identity,
+            comicArchiveFileNameEncodingRepository:
+                SharedPreferencesComicArchiveFileNameEncodingRepository(),
+          ),
+          identity: identity,
+          coordinator: PublicationImportCoordinator(),
+          freeBytes: (_) async => 100,
         ),
-        identity: identity,
-        coordinator: PublicationImportCoordinator(),
-        freeBytes: (_) async => 100,
       );
     });
     Future<Publication> get([RemoteFileEntry? e]) => importer.acquire(

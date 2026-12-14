@@ -2783,6 +2783,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get absEbookDownload => 'Download companion ebook';
+
+  @override
+  String get absEbookOpen => 'Open companion ebook';
+
+  @override
+  String get absEbookAudio => 'Open audiobook';
+
+  @override
+  String get absEbookRepair => 'Local file missing. Download ebook again';
+
+  @override
+  String get absEbookAbsent => 'This item has no companion ebook.';
+
+  @override
+  String get absEbookUnsupported =>
+      'Check the ebook format and file integrity.';
+
+  @override
+  String get absEbookDenied => 'Check your account and download permission.';
+
+  @override
+  String get absEbookFailed =>
+      'Download failed. Check the connection and source, then retry.';
+
+  @override
   String get absSyncTitle => 'Sync playback progress';
 
   @override

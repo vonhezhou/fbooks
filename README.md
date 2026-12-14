@@ -75,7 +75,9 @@ This repository is a clean implementation with a working first reading slice:
   Open a downloaded book’s details and select **Sync playback progress** to compare
   positions and explicitly upload or adopt one. End playback first. Confirmation streams
   all tracks again to check SHA-256 without keeping a second copy. There is no automatic
-  reporting or background retry;
+  reporting or background retry. Select **Download companion ebook** in the audiobook
+  details to import the primary ebook for the same item. Once paired, open either
+  edition from the other’s details. Reading and playback resume independently;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;
 - rate books and edit their metadata with per-field source overrides, keeping user

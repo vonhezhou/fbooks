@@ -5005,6 +5005,54 @@ abstract class AppLocalizations {
   /// **'Online pages: {count} · Server position: {page}'**
   String kavitaPageStream(int count, String page);
 
+  /// No description provided for @absEbookDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download companion ebook'**
+  String get absEbookDownload;
+
+  /// No description provided for @absEbookOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open companion ebook'**
+  String get absEbookOpen;
+
+  /// No description provided for @absEbookAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Open audiobook'**
+  String get absEbookAudio;
+
+  /// No description provided for @absEbookRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Local file missing. Download ebook again'**
+  String get absEbookRepair;
+
+  /// No description provided for @absEbookAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'This item has no companion ebook.'**
+  String get absEbookAbsent;
+
+  /// No description provided for @absEbookUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the ebook format and file integrity.'**
+  String get absEbookUnsupported;
+
+  /// No description provided for @absEbookDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your account and download permission.'**
+  String get absEbookDenied;
+
+  /// No description provided for @absEbookFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Check the connection and source, then retry.'**
+  String get absEbookFailed;
+
   /// No description provided for @absSyncTitle.
   ///
   /// In en, this message translates to:

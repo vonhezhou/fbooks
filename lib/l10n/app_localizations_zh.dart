@@ -2634,6 +2634,30 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get absEbookDownload => '下载配套电子书';
+
+  @override
+  String get absEbookOpen => '打开配套电子书';
+
+  @override
+  String get absEbookAudio => '打开有声书';
+
+  @override
+  String get absEbookRepair => '本地文件缺失，重新下载配套电子书';
+
+  @override
+  String get absEbookAbsent => '此条目没有配套电子书。';
+
+  @override
+  String get absEbookUnsupported => '无法导入此电子书，请检查文件格式和完整性。';
+
+  @override
+  String get absEbookDenied => '请检查账号及下载权限。';
+
+  @override
+  String get absEbookFailed => '下载失败，请检查连接和来源后重试。';
+
+  @override
   String get absSyncTitle => '同步播放进度';
 
   @override

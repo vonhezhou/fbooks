@@ -6,6 +6,11 @@ import 'dart:io';
 /// 可控本地契约服务，使用官方 libraries/items/file 路径和响应字段。
 class AudiobookshelfTestServer {
   late HttpServer server;
+  Uint8List? ebook;
+  String ebookName = 'Pair.epub';
+  int ebookRevision = 1;
+  int ebookStatus = 200;
+  int? ebookSize;
   int? failDownload;
   int? truncateDownload;
   Map<String, dynamic>? progress;
@@ -49,6 +54,16 @@ class AudiobookshelfTestServer {
             {'id': 'series-1', 'name': seriesName, 'sequence': seriesNumber},
           ],
       },
+      if (ebook != null)
+        'ebookFile': {
+          'ino': '123',
+          'ebookFormat': ebookName.split('.').last,
+          'updatedAt': ebookRevision,
+          'metadata': {
+            'filename': ebookName,
+            'size': ebookSize ?? ebook!.length,
+          },
+        },
       'tags': ['Sample'],
       if (coverBytes != null || failCover) 'coverPath': '/server/cover.png',
       'tracks': [
@@ -131,6 +146,11 @@ class AudiobookshelfTestServer {
           request.response.headers.contentType = ContentType('image', 'png');
           request.response.add(coverBytes!);
         }
+      } else if (request.uri.path.endsWith('/items/item-1/file/123/download')) {
+        if (downloadStarted?.isCompleted == false) downloadStarted!.complete();
+        await waitDownload?.future;
+        request.response.statusCode = ebookStatus;
+        request.response.add(ebook!);
       } else if (request.uri.path.endsWith('/download')) {
         final index = request.uri.path.contains('file-1') ? 1 : 2;
         if (downloadStarted?.isCompleted == false) downloadStarted!.complete();

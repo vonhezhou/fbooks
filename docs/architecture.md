@@ -1807,7 +1807,7 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
 - 重下载保留每轨时钟与速率。远端内容或已下载轨道列表变化时保留现有文件并提示失败。
   提交前重新核对书籍、主资产与音轨修订，下载期间的删除、修复和轨道修改使旧请求
   失效。主文件与音轨沿用 schema 13 引入的资产契约；当前 schema 14 的 ZIP 仍复用既有来源与托管文件约定。
-- 首版通过整本下载接入本地音频播放器。服务端播放会话、ebookFile 配对与
+- 首版通过整本下载接入本地音频播放器。服务端播放会话与
   高级章节格式分别保留后续范围。2026-11-17 用户确认使用本地契约服务进行接入验收，
   真实 Audiobookshelf 实例和移动真机验证单独跟踪。
   [官方真实本机实例契约](validation/audiobookshelf-official-local-contract-20261203.json)以固定
@@ -1843,6 +1843,21 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   最后一次读取和写入间仍存在其他客户端更新的窗口。结果未确认时重新预览，不自动重发。
 - [验收记录](validation/audiobookshelf-progress-20261214.json)区分真实回环服务和界面测试。
   不创建播放会话，不上报收听历史，不写入 ebookFile 位置。
+
+### Audiobookshelf 配套电子书
+
+- 有声书详情提供按需下载入口。点击后才读取 expanded 条目的主 `media.ebookFile`，
+  通过需要下载权限的 `items/{id}/file/{ino}/download` 取文件。无配套文件时给出提示。
+  下载前后核对条目、主文件标识、名称、长度和时间字段，并在提交前复核凭据和本地来源。
+  这些字段无法证明远端在保留全部元数据时没有替换文件。
+- [配对用例](../lib/application/audiobookshelf/audiobookshelf_ebook.dart)将来源地址和含来源 ID、
+  书库、条目 ID 的目录身份生成 UUID v5，作为电子书的 `fbooks-abs-ebook` 导入来源。
+  [托管导入](../lib/application/remote_files/remote_file_importer.dart)与 SMB、WebDAV 共享暂存、
+  空间检查、摘要去重和缺失修复。已有同内容本地书可保留多个来源标识，只存一份正文。
+- [详情页入口](../lib/features/audiobookshelf/presentation/audiobookshelf_pair_button.dart)
+  在本地解析双向关联。文件存在时直接打开，缺失时由用户再次点击下载，摘要不符拒绝修复。
+  两本书分别持有阅读位置和音轨进度。删除一端不会级联删除另一端。
+  [验收记录](validation/audiobookshelf-ebook-20261214.json)区分官方回环契约和组件预览。
 
 ## 导航与书源职责（2026-11-19）
 

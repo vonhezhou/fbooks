@@ -1,0 +1,35 @@
+{
+  "task": "ABS-01",
+  "date": "2026-12-14",
+  "scope": "On-demand primary ebook import and local links in both details pages",
+  "schemaChanged": false,
+  "officialContract": {
+    "version": "2.38.0",
+    "isolation": "Disposable loopback server with a synthetic account, two MP3 tracks and one EPUB",
+    "results": [
+      "Fetched the expanded item and downloaded the primary ebook via the file download endpoint",
+      "Invalid file inode returned HTTP 404",
+      "Second audio track retained its four-second position",
+      "Closed the HTTP client, reopened the same local ebook and read a non-empty first chapter"
+    ]
+  },
+  "tests": {
+    "localHttpAndDrift": [
+      "One local ebook for identical bytes from two sources",
+      "Independent deletion and offline reuse",
+      "Missing file repair requires the same digest",
+      "Absent ebook, unsafe filename, HTTP 403 and short response",
+      "Cancellation, metadata revision, credential rotation and removed audio prevent publication"
+    ],
+    "widgetWidths": [360, 800, 1280],
+    "widgets": "Details actions before and after pairing, same title with distinct identity, reverse link and deletion",
+    "localRouteProbe": "Tapped both buttons at all three widths and checked the destination publication IDs on ReaderWorkspacePage routes before rendering the readers",
+    "fullSuite": 6012,
+    "analyze": "clean"
+  },
+  "limits": [
+    "Official server sample covered EPUB only. Permission denial used a stub.",
+    "Widget previews only. The fallback cover title used test font boxes. Native device navigation was not exercised.",
+    "No listening session, remote ebook progress write or position conversion."
+  ]
+}

@@ -1,3 +1,9 @@
+import 'dart:io';
+
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_ebook.dart';
+import 'package:fbooks/application/remote_files/remote_file_importer.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -15,7 +21,10 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:http/http.dart' as http;
 
 class HttpAudiobookshelfClient
-    implements AudiobookshelfClient, AudiobookshelfProgressClient {
+    implements
+        AudiobookshelfEbookClient,
+        AudiobookshelfClient,
+        AudiobookshelfProgressClient {
   const HttpAudiobookshelfClient(this.httpClient, this.tokens);
   final http.Client httpClient;
   final MansouTokenRepository tokens;
@@ -129,6 +138,97 @@ class HttpAudiobookshelfClient
   String _digest(String? token) {
     if (token == null || token.isEmpty) throw AudioSyncFailure.changed;
     return sha256.convert(utf8.encode(token)).toString();
+  }
+
+  @override
+  Future<PreparedDownload> prepareEbook(
+    CatalogBook book,
+    MansouImportCancellation cancel,
+    void Function(int, int) progress,
+  ) async {
+    final source = book.source;
+    final digest = _digest(await tokens.load(source.id));
+    Future<
+      ({String ino, String name, int size, Object? updated, Object? modified})
+    >
+    describe() async {
+      final item = await _json(
+        source,
+        ['items', book.key],
+        cancel,
+        query: {'expanded': '1'},
+        credentialDigest: digest,
+      );
+      final details = _book(source, item);
+      if (details == null ||
+          details.identity != book.identity ||
+          details.audioTracks.isEmpty) {
+        throw RemoteFileFailure.changed;
+      }
+      final file = item['media']['ebookFile'];
+      if (file == null) throw EbookFailure.absent;
+      final metadata = file['metadata'];
+      final name = metadata?['filename'];
+      final size = metadata?['size'];
+      final ino = file['ino']?.toString();
+      if (ino == null ||
+          !validRemoteSegment(ino) ||
+          details.audioTracks.any((t) => t.key == ino) ||
+          size is! int ||
+          size <= 0 ||
+          name is! String ||
+          !supportedRemoteFile(name) ||
+          PublicationFormatDetector.fromFileName(name) ==
+              PublicationFormat.audio ||
+          file['ebookFormat'] != name.split('.').last.toLowerCase()) {
+        throw EbookFailure.unsupported;
+      }
+      return (
+        ino: ino,
+        name: name,
+        size: size,
+        updated: file['updatedAt'],
+        modified: metadata['mtimeMs'],
+      );
+    }
+
+    final file = await describe();
+    return (
+      name: file.name,
+      size: file.size,
+      download: (String path) async {
+        final response = await _send(
+          source,
+          endpoint(source, ['items', book.key, 'file', file.ino, 'download']),
+          cancel,
+          credentialDigest: digest,
+        );
+        var received = 0;
+        final sink = File(path).openWrite();
+        try {
+          await sink.addStream(
+            response.stream.timeout(const Duration(seconds: 30)).map((chunk) {
+              cancel.check();
+              received += chunk.length;
+              if (received > file.size) throw RemoteFileFailure.changed;
+              progress(received, file.size);
+              return chunk;
+            }),
+          );
+        } finally {
+          await sink.close();
+        }
+        cancel.check();
+        if (received != file.size || await describe() != file) {
+          throw RemoteFileFailure.changed;
+        }
+      },
+      verify: () async {
+        if (_digest(await tokens.load(source.id)) != digest) {
+          throw RemoteFileFailure.changed;
+        }
+      },
+    );
   }
 
   int _ms(Object? seconds) {

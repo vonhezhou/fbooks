@@ -1,3 +1,16 @@
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_ebook.dart';
+import 'package:fbooks/application/remote_files/remote_file_importer.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
+import 'package:fbooks/data/import/file_shared_publication_identity.dart';
+import 'package:fbooks/data/kavita/kavita_original_files.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/local_publication_repairer.dart';
+import 'package:fbooks/application/library/publication_import_coordinator.dart';
+import 'package:fbooks/data/preferences/shared_preferences_comic_archive_file_name_encoding_repository.dart';
+
+import '../../support/epub_conversion_fixture.dart';
+
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_progress_sync.dart';
 import 'package:fbooks/application/library/publication_cover_store.dart';
 import 'package:fbooks/data/audio/embedded_audio_metadata_reader.dart';
@@ -120,6 +133,162 @@ void main() {
     await server.close();
     await database.close();
     await directory.delete(recursive: true);
+  });
+
+  group('companion ebook', () {
+    late Publication audio;
+    late AudiobookshelfEbooks ebooks;
+    late MansouImportCancellation token;
+    Future<Publication> get() =>
+        ebooks.acquire(audio, token, progress: (_, _) {}, committing: () {});
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      token = MansouImportCancellation();
+      audio = await importer.acquire(book, token);
+      server.ebook = epubConversionFixture();
+      const identity = FileSharedPublicationIdentity();
+      final store = _Files(directory);
+      ebooks = AudiobookshelfEbooks(
+        ManagedFileImport(
+          validate: validateDownloadedOriginal,
+          books: books,
+          importer: LocalPublicationImporter(books, store),
+          repairer: LocalPublicationRepairer(
+            books,
+            store,
+            sharedIdentity: identity,
+            comicArchiveFileNameEncodingRepository:
+                SharedPreferencesComicArchiveFileNameEncodingRepository(),
+          ),
+          identity: identity,
+          coordinator: PublicationImportCoordinator(),
+          freeBytes: (_) async => null,
+        ),
+        client,
+      );
+    });
+    test('identical bytes reuse one ebook with both source links', () async {
+      final first = await get();
+      final old = audio;
+      final other = LibrarySource(
+        id: 'second',
+        name: 'Second',
+        kind: source.kind,
+        endpoint: source.endpoint,
+      );
+      await tokens.save(other.id, 'test-token');
+      audio = await importer.acquire(
+        CatalogBook(
+          source: other,
+          key: book.key,
+          sourceKey: book.sourceKey,
+          title: book.title,
+          format: book.format,
+        ),
+        token,
+      );
+      final second = await get();
+      expect(second.id, first.id);
+      expect(
+        ebookLinks(second),
+        unorderedEquals([ebookOrigin(old), ebookOrigin(audio)]),
+      );
+      expect(
+        second.assets.where((a) => a.kind == PublicationAssetKind.managedFile),
+        hasLength(1),
+      );
+      await books.delete(old.id);
+      expect((await get()).id, first.id);
+    });
+    test('pairs separate publications, reopens offline and repairs only identical content', () async {
+      final track = (await tracks.list(audio.id)).last;
+      await tracks.saveProgress(
+        track.id,
+        revision: track.revision,
+        position: const Duration(seconds: 8),
+        duration: track.duration,
+        rate: 1,
+      );
+      final paired = await get();
+      expect(paired.id, isNot(audio.id));
+      expect(paired.format, PublicationFormat.epub);
+      expect(ebookLinks(paired), contains(ebookOrigin(audio)));
+      server.requests.clear();
+      expect((await get()).id, paired.id);
+      expect(server.requests, isEmpty);
+      final file = File.fromUri(
+        paired.assets
+            .firstWhere((a) => a.kind == PublicationAssetKind.managedFile)
+            .location,
+      );
+      await file.delete();
+      final original = server.ebook;
+      server.ebook = epubConversionFixture(extraName: 'new.txt');
+      await expectLater(get(), throwsA(RemoteFileFailure.changed));
+      server.ebook = original;
+      expect((await get()).id, paired.id);
+      expect(
+        (await tracks.list(audio.id)).last.position,
+        const Duration(seconds: 8),
+      );
+      expect(server.updates, isEmpty);
+      await books.delete(paired.id);
+      expect(await books.findById(audio.id), isNotNull);
+    });
+    test(
+      'requires primary ebook and download permission, rejects truncated data',
+      () async {
+        server.ebook = null;
+        await expectLater(get(), throwsA(EbookFailure.absent));
+        server.ebook = epubConversionFixture();
+        server.ebookName = '../other.epub';
+        await expectLater(get(), throwsA(EbookFailure.unsupported));
+        server.ebookName = 'Pair.epub';
+        server.ebookStatus = 403;
+        await expectLater(
+          get(),
+          throwsA(
+            isA<MansouRequestException>().having(
+              (e) => e.statusCode,
+              'status',
+              403,
+            ),
+          ),
+        );
+        server.ebookStatus = 200;
+        server.ebookSize = server.ebook!.length + 1;
+        await expectLater(get(), throwsA(RemoteFileFailure.changed));
+        expect(await books.listPublications(), hasLength(1));
+      },
+    );
+    for (final change in ['cancel', 'revision', 'credential', 'removed']) {
+      test('rejects late completion after $change', () async {
+        server.downloadStarted = Completer();
+        server.waitDownload = Completer();
+        final result = expectLater(
+          get(),
+          throwsA(switch (change) {
+            'cancel' => isA<MansouImportCancelled>(),
+            'credential' => AudioSyncFailure.changed,
+            _ => RemoteFileFailure.changed,
+          }),
+        );
+        await server.downloadStarted!.future;
+        switch (change) {
+          case 'cancel':
+            token.isCancelled = true;
+          case 'revision':
+            server.ebookRevision++;
+          case 'credential':
+            await tokens.save(source.id, 'other');
+          case 'removed':
+            await books.delete(audio.id);
+        }
+        server.waitDownload!.complete();
+        await result;
+        expect(await books.findByAssetLocation(ebookOrigin(audio)!), isNull);
+      });
+    }
   });
 
   group('manual playback sync', () {

@@ -1,3 +1,4 @@
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_ebook.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_progress_sync.dart';
 import 'package:fbooks/data/kavita/kavita_original_files.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
@@ -349,16 +350,21 @@ final remoteFileSourcesProvider =
 final remoteFileImporterProvider =
     Provider.family<RemoteFileImporter, LibrarySourceKind>(
       (ref, kind) => RemoteFileImporter(
-        validate: validateDownloadedOriginal,
-        sources: ref.watch(remoteFileSourcesProvider(kind)),
-        books: ref.watch(publicationRepositoryProvider),
-        importer: ref.watch(localPublicationImporterProvider),
-        repairer: ref.watch(localPublicationRepairerProvider),
-        identity: const FileSharedPublicationIdentity(),
-        coordinator: ref.watch(publicationImportCoordinatorProvider),
-        freeBytes: ref.watch(availableStorageBytesProvider),
+        ref.watch(remoteFileSourcesProvider(kind)),
+        ref.watch(managedFileImportProvider),
       ),
     );
+final managedFileImportProvider = Provider<ManagedFileImport>(
+  (ref) => ManagedFileImport(
+    validate: validateDownloadedOriginal,
+    books: ref.watch(publicationRepositoryProvider),
+    importer: ref.watch(localPublicationImporterProvider),
+    repairer: ref.watch(localPublicationRepairerProvider),
+    identity: const FileSharedPublicationIdentity(),
+    coordinator: ref.watch(publicationImportCoordinatorProvider),
+    freeBytes: ref.watch(availableStorageBytesProvider),
+  ),
+);
 final kavitaTokenRepositoryProvider = Provider<MansouTokenRepository>(
   (ref) => SecureKavitaTokenRepository(),
 );
@@ -414,6 +420,12 @@ final audiobookshelfSourceManagerProvider =
         ref.watch(publicationRepositoryProvider),
       ),
     );
+final audiobookshelfEbooksProvider = Provider<AudiobookshelfEbooks>(
+  (ref) => AudiobookshelfEbooks(
+    ref.watch(managedFileImportProvider),
+    ref.watch(audiobookshelfClientProvider),
+  ),
+);
 final audiobookshelfProgressSyncProvider = Provider<AudiobookshelfProgressSync>(
   (ref) {
     final database = ref.watch(localDatabaseProvider);
@@ -1763,6 +1775,7 @@ final trackedDownloadsProvider = Provider<TrackedDownloads>(
     opdsImporter: () => ref.read(opdsAcquisitionImporterProvider),
     mansouImporter: () => ref.read(mansouDownloadImporterProvider),
     audioImporter: () => ref.read(audiobookshelfImporterProvider),
+    ebooks: () => ref.read(audiobookshelfEbooksProvider),
     remoteFileImporter: (kind) => ref.read(remoteFileImporterProvider(kind)),
     kavitaImporter: () => ref.read(kavitaImporterProvider),
     pluginImporter: (book, token, progress) => ref

@@ -13,34 +13,9 @@ import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class RemoteFileImporter {
-  RemoteFileImporter({
-    required this.sources,
-    required this.books,
-    required this.importer,
-    required this.repairer,
-    required this.identity,
-    required this.coordinator,
-    required this.freeBytes,
-    required this.validate,
-  });
-  final Future<void> Function(PublicationFormat, File, MansouImportCancellation)
-  validate;
+  RemoteFileImporter(this.sources, this.files);
   final RemoteFileSources sources;
-  final PublicationRepository books;
-  final LocalPublicationImporter importer;
-  final LocalPublicationRepairer repairer;
-  final SharedPublicationIdentity identity;
-  final PublicationImportCoordinator coordinator;
-  final Future<int?> Function(String) freeBytes;
-
-  Future<bool> _available(Publication book) async {
-    for (final asset in book.assets.where(
-      (a) => a.kind.isReadableLocalFile && a.location.scheme == 'file',
-    )) {
-      if (await File.fromUri(asset.location).exists()) return true;
-    }
-    return false;
-  }
+  final ManagedFileImport files;
 
   Future<Publication> acquire(
     LibrarySource source,
@@ -55,15 +30,89 @@ class RemoteFileImporter {
       throw RemoteFileFailure.invalidFile;
     }
     final origin = entry.identity(source);
+    return files.acquire(
+      origin,
+      token,
+      committing: committing,
+      prepare: () async {
+        final account = await sources.login(source);
+        return (
+          name: entry.name,
+          size: size,
+          download: (String path) => sources.client.download(
+            source.endpoint!,
+            account,
+            entry,
+            path,
+            token,
+            progress,
+          ),
+          verify: () async {
+            final current = await sources.login(source);
+            if (current.user != account.user ||
+                current.password != account.password) {
+              throw RemoteFileFailure.changed;
+            }
+          },
+        );
+      },
+    );
+  }
+}
+
+typedef PreparedDownload = ({
+  String name,
+  int size,
+  Future<void> Function(String) download,
+  Future<void> Function() verify,
+});
+
+class ManagedFileImport {
+  ManagedFileImport({
+    required this.books,
+    required this.importer,
+    required this.repairer,
+    required this.identity,
+    required this.coordinator,
+    required this.freeBytes,
+    required this.validate,
+  });
+  final Future<void> Function(PublicationFormat, File, MansouImportCancellation)
+  validate;
+  final PublicationRepository books;
+  final LocalPublicationImporter importer;
+  final LocalPublicationRepairer repairer;
+  final SharedPublicationIdentity identity;
+  final PublicationImportCoordinator coordinator;
+  final Future<int?> Function(String) freeBytes;
+
+  Future<bool> availableLocally(Publication book) async {
+    for (final asset in book.assets.where(
+      (a) => a.kind.isReadableLocalFile && a.location.scheme == 'file',
+    )) {
+      if (await File.fromUri(asset.location).exists()) return true;
+    }
+    return false;
+  }
+
+  Future<Publication> acquire(
+    Uri origin,
+    MansouImportCancellation token, {
+    required Future<PreparedDownload> Function() prepare,
+    required void Function() committing,
+  }) async {
+    token.check();
     final known = await books.findByAssetLocation(origin);
-    if (known != null && await _available(known)) {
+    if (known != null && await availableLocally(known)) {
       token.check();
       return known;
     }
-    final account = await sources.login(source);
-    final dir = await Directory.systemTemp.createTemp(
-      'fbooks-${source.kind.name}-',
-    );
+    final entry = await prepare();
+    final size = entry.size;
+    if (size <= 0 || !supportedRemoteFile(entry.name)) {
+      throw RemoteFileFailure.invalidFile;
+    }
+    final dir = await Directory.systemTemp.createTemp('fbooks-download-');
     try {
       final available = await freeBytes(dir.path);
       if (available != null && size > available ~/ 2) {
@@ -75,14 +124,7 @@ class RemoteFileImporter {
           : entry.name.split('.').last;
       final file = File('${dir.path}/book.$ext');
       token.check();
-      await sources.client.download(
-        source.endpoint!,
-        account,
-        entry,
-        file.path,
-        token,
-        progress,
-      );
+      await entry.download(file.path);
       token.check();
       if (await file.length() != size) throw RemoteFileFailure.changed;
       final format = PublicationFormatDetector.fromFileName(entry.name)!;
@@ -97,11 +139,8 @@ class RemoteFileImporter {
       if (content == null) throw RemoteFileFailure.invalidFile;
       return await coordinator.run(() async {
         token.check();
-        final current = await sources.login(source);
-        if (current.user != account.user ||
-            current.password != account.password) {
-          throw RemoteFileFailure.changed;
-        }
+        await entry.verify();
+        token.check();
         final previous = await books.findByAssetLocation(origin);
         if (previous?.id != known?.id) throw RemoteFileFailure.changed;
         final match = await books.findByAssetLocation(content);
@@ -111,7 +150,7 @@ class RemoteFileImporter {
               book.format != format) {
             throw RemoteFileFailure.changed;
           }
-          if (await _available(book)) {
+          if (await availableLocally(book)) {
             token.check();
             if (previous != null) return book;
             committing();

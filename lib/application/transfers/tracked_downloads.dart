@@ -1,3 +1,4 @@
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_ebook.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
 import 'package:fbooks/application/remote_files/remote_file_importer.dart';
 import 'package:fbooks/application/kavita/kavita_client.dart';
@@ -25,6 +26,7 @@ class TrackedDownloads {
     required this.audioImporter,
     required this.urlImporter,
     this.remoteFileImporter,
+    this.ebooks,
     this.kavitaImporter,
     this.pluginImporter,
   });
@@ -34,6 +36,7 @@ class TrackedDownloads {
     void Function(double)?,
   )?
   pluginImporter;
+  final AudiobookshelfEbooks Function()? ebooks;
   final RemoteFileImporter Function(LibrarySourceKind)? remoteFileImporter;
   final KavitaImporter Function()? kavitaImporter;
   final TransferTasks tasks;
@@ -92,10 +95,44 @@ class TrackedDownloads {
   }
 
   Future<Publication> remoteFile(LibrarySource source, RemoteFileEntry entry) {
+    return _file(
+      entry.identity(source),
+      entry.name,
+      (token, progress, committing) => remoteFileImporter!(source.kind).acquire(
+        source,
+        entry,
+        token,
+        progress: (n) => progress(n, entry.size!),
+        committing: committing,
+      ),
+    );
+  }
+
+  Future<Publication> ebook(Publication audio) => _file(
+    ebookOrigin(audio)!,
+    audio.title,
+    (token, progress, committing) => ebooks!().acquire(
+      audio,
+      token,
+      progress: progress,
+      committing: committing,
+    ),
+  );
+
+  Future<Publication> _file(
+    Uri origin,
+    String title,
+    Future<Publication> Function(
+      MansouImportCancellation,
+      void Function(int, int),
+      void Function(),
+    )
+    acquire,
+  ) {
     var token = MansouImportCancellation();
     return _run(
-      key: entry.identity(source).toString(),
-      title: entry.name,
+      key: origin.toString(),
+      title: title,
       cancel: () => token.isCancelled = true,
       cancelled: () => token.isCancelled,
       operation: (id, retrying) {
@@ -103,18 +140,16 @@ class TrackedDownloads {
           token = MansouImportCancellation();
           tasks.setCancellation(id, () => token.isCancelled = true);
         }
-        return remoteFileImporter!(source.kind).acquire(
-          source,
-          entry,
+        return acquire(
           token,
-          progress: (received) => tasks.update(
+          (received, total) => tasks.update(
             id,
             TransferStage.transferring,
             receivedBytes: received,
-            totalBytes: entry.size,
-            fraction: received / entry.size!,
+            totalBytes: total,
+            fraction: received / total,
           ),
-          committing: () {
+          () {
             tasks.setCancellation(id, null);
             tasks.update(id, TransferStage.importing);
           },
