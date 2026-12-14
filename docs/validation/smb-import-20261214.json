@@ -1,0 +1,52 @@
+{
+  "task": "SMB-02",
+  "date": "2026-12-14",
+  "status": "implemented",
+  "schemaChanged": false,
+  "dependency": "dart_smb2 0.5.2 / libsmb2-r16",
+  "scope": [
+    "NTLM",
+    "SMB3 encryption by default",
+    "Explicit SMB 2.1 signing only, no fallback",
+    "Read-only browsing and managed single-file import"
+  ],
+  "tests": {
+    "analyze": "clean",
+    "fullSuitePassed": 5977,
+    "importerRetestPassed": 10,
+    "widgetPreviewWidths": [
+      360,
+      800,
+      1280
+    ]
+  },
+  "debugBuilds": {
+    "nativeLibraryBytes": {
+      "androidArm64": 2521392,
+      "iosSimulator": 3836800,
+      "macOS": 1412016
+    },
+    "licenseMatchesSourceOnAllTargets": true,
+    "licenseSha256": "714e0d7d032e40fcac5c04a0be2acedaa5785f01164da9f6863c7029980d288b",
+    "androidInputAndMergedSha256": "980342a5d9dc7211b17e332639eb2ebfe6771e6117dcc2a6125ba655553461c5",
+    "androidStrippedAndPackagedSha256": "d9192dfd10db899af0dde83529a68cf093ea779bb76290f7dc68b175cf3831d9"
+  },
+  "contract": {
+    "server": "Samba",
+    "remoteWrites": false,
+    "checks": [
+      "Encrypted EPUB download with matching SHA-256",
+      "Stale size rejected before local write",
+      "Missing directory rejected",
+      "Signed SMB 2.1 directory listing",
+      "Repeated managed import deduplicated",
+      "Source removed and isolated database reopened without credentials, original digest matched and nonempty chapter read"
+    ],
+    "isolation": "In-memory credential store and temporary local library"
+  },
+  "remaining": [
+    "SMB-03 native UI, failure recovery and offline resume across process restart",
+    "Windows server interoperability unverified",
+    "LGPL redistribution and store review before release"
+  ]
+}

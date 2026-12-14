@@ -1,0 +1,169 @@
+import 'dart:io';
+
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/local_publication_repairer.dart';
+import 'package:fbooks/application/library/publication_import_coordinator.dart';
+import 'package:fbooks/application/library/shared_publication_identity.dart';
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/smb/smb_source.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/domain/publication/publication_repository.dart';
+import 'package:uuid/uuid.dart';
+
+class SmbImporter {
+  SmbImporter({
+    required this.sources,
+    required this.books,
+    required this.importer,
+    required this.repairer,
+    required this.identity,
+    required this.coordinator,
+    required this.freeBytes,
+    required this.validate,
+  });
+  final Future<void> Function(PublicationFormat, File, MansouImportCancellation)
+  validate;
+  final SmbSources sources;
+  final PublicationRepository books;
+  final LocalPublicationImporter importer;
+  final LocalPublicationRepairer repairer;
+  final SharedPublicationIdentity identity;
+  final PublicationImportCoordinator coordinator;
+  final Future<int?> Function(String) freeBytes;
+
+  Future<bool> _available(Publication book) async {
+    for (final asset in book.assets.where(
+      (a) => a.kind.isReadableLocalFile && a.location.scheme == 'file',
+    )) {
+      if (await File.fromUri(asset.location).exists()) return true;
+    }
+    return false;
+  }
+
+  Future<Publication> acquire(
+    LibrarySource source,
+    SmbEntry entry,
+    MansouImportCancellation token, {
+    required void Function(int) progress,
+    required void Function() committing,
+  }) async {
+    token.check();
+    final size = entry.size;
+    if (size == null || size <= 0 || !supportedSmbFile(entry.name)) {
+      throw SmbFailure.invalidFile;
+    }
+    final origin = entry.identity(source);
+    final known = await books.findByAssetLocation(origin);
+    if (known != null && await _available(known)) {
+      token.check();
+      return known;
+    }
+    final account = await sources.login(source);
+    final dir = await Directory.systemTemp.createTemp('fbooks-smb-');
+    try {
+      final available = await freeBytes(dir.path);
+      if (available != null && size > available ~/ 2) throw SmbFailure.space;
+      // 暂存路径只取受支持的扩展名，远端名称仅用于显示和元数据。
+      final ext = entry.name.toLowerCase().endsWith('.fb2.zip')
+          ? 'fb2.zip'
+          : entry.name.split('.').last;
+      final file = File('${dir.path}/book.$ext');
+      token.check();
+      await sources.client.download(
+        source.endpoint!,
+        account,
+        entry,
+        file.path,
+        token,
+        progress,
+      );
+      token.check();
+      if (await file.length() != size) throw SmbFailure.changed;
+      final format = PublicationFormatDetector.fromFileName(entry.name)!;
+      if (const {
+        PublicationFormat.epub,
+        PublicationFormat.pdf,
+        PublicationFormat.comicArchive,
+      }.contains(format)) {
+        await validate(format, file, token);
+      }
+      final content = await identity.identify(file.uri);
+      if (content == null) throw SmbFailure.invalidFile;
+      return await coordinator.run(() async {
+        token.check();
+        final current = await sources.login(source);
+        if (current.user != account.user ||
+            current.password != account.password) {
+          throw SmbFailure.changed;
+        }
+        final previous = await books.findByAssetLocation(origin);
+        if (previous?.id != known?.id) throw SmbFailure.changed;
+        final match = await books.findByAssetLocation(content);
+        final book = previous ?? match;
+        if (book != null) {
+          if (book.source.kind != LibrarySourceKind.local ||
+              book.format != format) {
+            throw SmbFailure.changed;
+          }
+          if (await _available(book)) {
+            token.check();
+            if (previous != null) return book;
+            committing();
+            final linked = book.withAssets([
+              ...book.assets,
+              PublicationAsset(
+                id: const Uuid().v4(),
+                publicationId: book.id,
+                kind: PublicationAssetKind.importedSource,
+                location: origin,
+              ),
+            ]);
+            await books.save(linked);
+            return linked;
+          }
+          // 已纳管原件以当前版本摘要为准，禁止用同路径的新内容修复旧书。
+          final versions = repairer.versions?.repository;
+          final head = await versions?.head(book.id);
+          final matches = head == null
+              ? book.assets.any((a) => a.location == content)
+              : (await versions!.list(book.id)).any(
+                  (v) =>
+                      v.id == head.versionId &&
+                      v.sha256 == content.pathSegments.last,
+                );
+          if (!matches) throw SmbFailure.changed;
+          token.check();
+          committing();
+          return repairer.repair(
+            publicationId: book.id,
+            replacement: LocalPublicationCandidate(
+              fileName: entry.name,
+              location: file.uri,
+              sourceLocation: origin,
+            ),
+          );
+        }
+        token.check();
+        committing();
+        final result = await importer.importCandidates([
+          LocalPublicationCandidate(
+            fileName: entry.name,
+            location: file.uri,
+            sourceLocation: origin,
+            contentIdentity: content,
+          ),
+        ], groupAudioByMetadata: false);
+        if (result.imported.isEmpty) throw SmbFailure.invalidFile;
+        return result.imported.single;
+      });
+    } finally {
+      try {
+        await dir.delete(recursive: true);
+      } on FileSystemException {
+        // 已提交的书库结果不因系统临时目录的清理错误而变为可重试失败。
+      }
+    }
+  }
+}

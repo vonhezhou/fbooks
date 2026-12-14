@@ -98,20 +98,19 @@ Future<void> validateKavitaOriginal(
   CatalogBook book,
   File file,
   MansouImportCancellation cancellation,
+) => validateDownloadedOriginal(book.format, file, cancellation);
+
+Future<void> validateDownloadedOriginal(
+  PublicationFormat format,
+  File file,
+  MansouImportCancellation cancellation,
 ) async {
   cancellation.check();
-  if (book.format != PublicationFormat.pdf) {
-    await _fileWorker(
-      'validate',
-      file.path,
-      null,
-      null,
-      book.format,
-      cancellation,
-    );
+  if (format != PublicationFormat.pdf) {
+    await _fileWorker('validate', file.path, null, null, format, cancellation);
     return;
   }
-  await _validate(book.format, file);
+  await _validate(format, file);
   cancellation.check();
 }
 

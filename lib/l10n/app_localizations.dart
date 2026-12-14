@@ -5616,6 +5616,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authentication failed. Edit the connection credentials and retry.'**
   String get pluginAuthFailed;
+
+  /// No description provided for @smbShare.
+  ///
+  /// In en, this message translates to:
+  /// **'SMB network share'**
+  String get smbShare;
+
+  /// No description provided for @smbHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Server name or IPv4 address'**
+  String get smbHost;
+
+  /// No description provided for @smbShareName.
+  ///
+  /// In en, this message translates to:
+  /// **'Share name'**
+  String get smbShareName;
+
+  /// No description provided for @smbLegacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Use SMB 2.1 signing'**
+  String get smbLegacy;
+
+  /// No description provided for @smbLegacyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic is signed but not encrypted. Use only on a trusted network.'**
+  String get smbLegacyHelp;
+
+  /// No description provided for @smbEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires SMB 3 encryption. No automatic downgrade.'**
+  String get smbEncrypted;
+
+  /// No description provided for @smbCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the account, password and share permissions.'**
+  String get smbCredentials;
+
+  /// No description provided for @smbUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot connect. Check the server, share, network and SMB mode.'**
+  String get smbUnavailable;
+
+  /// No description provided for @smbChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The file or share changed. Refresh and check the original before retrying.'**
+  String get smbChanged;
+
+  /// No description provided for @smbInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a server and a single share name without a path.'**
+  String get smbInvalid;
+
+  /// No description provided for @smbDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This share is already configured. Edit it in Sources.'**
+  String get smbDuplicate;
+
+  /// No description provided for @smbEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No folders or supported files here.'**
+  String get smbEmpty;
+
+  /// No description provided for @smbSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space for the download and library copy.'**
+  String get smbSpace;
+
+  /// No description provided for @smbImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download or import failed. Check the file and retry.'**
+  String get smbImportFailed;
+
+  /// No description provided for @smbReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Available offline in your library'**
+  String get smbReady;
+
+  /// No description provided for @smbReenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the account and password again to update this share.'**
+  String get smbReenter;
 }
 
 class _AppLocalizationsDelegate

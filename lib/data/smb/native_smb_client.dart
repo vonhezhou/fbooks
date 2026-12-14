@@ -1,0 +1,151 @@
+import 'dart:io';
+
+import 'package:dart_smb2/dart_smb2.dart';
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/smb/smb_source.dart';
+
+class NativeSmbClient implements SmbClient {
+  Future<T> _run<T>(
+    Uri endpoint,
+    SmbLogin login,
+    MansouImportCancellation cancellation,
+    Future<T> Function(Smb2Pool, Smb2CancelToken) action,
+  ) async {
+    checkedSmbEndpoint(endpoint);
+    cancellation.check();
+    final signed = endpoint.scheme == 'smb+signed';
+    final token = Smb2CancelToken();
+    cancellation.whenCancelled.then((_) {
+      token.cancel();
+    });
+    try {
+      final pool = await Smb2Pool.connect(
+        host: endpoint.host,
+        share: endpoint.pathSegments.single,
+        user: login.user,
+        password: login.password,
+        workers: 1,
+        version: signed ? Smb2Version.v210 : Smb2Version.any3,
+        signing: signed,
+        seal: !signed,
+      );
+      try {
+        cancellation.check();
+        final result = await action(pool, token);
+        cancellation.check();
+        return result;
+      } finally {
+        await pool.disconnect();
+      }
+    } on Smb2Exception catch (e) {
+      cancellation.check();
+      throw switch (e.type) {
+        Smb2ErrorType.auth ||
+        Smb2ErrorType.accessDenied => SmbFailure.credentials,
+        Smb2ErrorType.notFound => SmbFailure.changed,
+        _ => SmbFailure.unavailable,
+      };
+    }
+  }
+
+  bool _link(Smb2Stat s) =>
+      s.attributes & 0x400 != 0 || (!s.isDirectory && !s.isFile);
+
+  Future<void> _directory(
+    Smb2Pool pool,
+    List<String> parts,
+    Smb2CancelToken token,
+  ) async {
+    if (!parts.every(validSmbSegment)) throw SmbFailure.invalidFile;
+    for (int i = 1; i <= parts.length; i++) {
+      final stat = await pool.stat(parts.take(i).join('/'), cancelToken: token);
+      if (!stat.isDirectory || _link(stat)) throw SmbFailure.changed;
+    }
+  }
+
+  @override
+  Future<List<SmbEntry>> list(
+    Uri endpoint,
+    SmbLogin login,
+    List<String> directory,
+    MansouImportCancellation cancellation,
+  ) => _run(endpoint, login, cancellation, (pool, token) async {
+    await _directory(pool, directory, token);
+    final rows = await pool.listDirectory(
+      directory.join('/'),
+      cancelToken: token,
+    );
+    final entries = <SmbEntry>[
+      for (final row in rows)
+        if (validSmbSegment(row.name) &&
+            !_link(row.stat) &&
+            (row.isDirectory || supportedSmbFile(row.name)))
+          SmbEntry(
+            [...directory, row.name],
+            size: row.isDirectory ? null : row.size,
+            modified: row.stat.modified,
+            fileId: row.stat.fileId,
+          ),
+    ];
+    return entries..sort(
+      (a, b) => a.directory == b.directory
+          ? a.name.toLowerCase().compareTo(b.name.toLowerCase())
+          : a.directory
+          ? -1
+          : 1,
+    );
+  });
+
+  @override
+  Future<void> download(
+    Uri endpoint,
+    SmbLogin login,
+    SmbEntry entry,
+    String destination,
+    MansouImportCancellation cancellation,
+    void Function(int) progress,
+  ) => _run(endpoint, login, cancellation, (pool, token) async {
+    await _directory(
+      pool,
+      entry.segments.sublist(0, entry.segments.length - 1),
+      token,
+    );
+    final before = await pool.stat(entry.path, cancelToken: token);
+    if (!before.isFile ||
+        _link(before) ||
+        before.size != entry.size ||
+        before.modified != entry.modified ||
+        (entry.fileId != 0 &&
+            before.fileId != 0 &&
+            before.fileId != entry.fileId)) {
+      throw SmbFailure.changed;
+    }
+    var received = 0;
+    final file = await File(destination).open(mode: FileMode.writeOnly);
+    try {
+      await for (final bytes in pool.streamFile(
+        entry.path,
+        chunkSize: 512 << 10,
+        cancelToken: token,
+      )) {
+        cancellation.check();
+        received += bytes.length;
+        if (received > before.size) throw SmbFailure.changed;
+        await file.writeFrom(bytes);
+        progress(received);
+      }
+    } finally {
+      await file.close();
+    }
+    final after = await pool.stat(entry.path, cancelToken: token);
+    if (received != before.size ||
+        !after.isFile ||
+        _link(after) ||
+        after.size != before.size ||
+        after.modified != before.modified ||
+        after.changed != before.changed ||
+        after.fileId != before.fileId) {
+      throw SmbFailure.changed;
+    }
+  });
+}

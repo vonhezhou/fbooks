@@ -1271,5 +1271,21 @@
   "pluginPermissions": "确认插件权限",
   "pluginPermissionHelp": "仅安装可信的插件定义。列出的服务器可接收目录请求，Bearer Token 仅发送给连接服务器。不执行脚本，不跟随重定向；更新须为同一插件的更高版本。",
   "pluginInvalid": "无法保存插件，请检查定义、网络权限、版本和凭据。",
-  "pluginAuthFailed": "认证失败，请编辑连接凭据后重试。"
+  "pluginAuthFailed": "认证失败，请编辑连接凭据后重试。",
+  "smbShare": "SMB 网络共享",
+  "smbHost": "服务器名称或 IPv4 地址",
+  "smbShareName": "共享名称",
+  "smbLegacy": "使用 SMB 2.1 签名",
+  "smbLegacyHelp": "仅签名，传输内容不加密。请仅在可信网络中使用。",
+  "smbEncrypted": "默认要求 SMB 3 加密，不会自动降级。",
+  "smbCredentials": "请检查账号、密码和共享访问权限。",
+  "smbUnavailable": "无法连接，请检查服务器、共享名、网络和 SMB 模式。",
+  "smbChanged": "文件或共享已变化，请刷新并核对原件后重试。",
+  "smbInvalid": "请填写服务器和单个共享名，不要填写路径。",
+  "smbDuplicate": "此共享已配置，请在来源管理中编辑。",
+  "smbEmpty": "此处没有目录或支持的文件。",
+  "smbSpace": "空间不足，无法同时保存下载文件和书库副本。",
+  "smbImportFailed": "下载或导入失败，请检查文件后重试。",
+  "smbReady": "已在书库中，可离线阅读",
+  "smbReenter": "更新共享时请重新输入账号和密码。"
 }

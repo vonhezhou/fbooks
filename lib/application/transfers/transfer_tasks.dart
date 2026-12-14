@@ -115,6 +115,15 @@ class TransferTasks {
     _publish();
   }
 
+  // 进入不可撤销的本地提交后不再向用户提供取消，重试时重新绑定。
+  void setCancellation(String id, void Function()? callback) {
+    if (callback == null) {
+      _cancel.remove(id);
+    } else if (_tasks.containsKey(id)) {
+      _cancel[id] = callback;
+    }
+  }
+
   bool canCancel(String id) =>
       (_tasks[id]?.stage.active ?? false) && _cancel.containsKey(id);
   bool canRetry(String id) =>

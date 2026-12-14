@@ -2957,4 +2957,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pluginAuthFailed => '认证失败，请编辑连接凭据后重试。';
+
+  @override
+  String get smbShare => 'SMB 网络共享';
+
+  @override
+  String get smbHost => '服务器名称或 IPv4 地址';
+
+  @override
+  String get smbShareName => '共享名称';
+
+  @override
+  String get smbLegacy => '使用 SMB 2.1 签名';
+
+  @override
+  String get smbLegacyHelp => '仅签名，传输内容不加密。请仅在可信网络中使用。';
+
+  @override
+  String get smbEncrypted => '默认要求 SMB 3 加密，不会自动降级。';
+
+  @override
+  String get smbCredentials => '请检查账号、密码和共享访问权限。';
+
+  @override
+  String get smbUnavailable => '无法连接，请检查服务器、共享名、网络和 SMB 模式。';
+
+  @override
+  String get smbChanged => '文件或共享已变化，请刷新并核对原件后重试。';
+
+  @override
+  String get smbInvalid => '请填写服务器和单个共享名，不要填写路径。';
+
+  @override
+  String get smbDuplicate => '此共享已配置，请在来源管理中编辑。';
+
+  @override
+  String get smbEmpty => '此处没有目录或支持的文件。';
+
+  @override
+  String get smbSpace => '空间不足，无法同时保存下载文件和书库副本。';
+
+  @override
+  String get smbImportFailed => '下载或导入失败，请检查文件后重试。';
+
+  @override
+  String get smbReady => '已在书库中，可离线阅读';
+
+  @override
+  String get smbReenter => '更新共享时请重新输入账号和密码。';
 }

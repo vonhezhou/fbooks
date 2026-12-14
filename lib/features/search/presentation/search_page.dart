@@ -72,7 +72,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                 .read(librarySourcesProvider)
                 .asData
                 ?.value
-                .where((item) => item.kind != LibrarySourceKind.local)
+                .where(
+                  (item) =>
+                      item.kind != LibrarySourceKind.local &&
+                      item.kind != LibrarySourceKind.smb,
+                )
                 .toList() ??
             []
       : [widget.source!];

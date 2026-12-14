@@ -44,6 +44,7 @@ dependencies:
   csslib: ^1.0.2
   charset: ^2.0.1
   dart_big5: ^0.0.5
+  dart_smb2: 0.5.2
   desktop_drop: ^0.7.1
   drift: ^2.30.0
   drift_flutter: ^0.2.7
@@ -121,6 +122,7 @@ flutter:
   assets:
     - launcher_icon/fbooks_icon.png
     - assets/images/
+    - assets/licenses/smb.txt
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/smb/presentation/smb_source_page.dart';
 import 'package:fbooks/application/opds/opds_url_credentials.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/providers.dart';
@@ -127,7 +128,9 @@ class _BrowseSources extends ConsumerWidget {
                     .where(
                       (source) =>
                           source.endpoint != null &&
-                          (source.kind == LibrarySourceKind.plugin ||
+                          ((smbSupported &&
+                                  source.kind == LibrarySourceKind.smb) ||
+                              source.kind == LibrarySourceKind.plugin ||
                               source.kind == LibrarySourceKind.opds ||
                               source.kind == LibrarySourceKind.audiobookshelf ||
                               source.kind == LibrarySourceKind.kavita),
@@ -163,7 +166,9 @@ class _BrowseSources extends ConsumerWidget {
                       Card(
                         child: ListTile(
                           leading: Icon(
-                            source.kind == LibrarySourceKind.opds
+                            source.kind == LibrarySourceKind.smb
+                                ? Icons.folder_shared_outlined
+                                : source.kind == LibrarySourceKind.opds
                                 ? Icons.cloud_outlined
                                 : source.kind == LibrarySourceKind.kavita
                                 ? Icons.menu_book_outlined

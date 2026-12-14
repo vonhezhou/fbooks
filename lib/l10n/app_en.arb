@@ -1300,5 +1300,21 @@
   "pluginPermissions": "Confirm plugin permissions",
   "pluginPermissionHelp": "Only install definitions you trust. These servers may receive catalog requests; only the connection server receives its Bearer Token. Scripts and redirects are not supported. Updating requires a newer version of the same plugin.",
   "pluginInvalid": "Unable to save plugin. Check the definition, permissions, version and credentials.",
-  "pluginAuthFailed": "Authentication failed. Edit the connection credentials and retry."
+  "pluginAuthFailed": "Authentication failed. Edit the connection credentials and retry.",
+  "smbShare": "SMB network share",
+  "smbHost": "Server name or IPv4 address",
+  "smbShareName": "Share name",
+  "smbLegacy": "Use SMB 2.1 signing",
+  "smbLegacyHelp": "Traffic is signed but not encrypted. Use only on a trusted network.",
+  "smbEncrypted": "Requires SMB 3 encryption. No automatic downgrade.",
+  "smbCredentials": "Check the account, password and share permissions.",
+  "smbUnavailable": "Cannot connect. Check the server, share, network and SMB mode.",
+  "smbChanged": "The file or share changed. Refresh and check the original before retrying.",
+  "smbInvalid": "Enter a server and a single share name without a path.",
+  "smbDuplicate": "This share is already configured. Edit it in Sources.",
+  "smbEmpty": "No folders or supported files here.",
+  "smbSpace": "Not enough space for the download and library copy.",
+  "smbImportFailed": "Download or import failed. Check the file and retry.",
+  "smbReady": "Available offline in your library",
+  "smbReenter": "Enter the account and password again to update this share."
 }

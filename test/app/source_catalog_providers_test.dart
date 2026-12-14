@@ -89,7 +89,7 @@ void main() {
     },
   );
 
-  test('真实 Provider 装配四类适配器，数据库与三类认证客户端保持隔离', () async {
+  test('搜索适配器与 SMB 目录客户端隔离，各来源使用独立认证', () async {
     final database = LocalDatabase.forTesting(NativeDatabase.memory());
     final tokens = MemoryMansouTokens()..values['mansou'] = 'mansou-only';
     final audioTokens = MemoryMansouTokens()..values['abs'] = 'abs-only';
@@ -184,7 +184,20 @@ void main() {
     });
     final registry =
         container.read(sourceCatalogProvider) as SourceCatalogRegistry;
-    expect(registry.adapters.keys.toSet(), LibrarySourceKind.values.toSet());
+    // 文件共享只提供分层浏览，不能作为全局搜索目录。
+    expect(registry.adapters.keys.toSet(), {
+      LibrarySourceKind.local,
+      LibrarySourceKind.opds,
+      LibrarySourceKind.mansou,
+      LibrarySourceKind.audiobookshelf,
+      LibrarySourceKind.kavita,
+      LibrarySourceKind.plugin,
+    });
+    expect(
+      container.read(smbSourcesProvider).client,
+      same(container.read(smbClientProvider)),
+    );
+    expect(container.read(smbCredentialsProvider), isNot(same(tokens)));
     const local = LibrarySource(
       id: 'local',
       kind: LibrarySourceKind.local,

@@ -1,3 +1,8 @@
+import 'package:fbooks/data/kavita/kavita_original_files.dart';
+import 'package:fbooks/application/smb/smb_source.dart';
+import 'package:fbooks/application/smb/smb_importer.dart';
+import 'package:fbooks/data/smb/native_smb_client.dart';
+import 'package:fbooks/data/smb/secure_smb_credentials.dart';
 import 'package:fbooks/application/plugins/plugin_source_manager.dart';
 import 'package:fbooks/data/plugins/http_plugin_catalog.dart';
 import 'package:fbooks/data/plugins/local_plugin_importer.dart';
@@ -308,6 +313,29 @@ final mansouCatalogProvider = Provider<HttpMansouCatalog>(
   ),
 );
 
+final smbClientProvider = Provider<SmbClient>((ref) => NativeSmbClient());
+final smbCredentialsProvider = Provider<MansouTokenRepository>(
+  (ref) => SecureSmbCredentials(),
+);
+final smbSourcesProvider = Provider<SmbSources>(
+  (ref) => SmbSources(
+    ref.watch(librarySourceRepositoryProvider),
+    ref.watch(smbCredentialsProvider),
+    ref.watch(smbClientProvider),
+  ),
+);
+final smbImporterProvider = Provider<SmbImporter>(
+  (ref) => SmbImporter(
+    validate: validateDownloadedOriginal,
+    sources: ref.watch(smbSourcesProvider),
+    books: ref.watch(publicationRepositoryProvider),
+    importer: ref.watch(localPublicationImporterProvider),
+    repairer: ref.watch(localPublicationRepairerProvider),
+    identity: const FileSharedPublicationIdentity(),
+    coordinator: ref.watch(publicationImportCoordinatorProvider),
+    freeBytes: ref.watch(availableStorageBytesProvider),
+  ),
+);
 final kavitaTokenRepositoryProvider = Provider<MansouTokenRepository>(
   (ref) => SecureKavitaTokenRepository(),
 );
@@ -1695,6 +1723,7 @@ final trackedDownloadsProvider = Provider<TrackedDownloads>(
     opdsImporter: () => ref.read(opdsAcquisitionImporterProvider),
     mansouImporter: () => ref.read(mansouDownloadImporterProvider),
     audioImporter: () => ref.read(audiobookshelfImporterProvider),
+    smbImporter: () => ref.read(smbImporterProvider),
     kavitaImporter: () => ref.read(kavitaImporterProvider),
     pluginImporter: (book, token, progress) => ref
         .read(pluginImporterProvider)

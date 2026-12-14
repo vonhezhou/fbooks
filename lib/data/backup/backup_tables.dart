@@ -1,3 +1,4 @@
+import 'package:fbooks/application/smb/smb_source.dart';
 import 'package:fbooks/application/plugins/source_plugin.dart';
 
 import 'dart:convert';
@@ -163,6 +164,13 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
   }
   for (final row in normalized['stored_library_sources']!) {
     final kind = LibrarySourceKind.values.byName(row['kind'] as String);
+    if (kind == LibrarySourceKind.smb) {
+      final endpoint = row['endpoint'];
+      if (endpoint is! String ||
+          checkedSmbEndpoint(Uri.parse(endpoint)).toString() != endpoint) {
+        throw const FormatException('Invalid SMB backup endpoint');
+      }
+    }
     if (kind == LibrarySourceKind.plugin) {
       final plugin = SourcePlugin.parse(row['pluginManifest'] as String);
       if (plugin.endpoint(row['endpoint'] as String).toString() !=

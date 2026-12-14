@@ -12,6 +12,7 @@ import 'package:fbooks/data/import/system_file_open_source.dart';
 import 'package:fbooks/data/preferences/shared_preferences_app_settings_repository.dart';
 import 'package:fbooks/domain/settings/app_settings.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdfrx/pdfrx.dart';
@@ -20,6 +21,12 @@ void main(List<String> arguments) {
   runZonedGuarded<Future<void>>(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+      LicenseRegistry.addLicense(() async* {
+        yield LicenseEntryWithLineBreaks(const [
+          'libsmb2',
+          'OpenSSL',
+        ], await rootBundle.loadString('assets/licenses/smb.txt'));
+      });
       await initializeDesktopWindow();
       final AppWindowController appWindowController = isDesktopTargetPlatform
           ? DesktopWindowController()

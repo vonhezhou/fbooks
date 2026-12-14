@@ -1,3 +1,4 @@
+import 'package:fbooks/features/smb/presentation/smb_source_page.dart';
 import 'package:fbooks/features/plugins/presentation/plugin_source_editor.dart';
 import 'package:fbooks/features/plugins/presentation/plugin_source_page.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
@@ -46,6 +47,12 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
                 Icons.extension_outlined,
                 l10n.pluginSource,
               ),
+              if (smbSupported)
+                (
+                  LibrarySourceKind.smb,
+                  Icons.folder_shared_outlined,
+                  l10n.smbShare,
+                ),
               (LibrarySourceKind.opds, Icons.cloud_outlined, 'OPDS'),
               (LibrarySourceKind.kavita, Icons.menu_book_outlined, 'Kavita'),
               (LibrarySourceKind.mansou, Icons.dns_outlined, 'Mansou'),
@@ -66,6 +73,8 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
     );
     if (!context.mounted) return;
     switch (kind) {
+      case LibrarySourceKind.smb:
+        await showSmbEditor(context);
       case LibrarySourceKind.plugin:
         await showPluginSourceEditor(context);
       case LibrarySourceKind.local:
@@ -186,7 +195,9 @@ Future<void> openSource(
   bool embedded = false,
 }) => Navigator.of(context).push(
   MaterialPageRoute<void>(
-    builder: (context) => source.kind == LibrarySourceKind.plugin
+    builder: (context) => source.kind == LibrarySourceKind.smb
+        ? SmbSourcePage(source: source, embedded: embedded)
+        : source.kind == LibrarySourceKind.plugin
         ? PluginSourcePage(source: source, embedded: embedded)
         : source.kind == LibrarySourceKind.opds
         ? OpdsCatalogPage(source: source, embedded: embedded)
@@ -224,7 +235,9 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
       return;
     }
     if (action == 'edit') {
-      if (source.kind == LibrarySourceKind.plugin) {
+      if (source.kind == LibrarySourceKind.smb) {
+        await showSmbEditor(context, source: source);
+      } else if (source.kind == LibrarySourceKind.plugin) {
         await showPluginSourceEditor(context, source: source);
       } else if (source.kind == LibrarySourceKind.kavita) {
         await showKavitaSourceEditor(context, source: source);
@@ -243,7 +256,11 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
     });
     try {
       if (action == 'test') {
-        if (source.kind == LibrarySourceKind.plugin) {
+        if (source.kind == LibrarySourceKind.smb) {
+          await ref
+              .read(smbSourcesProvider)
+              .browse(source, const [], MansouImportCancellation());
+        } else if (source.kind == LibrarySourceKind.plugin) {
           await ref
               .read(sourceCatalogProvider)
               .search(
@@ -297,7 +314,9 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
           ),
         );
         if (confirmed == true) {
-          if (source.kind == LibrarySourceKind.plugin) {
+          if (source.kind == LibrarySourceKind.smb) {
+            await ref.read(smbSourcesProvider).remove(source);
+          } else if (source.kind == LibrarySourceKind.plugin) {
             await ref.read(pluginSourceManagerProvider).remove(source);
           } else if (source.kind == LibrarySourceKind.kavita) {
             await ref.read(kavitaSourceManagerProvider).remove(source);
@@ -309,11 +328,13 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
           ref.invalidate(librarySourcesProvider);
         }
       }
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
         setState(
           () => _message = action == 'test'
-              ? l10n.sourceSearchFailed
+              ? source.kind == LibrarySourceKind.smb
+                    ? smbError(l10n, error)
+                    : l10n.sourceSearchFailed
               : l10n.sourceRemoveFailed,
         );
       }
@@ -350,6 +371,8 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
                   ? 'Kavita'
                   : source.kind == LibrarySourceKind.plugin
                   ? l10n.pluginSource
+                  : source.kind == LibrarySourceKind.smb
+                  ? l10n.smbShare
                   : 'Mansou'} · ${source.endpoint?.host ?? ''}',
             ),
             onTap: _busy ? null : () => _action('edit'),

@@ -69,7 +69,7 @@ Mansou 后续管理、外部插件
 
 保持 P3，排在当前 P1 性能和 P2 数据安全工作之后；协议内优先 SMB 2/3，随后评估
 HTTPS WebDAV，补充无需部署书库服务的 NAS／文件共享取书场景。先做只读目录浏览、
-下载及本地离线阅读，复用托管导入与阅读器；SMB 已完成[独立客户端评估](smb-client-evaluation.md)，首期范围待确认，验收见
+下载及本地离线阅读，复用托管导入与阅读器；SMB 已接入[只读共享与离线导入](smb-client-evaluation.md)，平台验收见
 [远程文件任务](../tasks/reader-feature-backlog.md#远程文件来源)。
 
 SFTP 保留 P4 条件性评估，FTP／FTPS 暂缓；远程直接阅读及同步另行评审，

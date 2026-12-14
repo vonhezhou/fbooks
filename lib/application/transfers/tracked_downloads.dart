@@ -1,3 +1,5 @@
+import 'package:fbooks/application/smb/smb_source.dart';
+import 'package:fbooks/application/smb/smb_importer.dart';
 import 'package:fbooks/application/kavita/kavita_client.dart';
 
 import 'dart:async';
@@ -22,6 +24,7 @@ class TrackedDownloads {
     required this.mansouImporter,
     required this.audioImporter,
     required this.urlImporter,
+    this.smbImporter,
     this.kavitaImporter,
     this.pluginImporter,
   });
@@ -31,6 +34,7 @@ class TrackedDownloads {
     void Function(double)?,
   )?
   pluginImporter;
+  final SmbImporter Function()? smbImporter;
   final KavitaImporter Function()? kavitaImporter;
   final TransferTasks tasks;
   final OpdsAcquisitionImporter Function() opdsImporter;
@@ -85,6 +89,38 @@ class TrackedDownloads {
       },
     );
     return execute(false);
+  }
+
+  Future<Publication> smb(LibrarySource source, SmbEntry entry) {
+    var token = MansouImportCancellation();
+    return _run(
+      key: entry.identity(source).toString(),
+      title: entry.name,
+      cancel: () => token.isCancelled = true,
+      cancelled: () => token.isCancelled,
+      operation: (id, retrying) {
+        if (retrying) {
+          token = MansouImportCancellation();
+          tasks.setCancellation(id, () => token.isCancelled = true);
+        }
+        return smbImporter!().acquire(
+          source,
+          entry,
+          token,
+          progress: (received) => tasks.update(
+            id,
+            TransferStage.transferring,
+            receivedBytes: received,
+            totalBytes: entry.size,
+            fraction: received / entry.size!,
+          ),
+          committing: () {
+            tasks.setCancellation(id, null);
+            tasks.update(id, TransferStage.importing);
+          },
+        );
+      },
+    );
   }
 
   Future<Publication> opds({

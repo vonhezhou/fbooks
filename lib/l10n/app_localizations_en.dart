@@ -3138,4 +3138,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pluginAuthFailed =>
       'Authentication failed. Edit the connection credentials and retry.';
+
+  @override
+  String get smbShare => 'SMB network share';
+
+  @override
+  String get smbHost => 'Server name or IPv4 address';
+
+  @override
+  String get smbShareName => 'Share name';
+
+  @override
+  String get smbLegacy => 'Use SMB 2.1 signing';
+
+  @override
+  String get smbLegacyHelp =>
+      'Traffic is signed but not encrypted. Use only on a trusted network.';
+
+  @override
+  String get smbEncrypted =>
+      'Requires SMB 3 encryption. No automatic downgrade.';
+
+  @override
+  String get smbCredentials =>
+      'Check the account, password and share permissions.';
+
+  @override
+  String get smbUnavailable =>
+      'Cannot connect. Check the server, share, network and SMB mode.';
+
+  @override
+  String get smbChanged =>
+      'The file or share changed. Refresh and check the original before retrying.';
+
+  @override
+  String get smbInvalid =>
+      'Enter a server and a single share name without a path.';
+
+  @override
+  String get smbDuplicate =>
+      'This share is already configured. Edit it in Sources.';
+
+  @override
+  String get smbEmpty => 'No folders or supported files here.';
+
+  @override
+  String get smbSpace => 'Not enough space for the download and library copy.';
+
+  @override
+  String get smbImportFailed =>
+      'Download or import failed. Check the file and retry.';
+
+  @override
+  String get smbReady => 'Available offline in your library';
+
+  @override
+  String get smbReenter =>
+      'Enter the account and password again to update this share.';
 }

@@ -55,6 +55,11 @@ This repository is a clean implementation with a working first reading slice:
   clipped articles using bundled offline fonts.
 - render supported SVG illustrations in EPUB and managed text documents, including
   packaged raster resources and generated local SVG covers.
+- browse SMB network shares on Android, iOS and macOS and import individual supported
+  book and audio files for offline use. Enter a server hostname or IPv4 address, a share
+  name and an account in Settings → Sources. SMB3 encryption is required by default.
+  The optional SMB 2.1 mode signs traffic without encrypting file contents.
+  See [SMB setup and limitations](docs/smb-client-evaluation.md).
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - connect built-in Kavita libraries with a securely stored Auth Key, browse and search series,
   download individual EPUB/CBZ/PDF originals for local reading, and stream supported
@@ -101,7 +106,7 @@ for completed capabilities and pending real-device acceptance.
 
 The confirmed navigation order is Library, Collections, Browse, Search, and Settings.
 Source management lives in Settings, with a shortcut from Browse. Browse hosts
-supported OPDS and Audiobookshelf catalogs and retains directory navigation across
+supported catalogs and SMB shares and retains directory navigation across
 tabs. Files, folders, links, and Wi-Fi transfers share the library’s Add books
 entry. The library toolbar opens Transfers, with All, Downloads and Wi-Fi tabs.
 Wi-Fi browser batches upload and import each book before continuing; closing the
