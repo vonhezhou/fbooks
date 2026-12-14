@@ -1,0 +1,46 @@
+{
+  "task": "ABS-01",
+  "scope": "Manual two-way audiobook playback position only",
+  "date": "2026-12-14",
+  "status": "passed",
+  "schemaChanged": false,
+  "checks": {
+    "analyze": "clean",
+    "related": 31,
+    "fullSuite": 6002,
+    "widgetPreviewWidths": [
+      360,
+      800,
+      1280
+    ],
+    "scenarios": [
+      "Cross-track boundaries and completion",
+      "Missing progress versus zero",
+      "Stale local and remote positions, credential rotation and mismatched item",
+      "Rejected timeline reordering, changed local and remote bytes",
+      "Playback guard, cancellation and concurrent confirmations",
+      "Ambiguous upload response followed by read-only preview",
+      "Cancel dialog before explicit upload"
+    ]
+  },
+  "officialContract": {
+    "version": "2.38.0",
+    "commit": "1430c9fc642d586ff91c8d4cbed20aab2c47e473",
+    "archiveSha256": "91eef86158663183c224fb90c158a7cc6567dbc73eef9f748707667b41a21b84",
+    "runtime": "Node 22.23.4, SQLite 3.44.2, FFmpeg/ffprobe",
+    "isolation": "Disposable local loopback API, synthetic account and two synthetic MP3 tracks",
+    "results": [
+      "GET absent progress 404",
+      "PATCH finished, verified by GET",
+      "PATCH four seconds before end clears finished without resetting position, verified by GET",
+      "Adopt restored second track position and preserved 1.25x rate",
+      "PATCH invalid fixture token 401"
+    ]
+  },
+  "limits": [
+    "Confirmation rereads the whole audiobook over the network for hash verification",
+    "No conditional server write, another client can race the final request",
+    "Widget previews only, no native device UI or existing account used",
+    "No listening session, automatic reporting or ebook pairing"
+  ]
+}

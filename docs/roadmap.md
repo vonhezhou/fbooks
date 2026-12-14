@@ -63,7 +63,7 @@ schema 18 显式迁移、备份隔离及完整 5964 项测试通过；[手机／
 CBT 可复用现有 Dart 库。CBR 已在 macOS 和双端模拟器完成本机读取探针，
 旧 RAR 存储成员损坏漏检，原生内存仍需独立限额，用户确认 CBR／CBT／CB7 均暂缓。
 Mansou 后续管理、外部插件
-和 Audiobookshelf 扩展也按各自条件选题，统一见[服务与格式任务](../tasks/reader-feature-backlog.md#p3服务书源及格式扩展)。
+和 Audiobookshelf 后续扩展按各自条件选题。已接入[手动播放进度同步](validation/audiobookshelf-progress-20261214.json)，播放会话和 ebookFile 配对见[服务与格式任务](../tasks/reader-feature-backlog.md#p3服务书源及格式扩展)。
 
 ### 远程文件来源
 

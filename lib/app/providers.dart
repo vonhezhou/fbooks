@@ -1,3 +1,4 @@
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_progress_sync.dart';
 import 'package:fbooks/data/kavita/kavita_original_files.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
 import 'package:fbooks/application/remote_files/remote_file_importer.dart';
@@ -413,6 +414,23 @@ final audiobookshelfSourceManagerProvider =
         ref.watch(publicationRepositoryProvider),
       ),
     );
+final audiobookshelfProgressSyncProvider = Provider<AudiobookshelfProgressSync>(
+  (ref) {
+    final database = ref.watch(localDatabaseProvider);
+    return AudiobookshelfProgressSync(
+      inspector: ref.watch(audioFileInspectorProvider),
+      books: ref.watch(publicationRepositoryProvider),
+      tracks: ref.watch(audioTrackRepositoryProvider),
+      client: ref.watch(audiobookshelfClientProvider),
+      transaction: (action) => database.transaction(action),
+      playerOpen: (id) async {
+        final controller = ref.read(audioControllerProvider);
+        await controller.initialize();
+        return controller.state.track?.publicationId == id;
+      },
+    );
+  },
+);
 final audiobookshelfImporterProvider = Provider<AudiobookshelfImporter>(
   (ref) => LocalAudiobookshelfImporter(
     client: ref.watch(audiobookshelfClientProvider),

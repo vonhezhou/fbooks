@@ -8,6 +8,10 @@ class AudiobookshelfTestServer {
   late HttpServer server;
   int? failDownload;
   int? truncateDownload;
+  Map<String, dynamic>? progress;
+  bool failAfterPatch = false;
+  bool reverseTimeline = false;
+  final updates = <Map<String, dynamic>>[];
   bool malformed = false;
   bool changed = false;
   bool omitSecond = false;
@@ -47,6 +51,14 @@ class AudiobookshelfTestServer {
       },
       'tags': ['Sample'],
       if (coverBytes != null || failCover) 'coverPath': '/server/cover.png',
+      'tracks': [
+        for (final i in [1, 2])
+          {
+            'ino': 'file-${reverseTimeline ? 3 - i : i}',
+            'startOffset': (i - 1) * 60,
+            'duration': 60,
+          },
+      ],
       'audioFiles': [
         for (final i in (omitSecond ? [1] : [2, 1]))
           {
@@ -65,6 +77,27 @@ class AudiobookshelfTestServer {
       requests.add('${request.method} ${request.uri}');
       if (request.headers.value('authorization') != 'Bearer test-token') {
         request.response.statusCode = 401;
+      } else if (request.uri.path.endsWith('/me/progress/item-1')) {
+        if (request.method == 'PATCH') {
+          final body = jsonDecode(
+            await utf8.decoder.bind(request).join(),
+          ) as Map<String, dynamic>;
+          updates.add(body);
+          progress = {
+            'id': 'progress',
+            'libraryItemId': 'item-1',
+            'mediaItemType': 'book',
+            'duration': 120,
+            'lastUpdate': updates.length,
+            'currentTime': body['currentTime'],
+            'isFinished': body['isFinished'] ?? false,
+          };
+          request.response.statusCode = failAfterPatch ? 503 : 200;
+        } else if (progress == null) {
+          request.response.statusCode = 404;
+        } else {
+          request.response.write(jsonEncode(progress));
+        }
       } else if (request.uri.path.endsWith('/libraries')) {
         request.response.write(
           jsonEncode({

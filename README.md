@@ -71,7 +71,11 @@ This repository is a clean implementation with a working first reading slice:
   single-file CBZ chapters online without reporting prefetched pages as read, and manually
   preview and confirm two-way progress sync for verified single-original CBZ/PDF chapters;
 - connect Audiobookshelf with a securely stored API token, browse book libraries,
-  search and download supported MP3/M4A/M4B multi-track audiobooks for offline playback;
+  search and download supported MP3/M4A/M4B multi-track audiobooks for offline playback.
+  Open a downloaded book’s details and select **Sync playback progress** to compare
+  positions and explicitly upload or adopt one. End playback first. Confirmation streams
+  all tracks again to check SHA-256 without keeping a second copy. There is no automatic
+  reporting or background retry;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;
 - rate books and edit their metadata with per-field source overrides, keeping user

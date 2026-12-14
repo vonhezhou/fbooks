@@ -2634,6 +2634,30 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get absSyncTitle => '同步播放进度';
+
+  @override
+  String get absSyncHelp => '预览只读取位置。确认后会从服务器重新读取整本音频以核对内容，不额外保存副本。建议使用无线局域网。';
+
+  @override
+  String get absSyncPlaying => '请先结束本书播放，再预览进度。';
+
+  @override
+  String get absSyncUnsupported => '请确认已下载整本书，且两端音轨内容、顺序与时长相符。';
+
+  @override
+  String get absSyncChoose => '两端位置不同，请选择要保留的位置。';
+
+  @override
+  String get absSyncEmpty => '尚无播放进度。';
+
+  @override
+  String get absSyncFinished => '已听完';
+
+  @override
+  String get absSyncVerify => '同步前将重新读取整本音频。';
+
+  @override
   String get kavitaSyncTitle => '同步阅读进度';
 
   @override

@@ -5005,6 +5005,54 @@ abstract class AppLocalizations {
   /// **'Online pages: {count} · Server position: {page}'**
   String kavitaPageStream(int count, String page);
 
+  /// No description provided for @absSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync playback progress'**
+  String get absSyncTitle;
+
+  /// No description provided for @absSyncHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview only reads the positions. Confirmation streams the entire audiobook again to verify its contents without saving another copy. Wi-Fi is recommended.'**
+  String get absSyncHelp;
+
+  /// No description provided for @absSyncPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'End playback of this book before previewing progress.'**
+  String get absSyncPlaying;
+
+  /// No description provided for @absSyncUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the complete book and check that both copies have matching tracks, order and durations.'**
+  String get absSyncUnsupported;
+
+  /// No description provided for @absSyncChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Positions differ. Choose which one to keep.'**
+  String get absSyncChoose;
+
+  /// No description provided for @absSyncEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No playback progress yet.'**
+  String get absSyncEmpty;
+
+  /// No description provided for @absSyncFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get absSyncFinished;
+
+  /// No description provided for @absSyncVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification will stream the entire audiobook again.'**
+  String get absSyncVerify;
+
   /// No description provided for @kavitaSyncTitle.
   ///
   /// In en, this message translates to:

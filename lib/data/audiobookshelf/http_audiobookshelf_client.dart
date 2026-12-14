@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_progress_sync.dart';
+import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
@@ -11,7 +14,8 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:http/http.dart' as http;
 
-class HttpAudiobookshelfClient implements AudiobookshelfClient {
+class HttpAudiobookshelfClient
+    implements AudiobookshelfClient, AudiobookshelfProgressClient {
   const HttpAudiobookshelfClient(this.httpClient, this.tokens);
   final http.Client httpClient;
   final MansouTokenRepository tokens;
@@ -41,7 +45,15 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
     LibrarySource source,
     Uri uri,
     MansouImportCancellation cancellation,
-  ) async {
+  ) => _send(source, uri, cancellation);
+
+  Future<http.StreamedResponse> _send(
+    LibrarySource source,
+    Uri uri,
+    MansouImportCancellation cancellation, {
+    String? credentialDigest,
+    Map<String, Object>? progress,
+  }) async {
     cancellation.check();
     final base = normalizeAudiobookshelfEndpoint(source.endpoint.toString());
     if (uri.origin != base.origin ||
@@ -52,10 +64,13 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
     }
     final token = await tokens.load(source.id);
     cancellation.check();
+    if (credentialDigest != null && _digest(token) != credentialDigest) {
+      throw AudioSyncFailure.changed;
+    }
     final timeoutAbort = Completer<void>();
     final request =
         http.AbortableRequest(
-            'GET',
+            progress == null ? 'GET' : 'PATCH',
             uri,
             abortTrigger: Future.any([
               cancellation.whenCancelled,
@@ -64,6 +79,10 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
           )
           ..followRedirects = false
           ..headers['Authorization'] = 'Bearer ${token ?? ''}';
+    if (progress != null) {
+      request.headers['Content-Type'] = 'application/json';
+      request.body = jsonEncode(progress);
+    }
     try {
       final response = await httpClient
           .send(request)
@@ -91,11 +110,13 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
     List<String> segments,
     MansouImportCancellation cancellation, {
     Map<String, String>? query,
+    String? credentialDigest,
   }) async {
-    final response = await request(
+    final response = await _send(
       source,
       endpoint(source, segments, query: query),
       cancellation,
+      credentialDigest: credentialDigest,
     );
     final bytes = await response.stream
         .timeout(const Duration(seconds: 30))
@@ -103,6 +124,138 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
         .join();
     cancellation.check();
     return jsonDecode(bytes) as Map<String, dynamic>;
+  }
+
+  String _digest(String? token) {
+    if (token == null || token.isEmpty) throw AudioSyncFailure.changed;
+    return sha256.convert(utf8.encode(token)).toString();
+  }
+
+  int _ms(Object? seconds) {
+    if (seconds is! num || !seconds.isFinite || seconds < 0) {
+      throw AudioSyncFailure.unsupported;
+    }
+    return (seconds * 1000).round();
+  }
+
+  @override
+  Future<AudioSyncRemote> readProgress(
+    CatalogBook book,
+    MansouImportCancellation cancel,
+  ) async {
+    final source = book.source;
+    final digest = _digest(await tokens.load(source.id));
+    final item = await _json(
+      source,
+      ['items', book.key],
+      cancel,
+      query: {'expanded': '1'},
+      credentialDigest: digest,
+    );
+    final details = _book(source, item);
+    final timeline = item['media']['tracks'] as List?;
+    if (details == null ||
+        details.identity != book.identity ||
+        timeline == null ||
+        timeline.isEmpty ||
+        timeline.length != details.audioTracks.length) {
+      throw AudioSyncFailure.unsupported;
+    }
+    final tracks = <ServerTrack>[];
+    var end = 0;
+    for (final (i, t) in timeline.indexed) {
+      final audio = details.audioTracks[i];
+      final start = _ms(t['startOffset']);
+      if (start != end ||
+          t['ino'] == null ||
+          t['ino'].toString() != audio.key) {
+        throw AudioSyncFailure.unsupported;
+      }
+      // 使用累计边界取整，避免长书每轨舍入误差相加。
+      final duration = t['duration'];
+      if (duration is! num || duration <= 0) throw AudioSyncFailure.unsupported;
+      end = _ms((t['startOffset'] as num) + duration);
+      tracks.add((file: audio.acquisition.href, durationMs: end - start));
+    }
+    ServerPosition? progress;
+    try {
+      final data = await _json(
+        source,
+        ['me', 'progress', book.key],
+        cancel,
+        credentialDigest: digest,
+      );
+      if (data['libraryItemId'] != book.key ||
+          data['episodeId'] != null ||
+          data['mediaItemType'] != 'book' ||
+          data['id'] is! String ||
+          data['lastUpdate'] is! int ||
+          data['isFinished'] is! bool ||
+          (_ms(data['duration']) - end).abs() > 1) {
+        throw AudioSyncFailure.unsupported;
+      }
+      progress = (
+        id: data['id'] as String,
+        updated: data['lastUpdate'] as int,
+        timeMs: _ms(data['currentTime']),
+        finished: data['isFinished'] as bool,
+      );
+    } on MansouRequestException catch (e) {
+      if (e.statusCode != 404) rethrow;
+    }
+    return (tracks: tracks, progress: progress, credentialDigest: digest);
+  }
+
+  @override
+  Future<void> verifyTracks(
+    CatalogBook book,
+    List<AudioTrack> tracks,
+    String credentialDigest,
+    MansouImportCancellation cancel,
+  ) async {
+    for (final track in tracks) {
+      cancel.check();
+      final response = await _send(
+        book.source,
+        track.sourceLocation!,
+        cancel,
+        credentialDigest: credentialDigest,
+      );
+      final digest = await sha256
+          .bind(response.stream.timeout(const Duration(seconds: 30)))
+          .first;
+      cancel.check();
+      if (digest.toString() != track.revision) throw AudioSyncFailure.changed;
+    }
+  }
+
+  @override
+  Future<void> uploadProgress(
+    CatalogBook book,
+    String credentialDigest,
+    int timeMs,
+    int totalMs,
+    MansouImportCancellation cancel,
+  ) async {
+    if (totalMs <= 0 || timeMs < 0 || timeMs > totalMs) {
+      throw AudioSyncFailure.unsupported;
+    }
+    final response = await _send(
+      book.source,
+      endpoint(book.source, ['me', 'progress', book.key]),
+      cancel,
+      credentialDigest: credentialDigest,
+      progress: {
+        'duration': totalMs / 1000,
+        'currentTime': timeMs / 1000,
+        'progress': timeMs / totalMs,
+        // ABS 取消完读时显式传 false 会清零 currentTime。按精确位置更新，禁用默认十秒提前完读。
+        if (timeMs == totalMs) 'isFinished': true,
+        'markAsFinishedTimeRemaining': timeMs == totalMs ? 1 : 0,
+      },
+    );
+    await response.stream.drain<void>().timeout(const Duration(seconds: 30));
+    cancel.check();
   }
 
   @override

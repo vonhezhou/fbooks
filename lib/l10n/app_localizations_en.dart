@@ -2783,6 +2783,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get absSyncTitle => 'Sync playback progress';
+
+  @override
+  String get absSyncHelp =>
+      'Preview only reads the positions. Confirmation streams the entire audiobook again to verify its contents without saving another copy. Wi-Fi is recommended.';
+
+  @override
+  String get absSyncPlaying =>
+      'End playback of this book before previewing progress.';
+
+  @override
+  String get absSyncUnsupported =>
+      'Download the complete book and check that both copies have matching tracks, order and durations.';
+
+  @override
+  String get absSyncChoose => 'Positions differ. Choose which one to keep.';
+
+  @override
+  String get absSyncEmpty => 'No playback progress yet.';
+
+  @override
+  String get absSyncFinished => 'Finished';
+
+  @override
+  String get absSyncVerify =>
+      'Verification will stream the entire audiobook again.';
+
+  @override
   String get kavitaSyncTitle => 'Sync reading progress';
 
   @override

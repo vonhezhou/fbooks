@@ -1,3 +1,4 @@
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_progress_sync.dart';
 import 'package:fbooks/application/library/publication_cover_store.dart';
 import 'package:fbooks/data/audio/embedded_audio_metadata_reader.dart';
 
@@ -119,6 +120,210 @@ void main() {
     await server.close();
     await database.close();
     await directory.delete(recursive: true);
+  });
+
+  group('manual playback sync', () {
+    late Publication saved;
+    late List<AudioTrack> queue;
+    late AudiobookshelfProgressSync sync;
+    late MansouImportCancellation cancel;
+    late bool playing;
+    void remote(double seconds, {bool finished = false}) {
+      server.progress = {
+        'id': 'p',
+        'libraryItemId': 'item-1',
+        'mediaItemType': 'book',
+        'duration': 120,
+        'lastUpdate': 10,
+        'currentTime': seconds,
+        'isFinished': finished,
+      };
+    }
+
+    Future<void> local(int index, int ms) => tracks.saveProgress(
+      queue[index].id,
+      revision: queue[index].revision,
+      position: Duration(milliseconds: ms),
+      duration: queue[index].duration,
+      rate: 1.25,
+    );
+    setUp(() async {
+      playing = false;
+      cancel = MansouImportCancellation();
+      saved = await importer.acquire(book, cancel);
+      queue = await tracks.list(saved.id);
+      sync = AudiobookshelfProgressSync(
+        books: books,
+        tracks: tracks,
+        inspector: _Inspector(),
+        client: client,
+        transaction: (action) => database.transaction(action),
+        playerOpen: (_) async => playing,
+      );
+    });
+    test(
+      'missing remote is not zero, upload maps second track and reads back',
+      () async {
+        await local(1, 5150);
+        final preview = await sync.preview(saved.id, cancel);
+        expect(preview.server, isNull);
+        expect(preview.canAdopt, isFalse);
+        expect(preview.local!.timeMs, 65150);
+        expect(server.updates, isEmpty);
+        await sync.confirm(preview, upload: true, cancel: cancel);
+        expect(server.updates.single['currentTime'], 65.15);
+        expect(server.updates.single.containsKey('isFinished'), isFalse);
+        expect(server.updates.single['markAsFinishedTimeRemaining'], 0);
+        expect((await sync.preview(saved.id, cancel)).same, isTrue);
+      },
+    );
+    test('boundary resumes on next track at zero and retains rate', () async {
+      await local(1, 7000);
+      await local(0, 2150);
+      remote(60);
+      final preview = await sync.preview(saved.id, cancel);
+      expect(preview.server!.index, 1);
+      await sync.confirm(preview, upload: false, cancel: cancel);
+      final result = (await tracks.resumeTrack(saved.id))!;
+      expect(result.id, queue[1].id);
+      expect(result.position, Duration.zero);
+      expect(result.rate, 1.25);
+      expect(server.updates, isEmpty);
+      expect(
+        (await tracks.find(queue.first.id))!.position.inMilliseconds,
+        2150,
+      );
+    });
+    test('finished server position maps to final track end', () async {
+      remote(119, finished: true);
+      await sync.confirm(
+        await sync.preview(saved.id, cancel),
+        upload: false,
+        cancel: cancel,
+      );
+      final track = (await tracks.resumeTrack(saved.id))!;
+      expect(track.id, queue.last.id);
+      expect(track.position, track.duration);
+    });
+    test('changed remote or local position invalidates confirmation', () async {
+      await local(0, 1000);
+      remote(65);
+      final shown = await sync.preview(saved.id, cancel);
+      remote(66);
+      await expectLater(
+        sync.confirm(shown, upload: true, cancel: cancel),
+        throwsA(AudioSyncFailure.changed),
+      );
+      final next = await sync.preview(saved.id, cancel);
+      await local(0, 8000);
+      await expectLater(
+        sync.confirm(next, upload: false, cancel: cancel),
+        throwsA(AudioSyncFailure.changed),
+      );
+      expect((await tracks.resumeTrack(saved.id))!.position.inSeconds, 8);
+      expect(server.updates, isEmpty);
+    });
+    test(
+      'reorder, changed bytes, player and cancellation block writes',
+      () async {
+        await local(0, 3100);
+        final shown = await sync.preview(saved.id, cancel);
+        playing = true;
+        await expectLater(
+          sync.confirm(shown, upload: true, cancel: cancel),
+          throwsA(AudioSyncFailure.playerOpen),
+        );
+        playing = false;
+        server.reverseTimeline = true;
+        await expectLater(
+          sync.preview(saved.id, cancel),
+          throwsA(AudioSyncFailure.unsupported),
+        );
+        server.reverseTimeline = false;
+        server.changed = true;
+        await expectLater(
+          sync.confirm(shown, upload: true, cancel: cancel),
+          throwsA(AudioSyncFailure.changed),
+        );
+        server.changed = false;
+        cancel.isCancelled = true;
+        await expectLater(
+          sync.confirm(shown, upload: true, cancel: cancel),
+          throwsA(isA<MansouImportCancelled>()),
+        );
+        expect(server.updates, isEmpty);
+      },
+    );
+    test('parallel confirmation cannot upload twice', () async {
+      await local(1, 5200);
+      final shown = await sync.preview(saved.id, cancel);
+      server.downloadStarted = Completer<void>();
+      server.waitDownload = Completer<void>();
+      final first = sync.confirm(shown, upload: true, cancel: cancel);
+      await server.downloadStarted!.future;
+      await expectLater(
+        sync.confirm(shown, upload: true, cancel: cancel),
+        throwsA(AudioSyncFailure.changed),
+      );
+      server.waitDownload!.complete();
+      await first;
+      expect(server.updates, hasLength(1));
+    });
+    test('mismatched item, invalid duration and out-of-range position are not adopted', () async {
+      remote(61);
+      server.progress!['libraryItemId'] = 'different';
+      await expectLater(
+        sync.preview(saved.id, cancel),
+        throwsA(AudioSyncFailure.unsupported),
+      );
+      remote(61);
+      server.progress!['duration'] = 121;
+      await expectLater(
+        sync.preview(saved.id, cancel),
+        throwsA(AudioSyncFailure.unsupported),
+      );
+      remote(121);
+      await expectLater(
+        sync.preview(saved.id, cancel),
+        throwsA(AudioSyncFailure.unsupported),
+      );
+      expect(server.updates, isEmpty);
+    });
+    test(
+      'local content change rejects adoption without changing the clock',
+      () async {
+        await local(1, 5000);
+        remote(20);
+        final shown = await sync.preview(saved.id, cancel);
+        await File.fromUri(queue.first.location!).writeAsBytes([0]);
+        await expectLater(
+          sync.confirm(shown, upload: false, cancel: cancel),
+          throwsA(AudioSyncFailure.changed),
+        );
+        expect((await tracks.resumeTrack(saved.id))!.position.inSeconds, 5);
+      },
+    );
+    test('credential rotation invalidates pending approval', () async {
+      await local(0, 2100);
+      final shown = await sync.preview(saved.id, cancel);
+      await tokens.save(source.id, 'new');
+      await expectLater(
+        sync.confirm(shown, upload: true, cancel: cancel),
+        throwsA(AudioSyncFailure.changed),
+      );
+      expect(server.updates, isEmpty);
+    });
+    test('uncertain response cannot trigger automatic retries', () async {
+      await local(0, 3100);
+      final shown = await sync.preview(saved.id, cancel);
+      server.failAfterPatch = true;
+      await expectLater(
+        sync.confirm(shown, upload: true, cancel: cancel),
+        throwsA(AudioSyncFailure.unconfirmed),
+      );
+      expect((await sync.preview(saved.id, cancel)).same, isTrue);
+      expect(server.updates, hasLength(1));
+    });
   });
 
   for (final fallback in [false, true]) {
