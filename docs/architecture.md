@@ -1603,6 +1603,9 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   耳机中断订阅。Android/iOS/macOS 提供原生媒体控制，Windows/Linux 提供应用内
   控制。本地播放使用 `just_audio`，Windows/Linux 后端使用 `just_audio_media_kit`
   及平台解码库。初始化失败可重试并保留已创建的 handler。
+  Android 发布版通过[资源保留规则](../android/app/src/main/res/raw/fbooks_media_keep.xml)保留按名称查找的
+  通知与播放控制图标。变更控制项时同步核对 Release APK 的资源表和系统媒体会话，
+  见[锁屏验收](validation/background-power-20261214.json)。
 - `JustAudioFileInspector` 与 `JustAudioEngine` 共用 `loadAudioDuration`。后端 ready
   仍可返回未知时长；同一次加载返回 null 后，从重放当前值的 duration 流等待真实正时长，
   上限三秒，覆盖 Android 暂停态的一秒缓冲检查。订阅在加载完成后建立，避免复用播放器时

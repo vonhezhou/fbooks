@@ -2,7 +2,7 @@
   "task": "ENV-03",
   "date": "2026-12-14",
   "base": "9996b1c",
-  "status": "preflight-passed-long-run-deferred",
+  "status": "battery-saver-deferred-powered-baseline-partial",
   "scope": "Real-device playback under battery saver with the screen locked",
   "setup": {
     "productDartFilesCompared": 512,
@@ -27,9 +27,20 @@
       "Pause then compare the persisted checkpoint before stopping"
     ],
     "maximumSampleGapMs": 30000,
-    "units": "Audio and EPUB in milliseconds, TTS in text offsets. EPUB stored position includes the cue start."
+    "units": "Audio and EPUB positions in milliseconds from the resource start, TTS in text offsets. Cue indexes start at zero."
   },
-  "devices": {
+  "limitations": [
+    "Dedicated temporary test entry point, separate database and preferences",
+    "No real call, headset, audible output quality or battery life claim",
+    "USB power throughout the long runs, power saver off. No battery or forced-idle result."
+  ],
+  "recovery": [
+    "Both files matched their pre-disconnect SHA-256. Only the foreground preflight with external power and power saver off was recorded.",
+    "The mini was opened during the intended test window. No evidence attributes the absent start records on either device to this action.",
+    "The user ended the attempt early. No background duration or interruption can be inferred. Both isolated apps remain installed.",
+    "For a future run, verify a new starting event with seconds=1860 and an advancing tick on each device before disconnecting. Confirm the power state and locked interval from the recovered records."
+  ],
+  "initialAttempt": {
     "Redmi K70 Pro": {
       "setupHistory": "First installation returned INSTALL_FAILED_USER_RESTRICTED Subsequent launch succeeded.",
       "preflight": {
@@ -77,15 +88,97 @@
       "probeStopped": true
     }
   },
-  "limitations": [
-    "Dedicated temporary test entry point, separate database and preferences",
-    "No real call, headset, audible output quality or battery life claim",
-    "No long-duration result yet"
-  ],
-  "recovery": [
-    "Both files matched their pre-disconnect SHA-256. Only the foreground preflight with external power and power saver off was recorded.",
-    "The mini was opened during the intended test window. No evidence attributes the absent start records on either device to this action.",
-    "The user ended the attempt early. No background duration or interruption can be inferred. Both isolated apps remain installed.",
-    "For a future run, verify a new starting event with seconds=1860 and an advancing tick on each device before disconnecting. Confirm the power state and locked interval from the recovered records."
-  ]
+  "connectedBaseline": {
+    "conditions": "Separate Release probe, USB power, normal power settings. Controllers and storage implementations from the app. Each phone ran the three engines sequentially. Neither test involved playback controls in the product UI.",
+    "measurement": "Longest contiguous span of playing samples in the same process, plugged in, saver off, Flutter paused, <=30 s gaps. Android also requires keyguard and noninteractive display. iOS uses background and protected data unavailable as lock evidence. Compare pause and repository readback before stop, not a cold restart.",
+    "Redmi K70 Pro": {
+      "logSha256": "e940a6947a67b20c7c22988677ef4a88fbfa13b6d7e43858ca5f853fb38b6640",
+      "singleProcess": true,
+      "results": {
+        "audio": {
+          "status": "passed-connected",
+          "paused": 1872052,
+          "stored": 1872052,
+          "samples": 129,
+          "maxGapMs": 15044,
+          "longestMs": 1870228,
+          "startPosition": 1759,
+          "endPosition": 1872010,
+          "qualifiedSamples": 129,
+          "stalledSamplePairs": 0
+        },
+        "epub": {
+          "status": "passed-connected",
+          "paused": 1863202,
+          "stored": 1863202,
+          "pausedCue": 15,
+          "storedCue": 15,
+          "samples": 129,
+          "maxGapMs": 15035,
+          "longestMs": 1870160,
+          "startPosition": 1762,
+          "endPosition": 1863015,
+          "qualifiedSamples": 129,
+          "stalledSamplePairs": 0
+        },
+        "tts": {
+          "status": "passed-connected",
+          "paused": 7052,
+          "stored": 7052,
+          "utterances": 585,
+          "samples": 129,
+          "maxGapMs": 15048,
+          "longestMs": 1870494,
+          "startPosition": 4,
+          "endPosition": 7052,
+          "qualifiedSamples": 129,
+          "lockedUtterances": 584,
+          "stalledSamplePairs": 2
+        }
+      }
+    },
+    "iPhone 12 mini": {
+      "logSha256": "81db5ccfc0d4c357edeec11301a6637cdae6e5a0a6b949c3728f447567493686",
+      "singleProcess": true,
+      "results": {
+        "audio": {
+          "status": "passed-connected",
+          "paused": 2020902,
+          "stored": 2020902,
+          "samples": 139,
+          "maxGapMs": 15011,
+          "longestMs": 1815899,
+          "startPosition": 205002,
+          "endPosition": 2020998,
+          "qualifiedSamples": 122,
+          "stalledSamplePairs": 0
+        },
+        "epub": {
+          "status": "failed-on-background-start",
+          "ticks": 1
+        },
+        "tts": {
+          "status": "failed-on-background-start",
+          "ticks": 1
+        }
+      }
+    },
+    "notes": [
+      "The first Redmi silent test stopped logging near 55 seconds. PowerKeeper logged pause zero data process. A spoken AAC control continued past 84 seconds but also showed a missing media icon error before the resource fix.",
+      "Final Redmi runs used synthetic speech for the AAC and live system TTS. EPUB reached all 16 sampled cues (0 through 15). Two adjacent TTS samples had equal offsets within passages. No sampled offset regressed.",
+      "The first summarizer added an EPUB cue start twice. The reported values use the raw checkpoint position and cue, as stored by MediaOverlayController.",
+      "An iOS environment flag initially triggered only preflight. The subsequent one-shot run used the silent AAC and extended the first timer to 2010 seconds to allow auto-lock. The first locked audio sample was at 205 seconds.",
+      "Both iOS follow-on engines reported failed on their first tick after the locked handoff. The probe recorded its own StateError only. The EPUB and cache were present. The underlying cause is unresolved. Retest from foreground per engine and capture controller errors before stop.",
+      "Both probes were stopped after collection. No system power setting was changed."
+    ]
+  },
+  "androidRelease": {
+    "failure": "Missing CustomAction icon resource ID, inactive Android media session. All six named resources absent in the pre-fix release artifacts, present in debug.",
+    "change": "Explicitly keep the notification icon and five controls resolved by name at runtime.",
+    "verification": "aapt2 verified all six in both arm64 release APKs. On Redmi the isolated build showed an active PLAYING session, a foreground media service and a nonzero Stop icon. The production APK was inspected only.",
+    "productionSha256": "f92ecb7961d2fd888f8b62c837e9ada319464ace62f2a4f315707988d70b1a49",
+    "spokenFixtureSha256": "906795dfcb6a51a330ed19171a7f312e130d935f056a58cbdcbbddba688a7e5e",
+    "analyze": "clean",
+    "fullSuitePassed": 6012
+  }
 }
