@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-14",
+  "task": "FMT-03",
+  "status": "source_evaluation_and_cbt_probe_completed_scope_pending",
+  "executionModel": "on-device bundled library; no remote conversion service or separately installed executable",
+  "productChanged": false,
+  "dependenciesChanged": false,
+  "platformProjectsChanged": false,
+  "lockedDartArchive": {
+    "version": "4.6.0",
+    "license": "MIT"
+  },
+  "candidate": {
+    "library": "libarchive",
+    "version": "3.8.11",
+    "distribution": "source-built native asset candidate; not integrated",
+    "license": "primarily BSD-2-Clause with per-file alternatives; linked dependencies require separate notices",
+    "sourceBlobs": {
+      "COPYING": "9d0bcf81ff613bf5f36d71983b75e20cd0f69213",
+      "CMakeLists.txt": "15065864a53a13546ff485ea1b28e7e98ee3077e",
+      "libarchive/archive_read_support_format_rar.c": "aeb1140c3ab166153537f1042d35d67116604a5f",
+      "libarchive/archive_read_support_format_rar5.c": "1cf5112c382ec4e29eded4b3642824855c9a0309",
+      "libarchive/archive_read_support_format_7zip.c": "1d1c6217936b24609824786d7e0bb9129435c936"
+    },
+    "confirmedLimits": [
+      "legacy RAR solid unsupported",
+      "RAR and RAR5 encrypted data unsupported",
+      "RAR5 dictionary above 64 MiB rejected",
+      "no arbitrary seek in compressed RAR or RAR5",
+      "7z LZMA requires liblzma; decoder allocation needs independent budgeting",
+      "external-command filter fallbacks must not be enabled in app"
+    ]
+  },
+  "systemObservation": {
+    "bsdtar": "3.5.3",
+    "libarchive": "3.7.4",
+    "usedForExternalRarValidation": false,
+    "notChosenAsProductRuntime": true
+  },
+  "cbtProbe": {
+    "archiveVersion": "4.6.0",
+    "scope": "self-generated CBT capability probe only",
+    "passed": true,
+    "results": {
+      "basicCbt": {
+        "pages": 3,
+        "sourceSha256": "ef6aa12f0fed8fa87b0215decbf335809a8c0a03a25f7d85fe29e9850b2a1026",
+        "sourceUnchanged": true,
+        "chineseNames": true,
+        "pixelsRetained": true
+      },
+      "strictErrors": [
+        "corrupt_header",
+        "truncated_payload",
+        "invalid_archive"
+      ],
+      "streamScan": {
+        "entries": 100,
+        "retainedEntries": 0,
+        "callbackStopAt": 3,
+        "scope": "stop at header callback; not a production cancellation implementation"
+      },
+      "identityGap": {
+        "sameNames": true,
+        "noContentCrc": true,
+        "differentOriginalSha256": true,
+        "existingZipRevisionCannotBeReused": true
+      }
+    }
+  },
+  "verification": {
+    "explicitFlutterTests": 4,
+    "flutterAnalyze": "No issues found",
+    "baselineSuite": "not rerun: no product, dependency, persistence or platform changes",
+    "nativeBuildOrRuntime": {
+      "Android": false,
+      "iOS": false,
+      "macOS": false,
+      "Windows": false,
+      "Linux": false
+    },
+    "uiVisual": "not run: no product UI changes",
+    "initialAnalyze": "one probe curly-brace lint; fixed; final analysis passed"
+  },
+  "proposedBudgetsNotImplemented": {
+    "sourceBytes": 1073741824,
+    "members": 10000,
+    "imageFileBytes": 33554432,
+    "expandedOrCacheBytes": 536870912,
+    "metadataXmlBytes": 1048576,
+    "nativeDictionaryAndImagePixels": "must be separately enforced and measured; file-byte limits insufficient"
+  },
+  "remainingDecisions": [
+    "actual CBR usage and whether to start on-device cross-platform PoC",
+    "accept documented RAR subtype limits or separately evaluate UnRAR",
+    "native binary footprint, dictionary memory and cancellation acceptance thresholds"
+  ],
+  "recommendation": "validate CBR locally first if needed; reuse Dart TAR for CBT in the shared path; defer CB7; open no format entry before readable contract passes",
+  "researchLimits": [
+    "Context7 resolution failed; official pages and exact-tag source used",
+    "pub.dev search disallowed by robots; guessed archive_reader package returned 404 and was not selected",
+    "no mobile build or runtime result inferred from host tools or upstream claims"
+  ],
+  "probeSha256": "15651eb45050b27bae44df8bcaa8cbce7b1033c893da3218853c2b5201d28f8d",
+  "sources": [
+    "https://www.libarchive.org/",
+    "https://github.com/libarchive/libarchive/tree/v3.8.11",
+    "https://github.com/libarchive/libarchive/wiki/LibarchiveFormats",
+    "https://pub.dev/packages/archive",
+    "https://www.7-zip.org/license.txt",
+    "https://www.7-zip.org/sdk.html",
+    "https://www.rarlab.com/rar_add.htm"
+  ]
+}
