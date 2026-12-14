@@ -144,6 +144,7 @@ void main() {
     },
   );
   group('offline managed imports', () {
+    late LocalDatabase db;
     late SmbImporter importer;
     late FixtureShare share;
     late LibrarySource source;
@@ -154,7 +155,7 @@ void main() {
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
       dir = await Directory.systemTemp.createTemp();
-      final db = LocalDatabase.forTesting(NativeDatabase.memory());
+      db = LocalDatabase.forTesting(NativeDatabase.memory());
       addTearDown(() async {
         await db.close();
         await dir.delete(recursive: true);
@@ -282,6 +283,50 @@ void main() {
         share.afterWrite = null;
         token = MansouImportCancellation();
         expect(await local(await get()).exists(), isTrue);
+      },
+    );
+    test(
+      'authentication failure during download allows a corrected login',
+      () async {
+        share.failure = SmbFailure.credentials;
+        await expectLater(get(), throwsA(SmbFailure.credentials));
+        expect(await File(share.destination!).parent.exists(), isFalse);
+        expect(await books.listPublications(), isEmpty);
+        await sources.save(
+          endpoint,
+          SmbLogin('reader', 'corrected'),
+          source.name,
+          previous: source,
+        );
+        share.failure = null;
+        expect(await local(await get()).readAsBytes(), share.payload);
+      },
+    );
+    test(
+      'database rejection cleans only the new file and permits retry',
+      () async {
+        final first = await get();
+        final next = SmbEntry(['next.txt'], size: 3);
+        share.payload = [4, 5, 6];
+        await db.customStatement('''
+        CREATE TEMP TRIGGER reject_import BEFORE INSERT ON stored_publications
+        BEGIN SELECT RAISE(ABORT, 'reject_smb_import'); END
+      ''');
+        await expectLater(
+          get(next),
+          throwsA(
+            predicate<Object>(
+              (e) => e.toString().contains('reject_smb_import'),
+            ),
+          ),
+        );
+        expect((await books.listPublications()).single.id, first.id);
+        expect(await local(first).readAsBytes(), [1, 2, 3]);
+        expect(await dir.list().toList(), hasLength(1));
+        expect(await File(share.destination!).parent.exists(), isFalse);
+        await db.customStatement('DROP TRIGGER reject_import');
+        expect(await local(await get(next)).readAsBytes(), share.payload);
+        expect(await books.listPublications(), hasLength(2));
       },
     );
     test('invalid comic cannot publish a file or metadata', () async {

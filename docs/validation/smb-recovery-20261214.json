@@ -1,0 +1,128 @@
+{
+  "task": "SMB-03",
+  "date": "2026-12-14",
+  "status": "passed",
+  "tests": {
+    "analyze": "clean",
+    "smb": 15,
+    "fullSuite": 5979,
+    "coverage": [
+      "Path and credential binding",
+      "Authentication failure, retry after credential edit",
+      "Interrupted, incomplete and cancelled downloads",
+      "Duplicate and missing original",
+      "SQLite rejection after managed write, prior book preserved and retry succeeds"
+    ]
+  },
+  "samba": {
+    "remoteWrites": false,
+    "related": [
+      "smb-client-20261214.json",
+      "smb-import-20261214.json"
+    ],
+    "checks": [
+      "Missing file rejected before local write",
+      "Cancellation at first progress callback after entire small file received",
+      "Retry SHA-256 matched"
+    ],
+    "midStreamCancellation": "SMB-01 independent 256 MiB probe at 8 MiB"
+  },
+  "nativeMethod": "Isolated debug apps. Synthetic six-page CBZ and fixture SMB client. Flutter pointer events select directory and file. Open managed book through reader workspace, tap forward, terminate process. Restart with client configured to fail, reopen book. Compare persisted zero-based page and rendered center pixel before and after restart.",
+  "platforms": {
+    "macOS": {
+      "logicalSize": [
+        800.0,
+        600.0
+      ],
+      "distinctProcesses": true,
+      "downloadCalls": [
+        1,
+        0
+      ],
+      "savedPageIndex": 1,
+      "reopenedPageIndex": 1,
+      "centerRgb": [
+        [
+          35,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ]
+      ]
+    },
+    "iPad simulator": {
+      "logicalSize": [
+        820.0,
+        1180.0
+      ],
+      "distinctProcesses": true,
+      "downloadCalls": [
+        1,
+        0
+      ],
+      "savedPageIndex": 1,
+      "reopenedPageIndex": 1,
+      "centerRgb": [
+        [
+          35,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ]
+      ]
+    },
+    "Android API 36 emulator": {
+      "logicalSize": [
+        411.4,
+        914.3
+      ],
+      "distinctProcesses": true,
+      "downloadCalls": [
+        1,
+        0
+      ],
+      "savedPageIndex": 1,
+      "reopenedPageIndex": 1,
+      "centerRgb": [
+        [
+          35,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ],
+        [
+          67,
+          92,
+          163
+        ]
+      ]
+    }
+  },
+  "limits": [
+    "No physical device or mobile Samba network test",
+    "Network loss and authentication failures simulated, system network unchanged",
+    "No Windows server or release distribution validation"
+  ]
+}
