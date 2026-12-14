@@ -47,13 +47,10 @@ iOS 本轮未补、桌面系统截图及初始量具失败边界保留。下列�
   本轮新增的服务原型提交已通过 rebase drop，未提交的客户端接入也已移除。
 - [x] **FMT-02：接入 RTF／DOCX／ODT（已取消）**。不开放导入或 OPDS 入口，
   不捆绑 calibre，不部署转换服务；仅在用户提出新需求时重新评估。
-- [ ] **FMT-03：评估其他漫画容器**。CBR／CBT／CB7 继续延期，先选定各目标平台
-  可维护的解码库及许可、资源预算，再决定接入范围。2026-12-14 已完成
-  [源码选型与基础能力评估](../docs/comic-container-evaluation.md)及
-  [4 项 CBT 探针](../docs/validation/comic-container-evaluation-20261214.json)：CBT 可复用现有 Dart 依赖，
-  CBR 有本机原生库候选但存在旧 RAR solid、加密及大字典限制，CB7 继续延期。
-  [CBR 三端探针](../docs/comic-container-evaluation.md#第二阶段-cbr-本机验证)已完成。旧 RAR 存储成员损坏漏检，64 MiB 字典可申请两块同等缓冲区。
-  建议暂缓 CBR，CBT 可单独决定；正式资源上限与完整性验收未通过，未开放入口。
+- [x] **FMT-03：评估结束，三种格式均暂缓。** 已完成[选型及三端验证](../docs/comic-container-evaluation.md)和
+  [CBT／CBR 探针](../docs/validation/comic-container-evaluation-20261214.json)。
+  CBR 旧 RAR 存储成员损坏漏检，CBT 可复用现有依赖，CB7 需额外解码器。
+  按用户决定均不开放入口，有明确需求再评估。
 
 ### 远程文件来源
 
@@ -63,6 +60,9 @@ iOS 本轮未补、桌面系统截图及初始量具失败边界保留。下列�
 - [ ] **SMB-01：SMB 2/3 选型与范围确认**。面向 NAS／Windows 共享，入口命名为
   SMB／网络共享（Samba 为常见服务端实现）。先验证目标平台客户端的认证、取消、
   大文件传输、许可及维护可行性，明确支持平台与认证范围；不接入 SMB1。
+  2026-12-14 已完成[客户端评估](../docs/smb-client-evaluation.md)和
+  [独立契约验证](../docs/validation/smb-client-20261214.json)。macOS 通过 Samba 加密、签名、
+  取消和 256 MiB 文件验证，移动模拟器完成装载。待确认首期平台、认证与分发范围。
 - [ ] **SMB-02：只读浏览与离线导入**。手动配置服务器、共享目录与账号，提供连接
   测试、目录浏览和已支持文件的选择下载；复用托管导入、去重、传输任务和缺失文件
   修复，下载完成后可离线阅读。凭据进入安全存储，不进入普通数据库、日志或备份。

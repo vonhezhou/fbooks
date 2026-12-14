@@ -1,0 +1,53 @@
+{
+  "task": "SMB-01",
+  "date": "2026-12-14",
+  "status": "scope_pending",
+  "productChanged": false,
+  "packageSha256": {
+    "dart_smb2 0.5.2": "c2a5e47086f2e6d035a4eb3374f24d77c64e5a5ee7958e433f76a3fb74b050ee",
+    "smb_connect 0.0.9": "8d82b701f8ff8a736070f6eb5393fe983da1a0f4747a56c3a04bda68765b5e66"
+  },
+  "r16AssetsSha256": {
+    "libsmb2_macos.xcframework.zip": "2be6022ee4f7f7a521c073ce10f09e3aa75524b948a1ca3112a914edbfdc9394",
+    "libsmb2_ios.xcframework.zip": "e109f93203140b47e4e695aa9a8a378a166bc74c531dc637e75fdb1b92273421",
+    "libsmb2_android-arm64-v8a.so": "980342a5d9dc7211b17e332639eb2ebfe6771e6117dcc2a6125ba655553461c5"
+  },
+  "mobileDebugContextOnly": [
+    "Android API 36 arm64 emulator",
+    "iPhone 17 arm64 simulator"
+  ],
+  "macOSArm64DartVm": {
+    "server": "Samba",
+    "workerCount": 1,
+    "encrypted311": [
+      "NTLM",
+      "list",
+      "notFound",
+      "cancel preserves target",
+      "SHA-256 verified"
+    ],
+    "signed210": [
+      "NTLM",
+      "root listing"
+    ],
+    "syntheticDownload": {
+      "bytes": 268435456,
+      "chunkBytes": 524288,
+      "cancelledAfterBytes": 8388608,
+      "partialFilesRemaining": 0,
+      "redownloadMs": 3691,
+      "sha256": "7f566aa155e984014b3aa64474bb47def42d8cfb2c869b13463306438cc60555",
+      "rssBeforeBytes": 225804288,
+      "rssMaxAtProgressCallbacksBytes": 225886208,
+      "remoteFixtureRemovalVerified": true
+    }
+  },
+  "notVerified": [
+    "mobile network",
+    "Windows server",
+    "failed login",
+    "network loss",
+    "product import and UI",
+    "release distribution"
+  ]
+}
