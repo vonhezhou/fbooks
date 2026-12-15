@@ -74,8 +74,12 @@ This repository is a clean implementation with a working first reading slice:
   search and download supported MP3/M4A/M4B multi-track audiobooks for offline playback.
   Open a downloaded book’s details and select **Sync playback progress** to compare
   positions and explicitly upload or adopt one. End playback first. Confirmation streams
-  all tracks again to check SHA-256 without keeping a second copy. There is no automatic
-  reporting or background retry. Select **Download companion ebook** in the audiobook
+  all tracks again to check SHA-256 without keeping a second copy. To share listening
+  history, enable **Report listening history** in the server editor. It defaults to off.
+  Pausing, switching tracks or stopping queues listening times and positions. Offline
+  sessions retry while the app runs and when the player initializes. Reports can update
+  server progress. Turning reporting off discards unsent sessions for that server.
+  Select **Download companion ebook** in the audiobook
   details to import the primary ebook for the same item. Once paired, open either
   edition from the other’s details. Reading and playback resume independently;
 - resume comics by page and text publications by chapter and scroll position;

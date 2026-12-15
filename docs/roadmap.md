@@ -1,13 +1,13 @@
 # Fbooks roadmap
 
 更新：2026-12-15。具体任务、启动条件及验收要求见[阅读器剩余清单](../tasks/reader-feature-backlog.md)。
-当前没有可直接启动的 P3 任务。P4 按环境和需求选题，保留各项暂缓和先讨论的约束。
+P3 的 ABS-01 已完成离线收听会话接入。P4 按环境和需求选题，保留各项暂缓和先讨论的约束。
 
 ## 阶段顺序
 
 | 优先级 | 方向 | 启动条件 |
 | --- | --- | --- |
-| P3 | [Audiobookshelf 服务端播放会话](../tasks/reader-feature-backlog.md#p3服务书源及格式扩展) | 暂缓，恢复前明确收听历史上报与离线恢复策略 |
+| P3 | [Audiobookshelf 收听历史](architecture.md#audiobookshelf-离线收听会话) | 已完成，按服务器选择开启。实时播放状态不在本期范围 |
 | P4 | [设备、平台及文件提供方](../tasks/reader-feature-backlog.md#设备平台及文件提供方) | 按可用设备补验电池供电、省电模式、真实中断、文件交接及桌面平台 |
 | P4 | [远程协议与直接阅读](../tasks/reader-feature-backlog.md#远程协议与直接阅读) | 有明确服务需求后评估协议、缓存和恢复策略 |
 | P4 | [产品能力与复杂呈现](../tasks/reader-feature-backlog.md#产品能力与复杂呈现) | 先明确方案或兼容样本，CJK 竖排保留最后优先级 |

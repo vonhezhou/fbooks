@@ -882,6 +882,8 @@
   "audioOpenPlayer": "打开播放器",
   "audiobookshelfAddServer": "添加 Audiobookshelf 服务器",
   "audiobookshelfApiToken": "API Token",
+  "audiobookshelfReportListening": "上报收听历史",
+  "audiobookshelfReportListeningHelp": "暂停或结束播放时发送收听时间、时长和位置。离线记录会自动补传，可能更新服务器进度。关闭后清除待上传记录。",
   "audiobookshelfTokenHelp": "填写 Audiobookshelf 的 API Token，下载权限由服务器账号决定。",
   "audiobookshelfLibraries": "有声书书库",
   "audiobookshelfSaveFailed": "Audiobookshelf 服务器保存失败，请重试。",

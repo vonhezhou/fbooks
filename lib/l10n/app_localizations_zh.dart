@@ -1997,6 +1997,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get audiobookshelfApiToken => 'API Token';
 
   @override
+  String get audiobookshelfReportListening => '上报收听历史';
+
+  @override
+  String get audiobookshelfReportListeningHelp =>
+      '暂停或结束播放时发送收听时间、时长和位置。离线记录会自动补传，可能更新服务器进度。关闭后清除待上传记录。';
+
+  @override
   String get audiobookshelfTokenHelp =>
       '填写 Audiobookshelf 的 API Token，下载权限由服务器账号决定。';
 

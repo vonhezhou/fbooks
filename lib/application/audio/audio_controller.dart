@@ -342,7 +342,13 @@ class AudioController {
           _state.duration.inMilliseconds,
         ),
       );
-      if (_loadedTrackId == _state.track?.id) await engine.seek(target);
+      if (_loadedTrackId == _state.track?.id) {
+        // 跳转前结束当前收听区间，目标位置不计入这段播放。
+        if (resume) {
+          _emit(AudioPlaybackStatus.paused, position: engine.state.position);
+        }
+        await engine.seek(target);
+      }
       final ended = target >= _state.duration;
       _emit(
         ended ? AudioPlaybackStatus.completed : AudioPlaybackStatus.paused,

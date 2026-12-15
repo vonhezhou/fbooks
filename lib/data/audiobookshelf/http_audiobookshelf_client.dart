@@ -7,6 +7,7 @@ import 'package:fbooks/application/remote_files/remote_file_source.dart';
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_sessions.dart';
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_progress_sync.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
@@ -24,7 +25,8 @@ class HttpAudiobookshelfClient
     implements
         AudiobookshelfEbookClient,
         AudiobookshelfClient,
-        AudiobookshelfProgressClient {
+        AudiobookshelfProgressClient,
+        ListeningClient {
   const HttpAudiobookshelfClient(this.httpClient, this.tokens);
   final http.Client httpClient;
   final MansouTokenRepository tokens;
@@ -61,7 +63,8 @@ class HttpAudiobookshelfClient
     Uri uri,
     MansouImportCancellation cancellation, {
     String? credentialDigest,
-    Map<String, Object>? progress,
+    Map<String, Object>? body,
+    String method = 'GET',
   }) async {
     cancellation.check();
     final base = normalizeAudiobookshelfEndpoint(source.endpoint.toString());
@@ -79,7 +82,7 @@ class HttpAudiobookshelfClient
     final timeoutAbort = Completer<void>();
     final request =
         http.AbortableRequest(
-            progress == null ? 'GET' : 'PATCH',
+            method,
             uri,
             abortTrigger: Future.any([
               cancellation.whenCancelled,
@@ -88,9 +91,9 @@ class HttpAudiobookshelfClient
           )
           ..followRedirects = false
           ..headers['Authorization'] = 'Bearer ${token ?? ''}';
-    if (progress != null) {
+    if (body != null) {
       request.headers['Content-Type'] = 'application/json';
-      request.body = jsonEncode(progress);
+      request.body = jsonEncode(body);
     }
     try {
       final response = await httpClient
@@ -133,6 +136,38 @@ class HttpAudiobookshelfClient
         .join();
     cancellation.check();
     return jsonDecode(bytes) as Map<String, dynamic>;
+  }
+
+  @override
+  Future<void> submitSession(
+    CatalogBook book,
+    String digest,
+    Map<String, Object> payload,
+    MansouImportCancellation cancel,
+  ) async {
+    final response = await _send(
+      book.source,
+      endpoint(book.source, ['session', 'local-all']),
+      cancel,
+      credentialDigest: digest,
+      method: 'POST',
+      body: {
+        'deviceInfo': {'clientName': 'Fbooks'},
+        'sessions': [payload],
+      },
+    );
+    final body = await response.stream
+        .timeout(const Duration(seconds: 30))
+        .transform(utf8.decoder)
+        .join();
+    cancel.check();
+    final results = jsonDecode(body)['results'];
+    if (results is! List ||
+        results.length != 1 ||
+        results.single['id'] != payload['id'] ||
+        results.single['success'] != true) {
+      throw const FormatException('Listening session not acknowledged');
+    }
   }
 
   String _digest(String? token) {
@@ -239,12 +274,24 @@ class HttpAudiobookshelfClient
   }
 
   @override
+  Future<AudioSyncRemote> readSessionProgress(
+    CatalogBook book,
+    String grant,
+    MansouImportCancellation cancel,
+  ) => readProgress(book, cancel, grant: grant);
+
+  @override
   Future<AudioSyncRemote> readProgress(
     CatalogBook book,
-    MansouImportCancellation cancel,
-  ) async {
+    MansouImportCancellation cancel, {
+    String? grant,
+  }) async {
     final source = book.source;
-    final digest = _digest(await tokens.load(source.id));
+    final token = await tokens.load(source.id);
+    final digest = _digest(token);
+    if (grant != null && listeningGrant(source, token!) != grant) {
+      throw AudioSyncFailure.changed;
+    }
     final item = await _json(
       source,
       ['items', book.key],
@@ -345,7 +392,8 @@ class HttpAudiobookshelfClient
       endpoint(book.source, ['me', 'progress', book.key]),
       cancel,
       credentialDigest: credentialDigest,
-      progress: {
+      method: 'PATCH',
+      body: {
         'duration': totalMs / 1000,
         'currentTime': timeMs / 1000,
         'progress': timeMs / totalMs,

@@ -1,3 +1,5 @@
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_sessions.dart';
+import 'package:fbooks/data/audiobookshelf/shared_preferences_listening_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_ebook.dart';
 import 'package:fbooks/application/remote_files/remote_file_importer.dart';
@@ -289,6 +291,180 @@ void main() {
         expect(await books.findByAssetLocation(ebookOrigin(audio)!), isNull);
       });
     }
+  });
+
+  group('offline listening sessions', () {
+    late AudiobookshelfSessions sessions;
+    late List<AudioTrack> queue;
+    final store = SharedPreferencesListeningStore();
+    int clock = 0;
+    AudiobookshelfSessions create() => AudiobookshelfSessions(
+      store,
+      books,
+      tracks,
+      client,
+      monotonic: () => clock,
+    );
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      final saved = await importer.acquire(book, MansouImportCancellation());
+      queue = await tracks.list(saved.id);
+      server.requests.clear();
+      clock = 0;
+      sessions = create();
+    });
+    tearDown(() => sessions.dispose());
+
+    void event(
+      int seconds,
+      int position, {
+      int index = 1,
+      AudioPlaybackStatus status = AudioPlaybackStatus.playing,
+    }) {
+      clock = seconds * 1000000;
+      sessions.observe(
+        AudioPlayback(
+          track: queue[index],
+          status: status,
+          position: Duration(seconds: position),
+          rate: 2,
+        ),
+      );
+    }
+
+    test('no reporting or queued history without consent', () async {
+      event(0, 0);
+      event(4, 8, status: AudioPlaybackStatus.paused);
+      await sessions.flush();
+      expect(server.requests, isEmpty);
+      expect(await store.pending(), isEmpty);
+    });
+    test(
+      'counts elapsed listening, excludes stalls and maps second track',
+      () async {
+        await sessions.configure(source, 'test-token');
+        event(0, 2);
+        event(3, 8);
+        event(10, 8);
+        event(12, 12, status: AudioPlaybackStatus.paused);
+        await sessions.flush();
+        final sent = server.sessions.single;
+        expect(sent['timeListening'], 5);
+        expect(sent['startTime'], 62);
+        expect(sent['currentTime'], 72);
+        expect(sent['duration'], 120);
+        expect(await store.pending(), isEmpty);
+        expect(server.updates, isEmpty);
+      },
+    );
+    test(
+      'revocation invalidates a playing interval even after re-enabling',
+      () async {
+        await sessions.configure(source, 'test-token');
+        event(0, 0);
+        event(16, 32);
+        await sessions.flush();
+        expect(await store.pending(), hasLength(1));
+        await sessions.configure(source, null);
+        await sessions.configure(source, 'test-token');
+        event(20, 40, status: AudioPlaybackStatus.paused);
+        await sessions.flush();
+        expect(server.sessions, isEmpty);
+        expect(await store.pending(), isEmpty);
+      },
+    );
+    test('network failure queues both tracks and retries in order', () async {
+      await sessions.configure(source, 'test-token');
+      server.failSessions = true;
+      event(0, 50, index: 0);
+      event(5, 60, index: 0, status: AudioPlaybackStatus.completed);
+      await sessions.flush();
+      event(6, 0);
+      event(9, 6, status: AudioPlaybackStatus.paused);
+      await sessions.flush();
+      expect(await store.pending(), hasLength(2));
+      server.failSessions = false;
+      await sessions.flush();
+      expect(server.sessions.map((s) => s['currentTime']), [60, 66]);
+      expect(server.sessions.map((s) => s['timeListening']), [5, 3]);
+      expect(await store.pending(), isEmpty);
+    });
+    test('restart sends checkpoint only after playback is gone', () async {
+      await sessions.configure(source, 'test-token');
+      event(0, 0);
+      event(17, 34);
+      await sessions.flush();
+      expect(server.sessions, isEmpty);
+      final saved = (await store.pending()).single;
+      final recovered = create();
+      addTearDown(recovered.dispose);
+      await recovered.flush();
+      expect(server.sessions.single['id'], saved.id);
+      expect(server.sessions.single['timeListening'], 17);
+      expect(await store.pending(), isEmpty);
+    });
+    test('wrong acknowledgement retries the same UUID after restart', () async {
+      await sessions.configure(source, 'test-token');
+      server.acknowledgeSession = false;
+      event(0, 0);
+      event(5, 10, status: AudioPlaybackStatus.paused);
+      await sessions.flush();
+      final pending = (await store.pending()).single;
+      expect(pending.data.toString(), isNot(contains('test-token')));
+      expect(server.sessions.single['id'], pending.id);
+      sessions.dispose();
+      sessions = create();
+      server.acknowledgeSession = true;
+      await sessions.flush();
+      expect(server.sessions.last, server.sessions.first);
+      expect(await store.pending(), isEmpty);
+    });
+    test(
+      'offline recovery cannot send to a different account or after opt-out',
+      () async {
+        await sessions.configure(source, 'test-token');
+        tokens.failLoad = true;
+        event(0, 0);
+        event(3, 6, status: AudioPlaybackStatus.paused);
+        await sessions.flush();
+        expect(await store.pending(), hasLength(1));
+        tokens.failLoad = false;
+        await tokens.save(source.id, 'new-token');
+        await sessions.flush();
+        expect(server.requests, isEmpty);
+        await sessions.configure(source, null);
+        await tokens.save(source.id, 'test-token');
+        await sessions.flush();
+        expect(await store.pending(), isEmpty);
+        expect(server.requests, isEmpty);
+      },
+    );
+    test(
+      'ahead server position and reordered timeline prevent writes',
+      () async {
+        await sessions.configure(source, 'test-token');
+        server.progress = {
+          'id': 'p',
+          'libraryItemId': 'item-1',
+          'mediaItemType': 'book',
+          'duration': 120,
+          'lastUpdate': 1,
+          'currentTime': 90,
+          'isFinished': false,
+        };
+        event(0, 0);
+        event(5, 10, status: AudioPlaybackStatus.paused);
+        await sessions.flush();
+        expect(server.sessions, isEmpty);
+        server.progress = null;
+        server.reverseTimeline = true;
+        await sessions.flush();
+        expect(server.sessions, isEmpty);
+        server.reverseTimeline = false;
+        await sessions.flush();
+        expect(server.sessions.single['currentTime'], 70);
+      },
+    );
   });
 
   group('manual playback sync', () {

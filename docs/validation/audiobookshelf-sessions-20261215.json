@@ -1,0 +1,28 @@
+{
+  "task": "ABS-01",
+  "date": "2026-12-15",
+  "scope": "按服务器选择开启的离线收听会话",
+  "status": "passed",
+  "checks": {
+    "analyze": "clean",
+    "related": 65,
+    "fullSuite": 6027,
+    "warning": "全量测试出现 Drift 多实例调试警告，相关测试未出现。",
+    "widgetPreviewWidths": [360, 800, 1280],
+    "playback": "正式 Provider 配合测试音频引擎，播放 4 秒后跳到第 45 秒，再播放 3 秒并停止，记录两段共 7 秒。",
+    "recovery": "本地契约服务覆盖 503 后跨轨按序补传、重启恢复、回执不匹配时复用 UUID、凭据变化、撤销授权和进度冲突。"
+  },
+  "server": {
+    "fixture": "独立验收实例的普通账号和三轨样本",
+    "endpoint": "POST /api/session/local-all",
+    "invalidTokenStatus": 401,
+    "sameUuidSubmissions": 2,
+    "sessionsReadBack": 1,
+    "listeningSeconds": 1,
+    "progress": "原先没有进度，提交后回读为 1 秒。"
+  },
+  "limits": [
+    "未在移动真机验证后台播放和系统强杀恢复。",
+    "实时在线状态不在本次范围内。"
+  ]
+}

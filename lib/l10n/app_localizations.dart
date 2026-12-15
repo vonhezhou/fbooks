@@ -3794,6 +3794,18 @@ abstract class AppLocalizations {
   /// **'API Token'**
   String get audiobookshelfApiToken;
 
+  /// No description provided for @audiobookshelfReportListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Report listening history'**
+  String get audiobookshelfReportListening;
+
+  /// No description provided for @audiobookshelfReportListeningHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send listening times and positions when playback pauses or ends. Offline sessions retry later and may update server progress. Turning this off discards unsent sessions.'**
+  String get audiobookshelfReportListeningHelp;
+
   /// No description provided for @audiobookshelfTokenHelp.
   ///
   /// In en, this message translates to:

@@ -5,8 +5,10 @@
 
 ## P3：服务、书源及格式扩展
 
-- [ ] **ABS-01：Audiobookshelf 服务端播放会话**。用户明确暂缓。恢复前先确认是否上报
-  收听历史、上报时机及离线恢复策略。
+- [x] **ABS-01：Audiobookshelf 服务端播放会话**。2026-12-15 完成
+  [按服务器开启的离线收听会话](../docs/architecture.md#audiobookshelf-离线收听会话)。
+  [验收记录](../docs/validation/audiobookshelf-sessions-20261215.json)覆盖补传、冲突保护、
+  撤销授权和真实接口去重。未接入实时在线状态。
 
 ## P4：待环境与长期延期
 

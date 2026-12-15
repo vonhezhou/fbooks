@@ -122,6 +122,15 @@ class AudioSyncPreview {
     return AudioSyncPreview._(book, tracks, remote, local, server, total);
   }
 
+  int trackTime(int index, int offsetMs) {
+    final duration = tracks[index].duration.inMilliseconds;
+    if (offsetMs < 0 || offsetMs > duration) throw AudioSyncFailure.changed;
+    final start = remote.tracks
+        .take(index)
+        .fold<int>(0, (sum, t) => sum + t.durationMs);
+    return start + _scale(offsetMs, duration, remote.tracks[index].durationMs);
+  }
+
   static int _scale(int value, int from, int to) =>
       value == from ? to : (value * to / from).round().clamp(0, to - 1);
 
@@ -150,6 +159,25 @@ class AudioSyncPreview {
   }
 }
 
+Future<CatalogBook> findAudiobookshelfBook(
+  PublicationRepository books,
+  String id,
+) async {
+  final publication = await books.findById(id);
+  if (publication == null ||
+      publication.source.kind != LibrarySourceKind.audiobookshelf ||
+      publication.format != PublicationFormat.audio) {
+    throw AudioSyncFailure.unsupported;
+  }
+  final book = catalogBookFromPublication(publication);
+  if (book == null ||
+      book.sourceKey == null ||
+      !publication.assets.any((asset) => asset.location == book.identity)) {
+    throw AudioSyncFailure.unsupported;
+  }
+  return book;
+}
+
 class AudiobookshelfProgressSync {
   AudiobookshelfProgressSync({
     required this.books,
@@ -167,26 +195,10 @@ class AudiobookshelfProgressSync {
   final Future<bool> Function(String) playerOpen;
   final _active = <String>{};
 
-  Future<CatalogBook> _book(String id) async {
-    final publication = await books.findById(id);
-    if (publication == null ||
-        publication.source.kind != LibrarySourceKind.audiobookshelf ||
-        publication.format != PublicationFormat.audio) {
-      throw AudioSyncFailure.unsupported;
-    }
-    final book = catalogBookFromPublication(publication);
-    if (book == null ||
-        book.sourceKey == null ||
-        !publication.assets.any((asset) => asset.location == book.identity)) {
-      throw AudioSyncFailure.unsupported;
-    }
-    return book;
-  }
-
   Future<AudioSyncPreview> _snapshot(String id, AudioSyncRemote remote) async {
     if (await playerOpen(id)) throw AudioSyncFailure.playerOpen;
     return AudioSyncPreview.map(
-      await _book(id),
+      await findAudiobookshelfBook(books, id),
       await tracks.list(id),
       await tracks.resumeTrack(id),
       remote,
@@ -198,7 +210,7 @@ class AudiobookshelfProgressSync {
     MansouImportCancellation cancel,
   ) async {
     if (await playerOpen(id)) throw AudioSyncFailure.playerOpen;
-    final book = await _book(id);
+    final book = await findAudiobookshelfBook(books, id);
     final remote = await client.readProgress(book, cancel);
     final result = await _snapshot(id, remote);
     cancel.check();

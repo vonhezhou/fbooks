@@ -1,3 +1,5 @@
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_sessions.dart';
+import 'package:fbooks/data/audiobookshelf/shared_preferences_listening_store.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_ebook.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_progress_sync.dart';
 import 'package:fbooks/data/kavita/kavita_original_files.dart';
@@ -412,12 +414,23 @@ final audiobookshelfClientProvider = Provider<HttpAudiobookshelfClient>(
     ref.watch(audiobookshelfTokenRepositoryProvider),
   ),
 );
+final audiobookshelfSessionsProvider = Provider<AudiobookshelfSessions>((ref) {
+  final sessions = AudiobookshelfSessions(
+    SharedPreferencesListeningStore(),
+    ref.watch(publicationRepositoryProvider),
+    ref.watch(audioTrackRepositoryProvider),
+    ref.watch(audiobookshelfClientProvider),
+  );
+  ref.onDispose(sessions.dispose);
+  return sessions;
+});
 final audiobookshelfSourceManagerProvider =
     Provider<AudiobookshelfSourceManager>(
       (ref) => AudiobookshelfSourceManager(
         ref.watch(librarySourceRepositoryProvider),
         ref.watch(audiobookshelfTokenRepositoryProvider),
         ref.watch(publicationRepositoryProvider),
+        sessions: ref.watch(audiobookshelfSessionsProvider),
       ),
     );
 final audiobookshelfEbooksProvider = Provider<AudiobookshelfEbooks>(
@@ -1678,6 +1691,10 @@ final audioControllerProvider = Provider<AudioController>((ref) {
     },
   );
   final media = ref.watch(sharedPlaybackMediaProvider);
+  final sessions = ref.watch(audiobookshelfSessionsProvider);
+  unawaited(sessions.flush());
+  final subscription = controller.changes.listen(sessions.observe);
+  ref.onDispose(() => unawaited(subscription.cancel()));
   final interrupt = controller.interrupt;
   media.interruptAudio = interrupt;
   ref.onDispose(() {

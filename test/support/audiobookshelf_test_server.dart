@@ -14,6 +14,9 @@ class AudiobookshelfTestServer {
   int? failDownload;
   int? truncateDownload;
   Map<String, dynamic>? progress;
+  final sessions = <Map<String, dynamic>>[];
+  bool acknowledgeSession = true;
+  bool failSessions = false;
   bool failAfterPatch = false;
   bool reverseTimeline = false;
   final updates = <Map<String, dynamic>>[];
@@ -92,6 +95,26 @@ class AudiobookshelfTestServer {
       requests.add('${request.method} ${request.uri}');
       if (request.headers.value('authorization') != 'Bearer test-token') {
         request.response.statusCode = 401;
+      } else if (request.method == 'POST' &&
+          request.uri.path.endsWith('/session/local-all')) {
+        final body = jsonDecode(await utf8.decoder.bind(request).join());
+        final session = body['sessions'].single as Map<String, dynamic>;
+        if (failSessions) {
+          request.response.statusCode = 503;
+          await request.response.close();
+          return;
+        }
+        sessions.add(session);
+        request.response.write(
+          jsonEncode({
+            'results': [
+              {
+                'id': acknowledgeSession ? session['id'] : 'wrong',
+                'success': true,
+              },
+            ],
+          }),
+        );
       } else if (request.uri.path.endsWith('/me/progress/item-1')) {
         if (request.method == 'PATCH') {
           final body = jsonDecode(

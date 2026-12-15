@@ -911,6 +911,8 @@
   "audioOpenPlayer": "Open player",
   "audiobookshelfAddServer": "Add Audiobookshelf server",
   "audiobookshelfApiToken": "API Token",
+  "audiobookshelfReportListening": "Report listening history",
+  "audiobookshelfReportListeningHelp": "Send listening times and positions when playback pauses or ends. Offline sessions retry later and may update server progress. Turning this off discards unsent sessions.",
   "audiobookshelfTokenHelp": "Enter an Audiobookshelf API token. Download permission follows the server account.",
   "audiobookshelfLibraries": "Audiobook libraries",
   "audiobookshelfSaveFailed": "Could not save the Audiobookshelf server. Retry to continue.",

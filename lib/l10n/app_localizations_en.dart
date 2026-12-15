@@ -2085,6 +2085,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audiobookshelfApiToken => 'API Token';
 
   @override
+  String get audiobookshelfReportListening => 'Report listening history';
+
+  @override
+  String get audiobookshelfReportListeningHelp =>
+      'Send listening times and positions when playback pauses or ends. Offline sessions retry later and may update server progress. Turning this off discards unsent sessions.';
+
+  @override
   String get audiobookshelfTokenHelp =>
       'Enter an Audiobookshelf API token. Download permission follows the server account.';
 

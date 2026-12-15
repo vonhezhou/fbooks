@@ -34,6 +34,7 @@ class _AudiobookshelfSourceEditorState
   );
   final _token = TextEditingController();
   late final _name = TextEditingController(text: widget.source?.name);
+  bool _reportListening = false;
   bool _loaded = false;
   bool _loading = false;
   bool _saving = false;
@@ -55,8 +56,15 @@ class _AudiobookshelfSourceEditorState
       final token = await ref
           .read(audiobookshelfTokenRepositoryProvider)
           .load(widget.source!.id);
+      if (!mounted) return;
+      final enabled =
+          token != null &&
+          await ref
+              .read(audiobookshelfSessionsProvider)
+              .enabled(widget.source!, token);
       if (mounted) {
         setState(() {
+          _reportListening = enabled;
           _token.text = token ?? '';
           _loaded = true;
         });
@@ -82,6 +90,10 @@ class _AudiobookshelfSourceEditorState
     super.dispose();
   }
 
+  void _credentialsChanged(String _) {
+    if (_reportListening) setState(() => _reportListening = false);
+  }
+
   Future<void> _save() async {
     if (_saving || !_loaded) return;
     setState(() {
@@ -103,6 +115,7 @@ class _AudiobookshelfSourceEditorState
             _endpoint.text,
             _token.text,
             previous: widget.source,
+            reportListening: _reportListening,
             name: _name.text,
           );
       ref.invalidate(librarySourcesProvider);
@@ -149,6 +162,7 @@ class _AudiobookshelfSourceEditorState
                 if (_loading) const LinearProgressIndicator(),
                 TextField(
                   controller: _endpoint,
+                  onChanged: _credentialsChanged,
                   enabled: _loaded && !_saving,
                   autofocus: widget.source == null,
                   keyboardType: TextInputType.url,
@@ -160,6 +174,7 @@ class _AudiobookshelfSourceEditorState
                 const SizedBox(height: 12),
                 TextField(
                   controller: _token,
+                  onChanged: _credentialsChanged,
                   enabled: _loaded && !_saving,
                   obscureText: true,
                   autocorrect: false,
@@ -175,6 +190,15 @@ class _AudiobookshelfSourceEditorState
                   controller: _name,
                   enabled: _loaded && !_saving,
                   decoration: InputDecoration(labelText: l10n.sourceName),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.audiobookshelfReportListening),
+                  subtitle: Text(l10n.audiobookshelfReportListeningHelp),
+                  value: _reportListening,
+                  onChanged: _loaded && !_saving
+                      ? (value) => setState(() => _reportListening = value)
+                      : null,
                 ),
                 if (_error != null)
                   Text(
