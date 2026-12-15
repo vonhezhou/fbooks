@@ -5,22 +5,12 @@ import 'package:dart_smb2/dart_smb2.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
 
-class NativeSmbClient implements RemoteRangeClient {
-  Future<T> _run<T>(
-    Uri endpoint,
-    RemoteFileLogin login,
-    MansouImportCancellation cancellation,
-    Future<T> Function(Smb2Pool, Smb2CancelToken) action,
-  ) async {
+class NativeSmbClient implements PersistentRangeClient {
+  Future<Smb2Pool> _connect(Uri endpoint, RemoteFileLogin login) async {
     checkedSmbEndpoint(endpoint);
-    cancellation.check();
     final signed = endpoint.scheme == 'smb+signed';
-    final token = Smb2CancelToken();
-    cancellation.whenCancelled.then((_) {
-      token.cancel();
-    });
     try {
-      final pool = await Smb2Pool.connect(
+      return await Smb2Pool.connect(
         host: endpoint.host,
         share: endpoint.pathSegments.single,
         user: login.user,
@@ -30,23 +20,60 @@ class NativeSmbClient implements RemoteRangeClient {
         signing: signed,
         seal: !signed,
       );
+    } on Smb2Exception catch (e) {
+      throw _failure(e);
+    }
+  }
+
+  RemoteFileFailure _failure(Smb2Exception e) => switch (e.type) {
+    Smb2ErrorType.auth ||
+    Smb2ErrorType.accessDenied => RemoteFileFailure.credentials,
+    Smb2ErrorType.notFound => RemoteFileFailure.changed,
+    _ => RemoteFileFailure.unavailable,
+  };
+
+  Future<T> _run<T>(
+    Uri endpoint,
+    RemoteFileLogin login,
+    MansouImportCancellation cancellation,
+    Future<T> Function(Smb2Pool, Smb2CancelToken) action, {
+    Smb2Pool? connection,
+  }) async {
+    cancellation.check();
+    final token = Smb2CancelToken();
+    cancellation.whenCancelled.then((_) => token.cancel());
+    try {
+      final pool = connection ?? await _connect(endpoint, login);
       try {
         cancellation.check();
         final result = await action(pool, token);
         cancellation.check();
         return result;
       } finally {
-        await pool.disconnect();
+        if (connection == null) await pool.disconnect();
       }
     } on Smb2Exception catch (e) {
       cancellation.check();
-      throw switch (e.type) {
-        Smb2ErrorType.auth ||
-        Smb2ErrorType.accessDenied => RemoteFileFailure.credentials,
-        Smb2ErrorType.notFound => RemoteFileFailure.changed,
-        _ => RemoteFileFailure.unavailable,
-      };
+      throw _failure(e);
+    } on RemoteFileFailure {
+      cancellation.check();
+      rethrow;
     }
+  }
+
+  @override
+  Future<RemoteRangeConnection> connectRanges(
+    Uri endpoint,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
+  ) async {
+    if (!entry.stableSmb) throw RemoteFileFailure.invalidFile;
+    final pool = await _connect(endpoint, login);
+    return (
+      read: (offset, length, cancel) =>
+          _readRange(endpoint, login, entry, offset, length, cancel, pool),
+      close: pool.disconnect,
+    );
   }
 
   bool _link(Smb2Stat s) =>
@@ -107,6 +134,26 @@ class NativeSmbClient implements RemoteRangeClient {
     int length,
     MansouImportCancellation cancellation,
   ) async {
+    return _readRange(
+      endpoint,
+      login,
+      entry,
+      offset,
+      length,
+      cancellation,
+      null,
+    );
+  }
+
+  Future<Uint8List> _readRange(
+    Uri endpoint,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
+    int offset,
+    int length,
+    MansouImportCancellation cancellation,
+    Smb2Pool? pool,
+  ) async {
     entry.checkRange(offset, length);
     if (!entry.stableSmb) throw RemoteFileFailure.invalidFile;
     return _run(endpoint, login, cancellation, (pool, token) async {
@@ -137,7 +184,7 @@ class NativeSmbClient implements RemoteRangeClient {
       if (bytes.length != length) throw RemoteFileFailure.changed;
       await verify();
       return bytes;
-    });
+    }, connection: pool);
   }
 
   @override

@@ -52,42 +52,19 @@ class RemoteComicReader {
         ?.location;
   }
 
-  Future<ReadSlice> _reader(
+  Future<_Slices> _reader(
     LibrarySource source,
     RemoteFileEntry entry,
-    MansouImportCancellation token,
-  ) async {
+    MansouImportCancellation token, {
+    bool persistent = false,
+  }) async {
     final client = sources.client;
     if (client is! RemoteRangeClient || !entry.canStream(source.kind)) {
       throw RemoteFileFailure.invalidFile;
     }
     final login = await sources.login(source);
-    final active = <MansouImportCancellation>{};
-    token.whenCancelled.then((_) {
-      for (final request in active) {
-        request.isCancelled = true;
-      }
-    });
-    return (offset, length) async {
-      token.check();
-      final request = MansouImportCancellation();
-      active.add(request);
-      try {
-        final bytes = await client.readRange(
-          source.endpoint!,
-          login,
-          entry,
-          offset,
-          length,
-          request,
-        );
-        token.check();
-        if (bytes.length != length) throw RemoteFileFailure.changed;
-        return bytes;
-      } finally {
-        active.remove(request);
-      }
-    };
+    token.check();
+    return _Slices(client, source.endpoint!, login, entry, token, persistent);
   }
 
   Future<Publication> prepare(
@@ -96,7 +73,7 @@ class RemoteComicReader {
     MansouImportCancellation token,
   ) async {
     final read = await _reader(source, entry, token);
-    final archive = await RemoteCbz.open(entry.size!, read);
+    final archive = await RemoteCbz.open(entry.size!, read.call);
     final uri = entry.comicIdentity(source, archive.digest);
     return coordinator.run(() async {
       final previous = await books.findByAssetLocation(uri);
@@ -147,29 +124,120 @@ class RemoteComicReader {
     if (entry == null || !entry.canStream(source.kind)) {
       throw RemoteFileFailure.changed;
     }
-    final read = await _reader(source, entry, token);
-    final encoding = ComicArchiveFileNameEncodingX.fromStorageName(
-      await encodings.load(book.id),
-    );
-    final prepared = _prepared;
-    _prepared = null;
-    final archive =
-        prepared != null &&
-            prepared.$1 == uri &&
-            encoding == ComicArchiveFileNameEncoding.auto
-        ? prepared.$2
-        : await RemoteCbz.open(entry.size!, read, encoding: encoding);
-    if (entry.comicIdentity(source, archive.digest) != uri) {
-      throw RemoteFileFailure.changed;
+    final slices = await _reader(source, entry, token, persistent: true);
+    try {
+      final encoding = ComicArchiveFileNameEncodingX.fromStorageName(
+        await encodings.load(book.id),
+      );
+      final prepared = _prepared;
+      _prepared = null;
+      final archive =
+          prepared != null &&
+              prepared.$1 == uri &&
+              encoding == ComicArchiveFileNameEncoding.auto
+          ? prepared.$2
+          : await RemoteCbz.open(entry.size!, slices.call, encoding: encoding);
+      if (entry.comicIdentity(source, archive.digest) != uri) {
+        throw RemoteFileFailure.changed;
+      }
+      return RemoteComicSession(
+        archive,
+        archive.document(book.id),
+        slices.call,
+        token,
+        cache,
+        uri,
+        release: slices.close,
+      );
+    } catch (_) {
+      await slices.close();
+      rethrow;
     }
-    return RemoteComicSession(
-      archive,
-      archive.document(book.id),
-      read,
-      token,
-      cache,
-      uri,
-    );
+  }
+}
+
+// 一个会话内并发翻页共享正在建立的连接。只在缓存未命中时连接。
+class _Slices {
+  _Slices(
+    this.client,
+    this.endpoint,
+    this.login,
+    this.entry,
+    this.token,
+    this.persistent,
+  ) {
+    token.whenCancelled.then((_) async {
+      for (final request in _active) {
+        request.isCancelled = true;
+      }
+      await close();
+    });
+  }
+  final RemoteRangeClient client;
+  final Uri endpoint;
+  final RemoteFileLogin login;
+  final RemoteFileEntry entry;
+  final MansouImportCancellation token;
+  final bool persistent;
+  final _active = <MansouImportCancellation>{};
+  Future<RemoteRangeConnection>? _connection;
+  Future<void>? _disconnecting;
+
+  Future<Uint8List> call(int offset, int length) async {
+    token.check();
+    final request = MansouImportCancellation();
+    _active.add(request);
+    final transport = client;
+    Future<RemoteRangeConnection>? pending;
+    try {
+      late Uint8List bytes;
+      if (persistent && transport is PersistentRangeClient) {
+        pending = _connection ??= transport.connectRanges(
+          endpoint,
+          login,
+          entry,
+        );
+        final connection = await pending;
+        token.check();
+        bytes = await connection.read(offset, length, request);
+      } else {
+        bytes = await client.readRange(
+          endpoint,
+          login,
+          entry,
+          offset,
+          length,
+          request,
+        );
+      }
+      token.check();
+      if (bytes.length != length) throw RemoteFileFailure.changed;
+      return bytes;
+    } on RemoteFileFailure {
+      if (pending != null && identical(pending, _connection)) await close();
+      token.check();
+      rethrow;
+    } finally {
+      _active.remove(request);
+    }
+  }
+
+  Future<void> close() {
+    final pending = _connection;
+    if (pending == null) return _disconnecting ?? Future.value();
+    _connection = null;
+    return _disconnecting = _release(pending);
+  }
+
+  Future<void> _release(Future<RemoteRangeConnection> pending) async {
+    late RemoteRangeConnection connection;
+    try {
+      connection = await pending;
+    } on RemoteFileFailure {
+      // 建连失败已由读取方报告，没有待释放的连接。
+      return;
+    }
+    await connection.close();
   }
 }
 
@@ -180,8 +248,10 @@ class RemoteComicSession implements PrefetchingComicSession {
     this.read,
     this.token,
     this.cache,
-    Uri identity,
-  ) : _key = sha256.convert(utf8.encode(identity.toString())).toString();
+    Uri identity, {
+    this.release,
+  }) : _key = sha256.convert(utf8.encode(identity.toString())).toString();
+  final Future<void> Function()? release;
   final RemoteCbz archive;
   @override
   final ComicDocument document;
@@ -190,6 +260,8 @@ class RemoteComicSession implements PrefetchingComicSession {
   final RemotePageCache cache;
   final String _key;
   final _pending = <int, Future<Uint8List>>{};
+  // 只保留一张已校验的小图，翻到该页时直接交给阅读器，不重复读盘和算 CRC。
+  (int, Uint8List)? _prefetched;
   bool _changed = false;
 
   void _check() {
@@ -201,6 +273,11 @@ class RemoteComicSession implements PrefetchingComicSession {
   Future<Uint8List> readPage(int pageIndex) async {
     _check();
     RangeError.checkValidIndex(pageIndex, document.pages);
+    final ready = _prefetched;
+    if (ready != null && ready.$1 == pageIndex) {
+      _prefetched = null;
+      return ready.$2;
+    }
     return _pending.putIfAbsent(
       pageIndex,
       () => _load(pageIndex).whenComplete(() {
@@ -211,9 +288,16 @@ class RemoteComicSession implements PrefetchingComicSession {
 
   @override
   Future<void> prefetch(int pageIndex) async {
-    if (pageIndex >= document.pages.length || _pending.isNotEmpty) return;
+    if (pageIndex >= document.pages.length ||
+        _pending.isNotEmpty ||
+        _prefetched?.$1 == pageIndex) {
+      return;
+    }
     try {
-      await readPage(pageIndex);
+      _prefetched = null;
+      final bytes = await readPage(pageIndex);
+      _check();
+      if (bytes.length <= 1 << 20) _prefetched = (pageIndex, bytes);
     } on RemoteFileFailure {
       // 非当前页的断网错误留给实际翻页时重试；版本变化仍会阻断会话。
     } on MansouImportCancelled {
@@ -243,7 +327,9 @@ class RemoteComicSession implements PrefetchingComicSession {
 
   @override
   Future<void> close() async {
+    _prefetched = null;
     token.isCancelled = true;
+    await release?.call();
   }
 }
 

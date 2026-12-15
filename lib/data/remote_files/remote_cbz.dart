@@ -16,10 +16,10 @@ int _u16(ByteData data, int offset) => data.getUint16(offset, Endian.little);
 int _u32(ByteData data, int offset) => data.getUint32(offset, Endian.little);
 
 class RemoteCbz {
-  RemoteCbz._(this.digest, this._directoryOffset, this._entries, this._pages);
+  RemoteCbz._(this.digest, this._ends, this._entries, this._pages);
   final List<ComicPageDescriptor> _pages;
   final String digest;
-  final int _directoryOffset;
+  final Map<int, int> _ends;
   final Map<String, ZipFileHeader> _entries;
 
   static Future<String> localDigest(io.File file) async {
@@ -120,9 +120,18 @@ class RemoteCbz {
           throw RemoteFileFailure.invalidFile;
         }
       }
+      // 中央目录顺序、阅读顺序与物理顺序可以不同。非图片条目也参与划定边界。
+      final offsets = headers.map((h) => h.localHeaderOffset).toList()..sort();
+      final ends = <int, int>{};
+      var end = offset;
+      for (final start in offsets.reversed) {
+        if (end - start < 30) throw RemoteFileFailure.invalidFile;
+        ends[start] = end;
+        end = start;
+      }
       return RemoteCbz._(
         sha256.convert(bytes).toString(),
-        offset,
+        ends,
         entries,
         pages,
       );
@@ -144,17 +153,24 @@ class RemoteCbz {
   Future<Uint8List> page(String name, ReadSlice read) async {
     final h = _entries[name]!;
     final offset = h.localHeaderOffset;
-    final header = ByteData.sublistView(await read(offset, 30));
+    final span = _ends[offset]! - offset;
+    if (span < 30 + h.compressedSize) throw RemoteFileFailure.invalidFile;
+    // 常规条目一次取回；长额外字段或较大填充仍先读头，避免额外下载。
+    final merge = span <= 64 << 20 && span - h.compressedSize <= 4096;
+    final chunk = await read(offset, merge ? span : 30);
+    final header = ByteData.sublistView(chunk);
     if (_u32(header, 0) != 0x04034b50 ||
         _u16(header, 6) != h.generalPurposeBitFlag ||
         _u16(header, 8) != h.compressionMethod) {
       throw RemoteFileFailure.invalidFile;
     }
-    final start = offset + 30 + _u16(header, 26) + _u16(header, 28);
-    if (start > _directoryOffset - h.compressedSize) {
+    final start = 30 + _u16(header, 26) + _u16(header, 28);
+    if (start > span - h.compressedSize) {
       throw RemoteFileFailure.invalidFile;
     }
-    final compressed = await read(start, h.compressedSize);
+    final compressed = merge
+        ? Uint8List.sublistView(chunk, start, start + h.compressedSize)
+        : await read(offset + start, h.compressedSize);
     var bytes = compressed;
     if (h.compressionMethod == 8) {
       // 分块限制实际解压输出，不能只相信远端目录声明的长度。

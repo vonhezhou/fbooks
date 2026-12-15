@@ -4,7 +4,26 @@ import 'dart:typed_data';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
 
-class FixtureShare implements RemoteRangeClient {
+class FixtureShare implements PersistentRangeClient {
+  int connections = 0, disconnections = 0;
+  Future<void> Function()? connecting;
+  @override
+  Future<RemoteRangeConnection> connectRanges(
+    Uri endpoint,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
+  ) async {
+    connections++;
+    await connecting?.call();
+    return (
+      read: (offset, length, token) =>
+          readRange(endpoint, login, entry, offset, length, token),
+      close: () async {
+        disconnections++;
+      },
+    );
+  }
+
   RemoteFileEntry? comic;
   int rangeBytes = 0;
   @override

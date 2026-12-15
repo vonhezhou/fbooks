@@ -197,6 +197,20 @@ abstract interface class RemoteRangeClient implements RemoteFileClient {
   );
 }
 
+/// 只在同一次开书中复用，绑定端点、账号和文件版本。
+typedef RemoteRangeConnection = ({
+  Future<Uint8List> Function(int, int, MansouImportCancellation) read,
+  Future<void> Function() close,
+});
+
+abstract interface class PersistentRangeClient implements RemoteRangeClient {
+  Future<RemoteRangeConnection> connectRanges(
+    Uri endpoint,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
+  );
+}
+
 abstract interface class RemoteFileClient {
   Future<List<RemoteFileEntry>> list(
     Uri endpoint,

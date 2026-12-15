@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-15",
+  "baseline": "bf02d6d5",
+  "probe": "tool/probe_remote_cbz_test.dart",
+  "sample": {
+    "format": "96 页 ZIP Store，000.jpg 至 095.jpg，重复项目 default_book_cover_color.jpg",
+    "bytes": 11941462,
+    "sha256": "5e2d8640b51d5fed76c9a30b27dc2c9dcc912859d3660e9e45ceb0e419b10d80"
+  },
+  "method": [
+    "macOS Flutter 测试进程，同一局域网主机、同一文件，SMB3 加密 Samba 与独立 HTTPS 测试端点。后者只实现 PROPFIND、GET、If-Match 和 Range，使用临时 CA 与 Basic 认证。",
+    "每种协议按旧、新、新、旧交替，每组独立进程跑 3 轮，每轮新建页面缓存。每版本每协议共 6 轮。服务器文件缓存未清空。",
+    "firstMs 为首次浏览后准备书籍、重验目录并解码首页的中位耗时，不含屏幕绘制。出版物、凭据、编码设置用内存替身。",
+    "next 为未预取的顺序翻页，jump 为固定种子乱序读另一组页，cached 为重复跳读，prefetched 为等待预取完成后再读。各阶段每轮 24 次，合并 144 个样本取最近秩 [P50, P95]，单位毫秒，含图片解码，不含翻页动画。",
+    "rangeCalls、rangeBytes 和 rangePools 为每轮应用层分段请求次数、返回字节数和显式创建的 SMB 分段连接池数。包含首次目录尾部读取及预取，不含目录列表、完整下载、协议开销及库内部重连。WebDAV 每轮一条 HTTPS 连接。",
+    "cpuMs、wallMs 和 sampledPeakRssMiB 为每轮阅读过程的进程 CPU 时间、实际耗时和逐页采样 RSS 峰值的中位数。含测试运行时，不代表应用独占资源。",
+    "downloadMiBs 为完整下载写入临时文件的 MiB/s 中位数，另行验证整本 SHA-256。完整下载逻辑未优化，波动不作为提速结论。"
+  ],
+  "limits": "单机、单一图像大小与合成排布。用于同一协议的前后对照，不作所有 NAS 的协议排名或真机帧率结论。",
+  "smb": {
+    "before": {
+      "firstMs": 87.1,
+      "firstSamplesMs": [
+        108.36,
+        113.04,
+        74.02,
+        100.18,
+        40.76,
+        63.14
+      ],
+      "next": [
+        37.87,
+        54.86
+      ],
+      "jump": [
+        41.99,
+        54.06
+      ],
+      "cached": [
+        2.52,
+        3.59
+      ],
+      "prefetched": [
+        3.06,
+        5.46
+      ],
+      "rangeCalls": 147,
+      "rangePools": 147,
+      "rangeBytes": 9141647,
+      "firstBytes": 189887,
+      "cpuMs": 875.0,
+      "wallMs": 3150.5,
+      "sampledPeakRssMiB": 251.12,
+      "downloadMiBs": 65.02
+    },
+    "after": {
+      "firstMs": 77.28,
+      "firstSamplesMs": [
+        87.68,
+        75.21,
+        79.34,
+        84.6,
+        50.11,
+        45.94
+      ],
+      "next": [
+        9.89,
+        10.72
+      ],
+      "jump": [
+        9.74,
+        10.52
+      ],
+      "cached": [
+        2.42,
+        5.3
+      ],
+      "prefetched": [
+        2.08,
+        2.48
+      ],
+      "rangeCalls": 74,
+      "rangePools": 2,
+      "rangeBytes": 9142158,
+      "firstBytes": 189894,
+      "cpuMs": 360.0,
+      "wallMs": 831.0,
+      "sampledPeakRssMiB": 234.88,
+      "downloadMiBs": 66.84
+    }
+  },
+  "webdav": {
+    "before": {
+      "firstMs": 18.3,
+      "firstSamplesMs": [
+        44.32,
+        17.02,
+        16.45,
+        46.56,
+        18.4,
+        18.2
+      ],
+      "next": [
+        8.44,
+        10.86
+      ],
+      "jump": [
+        8.6,
+        10.57
+      ],
+      "cached": [
+        2.33,
+        2.53
+      ],
+      "prefetched": [
+        2.34,
+        2.45
+      ],
+      "rangeCalls": 147,
+      "rangePools": 0,
+      "rangeBytes": 9141647,
+      "firstBytes": 189887,
+      "cpuMs": 575.0,
+      "wallMs": 688.0,
+      "sampledPeakRssMiB": 235.0,
+      "downloadMiBs": 52.02
+    },
+    "after": {
+      "firstMs": 15.9,
+      "firstSamplesMs": [
+        43.6,
+        15.91,
+        15.9,
+        41.89,
+        15.88,
+        15.15
+      ],
+      "next": [
+        6.6,
+        8.61
+      ],
+      "jump": [
+        6.68,
+        7.61
+      ],
+      "cached": [
+        2.3,
+        2.69
+      ],
+      "prefetched": [
+        2.03,
+        2.43
+      ],
+      "rangeCalls": 74,
+      "rangePools": 0,
+      "rangeBytes": 9142158,
+      "firstBytes": 189894,
+      "cpuMs": 530.0,
+      "wallMs": 589.0,
+      "sampledPeakRssMiB": 236.4,
+      "downloadMiBs": 50.9
+    }
+  },
+  "failureChecks": [
+    "SMB 变更时间不匹配，复用接口拒绝读取",
+    "WebDAV 错误 If-Match 返回 412，客户端拒绝读取"
+  ],
+  "findings": [
+    "本样本每轮读取 73 个不同页面，分段请求从 147 次降至 74 次，响应体合计增加 511 字节。SMB 分段建池从 147 次降至 2 次，分别用于预检和阅读会话。",
+    "未预取顺序翻页 P50 在 SMB 上下降 73.9%，在 WebDAV 上下降 21.8%。预取命中计时从预取结束后开始，预取等待已计入 wallMs。",
+    "磁盘缓存命中 P95 在 SMB 上由 3.59 ms 增至 5.30 ms，WebDAV 由 2.53 ms 增至 2.69 ms。缓存命中不发分段请求。首页样本每组仅 6 次且波动较大，暂不判断首页或磁盘缓存有稳定提升。"
+  ]
+}

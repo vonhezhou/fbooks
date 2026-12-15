@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:archive/archive.dart';
 import 'package:fbooks/data/remote_files/remote_comic_reader.dart';
 import 'package:fbooks/data/remote_files/remote_cbz.dart';
@@ -247,6 +249,63 @@ void main() {
           .singleWhere((a) => a.kind == PublicationAssetKind.managedFile)
           .location,
     );
+    test('parallel page reads share one connection and close during connect drains it', () async {
+      final archive = Archive()
+        ..addFile(ArchiveFile.bytes('1.jpg', Uint8List.fromList([1])))
+        ..addFile(ArchiveFile.bytes('2.jpg', Uint8List.fromList([2])));
+      share.payload = ZipEncoder().encode(archive);
+      final entry = share.comic = RemoteFileEntry(
+        ['书', 'book.cbz'],
+        size: share.payload.length,
+        fileId: 1,
+        modified: DateTime.utc(2026),
+        changed: DateTime.utc(2026),
+      );
+      final reader = RemoteComicReader(
+        sources,
+        books,
+        importer.files.coordinator,
+        SharedPreferencesComicArchiveFileNameEncodingRepository(),
+        RemotePageCache(() async => Directory('${dir.path}/cache'), limit: 0),
+      );
+      final book = await reader.prepare(source, entry, token);
+      final session = await reader.open(book, MansouImportCancellation());
+      final started = Completer<void>();
+      final ready = Completer<void>();
+      share.connecting = () {
+        if (!started.isCompleted) started.complete();
+        return ready.future;
+      };
+      final pages = Future.wait([session.readPage(0), session.readPage(1)]);
+      await started.future;
+      ready.complete();
+      expect(await pages, [
+        [1],
+        [2],
+      ]);
+      expect(share.connections, 1);
+      await session.close();
+      expect(share.disconnections, 1);
+      await reader.prepare(source, entry, token);
+      final next = await reader.open(book, MansouImportCancellation());
+      final waiting = Completer<void>();
+      final connected = Completer<void>();
+      share.connecting = () {
+        waiting.complete();
+        return connected.future;
+      };
+      final result = expectLater(
+        next.readPage(1),
+        throwsA(isA<MansouImportCancelled>()),
+      );
+      await waiting.future;
+      final closing = next.close();
+      connected.complete();
+      await closing;
+      await result;
+      expect(share.disconnections, 2);
+    });
+
     test('direct CBZ retains bookmarks and progress through eviction, failure and matching download', () async {
       final archive = Archive()
         ..addFile(ArchiveFile.bytes('10.jpg', Uint8List.fromList([9, 8, 7])))
@@ -285,6 +344,8 @@ void main() {
       );
       share.failure = null;
       expect(await session.readPage(1), [9, 8, 7]);
+      expect(share.connections, 2);
+      expect(share.disconnections, 1);
       expect(await root.list().length, 1);
       share.failure = RemoteFileFailure.changed;
       await expectLater(
