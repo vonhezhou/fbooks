@@ -716,8 +716,15 @@ String? _publicationAvailability(
   BuildContext context,
   Publication publication,
 ) {
-  if (publication.source.kind == LibrarySourceKind.local) return null;
   final l10n = AppLocalizations.of(context);
+  if (publication.source.kind == LibrarySourceKind.local) {
+    return publication.assets.any(
+              (a) => a.location.scheme == 'fbooks-direct',
+            ) &&
+            !publication.assets.any((a) => a.kind.isReadableLocalFile)
+        ? l10n.sourceOnlineAvailable
+        : null;
+  }
   if (publication.assets.any((asset) => asset.kind.isReadableLocalFile)) {
     return l10n.sourceDownloaded;
   }

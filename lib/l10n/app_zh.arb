@@ -569,6 +569,7 @@
   "sourceAddHelp": "添加书目、书库服务器或网络文件夹",
   "sourceLocal": "本机文件",
   "sourceManage": "管理书源",
+  "remoteComicUnavailable": "暂时无法在线阅读此漫画。请检查连接或下载到本机。",
   "onlineRead": "在线阅读",
   "addToLibrary": "加入书库",
   "downloadToDevice": "下载到本机",

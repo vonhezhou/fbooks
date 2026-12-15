@@ -21,6 +21,7 @@ import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/features/reader/presentation/reader_contents_panel.dart';
 import 'package:fbooks/application/reader/comic_reader_session.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
 import 'package:fbooks/application/reader/comic_position_resolver.dart';
 import 'package:fbooks/domain/reading/reading_progress_repository.dart';
 import 'package:fbooks/domain/collection/book_collection_repository.dart';
@@ -140,7 +141,12 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
                     onToggleControls: () =>
                         setState(() => _controlsVisible = !_controlsVisible),
                   ),
-                  error: (error, stackTrace) => _ReaderErrorView(error: error),
+                  error: (error, stackTrace) => _ReaderErrorView(
+                    error: error,
+                    retry: () => ref.invalidate(
+                      comicReaderSessionProvider(widget.publicationId),
+                    ),
+                  ),
                   loading: () => const Center(
                     child: CircularProgressIndicator(color: Colors.white70),
                   ),
@@ -1017,6 +1023,10 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     if (!visible.contains(page)) return;
     _readyPages.add(page);
     if (!visible.every(_readyPages.contains)) return;
+    if (widget.session case final PrefetchingComicSession remote) {
+      // 首屏实际解码后才预取下一页，不让后台读取抢占当前页。
+      unawaited(remote.prefetch(visible.last + 1));
+    }
     _reportStatisticsPage();
     if (_landingImage != null) {
       setState(() {
@@ -1645,7 +1655,14 @@ class _ComicImageState extends State<_ComicImage> {
       future: _pageBytes,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return _ReaderErrorView(error: snapshot.error!);
+          return _ReaderErrorView(
+            error: snapshot.error!,
+            retry: () => setState(() {
+              _pageBytes = (widget.readPage ?? widget.session.readPage)(
+                widget.pageIndex,
+              );
+            }),
+          );
         }
         if (!snapshot.hasData ||
             snapshot.connectionState != ConnectionState.done) {
@@ -1924,13 +1941,18 @@ String _modeLabel(BuildContext context, ComicReadingMode mode) {
 }
 
 class _ReaderErrorView extends StatelessWidget {
-  const _ReaderErrorView({required this.error});
+  const _ReaderErrorView({required this.error, this.retry});
+  final VoidCallback? retry;
 
   final Object error;
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final (title, message) = switch (error) {
+      RemoteFileFailure.changed => (l.onlineRead, l.smbChanged),
+      RemoteFileFailure.credentials => (l.onlineRead, l.smbCredentials),
+      RemoteFileFailure() => (l.onlineRead, l.remoteComicUnavailable),
       FileSystemException() => (
         'File unavailable',
         'The original comic file can no longer be found. Re-import it to continue reading.',
@@ -1960,6 +1982,8 @@ class _ReaderErrorView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.white70),
             ),
+            if (error == RemoteFileFailure.unavailable && retry != null)
+              TextButton(onPressed: retry, child: Text(l.retry)),
           ],
         ),
       ),

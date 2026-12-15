@@ -1,3 +1,12 @@
+import 'package:archive/archive.dart';
+import 'package:fbooks/data/remote_files/remote_comic_reader.dart';
+import 'package:fbooks/data/remote_files/remote_cbz.dart';
+import 'package:fbooks/data/persistence/drift_reading_bookmark_repository.dart';
+import 'package:fbooks/data/persistence/drift_reading_progress_repository.dart';
+import 'package:fbooks/domain/reading/reading_bookmark.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/reading_progress.dart';
+
 import 'dart:convert';
 
 import 'package:fbooks/data/backup/backup_tables.dart';
@@ -221,8 +230,9 @@ void main() {
           ),
           identity: identity,
           coordinator: PublicationImportCoordinator(),
-          freeBytes: (_) async => 100,
+          freeBytes: (_) async => share.comic == null ? 100 : null,
         ),
+        comicDigest: RemoteCbz.localDigest,
       );
     });
     Future<Publication> get([RemoteFileEntry? e]) => importer.acquire(
@@ -237,6 +247,108 @@ void main() {
           .singleWhere((a) => a.kind == PublicationAssetKind.managedFile)
           .location,
     );
+    test('direct CBZ retains bookmarks and progress through eviction, failure and matching download', () async {
+      final archive = Archive()
+        ..addFile(ArchiveFile.bytes('10.jpg', Uint8List.fromList([9, 8, 7])))
+        ..addFile(ArchiveFile.bytes('2.jpg', Uint8List.fromList([1, 2, 3])));
+      share.payload = ZipEncoder().encode(archive);
+      RemoteFileEntry entry(int version) => RemoteFileEntry(
+        ['书', 'book.cbz'],
+        size: share.payload.length,
+        fileId: 23,
+        modified: DateTime.utc(2026),
+        changed: DateTime.utc(2026, 1, version),
+      );
+      final item = share.comic = entry(1);
+      final root = Directory('${dir.path}/cache');
+      final reader = RemoteComicReader(
+        sources,
+        books,
+        importer.files.coordinator,
+        SharedPreferencesComicArchiveFileNameEncodingRepository(),
+        RemotePageCache(() async => root, limit: 3),
+      );
+      final book = await reader.prepare(source, item, token);
+      final session = await reader.open(book, MansouImportCancellation());
+      expect(session.document.pages.first.name, '2.jpg');
+      expect(
+        share.rangeBytes,
+        share.payload.length,
+        reason: 'first open reuses the verified directory',
+      );
+      expect(await session.readPage(0), [1, 2, 3]);
+      share.failure = RemoteFileFailure.unavailable;
+      expect(await session.readPage(0), [1, 2, 3]);
+      await expectLater(
+        session.readPage(1),
+        throwsA(RemoteFileFailure.unavailable),
+      );
+      share.failure = null;
+      expect(await session.readPage(1), [9, 8, 7]);
+      expect(await root.list().length, 1);
+      share.failure = RemoteFileFailure.changed;
+      await expectLater(
+        session.readPage(0),
+        throwsA(RemoteFileFailure.changed),
+      );
+      share.failure = null;
+      await expectLater(
+        session.readPage(1),
+        throwsA(RemoteFileFailure.changed),
+      );
+      await session.close();
+      final reopened = await reader.open(book, MansouImportCancellation());
+      await reopened.close();
+      await expectLater(
+        reopened.readPage(0),
+        throwsA(isA<MansouImportCancelled>()),
+      );
+      final progress = DriftReadingProgressRepository(db);
+      final marks = DriftReadingBookmarkRepository(db);
+      const locator = ComicPageLocator(1);
+      await progress.save(
+        ReadingProgress(
+          publicationId: book.id,
+          locator: locator,
+          updatedAt: DateTime.now(),
+        ),
+      );
+      await marks.add(
+        ReadingBookmark(
+          id: 'mark',
+          publicationId: book.id,
+          name: 'page',
+          locator: locator,
+          createdAt: DateTime.now(),
+        ),
+      );
+      await root.delete(recursive: true);
+      expect((await reader.prepare(source, item, token)).id, book.id);
+      share.comic = entry(2);
+      await expectLater(
+        reader.open(book, token),
+        throwsA(RemoteFileFailure.changed),
+      );
+      share.comic = item;
+      share.failure = RemoteFileFailure.unavailable;
+      await expectLater(get(item), throwsA(RemoteFileFailure.unavailable));
+      expect(
+        RemoteComicReader.identity((await books.findById(book.id))!),
+        isNotNull,
+      );
+      share.failure = null;
+      final converted = await get(item);
+      expect(converted.id, book.id);
+      expect(await local(converted).readAsBytes(), share.payload);
+      expect((await marks.list(converted.id)).single.name, 'page');
+      expect(
+        ((await progress.load(converted.id))!.locator as ComicPageLocator)
+            .pageIndex,
+        1,
+      );
+      expect(RemoteComicReader.identity(converted), isNull);
+      expect((await books.listPublications()).length, 1);
+    });
     test(
       'task retry reuses the task and rejects cancellation after commit begins',
       () async {

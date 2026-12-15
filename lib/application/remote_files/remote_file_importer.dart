@@ -13,7 +13,8 @@ import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class RemoteFileImporter {
-  RemoteFileImporter(this.sources, this.files);
+  RemoteFileImporter(this.sources, this.files, {this.comicDigest});
+  final Future<String> Function(File)? comicDigest;
   final RemoteFileSources sources;
   final ManagedFileImport files;
 
@@ -33,6 +34,16 @@ class RemoteFileImporter {
     return files.acquire(
       origin,
       token,
+      directIdentity: entry.canStream(source.kind) && comicDigest != null
+          ? (file) async {
+              try {
+                return entry.comicIdentity(source, await comicDigest!(file));
+              } on RemoteFileFailure {
+                // 完整下载仍支持无法分段打开的 ZIP。
+                return null;
+              }
+            }
+          : null,
       committing: committing,
       prepare: () async {
         final account = await sources.login(source);
@@ -98,6 +109,7 @@ class ManagedFileImport {
   Future<Publication> acquire(
     Uri origin,
     MansouImportCancellation token, {
+    Future<Uri?> Function(File)? directIdentity,
     required Future<PreparedDownload> Function() prepare,
     required void Function() committing,
   }) async {
@@ -137,6 +149,7 @@ class ManagedFileImport {
       }
       final content = await identity.identify(file.uri);
       if (content == null) throw RemoteFileFailure.invalidFile;
+      final direct = await directIdentity?.call(file);
       return await coordinator.run(() async {
         token.check();
         await entry.verify();
@@ -144,6 +157,29 @@ class ManagedFileImport {
         final previous = await books.findByAssetLocation(origin);
         if (previous?.id != known?.id) throw RemoteFileFailure.changed;
         final match = await books.findByAssetLocation(content);
+        if (previous == null && match == null && direct != null) {
+          final online = await books.findByAssetLocation(direct);
+          if (online != null &&
+              online.assets.any(
+                (a) =>
+                    a.kind == PublicationAssetKind.importedSource &&
+                    a.location == direct,
+              ) &&
+              !online.assets.any((a) => a.kind.isReadableLocalFile)) {
+            token.check();
+            committing();
+            return repairer.repair(
+              publicationId: online.id,
+              verifiedRemoteComic: direct,
+              replacement: LocalPublicationCandidate(
+                fileName: entry.name,
+                location: file.uri,
+                sourceLocation: origin,
+                contentIdentity: content,
+              ),
+            );
+          }
+        }
         final book = previous ?? match;
         if (book != null) {
           if (book.source.kind != LibrarySourceKind.local ||

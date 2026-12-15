@@ -107,6 +107,7 @@ void main() {
         await tap('Home');
         expect(find.textContaining('permissions'), findsOneWidget);
         client.failure = null;
+        client.comic = RemoteFileEntry(['中文目录', 'Comic.cbz'], size: 120000);
         await tap('Retry');
         await tap('中文目录');
         expect(find.text('Book.txt'), findsOneWidget);
@@ -115,6 +116,14 @@ void main() {
           boundary,
           '/tmp/fbooks-$protocol-list-$width.png',
         );
+        await tester.tap(find.byIcon(Icons.menu_book_outlined));
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining('Online reading is unavailable'),
+          findsOneWidget,
+        );
+        expect(client.reads, 0);
+        expect(find.byType(SnackBarAction), findsOneWidget);
         await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         expect(find.text('中文目录'), findsOneWidget);

@@ -6,6 +6,8 @@ import 'package:fbooks/data/kavita/kavita_original_files.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
 import 'package:fbooks/application/remote_files/remote_file_importer.dart';
 import 'package:fbooks/data/smb/native_smb_client.dart';
+import 'package:fbooks/data/remote_files/remote_cbz.dart';
+import 'package:fbooks/data/remote_files/remote_comic_reader.dart';
 import 'package:fbooks/data/webdav/webdav_client.dart';
 import 'package:fbooks/data/remote_files/secure_file_credentials.dart';
 import 'package:fbooks/application/plugins/plugin_source_manager.dart';
@@ -349,11 +351,29 @@ final remoteFileSourcesProvider =
         ),
       ),
     );
+final remotePageCacheProvider = Provider<RemotePageCache>(
+  (ref) => RemotePageCache(
+    () async => Directory(
+      '${(await getTemporaryDirectory()).path}/fbooks/remote-pages',
+    ),
+  ),
+);
+final remoteComicReaderProvider =
+    Provider.family<RemoteComicReader, LibrarySourceKind>(
+      (ref, kind) => RemoteComicReader(
+        ref.watch(remoteFileSourcesProvider(kind)),
+        ref.watch(publicationRepositoryProvider),
+        ref.watch(publicationImportCoordinatorProvider),
+        ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+        ref.watch(remotePageCacheProvider),
+      ),
+    );
 final remoteFileImporterProvider =
     Provider.family<RemoteFileImporter, LibrarySourceKind>(
       (ref, kind) => RemoteFileImporter(
         ref.watch(remoteFileSourcesProvider(kind)),
         ref.watch(managedFileImportProvider),
+        comicDigest: RemoteCbz.localDigest,
       ),
     );
 final managedFileImportProvider = Provider<ManagedFileImport>(
@@ -1178,6 +1198,19 @@ final comicReaderSessionProvider = FutureProvider.autoDispose
         throw StateError('Publication $publicationId was not found');
       }
       cancellation.check();
+      final direct = RemoteComicReader.identity(publication);
+      if (direct != null) {
+        final kind = LibrarySourceKind.values
+            .where((k) => k.isFileSource && k.name == direct.host)
+            .firstOrNull;
+        if (kind == null) throw RemoteFileFailure.invalidFile;
+        final session = await ref
+            .watch(remoteComicReaderProvider(kind))
+            .open(publication, cancellation);
+        cancellation.check();
+        ref.onDispose(() => unawaited(session.close()));
+        return session;
+      }
       final factory = ref.watch(comicReaderSessionFactoryProvider);
       final session = await (factory is CancellableComicReaderSessionFactory
           ? factory.open(publication, cancellation: cancellation)

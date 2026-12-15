@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/mansou/mansou_token_repository.dart';
@@ -40,7 +42,8 @@ Uri webdavEndpoint(String input) {
 
 Uri checkedFileEndpoint(LibrarySourceKind kind, Uri uri) {
   if (kind == LibrarySourceKind.smb) return checkedSmbEndpoint(uri);
-  if (kind == LibrarySourceKind.webdav && webdavEndpoint(uri.toString()) == uri) {
+  if (kind == LibrarySourceKind.webdav &&
+      webdavEndpoint(uri.toString()) == uri) {
     return uri;
   }
   throw const FormatException('Invalid file source');
@@ -84,6 +87,7 @@ class RemoteFileEntry {
     List<String> segments, {
     this.size,
     this.modified,
+    this.changed,
     this.fileId,
     this.etag,
   }) : segments = List.unmodifiable(segments) {
@@ -94,11 +98,58 @@ class RemoteFileEntry {
   final List<String> segments;
   final int? size;
   final DateTime? modified;
+  final DateTime? changed;
   final int? fileId;
   final String? etag;
+  static bool isStrongTag(String? tag) =>
+      tag != null && RegExp(r'^"[^"\x00-\x20\x7f]*"$').hasMatch(tag);
+  bool get strongTag => isStrongTag(etag);
+  bool get stableSmb =>
+      fileId != null && fileId != 0 && modified != null && changed != null;
+
+  void checkRange(int offset, int length) {
+    if (offset < 0 ||
+        length <= 0 ||
+        length > 64 << 20 ||
+        offset > (size ?? 0) - length) {
+      throw RemoteFileFailure.invalidFile;
+    }
+  }
+
   String get name => segments.last;
   bool get directory => size == null;
   String get path => segments.join('/');
+  bool canStream(LibrarySourceKind kind) =>
+      name.toLowerCase().endsWith('.cbz') &&
+      (size ?? 0) > 0 &&
+      (kind == LibrarySourceKind.webdav
+          ? strongTag
+          : kind == LibrarySourceKind.smb && stableSmb);
+
+  // 不把服务器凭据或 ETag 写入书库。目录摘要与服务端版本必须同时匹配。
+  Uri comicIdentity(LibrarySource source, String directoryDigest) {
+    if (!canStream(source.kind)) throw RemoteFileFailure.invalidFile;
+    final version = sha256.convert(
+      utf8.encode(
+        jsonEncode([
+          source.endpoint.toString(),
+          size,
+          etag,
+          fileId,
+          modified?.microsecondsSinceEpoch,
+          changed?.microsecondsSinceEpoch,
+          directoryDigest,
+        ]),
+      ),
+    );
+    return Uri(
+      scheme: 'fbooks-direct',
+      host: source.kind.name,
+      pathSegments: [source.id, ...segments],
+      queryParameters: {'v': version.toString()},
+    );
+  }
+
   Uri identity(LibrarySource source) => Uri(
     scheme: 'fbooks-${source.kind.name}',
     host: 'source',
@@ -133,6 +184,17 @@ enum RemoteFileFailure {
   invalidFile,
   space,
   duplicate,
+}
+
+abstract interface class RemoteRangeClient implements RemoteFileClient {
+  Future<Uint8List> readRange(
+    Uri endpoint,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
+    int offset,
+    int length,
+    MansouImportCancellation cancellation,
+  );
 }
 
 abstract interface class RemoteFileClient {

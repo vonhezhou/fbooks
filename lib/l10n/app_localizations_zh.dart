@@ -1252,6 +1252,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sourceManage => '管理书源';
 
   @override
+  String get remoteComicUnavailable => '暂时无法在线阅读此漫画。请检查连接或下载到本机。';
+
+  @override
   String get onlineRead => '在线阅读';
 
   @override

@@ -106,7 +106,7 @@ class LocalPublicationImporter {
     Uuid? uuid,
   }) : _uuid = uuid ?? const Uuid();
 
-  static const _localSource = LibrarySource(
+  static const localSource = LibrarySource(
     id: 'local-library',
     kind: LibrarySourceKind.local,
     name: 'Local library',
@@ -194,7 +194,7 @@ class LocalPublicationImporter {
         final sourceLocation = candidate.sourceLocation ?? candidate.location;
         var publication = Publication(
           id: publicationId,
-          source: _localSource,
+          source: localSource,
           title: path.basenameWithoutExtension(candidate.fileName),
           format: format,
           assets: [

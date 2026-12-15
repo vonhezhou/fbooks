@@ -47,11 +47,13 @@ class LocalPublicationRepairer {
   Future<Publication> repair({
     required PublicationId publicationId,
     required LocalPublicationCandidate replacement,
+    Uri? verifiedRemoteComic,
   }) async {
     try {
       return await _repair(
         publicationId: publicationId,
         replacement: replacement,
+        verifiedRemoteComic: verifiedRemoteComic,
       );
     } finally {
       await replacement.access?.release();
@@ -116,6 +118,7 @@ class LocalPublicationRepairer {
   Future<Publication> _repair({
     required PublicationId publicationId,
     required LocalPublicationCandidate replacement,
+    Uri? verifiedRemoteComic,
   }) async {
     if (replacement.sourceLocation?.userInfo.isNotEmpty == true) {
       throw const FormatException(
@@ -152,8 +155,25 @@ class LocalPublicationRepairer {
       );
     }
 
+    final assetIndex = publication.assets.indexWhere(
+      (asset) => asset.kind.isReadableLocalFile,
+    );
+    final converting = verifiedRemoteComic != null;
+    if (converting &&
+        (assetIndex >= 0 ||
+            publication.format != PublicationFormat.comicArchive ||
+            verifiedRemoteComic.scheme != 'fbooks-direct' ||
+            replacement.contentIdentity == null ||
+            !publication.assets.any(
+              (a) =>
+                  a.kind == PublicationAssetKind.importedSource &&
+                  a.location == verifiedRemoteComic,
+            ))) {
+      throw StateError('Remote comic changed');
+    }
     final versionService = versions;
-    if (versionService != null &&
+    if (!converting &&
+        versionService != null &&
         supportsPublicationVersions(publication.format)) {
       // 文件缺失且未纳管时，无法声称保留此前原件，继续原有缺失修复。
       final current = await versionService.repository.head(publicationId);
@@ -173,13 +193,12 @@ class LocalPublicationRepairer {
       }
     }
 
-    final assetIndex = publication.assets.indexWhere(
-      (asset) => asset.kind.isReadableLocalFile,
-    );
-    if (assetIndex < 0) {
+    if (assetIndex < 0 && !converting) {
       throw StateError('Publication $publicationId has no local file asset');
     }
-    final previousAsset = publication.assets[assetIndex];
+    final previousAsset = assetIndex < 0
+        ? null
+        : publication.assets[assetIndex];
     final managedAssetId = _uuid.v4();
     final managedLocations = <Uri>[];
     var committed = false;
@@ -316,8 +335,10 @@ class LocalPublicationRepairer {
       }
       await _repository.save(repaired);
       committed = true;
-      await comicArchiveFileNameEncodingRepository.delete(publicationId);
-      if (previousAsset.kind.isManagedByFbooks) {
+      if (!converting) {
+        await comicArchiveFileNameEncodingRepository.delete(publicationId);
+      }
+      if (previousAsset != null && previousAsset.kind.isManagedByFbooks) {
         try {
           await _managedAssetStore.delete(previousAsset.location);
         } catch (cleanupError, cleanupStackTrace) {

@@ -4,6 +4,7 @@ import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
 import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
@@ -207,6 +208,7 @@ class RemoteFileSourcePage extends ConsumerStatefulWidget {
 
 class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
   final busy = <String>{};
+  final opening = <String, MansouImportCancellation>{};
   final ready = <String>{};
   MansouImportCancellation? request;
   late Future<List<RemoteFileEntry>> rows;
@@ -227,7 +229,46 @@ class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
   @override
   void dispose() {
     request?.isCancelled = true;
+    for (final token in opening.values) {
+      token.isCancelled = true;
+    }
     super.dispose();
+  }
+
+  Future<void> readOnline(RemoteFileEntry entry) async {
+    final token = MansouImportCancellation();
+    setState(() => opening[entry.path] = token);
+    final l = AppLocalizations.of(context);
+    try {
+      if (!entry.canStream(widget.source.kind)) {
+        throw RemoteFileFailure.invalidFile;
+      }
+      final book = await ref
+          .read(remoteComicReaderProvider(widget.source.kind))
+          .prepare(widget.source, entry, token);
+      if (mounted && !token.isCancelled) {
+        await openReaderWorkspace(context, book);
+      }
+    } catch (error) {
+      if (!mounted || token.isCancelled) return;
+      final message =
+          error is RemoteFileFailure && error != RemoteFileFailure.invalidFile
+          ? fileSourceError(l, error, widget.source.kind)
+          : l.remoteComicUnavailable;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          action: SnackBarAction(
+            label: l.downloadToDevice,
+            onPressed: () {
+              if (mounted && !busy.contains(entry.path)) download(entry);
+            },
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => opening.remove(entry.path));
+    }
   }
 
   Future<void> download(RemoteFileEntry entry) async {
@@ -303,6 +344,7 @@ class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
               itemBuilder: (context, index) {
                 final item = entries[index];
                 final running = busy.contains(item.path);
+                final online = opening[item.path];
                 return ListTile(
                   leading: Icon(
                     item.directory
@@ -323,16 +365,38 @@ class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
                         ),
                   trailing: item.directory
                       ? const Icon(Icons.chevron_right)
+                      : online != null
+                      ? IconButton(
+                          tooltip: l.cancel,
+                          icon: const Icon(Icons.cancel_outlined),
+                          onPressed: () => online.isCancelled = true,
+                        )
                       : running
                       ? const SizedBox.square(
                           dimension: 22,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
+                      : item.name.toLowerCase().endsWith('.cbz')
+                      ? Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: l.onlineRead,
+                              icon: const Icon(Icons.menu_book_outlined),
+                              onPressed: () => readOnline(item),
+                            ),
+                            IconButton(
+                              tooltip: l.downloadToDevice,
+                              icon: const Icon(Icons.download_outlined),
+                              onPressed: () => download(item),
+                            ),
+                          ],
+                        )
                       : Tooltip(
                           message: l.downloadToDevice,
                           child: const Icon(Icons.download_outlined),
                         ),
-                  onTap: running
+                  onTap: running || online != null
                       ? null
                       : () => item.directory
                             ? Navigator.of(context).push(

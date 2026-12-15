@@ -29,6 +29,64 @@ void main() {
   });
   Future<void> read(WebdavClient client) =>
       client.download(root, login, entry, file.path, token, (_) {});
+  test(
+    'range requires a strong validator and exact partial response',
+    () async {
+      var calls = 0;
+      var status = 206;
+      var bytes = [2, 3];
+      final headers = {'etag': '"abc"', 'content-range': 'bytes 1-2/3'};
+      final client = WebdavClient(
+        MockClient((request) async {
+          calls++;
+          expect(request.headers['range'], 'bytes=1-2');
+          expect(request.headers['if-match'], '"abc"');
+          expect(request.headers['accept-encoding'], 'identity');
+          return http.Response.bytes(bytes, status, headers: headers);
+        }),
+      );
+      Future<List<int>> range() =>
+          client.readRange(root, login, entry, 1, 2, token);
+      for (final tag in [null, 'W/"abc"', '*']) {
+        await expectLater(
+          client.readRange(
+            root,
+            login,
+            RemoteFileEntry(['a.cbz'], size: 3, etag: tag),
+            1,
+            2,
+            token,
+          ),
+          throwsA(RemoteFileFailure.invalidFile),
+        );
+      }
+      await expectLater(
+        client.readRange(root, login, entry, 2, 2, token),
+        throwsA(RemoteFileFailure.invalidFile),
+      );
+      expect(calls, 0);
+      expect(await range(), [2, 3]);
+      status = 200;
+      await expectLater(range(), throwsA(RemoteFileFailure.invalidFile));
+      status = 412;
+      await expectLater(range(), throwsA(RemoteFileFailure.changed));
+      status = 206;
+      for (final field in ['content-range', 'etag', 'content-encoding']) {
+        final old = headers[field];
+        headers[field] = 'other';
+        await expectLater(range(), throwsA(RemoteFileFailure.changed));
+        if (old == null) {
+          headers.remove(field);
+        } else {
+          headers[field] = old;
+        }
+      }
+      bytes = [2];
+      await expectLater(range(), throwsA(RemoteFileFailure.changed));
+      token.isCancelled = true;
+      await expectLater(range(), throwsA(isA<MansouImportCancelled>()));
+    },
+  );
   test('only canonical HTTPS folders without credentials or traversal', () {
     expect(
       webdavEndpoint('https://example.org').toString(),

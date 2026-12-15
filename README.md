@@ -65,6 +65,9 @@ This repository is a clean implementation with a working first reading slice:
   name and an account in Settings → Sources. SMB3 encryption is required by default.
   The optional SMB 2.1 mode signs traffic without encrypting file contents.
   See [SMB setup and limitations](docs/smb-client-evaluation.md).
+- choose the book icon beside a CBZ on WebDAV or SMB to read online. Selecting the
+  file row still downloads a full copy. Reopening an online book needs a connection.
+  See [direct reading limits](docs/architecture.md#远程-cbz-直接阅读).
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - connect built-in Kavita libraries with a securely stored Auth Key, browse and search series,
   download individual EPUB/CBZ/PDF originals for local reading, and stream supported

@@ -1,9 +1,26 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
 
-class FixtureShare implements RemoteFileClient {
+class FixtureShare implements RemoteRangeClient {
+  RemoteFileEntry? comic;
+  int rangeBytes = 0;
+  @override
+  Future<Uint8List> readRange(
+    Uri endpoint,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
+    int offset,
+    int length,
+    MansouImportCancellation cancellation,
+  ) async {
+    if (failure case final error?) throw error;
+    rangeBytes += length;
+    return Uint8List.fromList(payload.sublist(offset, offset + length));
+  }
+
   List<int> payload = [1, 2, 3];
   int reads = 0;
   String? destination;
@@ -24,6 +41,7 @@ class FixtureShare implements RemoteFileClient {
           ]
         : [
             RemoteFileEntry([...directory, 'Book.txt'], size: 3),
+            ?comic,
           ];
   }
 

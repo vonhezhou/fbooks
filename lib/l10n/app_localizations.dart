@@ -2360,6 +2360,12 @@ abstract class AppLocalizations {
   /// **'Manage source'**
   String get sourceManage;
 
+  /// No description provided for @remoteComicUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Online reading is unavailable for this comic. Check the connection or download it to your device.'**
+  String get remoteComicUnavailable;
+
   /// No description provided for @onlineRead.
   ///
   /// In en, this message translates to:

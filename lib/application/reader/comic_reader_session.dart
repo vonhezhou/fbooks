@@ -12,6 +12,10 @@ abstract interface class ComicReaderSession {
   Future<void> close();
 }
 
+abstract interface class PrefetchingComicSession implements ComicReaderSession {
+  Future<void> prefetch(int pageIndex);
+}
+
 abstract interface class ComicReaderSessionFactory {
   Future<ComicReaderSession> open(Publication publication);
 }

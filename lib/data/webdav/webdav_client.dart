@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
@@ -8,7 +9,7 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:http/http.dart' as http;
 import 'package:xml/xml.dart';
 
-class WebdavClient implements RemoteFileClient {
+class WebdavClient implements RemoteRangeClient {
   WebdavClient(this.client);
   final http.Client client;
   static const _timeout = Duration(seconds: 30);
@@ -21,6 +22,7 @@ class WebdavClient implements RemoteFileClient {
     MansouImportCancellation token,
     Future<T> Function(http.StreamedResponse) consume, {
     String? etag,
+    String? range,
     bool listing = false,
   }) async {
     token.check();
@@ -47,15 +49,22 @@ class WebdavClient implements RemoteFileClient {
       request.body = _properties;
     } else if (etag != null) {
       request.headers['If-Match'] = etag;
+      if (range != null) request.headers['Range'] = range;
     }
     try {
       final response = await client.send(request).timeout(_timeout);
       final status = response.statusCode;
-      if (status != (listing ? 207 : 200)) {
+      if (status !=
+          (listing
+              ? 207
+              : range == null
+              ? 200
+              : 206)) {
         await response.stream.listen((_) {}).cancel();
         throw switch (status) {
           401 || 403 => RemoteFileFailure.credentials,
-          404 || 410 || 412 => RemoteFileFailure.changed,
+          404 || 410 || 412 || 416 => RemoteFileFailure.changed,
+          200 when range != null => RemoteFileFailure.invalidFile,
           _ => RemoteFileFailure.unavailable,
         };
       }
@@ -107,6 +116,48 @@ class WebdavClient implements RemoteFileClient {
       }
       return _entries(utf8.decode(bytes), uri, directory);
     }, listing: true);
+  }
+
+  @override
+  Future<Uint8List> readRange(
+    Uri endpoint,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
+    int offset,
+    int length,
+    MansouImportCancellation cancellation,
+  ) async {
+    entry.checkRange(offset, length);
+    if (!entry.strongTag) throw RemoteFileFailure.invalidFile;
+    final end = offset + length - 1;
+    return _request(
+      _target(endpoint, entry.segments),
+      login,
+      cancellation,
+      (response) async {
+        final headers = response.headers;
+        if (headers['etag'] != entry.etag ||
+            headers['content-range'] != 'bytes $offset-$end/${entry.size}' ||
+            (headers['content-encoding'] ?? 'identity') != 'identity' ||
+            (response.contentLength != null &&
+                response.contentLength != length)) {
+          await response.stream.listen((_) {}).cancel();
+          throw RemoteFileFailure.changed;
+        }
+        final bytes = Uint8List(length);
+        var received = 0;
+        await for (final chunk in response.stream.timeout(_timeout)) {
+          cancellation.check();
+          if (chunk.length > length - received) throw RemoteFileFailure.changed;
+          bytes.setRange(received, received + chunk.length, chunk);
+          received += chunk.length;
+        }
+        if (received != length) throw RemoteFileFailure.changed;
+        return bytes;
+      },
+      etag: entry.etag,
+      range: 'bytes=$offset-$end',
+    );
   }
 
   @override
@@ -224,13 +275,11 @@ List<RemoteFileEntry> _entries(String xml, Uri base, List<String> directory) {
       continue;
     }
     final tag = props['getetag']?.innerText.trim();
-    final strong =
-        tag != null && RegExp(r'^"[^"\x00-\x20\x7f]*"$').hasMatch(tag);
     if (entries.containsKey(name)) throw RemoteFileFailure.changed;
     entries[name] = RemoteFileEntry(
       [...directory, name],
       size: folder ? null : size,
-      etag: strong ? tag : null,
+      etag: RemoteFileEntry.isStrongTag(tag) ? tag : null,
     );
   }
   if (!foundSelf) throw RemoteFileFailure.unavailable;

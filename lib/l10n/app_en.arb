@@ -598,6 +598,7 @@
   "sourceAddHelp": "Add a catalog, book server or network folder",
   "sourceLocal": "Local files",
   "sourceManage": "Manage source",
+  "remoteComicUnavailable": "Online reading is unavailable for this comic. Check the connection or download it to your device.",
   "onlineRead": "Read online",
   "addToLibrary": "Add to library",
   "downloadToDevice": "Download to device",

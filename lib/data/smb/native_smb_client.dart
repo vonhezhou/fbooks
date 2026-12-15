@@ -1,10 +1,11 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dart_smb2/dart_smb2.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
 
-class NativeSmbClient implements RemoteFileClient {
+class NativeSmbClient implements RemoteRangeClient {
   Future<T> _run<T>(
     Uri endpoint,
     RemoteFileLogin login,
@@ -84,6 +85,7 @@ class NativeSmbClient implements RemoteFileClient {
             [...directory, row.name],
             size: row.isDirectory ? null : row.size,
             modified: row.stat.modified,
+            changed: row.stat.changed,
             fileId: row.stat.fileId,
           ),
     ];
@@ -95,6 +97,48 @@ class NativeSmbClient implements RemoteFileClient {
           : 1,
     );
   });
+
+  @override
+  Future<Uint8List> readRange(
+    Uri endpoint,
+    RemoteFileLogin login,
+    RemoteFileEntry entry,
+    int offset,
+    int length,
+    MansouImportCancellation cancellation,
+  ) async {
+    entry.checkRange(offset, length);
+    if (!entry.stableSmb) throw RemoteFileFailure.invalidFile;
+    return _run(endpoint, login, cancellation, (pool, token) async {
+      await _directory(
+        pool,
+        entry.segments.sublist(0, entry.segments.length - 1),
+        token,
+      );
+      Future<void> verify() async {
+        final stat = await pool.stat(entry.path, cancelToken: token);
+        if (!stat.isFile ||
+            _link(stat) ||
+            stat.fileId != entry.fileId ||
+            stat.modified != entry.modified ||
+            stat.changed != entry.changed ||
+            stat.size != entry.size) {
+          throw RemoteFileFailure.changed;
+        }
+      }
+
+      await verify();
+      final bytes = await pool.readFileRange(
+        entry.path,
+        offset: offset,
+        length: length,
+        cancelToken: token,
+      );
+      if (bytes.length != length) throw RemoteFileFailure.changed;
+      await verify();
+      return bytes;
+    });
+  }
 
   @override
   Future<void> download(
@@ -115,6 +159,7 @@ class NativeSmbClient implements RemoteFileClient {
         _link(before) ||
         before.size != entry.size ||
         before.modified != entry.modified ||
+        (entry.changed != null && before.changed != entry.changed) ||
         (entry.fileId != 0 &&
             before.fileId != 0 &&
             before.fileId != entry.fileId)) {

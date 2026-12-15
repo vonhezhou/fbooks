@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "tasks": ["REMOTE-01A", "REMOTE-01B", "REMOTE-01C", "REMOTE-01D", "REMOTE-01E"],
+  "scope": "SMB 与 WebDAV 只读 CBZ，完整下载保留",
+  "checks": {
+    "analyze": "clean",
+    "fullSuite": 6032,
+    "widgetWidths": [360, 800, 1280],
+    "coverage": [
+      "弱 ETag、错误区间、完整响应、错误长度、版本冲突与取消",
+      "大文件首尾及中间页、页序、CRC、越界目录、等长替换",
+      "断网读缓存、未命中重试、取消后无残片、重开淘汰和换书后阻断旧会话",
+      "内存 Drift 清缓存、下载失败、同版本转为本地后原书 ID、书签与页码保留"
+    ]
+  },
+  "contracts": {
+    "webdav": {
+      "environment": "隔离 Apache HTTPS，独立测试 CA，200 页重复 JPEG 的普通 ZIP",
+      "success": "PROPFIND、206、强 ETag、首页字节与原图相同",
+      "failure": "错误 If-Match 被拒绝",
+      "archiveBytes": 24878022,
+      "tailAndFirstPageBytes": 189887,
+      "clientMillisecondsExcludingListingAndRendering": 27
+    },
+    "smb": {
+      "success": "真实 Samba 逐层浏览并读取已知 EPUB 样本的 4 字节 ZIP 签名",
+      "failure": "不匹配的变更时间被拒绝",
+      "limit": "首次连接无路由，独立检查服务恢复可达后完成。未在真实 SMB 上完整翻阅漫画。"
+    }
+  },
+  "native": {
+    "method": "锁定项目依赖的独立调试包，模拟 WebDAV HTTP，8 页合成 CBZ。通过 Flutter 指针点击在线入口、翻页、返回、点击下载和重开。校验首屏和第二页中心像素、页索引 1、相同书籍 ID 与托管文件。",
+    "archiveBytes": 242170,
+    "rangeBodyBytesAtFirstPageSample": 65937,
+    "fullDownloadsBeforeExplicitDownload": 0,
+    "fullDownloadsAfterExplicitDownload": 1,
+    "firstPageObservedMilliseconds": {
+      "androidApi36Arm64Emulator": 2326,
+      "ios26_5Simulator": 576,
+      "macos": 508
+    },
+    "limitations": "含调试开销、像素采样间隔和可能的预取。单次观察，不作为真实网络性能指标。Android 实机拒绝安装，未改权限。未验证 iOS 真机、Windows、Linux。"
+  },
+  "epubAssessment": {
+    "method": "使用 complex-reading-images.epub 的正文和插图构造 32 章、共享 CSS 的 ZIP，估算读取末尾 65557 字节、包描述、导航、样式、第一章及首图并去重后的字节。未运行远程 EPUB 阅读器。",
+    "text": {"totalBytes": 120310, "firstChapterEstimate": 69511},
+    "illustrated": {"totalBytes": 398835, "firstChapterEstimate": 76144},
+    "decision": "保留完整下载。按章读取需先拆分全书 spine 正文预处理并验证导航和定位兼容性。"
+  }
+}

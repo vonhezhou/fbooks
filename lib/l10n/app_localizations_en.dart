@@ -1299,6 +1299,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceManage => 'Manage source';
 
   @override
+  String get remoteComicUnavailable =>
+      'Online reading is unavailable for this comic. Check the connection or download it to your device.';
+
+  @override
   String get onlineRead => 'Read online';
 
   @override
