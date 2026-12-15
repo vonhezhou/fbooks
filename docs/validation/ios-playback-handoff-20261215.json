@@ -3,7 +3,7 @@
   "date": "2026-12-15",
   "device": "iPhone 12 mini",
   "setup": "Isolated Release package using existing product controllers, synthetic speech AAC and system TTS, USB power, power saver off. Both arms ran all three engines in the foreground for six seconds each before the locked test.",
-  "lockEvidence": "Flutter paused, native background and protected data unavailable throughout the handoff samples.",
+  "lockEvidence": "Flutter paused, native background and protected data unavailable throughout the two short handoff tests. Long runs below count only qualifying intervals.",
   "stopThenStart": {
     "sha256": "d500bd0a7536aa501f0ed7424974aa38af49129ad67624ab2ae0984a92e95f55",
     "foregroundPreflight": "passed",
@@ -51,5 +51,65 @@
   "regression": {
     "analyze": "clean",
     "testsPassed": 6012
+  },
+  "longRunCriteria": "USB power, power saver off. Count the longest sequence of ticks from one process with the three lock signals, only the expected engine playing and gaps at most 30000 ms. Require at least 1800000 ms from first to last qualifying tick, advancing position without regression and matching saved position. Positions and gaps refer to that sequence.",
+  "longHandoff": {
+    "sha256": "97966be8fffa06096546bac46b31fe0ffc4ad2eb029c3c65a6f19c74251a5b79",
+    "preflight": true,
+    "finished": true,
+    "epub": {
+      "samples": 129,
+      "foregroundSamples": 33,
+      "playingSamples": 129,
+      "longestLockedSamples": 95,
+      "lockedSpanMs": 1410661,
+      "meets30Minutes": false,
+      "firstPosition": 459002,
+      "lastPosition": 1865003,
+      "maxGapMs": 15011,
+      "regressions": 0,
+      "lastCue": 15,
+      "pausedMs": 1865156,
+      "storedMs": 1865156
+    },
+    "audioMs": 361939,
+    "audioStoredMs": 361939,
+    "tts": {
+      "samples": 129,
+      "foregroundSamples": 0,
+      "playingSamples": 129,
+      "longestLockedSamples": 129,
+      "lockedSpanMs": 1868953,
+      "meets30Minutes": true,
+      "firstPosition": 4,
+      "lastPosition": 8550,
+      "maxGapMs": 15014,
+      "regressions": 0,
+      "completedThroughLastTick": 707,
+      "pausedOffset": 8550,
+      "storedOffset": 8550
+    },
+    "sequence": "The 360 s audiobook wait expired in the foreground. EPUB started before lock. Excluded 33 foreground ticks and one background tick with protected data available. The device remained locked for the EPUB to TTS handoff and all TTS ticks."
+  },
+  "epubOnlyLockedSnapshot": {
+    "sha256": "18cc2d6a949091c89e5a8d01a3b6bb106a61d6612bccc9be3de8074a667bede4",
+    "preflight": true,
+    "finished": false,
+    "epub": {
+      "samples": 132,
+      "foregroundSamples": 12,
+      "playingSamples": 132,
+      "longestLockedSamples": 120,
+      "lockedSpanMs": 1785891,
+      "meets30Minutes": false,
+      "firstPosition": 129503,
+      "lastPosition": 1910251,
+      "maxGapMs": 15011,
+      "regressions": 0,
+      "lastCue": 15
+    },
+    "savedCueIndex": 15,
+    "savedPositionMs": 1920000,
+    "observation": "Ticks stopped before the 30-minute threshold. The process was present while locked. The preference checkpoint at the end of cue 15 does not establish continued playback or a successful transition to cue 16. The fixture has 17 cues of 120 seconds."
   }
 }
