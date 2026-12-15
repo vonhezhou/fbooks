@@ -66,7 +66,7 @@ Uint8List epubSvgFixture({
   text(
     'OPS/body.xhtml',
     '''<html><body><h1>SVG reader</h1><p>Before diagram. Stable selection.</p>
-  <svg xmlns="http://www.w3.org/2000/svg" id="graphic" viewBox="0 0 480 100"><rect width="480" height="100" fill="#386e91"/><text x="20" y="60" fill="#fff" font-size="26">Vector-only label</text></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" id="graphic" width="4in" viewBox="0 0 480 100"><rect width="480" height="100" fill="#386e91"/><text x="20" y="60" fill="#fff" font-size="26">Vector-only label</text></svg>
   <p id="after">After diagram. Stable source position.</p>
   <p><img src="images/diagram.svg" alt="Packaged vector"/></p>
   <p><img src="images/cover.svg" alt="Packaged raster wrapper"/></p>

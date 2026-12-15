@@ -3,7 +3,9 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:fbooks/application/reader/flow_css_length.dart';
 import 'package:fbooks/data/reader/markup_document.dart';
+import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:image/image.dart' as image;
 import 'package:xml/xml.dart';
 
@@ -173,11 +175,17 @@ class LocalSvgImage {
         .toList();
     double? dimension(String name) {
       final value = root.getAttribute(name)?.trim();
-      if (value == null || !RegExp(r'^\d+(?:\.\d+)?(?:px)?$').hasMatch(value)) {
-        return null;
-      }
-      final parsed = double.tryParse(value.replaceFirst(RegExp(r'px$'), ''));
-      return parsed != null && parsed.isFinite && parsed > 0 ? parsed : null;
+      if (value == null) return null;
+      final token = consumeFlowCssNumberToken(value, 0);
+      if (token == null) return null;
+      final number = double.tryParse(token.text);
+      if (number == null || number <= 0) return null;
+      if (!number.isFinite) throw const FormatException('Invalid SVG size');
+      if (token.end == value.length) return number;
+      // 相对单位缺少外部布局上下文，继续按 viewBox 推导。
+      final unit = value.substring(token.end);
+      final length = flowCssLengthForUnit(number, unit);
+      return length?.unit == FlowLengthUnit.pixels ? length!.value : null;
     }
 
     final hasViewBox =

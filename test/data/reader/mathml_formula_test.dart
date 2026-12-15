@@ -11,6 +11,22 @@ void main() {
     html.parse('<math>$source</math>').querySelector('math')!,
   ).tex;
 
+  test('single enclosures preserve grouping and reject partial notation', () {
+    for (final (notation, command) in [
+      ('box', r'\boxed'),
+      ('radical', r'\sqrt'),
+      ('top', r'\overline'),
+      ('bottom', r'\underline'),
+    ]) {
+      expect(
+        tex('<menclose notation=" $notation "><mi>x</mi><mi>y</mi></menclose>'),
+        '$command{xy}',
+      );
+    }
+    expect(tex('<menclose notation="top bottom"><mi>x</mi></menclose>'), isNull);
+    expect(tex('<menclose notation="radical"></menclose>'), isNull);
+  });
+
   test('fractions, roots, scripts and matrices retain their structure', () {
     expect(tex('<mfrac><mi>a</mi><mi>b</mi></mfrac>'), r'\frac{a}{b}');
     expect(tex('<mroot><mi>x</mi><mn>3</mn></mroot>'), r'\sqrt[3]{x}');

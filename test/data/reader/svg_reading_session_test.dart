@@ -71,7 +71,8 @@ void main() {
     expect(document.querySelectorAll('svg'), isEmpty);
     final images = document.querySelectorAll('img');
     expect(images, hasLength(5));
-    expect(images.first.attributes['data-fbooks-width'], '480.0');
+    expect(images.first.attributes['data-fbooks-width'], '384.0');
+    expect(images.first.attributes['data-fbooks-height'], '80.0');
     final wrapped = Uri.parse(images[2].attributes['src']!).data!
         .contentAsString();
     expect(wrapped, contains('data:image/png;base64,'));

@@ -27,6 +27,25 @@ import UniformTypeIdentifiers
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     SystemFileOpenBridge.shared.attach(engineBridge.applicationRegistrar.messenger())
     DocumentFolderBridge.shared.attach(engineBridge.applicationRegistrar.messenger())
+    let dictionary = FlutterMethodChannel(
+      name: "fbooks/dictionary", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    dictionary.setMethodCallHandler { call, result in
+      guard call.method == "lookup" else { result(FlutterMethodNotImplemented); return }
+      guard let term = call.arguments as? String, !term.isEmpty, term.count <= 64,
+        UIReferenceLibraryViewController.dictionaryHasDefinition(forTerm: term) else {
+        result(nil)
+        return
+      }
+      guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+        .first(where: { $0.activationState == .foregroundActive }),
+        let controller = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController,
+        controller.presentedViewController == nil, controller.view.window != nil else {
+        result(FlutterError(code: "unavailable", message: nil, details: nil))
+        return
+      }
+      controller.present(UIReferenceLibraryViewController(term: term), animated: true)
+      result(true)
+    }
   }
 }
 

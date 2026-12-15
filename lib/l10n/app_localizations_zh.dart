@@ -1425,6 +1425,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get annotations => '批注';
 
   @override
+  String get lookupSelection => '查词';
+
+  @override
+  String get dictionaryNoResult => '未找到释义，请检查系统中已安装的词典。';
+
+  @override
+  String get dictionaryUnavailable => '系统词典暂时不可用。';
+
+  @override
+  String get dictionaryShortSelection => '请选择不超过 64 个字符的单词或短语。';
+
+  @override
   String get highlightSelection => '高亮';
 
   @override

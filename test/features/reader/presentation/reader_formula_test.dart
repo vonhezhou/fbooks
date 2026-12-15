@@ -14,6 +14,7 @@ void main() {
     (tester) async {
       for (final source in [
         mathMlFixture,
+        '<math><menclose notation="radical"><mi>x</mi></menclose><menclose notation="top"><mi>y</mi></menclose><menclose notation="bottom"><mi>z</mi></menclose></math>',
         '<math><mfenced><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></mfenced></math>',
         '<math><mover><mi>x</mi><mo>→</mo></mover><munderover><mo>∑</mo><mi>i</mi><mi>n</mi></munderover><mroot><mi>x</mi><mn>3</mn></mroot></math>',
         '<math><mfrac linethickness="0"><mn>1</mn><mn>2</mn></mfrac><mphantom><mi>x</mi></mphantom><menclose notation="box"><mi>y</mi></menclose></math>',

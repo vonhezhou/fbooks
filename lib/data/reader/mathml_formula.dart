@@ -183,10 +183,16 @@ FlowFormula parseMathMlFormula(dom.Element root) {
         case 'mphantom':
           result = '\\phantom{${parts.join()}}';
         case 'menclose':
-          if (node.attributes['notation'] != 'box') {
+          final command = const {
+            'box': r'\boxed',
+            'radical': r'\sqrt',
+            'top': r'\overline',
+            'bottom': r'\underline',
+          }[node.attributes['notation']?.trim()];
+          if (command == null || parts.isEmpty) {
             throw const FormatException('Unsupported MathML enclosure');
           }
-          result = '\\boxed{${parts.join()}}';
+          result = '$command{${_row(children, parts)}}';
         default:
           throw FormatException('Unsupported MathML element $name');
       }

@@ -27,7 +27,7 @@ void main() {
     final file = await File('${directory.path}/math.epub').writeAsBytes(
       epubMathMlFixture(
         body:
-            '${mathMlArticle()}<fbooks-formula data-tex="bad">Ordinary source text</fbooks-formula>',
+            '${mathMlArticle()}<math><menclose notation="radical"><mi>x</mi><mn>2</mn></menclose></math><fbooks-formula data-tex="bad">Ordinary source text</fbooks-formula>',
       ),
     );
     final session = await LocalFlowReadingSessionFactory().open(
@@ -59,14 +59,15 @@ void main() {
     expect(chapter.text, contains('Ordinary source text'));
     final document = html.parse(chapter.transitionalHtml!);
     expect(document.querySelectorAll('math'), isEmpty);
-    expect(document.querySelectorAll(flowFormulaTag), hasLength(5));
+    expect(document.querySelectorAll(flowFormulaTag), hasLength(6));
     expect(document.querySelector('h1')!.text, 'Math  reader');
     final formulas = document
         .querySelectorAll(flowFormulaTag)
         .map((e) => decodeFlowFormula(e.attributes))
         .toList();
     expect(formulas[2].tex, contains(r'\sqrt'));
-    expect(formulas.last.tex, isNull);
+    expect(formulas[4].tex, isNull);
+    expect(formulas.last.tex, r'\sqrt{x2}');
     final index = FlowTextIndex(chapter);
     for (final (anchor, text) in [
       ('after', 'Afterformula'),

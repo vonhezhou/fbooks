@@ -33,7 +33,7 @@ void main() {
 
   test('font format filtering keeps unhinted and synonymous SFNT candidates and failure recovery', () async {
     for (final hint in ['', 'format("TRUETYPE")', 'format(OPENTYPE)', r'format("\74 ruetype")']) {
-      final document = html.parse('<style>@font-face{font-family:Book;src:url(skipped.ttf) format(woff2),url(missing.ttf) format(opentype),url(corrupt.ttf) format(truetype),url(good.ttf) $hint}p{font-family:Book}</style><p>Text</p>');
+      final document = html.parse('<style>@font-face{font-family:Book;src:url(skipped.ttf) format(woff2),url(partial.ttf) tech(variations,incremental),url(missing.ttf) format(opentype),url(corrupt.ttf) format(truetype),url(good.ttf) $hint}p{font-family:Book}</style><p>Text</p>');
       final reads = <String>[];
       final fonts = await EpubStyleResolver(
         readCss: (_) async => null,

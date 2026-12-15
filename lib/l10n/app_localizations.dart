@@ -2696,6 +2696,30 @@ abstract class AppLocalizations {
   /// **'Annotations'**
   String get annotations;
 
+  /// Look up the selected term in the offline system dictionary.
+  ///
+  /// In en, this message translates to:
+  /// **'Look Up'**
+  String get lookupSelection;
+
+  /// No description provided for @dictionaryNoResult.
+  ///
+  /// In en, this message translates to:
+  /// **'No definition found. Check your installed dictionaries.'**
+  String get dictionaryNoResult;
+
+  /// No description provided for @dictionaryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The system dictionary is unavailable.'**
+  String get dictionaryUnavailable;
+
+  /// No description provided for @dictionaryShortSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a word or phrase of up to 64 characters.'**
+  String get dictionaryShortSelection;
+
   /// No description provided for @highlightSelection.
   ///
   /// In en, this message translates to:

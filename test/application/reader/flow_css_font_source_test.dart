@@ -27,11 +27,11 @@ void main() {
       ('format("")', ''),
     ]) {
       expect(candidates('url(face.ttf) $value'), [
-        (reference: 'face.ttf', format: format),
+        (reference: 'face.ttf', format: format, incremental: false),
       ]);
     }
     expect(candidates('url(face.ttf)'), [
-      (reference: 'face.ttf', format: null),
+      (reference: 'face.ttf', format: null, incremental: false),
     ]);
     expect(candidates('url(face.ttf) format("unknown","truetype")'), isNull);
   });

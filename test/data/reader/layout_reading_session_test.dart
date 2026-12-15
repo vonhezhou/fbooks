@@ -47,6 +47,34 @@ void main() {
     ),
   );
 
+  test('positioned EPUB text keeps source order for search and links', () async {
+    // 两段在画布上的上下顺序与源码相反，坐标变化不能重排已有选文。
+    final file = await File('${directory.path}/positioned.epub').writeAsBytes(
+      epubLayoutFixture(
+        globalLayout: 'pre-paginated',
+        head: '<meta name="viewport" content="width=1200,height=1600"/>',
+        body:
+            '<p style="position:absolute;left:100px;top:1200px">Lower</p>'
+            '<p id="upper" style="position:absolute;left:100px;top:50px">Upper</p>',
+      ),
+    );
+    final session = await open('positioned', PublicationFormat.epub, file.path);
+    addTearDown(session.close);
+    final chapter = await session.loadChapter(0);
+    expect(chapter.layoutFeatures, {FlowLayoutFeature.fixedLayout});
+    final index = FlowTextIndex(chapter);
+    expect(index.text, 'LowerUpper');
+    final search = await (session as FlowSearchReadingSession)
+        .loadSearchChapter(0);
+    expect(search.text, chapter.text);
+    final link = await (session as FlowLinkReadingSession).loadLinkContent(
+      const FlowLinkTarget(chapterIndex: 0, anchor: 'upper'),
+    );
+    final range = link!.locator.textRange!;
+    expect(index.validate(range), TextRangeStatus.resolved);
+    expect(range.start, 5);
+  });
+
   for (final missingCss in [false, true]) {
     test(
       'EPUB fixed layout and nested CSS declarations survive the worker and font adapter, missingCss=$missingCss',

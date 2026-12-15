@@ -9,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart'
     show cupertinoTextSelectionHandleControls;
 import 'package:flutter/gestures.dart';
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, listEquals;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
@@ -151,6 +152,7 @@ class FlowTextSelection extends StatefulWidget {
     required this.resolveRange,
     required this.onAnnotate,
     required this.child,
+    this.selectionText,
     this.onSelectionChanged,
     this.onSelectAll,
     this.onSelectionPageTurn,
@@ -170,6 +172,7 @@ class FlowTextSelection extends StatefulWidget {
   final TextRange? Function(int start, int end, String selectedText)
   resolveRange;
   final void Function(TextRange range, bool withNote)? onAnnotate;
+  final String? Function(TextRange range)? selectionText;
   final Widget child;
   final ValueChanged<bool>? onSelectionChanged;
   final Future<void> Function()? onSelectAll;
@@ -197,6 +200,68 @@ class FlowTextSelection extends StatefulWidget {
 }
 
 class _FlowTextSelectionState extends State<FlowTextSelection> {
+  static const _dictionary = MethodChannel('fbooks/dictionary');
+  bool _lookingUp = false;
+
+  bool get _supportsLookup =>
+      widget.selectionText != null &&
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS);
+
+  Future<void> _lookup(TextRange range) async {
+    if (_lookingUp) return;
+    final navigation = widget.selectionNavigationContext;
+    final l10n = AppLocalizations.of(context);
+    final term = widget.selectionText?.call(range)?.trim();
+    bool active() =>
+        mounted &&
+        navigation == widget.selectionNavigationContext &&
+        ModalRoute.of(context)?.isCurrent == true;
+
+    void report(String message) {
+      if (!active()) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
+    }
+
+    if (term == null) return report(l10n.selectionPositionUnavailable);
+    if (term.isEmpty || term.characters.length > 64 || term.contains('\n')) {
+      return report(l10n.dictionaryShortSelection);
+    }
+    _lookingUp = true;
+    try {
+      // iOS 直接展示系统面板，macOS 返回本地词典的纯文本释义。
+      final response = await _dictionary.invokeMethod<Object>('lookup', term);
+      if (!mounted || !active()) return;
+      if (response == true) return;
+      if (response is! String || response.trim().isEmpty) {
+        return report(l10n.dictionaryNoResult);
+      }
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          scrollable: true,
+          title: Text(term),
+          content: Text(response),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l10n.close),
+            ),
+          ],
+        ),
+      );
+    } on PlatformException {
+      report(l10n.dictionaryUnavailable);
+    } on MissingPluginException {
+      report(l10n.dictionaryUnavailable);
+    } finally {
+      _lookingUp = false;
+    }
+  }
+
   late final _selection = _FlowSelectionDelegate(
     _adjustSelectionEdge,
     _selectionCleared,
@@ -944,7 +1009,7 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
       },
       contextMenuBuilder: (context, state) {
         final l10n = AppLocalizations.of(context);
-        Future<void> annotate(bool withNote) async {
+        Future<void> useSelection(ValueChanged<TextRange> action) async {
           final navigation = widget.selectionNavigationContext;
           final finished = _boundaryFinished;
           // 已提交的正文先完成范围恢复；尚未提交的在途 I/O 则可取消，
@@ -973,8 +1038,16 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
             );
             return;
           }
-          state.clearSelection();
-          widget.onAnnotate!(range, withNote);
+          action(range);
+        }
+
+        void annotate(bool withNote) {
+          unawaited(
+            useSelection((range) {
+              state.clearSelection();
+              widget.onAnnotate!(range, withNote);
+            }),
+          );
         }
 
         return AdaptiveTextSelectionToolbar.buttonItems(
@@ -1002,6 +1075,11 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
               ContextMenuButtonItem(
                 label: l10n.addNote,
                 onPressed: () => annotate(true),
+              ),
+            if (_supportsLookup)
+              ContextMenuButtonItem(
+                label: l10n.lookupSelection,
+                onPressed: () => useSelection(_lookup),
               ),
           ],
         );

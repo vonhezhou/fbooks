@@ -193,6 +193,8 @@ class EpubStyleResolver {
     }
     if (family == null || sources == null) return;
     for (final source in sources) {
+      // 包内只读取完整字体，不能向服务器请求缺失字形。
+      if (source.incremental) continue;
       // 仅 SFNT 的 TrueType／OpenType 容器可用；未知格式不读包内字节。
       // 声明语法仍有效，不能因此复活被覆盖的旧 src。
       if (source.format != null &&

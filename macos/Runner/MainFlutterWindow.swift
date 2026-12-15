@@ -1,4 +1,5 @@
 import Cocoa
+import CoreServices
 import FlutterMacOS
 import Security
 import window_manager
@@ -12,6 +13,21 @@ class MainFlutterWindow: NSWindow {
 
     RegisterGeneratedPlugins(registry: flutterViewController)
     SystemFileOpenBridge.shared.attach(flutterViewController.engine.binaryMessenger)
+
+    let dictionary = FlutterMethodChannel(
+      name: "fbooks/dictionary", binaryMessenger: flutterViewController.engine.binaryMessenger)
+    dictionary.setMethodCallHandler { call, result in
+      guard call.method == "lookup" else { result(FlutterMethodNotImplemented); return }
+      guard let term = call.arguments as? String, !term.isEmpty, term.count <= 64 else {
+        result(nil)
+        return
+      }
+      DispatchQueue.global(qos: .userInitiated).async {
+        let range = CFRange(location: 0, length: term.utf16.count)
+        let definition = DCSCopyTextDefinition(nil, term as CFString, range)?.takeRetainedValue() as String?
+        DispatchQueue.main.async { result(definition) }
+      }
+    }
 
     let files = FlutterMethodChannel(name: "fbooks/file_actions", binaryMessenger: flutterViewController.engine.binaryMessenger)
     files.setMethodCallHandler { call, result in

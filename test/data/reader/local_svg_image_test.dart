@@ -27,6 +27,17 @@ void main() {
     expect((sized.width, sized.height), (240.0, 120.0));
   });
 
+  test('SVG absolute lengths use CSS pixels and keep viewport limits', () {
+    final sized = svg('<svg width="2.54cm" height=".5in"/>').prepare();
+    expect(sized.width, closeTo(96, 1e-8));
+    expect(sized.height, 48);
+    final scaled = svg(
+      '<svg width="7.2e1pt" height="100%" viewBox="0 0 40 10"/>',
+    ).prepare();
+    expect((scaled.width, scaled.height), (96.0, 24.0));
+    expect(() => svg('<svg width="2000in"/>').prepare(), throwsFormatException);
+  });
+
   test('SVG scripts and event attributes are removed without retaining executable content', () {
     final prepared = svg(
       '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg onload="run()"><script>secret()</script><a href="https://example.org"><rect onclick="run()" width="20" height="10"/></a></svg>',

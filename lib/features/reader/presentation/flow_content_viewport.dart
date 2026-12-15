@@ -1236,6 +1236,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
               Widget selectContent(Widget content) => FlowTextSelection(
                 resolveRange: (start, end, selectedText) => widget.textIndex
                     ?.selectionRange(_selectionTexts, start, end, selectedText),
+                selectionText: widget.textIndex?.textFor,
                 onAnnotate: widget.onAnnotate,
                 onSelectionChanged: widget.onSelectionChanged,
                 onSelectAll: widget.onSelectAll,

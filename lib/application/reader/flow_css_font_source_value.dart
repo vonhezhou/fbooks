@@ -27,7 +27,11 @@ const _technologies = {
   'color-cbdt',
 };
 
-typedef FlowCssFontSource = ({String reference, String? format});
+typedef FlowCssFontSource = ({
+  String reference,
+  String? format,
+  bool incremental,
+});
 
 ({String name, String body})? _function(css.Expression term) {
   if (term is! css.FunctionTerm) return null;
@@ -59,11 +63,6 @@ String? _format(String source) {
   return _formats.contains(normalized) ? normalized : null;
 }
 
-bool _tech(String source) => source.split(',').every((part) {
-  final name = parseFlowCssIdentifier(part);
-  return name != null && _technologies.contains(flowCssAsciiLowercase(name));
-});
-
 /// src 按顶层列表验证完整项；null 为无有效项，空列表为仅 local 的有效覆盖。
 /// 本层保留格式身份，加载器决定可用性；不遍历未知函数的 URL。
 List<FlowCssFontSource>? parseFlowCssFontSources(css.Expression? expression) {
@@ -78,6 +77,7 @@ List<FlowCssFontSource>? parseFlowCssFontSources(css.Expression? expression) {
   }
   var valid = false;
   final urls = <FlowCssFontSource>[];
+  source:
   for (final group in groups) {
     if (group.isEmpty) continue;
     final first = group.first;
@@ -92,6 +92,7 @@ List<FlowCssFontSource>? parseFlowCssFontSources(css.Expression? expression) {
     }
     var index = 1;
     String? formatName;
+    var incremental = false;
     if (index < group.length) {
       final format = _function(group[index]);
       if (format?.name == 'format') {
@@ -103,14 +104,24 @@ List<FlowCssFontSource>? parseFlowCssFontSources(css.Expression? expression) {
     if (index < group.length) {
       final tech = _function(group[index]);
       if (tech?.name == 'tech') {
-        if (!_tech(tech!.body)) continue;
+        for (final part in tech!.body.split(',')) {
+          final name = parseFlowCssIdentifier(part);
+          if (name == null) continue source;
+          final key = flowCssAsciiLowercase(name);
+          if (!_technologies.contains(key)) continue source;
+          if (key == 'incremental') incremental = true;
+        }
         index++;
       }
     }
     if (index != group.length) continue;
     valid = true;
     // URI 已由共享规范化器单次解码，不能再次去引号或反转义。
-    urls.add((reference: first.text, format: formatName));
+    urls.add((
+      reference: first.text,
+      format: formatName,
+      incremental: incremental,
+    ));
   }
   return valid ? List.unmodifiable(urls) : null;
 }

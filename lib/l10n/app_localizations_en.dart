@@ -1481,6 +1481,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get annotations => 'Annotations';
 
   @override
+  String get lookupSelection => 'Look Up';
+
+  @override
+  String get dictionaryNoResult =>
+      'No definition found. Check your installed dictionaries.';
+
+  @override
+  String get dictionaryUnavailable => 'The system dictionary is unavailable.';
+
+  @override
+  String get dictionaryShortSelection =>
+      'Select a word or phrase of up to 64 characters.';
+
+  @override
   String get highlightSelection => 'Highlight';
 
   @override

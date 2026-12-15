@@ -1,4 +1,4 @@
-# EPUB 阅读呈现配置（v89）
+# EPUB 阅读呈现配置（v90）
 
 Fbooks 将 EPUB 视为受限的可重排阅读文档，而不是需要完整复现的
 浏览器页面。目标是保证本地、跨平台、可预测的阅读体验；不执行 EPUB
@@ -205,6 +205,9 @@ v89 的 direction 共享完整标识符解析：合法大小写／转义、注�
 规范化后再交给依赖；名字内的转义空白、NBSP、额外 token 不变成有效关键词。
 普通声明、行内声明与能力查询一致，逻辑边与作者覆盖沿原方向计算。只前置
 规范化完整标识符，普通函数和 URL 的既有资源预取保持；用户默认方向不变。
+
+v90 补齐包内字体候选回退、SVG 根视口绝对长度和 MathML 单一围栏记号。
+三项均沿用原有的正文、搜索和链接定位规则。
 
 | 类别 | 支持与呈现规则 |
 | --- | --- |
@@ -555,7 +558,7 @@ v13 补齐背景长写／简写的 inherit、initial、unset；几何查询同�
 正文矩阵分开，行零延伸至本行组末，空行保留布局身份；合并布局限制 4096
 逻辑列，重叠或结构异常保留原矩阵正文。三尺寸明暗、真实字体、正反选文、
 恢复和重排已验；受控合并边框已接入语义路径，正式 EPUB 尚未切换，详见
-[语义迁移关卡](flow-reading-core.md#epub-语义迁移关卡2026-11-19-核对)。
+[语义迁移关卡](flow-reading-core.md#epub-语义迁移关卡2026-11-20-核对)。
 
 合并边框按各级所属盒及逻辑共享边段解析冲突，跨格内线遮挡和计算预算保留。
 单元格与外围使用获胜边半宽，忽略 border-spacing、表格自身 padding 和 empty-cells；
@@ -642,6 +645,10 @@ v4 使用 `flutter_svg 2.4.0` 与现有 Flutter 画布呈现 SVG，支持移动�
 - 支持路径、基本形状、组、`use`/`symbol`、文字与 `tspan`、线性/径向渐变、裁剪、
   基础 mask/pattern 及内嵌栅格图。字体使用运行时可用字体及平台后备，图形外层
   CSS 继续遵守本配置的受限布局规则。
+- 根视口的宽高接受无单位数和 px、pt、pc、in、cm、mm、Q，按每英寸 96 CSS 像素换算。
+  缺少一边时由 viewBox 比例推导，百分比和字体相对单位继续按缺失尺寸处理。
+  换算后单边超过 100000 像素的图形仍拒绝。见[尺寸测试](../test/data/reader/local_svg_image_test.dart)
+  与 [EPUB 章节验证](../test/data/reader/svg_reading_session_test.dart)。
 - 包内 SVG、内联 SVG 与 data URI 共用 `LocalSvgImage` 校验。包内相对栅格资源
   按 SVG 自身路径解析并内嵌，图形内片段引用保留。图片读取失败、无效 SVG 或
   不支持内容使用失败占位。原始 EPUB 文件继续保留。
@@ -679,7 +686,10 @@ MathML。转换与资源适配在 data 层完成，`FlowFormula` 只携带生成
 
 - 支持标识符、数值、运算符、文字、行分组、分式、平方根与多次根、上下标、
   上下限、常见上方重音、伸缩围栏、矩形矩阵、基础数学字形变体、空白、
-  隐形占位及方框。`semantics` 采用 Presentation 子节点，annotation 内容不进入公式。
+  隐形占位及单一 `menclose` 记号。支持 box、radical、top、bottom，
+  分别呈现方框、根式、上划线、下划线。空围栏、组合或未知记号沿用失败提示。
+  见[公式组件验证](../test/features/reader/presentation/reader_formula_test.dart)。
+  `semantics` 采用 Presentation 子节点，annotation 内容不进入公式。
   普通 `math` 与绑定标准 MathML 命名空间的前缀根元素均可识别。
 - 未知结构、错误子节点数量、非矩形矩阵或超出预算时显示本地化的公式失败提示，
   原始出版物继续保存。Content MathML、交互、任意 CSS 布局及完整 MathML
@@ -781,6 +791,10 @@ v3 在 EPUB 工作 isolate 内使用 `csslib` 解析样式，按每个源样式�
 CSS `url(...)` 只从包内查找资源。PNG/JPEG/GIF/BMP 转为内嵌引用；远程、缺失
 或不支持的资源移除所在声明。样式与资源读取失败保留正文，字体源失效时继续
 尝试该声明的后续包内来源。当前整个 EPUB 文档清洗器仍按前文边界逐步完善。
+
+`@font-face` 中声明 `tech(incremental)` 的候选依赖增量字形传输，即使同时声明其他技术，
+也跳过该候选并继续尝试同一 src 的后续完整字体。没有完整字体时沿用系统后备。
+不会请求字形或重新启用被覆盖的 src。见[字体资源回退测试](../test/data/reader/epub_style_resolver_test.dart)。
 
 TTF/OTF 复用托管字体的 sfnt 表目录和必要表校验，单个字体上限 40 MiB。
 字体族按变体内容指纹生成运行时名称，改写族名声明后，在主 isolate 完成
