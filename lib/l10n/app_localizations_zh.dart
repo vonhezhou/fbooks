@@ -10,6 +10,69 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get epubSyncTitle => 'WebDAV 同步 EPUB 进度';
+
+  @override
+  String get epubSyncInfo =>
+      '请使用已建好的独立 HTTPS 目录。账号和密码仅在本页使用。比较时只读取远端进度，上传时仅发送书籍指纹和阅读位置。';
+
+  @override
+  String get epubSyncRoot => '同步目录地址';
+
+  @override
+  String get epubSyncCompare => '比较进度';
+
+  @override
+  String get epubSyncConflict => '两端进度存在冲突，请选择要保留的位置。';
+
+  @override
+  String get epubSyncUpload => '保留本机进度并上传';
+
+  @override
+  String get epubSyncDownload => '采用远端进度';
+
+  @override
+  String get epubSyncEqual => '两端进度一致';
+
+  @override
+  String get epubSyncDone => '进度已同步';
+
+  @override
+  String get epubSyncLocal => '本机';
+
+  @override
+  String get epubSyncRemote => '远端';
+
+  @override
+  String get epubSyncNone => '暂无进度';
+
+  @override
+  String epubSyncPosition(int chapter, int percent, int start) {
+    return '第 $chapter 章 · 章内 $percent% · 字符偏移 $start';
+  }
+
+  @override
+  String get epubSyncDir => '请输入独立的 HTTPS 目录，不能与 WebDAV 文件来源重叠。';
+
+  @override
+  String get epubSyncAuth => '请检查账号、密码和目录权限。';
+
+  @override
+  String get epubSyncBusy => '请关闭阅读器或等待当前同步结束。';
+
+  @override
+  String get epubSyncChanged => '书籍或进度已变化，请重新比较。';
+
+  @override
+  String get epubSyncMissing => '未找到远端进度，请检查目录或先在本机阅读。';
+
+  @override
+  String get epubSyncInvalid => '无法核实书籍版本、位置或 ETag，已停止同步。';
+
+  @override
+  String get epubSyncFailed => '无法确认同步结果，请检查连接并重新比较。';
+
+  @override
   String get readerCompatibilityLayout => '兼容排版';
 
   @override
@@ -1831,6 +1894,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerDirectionRtl => '从右向左';
+
+  @override
+  String get previewFixedLayout => '预览布局';
 
   @override
   String get readerFixedLayoutNotice => '本章声明固定版式。当前按可重排版式显示，图文位置可能改变。';

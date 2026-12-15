@@ -98,6 +98,126 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @epubSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync EPUB progress via WebDAV'**
+  String get epubSyncTitle;
+
+  /// No description provided for @epubSyncInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a separate, existing HTTPS folder. Credentials are used only on this page. Comparing reads the remote position. Upload sends the book fingerprint and position only.'**
+  String get epubSyncInfo;
+
+  /// No description provided for @epubSyncRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync folder URL'**
+  String get epubSyncRoot;
+
+  /// No description provided for @epubSyncCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare positions'**
+  String get epubSyncCompare;
+
+  /// No description provided for @epubSyncConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Both positions differ. Choose which one to keep.'**
+  String get epubSyncConflict;
+
+  /// No description provided for @epubSyncUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep local and upload'**
+  String get epubSyncUpload;
+
+  /// No description provided for @epubSyncDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Use remote on this device'**
+  String get epubSyncDownload;
+
+  /// No description provided for @epubSyncEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Positions match'**
+  String get epubSyncEqual;
+
+  /// No description provided for @epubSyncDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress synced'**
+  String get epubSyncDone;
+
+  /// No description provided for @epubSyncLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get epubSyncLocal;
+
+  /// No description provided for @epubSyncRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'On WebDAV'**
+  String get epubSyncRemote;
+
+  /// No description provided for @epubSyncNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved position'**
+  String get epubSyncNone;
+
+  /// No description provided for @epubSyncPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {chapter} · {percent}% into chapter · offset {start}'**
+  String epubSyncPosition(int chapter, int percent, int start);
+
+  /// No description provided for @epubSyncDir.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a separate HTTPS folder outside your WebDAV file sources.'**
+  String get epubSyncDir;
+
+  /// No description provided for @epubSyncAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the account, password and folder permissions.'**
+  String get epubSyncAuth;
+
+  /// No description provided for @epubSyncBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the reader or wait for the current sync to finish.'**
+  String get epubSyncBusy;
+
+  /// No description provided for @epubSyncChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The book or position changed. Compare again before continuing.'**
+  String get epubSyncChanged;
+
+  /// No description provided for @epubSyncMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No remote position found. Check the folder or read the book first.'**
+  String get epubSyncMissing;
+
+  /// No description provided for @epubSyncInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify the book version, position or ETag. Sync stopped.'**
+  String get epubSyncInvalid;
+
+  /// No description provided for @epubSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm sync. Check your connection and compare again.'**
+  String get epubSyncFailed;
+
   /// No description provided for @readerCompatibilityLayout.
   ///
   /// In en, this message translates to:
@@ -3475,6 +3595,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Right to left'**
   String get readerDirectionRtl;
+
+  /// No description provided for @previewFixedLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview layout'**
+  String get previewFixedLayout;
 
   /// No description provided for @readerFixedLayoutNotice.
   ///

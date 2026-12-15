@@ -10,6 +10,7 @@ class FlowBookSelectionView extends StatefulWidget {
     this.loadChapter,
     this.annotations = const [],
     this.onAnnotate,
+    this.onPreviewLayout,
     this.onSelectionChanged,
     required this.onPositionChanged,
     required this.onChapterSelected,
@@ -22,6 +23,7 @@ class FlowBookSelectionView extends StatefulWidget {
     this.captureChapterPage,
     required this.onPaginationChanged,
   });
+  final ValueChanged<FixedPageLayout>? onPreviewLayout;
   final FlowReadingSession session;
   final TextOffsetLocator initialPosition;
   final int positionRequest;
@@ -625,6 +627,7 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
               ? band.contentParts.single
               : band.content,
           contentParts: band.contentParts,
+          onPreviewLayout: widget.onPreviewLayout,
           windowTextIndex: band.index,
           showChapterTitle: band.parts.first.index.start == 0,
           selectionCoordinateShift: _shift,

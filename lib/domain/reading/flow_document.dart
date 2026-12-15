@@ -45,6 +45,7 @@ class FlowChapter {
     required this.text,
     this.inlines = const [],
     this.transitionalHtml,
+    this.fixedLayoutHtml,
     this.estimatedCharacterCount,
     this.sourceKey,
     this.embeddedFonts = const [],
@@ -70,6 +71,9 @@ class FlowChapter {
   /// semantic flow blocks. Plain-text chapters leave it unset and render the
   /// lightweight [FlowInline]-based representation directly.
   final String? transitionalHtml;
+
+  /// 当前会话的单页预览输入，不参与正文呈现、持久化或定位。
+  final String? fixedLayoutHtml;
 
   bool get hasTransitionalHtml => transitionalHtml != null;
 }

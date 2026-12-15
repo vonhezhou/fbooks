@@ -1,3 +1,6 @@
+import 'package:fbooks/application/webdav/epub_progress_sync.dart';
+import 'package:fbooks/data/persistence/epub_progress_store.dart';
+import 'package:fbooks/data/webdav/webdav_progress.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_sessions.dart';
 import 'package:fbooks/data/audiobookshelf/shared_preferences_listening_store.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_ebook.dart';
@@ -826,6 +829,19 @@ final opdsAcquisitionImporterProvider = Provider<OpdsAcquisitionImporter>((
     ref.watch(remoteAssetFetcherProvider),
     ref.watch(managedAssetStoreProvider),
     credentialsRepository: ref.watch(opdsCredentialsRepositoryProvider),
+  );
+});
+
+final epubProgressSyncProvider = Provider<EpubProgressSync>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return EpubProgressSync(
+    EpubProgressStore(
+      ref.watch(localDatabaseProvider),
+      ref.watch(publicationVersionSessionsProvider).hasReaders,
+    ),
+    WebdavProgress(client),
+    ref.watch(flowReadingSessionFactoryProvider),
   );
 });
 

@@ -13,6 +13,7 @@ import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:fbooks/domain/reading/reading_bookmark.dart';
@@ -155,11 +156,18 @@ class ConvertingFlowReadingSessionFactory
               registerFont: registerFont,
             );
       checkCancelled();
-      if (proof.retainLegacy) {
+      // 转换产物不保存 XHTML。仅同一固定输入的版式章节可按需取原文。
+      final hasLayout = old is FlowFixedLayoutSource &&
+          (old as FlowFixedLayoutSource).sourceDigest == artifact.key.sourceDigest &&
+          converted.document.chapters.any(
+            (chapter) => chapter.layoutFeatures.contains(FlowLayoutFeature.fixedLayout),
+          );
+      if (proof.retainLegacy || hasLayout) {
         transferred = true;
         return _SelectedFlowSession(
           converted,
-          mediaDelegate: old,
+          original: old,
+          previewLayout: hasLayout,
           sourceIdentity: selectedIdentity,
         );
       }
@@ -554,7 +562,8 @@ class _SelectedFlowSession
         FlowChapterWindowReader {
   _SelectedFlowSession(
     this.reader, {
-    this.mediaDelegate,
+    this.original,
+    this.previewLayout = false,
     this.compatibilityReason,
     this.sourceIdentity,
   });
@@ -571,7 +580,8 @@ class _SelectedFlowSession
   }
 
   final FlowReadingSession reader;
-  final FlowReadingSession? mediaDelegate;
+  final FlowReadingSession? original;
+  final bool previewLayout;
   @override
   final FlowCompatibilityReason? compatibilityReason;
   var _closed = false;
@@ -581,7 +591,7 @@ class _SelectedFlowSession
   }
 
   FlowMediaOverlayReadingSession? get _media {
-    final source = mediaDelegate ?? reader;
+    final source = original ?? reader;
     return source is FlowMediaOverlayReadingSession
         ? source as FlowMediaOverlayReadingSession
         : null;
@@ -590,9 +600,35 @@ class _SelectedFlowSession
   @override
   FlowDocument get document => reader.document;
   @override
-  Future<FlowChapter> loadChapter(int index) {
+  Future<FlowChapter> loadChapter(int index) async {
     _checkOpen();
-    return reader.loadChapter(index);
+    final chapter = await reader.loadChapter(index);
+    _checkOpen();
+    if (!previewLayout ||
+        !chapter.layoutFeatures.contains(FlowLayoutFeature.fixedLayout)) {
+      return chapter;
+    }
+    String? html;
+    try {
+      html = await (original as FlowFixedLayoutSource).loadFixedLayoutHtml(index);
+    } on Exception {
+      // 可选预览读取失败不影响已验证的可重排正文。
+      _logger.fine('Fixed page markup unavailable.');
+    }
+    _checkOpen();
+    if (html == null) return chapter;
+    return FlowChapter(
+      index: chapter.index,
+      title: chapter.title,
+      text: chapter.text,
+      sourceKey: chapter.sourceKey,
+      blocks: chapter.blocks,
+      inlines: chapter.inlines,
+      embeddedFonts: chapter.embeddedFonts,
+      estimatedCharacterCount: chapter.estimatedCharacterCount,
+      layoutFeatures: chapter.layoutFeatures,
+      fixedLayoutHtml: html,
+    );
   }
 
   @override
@@ -670,7 +706,7 @@ class _SelectedFlowSession
     try {
       await reader.close();
     } finally {
-      await mediaDelegate?.close();
+      await original?.close();
     }
   }
 }

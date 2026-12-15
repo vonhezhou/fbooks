@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 /// 版式声明的降级提示不进入正文坐标或选文内容。
 class FlowLayoutNotice extends StatelessWidget {
-  const FlowLayoutNotice({super.key, required this.features});
+  const FlowLayoutNotice({super.key, required this.features, this.onPreview});
+  final VoidCallback? onPreview;
 
   final Set<FlowLayoutFeature> features;
 
@@ -29,13 +30,23 @@ class FlowLayoutNotice extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: SelectionContainer.disabled(
-            child: Text(
-              message,
-              style: TextStyle(
-                color: colors.onSurface,
-                fontSize: 14,
-                height: 1.5,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  message,
+                  style: TextStyle(
+                    color: colors.onSurface,
+                    fontSize: 14,
+                    height: 1.5,
+                  ),
+                ),
+                if (onPreview != null)
+                  TextButton(
+                    onPressed: onPreview,
+                    child: Text(l10n.previewFixedLayout),
+                  ),
+              ],
             ),
           ),
         ),

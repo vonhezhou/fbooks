@@ -69,6 +69,7 @@ import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:fbooks/domain/reading/reading_progress_repository.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences_repository.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
@@ -94,6 +95,57 @@ import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadSourcePreviewFonts);
+  for (final (size, multiple) in [
+    (const Size(390, 844), false),
+    (const Size(800, 1000), true),
+    (const Size(1280, 800), false),
+  ]) {
+    testWidgets('fixed layout preview navigates by source range at $size', (
+      tester,
+    ) async {
+      await _setWindowSize(tester, size);
+      const chapter = FlowChapter(
+        index: 0,
+        sourceKey: 'page.xhtml',
+        title: 'Page',
+        text: 'FirstSecond',
+        layoutFeatures: {FlowLayoutFeature.fixedLayout},
+        transitionalHtml:
+            '<meta name="viewport" content="width=400,height=600">'
+            '<p style="position:absolute;left:20px;top:450px">First</p>'
+            '<p style="position:absolute;left:20px;top:30px">Second</p>',
+      );
+      await tester.pumpWidget(
+        _readerApp(
+          FlowDocument(
+            publicationId: _publicationId,
+            chapters: [
+              chapter,
+              if (multiple) const FlowChapter(index: 1, title: 'Next', text: 'Next'),
+            ],
+          ),
+          preferences: const TextReadingPreferences(mode: TextReadingMode.scroll),
+        ),
+      );
+      await tester.pumpAndSettle();
+      FlowContentViewport viewport() => tester.widget(find.byType(FlowContentViewport));
+      final request = viewport().positionRequest;
+      expect(viewport().leadingNonContentParagraphs, 3);
+      await tester.tap(find.text('Preview layout'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+      expect(viewport().positionRequest, request);
+      await tester.tap(find.text('Preview layout'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Second', findRichText: true));
+      await tester.pumpAndSettle();
+      expect(viewport().positionRequest, greaterThan(request));
+      expect(viewport().position.textRange!.start, 5);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final contact in [Duration.zero, const Duration(milliseconds: 50)]) {
     testWidgets(
       'real flow reader first timer tap survives resize and reflow ${contact.inMilliseconds}ms',

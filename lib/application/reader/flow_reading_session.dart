@@ -17,6 +17,11 @@ abstract interface class FlowReadingSession {
   Future<void> close();
 }
 
+/// 只向已核对输入摘要和章节顺序的阅读会话提供单页原文。
+abstract interface class FlowFixedLayoutSource implements FlowSourceDigestReadingSession {
+  Future<String?> loadFixedLayoutHtml(int index);
+}
+
 abstract interface class FlowReadingSessionFactory {
   Future<FlowReadingSession> open(Publication publication);
 }

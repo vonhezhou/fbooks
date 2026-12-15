@@ -1,3 +1,4 @@
+import 'package:fbooks/features/webdav/presentation/epub_sync_page.dart';
 import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_pair_button.dart';
 import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_sync_page.dart';
 import 'package:fbooks/features/kavita/presentation/kavita_progress_sync_page.dart';
@@ -304,6 +305,7 @@ class _PublicationDetailsContent extends StatelessWidget {
             author,
             const SizedBox(height: 24),
             readingAction,
+            EpubSyncButton(publication: publication),
             KavitaSyncButton(publication: publication),
             AudiobookshelfSyncButton(publication: publication),
             AudiobookshelfPairButton(publication: publication),
@@ -358,6 +360,7 @@ class _PublicationDetailsContent extends StatelessWidget {
                           author,
                           const SizedBox(height: 28),
                           SizedBox(width: 220, child: readingAction),
+                          EpubSyncButton(publication: publication),
                           KavitaSyncButton(publication: publication),
                           AudiobookshelfSyncButton(publication: publication),
                           AudiobookshelfPairButton(publication: publication),

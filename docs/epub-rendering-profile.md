@@ -1,4 +1,4 @@
-# EPUB 阅读呈现配置（v90）
+# EPUB 阅读呈现配置（v91）
 
 Fbooks 将 EPUB 视为受限的可重排阅读文档，而不是需要完整复现的
 浏览器页面。目标是保证本地、跨平台、可预测的阅读体验；不执行 EPUB
@@ -228,7 +228,7 @@ v90 补齐包内字体候选回退、SVG 根视口绝对长度和 MathML 单一�
 
 - JavaScript、事件属性、表单、`iframe`、`object`、`embed`、`canvas`、
   音频、视频和远程资源。
-- 超出下述 SVG 与 MathML 配置的内容、交互式媒体、固定版式和 EPUB 的脚本化导航。
+- 超出下述 SVG 与 MathML 配置的内容、交互式媒体、完整固定版式和 EPUB 的脚本化导航。
 - EPUB SMIL 的受控文本/音频配对通过独立书内配音能力提供，时间轴和正文范围见
   [书内配音契约](flow-reading-core.md#epub-media-overlays-正文映射)。
 - 依赖尺寸等媒体特征的查询、未评估的 `@supports` 属性／扩展条件、分页规则、多栏、动画、变换、绝对/固定定位、浮动、
@@ -744,6 +744,20 @@ v6 为 EPUB 保存原始 OPF `spine` 的 `page-progression-direction`。明确 `
 新进程恢复 RTL 双页、两条有效批注与文本锚点 1231。移动真机待验收。
 
 ## 固定版式与竖排评估
+
+v91（2026-12-15）在章节提示中提供可选的[预览布局](../lib/features/reader/presentation/epub_fixed_page.dart)。
+默认继续显示可重排正文。仅固定版式单页可用，须有唯一明确宽高的 viewport，
+宽高各为 1 至 100000。正文限 256 个纯文字单行段落，每段用内联样式声明
+`position:absolute`、`left` 和 `top`，坐标为非负像素或零。使用 16 号参考字体
+从左到右测量。含样式表、脚本、竖排、隐藏内容、越界、重叠或无法与规范正文
+逐段匹配时隐藏入口。预览不执行脚本，也不加载额外资源。
+
+画布等比居中，支持双指放大至 4 倍、拖动和复位。窗口改变时重新适配。关闭
+或返回时保持原位置，点选段落按源码顺序返回带正文范围的 `TextOffsetLocator`。
+[单页测试](../test/features/reader/presentation/epub_fixed_page_test.dart)覆盖真实 EPUB 转换、
+同文异位命中和正文修订变化。双页、图文混排和交互式内容仍待评估。
+
+### 早期兼容性验证
 
 2026-11-16 使用两份独立 EPUB 样本在正式应用根组件的 macOS 隔离实例验证。
 固定版式样本声明 `rendition:layout=pre-paginated` 与 600×800 视口，两个内容块

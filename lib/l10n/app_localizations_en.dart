@@ -10,6 +10,77 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get epubSyncTitle => 'Sync EPUB progress via WebDAV';
+
+  @override
+  String get epubSyncInfo =>
+      'Use a separate, existing HTTPS folder. Credentials are used only on this page. Comparing reads the remote position. Upload sends the book fingerprint and position only.';
+
+  @override
+  String get epubSyncRoot => 'Sync folder URL';
+
+  @override
+  String get epubSyncCompare => 'Compare positions';
+
+  @override
+  String get epubSyncConflict =>
+      'Both positions differ. Choose which one to keep.';
+
+  @override
+  String get epubSyncUpload => 'Keep local and upload';
+
+  @override
+  String get epubSyncDownload => 'Use remote on this device';
+
+  @override
+  String get epubSyncEqual => 'Positions match';
+
+  @override
+  String get epubSyncDone => 'Progress synced';
+
+  @override
+  String get epubSyncLocal => 'On this device';
+
+  @override
+  String get epubSyncRemote => 'On WebDAV';
+
+  @override
+  String get epubSyncNone => 'No saved position';
+
+  @override
+  String epubSyncPosition(int chapter, int percent, int start) {
+    return 'Chapter $chapter · $percent% into chapter · offset $start';
+  }
+
+  @override
+  String get epubSyncDir =>
+      'Enter a separate HTTPS folder outside your WebDAV file sources.';
+
+  @override
+  String get epubSyncAuth =>
+      'Check the account, password and folder permissions.';
+
+  @override
+  String get epubSyncBusy =>
+      'Close the reader or wait for the current sync to finish.';
+
+  @override
+  String get epubSyncChanged =>
+      'The book or position changed. Compare again before continuing.';
+
+  @override
+  String get epubSyncMissing =>
+      'No remote position found. Check the folder or read the book first.';
+
+  @override
+  String get epubSyncInvalid =>
+      'Could not verify the book version, position or ETag. Sync stopped.';
+
+  @override
+  String get epubSyncFailed =>
+      'Could not confirm sync. Check your connection and compare again.';
+
+  @override
   String get readerCompatibilityLayout => 'Compatibility layout';
 
   @override
@@ -1913,6 +1984,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerDirectionRtl => 'Right to left';
+
+  @override
+  String get previewFixedLayout => 'Preview layout';
 
   @override
   String get readerFixedLayoutNotice =>

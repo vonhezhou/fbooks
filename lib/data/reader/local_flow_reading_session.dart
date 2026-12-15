@@ -171,7 +171,7 @@ class _OpenedEpubWorker {
 class _LazyEpubFlowReadingSession
     implements
         FlowReadingSession,
-        FlowSourceDigestReadingSession,
+        FlowFixedLayoutSource,
         FlowAnnotationEvidenceReadingSession,
         FlowSearchReadingSession,
         FlowLinkReadingSession,
@@ -198,6 +198,12 @@ class _LazyEpubFlowReadingSession
   @override
   final bool hasMediaOverlay;
   final Future<void> Function(FlowEmbeddedFont) registerFont;
+  @override
+  Future<String?> loadFixedLayoutHtml(int index) {
+    if (_closed) throw StateError('The EPUB reader session is closed');
+    return worker.loadFixedLayoutHtml(index);
+  }
+
   final _chapterCache = <int, FlowChapter>{};
   final _pendingChapters = <int, Future<FlowChapter>>{};
   final _fonts = <String, Future<FlowEmbeddedFont>>{};
@@ -395,6 +401,9 @@ class _EpubWorkerClient {
     }
   }
 
+  Future<String?> loadFixedLayoutHtml(int index) =>
+      _request<String?>(_LoadFixedLayoutRequest(index));
+
   Future<FlowChapter> loadChapter(int index, {bool textOnly = false}) =>
       _request<FlowChapter>(
         _LoadEpubChapterWorkerRequest(index, textOnly: textOnly),
@@ -472,6 +481,11 @@ class _OpenEpubWorkerRequest extends _EpubWorkerRequest {
   final String filePath;
   final String inputPath;
   final String digest;
+}
+
+class _LoadFixedLayoutRequest extends _EpubWorkerRequest {
+  const _LoadFixedLayoutRequest(this.index);
+  final int index;
 }
 
 class _LoadEpubChapterWorkerRequest extends _EpubWorkerRequest {
@@ -595,6 +609,11 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
                 ),
               ),
             );
+          case _LoadFixedLayoutRequest(:final index):
+            final markup = await chapters[index].readHtmlContent();
+            command.respond(_EpubWorkerSuccess(
+              markup.length <= 256 * 1024 ? markup : null,
+            ));
           case _LoadEpubChapterWorkerRequest(:final index, :final textOnly):
             final openedBook = book;
             if (openedBook == null) {
