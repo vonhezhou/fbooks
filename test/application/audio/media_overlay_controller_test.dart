@@ -225,6 +225,67 @@ void main() {
     await controller.start('overlay-book');
     expect(controller.state.end, const Duration(seconds: 30));
   });
+  group('M4A decoder end boundary', () {
+    void setLastCue(int endMs, {int beginMs = 8000}) {
+      final plan = overlayPlan();
+      final last = plan.cues.last;
+      sessions.plan = MediaOverlayPlan(
+        revision: plan.revision,
+        cues: [
+          plan.cues.first,
+          MediaOverlayCue(
+            audioResource: last.audioResource,
+            begin: Duration(milliseconds: beginMs),
+            end: Duration(milliseconds: endMs),
+            locator: last.locator,
+            text: last.text,
+          ),
+        ],
+      );
+    }
+
+    test('automatic advance clips a 50 ms decoder shortfall', () async {
+      setLastCue(30050);
+      await controller.start('overlay-book');
+      engine.at(const Duration(seconds: 6), completed: true);
+      await speechTick();
+      await speechTick();
+      expect(controller.state.cueIndex, 1);
+      expect(controller.state.status, AudioPlaybackStatus.playing);
+      expect(engine.state.duration, const Duration(seconds: 30));
+      expect(controller.state.end, const Duration(seconds: 30));
+    });
+
+    test('restores a checkpoint at the declared resource end', () async {
+      setLastCue(30050);
+      progress.value = MediaOverlayCheckpoint(
+        publicationId: 'overlay-book',
+        revision: overlayRevision,
+        cueIndex: 1,
+        position: const Duration(milliseconds: 30050),
+      );
+      await controller.play();
+      expect(controller.state.status, AudioPlaybackStatus.playing);
+      expect(engine.state.position, const Duration(seconds: 8));
+    });
+
+    test('rejects a larger overrun', () async {
+      setLastCue(30051);
+      await controller.start('overlay-book');
+      await controller.nextCue();
+      expect(controller.state.status, AudioPlaybackStatus.failed);
+      expect(engine.state.playing, isFalse);
+    });
+
+    test('never clips a cue to an empty interval', () async {
+      setLastCue(30050, beginMs: 30000);
+      await controller.start('overlay-book');
+      await controller.nextCue();
+      expect(controller.state.status, AudioPlaybackStatus.failed);
+      expect(engine.state.playing, isFalse);
+    });
+  });
+
   test(
     'audio intervals beyond the decoded resource are rejected before playback',
     () async {

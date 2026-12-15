@@ -111,5 +111,48 @@
     "savedCueIndex": 15,
     "savedPositionMs": 1920000,
     "observation": "Ticks stopped before the 30-minute threshold. The process was present while locked. The preference checkpoint at the end of cue 15 does not establish continued playback or a successful transition to cue 16. The fixture has 17 cues of 120 seconds."
+  },
+  "epubOnlyAfterUnlock": {
+    "sha256": "cf22a778520e3dd44128889a22e69dde378398e9787436d61aac8b3bd877dd2b",
+    "cueIndex": 16,
+    "positionMs": 1920000,
+    "error": "Media Overlay interval exceeds the audio duration",
+    "sampleSha256": "906795dfcb6a51a330ed19171a7f312e130d935f056a58cbdcbbddba688a7e5e",
+    "declaredEndMs": 2040000,
+    "containerMs": 2040000,
+    "deviceDurationMs": 2039950,
+    "finding": "Same process after unlock. The final cue failed the 1 ms duration check. The same M4A measured 2040 s in ffprobe and 2039950 ms in the device track database."
+  },
+  "epubAfterFix": {
+    "sha256": "efc68684d10409cfd8f0009b2aaecb32afe9d3f57755039577a060dbc5eb84ff",
+    "preflight": true,
+    "finished": true,
+    "epub": {
+      "samples": 129,
+      "foregroundSamples": 0,
+      "playingSamples": 129,
+      "longestLockedSamples": 129,
+      "lockedSpanMs": 1868937,
+      "meets30Minutes": true,
+      "firstPosition": 121752,
+      "lastPosition": 1985003,
+      "maxGapMs": 15011,
+      "regressions": 0,
+      "lastCue": 16,
+      "pausedMs": 1985186,
+      "storedMs": 1985186,
+      "firstCue": 1,
+      "storedCue": 16,
+      "endMs": 2039950,
+      "firstFinalCuePositionMs": 1925003
+    },
+    "audioMs": 220408,
+    "audioStoredMs": 220408,
+    "sequence": "Foreground seek to 1917 s in cue 15 followed by automatic advance to cue 16. After confirmed lock, audiobook handed off to EPUB. Selected cue 1, then played through cue 16 automatically. Cue indices are zero-based.",
+    "regression": {
+      "analyze": "clean",
+      "testsPassed": 6016,
+      "controllerTestsPassed": 17
+    }
   }
 }

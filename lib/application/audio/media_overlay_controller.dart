@@ -244,14 +244,21 @@ class MediaOverlayController {
       file,
     );
     if (!_valid(token)) return;
-    var end = cue.end ?? duration;
-    if (end > duration && end - duration <= const Duration(milliseconds: 1)) {
+    final declaredEnd = cue.end ?? duration;
+    var end = declaredEnd;
+    // 同一 M4A 在 iOS 上实测比容器时长短 50 ms，只向内裁剪资源尾端。
+    final tolerance = cue.audioResource.toLowerCase().endsWith('.m4a')
+        ? const Duration(milliseconds: 50)
+        : const Duration(milliseconds: 1);
+    if (end > duration && end - duration <= tolerance) {
       end = duration;
     }
     if (cue.begin >= duration || end > duration || end <= cue.begin) {
       throw StateError('Media Overlay interval exceeds the audio duration');
     }
     var position = _state.position;
+    // 其他解码器保存的位置可能落在被裁掉的尾部。
+    if (position > end && position <= declaredEnd) position = end;
     // 播放时钟按毫秒落盘，SMIL 小数边界可保留更高精度。
     if (position < cue.begin &&
         cue.begin - position < const Duration(milliseconds: 1)) {
