@@ -1606,6 +1606,9 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   Android 发布版通过[资源保留规则](../android/app/src/main/res/raw/fbooks_media_keep.xml)保留按名称查找的
   通知与播放控制图标。变更控制项时同步核对 Release APK 的资源表和系统媒体会话，
   见[锁屏验收](validation/background-power-20261214.json)。
+- iOS 连续播放切换引擎时，直接启动目标控制器，由共享媒体会话中断旧引擎并保存位置。
+  先显式停止会释放音频会话，此时后台重新激活可能被系统拒绝（`CannotInterruptOthers`）。
+  [真机对照](validation/ios-playback-handoff-20261215.json)分别验证这两条路径。
 - `JustAudioFileInspector` 与 `JustAudioEngine` 共用 `loadAudioDuration`。后端 ready
   仍可返回未知时长；同一次加载返回 null 后，从重放当前值的 duration 流等待真实正时长，
   上限三秒，覆盖 Android 暂停态的一秒缓冲检查。订阅在加载完成后建立，避免复用播放器时

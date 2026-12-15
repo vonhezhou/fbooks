@@ -87,6 +87,9 @@ void main() {
   test(
     'provider wiring transfers media ownership without dependency cycles',
     () async {
+      final audioEngine = TestAudioEngine();
+      final overlayEngine = TestAudioEngine();
+      final overlayProgress = MemoryOverlayProgress();
       final tracks = MemoryAudioTracks()
         ..items['first'] = testAudioTrack('first');
       final container = ProviderContainer(
@@ -95,15 +98,15 @@ void main() {
             (ref) => SystemSpeechMedia(nativeMedia: false),
           ),
           audioTrackRepositoryProvider.overrideWithValue(tracks),
-          mediaOverlayProgressRepositoryProvider.overrideWith(
-            (ref) => MemoryOverlayProgress(),
+          mediaOverlayProgressRepositoryProvider.overrideWithValue(
+            overlayProgress,
           ),
-          mediaOverlayEngineProvider.overrideWith((ref) => TestAudioEngine()),
+          mediaOverlayEngineProvider.overrideWithValue(overlayEngine),
           mediaOverlayCacheRootProvider.overrideWith(
             (ref) =>
                 () async => Uri.directory('/tmp/overlay-cache'),
           ),
-          audioEngineProvider.overrideWith((ref) => TestAudioEngine()),
+          audioEngineProvider.overrideWithValue(audioEngine),
           audioFileInspectorProvider.overrideWith(
             (ref) => TestAudioInspector(),
           ),
@@ -135,11 +138,21 @@ void main() {
         await audio.play();
         expect(tts.state.status, SpeechPlaybackStatus.paused);
         expect(audio.state.status, AudioPlaybackStatus.playing);
+        audioEngine.at(const Duration(seconds: 13));
         await overlay.start('overlay-book');
+        expect(audioEngine.state.playing, isFalse);
+        expect(tracks.items['first']!.position, const Duration(seconds: 13));
         expect(audio.state.status, AudioPlaybackStatus.paused);
         expect(overlay.state.status, AudioPlaybackStatus.playing);
+        // 配音保存资源内的绝对时间，不能再次加上片段起点。
+        overlayEngine.at(const Duration(milliseconds: 3456));
         await tts.play();
         await speech.speechTick();
+        expect(overlayEngine.state.playing, isFalse);
+        expect(
+          overlayProgress.value?.position,
+          const Duration(milliseconds: 3456),
+        );
         expect(overlay.state.status, AudioPlaybackStatus.paused);
         expect(tts.state.status, SpeechPlaybackStatus.playing);
       } finally {

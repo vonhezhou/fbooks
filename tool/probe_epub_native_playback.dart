@@ -301,6 +301,8 @@ Future<void> main() async {
       events.add({
         'speech': state.status.name,
         'error': state.error?.runtimeType.toString(),
+        if (state.error case PlatformException(:final code))
+          'platformCode': code,
       });
     });
     final overlayEvents = overlay.changes.listen((state) {
@@ -309,6 +311,8 @@ Future<void> main() async {
         'cue': state.cueIndex,
         'positionMs': state.position.inMilliseconds,
         'error': state.error?.runtimeType.toString(),
+        if (state.error case PlatformException(:final code))
+          'platformCode': code,
       });
     });
     final voices = await observed.initialize();

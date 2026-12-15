@@ -1,0 +1,55 @@
+{
+  "task": "ENV-03",
+  "date": "2026-12-15",
+  "device": "iPhone 12 mini",
+  "setup": "Isolated Release package using existing product controllers, synthetic speech AAC and system TTS, USB power, power saver off. Both arms ran all three engines in the foreground for six seconds each before the locked test.",
+  "lockEvidence": "Flutter paused, native background and protected data unavailable throughout the handoff samples.",
+  "stopThenStart": {
+    "sha256": "d500bd0a7536aa501f0ed7424974aa38af49129ad67624ab2ae0984a92e95f55",
+    "foregroundPreflight": "passed",
+    "requestedSecondsPerNewEngine": 20,
+    "epub": {
+      "activationError": "560557684"
+    },
+    "tts": {
+      "activationError": "560557684"
+    }
+  },
+  "directHandoff": {
+    "sha256": "a61e9d1f984406d1a067e4920e9b55dfe48256adf6f0c8dbf2d48ccd7b2cdd8c",
+    "foregroundPreflight": "passed",
+    "requestedSecondsPerNewEngine": 20,
+    "epub": {
+      "ticks": 10,
+      "sampleSpanMs": 18064,
+      "maxGapMs": 2008,
+      "firstPosition": 1752,
+      "lastPosition": 20002,
+      "lastCueIndex": 0
+    },
+    "tts": {
+      "ticks": 10,
+      "sampleSpanMs": 18066,
+      "maxGapMs": 2008,
+      "firstPosition": 4,
+      "lastPosition": 79,
+      "completed": 7,
+      "savedOffset": 79
+    },
+    "audioSavedMs": 196353,
+    "epubSavedMs": 19982
+  },
+  "interpretation": [
+    "Replaying the previous stop-first sequence failed in both new engines with AVAudioSessionErrorCodeCannotInterruptOthers (560557684). The previous day\u2019s run did not record its underlying error code.",
+    "Direct controller calls transferred ownership from the audiobook to EPUB narration and then to TTS without an explicit pause or stop in between. The previous owner paused and saved its resource position. Only one engine reported playing at each tick.",
+    "Audio and EPUB positions are resource-relative milliseconds. TTS positions are text offsets. Completion counts exclude the foreground preflight."
+  ],
+  "limits": [
+    "No cold start from the lock screen or restart after explicit stop is claimed.",
+    "No battery saver, audio quality, cold restart or system UI interaction coverage."
+  ],
+  "regression": {
+    "analyze": "clean",
+    "testsPassed": 6012
+  }
+}
