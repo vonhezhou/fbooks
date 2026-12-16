@@ -610,10 +610,9 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
               ),
             );
           case _LoadFixedLayoutRequest(:final index):
-            final markup = await chapters[index].readHtmlContent();
-            command.respond(_EpubWorkerSuccess(
-              markup.length <= 256 * 1024 ? markup : null,
-            ));
+            command.respond(
+              _EpubWorkerSuccess(await _fixedPageMarkup(book!, chapters[index])),
+            );
           case _LoadEpubChapterWorkerRequest(:final index, :final textOnly):
             final openedBook = book;
             if (openedBook == null) {
@@ -990,6 +989,40 @@ void _wrapBodyInlineRuns(dom.Element? body) {
     node.remove();
     paragraph.append(node);
   }
+}
+
+// 预览不能复用会跳过缺失规则的正文样式展开流程。只内联一份包内原始 CSS，
+// 不跟随导入、不加载附加资源，留给单图预览逐条核对。
+Future<String?> _fixedPageMarkup(EpubBookRef book, EpubChapterRef chapter) async {
+  const limit = 256 * 1024;
+  final markup = await chapter.readHtmlContent();
+  if (markup.length > limit) return null;
+  if (!markup.toLowerCase().contains('<link')) return markup;
+  final document = html.parse(markup);
+  final links = document.querySelectorAll('link');
+  if (links.length != 1 ||
+      document.querySelector('style, script, base') != null ||
+      document.querySelectorAll('img').length != 1) {
+    return null;
+  }
+  final link = links.single;
+  if (link.parent != document.head ||
+      link.attributes['rel'] != 'stylesheet' ||
+      (link.attributes['type'] ?? 'text/css') != 'text/css' ||
+      link.attributes.keys.any(
+        (key) => !const {'rel', 'type', 'href'}.contains(key),
+      )) {
+    return null;
+  }
+  final target = resolveEpubPath(chapter.contentFileName, link.attributes['href']);
+  if (target == null) return null;
+  final file = _findByNormalizedPath(book.content?.css ?? const {}, target);
+  if (file == null || file.getContentFileEntry().size > 16384) return null;
+  final css = await file.readContentAsText();
+  if (css.length > 16384 || css.contains('<')) return null;
+  link.replaceWith(dom.Element.tag('style')..text = css);
+  final result = document.outerHtml;
+  return result.length <= limit ? result : null;
 }
 
 Future<List<FlowEmbeddedFont>> _inlineStyleSheets(

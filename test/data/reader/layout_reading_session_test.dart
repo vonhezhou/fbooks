@@ -75,6 +75,38 @@ void main() {
     expect(range.start, 5);
   });
 
+  test(
+    'fixed image preview only resolves one unconditional packaged sheet',
+    () async {
+      const css = 'body{margin:0} img{position:absolute}';
+      for (final (name, link, supported) in [
+        ('local', 'href="styles/main.css"', true),
+        ('missing', 'href="styles/other.css"', false),
+        ('large', 'href="styles/large.css"', false),
+        ('remote', 'href="https://example.org/styles/main.css"', false),
+        ('conditional', 'href="styles/main.css" media="print"', false),
+      ]) {
+        final file = await File('${directory.path}/$name.epub').writeAsBytes(
+          epubLayoutFixture(
+            globalLayout: 'pre-paginated',
+            head: '<link rel="stylesheet" $link/>',
+            body: '<img src="page.jpg"/>',
+            styles: {'styles/main.css': css, 'styles/large.css': ' ' * 16385},
+          ),
+        );
+        final session = await open(name, PublicationFormat.epub, file.path);
+        addTearDown(session.close);
+        final markup = await (session as FlowFixedLayoutSource)
+            .loadFixedLayoutHtml(0);
+        expect(
+          markup,
+          supported ? contains('<style>$css</style>') : isNull,
+          reason: name,
+        );
+      }
+    },
+  );
+
   for (final missingCss in [false, true]) {
     test(
       'EPUB fixed layout and nested CSS declarations survive the worker and font adapter, missingCss=$missingCss',

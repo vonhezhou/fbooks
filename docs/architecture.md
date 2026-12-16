@@ -1645,8 +1645,12 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
 EPUB 语义转换产物不保存预览 XHTML。通过章节兼容性检查且原始会话的固定输入
 SHA-256 与产物来源一致时，含固定版式章节的书会保留原始会话，关书时一并释放。
 加载固定版式章节时通过 `FlowFixedLayoutSource` 向原工作 isolate 请求该章原文，
-仅将长度不超过 256 Ki 个 UTF-16 码元的内容放入内存字段 `FlowChapter.fixedLayoutHtml`。
+单图页可将头部唯一的无条件包内样式表内联到预览副本，文件上限 16 KiB。
+[原会话](../lib/data/reader/local_flow_reading_session.dart)不跟随 CSS 导入，也不忽略缺失的样式。
+原文和展开后的副本均不得超过 256 Ki 个 UTF-16 码元，预览输入只放在内存字段
+`FlowChapter.fixedLayoutHtml` 中。
 读取失败或无法完整映射时仍可阅读可重排正文。兼容路径可使用现有 `transitionalHtml`。
+单图预览只使用已核对原文的转换会话，复用当前章唯一的位图块，不按图片路径再次读取。
 预览关闭后，只有点选文字且会话、章节、定位请求和正文修订仍有效时才跳转。
 [EPUB 呈现配置](epub-rendering-profile.md#固定版式与竖排评估)列出支持范围。
 

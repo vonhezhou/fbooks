@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_reading_migration.dart';
@@ -17,6 +18,7 @@ import 'package:fbooks/domain/reading/reading_locator.dart' as reading;
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as image;
 
 import 'package:fbooks/features/reader/presentation/epub_fixed_page.dart';
 
@@ -86,6 +88,132 @@ void main() {
     expect(FlowTextIndex(convertedChapter).text, FlowTextIndex(chapter).text);
     expect(FixedPageLayout.parse(convertedChapter), isNotNull);
   });
+
+  final png = image.encodePng(image.Image(width: 60, height: 80));
+  FlowChapter singleImage({
+    String head = '',
+    String body = '<img src="../images/page.png" alt="Page"/>',
+    Uint8List? bytes,
+  }) => FlowChapter(
+    index: 1,
+    title: 'Page',
+    text: '',
+    layoutFeatures: const {FlowLayoutFeature.fixedLayout},
+    fixedLayoutHtml:
+        '<html><head><meta name="viewport" content="width=60,height=80"/>$head</head><body>$body</body></html>',
+    blocks: [FlowBlock.image(bytes ?? png, alternativeText: 'Page')],
+  );
+
+  test('fixed image styles must leave the entire page visible at the origin', () {
+    const body =
+        '<div class="page"><img id="p1" class="full" src="page.png"/></div>';
+    const css =
+        'body{margin:0;width:60px;height:80px} img.full{position:absolute;left:0px;top:0}';
+    FixedPageLayout? parse(String sheet, {String markup = body}) =>
+        FixedPageLayout.parse(
+          singleImage(head: '<style>$sheet</style>', body: markup),
+        );
+    expect(parse('/* page */ $css #other { display:none }'), isNotNull);
+    for (final rule in [
+      '#p1 {display:none}',
+      'img.full {left:1px} img {left:0}',
+      '.page {transform:rotate(90deg)}',
+      'body, img {width:61px}',
+      'div img {opacity:0}',
+      'img::after {content:"overlay"}',
+      '@import "extra.css";',
+      '@media screen { img {top:1px} }',
+      'img {height:80%}',
+    ]) {
+      expect(parse('$css $rule'), isNull, reason: rule);
+    }
+    expect(parse('body {margin:0}'), isNull);
+    expect(
+      parse(
+        css,
+        markup:
+            '<div style="opacity:0"><img class="full" src="page.png"/></div>',
+      ),
+      isNull,
+    );
+  });
+
+  test(
+    'single image requires an unambiguous local page and matching pixels',
+    () {
+      final jpeg = image.encodeJpg(image.Image(width: 60, height: 80));
+      expect(FixedPageLayout.parse(singleImage(bytes: jpeg)), isNotNull);
+      for (final input in [
+        singleImage(bytes: Uint8List.fromList([0xff, 0xd8])),
+        singleImage(bytes: image.encodePng(image.Image(width: 80, height: 60))),
+        singleImage(head: '<script src="a.js"></script>'),
+        singleImage(head: '<link rel="stylesheet" href="page.css"/>'),
+        singleImage(body: '<img src="a.png" style="opacity:0"/>'),
+        singleImage(body: '<img src="a.png" onload="run()"/>'),
+        singleImage(body: '<img src="a.png"/><img src="b.png"/>'),
+        singleImage(body: '<img src="a.png"/><p>Overlay</p>'),
+        singleImage(body: '<img src="https://example.org/page.png"/>'),
+      ]) {
+        expect(
+          FixedPageLayout.parse(input),
+          isNull,
+          reason: input.fixedLayoutHtml,
+        );
+      }
+    },
+  );
+
+  testWidgets(
+    'single image fits the viewport and never returns a text target',
+    (tester) async {
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final layout = FixedPageLayout.parse(singleImage())!;
+      final results = <reading.TextOffsetLocator?>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async =>
+                  results.add(await showFixedPagePreview(context, layout)),
+              child: const Text('Preview'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Preview'));
+      await tester.pumpAndSettle();
+      for (final size in const [
+        Size(390, 844),
+        Size(800, 1000),
+        Size(1280, 800),
+      ]) {
+        await tester.binding.setSurfaceSize(size);
+        await tester.pumpAndSettle();
+        final page = find.byType(Image);
+        final viewer = tester.getRect(find.byType(InteractiveViewer));
+        final expected = applyBoxFit(
+          BoxFit.contain,
+          layout.size,
+          viewer.size,
+        ).destination;
+        final bounds = Rect.fromPoints(
+          tester.getTopLeft(page),
+          tester.getBottomRight(page),
+        );
+        expect(bounds.width, closeTo(expected.width, 0.01));
+        expect(bounds.height, closeTo(expected.height, 0.01));
+        expect((bounds.center - viewer.center).distance, lessThan(0.01));
+        await tester.tap(page);
+        await tester.pumpAndSettle();
+        expect(results, isEmpty);
+      }
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+      expect(results, [null]);
+    },
+  );
 
   test('fixed preview rejects replaced chapters and changed text', () {
     final layout = FixedPageLayout.parse(convertedChapter)!;

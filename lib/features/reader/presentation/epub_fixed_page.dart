@@ -4,10 +4,12 @@ import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart' as reading;
+import 'package:fbooks/features/reader/presentation/epub_fixed_image_style.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
+import 'package:image/image.dart' as image;
 
 /// 预览期间只变换画布。关闭或不支持时返回空值，原阅读会话不发起跳转。
 Future<reading.TextOffsetLocator?> showFixedPagePreview(
@@ -68,9 +70,10 @@ Future<reading.TextOffsetLocator?> showFixedPagePreview(
   return navigator.push(route);
 }
 
-/// 限定绝对定位的纯文字段落。先校验整章，再向阅读器提供预览入口。
+/// 限定绝对定位纯文字或整页单图。先校验整章，再向阅读器提供预览入口。
 class FixedPageLayout {
-  FixedPageLayout._(this.chapter, this.size, this._lines);
+  FixedPageLayout._(this.chapter, this.size, this._lines, [this._image]);
+  final FlowBlock? _image;
   final FlowChapter chapter;
   final Size size;
   final List<({Offset origin, TextSpan span, reading.TextRange range})> _lines;
@@ -95,7 +98,7 @@ class FixedPageLayout {
         body.nodes.whereType<dom.Text>().any(
           (node) => node.data.trim().isNotEmpty,
         ) ||
-        document.querySelector('style, link, script') != null ||
+        document.querySelector('link, script, base') != null ||
         meta == null ||
         meta.length != 1) {
       return null;
@@ -113,6 +116,65 @@ class FixedPageLayout {
       return null;
     }
 
+    if (body.children.length == 1 && body.querySelector('img') != null) {
+      final wrapper = body.children.single;
+      final wrapped = wrapper.localName == 'div';
+      if (wrapped &&
+          (wrapper.children.length != 1 ||
+              wrapper.text.trim().isNotEmpty ||
+              wrapper.attributes.keys.any(
+                (key) => !const {'id', 'class', 'epub:type'}.contains(key),
+              ))) {
+        return null;
+      }
+      final element = wrapped ? wrapper.children.single : wrapper;
+      final src = Uri.tryParse(element.attributes['src']?.trim() ?? '');
+      // 只使用同一份原文转换出的图片，不根据 src 再次取资源。
+      if (element.localName != 'img' ||
+          chapter.fixedLayoutHtml == null ||
+          chapter.blocks.length != 1 ||
+          chapter.text.trim().isNotEmpty ||
+          src == null ||
+          src.hasScheme ||
+          src.hasAuthority ||
+          src.path.isEmpty ||
+          src.path.startsWith('/') ||
+          element.attributes.keys.any(
+            (key) =>
+                !const {'src', 'alt', 'title', 'class', 'id'}.contains(key),
+          ) ||
+          [document.documentElement!, body].any(
+            (node) => node.attributes.keys.any(
+              (key) => key.toString().startsWith('on'),
+            ),
+          )) {
+        return null;
+      }
+      final block = chapter.blocks.single;
+      final bytes = block.imageBytes;
+      if (block.kind != FlowBlockKind.image ||
+          bytes == null ||
+          bytes.isEmpty ||
+          width * height > 40000000 ||
+          !fixedImageStyleFits(document, width, height)) {
+        return null;
+      }
+      // 只读静态位图头，实际解码交给预览页。
+      final info = switch (bytes.first) {
+        0xff => image.JpegDecoder().startDecode(bytes),
+        0x89 => image.PngDecoder().startDecode(bytes),
+        _ => null,
+      };
+      if (info == null ||
+          info.numFrames != 1 ||
+          info.width != width ||
+          info.height != height) {
+        return null;
+      }
+      return FixedPageLayout._(chapter, Size(width, height), const [], block);
+    }
+
+    if (document.querySelector('style') != null) return null;
     final index = FlowTextIndex(chapter);
     final lines = <({Offset origin, TextSpan span, reading.TextRange range})>[];
     final occupied = <Rect>[];
@@ -164,7 +226,8 @@ class FixedPageLayout {
 
   bool canNavigate(FlowChapter? current, reading.TextOffsetLocator target) {
     final range = target.textRange;
-    return current != null &&
+    return _image == null &&
+        current != null &&
         current.index == chapter.index &&
         target.chapterIndex == current.index &&
         current.layoutFeatures.length == 1 &&
@@ -181,6 +244,16 @@ class FixedPageLayout {
         color: const Color(0xffffffff),
         child: Stack(
           children: [
+            if (_image case final block?)
+              Positioned.fill(
+                child: Image.memory(
+                  block.imageBytes!,
+                  fit: BoxFit.contain,
+                  semanticLabel: block.alternativeText,
+                  errorBuilder: (_, _, _) =>
+                      const Icon(Icons.broken_image_outlined),
+                ),
+              ),
             for (final line in _lines)
               Positioned(
                 left: line.origin.dx,
