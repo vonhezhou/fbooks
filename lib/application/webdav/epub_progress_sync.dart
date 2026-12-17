@@ -25,6 +25,10 @@ enum ProgressAction { equal, upload, download, conflict }
 enum ProgressFailure implements Exception {
   directory,
   credentials,
+  baseline,
+  corruptBaseline,
+  secureConnection,
+  network,
   changed,
   unsupported,
   unavailable,
@@ -76,7 +80,7 @@ typedef LocalProgress = ({
 
 abstract interface class ProgressStore {
   Future<LocalProgress> load(String id, Uri root);
-  Future<ProgressPoint?> baseline(String key);
+  Future<ProgressPoint?> baseline(String key, {bool refresh = false});
   Future<void> confirm(String key, ProgressPoint point);
   Future<void> save(
     LocalProgress expected,
@@ -92,6 +96,7 @@ typedef ProgressPreview = ({
   ProgressPoint? local,
   RemoteProgress? remote,
   ProgressPoint? base,
+  bool recovering,
   ProgressAction action,
   int? localPercent,
   int? remotePercent,
@@ -123,8 +128,9 @@ class EpubProgressSync {
   Future<ProgressPreview> inspect(
     String id,
     ProgressTarget target,
-    MansouImportCancellation cancel,
-  ) => _run(id, target, cancel);
+    MansouImportCancellation cancel, {
+    bool recover = false,
+  }) => _run(id, target, cancel, recover: recover);
 
   Future<void> apply(
     String id,
@@ -133,13 +139,32 @@ class EpubProgressSync {
     ProgressPreview expected,
     ProgressAction choice,
   ) async {
-    await _run(id, target, cancel, expected: expected, choice: choice);
+    await _run(
+      id,
+      target,
+      cancel,
+      expected: expected,
+      choice: choice,
+      recover: expected.recovering,
+    );
+  }
+
+  // 不删除旧记录。只有平台重读后仍能确认损坏，才允许无基线比较。
+  Future<void> _requireCorruptBaseline(String key) async {
+    try {
+      await store.baseline(key, refresh: true);
+    } on ProgressFailure catch (error) {
+      if (error == ProgressFailure.corruptBaseline) return;
+      rethrow;
+    }
+    throw ProgressFailure.changed;
   }
 
   Future<ProgressPreview> _run(
     String id,
     ProgressTarget target,
     MansouImportCancellation cancel, {
+    bool recover = false,
     ProgressPreview? expected,
     ProgressAction? choice,
   }) async {
@@ -210,7 +235,8 @@ class EpubProgressSync {
           start: range.start,
         );
       }
-      final base = await store.baseline(key);
+      if (recover) await _requireCorruptBaseline(key);
+      final base = recover ? null : await store.baseline(key);
       cancel.check();
       final other = await remote.read(target, digest, cancel);
       for (final point in [base, other?.point].nonNulls) {
@@ -222,6 +248,8 @@ class EpubProgressSync {
           throw ProgressFailure.invalid;
         }
       }
+      // 恢复时没有可靠基线，不能把远端缺失视为首次上传。
+      if (recover && other == null) throw ProgressFailure.missing;
       final action = compareProgress(local, other?.point, base);
       // 章内百分比只用于帮助选择，不参与版本或进度比较。
       int? percentage(ProgressPoint? point) {
@@ -236,6 +264,7 @@ class EpubProgressSync {
         local: local,
         remote: other,
         base: base,
+        recovering: recover,
         action: action,
         localPercent: percentage(local),
         remotePercent: percentage(other?.point),
@@ -249,6 +278,10 @@ class EpubProgressSync {
       }
       cancel.check();
       if (expected == null && action != ProgressAction.equal) return preview;
+      if (recover) {
+        await _requireCorruptBaseline(key);
+        cancel.check();
+      }
       final selected = choice ?? action;
       final validChoice = action == ProgressAction.conflict
           ? selected == ProgressAction.upload ||
@@ -258,16 +291,21 @@ class EpubProgressSync {
         throw ProgressFailure.changed;
       }
       if (selected == ProgressAction.upload) {
+        var unconfirmed = ProgressFailure.unavailable;
         try {
           await remote.write(target, local!, other?.etag, cancel);
         } on ProgressFailure catch (error) {
           // 超时可能发生在服务器已经写入之后。只读回，不自动重发。
-          if (error != ProgressFailure.unavailable) rethrow;
+          if (error != ProgressFailure.unavailable &&
+              error != ProgressFailure.network) {
+            rethrow;
+          }
+          unconfirmed = error;
         }
         cancel.check();
         final confirmed = await remote.read(target, digest, cancel);
         // 写入失败后读回原状态，不能把服务不可用误报为另一设备修改了进度。
-        if (confirmed == other) throw ProgressFailure.unavailable;
+        if (confirmed == other) throw unconfirmed;
         if (confirmed?.point != local) throw ProgressFailure.changed;
       } else if (selected == ProgressAction.download) {
         final point = other!.point;

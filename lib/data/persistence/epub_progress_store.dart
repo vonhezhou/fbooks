@@ -88,22 +88,44 @@ class EpubProgressStore implements ProgressStore {
     if (hasReaders(id)) throw ProgressFailure.busy;
   });
 
+  // 偏好缓存在平台写入前就已更新，且跨仓储实例共享。失败后须先从平台重读。
+  static final _unconfirmed = <String>{};
+
   @override
-  Future<ProgressPoint?> baseline(String key) async {
-    final saved = (await SharedPreferences.getInstance()).getString(
-      'epub.sync.v1.$key',
+  Future<ProgressPoint?> baseline(String key, {bool refresh = false}) async {
+    final Object? saved;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (refresh || _unconfirmed.contains(key)) {
+        await prefs.reload();
+        _unconfirmed.remove(key);
+      }
+      saved = prefs.get('epub.sync.v1.$key');
+    } on Exception {
+      throw ProgressFailure.baseline;
+    }
+    if (saved == null) return null;
+    if (saved is! String) throw ProgressFailure.corruptBaseline;
+    return decodeProgressPoint(
+      saved,
+      malformed: ProgressFailure.corruptBaseline,
     );
-    return saved == null ? null : decodeProgressPoint(saved);
   }
 
   @override
   Future<void> confirm(String key, ProgressPoint point) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!await prefs.setString(
-      'epub.sync.v1.$key',
-      encodeProgressPoint(point),
-    )) {
-      throw ProgressFailure.unavailable;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (await prefs.setString(
+        'epub.sync.v1.$key',
+        encodeProgressPoint(point),
+      )) {
+        return;
+      }
+    } on Exception {
+      // 平台异常与返回 false 都无法确认本机记录已保存。
     }
+    _unconfirmed.add(key);
+    throw ProgressFailure.baseline;
   }
 }

@@ -62,7 +62,7 @@ class _EpubSyncState extends ConsumerState<EpubSyncPage> {
     _done = false;
   }
 
-  Future<void> _run([ProgressAction? choice]) async {
+  Future<void> _run({ProgressAction? choice, bool recover = false}) async {
     if (_busy) return;
     FocusScope.of(context).unfocus();
     final preview = _preview;
@@ -80,7 +80,12 @@ class _EpubSyncState extends ConsumerState<EpubSyncPage> {
       );
       final sync = ref.read(epubProgressSyncProvider);
       if (choice == null) {
-        _preview = await sync.inspect(widget.publicationId, target, _cancel);
+        _preview = await sync.inspect(
+          widget.publicationId,
+          target,
+          _cancel,
+          recover: recover,
+        );
       } else {
         await sync.apply(
           widget.publicationId,
@@ -153,6 +158,11 @@ class _EpubSyncState extends ConsumerState<EpubSyncPage> {
                     switch (failure) {
                       ProgressFailure.directory => l.epubSyncDir,
                       ProgressFailure.credentials => l.epubSyncAuth,
+                      ProgressFailure.secureConnection =>
+                        l.epubSyncSecureConnection,
+                      ProgressFailure.corruptBaseline => l.epubSyncCorrupt,
+                      ProgressFailure.baseline => l.epubSyncBaseline,
+                      ProgressFailure.network => l.epubSyncNetwork,
                       ProgressFailure.changed => l.epubSyncChanged,
                       ProgressFailure.busy => l.epubSyncBusy,
                       ProgressFailure.invalid ||
@@ -163,6 +173,11 @@ class _EpubSyncState extends ConsumerState<EpubSyncPage> {
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
+                  ),
+                if (failure == ProgressFailure.corruptBaseline)
+                  OutlinedButton(
+                    onPressed: () => _run(recover: true),
+                    child: Text(l.epubSyncRecover),
                   ),
                 if (preview != null) ...[
                   ListTile(
@@ -184,13 +199,13 @@ class _EpubSyncState extends ConsumerState<EpubSyncPage> {
                   if (preview.action == ProgressAction.upload ||
                       preview.action == ProgressAction.conflict)
                     OutlinedButton(
-                      onPressed: () => _run(ProgressAction.upload),
+                      onPressed: () => _run(choice: ProgressAction.upload),
                       child: Text(l.epubSyncUpload),
                     ),
                   if (preview.action == ProgressAction.download ||
                       preview.action == ProgressAction.conflict)
                     OutlinedButton(
-                      onPressed: () => _run(ProgressAction.download),
+                      onPressed: () => _run(choice: ProgressAction.download),
                       child: Text(l.epubSyncDownload),
                     ),
                 ],

@@ -212,10 +212,40 @@ abstract class AppLocalizations {
   /// **'Could not verify the book version, position or ETag. Sync stopped.'**
   String get epubSyncInvalid;
 
+  /// No description provided for @epubSyncSecureConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not establish a secure connection. Check the server address, certificate and device clock.'**
+  String get epubSyncSecureConnection;
+
+  /// No description provided for @epubSyncCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'The local sync record is damaged. Compare again to rebuild it if both positions match. Otherwise, choose which position to keep.'**
+  String get epubSyncCorrupt;
+
+  /// No description provided for @epubSyncRecover.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare again and recover'**
+  String get epubSyncRecover;
+
+  /// No description provided for @epubSyncBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access the local sync record. Check device storage and compare progress again.'**
+  String get epubSyncBaseline;
+
+  /// No description provided for @epubSyncNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection failed or timed out. Check your network and compare progress again.'**
+  String get epubSyncNetwork;
+
   /// No description provided for @epubSyncFailed.
   ///
   /// In en, this message translates to:
-  /// **'Could not confirm sync. Check your connection and compare again.'**
+  /// **'Could not confirm sync. Check the WebDAV service and compare progress again.'**
   String get epubSyncFailed;
 
   /// No description provided for @readerCompatibilityLayout.

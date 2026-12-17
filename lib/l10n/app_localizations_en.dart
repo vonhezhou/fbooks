@@ -77,8 +77,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not verify the book version, position or ETag. Sync stopped.';
 
   @override
+  String get epubSyncSecureConnection =>
+      'Could not establish a secure connection. Check the server address, certificate and device clock.';
+
+  @override
+  String get epubSyncCorrupt =>
+      'The local sync record is damaged. Compare again to rebuild it if both positions match. Otherwise, choose which position to keep.';
+
+  @override
+  String get epubSyncRecover => 'Compare again and recover';
+
+  @override
+  String get epubSyncBaseline =>
+      'Could not access the local sync record. Check device storage and compare progress again.';
+
+  @override
+  String get epubSyncNetwork =>
+      'The connection failed or timed out. Check your network and compare progress again.';
+
+  @override
   String get epubSyncFailed =>
-      'Could not confirm sync. Check your connection and compare again.';
+      'Could not confirm sync. Check the WebDAV service and compare progress again.';
 
   @override
   String get readerCompatibilityLayout => 'Compatibility layout';

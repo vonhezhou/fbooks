@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
@@ -98,10 +100,21 @@ void main() {
         ),
       );
       var requests = 0;
+      final failures = <Object>[
+        const HandshakeException('private server details'),
+        const SocketException('private server details'),
+        401,
+        503,
+      ];
       final remote = WebdavProgress(
         MockClient((r) async {
           requests++;
           expect(r.method, 'GET');
+          if (failures.isNotEmpty) {
+            final error = failures.removeAt(0);
+            if (error is int) return http.Response('', error);
+            throw error;
+          }
           return http.Response(
             encodeProgressPoint((
               digest: 'a' * 64,
@@ -144,11 +157,24 @@ void main() {
         await tester.pumpAndSettle();
       }
 
+      final l = AppLocalizations.of(tester.element(find.byType(EpubSyncPage)));
+      for (final message in [
+        l.epubSyncSecureConnection,
+        l.epubSyncNetwork,
+        l.epubSyncAuth,
+        l.epubSyncFailed,
+      ]) {
+        await tap('比较进度');
+        expect(find.text(message), findsOneWidget);
+        expect(find.textContaining('private server details'), findsNothing);
+        expect(find.text('采用远端进度'), findsNothing);
+      }
       await tap('比较进度');
+      expect(find.text(l.epubSyncFailed), findsNothing);
       expect(find.text('第 1 章 · 章内 20% · 字符偏移 2'), findsOneWidget);
       expect(find.text('第 1 章 · 章内 80% · 字符偏移 8'), findsOneWidget);
       expect(find.text('保留本机进度并上传'), findsOneWidget);
-      expect(requests, 1);
+      expect(requests, 5);
       await tester.enterText(fields.at(1), 'other');
       await tester.pumpAndSettle();
       expect(find.text('采用远端进度'), findsNothing);
@@ -161,7 +187,28 @@ void main() {
             .start,
         8,
       );
-      expect(requests, 3);
+      expect(requests, 7);
+      // 本机记录损坏时不应把两端作为首次同步处理，也不应发出请求。
+      final prefs = await SharedPreferences.getInstance();
+      final key = prefs.getKeys().singleWhere(
+        (k) => k.startsWith('epub.sync.v1.'),
+      );
+      final saved = prefs.getString(key)!;
+      await prefs.setString(key, '{');
+      await tap('比较进度');
+      expect(find.text(l.epubSyncCorrupt), findsOneWidget);
+      expect(find.text(l.epubSyncDone), findsNothing);
+      expect(requests, 7);
+      await tester.enterText(fields.at(1), 'reader');
+      await tester.pumpAndSettle();
+      expect(find.text(l.epubSyncRecover), findsNothing);
+      await tester.enterText(fields.at(1), 'other');
+      await tap('比较进度');
+      await tap(l.epubSyncRecover);
+      expect(prefs.getString(key), saved);
+      expect(find.text(l.epubSyncRecover), findsNothing);
+      expect(find.text(l.epubSyncEqual), findsOneWidget);
+      expect(requests, 8);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     });

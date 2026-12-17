@@ -70,7 +70,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get epubSyncInvalid => '无法核实书籍版本、位置或 ETag，已停止同步。';
 
   @override
-  String get epubSyncFailed => '无法确认同步结果，请检查连接并重新比较。';
+  String get epubSyncSecureConnection => '安全连接失败，请检查网址、证书和设备时间。';
+
+  @override
+  String get epubSyncCorrupt => '本机同步记录已损坏。重新比较后，进度一致时会重建记录，不一致时由你选择保留的位置。';
+
+  @override
+  String get epubSyncRecover => '重新比较并恢复';
+
+  @override
+  String get epubSyncBaseline => '本机同步记录不可用，请检查存储后重新比较。';
+
+  @override
+  String get epubSyncNetwork => '连接失败或超时，请检查网络后重新比较进度。';
+
+  @override
+  String get epubSyncFailed => '同步结果未确认，请检查 WebDAV 服务后重新比较。';
 
   @override
   String get readerCompatibilityLayout => '兼容排版';

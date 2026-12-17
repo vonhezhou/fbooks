@@ -47,6 +47,9 @@ void main() {
   late String tag;
   late bool lost, race, reading, rejectWrite;
   Future<void> Function()? afterPut;
+  Future<void> Function()? duringGet;
+  Exception? putError;
+  final methods = <String>[];
 
   String id(LocalDatabase db) => db == a ? 'a' : 'b';
   EpubProgressSync service(LocalDatabase db) =>
@@ -87,8 +90,12 @@ void main() {
     tag = '"v0"';
     lost = race = reading = rejectWrite = false;
     afterPut = null;
+    duringGet = null;
+    putError = null;
+    methods.clear();
     remote = WebdavProgress(
       MockClient((r) async {
+        methods.add(r.method);
         expect(
           r.url.toString(),
           matches(
@@ -103,6 +110,7 @@ void main() {
           'Basic ${base64Encode(utf8.encode("reader:private"))}',
         );
         if (r.method == 'GET') {
+          await duringGet?.call();
           return body == null
               ? http.Response('', 404)
               : http.Response(body!, 200, headers: {'etag': tag});
@@ -122,6 +130,7 @@ void main() {
           ]),
         );
         if (race) return http.Response('', 412);
+        if (putError case final error?) throw error;
         if (rejectWrite) return http.Response('', 500);
         tag = '"v${++writes}"';
         body = r.body;
@@ -238,6 +247,26 @@ void main() {
   );
 
   test(
+    'TLS setup failure stops upload, lost connection only reads back',
+    () async {
+      final preview = await inspect(a);
+      methods.clear();
+      putError = const HandshakeException();
+      await expectLater(
+        apply(a, preview),
+        throwsA(ProgressFailure.secureConnection),
+      );
+      expect(methods, ['GET', 'PUT']);
+      methods.clear();
+      putError = const SocketException('offline');
+      await expectLater(apply(a, preview), throwsA(ProgressFailure.network));
+      expect(methods, ['GET', 'PUT', 'GET']);
+      expect((await inspect(a)).base, isNull);
+      expect(await position(a), 2);
+    },
+  );
+
+  test(
     'failed PUT with unchanged readback preserves baseline and allows retry',
     () async {
       rejectWrite = true;
@@ -295,6 +324,119 @@ void main() {
       },
     );
   }
+
+  Future<ProgressPreview> recover() =>
+      service(a).inspect(id(a), target, cancel, recover: true);
+
+  test(
+    'recovery without a local position waits for explicit download',
+    () async {
+      await apply(a, await inspect(a));
+      final first = await inspect(b);
+      final prefs = await SharedPreferences.getInstance();
+      final key = 'epub.sync.v1.${first.key}';
+      await prefs.setString(key, '{');
+      final preview = await service(b)
+          .inspect(id(b), target, cancel, recover: true);
+      expect(preview.action, ProgressAction.download);
+      await expectLater(
+        apply(b, preview, ProgressAction.upload),
+        throwsA(ProgressFailure.changed),
+      );
+      expect(await position(b), isNull);
+      expect(prefs.getString(key), '{');
+      await apply(b, preview, ProgressAction.download);
+      expect(await position(b), 2);
+      expect((await inspect(b)).base!.start, 2);
+      expect(writes, 1);
+    },
+  );
+
+  test(
+    'recovery stops if the record is repaired or cancelled during GET',
+    () async {
+      final initial = await inspect(a);
+      await apply(a, initial);
+      final prefs = await SharedPreferences.getInstance();
+      final key = 'epub.sync.v1.${initial.key}';
+      final saved = prefs.getString(key)!;
+      await prefs.setString(key, '{');
+      duringGet = () async {
+        await prefs.setString(key, saved);
+      };
+      await expectLater(recover(), throwsA(ProgressFailure.changed));
+      await prefs.setString(key, '{');
+      duringGet = () async {
+        cancel.isCancelled = true;
+      };
+      await expectLater(recover(), throwsA(isA<MansouImportCancelled>()));
+      expect(prefs.getString(key), '{');
+      expect(writes, 1);
+      expect(await position(a), 2);
+    },
+  );
+
+  for (final choice in [ProgressAction.upload, ProgressAction.download]) {
+    test(
+      'recovery requires an explicit choice and revalidates $choice',
+      () async {
+        final first = await inspect(a);
+        await apply(a, first);
+        await save(a, 7);
+        final prefs = await SharedPreferences.getInstance();
+        final key = 'epub.sync.v1.${first.key}';
+        final saved = prefs.getString(key)!;
+        await prefs.setString(key, '{');
+        await expectLater(inspect(a), throwsA(ProgressFailure.corruptBaseline));
+        final preview = await recover();
+        expect(preview.action, ProgressAction.conflict);
+        expect(prefs.getString(key), '{');
+        expect(await position(a), 7);
+        expect(writes, 1);
+        await prefs.setString(key, saved);
+        await expectLater(
+          apply(a, preview, choice),
+          throwsA(ProgressFailure.changed),
+        );
+        expect(writes, 1);
+        expect(await position(a), 7);
+        await prefs.setString(key, '{');
+        final retry = await recover();
+        tag = '"new"';
+        await expectLater(
+          apply(a, retry, choice),
+          throwsA(ProgressFailure.changed),
+        );
+        expect(prefs.getString(key), '{');
+        await apply(a, await recover(), choice);
+        final expected = choice == ProgressAction.upload ? 7 : 2;
+        expect(await position(a), expected);
+        expect(decodeProgressPoint(body!).start, expected);
+        expect((await inspect(a)).base!.start, expected);
+        expect(writes, choice == ProgressAction.upload ? 2 : 1);
+      },
+    );
+  }
+
+  test(
+    'recovery never creates a missing file or overwrites a newer schema',
+    () async {
+      final first = await inspect(a);
+      final prefs = await SharedPreferences.getInstance();
+      final key = 'epub.sync.v1.${first.key}';
+      await expectLater(recover(), throwsA(ProgressFailure.changed));
+      await prefs.setString(key, '{"version":2}');
+      await expectLater(recover(), throwsA(ProgressFailure.invalid));
+      await prefs.setString(key, '{');
+      await expectLater(recover(), throwsA(ProgressFailure.missing));
+      body = encodeProgressPoint(first.local!)
+          .replaceFirst(index.revision, 'old');
+      await expectLater(recover(), throwsA(ProgressFailure.invalid));
+      expect(prefs.getString(key), '{');
+      expect(writes, 0);
+      expect(await position(a), 2);
+    },
+  );
 
   test(
     'first mismatch, stale local and remote choices cannot overwrite',

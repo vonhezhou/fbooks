@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/remote_files/remote_file_source.dart';
@@ -15,9 +16,17 @@ String encodeProgressPoint(ProgressPoint point) => jsonEncode({
   'start': point.start,
 });
 
-ProgressPoint decodeProgressPoint(String value) {
+ProgressPoint decodeProgressPoint(
+  String value, {
+  ProgressFailure malformed = ProgressFailure.invalid,
+}) {
   try {
-    if (jsonDecode(value)
+    final data = jsonDecode(value);
+    // 未知版本可能来自更新的客户端，不能按损坏记录覆盖。
+    if (data case {'version': final version} when version != 1) {
+      throw ProgressFailure.invalid;
+    }
+    if (data
         case {
           'version': 1,
           'format': 'epub',
@@ -39,9 +48,9 @@ ProgressPoint decodeProgressPoint(String value) {
       );
     }
   } on FormatException {
-    throw ProgressFailure.invalid;
+    throw malformed;
   }
-  throw ProgressFailure.invalid;
+  throw malformed;
 }
 
 class WebdavProgress implements ProgressRemote {
@@ -115,7 +124,8 @@ class WebdavProgress implements ProgressRemote {
       final response = await client.send(request);
       final status = response.statusCode;
       if (point != null || status != 200) {
-        await response.stream.listen((_) {}).cancel();
+        // 已有状态码且不读取正文，流清理延迟或失败不应覆盖请求结果。
+        response.stream.listen((_) {}).cancel().ignore();
         if (status == 401 || status == 403) throw ProgressFailure.credentials;
         if (status == 412) throw ProgressFailure.changed;
         if (point == null && status == 404) return null;
@@ -147,9 +157,17 @@ class WebdavProgress implements ProgressRemote {
       throw ProgressFailure.invalid;
     } on ProgressFailure {
       rethrow;
-    } on Exception {
+    } on Exception catch (error) {
       cancel.check();
-      throw ProgressFailure.unavailable;
+      throw switch (error) {
+        HandshakeException() ||
+        CertificateException() => ProgressFailure.secureConnection,
+        SocketException() ||
+        TimeoutException() ||
+        http.ClientException() ||
+        TlsException() => ProgressFailure.network,
+        _ => ProgressFailure.unavailable,
+      };
     } finally {
       stop();
     }
