@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/reader/presentation/reader_svg_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -90,14 +91,16 @@ class ReaderImage extends StatelessWidget {
     return SizedBox(
       width: width * scale,
       height: height * scale,
-      child: SvgPicture.memory(
-        bytes,
+      child: SvgPicture(
+        ReaderSvgLoader(
+          bytes,
+          theme: SvgTheme(
+            currentColor:
+                DefaultTextStyle.of(context).style.color ?? Colors.black,
+          ),
+        ),
         width: width * scale,
         height: height * scale,
-        theme: SvgTheme(
-          currentColor:
-              DefaultTextStyle.of(context).style.color ?? Colors.black,
-        ),
         placeholderBuilder: (_) => const SizedBox.expand(),
         errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),
       ),

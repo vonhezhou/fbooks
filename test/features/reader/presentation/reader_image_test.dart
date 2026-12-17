@@ -3,10 +3,12 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:fbooks/features/reader/presentation/reader_image.dart';
+import 'package:fbooks/features/reader/presentation/reader_svg_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:xml/xml.dart';
 
 import '../../../support/svg_fixture.dart';
 import '../../../../tool/epub_raster_image_readiness.dart';
@@ -54,6 +56,89 @@ Future<void> _decode(WidgetTester tester) async {
 }
 
 void main() {
+  test('SVG x lists preserve spaces, trailing text, style and baseline', () {
+    const source =
+        '<svg xmlns="http://www.w3.org/2000/svg">'
+        '<style>.title {font-size:12px;fill:#771122}</style>'
+        '<text transform="translate(2 3)">'
+        '<tspan class="title" x="0, 7 12.5" y="18">É ʀ!</tspan>'
+        '</text></svg>';
+    final output = XmlDocument.parse(positionSvgText(source));
+    final line = output.findAllElements('text').single;
+    expect(line.getAttribute('transform'), 'translate(2 3)');
+    final span = line.childElements.single;
+    expect(span.innerText, 'É ʀ!');
+    expect(span.getAttribute('y'), '18');
+    expect(span.getAttribute('font-size'), '12px');
+    expect(span.getAttribute('fill'), '#771122');
+    expect(span.childElements.map((e) => (e.getAttribute('x'), e.innerText)), [
+      ('0', 'É'),
+      ('7', ' '),
+      ('12.5', 'ʀ!'),
+    ]);
+  });
+
+  test(
+    'SVG leaves ambiguous or oversized text runs to the existing fallback',
+    () {
+      for (final (x, text) in [
+        ('1,2', 'e\u0301'),
+        ('1,2', 'A😀'),
+        ('0,1,2', 'AB'),
+        ('0,NaN', 'AB'),
+        ('0,1', '<tspan>AB</tspan>'),
+        (List.filled(10000, '1').join(','), 'X' * 10000),
+      ]) {
+        final source = '<svg><text><tspan x="$x">$text</tspan></text></svg>';
+        expect(positionSvgText(source), same(source));
+      }
+    },
+  );
+
+  testWidgets('reader paints both glyphs at the given SVG x coordinates', (
+    tester,
+  ) async {
+    const source =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="32">'
+        '<text font-size="12"><tspan x="5,70" y="20">AB</tspan></text></svg>';
+    final bytes = Uint8List.fromList(utf8.encode(source));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReaderImage(
+          bytes: bytes,
+          mediaType: 'image/svg+xml',
+          intrinsicWidth: 100,
+          intrinsicHeight: 32,
+          maxWidth: 100,
+          maxHeight: 32,
+        ),
+      ),
+    );
+    final loader = tester
+        .widget<SvgPicture>(find.byType(SvgPicture))
+        .bytesLoader;
+    final bands = await tester.runAsync(() async {
+      final pic = await vg.loadPicture(loader, null);
+      final frame = await pic.picture.toImage(100, 32);
+      try {
+        final data = (await frame.toByteData())!;
+        final painted = <int>{};
+        for (var y = 0; y < 32; y++) {
+          for (var x = 0; x < 100; x++) {
+            if (data.getUint8((100 * y + x) * 4 + 3) > 0) painted.add(x ~/ 25);
+          }
+        }
+        return painted;
+      } finally {
+        frame.dispose();
+        pic.picture.dispose();
+      }
+    });
+    expect(bands, containsAll([0, 2]));
+    expect(bands, isNot(contains(1)));
+    expect(utf8.decode(bytes), source);
+  });
+
   for (final (name, source, bounds, ratio, decoded) in [
     (
       'wide',
