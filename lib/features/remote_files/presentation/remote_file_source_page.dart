@@ -207,6 +207,7 @@ class RemoteFileSourcePage extends ConsumerStatefulWidget {
 }
 
 class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
+  final _messages = GlobalKey<ScaffoldMessengerState>();
   final busy = <String>{};
   final opening = <String, MansouImportCancellation>{};
   final ready = <String>{};
@@ -219,23 +220,37 @@ class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
   }
 
   void load() {
-    request?.isCancelled = true;
+    _messages.currentState?.removeCurrentSnackBar();
+    _cancelRequests();
     final token = request = MansouImportCancellation();
     rows = ref
         .read(remoteFileSourcesProvider(widget.source.kind))
         .browse(widget.source, widget.directory, token);
   }
 
-  @override
-  void dispose() {
+  void _cancelRequests() {
     request?.isCancelled = true;
     for (final token in opening.values) {
       token.isCancelled = true;
     }
+    opening.clear();
+  }
+
+  @override
+  void dispose() {
+    _cancelRequests();
     super.dispose();
   }
 
+  // 下载按钮绑定当前目录条目，不能把它排队留给下一版目录或阅读器。
+  void _showMessage(SnackBar message) {
+    _messages.currentState
+      ?..removeCurrentSnackBar()
+      ..showSnackBar(message);
+  }
+
   Future<void> readOnline(RemoteFileEntry entry) async {
+    _messages.currentState?.removeCurrentSnackBar();
     final token = MansouImportCancellation();
     setState(() => opening[entry.path] = token);
     final l = AppLocalizations.of(context);
@@ -255,7 +270,7 @@ class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
           error is RemoteFileFailure && error != RemoteFileFailure.invalidFile
           ? fileSourceError(l, error, widget.source.kind)
           : l.remoteComicUnavailable;
-      ScaffoldMessenger.of(context).showSnackBar(
+      _showMessage(
         SnackBar(
           content: Text(message),
           action: SnackBarAction(
@@ -267,11 +282,14 @@ class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
         ),
       );
     } finally {
-      if (mounted) setState(() => opening.remove(entry.path));
+      if (mounted && opening[entry.path] == token) {
+        setState(() => opening.remove(entry.path));
+      }
     }
   }
 
   Future<void> download(RemoteFileEntry entry) async {
+    _messages.currentState?.removeCurrentSnackBar();
     setState(() => busy.add(entry.path));
     final l = AppLocalizations.of(context);
     String message;
@@ -284,13 +302,14 @@ class _FilePageState extends ConsumerState<RemoteFileSourcePage> {
     }
     if (!mounted) return;
     setState(() => busy.remove(entry.path));
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    _showMessage(SnackBar(content: Text(message)));
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ScaffoldMessenger(key: _messages, child: _directory(context));
+
+  Widget _directory(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: fbooksAppBar(
