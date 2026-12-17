@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Fbooks
+GenericName=Book Reader
+GenericName[zh_CN]=电子书阅读器
+Comment=Read ebooks and comics and listen to audiobooks
+Comment[zh_CN]=阅读电子书、漫画和收听有声书
+Exec=/usr/bin/fbooks -- %F
+Icon=com.github.vonhezhou.fbooks
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/epub+zip;application/pdf;application/vnd.comicbook+zip;text/plain;application/x-mobipocket-ebook;application/vnd.amazon.mobi8-ebook;application/x-fictionbook+xml;application/x-zip-compressed-fb2;audio/mpeg;audio/mp4;audio/x-m4b;
