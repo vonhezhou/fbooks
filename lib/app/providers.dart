@@ -1,4 +1,9 @@
+import 'package:fbooks/application/webdav/highlight_sync.dart';
+import 'package:fbooks/data/persistence/webdav_highlight_store.dart';
+import 'package:fbooks/application/webdav/bookmark_sync.dart';
+import 'package:fbooks/data/persistence/webdav_bookmark_store.dart';
 import 'package:fbooks/application/webdav/epub_progress_sync.dart';
+import 'package:fbooks/application/webdav/progress_profile.dart';
 import 'package:fbooks/data/persistence/epub_progress_store.dart';
 import 'package:fbooks/data/webdav/webdav_progress.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_sessions.dart';
@@ -11,6 +16,7 @@ import 'package:fbooks/application/remote_files/remote_file_importer.dart';
 import 'package:fbooks/data/smb/native_smb_client.dart';
 import 'package:fbooks/data/remote_files/remote_cbz.dart';
 import 'package:fbooks/data/remote_files/remote_comic_reader.dart';
+import 'package:fbooks/data/webdav/local_progress_pages.dart';
 import 'package:fbooks/data/webdav/webdav_client.dart';
 import 'package:fbooks/data/remote_files/secure_file_credentials.dart';
 import 'package:fbooks/application/plugins/plugin_source_manager.dart';
@@ -832,16 +838,48 @@ final opdsAcquisitionImporterProvider = Provider<OpdsAcquisitionImporter>((
   );
 });
 
-final epubProgressSyncProvider = Provider<EpubProgressSync>((ref) {
+final progressProfileProvider = Provider<ProgressProfile>(
+  (ref) => ProgressProfile(SecureFileCredentials('webdav-progress')),
+);
+
+final _webdavSyncClientProvider = Provider<WebdavProgress>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
+  return WebdavProgress(client);
+});
+
+final highlightSyncProvider = Provider<HighlightSync>((ref) {
+  final progress = ref.watch(epubProgressSyncProvider);
+  return HighlightSync(
+    progress,
+    WebdavHighlightStore(ref.watch(localDatabaseProvider), progress.store),
+    ref.watch(_webdavSyncClientProvider),
+    ref.watch(annotationAnchorProofCodecProvider),
+  );
+});
+
+final bookmarkSyncProvider = Provider<BookmarkSync>((ref) {
+  final progress = ref.watch(epubProgressSyncProvider);
+  return BookmarkSync(
+    progress,
+    WebdavBookmarkStore(ref.watch(localDatabaseProvider), progress.store),
+    ref.watch(_webdavSyncClientProvider),
+  );
+});
+
+final epubProgressSyncProvider = Provider<EpubProgressSync>((ref) {
   return EpubProgressSync(
     EpubProgressStore(
       ref.watch(localDatabaseProvider),
       ref.watch(publicationVersionSessionsProvider).hasReaders,
     ),
-    WebdavProgress(client),
+    ref.watch(_webdavSyncClientProvider),
     ref.watch(flowReadingSessionFactoryProvider),
+    loadPages: LocalProgressPages(
+      ArchiveComicReaderSessionFactory(
+        ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+      ),
+    ).load,
   );
 });
 

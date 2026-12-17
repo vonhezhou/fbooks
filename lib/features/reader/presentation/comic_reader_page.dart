@@ -1,5 +1,6 @@
 import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
+import 'package:fbooks/features/reader/presentation/reader_progress_gate.dart';
 
 import 'dart:async';
 import 'dart:io';
@@ -267,9 +268,11 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
   late final ReadingProgressRepository _progressRepository;
   late final BookCollectionRepository _collectionRepository;
 
+  void Function(Future<bool>)? _trackExit;
   @override
   void initState() {
     super.initState();
+    _trackExit = ReaderProgressGate.writer(context);
     _verticalScrollController = ScrollController();
     _progressRepository = ref.read(readingProgressRepositoryProvider);
     _collectionRepository = ref.read(bookCollectionRepositoryProvider);
@@ -311,7 +314,10 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _pendingVerticalPageSync?.cancel();
-    unawaited(_flushProgress());
+    final saved = _flushProgress();
+    _trackExit?.call(
+      saved.then((_) => _unsavedPosition == null && !_positionRecoveryFailed),
+    );
     _landingImage?.dispose();
     _verticalScrollController.dispose();
     super.dispose();

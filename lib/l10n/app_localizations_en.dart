@@ -10,11 +10,128 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get epubSyncTitle => 'Sync EPUB progress via WebDAV';
+  String get epubSyncTitle => 'Sync progress and bookmarks via WebDAV';
+
+  @override
+  String get textSyncTitle => 'Sync progress, bookmarks and highlights';
+
+  @override
+  String get highlightPrivacy =>
+      'Highlights share only ranges and colors. Quotes come from this copy of the book. Notes stay on this device.';
+
+  @override
+  String get compareHighlights => 'Compare highlights';
+
+  @override
+  String get highlightSyncInfo =>
+      'Merging restores highlights that still exist on the other side. Deletions do not sync.';
+
+  @override
+  String highlightConflicts(int count) {
+    return 'Colors differ in $count ranges. Choose which colors to use for all of them.';
+  }
+
+  @override
+  String get mergeLocalColors => 'Merge using local colors';
+
+  @override
+  String get mergeRemoteColors => 'Merge using remote colors';
+
+  @override
+  String get mergeHighlights => 'Merge highlights';
+
+  @override
+  String get highlightsEqual => 'Highlights match';
+
+  @override
+  String get highlightsDone => 'Highlights merged';
+
+  @override
+  String get highlightsChanged =>
+      'The book or highlights changed. Compare again.';
+
+  @override
+  String get highlightsFailed =>
+      'Could not confirm the merge. Compare highlights again.';
+
+  @override
+  String get highlightsInvalid =>
+      'Could not verify highlights. Check the book version, ranges and duplicate colors for the same range.';
+
+  @override
+  String syncBookmarkName(int chapter, int offset) {
+    return 'Chapter $chapter · Offset $offset';
+  }
+
+  @override
+  String get syncCompareBookmarks => 'Compare bookmarks';
+
+  @override
+  String get syncMergeBookmarks => 'Merge bookmarks';
+
+  @override
+  String get syncBookmarksInfo =>
+      'Only positions are shared. Names stay on this device. Deletions do not sync, so positions on the other device may reappear.';
+
+  @override
+  String syncBookmarksCounts(int download, int upload) {
+    return 'Add $download positions on this device and $upload on the server.';
+  }
+
+  @override
+  String get syncBookmarksEqual => 'Bookmark positions match';
+
+  @override
+  String get syncBookmarksDone => 'Bookmarks merged';
+
+  @override
+  String get syncBookmarksFailed =>
+      'Bookmark merge unconfirmed. Compare again.';
+
+  @override
+  String get autoProgress => 'Automatically sync progress for this book';
+
+  @override
+  String get autoProgressInfo =>
+      'Apply remote progress on open and upload on close when there is no conflict. Bookmarks and highlights stay manual. Replacing or forgetting the connection disables automatic sync for all books.';
+
+  @override
+  String get autoProgressChecking => 'Checking WebDAV progress…';
+
+  @override
+  String get autoProgressSkip => 'Read locally this time';
+
+  @override
+  String get autoProgressOffline =>
+      'Progress sync failed. Using the local position.';
+
+  @override
+  String get autoProgressFailed =>
+      'Progress was not uploaded. Compare manually in book details.';
+
+  @override
+  String get autoProgressChanged =>
+      'Remote progress changed. Compare manually in book details.';
 
   @override
   String get epubSyncInfo =>
-      'Use a separate, existing HTTPS folder. Credentials are used only on this page. Comparing reads the remote position. Upload sends the book fingerprint and position only.';
+      'Use a separate HTTPS folder. Manual comparison only reads the selected remote record. Confirm to sync. Book fingerprints identify matching files. Bookmark names stay local. You can save one connection in secure storage after comparing.';
+
+  @override
+  String get epubSyncSave => 'Save connection on this device';
+
+  @override
+  String get epubSyncReplace => 'Replace saved connection';
+
+  @override
+  String get epubSyncForget => 'Forget saved connection';
+
+  @override
+  String get epubSyncSaved => 'Connection saved on this device';
+
+  @override
+  String get epubSyncStorageError =>
+      'Could not access the saved connection. You can still enter the details manually.';
 
   @override
   String get epubSyncRoot => 'Sync folder URL';

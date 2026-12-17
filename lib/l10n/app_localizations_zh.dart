@@ -10,11 +10,117 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get epubSyncTitle => 'WebDAV 同步 EPUB 进度';
+  String get epubSyncTitle => 'WebDAV 同步进度与书签';
+
+  @override
+  String get textSyncTitle => 'WebDAV 同步进度、书签与高亮';
+
+  @override
+  String get highlightPrivacy => '高亮只同步范围和颜色，摘录从本机原文生成，笔记留在本机。';
+
+  @override
+  String get compareHighlights => '比较高亮';
+
+  @override
+  String get highlightSyncInfo => '合并不会传播删除。另一端仍有的高亮会重新出现。';
+
+  @override
+  String highlightConflicts(int count) {
+    return '有 $count 处颜色不同。请选择这些范围统一采用哪一端的颜色。';
+  }
+
+  @override
+  String get mergeLocalColors => '合并并保留本机颜色';
+
+  @override
+  String get mergeRemoteColors => '合并并采用远端颜色';
+
+  @override
+  String get mergeHighlights => '合并高亮';
+
+  @override
+  String get highlightsEqual => '两端高亮一致';
+
+  @override
+  String get highlightsDone => '已合并高亮';
+
+  @override
+  String get highlightsChanged => '书籍或高亮已变化，请重新比较。';
+
+  @override
+  String get highlightsFailed => '无法确认高亮合并结果，请重新比较。';
+
+  @override
+  String get highlightsInvalid => '无法核实高亮。请检查原件版本、原文定位和同一范围的重复颜色。';
+
+  @override
+  String syncBookmarkName(int chapter, int offset) {
+    return '第 $chapter 章 · 字符偏移 $offset';
+  }
+
+  @override
+  String get syncCompareBookmarks => '比较书签';
+
+  @override
+  String get syncMergeBookmarks => '合并书签';
+
+  @override
+  String get syncBookmarksInfo => '仅合并位置，名称留在本机。不会同步删除，已删除的位置可能从另一端恢复。';
+
+  @override
+  String syncBookmarksCounts(int download, int upload) {
+    return '本机将新增 $download 个位置，远端将新增 $upload 个位置。';
+  }
+
+  @override
+  String get syncBookmarksEqual => '两端书签位置一致';
+
+  @override
+  String get syncBookmarksDone => '已合并书签';
+
+  @override
+  String get syncBookmarksFailed => '未确认书签合并结果，请重新比较。';
+
+  @override
+  String get autoProgress => '自动同步本书进度';
+
+  @override
+  String get autoProgressInfo =>
+      '打开时采用无冲突的远端进度，退出时上传本机进度。书签和高亮仍需手动合并。替换或忘记连接会关闭所有书的自动同步。';
+
+  @override
+  String get autoProgressChecking => '正在核对 WebDAV 进度…';
+
+  @override
+  String get autoProgressSkip => '本次仅在本机阅读';
+
+  @override
+  String get autoProgressOffline => '本次未能同步进度，已使用本机位置。';
+
+  @override
+  String get autoProgressFailed => '进度未上传，请在书籍详情中手动比较。';
+
+  @override
+  String get autoProgressChanged => '远端进度已变化，请在书籍详情中手动比较。';
 
   @override
   String get epubSyncInfo =>
-      '请使用已建好的独立 HTTPS 目录。账号和密码仅在本页使用。比较时只读取远端进度，上传时仅发送书籍指纹和阅读位置。';
+      '请使用独立的 HTTPS 目录。手动比较时只读取对应记录，确认后才同步。书籍指纹用于匹配原件，书签名称留在本机。比较成功后可在本机安全存储中保存一组连接信息。';
+
+  @override
+  String get epubSyncSave => '在本机保存连接';
+
+  @override
+  String get epubSyncReplace => '替换已保存的连接';
+
+  @override
+  String get epubSyncForget => '忘记已保存的连接';
+
+  @override
+  String get epubSyncSaved => '已在本机保存连接';
+
+  @override
+  String get epubSyncStorageError => '无法读写已保存的连接，仍可手动填写。';
 
   @override
   String get epubSyncRoot => '同步目录地址';

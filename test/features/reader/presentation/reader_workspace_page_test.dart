@@ -1,3 +1,19 @@
+import 'package:drift/native.dart';
+import 'package:fbooks/application/remote_files/remote_file_source.dart';
+import 'package:fbooks/application/webdav/epub_progress_sync.dart';
+import 'package:fbooks/application/webdav/progress_profile.dart';
+import 'package:fbooks/data/persistence/drift_publication_repository.dart';
+import 'package:fbooks/data/persistence/drift_reading_progress_repository.dart';
+import 'package:fbooks/data/persistence/epub_progress_store.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/data/webdav/webdav_progress.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+import '../../../support/mansou_fakes.dart';
+
 import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
 import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
 import 'package:fbooks/data/preferences/shared_preferences_reader_assistance_repository.dart';
@@ -81,6 +97,18 @@ class Session implements FlowReadingSession {
   Future<void> close() async {}
 }
 
+class _SyncFile extends Session
+    implements FlowAnnotationEvidenceReadingSession, FlowReadingSessionFactory {
+  _SyncFile() : super(first.id);
+
+  @override
+  final AnnotationSourceIdentity annotationSourceIdentity =
+      AnnotationSourceIdentity(scope: 'original-file', sha256: 'b' * 64);
+
+  @override
+  Future<FlowReadingSession> open(Publication publication) async => this;
+}
+
 class Progress implements ReadingProgressRepository {
   final values = <String, ReadingProgress>{};
   bool fail = false;
@@ -138,6 +166,10 @@ void main() {
     double devicePixelRatio = 1,
     bool playbackHost = false,
     Widget? home,
+    LocalDatabase? database,
+    ProgressProfile? profile,
+    EpubProgressSync? sync,
+    ReadingProgressRepository? repository,
     MemoryReaderHardwareKeys? hardware,
     TextReadingPreferences preferences = const TextReadingPreferences(
       mode: TextReadingMode.horizontal,
@@ -150,6 +182,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          if (database != null)
+            localDatabaseProvider.overrideWithValue(database),
           speechPlaybackProvider.overrideWith(
             (ref) => Stream.value(const SpeechPlayback()),
           ),
@@ -170,7 +204,12 @@ void main() {
             opens.update(id, (value) => value + 1, ifAbsent: () => 1);
             return Session(id);
           }),
-          readingProgressRepositoryProvider.overrideWithValue(progress),
+          if (profile != null)
+            progressProfileProvider.overrideWithValue(profile),
+          if (sync != null) epubProgressSyncProvider.overrideWithValue(sync),
+          readingProgressRepositoryProvider.overrideWithValue(
+            repository ?? progress,
+          ),
           readingAnnotationRepositoryProvider.overrideWithValue(
             MemoryReadingAnnotations(),
           ),
@@ -198,6 +237,144 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  for (final mode in [
+    'disabled',
+    'download',
+    'skip',
+    'offline',
+    'failed save',
+    'revoked',
+  ]) {
+    testWidgets('WebDAV $mode at workspace open and close', (tester) async {
+      final db = LocalDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final repo = DriftReadingProgressRepository(db);
+      final book = first.withAssets([
+        PublicationAsset(
+          id: 'asset',
+          publicationId: first.id,
+          kind: PublicationAssetKind.localFile,
+          location: Uri.file('/test.txt'),
+        ),
+      ]);
+      await DriftPublicationRepository(db).save(book);
+      final file = _SyncFile();
+      final index = FlowTextIndex(file.document.chapters.single);
+      await repo.save(
+        ReadingProgress(
+          publicationId: first.id,
+          locator: TextOffsetLocator(
+            chapterIndex: 0,
+            offset: 0,
+            textRange: index.range(1, 1),
+          ),
+          updatedAt: DateTime.now(),
+        ),
+      );
+      final target = ProgressTarget(
+        'https://example.invalid/sync/',
+        RemoteFileLogin('reader', 'secret'),
+      );
+      final vault = MemoryMansouTokens();
+      final profile = ProgressProfile(vault);
+      await profile.save(target);
+      if (mode != 'disabled') {
+        await profile.setAutomatic(first.id, target, true);
+      }
+      final methods = <String>[];
+      var body = encodeProgressPoint(
+        TextProgressPoint(
+          format: SyncFormat.txt,
+          digest: file.annotationSourceIdentity.sha256,
+          chapter: 0,
+          revision: index.revision,
+          start: mode == 'failed save' || mode == 'revoked' ? 1 : 400,
+        ),
+      );
+      final remote = WebdavProgress(
+        MockClient((r) async {
+          methods.add(r.method);
+          expect(r.url.path, contains('fbooks-txt-v1-'));
+          if (mode == 'offline') throw http.ClientException('offline');
+          if (r.method == 'PUT') {
+            expect(r.headers['If-Match'], '"first"');
+            body = r.body;
+            return http.Response('', 204);
+          }
+          return http.Response(
+            body,
+            200,
+            headers: {'etag': methods.contains('PUT') ? '"second"' : '"first"'},
+          );
+        }),
+      );
+      final sync = EpubProgressSync(
+        EpubProgressStore(db, (_) => false),
+        remote,
+        file,
+      );
+      final visible = ValueNotifier(true);
+      addTearDown(visible.dispose);
+      progress.fail = true;
+      await pump(
+        tester,
+        database: db,
+        profile: profile,
+        sync: sync,
+        repository: mode == 'failed save' ? progress : repo,
+        home: ValueListenableBuilder<bool>(
+          valueListenable: visible,
+          builder: (_, show, _) => show
+              ? ReaderWorkspacePage(publication: book)
+              : const Scaffold(body: Text('library')),
+        ),
+      );
+      if (mode == 'download' || mode == 'skip') {
+        expect(opens, isEmpty);
+        final l = AppLocalizations.of(
+          tester.element(find.byType(ReaderWorkspacePage)),
+        );
+        await tester.tap(
+          find.text(
+            mode == 'download' ? l.epubSyncDownload : l.autoProgressSkip,
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+      expect(opens[first.id], 1);
+      if (mode == 'download') {
+        expect(
+          tester
+              .widget<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+              .initialPosition
+              .textRange
+              ?.start,
+          400,
+        );
+      }
+      if (mode == 'revoked') {
+        await ProgressProfile(vault).forget();
+      }
+      navigation(tester, first.id).onPageSelected(4);
+      await tester.pump();
+      visible.value = false;
+      await tester.pumpAndSettle();
+      if (mode == 'download') {
+        expect(methods, ['GET', 'GET', 'GET', 'PUT', 'GET']);
+        final locator =
+            (await repo.load(first.id))!.locator as TextOffsetLocator;
+        expect(locator.textRange!.start, greaterThan(400));
+        expect(
+          (decodeProgressPoint(body) as TextProgressPoint).start,
+          locator.textRange!.start,
+        );
+      } else {
+        expect(methods, mode == 'disabled' ? isEmpty : ['GET']);
+      }
+      expect(tester.takeException(), isNull);
+    });
   }
 
   for (final landscape in [false, true]) {

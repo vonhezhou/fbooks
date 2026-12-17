@@ -14,7 +14,12 @@ void main() {
     'https://example.invalid/sync',
     RemoteFileLogin('reader', 'example'),
   );
-  final point = (digest: 'a' * 64, chapter: 0, revision: 'rev', start: 2);
+  final point = TextProgressPoint(
+    digest: 'a' * 64,
+    chapter: 0,
+    revision: 'rev',
+    start: 2,
+  );
 
   test('transport errors distinguish TLS setup from connection loss', () async {
     for (final (error, failure) in [
@@ -81,7 +86,7 @@ void main() {
           return http.Response(
             encodeProgressPoint(
               fresh
-                  ? (
+                  ? TextProgressPoint(
                       digest: point.digest,
                       chapter: 0,
                       revision: 'rev',
@@ -104,7 +109,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1100));
       final result = await pending;
       expect(result!.etag, '"v2"');
-      expect(result.point.start, 5);
+      expect((result.point as TextProgressPoint).start, 5);
       expect(methods, ['GET', 'GET']);
     },
   );

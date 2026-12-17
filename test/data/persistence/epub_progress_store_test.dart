@@ -18,8 +18,18 @@ void main() {
       final db = LocalDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
       final store = EpubProgressStore(db, (_) => false);
-      final before = (digest: 'a' * 64, chapter: 0, revision: 'r', start: 2);
-      final after = (digest: 'a' * 64, chapter: 0, revision: 'r', start: 7);
+      final before = TextProgressPoint(
+        digest: 'a' * 64,
+        chapter: 0,
+        revision: 'r',
+        start: 2,
+      );
+      final after = TextProgressPoint(
+        digest: 'a' * 64,
+        chapter: 0,
+        revision: 'r',
+        start: 7,
+      );
       var offline = false;
       var reject = true;
       final disk = <String, Object>{

@@ -101,14 +101,212 @@ abstract class AppLocalizations {
   /// No description provided for @epubSyncTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sync EPUB progress via WebDAV'**
+  /// **'Sync progress and bookmarks via WebDAV'**
   String get epubSyncTitle;
+
+  /// No description provided for @textSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync progress, bookmarks and highlights'**
+  String get textSyncTitle;
+
+  /// No description provided for @highlightPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights share only ranges and colors. Quotes come from this copy of the book. Notes stay on this device.'**
+  String get highlightPrivacy;
+
+  /// No description provided for @compareHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare highlights'**
+  String get compareHighlights;
+
+  /// No description provided for @highlightSyncInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Merging restores highlights that still exist on the other side. Deletions do not sync.'**
+  String get highlightSyncInfo;
+
+  /// No description provided for @highlightConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors differ in {count} ranges. Choose which colors to use for all of them.'**
+  String highlightConflicts(int count);
+
+  /// No description provided for @mergeLocalColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge using local colors'**
+  String get mergeLocalColors;
+
+  /// No description provided for @mergeRemoteColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge using remote colors'**
+  String get mergeRemoteColors;
+
+  /// No description provided for @mergeHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge highlights'**
+  String get mergeHighlights;
+
+  /// No description provided for @highlightsEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights match'**
+  String get highlightsEqual;
+
+  /// No description provided for @highlightsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights merged'**
+  String get highlightsDone;
+
+  /// No description provided for @highlightsChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The book or highlights changed. Compare again.'**
+  String get highlightsChanged;
+
+  /// No description provided for @highlightsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm the merge. Compare highlights again.'**
+  String get highlightsFailed;
+
+  /// No description provided for @highlightsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify highlights. Check the book version, ranges and duplicate colors for the same range.'**
+  String get highlightsInvalid;
+
+  /// No description provided for @syncBookmarkName.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {chapter} · Offset {offset}'**
+  String syncBookmarkName(int chapter, int offset);
+
+  /// No description provided for @syncCompareBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare bookmarks'**
+  String get syncCompareBookmarks;
+
+  /// No description provided for @syncMergeBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge bookmarks'**
+  String get syncMergeBookmarks;
+
+  /// No description provided for @syncBookmarksInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Only positions are shared. Names stay on this device. Deletions do not sync, so positions on the other device may reappear.'**
+  String get syncBookmarksInfo;
+
+  /// No description provided for @syncBookmarksCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {download} positions on this device and {upload} on the server.'**
+  String syncBookmarksCounts(int download, int upload);
+
+  /// No description provided for @syncBookmarksEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark positions match'**
+  String get syncBookmarksEqual;
+
+  /// No description provided for @syncBookmarksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks merged'**
+  String get syncBookmarksDone;
+
+  /// No description provided for @syncBookmarksFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark merge unconfirmed. Compare again.'**
+  String get syncBookmarksFailed;
+
+  /// No description provided for @autoProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically sync progress for this book'**
+  String get autoProgress;
+
+  /// No description provided for @autoProgressInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply remote progress on open and upload on close when there is no conflict. Bookmarks and highlights stay manual. Replacing or forgetting the connection disables automatic sync for all books.'**
+  String get autoProgressInfo;
+
+  /// No description provided for @autoProgressChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking WebDAV progress…'**
+  String get autoProgressChecking;
+
+  /// No description provided for @autoProgressSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Read locally this time'**
+  String get autoProgressSkip;
+
+  /// No description provided for @autoProgressOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress sync failed. Using the local position.'**
+  String get autoProgressOffline;
+
+  /// No description provided for @autoProgressFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress was not uploaded. Compare manually in book details.'**
+  String get autoProgressFailed;
+
+  /// No description provided for @autoProgressChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote progress changed. Compare manually in book details.'**
+  String get autoProgressChanged;
 
   /// No description provided for @epubSyncInfo.
   ///
   /// In en, this message translates to:
-  /// **'Use a separate, existing HTTPS folder. Credentials are used only on this page. Comparing reads the remote position. Upload sends the book fingerprint and position only.'**
+  /// **'Use a separate HTTPS folder. Manual comparison only reads the selected remote record. Confirm to sync. Book fingerprints identify matching files. Bookmark names stay local. You can save one connection in secure storage after comparing.'**
   String get epubSyncInfo;
+
+  /// No description provided for @epubSyncSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save connection on this device'**
+  String get epubSyncSave;
+
+  /// No description provided for @epubSyncReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace saved connection'**
+  String get epubSyncReplace;
+
+  /// No description provided for @epubSyncForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget saved connection'**
+  String get epubSyncForget;
+
+  /// No description provided for @epubSyncSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection saved on this device'**
+  String get epubSyncSaved;
+
+  /// No description provided for @epubSyncStorageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access the saved connection. You can still enter the details manually.'**
+  String get epubSyncStorageError;
 
   /// No description provided for @epubSyncRoot.
   ///

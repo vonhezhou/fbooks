@@ -48,7 +48,9 @@ class EpubSourceSnapshots {
     int? maxArchiveBytes = EpubFlowConverter.maxArchiveBytes,
     String snapshotName = 'source.epub',
   }) async {
-    if (snapshotName != 'source.epub' && snapshotName != 'source.pdf') {
+    if (snapshotName != 'source.epub' &&
+        snapshotName != 'source.pdf' &&
+        snapshotName != 'source.cbz') {
       throw ArgumentError.value(snapshotName, 'snapshotName');
     }
     final check = checkCancelled ?? () {};

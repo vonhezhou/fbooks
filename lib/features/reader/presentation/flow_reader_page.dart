@@ -28,6 +28,7 @@ import 'package:fbooks/application/reader/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/features/reader/presentation/reader_formula.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
+import 'package:fbooks/features/reader/presentation/reader_progress_gate.dart';
 
 import 'dart:async';
 
@@ -499,9 +500,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     }
   }
 
+  void Function(Future<bool>)? _trackExit;
   @override
   void initState() {
     super.initState();
+    _trackExit = ReaderProgressGate.writer(context);
     WidgetsBinding.instance.addObserver(this);
     _progressRepository = scopeReadingProgress(
       ref.read(readingProgressRepositoryProvider),
@@ -556,7 +559,10 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     _releaseVersionReader?.call();
     WidgetsBinding.instance.removeObserver(this);
     _search.dispose();
-    unawaited(_flushPosition());
+    final saved = _flushPosition();
+    _trackExit?.call(
+      saved.then((_) => _pendingPosition == null && !_versionSuspended),
+    );
     _pagination.dispose();
     super.dispose();
   }

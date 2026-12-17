@@ -1,6 +1,8 @@
 import 'package:fbooks/features/audio/presentation/audio_book_page.dart';
 import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/webdav/epub_progress_sync.dart';
+import 'package:fbooks/features/reader/presentation/reader_progress_gate.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/sources/catalog_library.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -263,7 +265,12 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
                                           _activate(book.id);
                                         }
                                       },
-                                      child: _reader(book),
+                                      child: canSyncProgress(book)
+                                          ? ReaderProgressGate(
+                                              id: book.id,
+                                              child: _reader(book),
+                                            )
+                                          : _reader(book),
                                     ),
                                   ),
                                 ),

@@ -11,6 +11,7 @@ import 'package:fbooks/features/reader/presentation/reader_annotations_panel.dar
 import 'package:fbooks/features/reader/presentation/annotation_migration_dialog.dart';
 import 'package:uuid/uuid.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
+import 'package:fbooks/features/reader/presentation/reader_progress_gate.dart';
 
 import 'dart:async';
 import 'dart:io';
@@ -180,9 +181,11 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     return _resolvedHighlights!;
   }
 
+  void Function(Future<bool>)? _trackExit;
   @override
   void initState() {
     super.initState();
+    _trackExit = ReaderProgressGate.writer(context);
     WidgetsBinding.instance.addObserver(this);
     _viewer.addListener(_onTransformChanged);
     _progressRepository = ref.read(readingProgressRepositoryProvider);
@@ -249,7 +252,10 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     _search?.dispose();
     _pendingSave?.cancel();
     _viewer.removeListener(_onTransformChanged);
-    unawaited(_flushProgress());
+    final saved = _flushProgress();
+    _trackExit?.call(
+      saved.then((_) => _unsavedProgress == null && !_versionSuspended),
+    );
     super.dispose();
   }
 

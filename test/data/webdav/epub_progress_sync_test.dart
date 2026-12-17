@@ -28,6 +28,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:fbooks/application/webdav/progress_profile.dart';
+
+import '../../support/mansou_fakes.dart';
 import '../../support/layout_fixture.dart';
 
 void main() {
@@ -185,6 +188,112 @@ void main() {
   });
 
   test(
+    'automatic authorization stays with one book and saved connection',
+    () async {
+      final storage = MemoryMansouTokens();
+      final profile = ProgressProfile(storage);
+      await profile.save(target);
+      expect(await profile.attach('a', cancel), isNull);
+      profile.detach(cancel);
+      await profile.setAutomatic('a', target, true);
+      final other = MansouImportCancellation();
+      expect(await profile.attach('b', other), isNull);
+      expect((await profile.attach('a', cancel))!.root, target.root);
+      await profile.setAutomatic('a', target, false);
+      expect(cancel.isCancelled, isTrue);
+      expect(other.isCancelled, isFalse);
+      await profile.setAutomatic('a', target, true);
+      final active = MansouImportCancellation();
+      await profile.attach('a', active);
+      await profile.save(
+        ProgressTarget('https://example.invalid/new', target.login),
+      );
+      expect(active.isCancelled, isTrue);
+      expect((await profile.read())!.automatic, isEmpty);
+      await expectLater(
+        profile.setAutomatic('a', target, true),
+        throwsA(ProgressFailure.changed),
+      );
+      await profile.forget();
+      expect(await profile.load(), isNull);
+    },
+  );
+
+  test(
+    'open pulls only, close pushes only, and new books wait for first save',
+    () async {
+      final sync = service(b);
+      final empty = await sync.openReader('b', target, cancel);
+      expect(methods, ['GET']);
+      await save(b, 4);
+      await sync.closeReader('b', target, cancel, empty.key);
+      expect(methods, ['GET', 'GET', 'PUT', 'GET']);
+      await apply(a, await inspect(a), ProgressAction.upload);
+      final pulled = await sync.openReader('b', target, cancel);
+      expect(await position(b), 2);
+      expect(writes, 2);
+      await save(b, 8);
+      final pending = await sync.openReader('b', target, cancel);
+      expect(pending.action, ProgressAction.upload);
+      expect(writes, 2);
+      await sync.closeReader('b', target, cancel, pulled.key);
+      expect(writes, 3);
+      expect((decodeProgressPoint(body!) as TextProgressPoint).start, 8);
+    },
+  );
+
+  test(
+    'remote edits during reading are not pulled on exit or overwritten',
+    () async {
+      final sync = service(a);
+      final opened = await sync.openReader('a', target, cancel);
+      await sync.closeReader('a', target, cancel, opened.key);
+      await save(b, 7);
+      await apply(b, await inspect(b), ProgressAction.upload);
+      final remoteOnly = await sync.closeReader(
+        'a',
+        target,
+        cancel,
+        opened.key,
+      );
+      expect(remoteOnly.action, ProgressAction.download);
+      expect(await position(a), 2);
+      await save(a, 4);
+      final conflict = await sync.closeReader('a', target, cancel, opened.key);
+      expect(conflict.action, ProgressAction.conflict);
+      final again = await sync.openReader('a', target, cancel);
+      expect(again.action, ProgressAction.conflict);
+      expect(writes, 2);
+      expect(await position(a), 4);
+      await sync.apply('a', target, cancel, again, ProgressAction.download);
+      expect(await position(a), 7);
+    },
+  );
+
+  test(
+    'changed original or revoked authorization blocks automatic upload',
+    () async {
+      final sync = service(a);
+      final opened = await sync.openReader('a', target, cancel);
+      duringGet = () async {
+        cancel.isCancelled = true;
+      };
+      await expectLater(
+        sync.closeReader('a', target, cancel, opened.key),
+        throwsA(isA<MansouImportCancelled>()),
+      );
+      await file.writeAsBytes(
+        epubLayoutFixture(head: '<title>Changed</title>'),
+      );
+      await expectLater(
+        sync.closeReader('a', target, MansouImportCancellation(), opened.key),
+        throwsA(ProgressFailure.changed),
+      );
+      expect(methods, ['GET', 'GET']);
+    },
+  );
+
+  test(
     'unverified file replacement cannot publish under a new digest',
     () async {
       final before = await inspect(a);
@@ -284,8 +393,8 @@ void main() {
         throwsA(ProgressFailure.unavailable),
       );
       final pending = await inspect(a);
-      expect(pending.base!.start, 2);
-      expect(pending.local!.start, 5);
+      expect((pending.base! as TextProgressPoint).start, 2);
+      expect((pending.local! as TextProgressPoint).start, 5);
       expect(pending.action, ProgressAction.upload);
       expect(writes, 1);
     },
@@ -314,12 +423,15 @@ void main() {
         await apply(a, changed);
         final conflict = await inspect(b);
         expect(conflict.action, ProgressAction.conflict);
-        expect(conflict.local!.start, 1);
-        expect(conflict.remote!.point.start, 9);
+        expect((conflict.local! as TextProgressPoint).start, 1);
+        expect((conflict.remote!.point as TextProgressPoint).start, 9);
         await apply(b, conflict, choice);
         final expected = choice == ProgressAction.upload ? 1 : 9;
         expect(await position(b), expected);
-        expect(decodeProgressPoint(body!).start, expected);
+        expect(
+          (decodeProgressPoint(body!) as TextProgressPoint).start,
+          expected,
+        );
         expect((await inspect(b)).action, ProgressAction.equal);
       },
     );
@@ -347,7 +459,7 @@ void main() {
       expect(prefs.getString(key), '{');
       await apply(b, preview, ProgressAction.download);
       expect(await position(b), 2);
-      expect((await inspect(b)).base!.start, 2);
+      expect(((await inspect(b)).base! as TextProgressPoint).start, 2);
       expect(writes, 1);
     },
   );
@@ -411,8 +523,11 @@ void main() {
         await apply(a, await recover(), choice);
         final expected = choice == ProgressAction.upload ? 7 : 2;
         expect(await position(a), expected);
-        expect(decodeProgressPoint(body!).start, expected);
-        expect((await inspect(a)).base!.start, expected);
+        expect(
+          (decodeProgressPoint(body!) as TextProgressPoint).start,
+          expected,
+        );
+        expect(((await inspect(a)).base! as TextProgressPoint).start, expected);
         expect(writes, choice == ProgressAction.upload ? 2 : 1);
       },
     );
@@ -474,9 +589,9 @@ void main() {
         throwsA(ProgressFailure.changed),
       );
       final pending = await inspect(a);
-      expect(pending.base!.start, 4);
+      expect((pending.base! as TextProgressPoint).start, 4);
       expect(pending.action, ProgressAction.upload);
-      expect(pending.local!.start, 7);
+      expect((pending.local! as TextProgressPoint).start, 7);
       expect(writes, 2);
     },
   );
@@ -506,7 +621,7 @@ void main() {
         throwsA(ProgressFailure.changed),
       );
       final current = await inspect(a);
-      expect(current.base!.start, 2);
+      expect((current.base! as TextProgressPoint).start, 2);
       expect(current.action, ProgressAction.conflict);
     },
   );
