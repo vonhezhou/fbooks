@@ -987,7 +987,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
         child: Stack(
           fit: StackFit.expand,
           children: [
-            RepaintBoundary(
+            _ComicFrameBoundary(
               key: _frameKey,
               child: _ComicPageSpread(
                 imageKeys: _imageKeys,
@@ -1055,11 +1055,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     ].where((spread) => !_warmedLayouts.contains(spread)).toList();
     if (layouts.isEmpty) return;
     final boundary = _frameKey.currentContext?.findRenderObject();
-    if (boundary is! RenderRepaintBoundary ||
-        !boundary.hasSize ||
-        boundary.debugNeedsPaint) {
-      return;
-    }
+    if (boundary is! _RenderComicFrame || !boundary.canCapture) return;
     _warmedLayouts.addAll(layouts);
     final size = boundary.size;
     final ratio = comicCurlPixelRatio(
@@ -1463,6 +1459,20 @@ class _ComicReaderStage extends StatelessWidget {
         : const Key('comic-reader-compact-stage'),
     child: child,
   );
+}
+
+class _ComicFrameBoundary extends RepaintBoundary {
+  const _ComicFrameBoundary({super.key, required super.child});
+
+  @override
+  _RenderComicFrame createRenderObject(BuildContext context) =>
+      _RenderComicFrame();
+}
+
+class _RenderComicFrame extends RenderRepaintBoundary {
+  // 图片可能在首帧绘制前解码完成，Release 下 debugNeedsPaint 始终为 false。
+  bool get canCapture =>
+      hasSize && !size.isEmpty && layer?.attached == true && !debugNeedsPaint;
 }
 
 class _ComicPageSpread extends StatelessWidget {
