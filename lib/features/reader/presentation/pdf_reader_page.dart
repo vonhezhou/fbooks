@@ -15,6 +15,7 @@ import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
@@ -1375,6 +1376,13 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     );
     _latestProgress = _unsavedProgress;
     _pendingSave = Timer(const Duration(milliseconds: 400), _flushProgress);
+  }
+
+  @override
+  Future<ui.AppExitResponse> didRequestAppExit() async {
+    _pendingSave?.cancel();
+    await _flushProgress();
+    return ui.AppExitResponse.exit;
   }
 
   Future<void> _flushProgress() {

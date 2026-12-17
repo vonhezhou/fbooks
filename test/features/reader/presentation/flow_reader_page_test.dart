@@ -1638,6 +1638,23 @@ void main() {
     },
   );
 
+  testWidgets('应用退出时在正文防抖结束前保存定位，不依赖页面销毁', (tester) async {
+    final repository = _ReadingProgressRepository();
+    await tester.pumpWidget(
+      _readerApp(_documentWithTableOfContents, progressRepository: repository),
+    );
+    await tester.pumpAndSettle();
+    expect(repository.saveCalls, 0);
+    await tester.binding.handleRequestAppExit();
+    expect(repository.saveCalls, 1);
+    expect(
+      (repository.saved!.locator as TextOffsetLocator).textRange,
+      isNotNull,
+    );
+    await tester.pumpWidget(const SizedBox());
+    expect(repository.saveCalls, 1);
+  });
+
   testWidgets(
     'closing before the debounce flushes the last reported position',
     (tester) async {

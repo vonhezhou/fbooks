@@ -223,7 +223,7 @@ void main() {
   });
 
   testWidgets(
-    'PDF background saves before debounce and retries failed writes',
+    'PDF background and exit save before debounce and retry failed writes',
     (tester) async {
       final directory = await tester.runAsync(
         () => Directory.systemTemp.createTemp('fbooks-pdf-lifecycle-'),
@@ -272,9 +272,12 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      viewer.params.onPageChanged!(3);
+      await tester.binding.handleRequestAppExit();
+      expect((repository.saved.last.locator as PdfPageLocator).pageNumber, 3);
       await tester.pumpWidget(const SizedBox());
       await tester.pump();
-      expect(repository.saved, hasLength(1));
+      expect(repository.saved, hasLength(2));
       expect(tester.takeException(), isNull);
     },
   );

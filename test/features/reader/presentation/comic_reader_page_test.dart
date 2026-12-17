@@ -113,7 +113,7 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
   testWidgets(
-    'background commits the visible comic page before scroll debounce',
+    'background and app exit commit the visible comic page before scroll debounce',
     (tester) async {
       final repository = _ReadingProgressRepository();
       await _pumpReader(
@@ -156,6 +156,12 @@ void main() {
       );
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      scroll.position.jumpTo(0);
+      await tester.pump();
+      await tester.pump();
+      expect(repository.saved, hasLength(1));
+      await tester.binding.handleRequestAppExit();
+      expect((repository.saved.last.locator as ComicPageLocator).pageIndex, 0);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

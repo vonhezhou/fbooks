@@ -1,7 +1,28 @@
 import 'dart:async';
+import 'dart:ui' show AppExitType;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart';
+
+// window_manager 在 Linux 上替换了 Flutter 的关窗处理。让引擎先协调退出，
+// 避免 GTK 直接销毁默认视图后插件仍在清理消息通道。
+class _LinuxExitListener with WindowListener {
+  bool _pending = false;
+
+  @override
+  void onWindowClose() async {
+    if (_pending) return;
+    _pending = true;
+    try {
+      await ServicesBinding.instance.exitApplication(AppExitType.cancelable);
+    } finally {
+      _pending = false;
+    }
+  }
+}
+
+final _linuxExitListener = _LinuxExitListener();
 
 Future<void> initializeDesktopWindow() async {
   if (defaultTargetPlatform != TargetPlatform.macOS &&
@@ -10,6 +31,11 @@ Future<void> initializeDesktopWindow() async {
     return;
   }
   await windowManager.ensureInitialized();
+  if (defaultTargetPlatform == TargetPlatform.linux &&
+      !windowManager.listeners.contains(_linuxExitListener)) {
+    windowManager.addListener(_linuxExitListener);
+    await windowManager.setPreventClose(true);
+  }
   await windowManager.waitUntilReadyToShow(
     const WindowOptions(
       titleBarStyle: TitleBarStyle.hidden,

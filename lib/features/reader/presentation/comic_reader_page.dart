@@ -281,12 +281,22 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     if (state == AppLifecycleState.hidden ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
-      if (_pendingVerticalPageSync?.isActive ?? false) {
-        _pendingVerticalPageSync?.cancel();
-        _syncCurrentVerticalPage();
-      }
-      unawaited(_flushProgress());
+      unawaited(_flushVisiblePage());
     }
+  }
+
+  @override
+  Future<ui.AppExitResponse> didRequestAppExit() async {
+    await _flushVisiblePage();
+    return ui.AppExitResponse.exit;
+  }
+
+  Future<void> _flushVisiblePage() {
+    if (_pendingVerticalPageSync?.isActive ?? false) {
+      _pendingVerticalPageSync?.cancel();
+      _syncCurrentVerticalPage();
+    }
+    return _flushProgress();
   }
 
   Future<void> _flushProgress() {

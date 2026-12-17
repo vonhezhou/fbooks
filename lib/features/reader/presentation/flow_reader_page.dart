@@ -538,6 +538,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     }
   }
 
+  @override
+  Future<ui.AppExitResponse> didRequestAppExit() async {
+    await _flushPosition();
+    return ui.AppExitResponse.exit;
+  }
+
   Future<void> _flushPosition() {
     _pendingProgressWrite?.cancel();
     final position = _pendingPosition;
