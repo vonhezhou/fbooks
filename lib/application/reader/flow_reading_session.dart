@@ -17,9 +17,22 @@ abstract interface class FlowReadingSession {
   Future<void> close();
 }
 
-/// 只向已核对输入摘要和章节顺序的阅读会话提供单页原文。
-abstract interface class FlowFixedLayoutSource implements FlowSourceDigestReadingSession {
-  Future<String?> loadFixedLayoutHtml(int index);
+/// 相邻章在物理书页上的位置，与应用界面语言无关。
+typedef FixedSpreadPartner = ({int index, bool onLeft});
+
+abstract interface class FlowFixedSpreadSource implements FlowReadingSession {
+  Future<FixedSpreadPartner?> fixedSpreadPartner(int index);
+}
+
+// 静态叠图可引用整本书共用的定位样式。该预算不放宽单图、正文或竖排的限制。
+const fixedLayerLimit = 16;
+const fixedLayerCssLimit = 512 * 1024;
+const fixedLayerMarkupLimit = fixedLayerCssLimit + 16 * 1024;
+
+/// 只向已核对输入摘要和章节顺序的阅读会话提供版式预览原文。
+abstract interface class FlowFixedLayoutSource
+    implements FlowSourceDigestReadingSession, FlowFixedSpreadSource {
+  Future<String?> loadFixedLayoutHtml(int index, {bool vertical = false});
 }
 
 abstract interface class FlowReadingSessionFactory {

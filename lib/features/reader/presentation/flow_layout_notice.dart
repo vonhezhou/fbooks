@@ -44,7 +44,11 @@ class FlowLayoutNotice extends StatelessWidget {
                 if (onPreview != null)
                   TextButton(
                     onPressed: onPreview,
-                    child: Text(l10n.previewFixedLayout),
+                    child: Text(
+                      vertical
+                          ? l10n.previewVerticalLayout
+                          : l10n.previewFixedLayout,
+                    ),
                   ),
               ],
             ),

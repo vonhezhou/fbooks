@@ -193,6 +193,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   bool _measuring = false;
   bool _scheduled = false;
   bool _ready = false;
+  bool _leadingScroll = false;
   int _revision = 0;
   int _selectionContext = 0;
   Size _pageSize = Size.zero;
@@ -261,6 +262,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
             (!_samePosition(oldWidget.position, widget.position) &&
                 !_samePosition(widget.position, _position)));
     if (navigating) {
+      _leadingScroll = false;
       _appendViewportOffset = null;
       _prependViewportAnchor = null;
       _position = widget.position;
@@ -277,6 +279,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         oldWidget.doublePage != widget.doublePage ||
         oldWidget.rightToLeft != widget.rightToLeft ||
         oldWidget.paperColor != widget.paperColor) {
+      _leadingScroll = false;
       final before = oldWidget.textIndex;
       final after = widget.textIndex;
       _prependViewportAnchor = null;
@@ -553,6 +556,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         textRange: range,
       );
     }
+    // 标题和版式提示共用正文起点。原窗口重测时保留实际滚动位置，
+    // 否则图片解码或预览路由切换会把提示滚到首段正文上方。
+    final keepLeading =
+        _leadingScroll && !_paged && _restoreStatus == TextRangeStatus.resolved;
+    if (keepLeading) offset = _scroll.offset;
     offset = _appendViewportOffset ?? offset;
     final prepend = _prependViewportAnchor;
     _prependViewportAnchor = null;
@@ -575,7 +583,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     _measuring = false;
     setState(() {});
     if (_restoreStatus == TextRangeStatus.resolved) {
-      _reportPosition(preserveAnchor: paragraphIndex != null);
+      _reportPosition(preserveAnchor: !keepLeading && paragraphIndex != null);
     }
     _reportPagination();
   }
@@ -670,6 +678,10 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
           ? _position.characterOffset
           : characterOffset,
     );
+    _leadingScroll =
+        !_paged &&
+        anchorParagraph != null &&
+        anchorParagraph < widget.leadingNonContentParagraphs;
     widget.onPositionChanged(_position);
   }
 
@@ -1221,6 +1233,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
               final size = constraints.biggest;
               final height = math.max(1.0, size.height - padding.vertical);
               if (_pageSize != size) {
+                _leadingScroll = false;
                 _appendViewportOffset = null;
                 _revision++;
                 _clearPreview();

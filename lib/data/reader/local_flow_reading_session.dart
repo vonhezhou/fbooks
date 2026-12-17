@@ -199,9 +199,15 @@ class _LazyEpubFlowReadingSession
   final bool hasMediaOverlay;
   final Future<void> Function(FlowEmbeddedFont) registerFont;
   @override
-  Future<String?> loadFixedLayoutHtml(int index) {
+  Future<String?> loadFixedLayoutHtml(int index, {bool vertical = false}) {
     if (_closed) throw StateError('The EPUB reader session is closed');
-    return worker.loadFixedLayoutHtml(index);
+    return worker.loadFixedLayoutHtml(index, vertical: vertical);
+  }
+
+  @override
+  Future<FixedSpreadPartner?> fixedSpreadPartner(int index) {
+    if (_closed) throw StateError('The EPUB reader session is closed');
+    return worker.fixedSpreadPartner(index);
   }
 
   final _chapterCache = <int, FlowChapter>{};
@@ -401,8 +407,11 @@ class _EpubWorkerClient {
     }
   }
 
-  Future<String?> loadFixedLayoutHtml(int index) =>
-      _request<String?>(_LoadFixedLayoutRequest(index));
+  Future<FixedSpreadPartner?> fixedSpreadPartner(int index) =>
+      _request<FixedSpreadPartner?>(_FixedSpreadRequest(index));
+
+  Future<String?> loadFixedLayoutHtml(int index, {bool vertical = false}) =>
+      _request<String?>(_LoadFixedLayoutRequest(index, vertical));
 
   Future<FlowChapter> loadChapter(int index, {bool textOnly = false}) =>
       _request<FlowChapter>(
@@ -483,8 +492,14 @@ class _OpenEpubWorkerRequest extends _EpubWorkerRequest {
   final String digest;
 }
 
+class _FixedSpreadRequest extends _EpubWorkerRequest {
+  const _FixedSpreadRequest(this.index);
+  final int index;
+}
+
 class _LoadFixedLayoutRequest extends _EpubWorkerRequest {
-  const _LoadFixedLayoutRequest(this.index);
+  const _LoadFixedLayoutRequest(this.index, this.vertical);
+  final bool vertical;
   final int index;
 }
 
@@ -609,9 +624,24 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
                 ),
               ),
             );
-          case _LoadFixedLayoutRequest(:final index):
+          case _FixedSpreadRequest(:final index):
+            final package = readEpubPackageXml(book!);
             command.respond(
-              _EpubWorkerSuccess(await _fixedPageMarkup(book!, chapters[index])),
+              _EpubWorkerSuccess(
+                package == null
+                    ? null
+                    : epubFixedSpreadPartner(
+                        package,
+                        chapters.map((c) => c.contentFileName).toList(),
+                        index,
+                      ),
+              ),
+            );
+          case _LoadFixedLayoutRequest(:final index, :final vertical):
+            command.respond(
+              _EpubWorkerSuccess(
+                await _fixedPageMarkup(book!, chapters[index], vertical),
+              ),
             );
           case _LoadEpubChapterWorkerRequest(:final index, :final textOnly):
             final openedBook = book;
@@ -992,17 +1022,43 @@ void _wrapBodyInlineRuns(dom.Element? body) {
 }
 
 // 预览不能复用会跳过缺失规则的正文样式展开流程。只内联一份包内原始 CSS，
-// 不跟随导入、不加载附加资源，留给单图预览逐条核对。
-Future<String?> _fixedPageMarkup(EpubBookRef book, EpubChapterRef chapter) async {
+// 不跟随导入、不加载附加资源，留给版式预览逐条核对。
+Future<String?> _fixedPageMarkup(
+  EpubBookRef book,
+  EpubChapterRef chapter,
+  bool vertical,
+) async {
   const limit = 256 * 1024;
   final markup = await chapter.readHtmlContent();
   if (markup.length > limit) return null;
   if (!markup.toLowerCase().contains('<link')) return markup;
   final document = html.parse(markup);
+  if (vertical) {
+    // 备用横排样式与授权链接不参与默认竖排级联。
+    for (final link in document.querySelectorAll('link')) {
+      if (const {
+        'alternate stylesheet',
+        'license',
+      }.contains(link.attributes['rel'])) {
+        link.remove();
+      }
+    }
+  }
   final links = document.querySelectorAll('link');
+  final images = document.querySelectorAll('img, svg');
+  final layered = !vertical &&
+      images.length > 1 &&
+      images.length <= fixedLayerLimit &&
+      markup.length <= 16 * 1024 &&
+      document.querySelectorAll('body > div > img').length == images.length;
   if (links.length != 1 ||
-      document.querySelector('style, script, base') != null ||
-      document.querySelectorAll('img').length != 1) {
+      document.querySelector('script, base, head style') != null ||
+      (images.length > 1 && !layered) ||
+      (!vertical &&
+          images.isEmpty &&
+          document.querySelector(
+            'body > div > div > p, body > section > div > p',
+          ) == null)) {
     return null;
   }
   final link = links.single;
@@ -1010,19 +1066,21 @@ Future<String?> _fixedPageMarkup(EpubBookRef book, EpubChapterRef chapter) async
       link.attributes['rel'] != 'stylesheet' ||
       (link.attributes['type'] ?? 'text/css') != 'text/css' ||
       link.attributes.keys.any(
-        (key) => !const {'rel', 'type', 'href'}.contains(key),
+        (key) => !const {'rel', 'type', 'href'}.contains(key) &&
+            !(vertical && (key == 'class' || key == 'title')),
       )) {
     return null;
   }
   final target = resolveEpubPath(chapter.contentFileName, link.attributes['href']);
   if (target == null) return null;
   final file = _findByNormalizedPath(book.content?.css ?? const {}, target);
-  if (file == null || file.getContentFileEntry().size > 16384) return null;
+  final cssLimit = layered ? fixedLayerCssLimit : 16384;
+  if (file == null || file.getContentFileEntry().size > cssLimit) return null;
   final css = await file.readContentAsText();
-  if (css.length > 16384 || css.contains('<')) return null;
+  if (css.length > cssLimit || css.contains('<')) return null;
   link.replaceWith(dom.Element.tag('style')..text = css);
   final result = document.outerHtml;
-  return result.length <= limit ? result : null;
+  return result.length <= (layered ? fixedLayerMarkupLimit : limit) ? result : null;
 }
 
 Future<List<FlowEmbeddedFont>> _inlineStyleSheets(

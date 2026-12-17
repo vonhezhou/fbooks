@@ -72,7 +72,7 @@ class FlowChapter {
   /// lightweight [FlowInline]-based representation directly.
   final String? transitionalHtml;
 
-  /// 当前会话的单页预览输入，不参与正文呈现、持久化或定位。
+  /// 当前会话的版式预览输入，不参与正文呈现、持久化或定位。
   final String? fixedLayoutHtml;
 
   bool get hasTransitionalHtml => transitionalHtml != null;

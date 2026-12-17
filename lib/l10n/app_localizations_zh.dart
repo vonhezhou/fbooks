@@ -1911,6 +1911,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerDirectionRtl => '从右向左';
 
   @override
+  String get previewVerticalLayout => '预览竖排';
+
+  @override
+  String get verticalSelectEnd => '点选终点';
+
+  @override
+  String get verticalGoToText => '回正文';
+
+  @override
   String get previewFixedLayout => '预览布局';
 
   @override

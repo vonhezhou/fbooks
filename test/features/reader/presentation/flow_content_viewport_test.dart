@@ -20,6 +20,53 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 
 void main() {
+  testWidgets('notice stays visible on remeasure until explicit paragraph navigation', (
+    tester,
+  ) async {
+    const chapter = FlowChapter(index: 0, title: 'Title', text: 'Caption');
+    final index = FlowTextIndex(chapter);
+    var position = TextOffsetLocator(chapterIndex: 0, offset: 0);
+    Future<void> show(double imageHeight, {int request = 0}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: FlowContentViewport(
+              position: position,
+              positionRequest: request,
+              textIndex: index,
+              leadingNonContentParagraphs: 2,
+              mode: TextReadingMode.scroll,
+              onPositionChanged: (value) => position = value,
+              child: Column(
+                children: [
+                  const Text('Title'),
+                  const Text('Preview'),
+                  SizedBox(height: imageHeight),
+                  const Text('Caption'),
+                  const SizedBox(height: 800),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await show(0);
+    final initial = tester.getTopLeft(find.text('Preview'));
+    await show(700);
+    expect(tester.getTopLeft(find.text('Preview')), initial);
+    await show(700);
+    expect(tester.getTopLeft(find.text('Preview')), initial);
+    position = TextOffsetLocator(
+      chapterIndex: 0, offset: 0, textRange: index.range(0, 7),
+    );
+    await show(700, request: 1);
+    expect(tester.getTopLeft(find.text('Caption')).dy, closeTo(0, 1));
+  });
+
+
   testWidgets(
     'scroll anchor skips a paragraph whose text is above its remaining line gap',
     (tester) async {

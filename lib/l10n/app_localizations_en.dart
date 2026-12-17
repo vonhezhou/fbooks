@@ -2005,6 +2005,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerDirectionRtl => 'Right to left';
 
   @override
+  String get previewVerticalLayout => 'Preview vertical text';
+
+  @override
+  String get verticalSelectEnd => 'Tap the end';
+
+  @override
+  String get verticalGoToText => 'Go to text';
+
+  @override
   String get previewFixedLayout => 'Preview layout';
 
   @override

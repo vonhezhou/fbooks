@@ -75,6 +75,38 @@ void main() {
     expect(range.start, 5);
   });
 
+  test('vertical preview reads only the active packaged style', () async {
+    const css = 'html{-epub-writing-mode:vertical-rl}';
+    for (final missing in [false, true]) {
+      final file = await File('${directory.path}/vertical-$missing.epub')
+          .writeAsBytes(
+            epubLayoutFixture(
+              head:
+                  '<link rel="license" href="https://example.org/license"/>'
+                  '<link rel="alternate stylesheet" href="other.css" title="H"/>'
+                  '<link rel="stylesheet" href="main.css" title="V" class="v"/>',
+              body: '<p><ruby>山<rt>やま</rt></ruby></p>',
+              styles: {
+                if (!missing) 'main.css': css,
+                'other.css': 'body{writing-mode:horizontal-tb}',
+              },
+            ),
+          );
+      final session = await open('vertical', PublicationFormat.epub, file.path);
+      addTearDown(session.close);
+      final markup = await (session as FlowFixedLayoutSource)
+          .loadFixedLayoutHtml(0, vertical: true);
+      if (missing) {
+        expect(markup, isNull);
+      } else {
+        expect(markup, contains('<style>$css</style>'));
+        expect(markup, contains('<ruby>山<rt>やま</rt></ruby>'));
+        expect(markup, isNot(contains('<link')));
+      }
+      expect(FlowTextIndex(await session.loadChapter(0)).text, '山やま');
+    }
+  });
+
   test(
     'fixed image preview only resolves one unconditional packaged sheet',
     () async {
@@ -104,6 +136,65 @@ void main() {
           reason: name,
         );
       }
+    },
+  );
+
+  test(
+    'only bounded image layers can load a large shared stylesheet',
+    () async {
+      const pair = '<div><img src="a.png"/></div><div><img src="b.png"/></div>';
+      for (final (name, body, length, allowed) in [
+        ('layers', pair, 393481, true),
+        ('over', pair, fixedLayerCssLimit + 1, false),
+        ('many', pair * 9, 393481, false),
+        ('direct', '<img src="a.png"/><img src="b.png"/>', 393481, false),
+      ]) {
+        final file = await File('${directory.path}/$name.epub').writeAsBytes(
+          epubLayoutFixture(
+            globalLayout: 'pre-paginated',
+            head: '<link rel="stylesheet" href="style.css"/>',
+            body: body,
+            styles: {'style.css': ' ' * length},
+          ),
+        );
+        final session = await open(name, PublicationFormat.epub, file.path);
+        addTearDown(session.close);
+        final source = session as FlowFixedLayoutSource;
+        expect(
+          await source.loadFixedLayoutHtml(0),
+          allowed ? isNotNull : isNull,
+          reason: name,
+        );
+        expect(await source.loadFixedLayoutHtml(0, vertical: true), isNull);
+      }
+    },
+  );
+
+  test(
+    'grouped fixed text loads packaged CSS without changing link offsets',
+    () async {
+      const css = '.prose{position:absolute;top:90px;left:10px}';
+      final file = await File('${directory.path}/grouped.epub').writeAsBytes(
+        epubLayoutFixture(
+          globalLayout: 'pre-paginated',
+          head: '<link rel="stylesheet" href="page.css"/>',
+          styles: {'page.css': css},
+          body:
+              '<div><div class="prose"><p>First</p><p>Second</p></div>'
+              '<p id="folio">4</p></div>',
+        ),
+      );
+      final session = await open('grouped', PublicationFormat.epub, file.path);
+      addTearDown(session.close);
+      final markup = await (session as FlowFixedLayoutSource)
+          .loadFixedLayoutHtml(0);
+      expect(markup, contains('<style>$css</style>'));
+      final index = FlowTextIndex(await session.loadChapter(0));
+      final link = await (session as FlowLinkReadingSession).loadLinkContent(
+        const FlowLinkTarget(chapterIndex: 0, anchor: 'folio'),
+      );
+      expect(index.text, 'FirstSecond4');
+      expect(link!.locator.textRange!.start, 11);
     },
   );
 

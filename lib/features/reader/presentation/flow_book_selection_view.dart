@@ -23,7 +23,7 @@ class FlowBookSelectionView extends StatefulWidget {
     this.captureChapterPage,
     required this.onPaginationChanged,
   });
-  final ValueChanged<FixedPageLayout>? onPreviewLayout;
+  final ValueChanged<EpubLayoutPreview>? onPreviewLayout;
   final FlowReadingSession session;
   final TextOffsetLocator initialPosition;
   final int positionRequest;

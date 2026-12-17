@@ -158,9 +158,9 @@ class ConvertingFlowReadingSessionFactory
       checkCancelled();
       // 转换产物不保存 XHTML。仅同一固定输入的版式章节可按需取原文。
       final hasLayout = old is FlowFixedLayoutSource &&
-          (old as FlowFixedLayoutSource).sourceDigest == artifact.key.sourceDigest &&
+          old.sourceDigest == artifact.key.sourceDigest &&
           converted.document.chapters.any(
-            (chapter) => chapter.layoutFeatures.contains(FlowLayoutFeature.fixedLayout),
+            (chapter) => chapter.layoutFeatures.length == 1,
           );
       if (proof.retainLegacy || hasLayout) {
         transferred = true;
@@ -552,7 +552,7 @@ TextOffsetLocator _chapterStart(FlowChapter chapter) => TextOffsetLocator(
 
 class _SelectedFlowSession
     implements
-        FlowReadingSession,
+        FlowFixedSpreadSource,
         FlowSearchReadingSession,
         FlowLinkReadingSession,
         FlowAnchorReadingSession,
@@ -598,22 +598,35 @@ class _SelectedFlowSession
   }
 
   @override
+  Future<FixedSpreadPartner?> fixedSpreadPartner(int index) async {
+    _checkOpen();
+    if (!previewLayout) return null;
+    final partner = await (original as FlowFixedLayoutSource)
+        .fixedSpreadPartner(index);
+    _checkOpen();
+    return partner;
+  }
+
+  @override
   FlowDocument get document => reader.document;
   @override
   Future<FlowChapter> loadChapter(int index) async {
     _checkOpen();
     final chapter = await reader.loadChapter(index);
     _checkOpen();
-    if (!previewLayout ||
-        !chapter.layoutFeatures.contains(FlowLayoutFeature.fixedLayout)) {
+    if (!previewLayout || chapter.layoutFeatures.length != 1) {
       return chapter;
     }
     String? html;
     try {
-      html = await (original as FlowFixedLayoutSource).loadFixedLayoutHtml(index);
+      html = await (original as FlowFixedLayoutSource)
+          .loadFixedLayoutHtml(
+            index,
+            vertical: chapter.layoutFeatures.single == FlowLayoutFeature.verticalWriting,
+          );
     } on Exception {
       // 可选预览读取失败不影响已验证的可重排正文。
-      _logger.fine('Fixed page markup unavailable.');
+      _logger.fine('Layout preview markup unavailable.');
     }
     _checkOpen();
     if (html == null) return chapter;

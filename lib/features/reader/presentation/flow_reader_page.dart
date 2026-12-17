@@ -1402,7 +1402,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   void _goToSearchHit(BookSearchHit hit) => _goToTextLocator(hit.locator);
 
-  Future<void> _previewLayout(FixedPageLayout layout) async {
+  Future<void> _previewLayout(EpubLayoutPreview layout) async {
     final session = widget.session;
     final chapter = layout.chapter;
     final request = _positionRequest;
@@ -1411,7 +1411,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         ModalRoute.isCurrentOf(context) == false) {
       return;
     }
-    final target = await showFixedPagePreview(context, layout);
+    final target = await layout.show(context, session);
     if (!mounted ||
         target == null ||
         _versionSuspended ||
@@ -1742,7 +1742,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
   final Future<FlowChapter> Function() loadChapter;
   final FlowChapter? initialChapter;
   final bool previewOnly;
-  final ValueChanged<FixedPageLayout>? onPreviewLayout;
+  final ValueChanged<EpubLayoutPreview>? onPreviewLayout;
   final FlowPageSnapshotController? snapshotController;
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
   final TextOffsetLocator initialPosition;
@@ -1930,7 +1930,7 @@ class FlowChapterRenderer extends StatefulWidget {
   final Future<void> Function()? onSelectAll;
   final FlowChapter chapter;
   final bool previewOnly;
-  final ValueChanged<FixedPageLayout>? onPreviewLayout;
+  final ValueChanged<EpubLayoutPreview>? onPreviewLayout;
   final FlowPageSnapshotController? snapshotController;
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
   final TextOffsetLocator initialPosition;
@@ -1959,8 +1959,17 @@ class FlowChapterRenderer extends StatefulWidget {
 class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   final _linkRecognizers = <(int, String?, bool, bool), TapGestureRecognizer>{};
   FlowChapter? _indexedChapter;
-  FixedPageLayout? _fixedLayout;
+  EpubLayoutPreview? _layoutPreview;
   bool _previewEnabled = false;
+  Future<EpubLayoutPreview?>? _pendingLayout;
+
+  Future<void> _finishLayout(Future<EpubLayoutPreview?> request) async {
+    final layout = await request;
+    if (!mounted || !identical(request, _pendingLayout)) return;
+    _pendingLayout = null;
+    if (layout != null) setState(() => _layoutPreview = layout);
+  }
+
   FlowTextIndex? _textIndex;
   Object? _bodyRevision;
   final _bodies = <bool, Widget>{};
@@ -2010,9 +2019,17 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
             (widget.windowTextIndex != null &&
                 !identical(_textIndex, widget.windowTextIndex))) {
           _previewEnabled = widget.onPreviewLayout != null;
-          _fixedLayout = !_previewEnabled
-              ? null
-              : FixedPageLayout.parse(widget.chapter);
+          final layout = _previewEnabled
+              ? EpubLayoutPreview.prepare(widget.chapter)
+              : null;
+          _pendingLayout = null;
+          if (layout is Future<EpubLayoutPreview?>) {
+            _layoutPreview = null;
+            _pendingLayout = layout;
+            unawaited(_finishLayout(layout));
+          } else {
+            _layoutPreview = layout;
+          }
           _indexedChapter = widget.chapter;
           _textIndex = widget.windowTextIndex ?? FlowTextIndex(widget.chapter);
         }
@@ -2067,7 +2084,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           leadingNonContentParagraphs:
               (widget.showChapterTitle ? 1 : 0) +
               (widget.chapter.layoutFeatures.isEmpty ? 0 : 1) +
-              (_fixedLayout == null ? 0 : 1),
+              (_layoutPreview == null ? 0 : 1),
           doublePage: widget.preferences.usesDoublePage,
           rightToLeft: widget.preferences.rightToLeft,
           pagePadding: EdgeInsets.fromLTRB(
@@ -2119,7 +2136,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   }) {
     final revision = (
       widget.chapter,
-      _fixedLayout,
+      _layoutPreview,
       widget.contentParts,
       constraints,
       horizontalPadding,
@@ -2160,9 +2177,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           if (widget.chapter.layoutFeatures.isNotEmpty)
             FlowLayoutNotice(
               features: widget.chapter.layoutFeatures,
-              onPreview: _fixedLayout == null
+              onPreview: _layoutPreview == null
                   ? null
-                  : () => widget.onPreviewLayout?.call(_fixedLayout!),
+                  : () => widget.onPreviewLayout?.call(_layoutPreview!),
             ),
           for (final chapter in widget.contentParts ?? [widget.chapter])
             ..._chapterContentWidgets(

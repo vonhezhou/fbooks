@@ -19,6 +19,7 @@ import 'package:fbooks/domain/speech/speech_playback.dart';
 import '../../../application/speech/speech_controller_test.dart'
     as speech_support;
 
+import 'package:fbooks/features/reader/presentation/epub_fixed_page.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
@@ -121,14 +122,18 @@ void main() {
             publicationId: _publicationId,
             chapters: [
               chapter,
-              if (multiple) const FlowChapter(index: 1, title: 'Next', text: 'Next'),
+              if (multiple)
+                const FlowChapter(index: 1, title: 'Next', text: 'Next'),
             ],
           ),
-          preferences: const TextReadingPreferences(mode: TextReadingMode.scroll),
+          preferences: const TextReadingPreferences(
+            mode: TextReadingMode.scroll,
+          ),
         ),
       );
       await tester.pumpAndSettle();
-      FlowContentViewport viewport() => tester.widget(find.byType(FlowContentViewport));
+      FlowContentViewport viewport() =>
+          tester.widget(find.byType(FlowContentViewport));
       final request = viewport().positionRequest;
       expect(viewport().leadingNonContentParagraphs, 3);
       await tester.tap(find.text('Preview layout'));
@@ -143,6 +148,333 @@ void main() {
       expect(viewport().positionRequest, greaterThan(request));
       expect(viewport().position.textRange!.start, 5);
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('vertical preview closes in place and keeps ruby offsets', (
+    tester,
+  ) async {
+    await _setWindowSize(tester, const Size(390, 844));
+    const chapter = FlowChapter(
+      index: 0,
+      sourceKey: 'poem.xhtml',
+      title: 'Poem',
+      text: '山路やまみちを登る。',
+      layoutFeatures: {FlowLayoutFeature.verticalWriting},
+      fixedLayoutHtml:
+          '<style>body{writing-mode:vertical-rl}</style>'
+          '<p><ruby>山路<rt>やまみち</rt></ruby>を登る。</p>',
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        FlowDocument(publicationId: _publicationId, chapters: [chapter]),
+        preferences: const TextReadingPreferences(mode: TextReadingMode.scroll),
+      ),
+    );
+    await tester.pumpAndSettle();
+    FlowContentViewport viewport() =>
+        tester.widget(find.byType(FlowContentViewport));
+    final request = viewport().positionRequest;
+    final button = find.text('Preview vertical text');
+    expect(viewport().leadingNonContentParagraphs, 3);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Horizontal pages'));
+    await tester.pumpAndSettle();
+    expect(find.text('Page 1 of 1'), findsOneWidget);
+    await tester.longPress(find.text('山'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('る'));
+    await tester.pumpAndSettle();
+    expect(find.text('Go to text'), findsOneWidget);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(viewport().positionRequest, request);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Horizontal pages'), findsOneWidget);
+    await tester.tap(find.byTooltip('Horizontal pages'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('み'));
+    await tester.pumpAndSettle();
+    expect(viewport().positionRequest, greaterThan(request));
+    final range = viewport().position.textRange!;
+    expect((range.start, range.end), (4, 5));
+    expect(viewport().textIndex!.textFor(range), 'み');
+  });
+
+  for (final paged in [false, true]) {
+    testWidgets(
+      'vertical range requires confirmation and keeps original offsets paged=$paged',
+      (tester) async {
+        await _setWindowSize(tester, const Size(390, 844));
+        const chapter = FlowChapter(
+          index: 0,
+          sourceKey: 'poem.xhtml',
+          title: 'Poem',
+          text: '山路やまみちを22年WebKit春夏秋冬天地玄黄宇宙',
+          layoutFeatures: {FlowLayoutFeature.verticalWriting},
+          fixedLayoutHtml:
+              '<style>body{writing-mode:vertical-rl}</style>'
+              '<p><ruby>山路<rt>やまみち</rt></ruby>を</p>'
+              '<p><span style="text-combine-upright:all">22</span>年</p>'
+              '<p>WebKit</p><p>春</p><p>夏</p><p>秋</p><p>冬</p><p>天</p>'
+              '<p>地</p><p>玄</p><p>黄</p><p>宇</p><p>宙</p>',
+        );
+        await tester.pumpWidget(
+          _readerApp(
+            FlowDocument(publicationId: _publicationId, chapters: [chapter]),
+            preferences: const TextReadingPreferences(
+              mode: TextReadingMode.scroll,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        FlowContentViewport viewport() =>
+            tester.widget(find.byType(FlowContentViewport));
+        final request = viewport().positionRequest;
+        await tester.tap(find.text('Preview vertical text'));
+        await tester.pumpAndSettle();
+        if (paged) {
+          await tester.tap(find.byTooltip('Horizontal pages'));
+          await tester.pumpAndSettle();
+        }
+        final confirm = find.text('Go to text');
+        // iOS 会在隐式滚动标记切换时替换原生容器，取消后可能无法再按文字命中。
+        bool hasScrollContainer() {
+          SemanticsNode? node = tester.getSemantics(find.text('山'));
+          while (node != null) {
+            if (node.getSemanticsData().flagsCollection.hasImplicitScrolling) {
+              return true;
+            }
+            node = node.parent;
+          }
+          return false;
+        }
+
+        if (!paged) expect(hasScrollContainer(), isTrue);
+        await tester.longPress(find.text('22'));
+        await tester.pumpAndSettle();
+        if (!paged) expect(hasScrollContainer(), isTrue);
+        expect(find.text('Tap the end'), findsOneWidget);
+        expect(confirm, findsNothing);
+        final start = tester.getCenter(find.text('22'));
+        await tester.dragFrom(const Offset(75, 420), const Offset(260, 0));
+        await tester.pumpAndSettle();
+        expect(tester.getCenter(find.text('22')), start);
+        if (paged) {
+          await tester.tap(find.byTooltip('Next page'));
+          await tester.pumpAndSettle();
+          expect(find.text('Page 2 of 2'), findsOneWidget);
+          expect(find.text('Tap the end'), findsOneWidget);
+          await tester.tap(find.byTooltip('Previous page'));
+          await tester.pumpAndSettle();
+          expect(find.text('Page 1 of 2'), findsOneWidget);
+        }
+        await tester.tapAt(const Offset(70, 420));
+        await tester.pumpAndSettle();
+        expect(confirm, findsNothing);
+        await tester.tap(find.text('山'));
+        await tester.pumpAndSettle();
+        expect(confirm, findsOneWidget);
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+        if (!paged) expect(hasScrollContainer(), isTrue);
+        expect(confirm, findsNothing);
+        expect(
+          find.byTooltip(paged ? 'Continuous scroll' : 'Horizontal pages'),
+          findsOneWidget,
+        );
+        await tester.longPress(find.text('山'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('年'));
+        await tester.pumpAndSettle();
+        expect(confirm, findsOneWidget);
+        if (!paged) {
+          // 辅助功能将屏幕外的列移入视口时，原选区不能再确认。
+          void reveal(String text) {
+            tester
+                .renderObject(find.text(text, skipOffstage: false))
+                .showOnScreen();
+          }
+
+          expect(find.text('宙').hitTestable(), findsNothing);
+          reveal('宙');
+          await tester.pumpAndSettle();
+          expect(find.text('宙').hitTestable(), findsOneWidget);
+          expect(confirm, findsNothing);
+          reveal('山');
+          await tester.pumpAndSettle();
+        }
+        const rotated = Size(844, 390);
+        tester.view.physicalSize = rotated;
+        await tester.binding.setSurfaceSize(rotated);
+        await tester.pumpAndSettle();
+        expect(confirm, findsNothing);
+        expect(find.text('Cancel'), findsNothing);
+        if (paged) {
+          await tester.longPress(find.text('山'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('22'));
+        } else {
+          final word = find.text('WebKit', findRichText: true);
+          final paragraph = tester.renderObject<RenderParagraph>(word);
+          final rect = paragraph
+              .getBoxesForSelection(
+                const TextSelection(baseOffset: 3, extentOffset: 4),
+              )
+              .single
+              .toRect();
+          await tester.longPressAt(paragraph.localToGlobal(rect.center));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('み'));
+        }
+        await tester.pumpAndSettle();
+        expect(confirm, findsOneWidget);
+        await tester.tap(confirm);
+        await tester.pumpAndSettle();
+        expect(viewport().positionRequest, greaterThan(request));
+        final range = viewport().position.textRange!;
+        expect((range.start, range.end), paged ? (0, 9) : (4, 14));
+        expect(
+          viewport().textIndex!.textFor(range),
+          paged ? '山路やまみちを22' : 'みちを22年WebK',
+        );
+      },
+    );
+  }
+
+  testWidgets(
+    'large vertical selection actions remain usable on a narrow phone',
+    (tester) async {
+      await _setWindowSize(tester, const Size(320, 740));
+      const chapter = FlowChapter(
+        index: 0,
+        title: 'Poem',
+        text: '天地玄黄宇宙',
+        layoutFeatures: {FlowLayoutFeature.verticalWriting},
+        fixedLayoutHtml:
+            '<style>body{writing-mode:vertical-rl}</style>'
+            '<p>天</p><p>地</p><p>玄</p><p>黄</p><p>宇</p><p>宙</p>',
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(3)),
+            child: child!,
+          ),
+          home: const Scaffold(body: Text('Launch')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final result = VerticalTextPreview.parse(chapter)!.show(
+        tester.element(find.text('Launch')),
+        const _FlowReadingSession(
+          FlowDocument(publicationId: 'book', chapters: [chapter]),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Horizontal pages'));
+      await tester.pumpAndSettle();
+      await tester.longPress(find.text('天'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Next page'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('宇'));
+      await tester.pumpAndSettle();
+      final cancel = find.widgetWithText(TextButton, 'Cancel');
+      final confirm = find.widgetWithText(TextButton, 'Go to text');
+      expect(
+        tester.getRect(cancel).left,
+        greaterThanOrEqualTo(tester.getRect(find.byType(CloseButton)).right),
+      );
+      expect(tester.getRect(confirm).right, lessThanOrEqualTo(320));
+      await tester.tap(cancel);
+      await tester.pumpAndSettle();
+      expect(confirm, findsNothing);
+      await tester.longPress(find.text('宇'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('宙'));
+      await tester.pumpAndSettle();
+      await tester.tap(confirm);
+      await tester.pumpAndSettle();
+      final range = (await result)!.textRange!;
+      expect((range.start, range.end), (4, 6));
+    },
+  );
+
+  for (final reverse in [false, true]) {
+    testWidgets('vertical range spans only adjacent pages reverse=$reverse', (
+      tester,
+    ) async {
+      await _setWindowSize(tester, const Size(390, 844));
+      const text = '天地玄黄宇宙洪荒日月盈昃辰宿列张寒来暑往';
+      final chapter = FlowChapter(
+        index: 0,
+        sourceKey: 'pages.xhtml',
+        title: 'Pages',
+        text: text,
+        layoutFeatures: {FlowLayoutFeature.verticalWriting},
+        fixedLayoutHtml:
+            '<style>body{writing-mode:vertical-rl}</style>'
+            '${text.split('').map((c) => '<p>$c</p>').join()}',
+      );
+      await tester.pumpWidget(
+        _readerApp(
+          FlowDocument(publicationId: _publicationId, chapters: [chapter]),
+          preferences: const TextReadingPreferences(
+            mode: TextReadingMode.scroll,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      FlowContentViewport viewport() =>
+          tester.widget(find.byType(FlowContentViewport, skipOffstage: false));
+      final request = viewport().positionRequest;
+      Future<void> tap(Finder target) async {
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      final next = find.byTooltip('Next page');
+      final back = find.byTooltip('Previous page');
+      final confirm = find.text('Go to text');
+      await tap(find.text('Preview vertical text'));
+      await tap(find.byTooltip('Horizontal pages'));
+      expect(find.text('Page 1 of 3'), findsOneWidget);
+      if (reverse) {
+        await tap(next);
+        await tap(next);
+      }
+      final start = find.text(reverse ? '寒' : '荒');
+      await tester.longPress(start);
+      await tester.pumpAndSettle();
+      await tap(reverse ? back : next);
+      await tap(find.text('月'));
+      expect(confirm, findsOneWidget);
+      await tap(reverse ? back : next);
+      expect(find.text('Page 2 of 3'), findsOneWidget);
+      expect(confirm, findsOneWidget);
+      await tap(reverse ? next : back);
+      expect(confirm, findsNothing);
+      expect(find.text('Tap the end'), findsOneWidget);
+      await tap(reverse ? back : next);
+      await tap(find.text('Cancel'));
+      expect(find.text('Page 2 of 3'), findsOneWidget);
+      expect(viewport().positionRequest, request);
+      await tester.longPress(find.text('月'));
+      await tester.pumpAndSettle();
+      await tap(reverse ? next : back);
+      await tap(start);
+      await tap(confirm);
+      expect(viewport().positionRequest, greaterThan(request));
+      final range = viewport().position.textRange!;
+      expect(
+        viewport().textIndex!.textFor(range),
+        reverse ? '月盈昃辰宿列张寒' : '荒日月',
+      );
     });
   }
 

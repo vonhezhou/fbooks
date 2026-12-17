@@ -3626,6 +3626,24 @@ abstract class AppLocalizations {
   /// **'Right to left'**
   String get readerDirectionRtl;
 
+  /// No description provided for @previewVerticalLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview vertical text'**
+  String get previewVerticalLayout;
+
+  /// No description provided for @verticalSelectEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the end'**
+  String get verticalSelectEnd;
+
+  /// No description provided for @verticalGoToText.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to text'**
+  String get verticalGoToText;
+
   /// No description provided for @previewFixedLayout.
   ///
   /// In en, this message translates to:
