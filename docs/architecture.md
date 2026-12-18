@@ -910,12 +910,6 @@ SMB3 加密和 SMB 2.1 签名显式区分，连接失败不降级。
 - [分层验收记录](validation/webdav-20261214.json)区分本机 Apache HTTPS 契约与
   模拟网络条件下的平台交互。未对具体 NAS 品牌作兼容承诺。
 
-<a id="独立-webdav-目录的-epub-进度同步"></a>
-
-<a id="独立-webdav-目录的阅读进度同步"></a>
-
-<a id="独立-webdav-目录的阅读进度与书签同步"></a>
-
 ## 独立 WebDAV 目录的阅读进度、书签与高亮同步
 
 [同步页面](../lib/features/webdav/presentation/epub_sync_page.dart)只在本地 EPUB、TXT、PDF 和 CBZ

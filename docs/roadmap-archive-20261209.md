@@ -2,9 +2,11 @@
 
 > 本文仅保留整理前的完整记录。正文中的“待验”“未完成”和旧优先级均为当时状态，不作为当前待办。
 > 当前入口：[roadmap.md](roadmap.md)；实际完成范围以当前入口及验收记录为准。
-> 以下原文 SHA-256：`7a06fd79fd2860d64d0dcbca395bc96fafa278e3a287d7636d6f49f1528a6b35`。
+> 整理前原文（Git `ff17adf5` 中同名文件的归档正文）SHA-256：`7a06fd79fd2860d64d0dcbca395bc96fafa278e3a287d7636d6f49f1528a6b35`。
+>
+> 本版仅整理锚点与链接。分隔线后正文的 SHA-256 为 `6e0c19117c916e317b22b78706ee8fbac271fb4349f5f852100c516bba46e04f`。
 
-<!-- archive-original-begins -->
+---
 
 # Fbooks roadmap
 
@@ -2258,7 +2260,7 @@ focused commit and pass `flutter analyze` plus `flutter test`.
 ## 书籍版本管理与批注安全迁移
 
 2026-12-03 用户确认纳入后续规划，全部保持待实施；对应
-[阅读器任务清单](../tasks/reader-feature-backlog.md#书籍版本管理与批注安全迁移)。
+[阅读器任务清单](../tasks/reader-feature-backlog-archive-20261209.md#书籍版本管理与批注安全迁移)。
 本项独立于 Kavita 接入，不改变其他任务的既定优先级，也不启动代码或 schema 修改。
 
 目标是用户更新书籍后，大部分未受修改影响的标注仍可继续使用，且不静默挂到错误
@@ -2907,7 +2909,7 @@ Fbooks记录（5应用+1 UI测试Runner）元数据精确，旧VoiceOver包保�
 ### Kavita 服务器接入
 
 2026-12-03 用户确认纳入后续规划，全部保持待实施；对应
-[阅读器任务清单](../tasks/reader-feature-backlog.md#kavita-服务器接入)。
+[阅读器任务清单](../tasks/reader-feature-backlog-archive-20261209.md#kavita-服务器接入)。
 **采用插件形式还是代码内置，留到实现时讨论决定**；当前不据此引入插件运行时、
 新增依赖或确定适配器归属，也不改变其他事项的既定优先级。
 

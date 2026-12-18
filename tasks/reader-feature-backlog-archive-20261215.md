@@ -2,9 +2,11 @@
 
 > 本文保留整理前的完整记录，旧优先级和执行状态仅供追溯。
 > 当前入口：[reader-feature-backlog.md](reader-feature-backlog.md)。
-> 以下原文 SHA-256：`d112665c2729612a70edc6ef5a35146958c786863d2c83a27d0a0a54e456aba5`。
+> 整理前原文（Git `ff17adf5` 中同名文件的归档正文）SHA-256：`d112665c2729612a70edc6ef5a35146958c786863d2c83a27d0a0a54e456aba5`。
+>
+> 本版仅整理锚点与链接。分隔线后正文的 SHA-256 为 `7ec9a14c7c7e4577e5c469529619c8d19c0f0f025cdcea743586ccb05effb5ff`。
 
-<!-- archive-original-begins -->
+---
 
 # 阅读器剩余任务
 
@@ -14,8 +16,6 @@
 
 已完成的 PERF-01／02、ANN-01、ANN-02、ANN-03、ANN-04 和 ANN-05 分别归档于[性能验收](../docs/validation/reader-performance-final-v8-20261210.json)
 、[批注安全验收](../docs/validation/annotation-resolution-20261210.json)、[版本保留验收](../docs/validation/publication-versions-20261210.json)、[差异与批量迁移验收](../docs/validation/annotation-differences-20261210.json)、[CFI 互通验收](../docs/validation/epub-cfi-20261211.json)和[迁移恢复验收](../docs/annotation-migration-recovery.md)，下列仅保留未完成任务。
-
-<a id="kavita-服务器接入"></a>
 
 KAV-01 的[内置 Kavita 发现与连接验收](../docs/validation/kavita-discovery-20261211.json)已完成，
 KAV-02 的[原件下载与离线恢复](../docs/validation/kavita-download-contract-20261211.json)已完成，

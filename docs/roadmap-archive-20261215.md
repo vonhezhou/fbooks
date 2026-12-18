@@ -2,9 +2,11 @@
 
 > 本文保留整理前的完整记录，旧优先级和执行状态仅供追溯。
 > 当前入口：[roadmap.md](roadmap.md)。
-> 以下原文 SHA-256：`be9965e716e67e71879107309e5968f6155bdc84dd7a3db03ef8e088196511f4`。
+> 整理前原文（Git `ff17adf5` 中同名文件的归档正文）SHA-256：`be9965e716e67e71879107309e5968f6155bdc84dd7a3db03ef8e088196511f4`。
+>
+> 本版仅整理锚点与链接。分隔线后正文的 SHA-256 为 `6a8370e9dae6514030692b36c84b3a73cbc0c2e34a3b7574bf0c597ee3ef6654`。
 
-<!-- archive-original-begins -->
+---
 
 # Fbooks roadmap
 
@@ -17,8 +19,8 @@
 | --- | --- | --- | --- |
 | 已完成 P1 | 收敛真实开书、持续阅读与重开体验 | 本轮约定范围完成，保留全部历史失败及边界 | [性能归档](validation/reader-performance-final-v8-20261210.json) |
 | 已完成 P2 | 内容更新后批注可靠可用，原始证据可恢复 | 先安全状态与版本保护，再迁移和位置互通 | [迁移恢复验收](annotation-migration-recovery.md) |
-| P3 | 扩大可用服务、书源与输入范围 | 先可读闭环，再扩展协议及同步；保留选型条件 | [来源与格式任务](../tasks/reader-feature-backlog.md#p3服务书源及格式扩展) |
-| P4 | 补环境相关能力及长期扩展 | 环境、样本或方案明确后再启动，竖排仍排最后 | [延期任务](../tasks/reader-feature-backlog.md#p4待环境与长期延期) |
+| P3 | 扩大可用服务、书源与输入范围 | 先可读闭环，再扩展协议及同步；保留选型条件 | [来源与格式任务](../tasks/reader-feature-backlog-archive-20261215.md#p3服务书源及格式扩展) |
+| P4 | 补环境相关能力及长期扩展 | 环境、样本或方案明确后再启动，竖排仍排最后 | [延期任务](../tasks/reader-feature-backlog-archive-20261215.md#p4待环境与长期延期) |
 
 优先级用于下一轮选题；原有“仅规划”“先讨论”“待环境”和延期条件继续有效。
 
@@ -71,17 +73,17 @@ schema 18 显式迁移、备份隔离及完整 5964 项测试通过；[手机／
 CBT 可复用现有 Dart 库。CBR 已在 macOS 和双端模拟器完成本机读取探针，
 旧 RAR 存储成员损坏漏检，原生内存仍需独立限额，用户确认 CBR／CBT／CB7 均暂缓。
 Mansou 后续管理、外部插件
-和 Audiobookshelf 后续扩展按各自条件选题。已接入[手动播放进度同步](validation/audiobookshelf-progress-20261214.json)，并支持[配套电子书按需导入](validation/audiobookshelf-ebook-20261214.json)和双向跳转。两种进度独立，服务端播放会话按用户决定暂缓，见[服务与格式任务](../tasks/reader-feature-backlog.md#p3服务书源及格式扩展)。
+和 Audiobookshelf 后续扩展按各自条件选题。已接入[手动播放进度同步](validation/audiobookshelf-progress-20261214.json)，并支持[配套电子书按需导入](validation/audiobookshelf-ebook-20261214.json)和双向跳转。两种进度独立，服务端播放会话按用户决定暂缓，见[服务与格式任务](../tasks/reader-feature-backlog-archive-20261215.md#p3服务书源及格式扩展)。
 
 ### 远程文件来源
 
 P3 已接入 [SMB 只读共享](smb-client-evaluation.md)和 [HTTPS WebDAV](architecture.md#webdav)。
 两者支持目录浏览、按需下载和本地离线阅读，沿用托管导入和缺失修复。
 删除或修复本地书籍不会修改远端文件。验收范围见
-[远程文件任务](../tasks/reader-feature-backlog.md#远程文件来源)。
+[远程文件任务](../tasks/reader-feature-backlog-archive-20261215.md#远程文件来源)。
 
 SFTP 保留 P4 条件性评估，FTP／FTPS 暂缓；远程直接阅读及同步另行评审，
-启动条件见[远程协议延期项](../tasks/reader-feature-backlog.md#远程协议与直接阅读)。
+启动条件见[远程协议延期项](../tasks/reader-feature-backlog-archive-20261215.md#远程协议与直接阅读)。
 
 ## 最近完成的里程碑
 

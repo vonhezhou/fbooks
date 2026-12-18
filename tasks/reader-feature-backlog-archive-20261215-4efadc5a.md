@@ -1,9 +1,11 @@
 # 2026-12-15 阅读与收听功能完成后的计划快照
 
 > 来源为提交 `4efadc5a`。当前计划见 [reader-feature-backlog.md](reader-feature-backlog.md)。
-> 以下原文 SHA-256 为 `2cabbf3e5cbbb2465552e3195ec071e4acb0a0fd0ab0a1f1c0dc64578655bb34`。
+> 整理前原文（Git `ff17adf5` 中同名文件的归档正文）SHA-256 为 `2cabbf3e5cbbb2465552e3195ec071e4acb0a0fd0ab0a1f1c0dc64578655bb34`。
+>
+> 本版仅整理锚点与链接。分隔线后正文的 SHA-256 为 `99a5cf1f952db9eebe7dd0f1f40daed909100de4116b72e692eb55a557c0bcd8`。
 
-<!-- archive-original-begins -->
+---
 
 # 阅读器剩余任务
 
@@ -31,8 +33,6 @@
   和 [iOS 锁屏交接与长测](../docs/validation/ios-playback-handoff-20261215.json)。
 - [ ] **ENV-04：Windows／Linux 原生运行**。有机器或 VM 后验证文件、字体、备份、
   Wi-Fi、阅读和媒体能力；保留无环境状态，不以其他平台结果替代。
-
-<a id="远程协议与直接阅读"></a>
 
 ### SMB 与 WebDAV 直接阅读
 
@@ -67,10 +67,6 @@ EPUB 已用多章图文样本初评，保持完整下载。后续如需按章读
 - 外部服务写入限于隔离环境和自有样本；实现决策不改变当前默认阅读行为。
 - 先做规则及失败恢复的最小充分验证；真实接口做契约冒烟，原生能力按实际平台补验。
 - 完成后的简短结论进入验收记录，待办只保留剩余项；历史快照不用于判断当前状态。
-
-<a id="书籍版本管理与批注安全迁移"></a>
-<a id="kavita-服务器接入"></a>
-<a id="远程文件来源"></a>
 
 ## 历史记录
 
