@@ -11,6 +11,7 @@ class FlowBookSelectionView extends StatefulWidget {
     this.annotations = const [],
     this.onAnnotate,
     this.onPreviewLayout,
+    this.verticalDirection = FlowReadingDirection.automatic,
     this.onSelectionChanged,
     required this.onPositionChanged,
     required this.onChapterSelected,
@@ -23,6 +24,7 @@ class FlowBookSelectionView extends StatefulWidget {
     this.captureChapterPage,
     required this.onPaginationChanged,
   });
+  final FlowReadingDirection verticalDirection;
   final ValueChanged<EpubLayoutPreview>? onPreviewLayout;
   final FlowReadingSession session;
   final TextOffsetLocator initialPosition;
@@ -101,6 +103,13 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
   @override
   void didUpdateWidget(covariant FlowBookSelectionView oldWidget) {
     super.didUpdateWidget(oldWidget);
+    // 横竖排使用不同的视口，重建时从最近的真实原文位置重新投影。
+    if (oldWidget.preferences.epubWritingMode !=
+            widget.preferences.epubWritingMode &&
+        _band != null) {
+      _virtualPosition = _project(_band!, _sourcePosition);
+      _selectionChanged(false);
+    }
     if (oldWidget.snapshotController != widget.snapshotController) {
       oldWidget.snapshotController?.prepare = null;
       oldWidget.snapshotController?.prepareBoundary = null;
@@ -535,6 +544,7 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
               .clamp(0, count - 1);
     widget.onPaginationChanged(
       FlowPagination(
+        verticalRightToLeft: value.verticalRightToLeft,
         isEstimated:
             band.parts.first.index.start != 0 ||
             band.parts.last.index.end != part.index.chapterLength ||
@@ -627,6 +637,7 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
               ? band.contentParts.single
               : band.content,
           contentParts: band.contentParts,
+          verticalDirection: widget.verticalDirection,
           onPreviewLayout: widget.onPreviewLayout,
           windowTextIndex: band.index,
           showChapterTitle: band.parts.first.index.start == 0,

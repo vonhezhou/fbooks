@@ -2100,7 +2100,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerFixedLayoutNotice => '本章声明固定版式。当前按可重排版式显示，图文位置可能改变。';
 
   @override
-  String get readerVerticalLayoutNotice => '本章声明竖排。当前按横排显示，原始列序尚待支持。';
+  String get epubWritingMode => 'EPUB 排版';
+
+  @override
+  String get epubFollowAuthor => '跟随作者';
+
+  @override
+  String get epubHorizontal => '强制横排';
+
+  @override
+  String get epubVertical => '强制竖排';
+
+  @override
+  String get epubVerticalUnavailable => '本章内容暂不支持竖排，已按横排显示。';
+
+  @override
+  String get readerVerticalLayoutNotice => '本章声明竖排，当前按横排显示。';
 
   @override
   String get readerFixedAndVerticalLayoutNotice =>

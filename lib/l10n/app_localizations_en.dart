@@ -2213,8 +2213,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.';
 
   @override
+  String get epubWritingMode => 'EPUB writing mode';
+
+  @override
+  String get epubFollowAuthor => 'Follow author';
+
+  @override
+  String get epubHorizontal => 'Force horizontal';
+
+  @override
+  String get epubVertical => 'Force vertical';
+
+  @override
+  String get epubVerticalUnavailable =>
+      'This chapter cannot be displayed vertically. Showing horizontal text.';
+
+  @override
   String get readerVerticalLayoutNotice =>
-      'This chapter declares vertical writing. It is currently displayed horizontally, with a different column order.';
+      'This chapter declares vertical writing and is displayed horizontally.';
 
   @override
   String get readerFixedAndVerticalLayoutNotice =>

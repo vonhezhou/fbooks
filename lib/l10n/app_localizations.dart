@@ -3986,10 +3986,40 @@ abstract class AppLocalizations {
   /// **'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.'**
   String get readerFixedLayoutNotice;
 
+  /// No description provided for @epubWritingMode.
+  ///
+  /// In en, this message translates to:
+  /// **'EPUB writing mode'**
+  String get epubWritingMode;
+
+  /// No description provided for @epubFollowAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow author'**
+  String get epubFollowAuthor;
+
+  /// No description provided for @epubHorizontal.
+  ///
+  /// In en, this message translates to:
+  /// **'Force horizontal'**
+  String get epubHorizontal;
+
+  /// No description provided for @epubVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Force vertical'**
+  String get epubVertical;
+
+  /// No description provided for @epubVerticalUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter cannot be displayed vertically. Showing horizontal text.'**
+  String get epubVerticalUnavailable;
+
   /// No description provided for @readerVerticalLayoutNotice.
   ///
   /// In en, this message translates to:
-  /// **'This chapter declares vertical writing. It is currently displayed horizontally, with a different column order.'**
+  /// **'This chapter declares vertical writing and is displayed horizontally.'**
   String get readerVerticalLayoutNotice;
 
   /// No description provided for @readerFixedAndVerticalLayoutNotice.

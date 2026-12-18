@@ -199,31 +199,34 @@ class FlowTextSelection extends StatefulWidget {
   State<FlowTextSelection> createState() => _FlowTextSelectionState();
 }
 
-class _FlowTextSelectionState extends State<FlowTextSelection> {
+class FlowDictionary {
   static const _dictionary = MethodChannel('fbooks/dictionary');
   bool _lookingUp = false;
 
-  bool get _supportsLookup =>
-      widget.selectionText != null &&
+  bool get supported =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.macOS);
 
-  Future<void> _lookup(TextRange range) async {
+  Future<void> lookup(
+    BuildContext context,
+    String? selection,
+    bool Function() current, {
+    ValueChanged<String>? onMessage,
+  }) async {
     if (_lookingUp) return;
-    final navigation = widget.selectionNavigationContext;
     final l10n = AppLocalizations.of(context);
-    final term = widget.selectionText?.call(range)?.trim();
+    final term = selection?.trim();
     bool active() =>
-        mounted &&
-        navigation == widget.selectionNavigationContext &&
+        context.mounted &&
+        current() &&
         ModalRoute.of(context)?.isCurrent == true;
 
     void report(String message) {
       if (!active()) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      if (onMessage != null) return onMessage(message);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
 
     if (term == null) return report(l10n.selectionPositionUnavailable);
@@ -234,7 +237,7 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
     try {
       // iOS 直接展示系统面板，macOS 返回本地词典的纯文本释义。
       final response = await _dictionary.invokeMethod<Object>('lookup', term);
-      if (!mounted || !active()) return;
+      if (!context.mounted || !active()) return;
       if (response == true) return;
       if (response is! String || response.trim().isEmpty) {
         return report(l10n.dictionaryNoResult);
@@ -260,6 +263,19 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
     } finally {
       _lookingUp = false;
     }
+  }
+}
+
+class _FlowTextSelectionState extends State<FlowTextSelection> {
+  final _dictionary = FlowDictionary();
+
+  Future<void> _lookup(TextRange range) {
+    final navigation = widget.selectionNavigationContext;
+    return _dictionary.lookup(
+      context,
+      widget.selectionText?.call(range),
+      () => navigation == widget.selectionNavigationContext,
+    );
   }
 
   late final _selection = _FlowSelectionDelegate(
@@ -1076,7 +1092,7 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
                 label: l10n.addNote,
                 onPressed: () => annotate(true),
               ),
-            if (_supportsLookup)
+            if (widget.selectionText != null && _dictionary.supported)
               ContextMenuButtonItem(
                 label: l10n.lookupSelection,
                 onPressed: () => useSelection(_lookup),

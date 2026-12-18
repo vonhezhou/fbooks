@@ -151,6 +151,343 @@ void main() {
     });
   }
 
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1000),
+    const Size(1280, 800),
+  ]) {
+    testWidgets(
+      'vertical reading saves source ranges and turns pages at $size',
+      (tester) async {
+        await _setWindowSize(tester, size);
+        const text = '山路やまみちを登る。';
+        final chapter = FlowChapter(
+          index: 0,
+          sourceKey: 'epub:poem.xhtml#',
+          title: 'Poem',
+          text: text + '春' * 80,
+          layoutFeatures: const {FlowLayoutFeature.verticalWriting},
+          fixedLayoutHtml:
+              '<style>body{writing-mode:vertical-rl}</style>'
+              '<p><ruby>山路<rt>やまみち</rt></ruby>を登る。</p>${'<p>春</p>' * 80}',
+        );
+        final document = FlowDocument(
+          publicationId: _publicationId,
+          chapters: [
+            chapter,
+            const FlowChapter(index: 1, title: 'Next', text: 'Next'),
+          ],
+        );
+        final notes = MemoryReadingAnnotations();
+        final progress = _ReadingProgressRepository();
+        await tester.pumpWidget(
+          _readerApp(
+            document,
+            annotationRepository: notes,
+            progressRepository: progress,
+            sessionFactory: _FixedSessionFactory(_EvidenceSession(document)),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('epub-vertical-reader')), findsOneWidget);
+        expect(
+          tester
+              .widget<ReaderAssistance>(find.byType(ReaderAssistance))
+              .rightToLeft,
+          isTrue,
+        );
+        await tester.longPress(find.text('山'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('る'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Highlight'));
+        await tester.pumpAndSettle();
+        expect(notes.items.single.quote, '山路やまみちを登る');
+        final range =
+            (notes.items.single.locator as TextOffsetLocator).textRange!;
+        expect(
+          FlowTextIndex(chapter).validate(range),
+          TextRangeStatus.resolved,
+        );
+        await tester.tapAt(Offset(40, size.height / 2));
+        await tester.pump(kDoubleTapTimeout);
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 450));
+        final saved = (progress.saved!.locator as TextOffsetLocator).textRange!;
+        expect(saved.start, greaterThan(0));
+        expect(
+          FlowTextIndex(chapter).validate(saved),
+          TextRangeStatus.resolved,
+        );
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+      },
+    );
+  }
+
+  testWidgets(
+    'vertical reading scrolls, restores a chapter and keeps its anchor on horizontal switch',
+    (tester) async {
+      await _setWindowSize(tester, const Size(390, 844));
+      const line = '山川草木春夏秋冬';
+      final chapter = FlowChapter(
+        index: 0,
+        sourceKey: 'epub:scroll.xhtml#',
+        title: 'Scroll',
+        text: List.filled(90, line).join('\n'),
+        layoutFeatures: const {FlowLayoutFeature.verticalWriting},
+        fixedLayoutHtml:
+            '<style>body{writing-mode:vertical-lr}</style>${'<p>$line</p>' * 90}',
+      );
+      final document = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [
+          chapter,
+          const FlowChapter(index: 1, title: 'Next', text: 'Next'),
+        ],
+      );
+      final index = FlowTextIndex(chapter);
+      final progress = _ReadingProgressRepository(
+        pending: Future.value(
+          ReadingProgress(
+            publicationId: _publicationId,
+            locator: TextOffsetLocator(
+              chapterIndex: 0,
+              offset: 0,
+              textRange: index.range(160, 160),
+            ),
+            updatedAt: DateTime.now(),
+          ),
+        ),
+      );
+      await tester.pumpWidget(
+        _readerApp(
+          document,
+          progressRepository: progress,
+          preferences: const TextReadingPreferences(
+            mode: TextReadingMode.scroll,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ReaderAssistance>(find.byType(ReaderAssistance))
+            .rightToLeft,
+        isFalse,
+      );
+      await tester.drag(
+        find.byKey(const Key('epub-vertical-reader')),
+        const Offset(-220, 0),
+      );
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 450));
+      final saved = (progress.saved!.locator as TextOffsetLocator).textRange!;
+      expect(saved.start, greaterThan(160));
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Reading settings');
+      await tester.pumpAndSettle();
+      final mode = find.byKey(const Key('epub-writing-mode'));
+      await tester.ensureVisible(mode);
+      await tester.tap(mode);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Force horizontal').last);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<FlowContentViewport>(find.byType(FlowContentViewport))
+            .position
+            .textRange!
+            .start,
+        saved.start,
+      );
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
+    'vertical reading turns across a horizontal chapter and returns to the last column',
+    (tester) async {
+      await _setWindowSize(tester, const Size(390, 844));
+      const document = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [
+          FlowChapter(
+            index: 0,
+            sourceKey: 'epub:a#',
+            title: 'First',
+            text: '山川',
+            layoutFeatures: {FlowLayoutFeature.verticalWriting},
+            fixedLayoutHtml:
+                '<style>body{writing-mode:vertical-rl}</style><p>山川</p>',
+          ),
+          FlowChapter(
+            index: 1,
+            sourceKey: 'epub:b#',
+            title: 'Second',
+            text: 'Horizontal content',
+          ),
+        ],
+      );
+      final progress = _ReadingProgressRepository();
+      await tester.pumpWidget(
+        _readerApp(document, progressRepository: progress),
+      );
+      await tester.pumpAndSettle();
+      Future<void> turnLeft() async {
+        await tester.tapAt(const Offset(40, 400));
+        await tester.pump(kDoubleTapTimeout);
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 450));
+      }
+
+      await turnLeft();
+      expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 1);
+      expect(find.text('Horizontal content', findRichText: true), findsWidgets);
+      await turnLeft();
+      final restored = progress.saved!.locator as TextOffsetLocator;
+      expect(restored.chapterIndex, 0);
+      expect(restored.textRange!.chapterKey, 'epub:a#');
+      expect(find.text('山'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
+    'vertical dictionary misses leave controls usable for immediate reselection',
+    (tester) async {
+      const channel = MethodChannel('fbooks/dictionary');
+      final terms = <Object?>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+        call,
+      ) async {
+        terms.add(call.arguments);
+        return terms.length == 1 ? null : 'Definition';
+      });
+      const chapter = FlowChapter(
+        index: 0,
+        sourceKey: 'epub:plain.xhtml#',
+        title: 'Plain',
+        text: '山川草木',
+      );
+      await tester.pumpWidget(
+        _readerApp(
+          const FlowDocument(
+            publicationId: _publicationId,
+            chapters: [chapter],
+          ),
+          preferences: const TextReadingPreferences(
+            epubWritingMode: EpubWritingMode.vertical,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.longPress(find.text('山'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('川'));
+      await tester.pumpAndSettle();
+      expect(terms, isEmpty);
+      await tester.tap(find.byTooltip('Look Up'));
+      await tester.pumpAndSettle();
+      expect(terms, ['山川']);
+      final message = find.textContaining('No definition found');
+      expect(message, findsOneWidget);
+      final cancel = find.byTooltip('Cancel');
+      expect(
+        tester.getBottomLeft(message).dy,
+        lessThanOrEqualTo(tester.getTopLeft(cancel).dy),
+      );
+      await tester.tap(cancel);
+      await tester.pumpAndSettle();
+      expect(message, findsNothing);
+      await tester.longPress(find.text('草'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('木'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Look Up'));
+      await tester.pumpAndSettle();
+      expect(terms, ['山川', '草木']);
+      expect(find.text('Definition'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.macOS),
+  );
+
+  testWidgets(
+    'vertical reading applies per-book settings and falls back for complex content',
+    (tester) async {
+      const chapter = FlowChapter(
+        index: 0,
+        sourceKey: 'epub:plain.xhtml#',
+        title: 'Plain',
+        text: '山川',
+      );
+      const document = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [chapter],
+      );
+      final book = _BookPreferences()
+        ..value = const TextReadingPreferences(
+          epubWritingMode: EpubWritingMode.vertical,
+          direction: FlowReadingDirection.leftToRight,
+        );
+      await tester.pumpWidget(
+        _readerApp(
+          document,
+          overrideRepository: book,
+          preferences: const TextReadingPreferences(
+            epubWritingMode: EpubWritingMode.horizontal,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('epub-vertical-reader')), findsOneWidget);
+      expect(
+        tester
+            .widget<ReaderAssistance>(find.byType(ReaderAssistance))
+            .rightToLeft,
+        isFalse,
+      );
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Reading settings');
+      await tester.pumpAndSettle();
+      final mode = find.byKey(const Key('epub-writing-mode'));
+      await tester.ensureVisible(mode);
+      await tester.tap(mode);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Force horizontal').last);
+      await tester.pumpAndSettle();
+      expect(book.value!.epubWritingMode, EpubWritingMode.horizontal);
+      expect(find.byType(FlowContentViewport), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      const linked = FlowChapter(
+        index: 0,
+        sourceKey: 'epub:linked.xhtml#',
+        title: 'Linked',
+        text: '山川',
+        inlines: [FlowInline(text: '山川', linkTargetChapterIndex: 0)],
+      );
+      await tester.pumpWidget(
+        _readerApp(
+          const FlowDocument(publicationId: _publicationId, chapters: [linked]),
+          preferences: const TextReadingPreferences(
+            epubWritingMode: EpubWritingMode.vertical,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('cannot be displayed vertically'),
+        findsOneWidget,
+      );
+      expect(find.byType(FlowContentViewport), findsOneWidget);
+    },
+  );
+
   testWidgets('vertical preview closes in place and keeps ruby offsets', (
     tester,
   ) async {
@@ -168,7 +505,10 @@ void main() {
     await tester.pumpWidget(
       _readerApp(
         FlowDocument(publicationId: _publicationId, chapters: [chapter]),
-        preferences: const TextReadingPreferences(mode: TextReadingMode.scroll),
+        preferences: const TextReadingPreferences(
+          epubWritingMode: EpubWritingMode.horizontal,
+          mode: TextReadingMode.scroll,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -225,6 +565,7 @@ void main() {
           _readerApp(
             FlowDocument(publicationId: _publicationId, chapters: [chapter]),
             preferences: const TextReadingPreferences(
+              epubWritingMode: EpubWritingMode.horizontal,
               mode: TextReadingMode.scroll,
             ),
           ),
@@ -425,6 +766,7 @@ void main() {
         _readerApp(
           FlowDocument(publicationId: _publicationId, chapters: [chapter]),
           preferences: const TextReadingPreferences(
+            epubWritingMode: EpubWritingMode.horizontal,
             mode: TextReadingMode.scroll,
           ),
         ),

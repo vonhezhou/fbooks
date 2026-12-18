@@ -25,6 +25,12 @@ void main() {
   test(
     'requires explicit and uniform vertical text matching canonical content',
     () {
+      expect(
+        VerticalTextPreview.parse(
+          chapter(css: 'body{writing-mode:vertical-lr}'),
+        )!.rightToLeft,
+        isFalse,
+      );
       for (final c in [
         chapter(features: {}),
         chapter(
@@ -34,7 +40,6 @@ void main() {
           },
         ),
         chapter(css: ''),
-        chapter(css: 'body{writing-mode:vertical-lr}'),
         chapter(
           css: 'body{writing-mode:vertical-rl}p{writing-mode:horizontal-tb}',
         ),

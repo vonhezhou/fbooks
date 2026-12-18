@@ -9,6 +9,7 @@ String encodeTextReadingPreferences(TextReadingPreferences value) =>
       'version': 1,
       'mode': value.mode.name,
       'doublePage': value.doublePage,
+      'epubWritingMode': value.epubWritingMode.name,
       'direction': value.direction.name,
       'fontSize': value.fontSize,
       'fontId': value.fontId,
@@ -43,6 +44,11 @@ TextReadingPreferences decodeTextReadingPreferences(String encoded) {
             .firstOrNull ??
         TextReadingMode.paged,
     doublePage: value['doublePage'] == true,
+    epubWritingMode:
+        EpubWritingMode.values
+            .where((mode) => mode.name == value['epubWritingMode'])
+            .firstOrNull ??
+        EpubWritingMode.author,
     direction:
         FlowReadingDirection.values
             .where((direction) => direction.name == value['direction'])

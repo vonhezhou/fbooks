@@ -78,11 +78,13 @@ class FlowPagination {
     required this.onPreviousPage,
     required this.onNextPage,
     required this.onPageSelected,
+    this.verticalRightToLeft,
     this.isEstimated = false,
     this.progression,
     this.scrollBy,
   });
 
+  final bool? verticalRightToLeft;
   final bool isEstimated;
   final int pageIndex;
   final int pageCount;

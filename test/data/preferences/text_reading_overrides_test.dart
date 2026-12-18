@@ -11,6 +11,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   const custom = TextReadingPreferences(
+    epubWritingMode: EpubWritingMode.vertical,
     fontId: 'font',
     fallbackFontId: 'cjk',
     paragraphSpacing: 12,
@@ -25,6 +26,14 @@ void main() {
     final encoded = encodeTextReadingPreferences(custom);
     final restored = decodeTextReadingPreferences(encoded);
     expect(encodeTextReadingPreferences(restored), encoded);
+    expect(
+      restored.copyWith(fontSize: 22).epubWritingMode,
+      EpubWritingMode.vertical,
+    );
+    expect(
+      decodeTextReadingPreferences('{"version":1}').epubWritingMode,
+      EpubWritingMode.author,
+    );
     expect(restored.copyWith(fontSize: 22).firstLineIndent, 2);
     expect(
       restored.copyWith(alignment: TextReadingAlignment.center).fontId,

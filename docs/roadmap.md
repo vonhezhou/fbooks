@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | P1 | [线上朗读](../tasks/reader-feature-backlog.md#p1-线上朗读) | 复用现有朗读分段和定位，验证能否通过 `../tts_flow` 使用 Edge TTS，断网后保留位置并可切回离线朗读 |
 | P2 | [当前书籍问答](../tasks/reader-feature-backlog.md#p2-当前书籍问答) | 验证回答能引用当前书籍并返回原文，评估可配置的 LLM API 和 iOS 端侧模型 |
-| P3 | [EPUB 完整呈现](../tasks/reader-feature-backlog.md#p3-epub-完整呈现) | 有新样本时评估固定版式，阅读行为确认后再评估完整竖排模式 |
+| P3 | [EPUB 完整呈现](../tasks/reader-feature-backlog.md#p3-epub-完整呈现) | [竖排正文](epub-rendering-profile.md#竖排正文)已支持跟随作者及手动切换横竖排。固定版式等待现有预览无法呈现的新静态样本 |
 
 ## 等待环境
 

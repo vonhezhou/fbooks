@@ -12,7 +12,14 @@ typedef _VerticalRun = ({
 typedef _VerticalColumn = ({List<_VerticalRun> runs, bool sideways});
 
 class VerticalTextPreview extends EpubLayoutPreview {
-  VerticalTextPreview._(this.chapter, this._index, this._rows);
+  VerticalTextPreview._(
+    this.chapter,
+    this._index,
+    this._rows,
+    this.rightToLeft,
+  );
+
+  final bool rightToLeft;
 
   @override
   final FlowChapter chapter;
@@ -21,6 +28,38 @@ class VerticalTextPreview extends EpubLayoutPreview {
 
   @override
   bool get canSelect => true;
+
+  // 强制竖排只转换能完整映射的纯文字段落，不能丢弃图片、表格或链接。
+  static VerticalTextPreview? fromText(FlowChapter chapter) {
+    if (chapter.layoutFeatures.isNotEmpty ||
+        chapter.hasTransitionalHtml ||
+        chapter.text.length > 32768 ||
+        chapter.text.contains('\uFFFC')) {
+      return null;
+    }
+    bool plain(FlowInline span) =>
+        span.imageBytes == null &&
+        span.table == null &&
+        span.formula == null &&
+        span.linkTarget == null &&
+        span.linkTargetChapterIndex == null &&
+        span.script == FlowInlineScript.normal;
+    bool supported(FlowBlock block) =>
+        block.background == null &&
+        block.rightToLeft != true &&
+        switch (block.kind) {
+          FlowBlockKind.paragraph ||
+          FlowBlockKind.heading ||
+          FlowBlockKind.quote => block.inlines.every(plain),
+          FlowBlockKind.group =>
+            !block.isListContainer && block.children.every(supported),
+          _ => false,
+        };
+    if (!chapter.inlines.every(plain) || !chapter.blocks.every(supported)) {
+      return null;
+    }
+    return _parse(chapter, null);
+  }
 
   static VerticalTextPreview? parse(FlowChapter chapter) {
     final source = chapter.fixedLayoutHtml;
@@ -31,7 +70,18 @@ class VerticalTextPreview extends EpubLayoutPreview {
         chapter.text.length > 32768) {
       return null;
     }
-    final doc = html.parse(source);
+    return _parse(chapter, source);
+  }
+
+  static VerticalTextPreview? _parse(FlowChapter chapter, String? source) {
+    final doc = html.parse(
+      source ?? '<body style="writing-mode:vertical-rl"></body>',
+    );
+    if (source == null) {
+      for (final line in chapter.text.split(RegExp(r'[\r\n]+'))) {
+        doc.body!.append(dom.Element.tag('p')..text = line);
+      }
+    }
     final body = doc.body;
     if (body == null ||
         doc.querySelector(
@@ -77,7 +127,7 @@ class VerticalTextPreview extends EpubLayoutPreview {
     final mode =
         styles[body]?['writing-mode'] ??
         styles[doc.documentElement]?['writing-mode'];
-    if (mode != 'vertical-rl') return null;
+    if (mode != 'vertical-rl' && mode != 'vertical-lr') return null;
     for (final node in [
       doc.documentElement!,
       body,
@@ -207,7 +257,7 @@ class VerticalTextPreview extends EpubLayoutPreview {
     }
 
     if (!visit(body, 0) || cursor == 0 || cursor != index.end) return null;
-    return VerticalTextPreview._(chapter, index, rows);
+    return VerticalTextPreview._(chapter, index, rows, mode == 'vertical-rl');
   }
 
   @override
@@ -362,7 +412,13 @@ class VerticalTextPreview extends EpubLayoutPreview {
     ValueChanged<reading.TextRange>? onStart,
     reading.TextRange? selection,
     int? selectionAnchor,
+    double? fontSize,
+    Color? Function(int, int)? highlight,
+    VerticalBodyBuilder? bodyBuilder,
   }) => _VerticalViewport(
+    fontSize: fontSize,
+    highlight: highlight,
+    bodyBuilder: bodyBuilder,
     key: ObjectKey(this),
     layout: this,
     onHit: onHit,
@@ -505,6 +561,12 @@ class _VerticalPreviewPageState extends State<_VerticalPreviewPage> {
   }
 }
 
+typedef VerticalBodyBuilder = Widget Function(
+  List<int> starts,
+  double pitch,
+  Widget Function(int) columnAt,
+);
+
 class _VerticalViewport extends StatefulWidget {
   const _VerticalViewport({
     required super.key,
@@ -514,6 +576,9 @@ class _VerticalViewport extends StatefulWidget {
     required this.onStart,
     required this.selection,
     required this.selectionAnchor,
+    required this.fontSize,
+    required this.highlight,
+    required this.bodyBuilder,
   });
 
   final VerticalTextPreview layout;
@@ -522,6 +587,9 @@ class _VerticalViewport extends StatefulWidget {
   final ValueChanged<reading.TextRange>? onStart;
   final reading.TextRange? selection;
   final int? selectionAnchor;
+  final double? fontSize;
+  final Color? Function(int, int)? highlight;
+  final VerticalBodyBuilder? bodyBuilder;
 
   @override
   State<_VerticalViewport> createState() => _VerticalViewportState();
@@ -543,13 +611,14 @@ class _VerticalViewportState extends State<_VerticalViewport> {
     final selection = widget.selection;
     final selected =
         selection != null && start < selection.end && end > selection.start;
+    final color = selected ? _highlight : widget.highlight?.call(start, end);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () => widget.onHit(widget.layout._index.range(start, end)),
       onLongPress: widget.onStart == null
           ? null
           : () => widget.onStart!(widget.layout._index.range(start, end)),
-      child: selected ? ColoredBox(color: _highlight, child: child) : child,
+      child: color == null ? child : ColoredBox(color: color, child: child),
     );
   }
 
@@ -559,8 +628,8 @@ class _VerticalViewportState extends State<_VerticalViewport> {
     child: LayoutBuilder(
       builder: (context, box) {
         final size = MediaQuery.textScalerOf(context)
-            .scale(22)
-            .clamp(18.0, 36.0);
+            .scale(widget.fontSize ?? 22)
+            .clamp(widget.fontSize == null ? 18.0 : 14.0, 36.0);
         final style = DefaultTextStyle.of(context).style
             .copyWith(fontSize: size, height: 1);
         final bar = widget.paged ? kMinInteractiveDimension : 0.0;
@@ -645,7 +714,13 @@ class _VerticalViewportState extends State<_VerticalViewport> {
         }
 
         final Widget view;
-        if (widget.paged) {
+        if (widget.bodyBuilder case final builder?) {
+          view = builder(
+            [for (final c in columns) c.runs.first.start],
+            pitch,
+            columnAt,
+          );
+        } else if (widget.paged) {
           final perPage = ((box.maxWidth - 24) / pitch).floor().clamp(
             1,
             columns.length,
@@ -655,6 +730,7 @@ class _VerticalViewportState extends State<_VerticalViewport> {
           final origin = widget.selectionAnchor ?? widget.selection?.start;
           view = _VerticalPages(
             key: key,
+            reverse: widget.layout.rightToLeft,
             originPage: origin == null
                 ? null
                 : columns.lastIndexWhere((c) => c.runs.first.start <= origin) ~/
@@ -668,7 +744,12 @@ class _VerticalViewportState extends State<_VerticalViewport> {
                 for (int slot = 0; slot < perPage; slot++)
                   if (page * perPage + slot < columns.length)
                     Positioned(
-                      right: 12 + slot * pitch,
+                      right: widget.layout.rightToLeft
+                          ? 12 + slot * pitch
+                          : null,
+                      left: widget.layout.rightToLeft
+                          ? null
+                          : 12 + slot * pitch,
                       top: 12,
                       bottom: 12,
                       width: pitch,
@@ -685,7 +766,7 @@ class _VerticalViewportState extends State<_VerticalViewport> {
                 ? null
                 : const _SelectionScrollPhysics(),
             scrollDirection: Axis.horizontal,
-            reverse: true,
+            reverse: widget.layout.rightToLeft,
             padding: const EdgeInsets.all(12),
             itemExtent: pitch,
             itemCount: columns.length,
@@ -708,28 +789,39 @@ class _VerticalViewportState extends State<_VerticalViewport> {
   Widget _latinText(String text, int start, TextStyle style) {
     final selection = widget.selection;
     var span = TextSpan(text: text, style: style);
-    if (selection != null &&
-        selection.end > start &&
-        selection.start < start + text.length) {
-      final from = FlowTextIndex.paragraphOffset(
-        text,
-        (selection.start - start).clamp(0, text.length),
-      );
-      final to = FlowTextIndex.paragraphOffset(text, selection.end - start - 1);
-      if (from < text.length) {
-        final end = to < text.length ? to + 1 : text.length;
-        span = TextSpan(
-          style: style,
-          children: [
-            TextSpan(text: text.substring(0, from)),
-            TextSpan(
-              text: text.substring(from, end),
-              style: TextStyle(backgroundColor: _highlight),
-            ),
-            TextSpan(text: text.substring(end)),
-          ],
+    if (selection != null || widget.highlight != null) {
+      // 英文空格不计入原文坐标。连续同色字形合并绘制，保留字距。
+      final parts = <TextSpan>[];
+      var cursor = start;
+      int from = 0;
+      Color? color;
+      void flush(int end) {
+        if (from == end) return;
+        parts.add(
+          TextSpan(
+            text: text.substring(from, end),
+            style: color == null ? null : TextStyle(backgroundColor: color),
+          ),
         );
+        from = end;
       }
+
+      for (int i = 0; i < text.length; i++) {
+        if (text[i] == ' ') continue;
+        final next =
+            selection != null &&
+                cursor >= selection.start &&
+                cursor < selection.end
+            ? _highlight
+            : widget.highlight?.call(cursor, cursor + 1);
+        if (next != color) {
+          flush(i);
+          color = next;
+        }
+        cursor++;
+      }
+      flush(text.length);
+      span = TextSpan(style: style, children: parts);
     }
     void hit(Offset point, ValueChanged<reading.TextRange> callback) {
       // 旋转和缩放已由命中测试逆变换，空格不产生坐标。
@@ -813,6 +905,7 @@ class _VerticalPages extends StatefulWidget {
   const _VerticalPages({
     required super.key,
     required this.originPage,
+    required this.reverse,
     required this.initialPage,
     required this.count,
     required this.onChanged,
@@ -820,6 +913,7 @@ class _VerticalPages extends StatefulWidget {
   });
 
   final int? originPage;
+  final bool reverse;
   final int initialPage;
   final int count;
   final ValueChanged<int> onChanged;
@@ -857,7 +951,7 @@ class _VerticalPagesState extends State<_VerticalPages> {
             physics: widget.originPage != null
                 ? const NeverScrollableScrollPhysics()
                 : null,
-            reverse: true,
+            reverse: widget.reverse,
             itemCount: widget.count,
             itemBuilder: (_, i) => widget.buildPage(i),
             onPageChanged: (page) {
@@ -872,17 +966,24 @@ class _VerticalPagesState extends State<_VerticalPages> {
             fit: BoxFit.scaleDown,
             child: Row(
               mainAxisSize: MainAxisSize.min,
+              textDirection: widget.reverse
+                  ? TextDirection.ltr
+                  : TextDirection.rtl,
               children: [
                 IconButton(
                   tooltip: strings.nextPage,
                   onPressed: _turnTo(_page + 1),
-                  icon: const Icon(Icons.chevron_left),
+                  icon: Icon(
+                    widget.reverse ? Icons.chevron_left : Icons.chevron_right,
+                  ),
                 ),
                 Text(strings.pageOfTotal(_page + 1, widget.count)),
                 IconButton(
                   tooltip: strings.previousPage,
                   onPressed: _turnTo(_page - 1),
-                  icon: const Icon(Icons.chevron_right),
+                  icon: Icon(
+                    widget.reverse ? Icons.chevron_right : Icons.chevron_left,
+                  ),
                 ),
               ],
             ),

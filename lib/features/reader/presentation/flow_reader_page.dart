@@ -32,6 +32,10 @@ import 'package:fbooks/features/reader/presentation/reader_progress_gate.dart';
 
 import 'dart:async';
 
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
+import 'package:fbooks/features/reader/presentation/annotation_colors.dart';
+
 import 'package:fbooks/features/reader/presentation/reader_image.dart';
 import 'package:fbooks/features/reader/presentation/annotation_migration_dialog.dart';
 
@@ -93,6 +97,7 @@ import 'package:fbooks/features/reader/presentation/reader_background_image.dart
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 
+part 'flow_vertical_reader.dart';
 part 'flow_window_chapter_view.dart';
 part 'flow_book_selection_view.dart';
 
@@ -149,12 +154,19 @@ class FlowReaderPage extends ConsumerWidget {
           builder: (context) {
             void showSettings() =>
                 _showTextReadingSettings(context, ref, publicationId);
+            final bookDirection =
+                ref
+                    .watch(textReadingOverrideProvider(publicationId))
+                    .value
+                    ?.direction ??
+                FlowReadingDirection.automatic;
             return session.when(
               data: (value) => _FlowChapterPager(
                 key: ObjectKey(value),
                 publicationId: publicationId,
                 title: title,
                 session: value,
+                verticalDirection: bookDirection,
                 preferences: preferences.copyWith(
                   direction: resolveFlowReadingDirection(
                     global:
@@ -163,12 +175,7 @@ class FlowReaderPage extends ConsumerWidget {
                             .value
                             ?.direction ??
                         FlowReadingDirection.automatic,
-                    book:
-                        ref
-                            .watch(textReadingOverrideProvider(publicationId))
-                            .value
-                            ?.direction ??
-                        FlowReadingDirection.automatic,
+                    book: bookDirection,
                     declared: value.document.pageDirection,
                   ),
                 ),
@@ -261,12 +268,32 @@ class _FlowReaderFrame extends StatelessWidget {
   );
 }
 
+Object _textLayoutKey(TextReadingPreferences preferences) => (
+  preferences.fontId,
+  preferences.fallbackFontId,
+  preferences.fontSize,
+  preferences.usesDoublePage,
+  preferences.lineHeight,
+  preferences.horizontalPadding,
+  preferences.topPadding,
+  preferences.bottomPadding,
+  preferences.paragraphSpacing,
+  preferences.firstLineIndent,
+  preferences.letterSpacing,
+  preferences.alignment,
+  preferences.appearance,
+  preferences.direction,
+  preferences.epubWritingMode,
+  preferences.mode,
+);
+
 class _FlowChapterPager extends ConsumerStatefulWidget {
   const _FlowChapterPager({
     super.key,
     required this.publicationId,
     required this.title,
     required this.session,
+    required this.verticalDirection,
     required this.preferences,
     required this.desktop,
     required this.onShowSettings,
@@ -275,6 +302,7 @@ class _FlowChapterPager extends ConsumerStatefulWidget {
   final PublicationId publicationId;
   final String title;
   final FlowReadingSession session;
+  final FlowReadingDirection verticalDirection;
   final TextReadingPreferences preferences;
   final bool desktop;
   final VoidCallback onShowSettings;
@@ -304,6 +332,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   TextOffsetLocator? _bookmarkPosition;
   var _controlsVisible = false;
   final _pagination = ValueNotifier<FlowPagination?>(null);
+  bool get _rightToLeft =>
+      _pagination.value?.verticalRightToLeft ?? widget.preferences.rightToLeft;
   final _loadedChapters = <int, FlowChapter>{};
   final _chapterSnapshots = <int, FlowPageSnapshotController>{};
   List<ReadingHighlight>? _overlayBaseAnnotations;
@@ -338,18 +368,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       clockInset,
       size,
       scale,
-      preferences.fontSize,
-      preferences.usesDoublePage,
-      preferences.lineHeight,
-      preferences.horizontalPadding,
-      preferences.topPadding,
-      preferences.bottomPadding,
-      preferences.paragraphSpacing,
-      preferences.firstLineIndent,
-      preferences.letterSpacing,
-      preferences.alignment,
-      preferences.appearance,
-      preferences.direction,
+      _textLayoutKey(preferences),
+      widget.verticalDirection,
       Localizations.localeOf(context),
       Theme.of(context).textTheme,
     );
@@ -415,6 +435,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       // 此排版已有整章实测时，正文带的估算页坐标需投影到同一页码域。
       final local = value;
       value = FlowPagination(
+        verticalRightToLeft: local.verticalRightToLeft,
         isEstimated: true,
         pageCount: count,
         pageIndex: (local.pageIndex * count / local.pageCount).floor().clamp(
@@ -448,7 +469,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       final range = _bookmarkPosition?.textRange;
       final bookPagination = _bookPagination(value);
       final visiblePages =
-          widget.preferences.doublePage &&
+          value.verticalRightToLeft == null &&
+              widget.preferences.doublePage &&
               widget.preferences.mode != TextReadingMode.scroll
           ? math.min(2, value.pageCount - value.pageIndex)
           : 1;
@@ -465,11 +487,15 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
             ),
           );
       final previous = _pagination.value;
-      if (previous?.pageIndex != value.pageIndex ||
+      final directionChanged =
+          previous?.verticalRightToLeft != value.verticalRightToLeft;
+      if (directionChanged ||
+          previous?.pageIndex != value.pageIndex ||
           previous?.pageCount != value.pageCount ||
           previous?.canGoBack != value.canGoBack ||
           previous?.canGoForward != value.canGoForward) {
         _pagination.value = value;
+        if (directionChanged && !changed) setState(() {});
       }
     }
     refreshPairedNavigation();
@@ -690,7 +716,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       playbackCompactAvailable: widget.preferences.horizontalPadding >= 116,
       playbackBackground: _backgroundColor(widget.preferences.appearance),
       layoutIdentity: _layoutKey,
-      rightToLeft: widget.preferences.rightToLeft,
+      rightToLeft: _rightToLeft,
       onPrevious: () {
         final p = _pagination.value;
         if (p?.canGoBack == true) p!.onPreviousPage();
@@ -962,7 +988,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           key: const Key('text-reader-content'),
           child: ReaderTapRegion(
             key: const Key('text-reader-stage-gesture'),
-            rightToLeft: widget.preferences.rightToLeft,
+            rightToLeft: _rightToLeft,
             onTap: () => setState(() => _controlsVisible = !_controlsVisible),
             onPrevious: () {
               final pagination = _pagination.value;
@@ -998,6 +1024,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                         excluding: index != activeChapter,
                         child: chapterCount > 1
                             ? FlowBookSelectionView(
+                                verticalDirection: widget.verticalDirection,
                                 onPreviewLayout: _previewLayout,
                                 session: widget.session,
                                 loadChapter: _loadChapter,
@@ -1083,6 +1110,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                                 },
                               )
                             : _DeferredFlowChapterView(
+                                verticalDirection: widget.verticalDirection,
                                 onPreviewLayout: _previewLayout,
                                 annotations: annotations,
                                 onAnnotate: _createAnnotation,
@@ -1185,7 +1213,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                 pagination: widget.preferences.mode != TextReadingMode.scroll
                     ? (pagination == null ? null : _bookPagination(pagination))
                     : null,
-                rightToLeft: widget.preferences.rightToLeft,
+                rightToLeft: _rightToLeft,
                 paged: widget.preferences.mode != TextReadingMode.scroll,
                 currentChapter: _currentChapter,
                 chapterCount: chapterCount,
@@ -1732,6 +1760,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
     this.positionRequest = 0,
     this.annotations = const [],
     this.onAnnotate,
+    this.verticalDirection = FlowReadingDirection.automatic,
     this.onPreviewLayout,
     this.loadAdjacentChapter,
     this.onPreviousChapter,
@@ -1748,6 +1777,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
   final Future<FlowChapter> Function() loadChapter;
   final FlowChapter? initialChapter;
   final bool previewOnly;
+  final FlowReadingDirection verticalDirection;
   final ValueChanged<EpubLayoutPreview>? onPreviewLayout;
   final FlowPageSnapshotController? snapshotController;
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
@@ -1854,6 +1884,7 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
             _failed = snapshot.hasError;
             return switch (snapshot) {
               AsyncSnapshot(:final data?) => FlowChapterRenderer(
+                verticalDirection: widget.verticalDirection,
                 onPreviewLayout: widget.onPreviewLayout,
                 renderer: widget.renderer,
                 chapter: data,
@@ -1910,6 +1941,7 @@ class FlowChapterRenderer extends StatefulWidget {
     this.positionRequest = 0,
     this.annotations = const [],
     this.onAnnotate,
+    this.verticalDirection = FlowReadingDirection.automatic,
     this.onPreviewLayout,
     this.loadAdjacentChapter,
     this.onPreviousChapter,
@@ -1936,6 +1968,7 @@ class FlowChapterRenderer extends StatefulWidget {
   final Future<void> Function()? onSelectAll;
   final FlowChapter chapter;
   final bool previewOnly;
+  final FlowReadingDirection verticalDirection;
   final ValueChanged<EpubLayoutPreview>? onPreviewLayout;
   final FlowPageSnapshotController? snapshotController;
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
@@ -1967,6 +2000,12 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   FlowChapter? _indexedChapter;
   EpubLayoutPreview? _layoutPreview;
   bool _previewEnabled = false;
+  bool _forceVertical = false;
+  VerticalTextPreview? _vertical;
+  bool get _verticalFallback =>
+      _forceVertical &&
+      _vertical == null &&
+      widget.chapter.layoutFeatures.isEmpty;
   Future<EpubLayoutPreview?>? _pendingLayout;
 
   Future<void> _finishLayout(Future<EpubLayoutPreview?> request) async {
@@ -2020,24 +2059,63 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           width: pageWidth,
           height: constraints.maxHeight,
         );
-        if (_previewEnabled != (widget.onPreviewLayout != null) ||
+        final forceVertical =
+            widget.preferences.epubWritingMode == EpubWritingMode.vertical &&
+            widget.chapter.sourceKey?.startsWith('epub:') == true;
+        if (_forceVertical != forceVertical ||
+            _previewEnabled != (widget.onPreviewLayout != null) ||
             !identical(_indexedChapter, widget.chapter) ||
             (widget.windowTextIndex != null &&
                 !identical(_textIndex, widget.windowTextIndex))) {
           _previewEnabled = widget.onPreviewLayout != null;
           final layout = _previewEnabled
               ? EpubLayoutPreview.prepare(widget.chapter)
-              : null;
+              : VerticalTextPreview.parse(widget.chapter);
           _pendingLayout = null;
           if (layout is Future<EpubLayoutPreview?>) {
             _layoutPreview = null;
             _pendingLayout = layout;
             unawaited(_finishLayout(layout));
           } else {
-            _layoutPreview = layout;
+            _layoutPreview = _previewEnabled ? layout : null;
           }
+          _forceVertical = forceVertical;
           _indexedChapter = widget.chapter;
-          _textIndex = widget.windowTextIndex ?? FlowTextIndex(widget.chapter);
+          final index = widget.windowTextIndex ?? FlowTextIndex(widget.chapter);
+          _textIndex = index;
+          _vertical = null;
+          // 仅完整单章才能直接把分列坐标投影到正文带，局部窗口仍走原有视口。
+          if (index.start == 0 &&
+              index.end == index.chapterLength &&
+              index.sourceText == widget.chapter.text) {
+            if (layout is VerticalTextPreview) {
+              _vertical = layout;
+            } else if (forceVertical) {
+              _vertical = VerticalTextPreview.fromText(widget.chapter);
+            }
+          }
+        }
+        final index = _textIndex!;
+        final position = widget.initialPosition;
+        final range = position.textRange;
+        // 旧像素位置和失效范围交由原视口处理，避免用猜测的首列覆盖历史进度。
+        final restorable = range == null
+            ? position.paragraphIndex == null &&
+                  (position.offset == 0 || position.offset >= 1 << 31)
+            : index.validate(range) == TextRangeStatus.resolved;
+        if (!widget.previewOnly &&
+            _vertical != null &&
+            widget.preferences.epubWritingMode != EpubWritingMode.horizontal &&
+            restorable) {
+          return ColoredBox(
+            color: _backgroundColor(widget.preferences.appearance),
+            child: _FlowVerticalReader(
+              key: ValueKey((_vertical, widget.positionRequest)),
+              layout: _vertical!,
+              index: index,
+              reader: widget,
+            ),
+          );
         }
         final selectionLayout = (
           widget.preferences.fontSize,
@@ -2089,7 +2167,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
               !widget.chapter.hasTransitionalHtml,
           leadingNonContentParagraphs:
               (widget.showChapterTitle ? 1 : 0) +
-              (widget.chapter.layoutFeatures.isEmpty ? 0 : 1) +
+              (widget.chapter.layoutFeatures.isEmpty && !_verticalFallback
+                  ? 0
+                  : 1) +
               (_layoutPreview == null ? 0 : 1),
           doublePage: widget.preferences.usesDoublePage,
           rightToLeft: widget.preferences.rightToLeft,
@@ -2143,6 +2223,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
     final revision = (
       widget.chapter,
       _layoutPreview,
+      _verticalFallback,
       widget.contentParts,
       constraints,
       horizontalPadding,
@@ -2180,6 +2261,10 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
               ),
             ),
           if (widget.showChapterTitle) const SizedBox(height: 28),
+          if (_verticalFallback)
+            SelectionContainer.disabled(
+              child: Text(AppLocalizations.of(context).epubVerticalUnavailable),
+            ),
           if (widget.chapter.layoutFeatures.isNotEmpty)
             FlowLayoutNotice(
               features: widget.chapter.layoutFeatures,
@@ -3675,6 +3760,47 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
           : null,
       timeSetting: const ReaderTimeSetting(),
       children: [
+        InputDecorator(
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context).epubWritingMode,
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<EpubWritingMode>(
+              key: const Key('epub-writing-mode'),
+              isExpanded: true,
+              isDense: true,
+              value: preferences.epubWritingMode,
+              items: [
+                for (final mode in EpubWritingMode.values)
+                  DropdownMenuItem(
+                    value: mode,
+                    child: Text(
+                      switch (mode) {
+                        EpubWritingMode.author => AppLocalizations.of(
+                          context,
+                        ).epubFollowAuthor,
+                        EpubWritingMode.horizontal => AppLocalizations.of(
+                          context,
+                        ).epubHorizontal,
+                        EpubWritingMode.vertical => AppLocalizations.of(
+                          context,
+                        ).epubVertical,
+                      },
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+              onChanged: _saving
+                  ? null
+                  : (mode) {
+                      if (mode != null) {
+                        _update(preferences.copyWith(epubWritingMode: mode));
+                      }
+                    },
+            ),
+          ),
+        ),
         InputDecorator(
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context).readerDirection,
