@@ -146,6 +146,8 @@ import 'package:fbooks/data/preferences/shared_preferences_reading_statistics_re
 import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
 import 'package:fbooks/data/preferences/shared_preferences_reader_assistance_repository.dart';
 import 'package:fbooks/application/backup/library_backup.dart';
+import 'package:fbooks/application/backup/remote_backup.dart';
+import 'package:fbooks/data/webdav/webdav_backup.dart';
 import 'package:fbooks/data/backup/local_library_backup.dart';
 import 'package:fbooks/data/backup/platform_backup_file_exchange.dart';
 
@@ -1581,6 +1583,27 @@ final effectiveTextReadingPreferencesProvider =
 final libraryBackupProvider = Provider<LibraryBackup>(
   (ref) => LocalLibraryBackup(ref.watch(localDatabaseProvider)),
 );
+final remoteBackupProvider = Provider<RemoteBackup>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  final sources = ref.watch(librarySourceRepositoryProvider);
+  final profile = ref.watch(progressProfileProvider);
+  return RemoteBackup(
+    ref.watch(libraryBackupProvider),
+    WebdavBackup(client),
+    () async {
+      final progress = await profile.load();
+      return [
+        if (progress != null) progress.root,
+        for (final source in await sources.listSources())
+          if (source.kind == LibrarySourceKind.webdav &&
+              source.endpoint != null)
+            source.endpoint!,
+      ];
+    },
+  );
+});
+
 final backupFileExchangeProvider = Provider<BackupFileExchange>(
   (ref) => PlatformBackupFileExchange(),
 );

@@ -1769,6 +1769,74 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dataManagement => '数据管理';
 
   @override
+  String get remoteBackup => 'WebDAV 加密备份';
+
+  @override
+  String get remoteBackupUpload => '加密并上传';
+
+  @override
+  String get remoteBackupPreview => '下载并预览';
+
+  @override
+  String get remoteBackupInfo =>
+      '仅手动上传。包含笔记、摘录、搜索历史、来源路径、封面和字体，不含书籍原件。加密后上限 32 MiB。';
+
+  @override
+  String get remoteBackupSecret => '编号对服务器可见。请另存编号和独立口令，口令遗失后无法恢复。';
+
+  @override
+  String get remoteBackupId => '备份编号';
+
+  @override
+  String get remoteBackupRoot => '独立 HTTPS 备份目录';
+
+  @override
+  String get remoteBackupPassword => 'WebDAV 密码';
+
+  @override
+  String get remoteBackupPassphrase => '备份口令（至少 12 个字符）';
+
+  @override
+  String get remoteBackupRepeat => '再次输入备份口令';
+
+  @override
+  String get remoteBackupMismatch => '两次输入的备份口令不一致。';
+
+  @override
+  String get remoteBackupInput =>
+      '请填全信息。编号限 1 至 48 个英文字母、数字、短横线或下划线。上传请使用至少 12 个字符的独立口令。';
+
+  @override
+  String get remoteBackupDirectory => '请使用独立的 HTTPS 目录，不能与文件来源或进度目录重叠。';
+
+  @override
+  String get remoteBackupExists => '编号已存在，未覆盖。请更换编号。';
+
+  @override
+  String get remoteBackupMissing => '找不到备份，请核对目录和编号。';
+
+  @override
+  String get remoteBackupLimit => '备份超过 32 MiB 或服务器的大小限制。';
+
+  @override
+  String get remoteBackupInvalid => '口令不正确或备份损坏，未恢复。';
+
+  @override
+  String get remoteBackupFailed => '操作未完成，请检查网络、目录权限和本机存储。';
+
+  @override
+  String get remoteBackupPending => '无法确认上传结果。请按此编号下载预览，勿重复上传。';
+
+  @override
+  String get remoteBackupVerified => '已上传并回读校验。请保存备份编号';
+
+  @override
+  String get remoteBackupSending => '正在加密、上传并校验…';
+
+  @override
+  String get remoteBackupReceiving => '正在下载、解密并校验…';
+
+  @override
   String get backupRestore => '备份与恢复';
 
   @override

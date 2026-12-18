@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fbooks/app/logging/app_logging.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/backup/library_backup.dart';
+import 'package:fbooks/features/settings/presentation/remote_backup_dialog.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -108,6 +109,24 @@ class _BackupSettingsDialogState extends ConsumerState<BackupSettingsDialog> {
       } finally {
         await _service.discardExport(archive);
       }
+    });
+  }
+
+  Future<void> _remote() async {
+    final plan = await showDialog<BackupRestorePlan>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const RemoteBackupDialog(),
+    );
+    if (plan == null) return;
+    if (!mounted) {
+      await _service.discardPlan(plan.id);
+      return;
+    }
+    setState(() {
+      _plan = plan;
+      _status = null;
+      _error = null;
     });
   }
 
@@ -258,6 +277,13 @@ class _BackupSettingsDialogState extends ConsumerState<BackupSettingsDialog> {
               icon: const Icon(Icons.download_outlined, size: 20),
               label: Text(l10n.backupChoose, textAlign: TextAlign.center),
             ),
+            if (summary == null)
+              OutlinedButton.icon(
+                key: const Key('backup-remote'),
+                onPressed: _busy ? null : _remote,
+                icon: const Icon(Icons.cloud_outlined, size: 20),
+                label: Text(l10n.remoteBackup),
+              ),
             if (summary != null) ...[
               const SizedBox(height: 16),
               Text(

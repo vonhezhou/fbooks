@@ -1859,6 +1859,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataManagement => 'Data management';
 
   @override
+  String get remoteBackup => 'Encrypted WebDAV backup';
+
+  @override
+  String get remoteBackupUpload => 'Encrypt and upload';
+
+  @override
+  String get remoteBackupPreview => 'Download and preview';
+
+  @override
+  String get remoteBackupInfo =>
+      'Manual uploads include notes, quotes, search history, source paths, covers and fonts. Book files are excluded. Maximum encrypted size is 32 MiB.';
+
+  @override
+  String get remoteBackupSecret =>
+      'The ID is visible to the server. Keep the ID and your separate passphrase. A lost passphrase cannot be recovered.';
+
+  @override
+  String get remoteBackupId => 'Backup ID';
+
+  @override
+  String get remoteBackupRoot => 'Separate HTTPS backup folder';
+
+  @override
+  String get remoteBackupPassword => 'WebDAV password';
+
+  @override
+  String get remoteBackupPassphrase => 'Backup passphrase (12+ characters)';
+
+  @override
+  String get remoteBackupRepeat => 'Repeat backup passphrase';
+
+  @override
+  String get remoteBackupMismatch => 'The passphrases do not match.';
+
+  @override
+  String get remoteBackupInput =>
+      'Fill all fields. Use 1–48 letters A–Z, digits, hyphens or underscores for the ID. Choose a passphrase different from your WebDAV password.';
+
+  @override
+  String get remoteBackupDirectory =>
+      'Use a separate HTTPS folder that does not overlap a file source or progress folder.';
+
+  @override
+  String get remoteBackupExists =>
+      'This ID already exists. Choose another to avoid overwriting it.';
+
+  @override
+  String get remoteBackupMissing =>
+      'Backup not found. Check the folder and ID.';
+
+  @override
+  String get remoteBackupLimit => 'Backup exceeds 32 MiB or the server limit.';
+
+  @override
+  String get remoteBackupInvalid =>
+      'Incorrect passphrase or damaged backup. Nothing was restored.';
+
+  @override
+  String get remoteBackupFailed =>
+      'Operation failed. Check the network, folder permissions and device storage.';
+
+  @override
+  String get remoteBackupPending =>
+      'Upload unconfirmed. Download this ID to check before uploading again.';
+
+  @override
+  String get remoteBackupVerified => 'Upload verified. Keep this backup ID';
+
+  @override
+  String get remoteBackupSending => 'Encrypting, uploading and verifying…';
+
+  @override
+  String get remoteBackupReceiving => 'Downloading, decrypting and verifying…';
+
+  @override
   String get backupRestore => 'Backup and restore';
 
   @override

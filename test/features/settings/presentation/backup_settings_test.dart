@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/backup/library_backup.dart';
+import 'package:fbooks/application/backup/remote_backup.dart';
 import 'package:fbooks/domain/settings/app_settings.dart';
 import 'package:fbooks/features/settings/presentation/backup_settings.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -79,10 +80,31 @@ class FakeExchange implements BackupFileExchange {
   }) async => outcome;
 }
 
+class _Transfer implements BackupTransfer {
+  int writes = 0;
+  @override
+  Future<void> upload(BackupTarget target, String passphrase, Uri zip) async {
+    writes++;
+    expect(target.name, 'sample-1');
+  }
+
+  @override
+  Future<BackupRestorePlan> preview(
+    BackupTarget target,
+    String passphrase,
+    Future<BackupRestorePlan> Function(Uri) inspect,
+  ) async {
+    expect(target.name, 'sample-1');
+    return inspect(Uri.file('/temp/verified.zip'));
+  }
+}
+
 void main() {
+  late _Transfer transfer;
   late FakeBackup backup;
   late FakeExchange exchange;
   setUp(() {
+    transfer = _Transfer();
     backup = FakeBackup();
     exchange = FakeExchange();
   });
@@ -91,6 +113,9 @@ void main() {
       ProviderScope(
         overrides: [
           libraryBackupProvider.overrideWithValue(backup),
+          remoteBackupProvider.overrideWithValue(
+            RemoteBackup(backup, transfer, () async => []),
+          ),
           backupFileExchangeProvider.overrideWithValue(exchange),
           pendingBackupRestoresProvider.overrideWith(
             (ref) => Stream.value(pending ? 1 : 0),
@@ -188,11 +213,63 @@ void main() {
     await tap(tester, 'backup-retry');
     expect(backup.recovered, 1);
   });
+  Future<void> fill(WidgetTester tester) async {
+    const values = [
+      'https://example.invalid/backups/',
+      'user',
+      'password',
+      'sample-1',
+      'example-only-2026',
+    ];
+    final fields = find.byType(TextField);
+    for (final (i, value) in values.indexed) {
+      await tester.enterText(fields.at(i), value);
+    }
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'password confirmation prevents export and cloud upload excludes books',
+    (tester) async {
+      await open(tester);
+      await tap(tester, 'backup-remote');
+      await fill(tester);
+      await tap(tester, 'remote-backup-run');
+      expect(backup.includeBooks, isNull);
+      expect(transfer.writes, 0);
+      await tester.enterText(find.byType(TextField).last, 'example-only-2026');
+      await tap(tester, 'remote-backup-run');
+      expect(transfer.writes, 1);
+      expect(backup.includeBooks, isFalse);
+      expect(backup.exportsDiscarded, 1);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byType(SelectableText), findsOneWidget);
+    },
+  );
   for (final size in [
     const Size(390, 700),
     const Size(800, 1000),
     const Size(1280, 820),
   ]) {
+    testWidgets('encrypted download waits for merge confirmation at $size', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await open(tester);
+      await tap(tester, 'backup-remote');
+      final choice = find.text('Download and preview').first;
+      await tester.ensureVisible(choice);
+      await tester.tap(choice);
+      await tester.pumpAndSettle();
+      await fill(tester);
+      await tap(tester, 'remote-backup-run');
+      expect(transfer.writes, 0);
+      expect(backup.restored, 0);
+      await tap(tester, 'backup-apply');
+      expect(backup.restored, 1);
+      expect(tester.takeException(), isNull);
+    });
     testWidgets('preview fits $size', (tester) async {
       await tester.binding.setSurfaceSize(size);
       addTearDown(() => tester.binding.setSurfaceSize(null));

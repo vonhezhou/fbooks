@@ -3362,6 +3362,138 @@ abstract class AppLocalizations {
   /// **'Data management'**
   String get dataManagement;
 
+  /// No description provided for @remoteBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted WebDAV backup'**
+  String get remoteBackup;
+
+  /// No description provided for @remoteBackupUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypt and upload'**
+  String get remoteBackupUpload;
+
+  /// No description provided for @remoteBackupPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Download and preview'**
+  String get remoteBackupPreview;
+
+  /// No description provided for @remoteBackupInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual uploads include notes, quotes, search history, source paths, covers and fonts. Book files are excluded. Maximum encrypted size is 32 MiB.'**
+  String get remoteBackupInfo;
+
+  /// No description provided for @remoteBackupSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'The ID is visible to the server. Keep the ID and your separate passphrase. A lost passphrase cannot be recovered.'**
+  String get remoteBackupSecret;
+
+  /// No description provided for @remoteBackupId.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup ID'**
+  String get remoteBackupId;
+
+  /// No description provided for @remoteBackupRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate HTTPS backup folder'**
+  String get remoteBackupRoot;
+
+  /// No description provided for @remoteBackupPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'WebDAV password'**
+  String get remoteBackupPassword;
+
+  /// No description provided for @remoteBackupPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup passphrase (12+ characters)'**
+  String get remoteBackupPassphrase;
+
+  /// No description provided for @remoteBackupRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat backup passphrase'**
+  String get remoteBackupRepeat;
+
+  /// No description provided for @remoteBackupMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passphrases do not match.'**
+  String get remoteBackupMismatch;
+
+  /// No description provided for @remoteBackupInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill all fields. Use 1–48 letters A–Z, digits, hyphens or underscores for the ID. Choose a passphrase different from your WebDAV password.'**
+  String get remoteBackupInput;
+
+  /// No description provided for @remoteBackupDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a separate HTTPS folder that does not overlap a file source or progress folder.'**
+  String get remoteBackupDirectory;
+
+  /// No description provided for @remoteBackupExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This ID already exists. Choose another to avoid overwriting it.'**
+  String get remoteBackupExists;
+
+  /// No description provided for @remoteBackupMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup not found. Check the folder and ID.'**
+  String get remoteBackupMissing;
+
+  /// No description provided for @remoteBackupLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup exceeds 32 MiB or the server limit.'**
+  String get remoteBackupLimit;
+
+  /// No description provided for @remoteBackupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect passphrase or damaged backup. Nothing was restored.'**
+  String get remoteBackupInvalid;
+
+  /// No description provided for @remoteBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation failed. Check the network, folder permissions and device storage.'**
+  String get remoteBackupFailed;
+
+  /// No description provided for @remoteBackupPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload unconfirmed. Download this ID to check before uploading again.'**
+  String get remoteBackupPending;
+
+  /// No description provided for @remoteBackupVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload verified. Keep this backup ID'**
+  String get remoteBackupVerified;
+
+  /// No description provided for @remoteBackupSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypting, uploading and verifying…'**
+  String get remoteBackupSending;
+
+  /// No description provided for @remoteBackupReceiving.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading, decrypting and verifying…'**
+  String get remoteBackupReceiving;
+
   /// No description provided for @backupRestore.
   ///
   /// In en, this message translates to:
