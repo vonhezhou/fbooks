@@ -936,7 +936,8 @@ void main() {
       final files = await restored
           .list(recursive: true)
           .where(
-            (entity) => entity is File && entity.path.contains('/library/'),
+            (entity) =>
+                entity is File && entity.uri.pathSegments.contains('library'),
           )
           .toList();
       await (files.single as File).writeAsString('tampered');

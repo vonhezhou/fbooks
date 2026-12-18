@@ -1,4 +1,5 @@
 *.pdf binary
+tool/flutter_patches/*.patch text eol=lf
 
 # 第三方许可证和历史日志保留发布原文。
 third_party/epub_pro/LICENSE -whitespace

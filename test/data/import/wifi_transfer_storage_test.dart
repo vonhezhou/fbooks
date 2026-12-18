@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:fbooks/application/library/wifi_transfer.dart';
 import 'package:fbooks/application/transfers/transfer_tasks.dart';
@@ -91,6 +92,31 @@ void main() {
       expect(reads, greaterThanOrEqualTo(2));
       expect(await directory.list().toList(), isEmpty);
       expect(transfer.state.pendingCount, 0);
+      dropAfterPreflight = false;
+      expect(await upload([1]), 202);
+    },
+  );
+
+  test(
+    'storage rejection finishes even if the sender withholds the tail',
+    () async {
+      dropAfterPreflight = true;
+      final url = transfer.state.url!;
+      final socket = await Socket.connect(url.host, url.port);
+      addTearDown(socket.destroy);
+      final reply = utf8.decodeStream(socket);
+      const checkpoint = 8 * 1024 * 1024;
+      socket.write(
+        'POST /upload?name=book.txt HTTP/1.1\r\nHost: ${url.authority}\r\n'
+        'X-Fbooks-Code: ${transfer.state.code}\r\n'
+        'Content-Length: ${checkpoint + 1}\r\n\r\n',
+      );
+      socket.add(Uint8List(checkpoint));
+      await socket.flush();
+      final response = await reply.timeout(const Duration(seconds: 5));
+      expect(response, startsWith('HTTP/1.1 507 '));
+      expect(response, contains('space'));
+      expect(await directory.list().toList(), isEmpty);
       dropAfterPreflight = false;
       expect(await upload([1]), 202);
     },

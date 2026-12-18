@@ -23,6 +23,20 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def tree_path(path):
+    # Windows SDK 含超出 MAX_PATH 的测试资源。仅文件树操作使用扩展路径，Git 仍用普通路径。
+    if os.name != "nt" or str(path).startswith("\\\\?\\"):
+        return path
+    name = str(path.absolute())
+    return Path("\\\\?\\UNC\\" + name[2:] if name.startswith("\\\\") else "\\\\?\\" + name)
+
+
+def original_source(path):
+    data = path.read_bytes()
+    # Windows 官方压缩包检出 CRLF，补丁清单记录 Git 中的 LF 字节。
+    return data.replace(b"\r\n", b"\n") if os.name == "nt" else data
+
+
 def patch_entries(manifest):
     return [{"target": TARGET, **manifest}, *manifest.get("additionalPatches", [])]
 
@@ -60,7 +74,8 @@ def validate_sdk(sdk, manifest, patched):
         # 每个补丁目标均须留在独立SDK内。
         target.resolve().relative_to(sdk.resolve())
         expected = entry["patchedSHA256" if patched else "originalSHA256"]
-        if digest(target) != expected:
+        actual = digest(target) if patched else hashlib.sha256(original_source(target)).hexdigest()
+        if actual != expected:
             raise RuntimeError("SDK 语义源码摘要不匹配：" + entry["target"])
 
 
@@ -128,7 +143,20 @@ def prepare(source, destination, manifest, patch):
             # APFS 写时复制，缓存也是独立文件；禁止共享可写缓存的符号链接。
             subprocess.run(["cp", "-cR", str(source), str(stage)], check=True)
         else:
-            shutil.copytree(source, stage, symlinks=True)
+            shutil.copytree(tree_path(source), tree_path(stage), symlinks=True)
+        if os.name == "nt":
+            for entry in patch_entries(manifest):
+                target = stage / entry["target"]
+                target.resolve().relative_to(stage.resolve())
+                target.write_bytes(original_source(target))
+            # 仅约束两个补丁目标，避免改变其他 SDK 文件的检出方式。
+            attributes = stage / ".git/info/attributes"
+            attributes.resolve().relative_to((stage / ".git").resolve())
+            attributes.parent.mkdir(exist_ok=True)
+            with attributes.open("a", encoding="utf-8", newline="\n") as rules:
+                rules.write("\n")
+                for name in expected_targets(manifest):
+                    rules.write(f"/{name} text eol=lf\n")
         for patch_path in [patch, *(PATCHES / entry["patchFile"] for entry in manifest.get("additionalPatches", []))]:
             subprocess.run(["git", "apply", "--check", str(patch_path)], cwd=stage, check=True)
             subprocess.run(["git", "apply", str(patch_path)], cwd=stage, check=True)
@@ -144,7 +172,7 @@ def prepare(source, destination, manifest, patch):
     finally:
         # stage 由本次唯一生成，绝不清理已有 SDK 或源目录。
         if stage.exists():
-            shutil.rmtree(stage)
+            shutil.rmtree(tree_path(stage))
     validate_sdk(source, manifest, patched=False)
 
 

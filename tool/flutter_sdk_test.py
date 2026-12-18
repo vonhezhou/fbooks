@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -41,6 +42,22 @@ class SDKValidationTest(unittest.TestCase):
         self.metadata["engineRevision"] = "different-engine"
         self.version.write_text(json.dumps(self.metadata))
         with self.assertRaisesRegex(RuntimeError, "engineRevision"):
+            flutter_sdk.validate_sdk(self.sdk, self.manifest, patched=False)
+
+    def test_windows_archive_line_endings_only_apply_to_unpatched_sources(self):
+        self.target.write_bytes(b"one\r\ntwo\r\n")
+        expected = hashlib.sha256(b"one\ntwo\n").hexdigest()
+        self.manifest.update(originalSHA256=expected, patchedSHA256=expected)
+        if os.name == "nt":
+            flutter_sdk.validate_sdk(self.sdk, self.manifest, patched=False)
+            self.assertEqual(self.target.read_bytes(), b"one\r\ntwo\r\n")
+        else:
+            with self.assertRaisesRegex(RuntimeError, "摘要不匹配"):
+                flutter_sdk.validate_sdk(self.sdk, self.manifest, patched=False)
+        with self.assertRaisesRegex(RuntimeError, "摘要不匹配"):
+            flutter_sdk.validate_sdk(self.sdk, self.manifest, patched=True)
+        self.target.write_bytes(b"one\r\ntampered\r\n")
+        with self.assertRaisesRegex(RuntimeError, "摘要不匹配"):
             flutter_sdk.validate_sdk(self.sdk, self.manifest, patched=False)
 
     def test_source_tampering_is_rejected_even_with_matching_version(self):

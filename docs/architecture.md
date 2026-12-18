@@ -1484,7 +1484,20 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   Windows/Linux 启动参数和批次规则有自动回归。Linux x86_64 已在虚拟显示下
   [验证单文件启动和续读](../tasks/reader-feature-backlog.md#历史记录)。
   Linux 测试账户临时注册默认应用后，GIO 可交接带中文和空格路径的 TXT。
-  Windows 原生运行和安装包文件关联仍待验。
+  Windows 启动参数和阅读位置已在桌面会话验证，安装包文件关联待验。
+
+### Windows 构建与文件交接
+
+- Windows 11 x64 使用 Visual Studio 2022 的 C++ 桌面开发工具、Windows SDK、匹配工具集的
+  ATL、NuGet、Git 和 Python 3。安全存储插件需要 ATL 的 `atlstr.h`。
+  依次运行 `python tool/flutter_sdk.py --prepare --source <Flutter目录>`、
+  `python tool/flutter_sdk.py pub get --enforce-lockfile` 和
+  `python tool/flutter_sdk.py build windows --release --no-pub`。
+  脚本仅在校验 Windows 原始源码时归一化 CRLF，补丁和补丁后文件按原始字节校验。
+  独立副本仅对两个目标固定 LF，扩展路径只用于复制和清理文件树。
+- 保留 `build/windows/x64/runner/Release` 整个目录，使用 `fbooks.exe -- "文件路径"`
+  启动。SSH 服务会话可能无法创建图形表面，窗口检查需在用户桌面会话运行。
+  [验收记录](../tasks/reader-feature-backlog.md#历史记录)区分程序启动、定位恢复和画面验证。
 
 ### Linux 本地安装包
 
@@ -1718,8 +1731,9 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
   [新身份真机前置](validation/wifi-ios-inbound-privacy-applicability-20261201.json)首次启停
   无系统许可操作、12表空库保持，但跨子网Mac直连5秒超时，未完成HTTP/收书，不称
   权限拒绝或AP隔离。Linux Release 已在隔离网络验证口令拒绝、上传断开后恢复、
-  重复收书和停止监听。跨设备无线收书、网络切换、AP隔离、Windows运行及存储空间
-  耗尽仍待对应环境验收。旧“首次授权未测”是历史记录，以本适用性校正为准。
+  重复收书和停止监听。Windows 已通过 SSH 隧道验证收书。流式上传中途发现空间不足或
+  容量不可读时先清理临时文件并发送错误响应，最多再等一秒排空在途数据，降低 Windows
+  连接重置导致错误响应丢失的风险。局域网直连、网络切换、AP 隔离及真实磁盘耗尽仍待验。旧“首次授权未测”是历史记录，以本适用性校正为准。
   HTTP 故障、超限、取消、初始化失败、导入失败恢复及清理日志有自动回归覆盖。
 
 
@@ -1842,6 +1856,7 @@ SVG 预览沿用 `ReaderImage`，不加载额外资源，图内文字不参与�
   耳机中断订阅。Android/iOS/macOS 提供原生媒体控制，Windows/Linux 提供应用内
   控制。本地播放使用 `just_audio`，Windows/Linux 后端使用 `just_audio_media_kit`
   及平台解码库。初始化失败可重试并保留已创建的 handler。
+  Windows 已通过虚拟音频设备验证 MP3 播放、暂停、定位和按保存位置重新加载。
   Linux Release 已通过 PulseAudio 虚拟输出验证 MP3 播放、暂停、定位和冷启动续播，
   M4A 和 M4B 已验证 AAC 音轨播放、暂停与位置保存。硬件出声和音质仍待实机确认。
   Android 发布版通过[资源保留规则](../android/app/src/main/res/raw/fbooks_media_keep.xml)保留按名称查找的

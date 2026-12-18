@@ -258,6 +258,7 @@ class LocalWifiTransfer implements WifiTransfer {
     String body, {
     bool html = false,
     bool discardBody = true,
+    Future<void>? pendingUpload,
   }) async {
     // 先订阅再响应，避免 Dart HTTP 自动等完整请求体排空后才发送拒绝信息。
     final discarded = discardBody
@@ -276,6 +277,15 @@ class LocalWifiTransfer implements WifiTransfer {
         "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",
       );
       request.response.write(body);
+      if (pendingUpload != null) {
+        // Windows 在仍有上传数据时关连接可能发出 RST，客户端会丢失空间错误。
+        // 先发响应，再给在途数据短暂的排空机会，不阻塞下一本上传。
+        await request.response.flush();
+        await pendingUpload.timeout(
+          const Duration(seconds: 1),
+          onTimeout: () {},
+        );
+      }
       await request.response.close();
     } finally {
       await discarded?.cancel();
@@ -764,7 +774,17 @@ class LocalWifiTransfer implements WifiTransfer {
       } catch (_) {}
     }();
     try {
-      await _reply(request, status, response, discardBody: false);
+      await _reply(
+        request,
+        status,
+        response,
+        discardBody: false,
+        pendingUpload:
+            status == HttpStatus.insufficientStorage ||
+                status == HttpStatus.serviceUnavailable
+            ? discarded
+            : null,
+      );
     } catch (_) {
       /* 断开连接后已提交的待导入批次继续保留。 */
     } finally {
