@@ -187,12 +187,21 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                _mapped && !_failed
-                    ? strings.epubOriginalResume
-                    : strings.epubOriginalPosition,
-                style: Theme.of(context).textTheme.bodySmall,
-                textAlign: TextAlign.center,
+              // 两种提示可能换行不同，切换时不能改变已核对的 WebView 视口。
+              IndexedStack(
+                index: _mapped && !_failed ? 1 : 0,
+                alignment: Alignment.center,
+                children: [
+                  for (final message in [
+                    strings.epubOriginalPosition,
+                    strings.epubOriginalResume,
+                  ])
+                    Text(
+                      message,
+                      style: Theme.of(context).textTheme.bodySmall,
+                      textAlign: TextAlign.center,
+                    ),
+                ],
               ),
               Row(
                 children: [
