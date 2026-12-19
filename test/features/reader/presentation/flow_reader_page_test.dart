@@ -343,8 +343,8 @@ void main() {
     await create;
     final proof = notes.items.single.anchorProof;
     expect(proof, isNotNull);
-    expect(page().highlights.single.annotation.note, '初稿');
-    final originalHit = page().highlights.single;
+    expect(page().highlights.single.annotation!.note, '初稿');
+    final originalHit = page().highlights.single as ResolvedReadingHighlight;
     final edit = page().onEdit!(originalHit);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('annotation-color-blue')));
@@ -352,7 +352,7 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     await edit;
-    final edited = page().highlights.single;
+    final edited = page().highlights.single as ResolvedReadingHighlight;
     expect(edited.color, AnnotationColor.blue);
     expect(edited.annotation.note, '修订');
     expect(edited.annotation.anchorProof, proof);
@@ -1824,6 +1824,64 @@ void main() {
     }
   }
   for (final follow in [true, false]) {
+    testWidgets('原版朗读临时高亮不可编辑，暂停清除，章节跟随 $follow', (tester) async {
+      const book = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [
+          FlowChapter(index: 0, title: 'First', text: 'One.', sourceKey: 'epub:a#'),
+          FlowChapter(index: 1, title: 'Second', text: 'Two.', sourceKey: 'epub:b#'),
+        ],
+      );
+      final engine = speech_support.SpeechTestEngine();
+      final controller = SpeechController(
+        engine: engine,
+        repository: speech_support.SpeechTestStore(),
+        publications: speech_support.SpeechTestPublications(),
+        sessions: speech_support.SpeechTestSessions()..content = book.chapters,
+      );
+      await controller.initialize();
+      controller.setFollow(follow);
+      await tester.pumpWidget(
+        _readerApp(
+          book,
+          speechController: controller,
+          sessionFactory: _FixedSessionFactory(
+            _EvidenceSession(book, scope: 'original-file'),
+          ),
+          preferences: const TextReadingPreferences(epubEngine: EpubEngine.original),
+        ),
+      );
+      await tester.pumpAndSettle();
+      EpubOriginalPage page() =>
+          tester.widget<EpubOriginalPage>(find.byType(EpubOriginalPage));
+      await tester.tap(find.byKey(const Key('epub-original-tools')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Read aloud'));
+      await tester.pumpAndSettle();
+      expect(find.text('Read from current position'), findsNothing);
+      Navigator.pop(tester.element(find.text('Read aloud').last));
+      await tester.pumpAndSettle();
+      await controller.add(speech_support.book(_publicationId), play: true);
+      await tester.pumpAndSettle();
+      final mapping = EpubOriginalPosition.match(book.chapters.first, (
+        body: 'One.',
+        start: 0,
+        scroll: (0, 0),
+        size: (400, 800),
+      ))!;
+      expect(mapping.highlights(page().highlights), [0, 4, AnnotationColor.blue.index]);
+      expect(mapping.matchingHighlights(page().highlights, [(0, 4)]), isEmpty);
+      engine.finish();
+      await tester.pumpAndSettle();
+      expect(find.text(follow ? 'Second' : 'First'), findsOneWidget);
+      expect(page().highlights.single.locator.textSegments.single.chapterIndex, 1);
+      await controller.pause();
+      await tester.pumpAndSettle();
+      expect(page().highlights, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+      await controller.close();
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
     testWidgets('speech passage highlight and chapter following $follow', (
       tester,
     ) async {
@@ -1872,13 +1930,37 @@ void main() {
       await controller.close();
     });
   }
-  for (final follow in [true, false]) {
+  for (final (follow, original) in [
+    (true, false),
+    (false, false),
+    (true, true),
+    (false, true),
+  ]) {
     testWidgets(
-      'EPUB narration highlights canonical passages and follows chapters $follow',
+      'EPUB narration highlights canonical passages and follows chapters $follow original=$original',
       (tester) async {
         const document = FlowDocument(
           publicationId: _publicationId,
-          chapters: speech_support.chapters,
+          chapters: [
+            FlowChapter(
+              index: 0,
+              title: 'A',
+              sourceKey: 'epub:a#',
+              text: 'First sentence.',
+            ),
+            FlowChapter(
+              index: 1,
+              title: 'Empty',
+              sourceKey: 'epub:empty#',
+              text: ' ',
+            ),
+            FlowChapter(
+              index: 2,
+              title: 'B',
+              sourceKey: 'epub:b#',
+              text: 'Last sentence.',
+            ),
+          ],
         );
         final index = FlowTextIndex(document.chapters[2]);
         final plan = MediaOverlayPlan(
@@ -1922,6 +2004,11 @@ void main() {
             document,
             overlayController: controller,
             sessionFactory: factory,
+            preferences: TextReadingPreferences(
+              epubEngine: original
+                  ? EpubEngine.original
+                  : EpubEngine.standard,
+            ),
           ),
         );
         await tester.pumpAndSettle();
@@ -1929,35 +2016,54 @@ void main() {
         await tester.pumpAndSettle();
         await started;
         await tester.pumpAndSettle();
-        final current = tester
-            .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
-            .where((view) => !view.previewOnly)
-            .single;
-        expect(current.chapter.index, follow ? 2 : 0);
-        expect(
-          tester
-              .widgetList<FlowBookSelectionView>(
-                find.byType(FlowBookSelectionView),
+        EpubOriginalPage page() =>
+            tester.widget<EpubOriginalPage>(find.byType(EpubOriginalPage));
+        if (original) {
+          expect(find.text(follow ? 'B' : 'A'), findsOneWidget);
+          expect(page().onOverlay, isNotNull);
+          expect(
+            page().highlights.single.locator,
+            same(plan.cues.single.locator),
+          );
+        } else {
+          final current = tester
+              .widgetList<FlowChapterRenderer>(
+                find.byType(FlowChapterRenderer),
               )
               .where((view) => !view.previewOnly)
-              .single
-              .annotations
-              .any((annotation) => annotation is TransientReadingHighlight),
-          true,
-        );
+              .single;
+          expect(current.chapter.index, follow ? 2 : 0);
+          expect(
+            tester
+                .widgetList<FlowBookSelectionView>(
+                  find.byType(FlowBookSelectionView),
+                )
+                .where((view) => !view.previewOnly)
+                .single
+                .annotations
+                .any((annotation) => annotation is TransientReadingHighlight),
+            true,
+          );
+        }
         final paused = controller.pause();
         await tester.pumpAndSettle();
         await paused;
-        final pausedView = tester
-            .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
-            .where((view) => !view.previewOnly)
-            .single;
-        expect(
-          pausedView.annotations.any(
-            (annotation) => annotation is TransientReadingHighlight,
-          ),
-          false,
-        );
+        if (original) {
+          expect(page().highlights, isEmpty);
+        } else {
+          final pausedView = tester
+              .widgetList<FlowChapterRenderer>(
+                find.byType(FlowChapterRenderer),
+              )
+              .where((view) => !view.previewOnly)
+              .single;
+          expect(
+            pausedView.annotations.any(
+              (annotation) => annotation is TransientReadingHighlight,
+            ),
+            false,
+          );
+        }
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());
         final closing = controller.close();
@@ -1967,6 +2073,9 @@ void main() {
         await tester.pump();
         await closing;
       },
+      variant: original
+          ? TargetPlatformVariant.only(TargetPlatform.android)
+          : const DefaultTestVariant(),
     );
   }
   testWidgets('EPUB narration follows a later range within the same chapter', (
@@ -5099,23 +5208,17 @@ class _OverlaySessionFactory implements FlowReadingSessionFactory {
       _OverlaySession(document, plan);
 }
 
-class _OverlaySession
-    implements FlowReadingSession, FlowMediaOverlayReadingSession {
-  const _OverlaySession(this.document, this.plan);
-  @override
-  final FlowDocument document;
+class _OverlaySession extends _EvidenceSession
+    implements FlowMediaOverlayReadingSession {
+  _OverlaySession(super.document, this.plan) : super(scope: 'original-file');
   final MediaOverlayPlan plan;
   @override
   Future<bool> isMediaOverlayCurrent() async => true;
   @override
   bool get hasMediaOverlay => true;
   @override
-  Future<FlowChapter> loadChapter(int index) async => document.chapters[index];
-  @override
   Future<MediaOverlayPlan?> loadMediaOverlay() async => plan;
   @override
   Future<Uri> prepareOverlayAudio(String resource, Uri cacheRoot) async =>
       Uri.file('/tmp/book.m4a');
-  @override
-  Future<void> close() async {}
 }

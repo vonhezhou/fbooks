@@ -507,6 +507,16 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   // 关闭原版后，本次阅读保留用户主动切回的标准视图。
   bool _originalDismissed = false;
   bool _originalVisible = false;
+  final _originalKey = GlobalKey<EpubOriginalPageState>();
+
+  void _followPlayback(TextOffsetLocator target) {
+    if (_originalVisible) {
+      _originalKey.currentState?.followPlayback(target);
+    } else {
+      _goToTextLocator(target, showControls: false);
+    }
+  }
+
   (FlowChapter, EpubEngine, EpubWritingMode)? _checkedOriginal;
 
   @override
@@ -537,7 +547,32 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
               initialChapter: chapter,
               initialPosition: initial,
               open: open,
-              highlights: reader.watch(flowConfirmedHighlightsProvider(session)),
+              key: _originalKey,
+              highlights: _withOverlayAnnotation(
+                _withSpeechAnnotation(
+                  reader.watch(flowConfirmedHighlightsProvider(session)),
+                  reader.watch(speechPlaybackProvider).asData?.value,
+                ),
+                reader.watch(mediaOverlayPlaybackProvider).asData?.value,
+              ),
+              onSpeech: (current) => showSpeechPlayer(
+                context,
+                start: current == null
+                    ? null
+                    : SpeechQueueItem(
+                        publicationId: session.document.publicationId,
+                        title: widget.title,
+                        locator: current,
+                      ),
+              ),
+              onOverlay: session is FlowMediaOverlayReadingSession &&
+                      (session as FlowMediaOverlayReadingSession).hasMediaOverlay
+                  ? () => showMediaOverlayPlayer(
+                      context,
+                      publicationId: session.document.publicationId,
+                      title: widget.title,
+                    )
+                  : null,
               onAnnotate: (locator, quote, withNote) async {
                 if (!mounted || !identical(session, widget.session)) return;
                 await _createAnnotation(
@@ -767,13 +802,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           ref.read(speechControllerProvider).follow &&
           ReaderPaneScope.isActive(context)) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted &&
-              ReaderPaneScope.isActive(context) &&
-              identical(
-                ref.read(speechControllerProvider).state.current?.locator,
-                current!.locator,
-              )) {
-            _goToTextLocator(current.locator, showControls: false);
+          if (!mounted || !ReaderPaneScope.isActive(context)) return;
+          final controller = ref.read(speechControllerProvider);
+          if (controller.follow &&
+              controller.state.status == SpeechPlaybackStatus.playing &&
+              identical(controller.state.current?.locator, current!.locator)) {
+            _followPlayback(current.locator);
           }
         });
       }
@@ -795,12 +829,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
               old?.start != range.start ||
               old?.revision != range.revision)) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || !ReaderPaneScope.isActive(context)) return;
           final active = ref.read(mediaOverlayControllerProvider).state;
-          if (mounted &&
-              ReaderPaneScope.isActive(context) &&
+          if (active.follow &&
               active.status == AudioPlaybackStatus.playing &&
               identical(active.cue?.locator, cue!.locator)) {
-            _goToTextLocator(cue.locator, showControls: false);
+            _followPlayback(cue.locator);
           }
         });
       }

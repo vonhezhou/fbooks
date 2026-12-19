@@ -78,6 +78,8 @@ class EpubOriginalPage extends StatefulWidget {
     super.key,
     required this.session,
     required this.initialChapter,
+    this.onSpeech,
+    this.onOverlay,
     this.initialPosition,
     required this.open,
     this.onAnnotate,
@@ -90,6 +92,8 @@ class EpubOriginalPage extends StatefulWidget {
 
   final FlowReadingSession session;
   final int initialChapter;
+  final ValueChanged<TextOffsetLocator?>? onSpeech;
+  final VoidCallback? onOverlay;
   final TextOffsetLocator? initialPosition;
   final OpenEpubOriginal open;
   final Future<void> Function(ReadingLocator, String, bool)? onAnnotate;
@@ -98,13 +102,13 @@ class EpubOriginalPage extends StatefulWidget {
   final Future<void> Function(int, ValueChanged<FlowTableOfContentsEntry>)?
   onContents;
   final ReaderSearchController? search;
-  final List<ResolvedReadingHighlight> highlights;
+  final List<ReadingHighlight> highlights;
 
   @override
-  State<EpubOriginalPage> createState() => _EpubOriginalPageState();
+  State<EpubOriginalPage> createState() => EpubOriginalPageState();
 }
 
-class _EpubOriginalPageState extends State<EpubOriginalPage> {
+class EpubOriginalPageState extends State<EpubOriginalPage> {
   late int _chapter = widget.initialChapter;
   int _attempt = 0;
   bool _failed = false;
@@ -139,6 +143,39 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
   }
 
   final _dictionary = FlowDictionary();
+
+  Future<void> _speech() async {
+    final attempt = _attempt;
+    final current = await _key.currentState?.position(bookmark: true);
+    if (mounted &&
+        !_closing &&
+        attempt == _attempt &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      widget.onSpeech?.call(current);
+    }
+  }
+
+  bool _matchesChapter(TextOffsetLocator target) {
+    final chapters = widget.session.document.chapters;
+    final range = target.textRange;
+    return range != null &&
+        target.chapterIndex >= 0 &&
+        target.chapterIndex < chapters.length &&
+        chapters[target.chapterIndex].sourceKey == range.chapterKey &&
+        (target.chapterId == null || target.chapterId == range.chapterKey);
+  }
+
+  // 播放器可能盖在阅读页上，跟随时不关闭播放器，也不打断批注编辑。
+  void followPlayback(TextOffsetLocator target) {
+    if (_closing || _annotating || !_matchesChapter(target)) return;
+    if (target.chapterIndex != _chapter) {
+      _show(target.chapterIndex, jump: target);
+    } else if (_mapped) {
+      unawaited(_key.currentState?.seek(target));
+    } else if (!_failed) {
+      setState(() => _jump = target);
+    }
+  }
 
   Future<void> _bookmarks() async {
     final attempt = _attempt;
@@ -258,13 +295,7 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
     final target = locator.textSegments.firstOrNull;
     if (!mounted || _closing || target == null) return;
     final state = _key.currentState;
-    final chapters = widget.session.document.chapters;
-    final range = target.textRange;
-    if (range == null ||
-        target.chapterIndex < 0 ||
-        target.chapterIndex >= chapters.length ||
-        chapters[target.chapterIndex].sourceKey != range.chapterKey ||
-        (target.chapterId != null && target.chapterId != range.chapterKey)) {
+    if (!_matchesChapter(target)) {
       _unavailable();
       return;
     }
@@ -340,6 +371,16 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
                     value: _bookmarks,
                     child: Text(strings.bookmarks),
                   ),
+                  if (widget.onSpeech != null)
+                    PopupMenuItem(
+                      value: _speech,
+                      child: Text(strings.speechTitle),
+                    ),
+                  if (widget.onOverlay case final overlay?)
+                    PopupMenuItem(
+                      value: overlay,
+                      child: Text(strings.mediaOverlayTitle),
+                    ),
                   if (widget.search case final search?)
                     PopupMenuItem(
                       value: () => showReaderSearch(
@@ -510,7 +551,7 @@ class _OriginalChapter extends StatefulWidget {
   final VoidCallback onUnmapped;
   final ValueChanged<FlowLinkTarget> onLink;
   final ValueChanged<List<ResolvedReadingHighlight>> onEdit;
-  final List<ResolvedReadingHighlight> highlights;
+  final List<ReadingHighlight> highlights;
 
   @override
   State<_OriginalChapter> createState() => _OriginalChapterState();
@@ -522,6 +563,7 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   bool _ready = false;
   Timer? _deadline;
   EpubOriginalPosition? _position;
+  TextOffsetLocator? _pendingSeek;
 
   bool get _canMeasure {
     final session = widget.session;
@@ -548,15 +590,20 @@ class _OriginalChapterState extends State<_OriginalChapter> {
       }
       var match = EpubOriginalPosition.match(content, view);
       if (match == null) return;
-      final seek = match.restore(widget.initial);
-      if (widget.initial?.textRange != null && seek == null) return;
+      final initial = widget.initial;
+      final seek = match.restore(initial);
+      if (initial?.textRange != null && seek == null) return;
       if (seek != null && seek > 0) {
         final restored = await readOriginalViewport(channel, seek: seek);
         if (!mounted || restored == null || restored.body != view.body) return;
         match = EpubOriginalPosition.match(content, restored);
       }
       _position = match;
-      if (match != null) widget.onMapped();
+      if (match != null) {
+        widget.onMapped();
+        // 合成首帧期间可能已播放到下一句，完成定位后追到最新范围。
+        if (!identical(initial, widget.initial)) _pendingSeek = widget.initial;
+      }
     } on StateError {
       // 切换版本或关闭会话时，读取可能已失效。
     } on Exception {
@@ -598,7 +645,7 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   }
 
   bool _hasHighlights = false;
-  List<ResolvedReadingHighlight>? _paintedItems;
+  List<ReadingHighlight>? _paintedItems;
   bool _warned = false;
   Future<void> _paintHighlights() async {
     final match = _position;
@@ -661,7 +708,8 @@ class _OriginalChapterState extends State<_OriginalChapter> {
       if (!mounted || hits.isEmpty || !identical(items, widget.highlights)) {
         return;
       }
-      widget.onEdit(match.matchingHighlights(items, hits).toList());
+      final edits = match.matchingHighlights(items, hits).toList();
+      if (edits.isNotEmpty) widget.onEdit(edits);
     } on Exception {
       // 平台视图已关闭时丢弃点击。
     }
@@ -736,6 +784,10 @@ class _OriginalChapterState extends State<_OriginalChapter> {
           _deadline?.cancel();
           setState(() => _ready = true);
           if (_position == null) widget.onUnmapped();
+          if (_pendingSeek case final target?) {
+            _pendingSeek = null;
+            unawaited(seek(target));
+          }
           unawaited(_paintHighlights());
         case 'failed':
           _fail();

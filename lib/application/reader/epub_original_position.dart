@@ -80,7 +80,7 @@ class EpubOriginalPosition {
   late final _offsets = FlowTextIndex.paragraphOffsets(_body);
 
   /// 通道只接收起止偏移和颜色编号，不发送笔记、引文或标识符。
-  List<int> highlights(Iterable<ResolvedReadingHighlight> items) {
+  List<int> highlights(Iterable<ReadingHighlight> items) {
     return [
       for (final segment in _segments(items).take(4096)) ...[
         segment.start,
@@ -91,16 +91,20 @@ class EpubOriginalPosition {
   }
 
   Iterable<ResolvedReadingHighlight> matchingHighlights(
-    Iterable<ResolvedReadingHighlight> items,
+    Iterable<ReadingHighlight> items,
     List<(int, int)> hits,
   ) sync* {
     for (final segment in _segments(items).take(4096)) {
-      if (hits.contains((segment.start, segment.end))) yield segment.item;
+      final item = segment.item;
+      if (item is ResolvedReadingHighlight &&
+          hits.contains((segment.start, segment.end))) {
+        yield item;
+      }
     }
   }
 
-  Iterable<({int start, int end, ResolvedReadingHighlight item})> _segments(
-    Iterable<ResolvedReadingHighlight> items,
+  Iterable<({int start, int end, ReadingHighlight item})> _segments(
+    Iterable<ReadingHighlight> items,
   ) sync* {
     for (final item in items) {
       for (final segment in item.locator.textSegments) {
