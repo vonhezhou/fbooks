@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
 
 typedef OriginalResource = ({String mimeType, Uint8List bytes});
 
@@ -9,6 +10,7 @@ abstract interface class EpubOriginal {
   Uri get location;
   bool get fixed;
   Future<OriginalResource?> read(Uri url);
+  FlowLinkTarget? linkAt(int id);
   Future<void> close();
 }
 

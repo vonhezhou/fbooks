@@ -6,6 +6,7 @@ import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_link_resolver.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
+import 'package:fbooks/features/reader/presentation/flow_footnote_dialog.dart';
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
@@ -159,22 +160,29 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
     );
   }
 
-  Future<void> _contents(FlowTableOfContentsEntry entry) async {
-    final attempt = _attempt;
+  int _linkRequest = 0;
+
+  Future<void> _contents(FlowTableOfContentsEntry entry) => _follow(
+    FlowLinkTarget(chapterIndex: entry.chapterIndex, anchor: entry.anchor),
+    previewNote: false,
+  );
+
+  Future<void> _follow(FlowLinkTarget target, {bool previewNote = true}) async {
     if (!mounted || _closing) return;
-    if (entry.anchor?.isNotEmpty != true) {
-      if (entry.chapterIndex >= 0 &&
-          entry.chapterIndex < widget.session.document.chapters.length) {
-        _show(entry.chapterIndex, fromContents: true);
-      }
+    final attempt = _attempt;
+    final request = ++_linkRequest;
+    if (target.chapterIndex < 0 ||
+        target.chapterIndex >= widget.session.document.chapters.length) {
+      _unavailable();
+      return;
+    }
+    if (target.anchor?.isNotEmpty != true && !target.isFootnote) {
+      _show(target.chapterIndex, fromContents: true);
       return;
     }
     FlowLinkContent? content;
     try {
-      content = await resolveFlowLink(
-        widget.session,
-        FlowLinkTarget(chapterIndex: entry.chapterIndex, anchor: entry.anchor),
-      );
+      content = await resolveFlowLink(widget.session, target);
     } on Exception {
       // 锚点无法核对时不猜测章内位置。
     } on StateError {
@@ -183,13 +191,31 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
     if (!mounted ||
         _closing ||
         attempt != _attempt ||
+        request != _linkRequest ||
         ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
     if (content == null) {
-      _unavailable();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).readingLinkUnavailable),
+        ),
+      );
+      return;
+    }
+    final destination = content.locator;
+    final note = content.footnote;
+    if (previewNote && note != null) {
+      await showDialog<void>(
+        context: context,
+        builder: (_) => FlowFootnoteDialog(
+          footnote: note,
+          onLinkSelected: _follow,
+          onShowInText: () => _select(destination),
+        ),
+      );
     } else {
-      await _select(content.locator);
+      await _select(destination);
     }
   }
 
@@ -365,6 +391,7 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
                   sameChapter: chapter == widget.initialChapter,
                   highlights: widget.highlights,
                   onEdit: _edit,
+                  onLink: _follow,
                   initial:
                       _jump ??
                       (!_fromContents && chapter == widget.initialChapter
@@ -471,6 +498,7 @@ class _OriginalChapter extends StatefulWidget {
     required this.onUnmapped,
     required this.highlights,
     required this.onEdit,
+    required this.onLink,
   });
   final Future<EpubOriginal> Function(bool Function() cancelled) open;
   final VoidCallback onFailure;
@@ -480,6 +508,7 @@ class _OriginalChapter extends StatefulWidget {
   final TextOffsetLocator? initial;
   final VoidCallback onMapped;
   final VoidCallback onUnmapped;
+  final ValueChanged<FlowLinkTarget> onLink;
   final ValueChanged<List<ResolvedReadingHighlight>> onEdit;
   final List<ResolvedReadingHighlight> highlights;
 
@@ -684,6 +713,12 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     channel.setMethodCallHandler((call) async {
       if (!mounted || channel != _channel) return null;
       switch (call.method) {
+        case 'link':
+          if (!_ready) return null;
+          if (call.arguments case final int id) {
+            final target = source.linkAt(id);
+            if (target != null) widget.onLink(target);
+          }
         case 'tap':
           if (call.arguments case [num x, num y]) {
             unawaited(_hit(x.toDouble(), y.toDouble()));

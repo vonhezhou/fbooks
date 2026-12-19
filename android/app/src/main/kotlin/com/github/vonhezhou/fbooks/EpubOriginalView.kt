@@ -115,7 +115,16 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
             displayZoomControls = false
         }
         content.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                val prefix = "$url?fbooks-link="
+                val address = request.url.toString()
+                if (origin == host && request.isForMainFrame && request.hasGesture() &&
+                    request.method == "GET" && address.startsWith(prefix)) {
+                    val id = address.substring(prefix.length).toIntOrNull()
+                    if (id != null && id in 0..4095) channel.invokeMethod("link", id)
+                }
+                return true
+            }
 
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
                 val target = request.url

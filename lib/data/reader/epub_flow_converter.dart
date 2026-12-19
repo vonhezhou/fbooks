@@ -18,6 +18,7 @@ import 'package:fbooks/data/reader/markup_document.dart';
 import 'package:fbooks/data/reader/mathml_formula.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
 import 'package:path/path.dart' as path;

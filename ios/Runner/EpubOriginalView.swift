@@ -199,6 +199,17 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
     _ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
     decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void
   ) {
+    if let page, action.navigationType == .linkActivated,
+      action.sourceFrame.isMainFrame, action.targetFrame?.isMainFrame == true,
+      let address = action.request.url?.absoluteString {
+      let prefix = page.absoluteString + "?fbooks-link="
+      if address.hasPrefix(prefix), let id = Int(address.dropFirst(prefix.count)),
+        (0..<4096).contains(id) {
+        channel.invokeMethod("link", arguments: id)
+      }
+      decisionHandler(.cancel)
+      return
+    }
     decisionHandler(
       action.targetFrame?.isMainFrame == true && page != nil && action.request.url == page
         ? .allow : .cancel)

@@ -2,10 +2,11 @@ part of 'epub_flow_converter.dart';
 
 /// 单章资源只在回调内可读。宿主还须禁用书籍脚本、限制导航并执行内容安全策略。
 class EpubWebChapter {
-  EpubWebChapter._(this.location, this.isFixedLayout, this._read);
+  EpubWebChapter._(this.location, this.isFixedLayout, this.links, this._read);
 
   final Uri location;
   final bool isFixedLayout;
+  final List<FlowLinkTarget> links;
   final EpubStyleResource? Function(Uri) _read;
   static int _nextId = 0;
 
@@ -36,6 +37,7 @@ extension EpubWebSource on EpubFlowConverter {
     int spineIndex,
     Future<T> Function(EpubWebChapter chapter) consume, {
     String? chapterKey,
+    List<String?> chapterKeys = const [],
     String? host,
   }) => _useArchive(file, (book) async {
     final package = readEpubPackageXml(book);
@@ -106,6 +108,7 @@ extension EpubWebSource on EpubFlowConverter {
       if (selected) page = url;
     }
     if (page == null) throw const FormatException('EPUB chapter unavailable');
+    final links = <FlowLinkTarget>[];
     var closed = false;
     EpubStyleResource? read(Uri url) {
       if (closed) throw StateError('EPUB web chapter closed');
@@ -134,6 +137,8 @@ extension EpubWebSource on EpubFlowConverter {
         for (final node in doc.querySelectorAll('[ping]')) {
           node.attributes.remove('ping');
         }
+        links.clear();
+        _prepareOriginalLinks(doc, chapterKey, chapterKeys, links);
         return (bytes: utf8.encode(doc.outerHtml), mimeType: 'text/html');
       }
       if (EpubFontObfuscation.isSupportedFont(mimeType)) {
@@ -150,9 +155,61 @@ extension EpubWebSource on EpubFlowConverter {
         resources[page]!.name,
         packageXml: package,
       );
-      return await consume(EpubWebChapter._(page, fixed, read));
+      return await consume(EpubWebChapter._(page, fixed, links, read));
     } finally {
       closed = true;
     }
   });
+}
+
+/// 原件路径随转换方式不同，以本次阅读会话的来源键为准，不把 spine 下标当作章节号。
+void _prepareOriginalLinks(
+  dom.Document doc,
+  String? sourceKey,
+  List<String?> keys,
+  List<FlowLinkTarget> links,
+) {
+  // 多个目录项可能指向同一资源。重复键记为 null，禁止按出现顺序猜测。
+  final paths = <String, int?>{};
+  final exact = <String, int?>{};
+  for (final (i, key) in keys.indexed) {
+    if (key == null || !key.startsWith('epub:') || !key.contains('#')) continue;
+    final path = key.substring(5, key.indexOf('#'));
+    paths[path] = paths.containsKey(path) ? null : i;
+    exact[key] = exact.containsKey(key) ? null : i;
+  }
+  final source = sourceKey?.split('#').first.substring(5);
+  for (final node in doc.querySelectorAll('a[href], area[href]')) {
+    final href = node.attributes.remove('href')?.trim();
+    node.attributes.remove('target');
+    node.attributes.remove('download');
+    if (href == null || links.length >= EpubFlowConverter.maxEntries) continue;
+    final uri = Uri.tryParse(href);
+    if (uri == null || uri.hasQuery || uri.hasScheme || uri.hasAuthority) {
+      continue;
+    }
+    final path = resolveEpubPath(source, href);
+    if (path == null || !paths.containsKey(path)) continue;
+    String? anchor;
+    try {
+      if (uri.fragment.isNotEmpty) anchor = Uri.decodeComponent(uri.fragment);
+    } on FormatException {
+      continue;
+    }
+    final target = 'epub:$path#${anchor ?? ''}';
+    final index = exact.containsKey(target) ? exact[target] : paths[path];
+    if (index == null) continue;
+    final note =
+        (node.attributes['epub:type'] ?? '')
+            .split(RegExp(r'\s+'))
+            .contains('noteref') ||
+        node.attributes['role'] == 'doc-noteref' ||
+        node.attributes['rel'] == 'footnote';
+    if (note && anchor == null) continue;
+    // 平台仅拦截当前主文档的显式点击。目标、锚点和脚注语义都留在应用内。
+    node.attributes['href'] = '?fbooks-link=${links.length}';
+    links.add(
+      FlowLinkTarget(chapterIndex: index, anchor: anchor, isFootnote: note),
+    );
+  }
 }

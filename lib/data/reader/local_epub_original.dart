@@ -7,6 +7,7 @@ import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/data/reader/epub_flow_converter.dart';
 import 'package:fbooks/data/reader/epub_source_snapshots.dart';
 import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 
 class LocalEpubOriginal implements EpubOriginal {
@@ -18,6 +19,14 @@ class LocalEpubOriginal implements EpubOriginal {
   final _pending = <int, Completer<OriginalResource?>>{};
   static int _nextHost = 0;
   SendPort? _commands;
+  List<FlowLinkTarget> _links = const [];
+
+  @override
+  FlowLinkTarget? linkAt(int id) =>
+      _closing == null && !_exited.isCompleted && id >= 0 && id < _links.length
+      ? _links[id]
+      : null;
+
   var _next = 0;
   Future<void>? _closing;
   @override
@@ -73,6 +82,7 @@ class LocalEpubOriginal implements EpubOriginal {
         (
           snapshot.file.path,
           key,
+          [for (final chapter in document.chapters) chapter.sourceKey],
           'reader-${++_nextHost}',
           view._events.sendPort,
         ),
@@ -94,8 +104,10 @@ class LocalEpubOriginal implements EpubOriginal {
     }
   }
 
-  static Future<void> _serve((String, String, String, SendPort) args) async {
-    final (path, key, host, events) = args;
+  static Future<void> _serve(
+    (String, String, List<String?>, String, SendPort) args,
+  ) async {
+    final (path, key, keys, host, events) = args;
     final requests = ReceivePort();
     try {
       await EpubFlowConverter().useWebChapter(
@@ -116,10 +128,12 @@ class LocalEpubOriginal implements EpubOriginal {
             final result = chapter.read(uri);
             bytes += result?.bytes.length ?? 0;
             if (bytes > EpubFlowConverter.maxExpandedBytes) break;
+            if (uri == chapter.location) events.send(chapter.links);
             events.send((id, result));
           }
         },
         chapterKey: key,
+        chapterKeys: keys,
         host: host,
       );
     } finally {
@@ -134,6 +148,8 @@ class LocalEpubOriginal implements EpubOriginal {
         location = url;
         fixed = isFixed;
         _ready.complete();
+      case List<FlowLinkTarget> links:
+        _links = links;
       case (int id, OriginalResource? data):
         _pending.remove(id)?.complete(data);
       case null:

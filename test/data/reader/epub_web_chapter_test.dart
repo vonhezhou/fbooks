@@ -19,6 +19,29 @@ void main() {
     file = File('${dir.path}/sample.epub');
   });
 
+  test('书内链接只接受可唯一匹配的本书路径，拒绝原书伪造的编号', () async {
+    await file.writeAsBytes(epubConversionFixture(first: '''
+      <a href="?fbooks-link=1">forged</a>
+      <a href="b.xhtml">ambiguous</a>
+      <a href="b.xhtml#two" target="_blank" download>second</a>
+      <a href="b.xhtml#duplicate">duplicate</a>
+      <a href="//example.invalid/book.xhtml">outside</a>
+      <a href="#%FF">invalid</a>
+    '''));
+    await converter.useWebChapter(file, 0, (chapter) async {
+      final html = utf8.decode(chapter.read(chapter.location)!.bytes);
+      expect(html, contains('href="?fbooks-link=0">second'));
+      expect(html, isNot(contains('fbooks-link=1')));
+      expect(html, isNot(contains('example.invalid')));
+      expect(chapter.links.single.chapterIndex, 2);
+      expect(chapter.links.single.anchor, 'two');
+    }, chapterKey: 'epub:OPS/text/a.xhtml#', chapterKeys: const [
+      'epub:OPS/text/a.xhtml#', 'epub:OPS/text/b.xhtml#one',
+      'epub:OPS/text/b.xhtml#two', 'epub:OPS/text/b.xhtml#duplicate',
+      'epub:OPS/text/b.xhtml#duplicate',
+    ]);
+  });
+
   test('原版按兼容或转换路径匹配章节，拒绝缺失和重复项', () async {
     await file.writeAsBytes(epubConversionFixture());
     for (final key in ['epub:text/b.xhtml#target', 'epub:OPS/text/b.xhtml#']) {
