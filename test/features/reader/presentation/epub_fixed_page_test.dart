@@ -18,6 +18,7 @@ import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart' as reading;
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as image;
@@ -32,6 +33,45 @@ void main() {
   late FlowChapter convertedChapter;
   late int upperOffset;
 
+  Publication publicationFor(File file) => Publication(
+    id: 'fixed',
+    title: 'Fixed page',
+    format: PublicationFormat.epub,
+    source: const LibrarySource(
+      id: 'local',
+      name: 'Local',
+      kind: LibrarySourceKind.local,
+    ),
+    assets: [
+      PublicationAsset(
+        id: 'file',
+        publicationId: 'fixed',
+        kind: PublicationAssetKind.localFile,
+        location: file.uri,
+      ),
+    ],
+  );
+
+  Future<FlowReadingSession> openConverted(
+    Publication publication,
+    Directory directory,
+  ) async {
+    final converted = await ConvertingFlowReadingSessionFactory(
+      legacy: LocalFlowReadingSessionFactory(),
+      converter: () async => LocalEpubFlowConversion(
+        LocalFlowConversionArtifacts(Directory('${directory.path}/cache')),
+      ),
+      loadRecords: (_) async => const FlowReadingCompatibilityRecords(),
+    ).open(publication);
+    addTearDown(converted.close);
+    return converted;
+  }
+
+  Future<FlowChapter> readConverted(
+    Publication publication,
+    Directory directory,
+  ) async => (await openConverted(publication, directory)).loadChapter(0);
+
   setUpAll(() async {
     final directory = await Directory.systemTemp.createTemp('fixed-page-');
     addTearDown(() => directory.delete(recursive: true));
@@ -44,35 +84,10 @@ void main() {
             '<p id="upper" style="position:absolute;left:100px;top:50px">Same</p>',
       ),
     );
-    final publication = Publication(
-      id: 'fixed',
-      title: 'Fixed page',
-      format: PublicationFormat.epub,
-      source: const LibrarySource(
-        id: 'local',
-        name: 'Local',
-        kind: LibrarySourceKind.local,
-      ),
-      assets: [
-        PublicationAsset(
-          id: 'file',
-          publicationId: 'fixed',
-          kind: PublicationAssetKind.localFile,
-          location: file.uri,
-        ),
-      ],
-    );
+    final publication = publicationFor(file);
     final session = await LocalFlowReadingSessionFactory().open(publication);
     addTearDown(session.close);
-    final converted = await ConvertingFlowReadingSessionFactory(
-      legacy: LocalFlowReadingSessionFactory(),
-      converter: () async => LocalEpubFlowConversion(
-        LocalFlowConversionArtifacts(Directory('${directory.path}/cache')),
-      ),
-      loadRecords: (_) async => const FlowReadingCompatibilityRecords(),
-    ).open(publication);
-    addTearDown(converted.close);
-    convertedChapter = await converted.loadChapter(0);
+    convertedChapter = await readConverted(publication, directory);
     chapter = await session.loadChapter(0);
     final search = await (session as FlowSearchReadingSession)
         .loadSearchChapter(0);
@@ -91,7 +106,166 @@ void main() {
     expect(FixedPageLayout.parse(convertedChapter), isNotNull);
   });
 
+  test(
+    'intentional empty sheet survives conversion without masking lost content',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('fixed-blank-');
+      addTearDown(() => directory.delete(recursive: true));
+      final file = await File('${directory.path}/blank.epub').writeAsBytes(
+        epubLayoutFixture(
+          globalLayout: 'pre-paginated',
+          head:
+              '<meta name="viewport" content="width=800,height=900"/>'
+              '<link rel="stylesheet" href="page.css"/>',
+          body: '<div class="page"></div>',
+          styles: const {
+            'page.css':
+                'body{width:800px;height:900px;margin:0}img{position:absolute}',
+          },
+        ),
+      );
+      final input = await readConverted(publicationFor(file), directory);
+      expect(input.fixedLayoutHtml, isNotNull);
+      final layout = FixedPageLayout.parse(input)!;
+      expect(layout.size, const Size(800, 900));
+      expect(layout.canSelect, isFalse);
+      expect(layout.canPair, isFalse);
+      for (final change in [
+        ('</div>', '<img src="missing.jpg"/></div>'),
+        ('</div>', '<span hidden>text</span></div>'),
+        ('</style>', '.page{background:red}</style>'),
+        ('</style>', 'body{display:none}</style>'),
+      ]) {
+        final source = input.fixedLayoutHtml!;
+        expect(source, contains(change.$1));
+        expect(
+          FixedPageLayout.parse(
+            FlowChapter(
+              index: 0,
+              title: 'Blank',
+              text: '',
+              layoutFeatures: input.layoutFeatures,
+              fixedLayoutHtml: source.replaceFirst(change.$1, change.$2),
+            ),
+          ),
+          isNull,
+        );
+      }
+    },
+  );
+
+  for (final (name, transform, supported) in [
+    ('mixed', 'translate(30px,20px)', true),
+    ('scaled', 'translate(30px,20px) scale(1.5,1.5)', true),
+    ('overflow', 'translate(30px,20px) scale(2,2)', false),
+    ('rotation', 'rotate(30deg)', false),
+  ]) {
+    test('packaged fixed layer matrix: $name', () async {
+      final directory = await Directory.systemTemp.createTemp('fixed-layer-');
+      addTearDown(() => directory.delete(recursive: true));
+      final file = await File('${directory.path}/layers.epub').writeAsBytes(
+        epubLayoutFixture(
+          globalLayout: 'pre-paginated',
+          head:
+              '<meta name="viewport" content="width=120,height=90"/>'
+              '<link rel="stylesheet" href="layer.css"/>',
+          bodyStyle: 'width:120px;height:90px',
+          body: '<div id="a"><img src="base.jpg"/></div><div id="b"><img src="overlay.png"/></div>',
+          styles: {
+            'layer.css':
+                'body,div{margin:0;padding:0}'
+                '#a,#b{position:absolute;left:0px;top:0px;width:60px;height:40px}'
+                '#b{z-index:2;transform-origin:0% 0%;transform:$transform}'
+                'img{position:absolute;left:0px;top:0px;width:100%;height:100%}',
+          },
+          images: {
+            'base.jpg': image.encodeJpg(image.Image(width: 60, height: 40)),
+            'overlay.png': image.encodePng(image.Image(width: 60, height: 40)),
+          },
+        ),
+      );
+      final input = await readConverted(publicationFor(file), directory);
+      expect(input.fixedLayoutHtml, isNotNull);
+      expect(input.blocks, hasLength(2));
+      expect(
+        await FixedPageLayout.prepare(input),
+        supported ? isNotNull : isNull,
+      );
+    });
+  }
+
   final png = image.encodePng(image.Image(width: 60, height: 80));
+  const wordLayers =
+      '<div><img src="base.png" alt=""/></div>'
+      '<div><div style="position:absolute;transform-origin:0% 0%;transform:translate(0px,1px) rotate(0deg) scale(0.05)">'
+      '<p><span style="position:absolute;top:201.33px;left:0px">East </span>'
+      '<span style="position:absolute;top:201.33px;left:748.05px">and </span>'
+      '<span id="second" style="position:absolute;top:601.33px;left:0px">East</span></p>'
+      '</div></div><div><img src="label.png" alt=""/></div>';
+  test(
+    'scaled word layers reflow with spaces and the second word anchor intact',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('fixed-words-');
+      addTearDown(() => directory.delete(recursive: true));
+      final file = await File('${directory.path}/words.epub').writeAsBytes(
+        epubLayoutFixture(
+          globalLayout: 'pre-paginated',
+          head: '<meta name="viewport" content="width=768,height=1024"/>',
+          images: {'base.png': png, 'label.png': png},
+          body: wordLayers,
+        ),
+      );
+      final session = await openConverted(publicationFor(file), directory);
+      final input = await session.loadChapter(0);
+      expect(input.fixedLayoutHtml, isNotNull);
+      expect(await FixedPageLayout.prepare(input), isNull);
+      expect(input.text, contains('East and East'));
+      final link = await (session as FlowLinkReadingSession).loadLinkContent(
+        const FlowLinkTarget(chapterIndex: 0, anchor: 'second'),
+      );
+      final range = link!.locator.textRange!;
+      expect(range.start, 7);
+      // 链接锚点只记录插入位置，原文必须从该位置起读。
+      final index = FlowTextIndex(input);
+      expect(range.revision, index.revision);
+      expect(index.text.substring(range.start), 'East');
+    },
+  );
+
+  test('reflow keeps word fonts declared in a separate stylesheet', () async {
+    final directory = await Directory.systemTemp.createTemp('fixed-words-');
+    addTearDown(() => directory.delete(recursive: true));
+    final file = await File('${directory.path}/words.epub').writeAsBytes(
+      epubLayoutFixture(
+        globalLayout: 'pre-paginated',
+        head:
+            '<meta name="viewport" content="width=768,height=1024"/>'
+            '<link rel="stylesheet" href="css/fonts.css"/>'
+            '<link rel="stylesheet" href="css/page.css"/>',
+        styles: const {
+          'css/fonts.css':
+              '@font-face{font-family:Book;src:url(../font/counter.ttf)}',
+          'css/page.css': 'span{font-family:Book,sans-serif;font-size:400px}',
+        },
+        fonts: {
+          'font/counter.ttf': await File(
+            'test/fixtures/fonts/counter-width.ttf',
+          ).readAsBytes(),
+        },
+        images: {'base.png': png, 'label.png': png},
+        body: wordLayers,
+      ),
+    );
+    final input = await readConverted(publicationFor(file), directory);
+    expect(input.fixedLayoutHtml, isNull);
+    final family = input.embeddedFonts.single.family;
+    final words = input.blocks
+        .expand((block) => block.inlines)
+        .where((run) => run.text.trim().isNotEmpty);
+    expect(words.map((run) => run.text).join(), 'East and East');
+    expect(words.map((run) => run.fontFamilies?.first), everyElement(family));
+  });
+
   FlowChapter singleImage({
     String head = '',
     String body = '<img src="../images/page.png" alt="Page"/>',
@@ -109,6 +283,7 @@ void main() {
 
   FlowChapter styledPage({
     bool cover = false,
+    String color = '#010203',
     String title = 'Book',
     String extra = '',
     String first = 'One',
@@ -130,7 +305,7 @@ void main() {
 body {margin:0}
 .page {position:relative;width:60px;height:80px}
 img {position:absolute;left:0;top:0;width:60px;height:80px}
-.text,.footer {position:absolute;margin:0;left:0;width:60px;font-size:10px;color:#010203}
+.text,.footer {position:absolute;margin:0;left:0;width:60px;font-size:10px;color:$color}
 .text {top:0;line-height:1.4}
 .title {line-height:1.2}
 .text p {margin:0 0 $gap;text-indent:0}
@@ -155,7 +330,7 @@ $content<p class="footer">${cover ? 'Sub' : '7'}</p></div></body></html>''',
 
   test(
     'rejects stale titles, hidden prose, unsupported offsets and collisions',
-    () {
+    () async {
       for (final page in [
         styledPage(cover: true, title: 'Old'),
         styledPage(cover: true, footer: 8),
@@ -169,7 +344,7 @@ $content<p class="footer">${cover ? 'Sub' : '7'}</p></div></body></html>''',
         styledPage(footer: 25),
       ]) {
         expect(
-          FixedPageLayout.parse(page),
+          await FixedPageLayout.prepare(page),
           isNull,
           reason: page.fixedLayoutHtml,
         );
@@ -180,7 +355,9 @@ $content<p class="footer">${cover ? 'Sub' : '7'}</p></div></body></html>''',
   testWidgets('cover title is display only while subtitle starts at zero', (
     tester,
   ) async {
-    final layout = FixedPageLayout.parse(styledPage(cover: true))!;
+    final layout = (await tester.runAsync(
+      () async => await FixedPageLayout.prepare(styledPage(cover: true)),
+    ))!;
     final hits = <reading.TextRange>[];
     await tester.pumpWidget(MaterialApp(home: layout.buildPage(hits.add)));
     await tester.pumpAndSettle();
@@ -214,58 +391,244 @@ $content<p class="footer">${cover ? 'Sub' : '7'}</p></div></body></html>''',
     String attributes = '',
     String first = 'Same same',
     String blockText = 'Same same',
+    FlowEmbeddedFont? face,
+    String color = '#010203',
+    Uint8List? background,
     int top = 46,
+    int height = 80,
   }) => FlowChapter(
     index: 1,
     title: 'Illustration',
+    embeddedFonts: [?face],
     text: '$blockText\nSame same',
     layoutFeatures: const {FlowLayoutFeature.fixedLayout},
     fixedLayoutHtml:
         '''
-<html><head><meta name="viewport" content="width=60,height=80"/>
+<html><head><meta name="viewport" content="width=60,height=$height"/>
 <style>
 body {margin:0}
-.page {position:relative;width:60px;height:80px;overflow:hidden}
-img {position:absolute;width:60px;height:80px;left:0;top:0}
-p {position:absolute;left:4px;width:50px;margin:0;font-size:10px;line-height:1.2;color:#010203;text-align:right}
+.page {position:relative;width:60px;height:${height}px;overflow:hidden}
+img {position:absolute;width:60px;height:${height}px;left:0;top:0}
+p {position:absolute;left:4px;width:50px;margin:0;font-size:10px;line-height:1.2;color:$color;text-align:right}
 .a {top:2px}
 .b {top:${top}px}
 $extra
 </style></head><body><div class="page"><img src="local.png"/>
 <p class="a" $attributes>$first</p><p class="b">Same same</p></div></body></html>''',
     blocks: [
-      FlowBlock.image(png),
+      FlowBlock.image(background ?? png),
       FlowBlock.group([
-        FlowBlock.text([FlowInline(text: blockText)]),
+        FlowBlock.text([
+          FlowInline(text: blockText),
+        ], fontFamilies: face == null ? null : [face.family]),
       ]),
       const FlowBlock.text([FlowInline(text: 'Same same')]),
     ],
   );
 
-  test('illustrated pages reject ambiguous, hidden or unmapped paragraphs', () {
-    expect(FixedPageLayout.parse(illustrated()), isNotNull);
-    for (final page in [
-      illustrated(top: 18),
-      illustrated(top: 60),
-      illustrated(extra: '.a {left:0}'),
-      illustrated(extra: 'img {opacity:0}'),
-      illustrated(extra: 'p {clip-path:inset(50%)}'),
-      illustrated(extra: '.page {transform:scale(0)}'),
-      illustrated(extra: 'p {display:none}'),
-      illustrated(attributes: 'aria-hidden="true"'),
-      illustrated(attributes: 'onclick="act()"'),
-      illustrated(first: '<span>Same same</span>'),
-      illustrated(blockText: 'Changed'),
-    ]) {
-      expect(FixedPageLayout.parse(page), isNull, reason: page.fixedLayoutHtml);
-    }
+  test('white grouped prose cannot expose invisible positions', () {
+    expect(FixedPageLayout.parse(styledPage(color: '#fFfFfF')), isNull);
   });
+
+  test(
+    'each wrapped caption line must change pixels on its backdrop',
+    () async {
+      final bitmap = image.Image(width: 60, height: 80);
+      FlowChapter page() =>
+          illustrated(color: '#ffffff', background: image.encodePng(bitmap));
+      expect(await FixedPageLayout.prepare(page()), isNotNull);
+      // 只遮掉第一段的第二行，第一行和下一段仍在黑底上。
+      for (var y = 14; y < 26; y++) {
+        for (var x = 0; x < 60; x++) {
+          bitmap.setPixelRgb(x, y, 255, 255, 255);
+        }
+      }
+      expect(await FixedPageLayout.prepare(page()), isNull);
+    },
+  );
+
+  test('transparent art uses the white page beneath scaled captions', () async {
+    const height = 2051;
+    final transparent = image.encodePng(
+      image.Image(width: 60, height: height, numChannels: 4),
+    );
+    FlowChapter page(String color) => illustrated(
+      color: color,
+      background: transparent,
+      height: height,
+      top: height - 30,
+    );
+    expect(await FixedPageLayout.prepare(page('#ffffff')), isNull);
+    expect(await FixedPageLayout.prepare(page('#000000')), isNotNull);
+  });
+
+  test('packaged caption resolves a quoted embedded family before measuring', () async {
+    final directory = await Directory.systemTemp.createTemp('fixed-font-');
+    addTearDown(() => directory.delete(recursive: true));
+    final file = await File('${directory.path}/caption.epub').writeAsBytes(
+      epubLayoutFixture(
+        globalLayout: 'pre-paginated',
+        head:
+            '<meta name="viewport" content="width=60,height=80"/>'
+            '<link rel="stylesheet" href="page.css"/>',
+        body:
+            '<div class="page"><img src="base.png" alt=""/>'
+            '<p class="first">88888888</p><p class="next">88</p></div>',
+        images: {'base.png': png},
+        fonts: {
+          'counter.ttf': await File('test/fixtures/fonts/counter-width.ttf')
+              .readAsBytes(),
+        },
+        styles: const {
+          'page.css':
+              '@font-face{font-family:"Book 8";src:url(counter.ttf)}'
+              'body{margin:0}.page{position:relative;width:60px;height:80px}'
+              'img{position:absolute;left:0;top:0;width:60px;height:80px}'
+              'p{position:absolute;left:4px;width:50px;margin:0;font-size:10px;'
+              'line-height:1.2;color:#010203;font-family:"Book 8",serif}'
+              '.first{top:2px}.next{top:18px}',
+        },
+      ),
+    );
+    final input = await readConverted(publicationFor(file), directory);
+    expect(input.embeddedFonts, hasLength(1));
+    expect(input.fixedLayoutHtml, contains('"Book 8"'));
+    expect(await FixedPageLayout.prepare(input), isNotNull);
+  });
+
+  test(
+    'registered font and fallback use their own bounds for the same caption',
+    () async {
+      const family = 'FbooksEpub_FixedCounter';
+      final bytes = await File('test/fixtures/fonts/counter-width.ttf')
+          .readAsBytes();
+      await (FontLoader(
+        family,
+      )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+      FlowChapter caption(String name) => illustrated(
+        first: '88888888',
+        blockText: '88888888',
+        top: 18,
+        face: FlowEmbeddedFont(family: name, faces: [bytes]),
+        extra: '@font-face{font-family:Counter;src:url(counter.ttf)} .a{font-family:Counter}',
+      );
+      // 半字宽字体一行放得下，替代字形折成两行后与第二段相交。
+      expect(await FixedPageLayout.prepare(caption(family)), isNotNull);
+      expect(
+        await FixedPageLayout.prepare(caption('UnavailableCounter')),
+        isNull,
+      );
+    },
+  );
+
+  test('embedded families allow paired quotes only on font names', () async {
+    final face = FlowEmbeddedFont(
+      family: 'Book 8',
+      faces: [
+        await File('test/fixtures/fonts/counter-width.ttf').readAsBytes(),
+      ],
+    );
+    Future<FixedPageLayout?> parse(String rule) async =>
+        await FixedPageLayout.prepare(
+          illustrated(face: face, extra: '.a { $rule }'),
+        );
+    expect(await parse("font-family:'Book 8', serif"), isNotNull);
+    expect(await parse("font-family:'Book 8\""), isNull);
+    expect(await parse("font-family:'Book 8"), isNull);
+    expect(await parse('padding:"0"'), isNull);
+  });
+
+  Future<void> magnify(WidgetTester tester, Finder target) async {
+    final center = tester.getCenter(target);
+    final left = await tester.startGesture(center - const Offset(12, 0));
+    final right = await tester.startGesture(center + const Offset(12, 0));
+    await left.moveTo(center - const Offset(40, 0));
+    await right.moveTo(center + const Offset(40, 0));
+    await tester.pump();
+    await left.up();
+    await right.up();
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'nearby text needs zoom before a tap can commit an original range',
+    (tester) async {
+      const input = FlowChapter(
+        index: 0,
+        title: 'Tiny',
+        text: 'AB',
+        layoutFeatures: {FlowLayoutFeature.fixedLayout},
+        fixedLayoutHtml:
+            '<meta name="viewport" content="width=800,height=600">'
+            '<p style="position:absolute;left:383px;top:292px">A</p>'
+            '<p style="position:absolute;left:400px;top:292px">B</p>',
+      );
+      final layout = FixedPageLayout.parse(input)!;
+      await tester.pumpWidget(
+        const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(body: SizedBox.expand()),
+        ),
+      );
+      final context = tester.element(find.byType(Scaffold));
+      final result = showFixedPagePreview(context, layout);
+      await tester.pumpAndSettle();
+      final target = find.text('B', findRichText: true);
+      final initial = tester.getRect(target);
+      await tester.tapAt(initial.centerLeft + const Offset(1, 0));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(AppLocalizations.of(context).epubZoomToSelect),
+        findsOneWidget,
+      );
+      await tester.tapAt(initial.centerLeft - const Offset(.4, 0));
+      await tester.pumpAndSettle();
+      expect(target, findsOneWidget);
+      await magnify(tester, target);
+      expect(tester.getRect(target).width, greaterThan(initial.width));
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+      expect(target, findsNothing);
+      final range = (await result)!.textRange!;
+      expect(range.start, 1);
+      expect(FlowTextIndex(input).textFor(range), 'B');
+    },
+  );
+
+  test(
+    'illustrated pages reject ambiguous, hidden or unmapped paragraphs',
+    () async {
+      expect(FixedPageLayout.parse(illustrated()), isNull);
+      expect(await FixedPageLayout.prepare(illustrated()), isNotNull);
+      for (final page in [
+        illustrated(top: 18),
+        illustrated(top: 60),
+        illustrated(extra: '.a {left:0}'),
+        illustrated(extra: 'img {opacity:0}'),
+        illustrated(extra: 'p {clip-path:inset(50%)}'),
+        illustrated(extra: '.page {transform:scale(0)}'),
+        illustrated(extra: 'p {display:none}'),
+        illustrated(attributes: 'aria-hidden="true"'),
+        illustrated(attributes: 'onclick="act()"'),
+        illustrated(first: '<span>Same same</span>'),
+        illustrated(blockText: 'Changed'),
+      ]) {
+        expect(
+          await FixedPageLayout.prepare(page),
+          isNull,
+          reason: page.fixedLayoutHtml,
+        );
+      }
+    },
+  );
 
   testWidgets(
     'wrapped captions hit only their own lines and never form spreads',
     (tester) async {
       final page = illustrated();
-      final layout = FixedPageLayout.parse(page)!;
+      final layout = (await tester.runAsync(
+        () async => await FixedPageLayout.prepare(page),
+      ))!;
       final session = _SpreadSession(singleImage(index: 2));
       final results = <reading.TextOffsetLocator?>[];
       await tester.pumpWidget(
@@ -317,6 +680,49 @@ $extra
       expect(results.last, isNull);
     },
   );
+
+  // Sous le vent 的整页 SVG 使用点数尺寸、百分比外框和独立的页面样式。
+  for (final hasTitle in [true, false]) {
+    test(
+      'packaged SVG distinguishes positioned text from an empty sheet: $hasTitle',
+      () async {
+        final directory = await Directory.systemTemp.createTemp('fixed-svg-');
+        addTearDown(() => directory.delete(recursive: true));
+        final content = hasTitle
+            ? '<g><text transform="matrix(1 0 0 1 20 50)">'
+                  '<tspan x="0,10,20" y="0" class="ink">ABC</tspan></text></g>'
+            : '';
+        final file = await File('${directory.path}/page.epub').writeAsBytes(
+          epubLayoutFixture(
+            globalLayout: 'pre-paginated',
+            head:
+                '<meta name="viewport" content="width=1474,height=2324"/>'
+                '<link rel="stylesheet" href="page.css"/>',
+            styles: const {
+              'page.css':
+                  'body{margin:0;width:1474px;height:2324px}'
+                  '.page,svg{position:absolute;left:0;top:0;width:100%;height:100%}',
+            },
+            body:
+                '<div class="page">'
+                '<svg xmlns="http://www.w3.org/2000/svg" width="368.5pt" height="581.1pt" viewBox="0 0 368.5 581.1">'
+                '<style type="text/css"><![CDATA[.ink{fill:#221f1f;font-size:18px}]]></style>'
+                '$content</svg></div>',
+          ),
+        );
+        final input = await readConverted(publicationFor(file), directory);
+        expect(input.fixedLayoutHtml, isNotNull);
+        final layout = await FixedPageLayout.prepare(input);
+        if (!hasTitle) {
+          expect(layout, isNull);
+          return;
+        }
+        expect(layout!.size, const Size(1474, 2324));
+        expect(layout.canSelect, isFalse);
+        expect(FlowTextIndex(input).text, isEmpty);
+      },
+    );
+  }
 
   const drawing = '<rect width="60" height="80" fill="blue"/>';
   const sheet =
@@ -704,18 +1110,6 @@ $extra
     }
 
     final upper = find.text('Same', findRichText: true).last;
-    Future<void> magnify() async {
-      final center = tester.getCenter(upper);
-      final left = await tester.startGesture(center - const Offset(12, 0));
-      final right = await tester.startGesture(center + const Offset(12, 0));
-      await left.moveTo(center - const Offset(40, 0));
-      await right.moveTo(center + const Offset(40, 0));
-      await tester.pump();
-      await left.up();
-      await right.up();
-      await tester.pumpAndSettle();
-    }
-
     await open();
     final initial = tester.getRect(upper);
     final top = tester.getBottomLeft(find.byType(AppBar)).dy;
@@ -724,7 +1118,7 @@ $extra
       (initial.topLeft - center - const Offset(-500, -750) * .325).distance,
       lessThan(.01),
     );
-    await magnify();
+    await magnify(tester, upper);
     expect(tester.getRect(upper).width, greaterThan(initial.width));
     final beforePan = tester.getCenter(upper);
     await tester.dragFrom(const Offset(190, 415), const Offset(0, 60));
@@ -733,7 +1127,7 @@ $extra
     await tester.tap(find.byTooltip('Reset zoom'));
     await tester.pumpAndSettle();
     expect(tester.getRect(upper), initial);
-    await magnify();
+    await magnify(tester, upper);
     await tester.tap(find.byType(CloseButton));
     await tester.pumpAndSettle();
     expect(results, [null]);
@@ -746,7 +1140,7 @@ $extra
       Size(800, 1000),
       Size(1280, 800),
     ]) {
-      await magnify();
+      await magnify(tester, upper);
       await tester.binding.setSurfaceSize(size);
       await tester.pumpAndSettle();
       final frame = Rect.fromLTRB(
@@ -766,7 +1160,7 @@ $extra
     expect(scroll.offset, 320);
 
     await open();
-    await magnify();
+    await magnify(tester, upper);
     await tester.tap(upper);
     await tester.pumpAndSettle();
     final target = results.last!;

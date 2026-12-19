@@ -47,6 +47,9 @@ This repository is a clean implementation with a working first reading slice:
   cancellation, duplicate detection, and missing-file recovery.
 - clip a static web article and its supported raster/SVG images from the same URL entry into
   an offline document, retaining search, annotations, reading progress, and backups.
+- choose [fixed-layout EPUB reading](docs/epub-rendering-profile.md#固定版式正文) globally or per book.
+  Reflowable reading remains the default. Supported pages can use the original layout,
+  including landscape spreads for explicitly paired bitmap pages.
 - read [supported vertical EPUB chapters](docs/epub-rendering-profile.md#竖排正文) in columns,
   follow the author by default, or choose horizontal or vertical text globally or per book.
   Unsupported layouts fall back to horizontal text with a chapter notice.

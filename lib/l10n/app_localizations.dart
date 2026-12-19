@@ -3998,6 +3998,36 @@ abstract class AppLocalizations {
   /// **'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.'**
   String get readerFixedLayoutNotice;
 
+  /// No description provided for @epubZoomToSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in to select between nearby passages.'**
+  String get epubZoomToSelect;
+
+  /// No description provided for @epubPageLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'EPUB page layout'**
+  String get epubPageLayout;
+
+  /// No description provided for @epubReflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflowable'**
+  String get epubReflow;
+
+  /// No description provided for @epubAutoLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic (verified pages)'**
+  String get epubAutoLayout;
+
+  /// No description provided for @epubPreferFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer fixed layout'**
+  String get epubPreferFixed;
+
   /// No description provided for @plainTextVertical.
   ///
   /// In en, this message translates to:

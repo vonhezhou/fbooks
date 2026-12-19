@@ -107,7 +107,9 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
     if ((oldWidget.preferences.plainTextVertical !=
                 widget.preferences.plainTextVertical ||
             oldWidget.preferences.epubWritingMode !=
-                widget.preferences.epubWritingMode) &&
+                widget.preferences.epubWritingMode ||
+            oldWidget.preferences.epubPageLayout !=
+                widget.preferences.epubPageLayout) &&
         _band != null) {
       _virtualPosition = _project(_band!, _sourcePosition);
       _selectionChanged(false);
@@ -515,6 +517,14 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
       return;
     }
     _sourcePosition = band.position(range.start, endOffset: range.end);
+    if (band.parts.length == 1 &&
+        _allowsFixed(
+          band.parts.single.content,
+          widget.preferences.epubPageLayout,
+        )) {
+      // 固定页旋转或切换单双页重建时，保留最近一次点选的范围。
+      _virtualPosition = value;
+    }
     widget.onPositionChanged(_sourcePosition);
     if (widget.preferences.mode != TextReadingMode.scroll) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _rebalance());
@@ -546,6 +556,8 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
               .clamp(0, count - 1);
     widget.onPaginationChanged(
       FlowPagination(
+        fixedLayout: value.fixedLayout,
+        fixedPartner: value.fixedPartner,
         verticalRightToLeft: value.verticalRightToLeft,
         isEstimated:
             band.parts.first.index.start != 0 ||
@@ -635,6 +647,7 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
           return false;
         },
         child: FlowChapterRenderer(
+          fixedSession: widget.session,
           chapter: band.contentParts.length == 1
               ? band.contentParts.single
               : band.content,

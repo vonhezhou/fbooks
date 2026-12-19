@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
+import 'package:fbooks/application/reader/flow_css_font_family_value.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
@@ -20,6 +21,7 @@ import 'package:html/parser.dart' as html;
 import 'package:image/image.dart' as image;
 
 part 'epub_fixed_columns.dart';
+part 'epub_fixed_visibility.dart';
 part 'epub_fixed_layers.dart';
 part 'epub_vertical_preview.dart';
 
@@ -32,17 +34,29 @@ Future<reading.TextOffsetLocator?> showFixedPagePreview(
   final chapter = layout.chapter;
   final navigator = Navigator.of(context);
   late final MaterialPageRoute<reading.TextOffsetLocator> route;
-  final page = layout.buildPage((range) {
-    if (!route.isCurrent) return;
-    navigator.pop(
-      reading.TextOffsetLocator(
-        chapterIndex: chapter.index,
-        offset: 0,
-        chapterId: range.chapterKey,
-        textRange: range,
-      ),
-    );
-  });
+  final page = layout.buildPage(
+    (range) {
+      if (!route.isCurrent) return;
+      navigator.pop(
+        reading.TextOffsetLocator(
+          chapterIndex: chapter.index,
+          offset: 0,
+          chapterId: range.chapterKey,
+          textRange: range,
+        ),
+      );
+    },
+    onAmbiguous: () {
+      if (!route.isCurrent) return;
+      final ctx = route.subtreeContext;
+      if (ctx == null) return;
+      ScaffoldMessenger.of(ctx)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(ctx).epubZoomToSelect)),
+        );
+    },
+  );
 
   Future<Widget?> loadSpread(FlowFixedSpreadSource reader) async {
     final partner = await reader.fixedSpreadPartner(chapter.index);
@@ -54,7 +68,7 @@ Future<reading.TextOffsetLocator?> showFixedPagePreview(
     final other = await reader.loadChapter(partner.index);
     if (!route.isCurrent || other.index != partner.index) return null;
     final adjacent = FixedPageLayout.parse(other);
-    if (adjacent == null || !adjacent._canPair) return null;
+    if (adjacent == null || !adjacent.canPair) return null;
     // 两页共用一个缩放比例，左右位置不随界面语言翻转。
     final neighbor = adjacent.buildPage((_) {});
     return FittedBox(
@@ -76,7 +90,7 @@ Future<reading.TextOffsetLocator?> showFixedPagePreview(
       builder: (context, orientation) {
         final landscape = orientation == Orientation.landscape;
         if (!landscape) paired = false;
-        if (landscape && layout._canPair && session is FlowFixedSpreadSource) {
+        if (landscape && layout.canPair && session is FlowFixedSpreadSource) {
           spread ??= loadSpread(session);
         }
         return FutureBuilder<Widget?>(
@@ -140,7 +154,7 @@ typedef _Paragraph = ({
   reading.TextRange? range,
   double? width,
   TextAlign align,
-  List<Rect>? hits,
+  List<Rect> hits,
 });
 
 sealed class EpubLayoutPreview {
@@ -186,10 +200,11 @@ class FixedPageLayout extends EpubLayoutPreview {
       _columns = false,
       _lines = const [];
 
+  static const _paper = Color(0xffffffff);
   final List<_Layer>? _layers;
   final bool _columns;
   final FlowBlock? _image;
-  bool get _canPair =>
+  bool get canPair =>
       _lines.isEmpty &&
       _image != null &&
       _image.imageMediaType != 'image/svg+xml';
@@ -200,7 +215,7 @@ class FixedPageLayout extends EpubLayoutPreview {
 
   static FixedPageLayout? parse(FlowChapter chapter) => _parse(chapter);
 
-  /// 叠图样式解析和多栏插画检查异步完成，其他页面同步决定入口。
+  /// 叠图样式解析和图文可见性检查异步完成，其他页面同步决定入口。
   static FutureOr<FixedPageLayout?> prepare(FlowChapter chapter) {
     if (chapter.fixedLayoutHtml != null &&
         chapter.blocks.length > 1 &&
@@ -209,10 +224,12 @@ class FixedPageLayout extends EpubLayoutPreview {
       return _prepareLayers(chapter);
     }
     final layout = _parse(chapter, allowIllustration: true);
-    if (layout == null || layout._image == null || !layout._columns) {
+    if (layout == null || layout._image == null || layout._lines.isEmpty) {
       return layout;
     }
-    return _checkIllustration(layout);
+    return layout._columns
+        ? _checkIllustration(layout)
+        : _checkCaptions(layout);
   }
 
   static FixedPageLayout? _parse(
@@ -272,6 +289,14 @@ class FixedPageLayout extends EpubLayoutPreview {
             body.children.single.localName == 'div')) {
       final wrapper = body.children.single;
       final wrapped = wrapper.localName == 'div';
+      if (wrapped &&
+          wrapper.children.isEmpty &&
+          chapter.fixedLayoutHtml != null &&
+          chapter.text.isEmpty &&
+          chapter.blocks.isEmpty &&
+          fixedBlankStyleFits(document, width, height)) {
+        return FixedPageLayout._(chapter, Size(width, height), const []);
+      }
       if (wrapped &&
           (wrapper.children.isEmpty ||
               wrapper.nodes.whereType<dom.Text>().any(
@@ -349,7 +374,7 @@ class FixedPageLayout extends EpubLayoutPreview {
           (!mixed && !fixedImageStyleFits(document, width, height))) {
         return null;
       }
-      // 只读静态位图头，实际解码交给预览页。
+      // 先核对静态位图头，带文字的底图再由 prepare 异步检查。
       final info = switch (bytes.first) {
         0xff => image.JpegDecoder().startDecode(bytes),
         0x89 => image.PngDecoder().startDecode(bytes),
@@ -362,6 +387,7 @@ class FixedPageLayout extends EpubLayoutPreview {
         return null;
       }
       if (mixed) {
+        if (!allowIllustration) return null;
         return _styledLayout(
           document,
           wrapper,
@@ -410,7 +436,13 @@ class FixedPageLayout extends EpubLayoutPreview {
         return null;
       }
     }
-    final styles = fixedPageTextStyles(document, wrapper, width, height);
+    final styles = fixedPageTextStyles(
+      document,
+      wrapper,
+      width,
+      height,
+      hasEmbeddedFonts: chapter.embeddedFonts.isNotEmpty,
+    );
     if (styles == null) return null;
     return _textLayout(
       chapter,
@@ -486,6 +518,7 @@ class FixedPageLayout extends EpubLayoutPreview {
         )) {
           return null;
         }
+        List<String>? families;
         if (!heading) {
           var block = blocks![blockIndex++];
           if (block.kind == FlowBlockKind.group) {
@@ -498,13 +531,23 @@ class FixedPageLayout extends EpubLayoutPreview {
               FlowTextIndex.normalize(block.text) != normalized) {
             return null;
           }
+          // 转换器将内嵌字体改写为按内容摘要注册的族名，不能再按 CSS 原名匹配系统字体。
+          families = block.fontFamilies;
         }
         final overlay = _overlayText(style);
         if (overlay == null || x + overlay.width > width) return null;
+        // 分组正文没有底图，白字在固定白底上一定不可见。
+        if (image == null && overlay.font.color == _paper) return null;
         wrap = overlay.width;
         font = heading
             ? overlay.font.copyWith(fontWeight: FontWeight.bold)
             : overlay.font;
+        if (families != null && families.isNotEmpty) {
+          font = font.copyWith(
+            fontFamily: families.first,
+            fontFamilyFallback: families.skip(1).toList(),
+          );
+        }
         align = overlay.align;
       }
       final span = TextSpan(text: text, style: font);
@@ -513,7 +556,7 @@ class FixedPageLayout extends EpubLayoutPreview {
         textDirection: TextDirection.ltr,
         textAlign: align,
       );
-      List<Rect>? hits;
+      late final List<Rect> hits;
       try {
         painter.layout(minWidth: wrap ?? 0, maxWidth: wrap ?? double.infinity);
         if (wrap != null) {
@@ -532,6 +575,8 @@ class FixedPageLayout extends EpubLayoutPreview {
               hits.any((r) => r.left < 0 || r.right > painter.width)) {
             return null;
           }
+        } else {
+          hits = [Offset.zero & painter.size];
         }
         final box = Offset(x, y) & painter.size;
         if (box.isEmpty ||
@@ -577,16 +622,39 @@ class FixedPageLayout extends EpubLayoutPreview {
     FlowReadingSession session,
   ) => showFixedPagePreview(context, this, session: session);
 
-  Widget buildPage(ValueChanged<reading.TextRange> onHit) => FittedBox(
+  // 用屏幕逻辑像素检查相邻文字，缩放只改变误触保护距离，不扩展真实命中范围。
+  bool _ambiguous(_Paragraph line, Offset local, RenderBox render) {
+    final scale =
+        (render.localToGlobal(const Offset(1, 0)) -
+                render.localToGlobal(Offset.zero))
+            .distance;
+    if (!scale.isFinite || scale <= 0) return true;
+    final point = line.origin + local;
+    final radius = 4 / scale;
+    for (final other in _lines) {
+      if (identical(other.range, line.range)) continue;
+      final relative = point - other.origin;
+      if (other.hits.any((box) => box.inflate(radius).contains(relative))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  Widget buildPage(
+    ValueChanged<reading.TextRange> onHit, {
+    VoidCallback? onFailure,
+    VoidCallback? onAmbiguous,
+  }) => FittedBox(
     fit: BoxFit.contain,
     child: SizedBox.fromSize(
       size: size,
       child: ColoredBox(
-        color: const Color(0xffffffff),
+        color: _paper,
         child: Stack(
           children: [
             if (_layers case final frames?)
-              Positioned.fill(child: _LayerCanvas(frames)),
+              Positioned.fill(child: _LayerCanvas(frames, onFailure)),
             if (_image case final block?)
               Positioned.fill(
                 child: block.imageMediaType == 'image/svg+xml'
@@ -602,8 +670,14 @@ class FixedPageLayout extends EpubLayoutPreview {
                         block.imageBytes!,
                         fit: BoxFit.contain,
                         semanticLabel: block.alternativeText,
-                        errorBuilder: (_, _, _) =>
-                            const Icon(Icons.broken_image_outlined),
+                        errorBuilder: (_, _, _) {
+                          if (onFailure != null) {
+                            WidgetsBinding.instance.addPostFrameCallback(
+                              (_) => onFailure(),
+                            );
+                          }
+                          return const Icon(Icons.broken_image_outlined);
+                        },
                       ),
               ),
             for (final line in _lines)
@@ -611,22 +685,29 @@ class FixedPageLayout extends EpubLayoutPreview {
                 left: line.origin.dx,
                 top: line.origin.dy,
                 width: line.width,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: line.range == null
-                      ? null
-                      : (details) {
-                          if (line.hits?.any(
-                                (box) => box.contains(details.localPosition),
-                              ) ??
-                              true) {
+                child: Builder(
+                  builder: (context) => GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapUp: line.range == null
+                        ? null
+                        : (details) {
+                            final local = details.localPosition;
+                            if (!line.hits.any((box) => box.contains(local))) {
+                              return;
+                            }
+                            final render =
+                                context.findRenderObject() as RenderBox;
+                            if (_ambiguous(line, local, render)) {
+                              onAmbiguous?.call();
+                              return;
+                            }
                             onHit(line.range!);
-                          }
-                        },
-                  child: RichText(
-                    text: line.span,
-                    textAlign: line.align,
-                    textDirection: TextDirection.ltr,
+                          },
+                    child: RichText(
+                      text: line.span,
+                      textAlign: line.align,
+                      textDirection: TextDirection.ltr,
+                    ),
                   ),
                 ),
               ),
@@ -645,6 +726,7 @@ class FixedPageLayout extends EpubLayoutPreview {
   final height = parseFlowCssNumber(style['line-height'] ?? '');
   final color = style['color'] ?? '';
   final family = style['font-family'];
+  final families = family == null ? null : parseFlowCssFontFamilies(family);
   final align = switch (style['text-align']) {
     null || 'left' => TextAlign.left,
     'right' => TextAlign.right,
@@ -662,12 +744,9 @@ class FixedPageLayout extends EpubLayoutPreview {
       height > 4 ||
       align == null ||
       !RegExp(r'^#[a-fA-F0-9]{6}$').hasMatch(color) ||
-      family != null &&
-          !RegExp(r'^[a-zA-Z][a-zA-Z -]*(, *[a-zA-Z][a-zA-Z -]*)*$')
-              .hasMatch(family)) {
+      family != null && families == null) {
     return null;
   }
-  final families = family?.split(',').map((s) => s.trim()).toList();
   return (
     width: width,
     align: align,

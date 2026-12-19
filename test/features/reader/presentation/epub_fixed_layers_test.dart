@@ -33,7 +33,7 @@ void main() {
       );
 
   test(
-    'requires complete bounded PNG blocks and unambiguous static placement',
+    'requires complete bounded bitmap blocks and unambiguous static placement',
     () async {
       for (final change in [
         ('30px,20px', '61px,20px'),
@@ -50,7 +50,7 @@ void main() {
         ('translate', 'rotate'),
         ('<img src="b.png"/>', '<button><img src="b.png"/></button>'),
         ('height:100%', 'height:99%'),
-        ('width:60px', 'width:60px;z-index:1'),
+        ('width:60px', 'width:60px;z-index:-1'),
       ]) {
         expect(
           await FixedPageLayout.prepare(
@@ -105,6 +105,56 @@ void main() {
       await tester.pump();
     }
   }
+
+  final jpeg = image.encodeJpg(
+    image.Image(width: 7, height: 4)..clear(image.ColorRgb8(120, 30, 40)),
+  );
+  final mixed = source
+      .replaceFirst('b.png', 'b.jpeg')
+      .replaceFirst('</style>', '#a{z-index:2}</style>');
+  test('rejects mismatched, truncated or rotated JPEG layers', () async {
+    final exif = Uint8List.fromList(jpeg)..[3] = 0xe1;
+    for (final block in [
+      FlowBlock.image(upper),
+      FlowBlock.image(jpeg, imageMediaType: 'image/png'),
+      FlowBlock.image(exif),
+      FlowBlock.image(Uint8List.sublistView(jpeg, 0, jpeg.length - 2)),
+    ]) {
+      expect(
+        await FixedPageLayout.prepare(
+          chapter(html: mixed, blocks: [FlowBlock.image(lower), block]),
+        ),
+        isNull,
+      );
+    }
+  });
+
+  testWidgets('explicit z-index reorders JPEG and PNG with their own frames', (
+    tester,
+  ) async {
+    final layout = (await tester.runAsync(
+      () async => await FixedPageLayout.prepare(
+        chapter(
+          html: mixed,
+          blocks: [
+            FlowBlock.image(lower),
+            FlowBlock.image(jpeg, imageMediaType: 'image/jpeg'),
+          ],
+        ),
+      ),
+    ))!;
+    await tester.pumpWidget(MaterialApp(home: layout.buildPage((_) {})));
+    await finishDecoding(tester);
+    final images = find.byType(RawImage);
+    expect(tester.widgetList<RawImage>(images).map((w) => w.image!.width), [
+      7,
+      4,
+    ]);
+    expect(
+      tester.getTopLeft(images.first).dx,
+      greaterThan(tester.getTopLeft(images.last).dx),
+    );
+  });
 
   testWidgets('a corrupt upper image never exposes an incomplete page', (
     tester,

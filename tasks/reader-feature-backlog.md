@@ -29,9 +29,12 @@
 
 ### 固定版式补验
 
-- [ ] **LATER-04：完整固定版式**。遇到预览无法呈现的新静态样本时，按[版式评估](../docs/epub-rendering-profile.md#固定版式与竖排评估)
-  核对字体替换后的重叠、越界与点选定位。逐词定位的多图页暂不接入，排除交互内容和脚本。
-  默认继续使用可重排正文，保留原文坐标。
+[LATER-04A 至 04D](../docs/epub-rendering-profile.md#固定版式正文)覆盖样本矩阵、静态叠图、可选正文、相邻页滚动、横屏双页和进度恢复。
+
+- [ ] **LATER-04E：字体与点选**。已接入段落字体、重叠检测、放大与相邻范围误触保护。
+  原书单页原型已在 iPhone 上通过合成手势验证，另一套样书的两页已核对[字体引用、正文回退与模拟点按](../docs/epub-rendering-profile.md#固定版式与竖排评估)。
+  两页均发现同色不可见句点。已为分组正文和普通图文页增加可见性检查。
+  仍需人工检查横竖屏下相邻小词的误选和缩放体验。逐词多图页继续显示可重排正文。
 
 ## P2 线上朗读
 
@@ -156,5 +159,7 @@
   [长测与暂停回读补测](../docs/validation/background-power-20261219.json)通过。
   接电对照见[双端预检与长测](../docs/validation/background-power-20261214.json)
   和 [iOS 锁屏交接与长测](../docs/validation/ios-playback-handoff-20261215.json)。
+- **LATER-04F：扩充真实样本**。已核对混合版式、空白页、SVG 和复杂图文页，
+  关键边界已纳入[固定页样本矩阵](../docs/epub-rendering-profile.md#固定页样本矩阵)。不含脚本和交互支持。
 - [截至 2026-12-18 的验收记录及早期归档](reader-feature-backlog-archive-20261218.md)
 - 已交付能力的范围见[WebDAV 同步](../docs/architecture.md#独立-webdav-目录的阅读进度书签与高亮同步)和 [EPUB 呈现配置](../docs/epub-rendering-profile.md)。

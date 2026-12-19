@@ -11,6 +11,9 @@ Uint8List epubLayoutFixture({
   String body = '<h1>Layout reader</h1><p>Stable text. Source coordinates stay readable.</p>',
   String head = '',
   Map<String, String> styles = const {},
+  String bodyStyle = '',
+  Map<String, Uint8List> images = const {},
+  Map<String, Uint8List> fonts = const {},
 }) {
   final archive = Archive();
   void text(String name, String value) {
@@ -19,6 +22,10 @@ Uint8List epubLayoutFixture({
   }
 
   final styleItems = [
+    for (final (index, name) in fonts.keys.indexed)
+      '<item id="font-$index" href="$name" media-type="font/ttf"/>',
+    for (final (index, name) in images.keys.indexed)
+      '<item id="image-$index" href="$name" media-type="image/${name.endsWith('.png') ? 'png' : 'jpeg'}"/>',
     for (final (index, name) in styles.keys.indexed)
       '<item id="style-$index" href="$name" media-type="text/css"/>',
   ].join();
@@ -42,7 +49,16 @@ $styleItems
     'OPS/toc.ncx',
     '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"><head/><docTitle><text>Layout</text></docTitle><navMap><navPoint id="body" playOrder="1"><navLabel><text>Layout</text></navLabel><content src="body.xhtml"/></navPoint></navMap></ncx>',
   );
-  text('OPS/body.xhtml', '<html><head>$head</head><body>$body</body></html>');
+  for (final entry in [...images.entries, ...fonts.entries]) {
+    archive.addFile(
+      ArchiveFile('OPS/${entry.key}', entry.value.length, entry.value),
+    );
+  }
+  final style = bodyStyle.isEmpty ? '' : ' style="$bodyStyle"';
+  text(
+    'OPS/body.xhtml',
+    '<html><head>$head</head><body$style>$body</body></html>',
+  );
   for (final entry in styles.entries) {
     text('OPS/${entry.key}', entry.value);
   }

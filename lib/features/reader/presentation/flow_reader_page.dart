@@ -79,6 +79,7 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:fbooks/domain/reading/reading_progress_repository.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/reader_settings_surface.dart';
 import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
@@ -97,6 +98,7 @@ import 'package:fbooks/features/reader/presentation/reader_background_image.dart
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 
+part 'flow_fixed_reader.dart';
 part 'flow_vertical_reader.dart';
 part 'flow_window_chapter_view.dart';
 part 'flow_book_selection_view.dart';
@@ -288,6 +290,7 @@ Object _textLayoutKey(TextReadingPreferences preferences) => (
   preferences.alignment,
   preferences.appearance,
   preferences.direction,
+  preferences.epubPageLayout,
   preferences.epubWritingMode,
   preferences.plainTextVertical,
   preferences.mode,
@@ -330,7 +333,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   Timer? _pendingProgressWrite;
   TextOffsetLocator? _pendingPosition;
   Future<void> _progressWrites = Future.value();
-  final _chapterProgressions = <int, double>{};
+  final _bookProgressions = <int, double>{};
   final _syncChapterLengths = <int, int>{};
   int _linkRequest = 0;
   final _linkHistory = <TextOffsetLocator>[];
@@ -437,6 +440,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       // 此排版已有整章实测时，正文带的估算页坐标需投影到同一页码域。
       final local = value;
       value = FlowPagination(
+        fixedLayout: local.fixedLayout,
+        fixedPartner: local.fixedPartner,
         verticalRightToLeft: local.verticalRightToLeft,
         isEstimated: true,
         pageCount: count,
@@ -459,8 +464,18 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       );
     }
     if (index == _currentChapter) {
+      final partner = value.fixedPartner;
+      final lastVisible = math.max(index, partner ?? index);
       if (value.progression case final progression?) {
-        _chapterProgressions[index] = progression;
+        // 双页进度覆盖已显示的后一页，恢复锚点仍指向用户打开的那一页。
+        _bookProgressions[index] = _pageIndex.progression(
+          lastVisible,
+          progression,
+        );
+        if (partner != _pagination.value?.fixedPartner &&
+            _bookmarkPosition?.chapterIndex == index) {
+          _queuePositionPersist(_bookmarkPosition!);
+        }
       }
       final pending = _pendingPage;
       if (pending?.chapter == index) {
@@ -470,10 +485,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       }
       final range = _bookmarkPosition?.textRange;
       final bookPagination = _bookPagination(value);
-      final visiblePages =
-          value.verticalRightToLeft == null &&
-              widget.preferences.doublePage &&
-              widget.preferences.mode != TextReadingMode.scroll
+      final visiblePages = partner != null
+          ? 2
+          : value.verticalRightToLeft == null &&
+                widget.preferences.doublePage &&
+                widget.preferences.mode != TextReadingMode.scroll
           ? math.min(2, value.pageCount - value.pageIndex)
           : 1;
       ref
@@ -483,7 +499,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
             ReadingStatisticsPosition(
               key:
                   'flow:${range?.chapterKey ?? index}:${range?.revision}:${value.pageIndex}',
-              pageIndex: bookPagination.pageIndex + visiblePages - 1,
+              pageIndex: partner == null
+                  ? bookPagination.pageIndex + visiblePages - 1
+                  : _pageIndex.firstPage(lastVisible),
               pageCount: bookPagination.pageCount,
               visiblePages: visiblePages,
             ),
@@ -492,6 +510,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       final directionChanged =
           previous?.verticalRightToLeft != value.verticalRightToLeft;
       if (directionChanged ||
+          previous?.fixedLayout != value.fixedLayout ||
+          previous?.fixedPartner != partner ||
           previous?.pageIndex != value.pageIndex ||
           previous?.pageCount != value.pageCount ||
           previous?.canGoBack != value.canGoBack ||
@@ -1355,7 +1375,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         ValueListenableBuilder<FlowPagination?>(
           valueListenable: _pagination,
           builder: (context, pagination, _) => ReaderEndNotice(
-            visible: pagination != null && !pagination.canGoForward,
+            // 固定页不能滚动避让常驻提示，收起工具栏时保留整页内容。
+            visible:
+                pagination != null &&
+                !pagination.canGoForward &&
+                (!pagination.fixedLayout || _controlsVisible),
           ),
         ),
         // 页码通知只重建控制区，不重建或重新布局整章正文。
@@ -1746,9 +1770,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   }
 
   Future<void> _persistPosition(TextOffsetLocator position) {
-    final chapterProgression = _chapterProgressions[position.chapterIndex];
+    final bookProgression = _bookProgressions[position.chapterIndex];
     // 未成功排版的章节不覆盖先前已经保存的可恢复位置。
-    if (chapterProgression == null) {
+    if (bookProgression == null) {
       _pendingPosition ??= position;
       return _progressWrites;
     }
@@ -1764,10 +1788,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
             widget.session.document.chapters[position.chapterIndex].sourceKey,
       ),
       updatedAt: DateTime.now(),
-      progression: _pageIndex.progression(
-        position.chapterIndex,
-        chapterProgression,
-      ),
+      progression: bookProgression,
     );
     _progressWrites = _progressWrites
         .then((_) => _progressRepository.save(progress))
@@ -2090,6 +2111,7 @@ class FlowChapterRenderer extends StatefulWidget {
   const FlowChapterRenderer({
     super.key,
     required this.chapter,
+    this.fixedSession,
     this.windowTextIndex,
     this.contentParts,
     this.selectionCoordinateShift,
@@ -2118,6 +2140,7 @@ class FlowChapterRenderer extends StatefulWidget {
     this.captureChapterPage,
   });
 
+  final FlowReadingSession? fixedSession;
   final FlowTextIndex? windowTextIndex;
   final List<FlowChapter>? contentParts;
   final ({int epoch, int delta})? selectionCoordinateShift;
@@ -2172,8 +2195,10 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   Future<void> _finishLayout(Future<EpubLayoutPreview?> request) async {
     final layout = await request;
     if (!mounted || !identical(request, _pendingLayout)) return;
-    _pendingLayout = null;
-    if (layout != null) setState(() => _layoutPreview = layout);
+    setState(() {
+      _pendingLayout = null;
+      _layoutPreview = layout;
+    });
   }
 
   FlowTextIndex? _textIndex;
@@ -2266,6 +2291,36 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
             ? position.paragraphIndex == null &&
                   (position.offset == 0 || position.offset >= 1 << 31)
             : index.validate(range) == TextRangeStatus.resolved;
+        if (!widget.previewOnly &&
+            restorable &&
+            index.start == 0 &&
+            index.end == index.chapterLength &&
+            index.sourceText == widget.chapter.text &&
+            _allowsFixed(widget.chapter, widget.preferences.epubPageLayout)) {
+          // 等待异步校验期间不能由可重排视口提前覆盖原文锚点。
+          if (_pendingLayout != null) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (_layoutPreview case final FixedPageLayout layout) {
+            return _FlowFixedReader(
+              key: ValueKey((
+                layout,
+                widget.positionRequest,
+                _textLayoutKey(widget.preferences),
+                constraints.biggest,
+                MediaQuery.textScalerOf(context),
+              )),
+              layout: layout,
+              index: index,
+              reader: widget,
+              onFailure: () {
+                if (mounted && identical(_layoutPreview, layout)) {
+                  setState(() => _layoutPreview = null);
+                }
+              },
+            );
+          }
+        }
         if (!widget.previewOnly &&
             _vertical != null &&
             (forceVertical ||
@@ -3975,6 +4030,47 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
                 ),
               ),
             ),
+          InputDecorator(
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).epubPageLayout,
+            ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<EpubPageLayout>(
+                key: const Key('epub-page-layout'),
+                isExpanded: true,
+                isDense: true,
+                value: preferences.epubPageLayout,
+                items: [
+                  for (final mode in EpubPageLayout.values)
+                    DropdownMenuItem(
+                      value: mode,
+                      child: Text(
+                        switch (mode) {
+                          EpubPageLayout.reflow => AppLocalizations.of(
+                            context,
+                          ).epubReflow,
+                          EpubPageLayout.automatic => AppLocalizations.of(
+                            context,
+                          ).epubAutoLayout,
+                          EpubPageLayout.fixed => AppLocalizations.of(
+                            context,
+                          ).epubPreferFixed,
+                        },
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
+                onChanged: _saving
+                    ? null
+                    : (mode) {
+                        if (mode != null) {
+                          _update(preferences.copyWith(epubPageLayout: mode));
+                        }
+                      },
+              ),
+            ),
+          ),
           InputDecorator(
             decoration: InputDecoration(
               labelText: AppLocalizations.of(context).epubWritingMode,

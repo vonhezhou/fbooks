@@ -2,6 +2,43 @@ import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:html/dom.dart' as dom;
 
+/// 作者显式保留的空白页。不能把缺图、背景图或隐藏的正文当成空页。
+bool fixedBlankStyleFits(dom.Document document, double width, double height) {
+  final body = document.body!;
+  final page = body.children.single;
+  if (body.attributes.isNotEmpty ||
+      page.classes.singleOrNull != 'page' ||
+      page.attributes.length != 1 ||
+      page.nodes.isNotEmpty ||
+      document.documentElement!.attributes.keys.any(
+        (key) => !const {
+          'xmlns',
+          'xmlns:epub',
+          'lang',
+          'xml:lang',
+        }.contains(key.toString()),
+      ) ||
+      document.head!.children.any(
+        (node) => !const {'meta', 'title', 'style'}.contains(node.localName),
+      )) {
+    return false;
+  }
+  final requiredStyle = {
+    'margin': '0',
+    'width': '${width.toInt()}px',
+    'height': '${height.toInt()}px',
+  };
+  return width == width.toInt() &&
+      height == height.toInt() &&
+      _readStyles(
+        document,
+        null,
+        (node, key, value, _) =>
+            node == body && requiredStyle.remove(key) == value,
+      ) &&
+      requiredStyle.isEmpty;
+}
+
 /// 只接受平面规则。所有命中的声明都必须与整页原图一致，不能依赖级联覆盖。
 bool fixedImageStyleFits(
   dom.Document document,
@@ -63,8 +100,9 @@ Map<dom.Element, Map<String, String>>? fixedPageTextStyles(
   dom.Document document,
   dom.Element wrapper,
   double width,
-  double height,
-) {
+  double height, {
+  required bool hasEmbeddedFonts,
+}) {
   final styles = <dom.Element, Map<String, String>>{};
   final first = wrapper.children.first;
   final grouped = first.localName == 'div';
@@ -118,7 +156,7 @@ Map<dom.Element, Map<String, String>>? fixedPageTextStyles(
       }
     }
     return rules.putIfAbsent(property, () => value) == value;
-  });
+  }, embeddedFonts: hasEmbeddedFonts);
   if (!valid || styles[document.body]?['margin'] == null) return null;
   for (final box in [wrapper, if (!grouped) first]) {
     final rules = styles[box];
@@ -226,6 +264,7 @@ bool _readStyles(
   bool Function(dom.Element, String, String, String) accept, {
   bool columns = false,
   bool layers = false,
+  bool embeddedFonts = false,
 }) {
   // 图内样式已随图形处理，页面规则只核对外层盒的位置和大小。
   final styles = document
@@ -239,7 +278,7 @@ bool _readStyles(
     return false;
   }
   var css = styles.single.text.replaceAll(RegExp(r'/\*[^]*?\*/'), ' ').trim();
-  if (svg != null || columns) {
+  if (svg != null || columns || embeddedFonts) {
     // 字体资源由正文会话处理，预览不重复解析或加载字体。
     css = css.replaceAll(RegExp(r'@font-face\s*\{[^{}]*\}'), ' ').trim();
   }
@@ -259,8 +298,12 @@ bool _readStyles(
   if (columns) {
     css = css.replaceAllMapped(RegExp(r'"([a-zA-Z0-9 _-]+)"'), (m) => m[1]!);
   }
-  // 不处理转义、字符串、嵌套规则或外部引用，避免把未知语法拆成安全声明。
-  if (RegExp(r'[^a-zA-Z0-9_.#,!:;(){}%* \t\r\n\f-]').hasMatch(css) ||
+  // 只有字体族可带简单引号。保留原值交给字体解析器，不能把 "0" 当成有效边距。
+  final checked = embeddedFonts
+      ? css.replaceAll(RegExp(r'''(["'])[a-zA-Z0-9 _-]+\1'''), 'family')
+      : css;
+  // 不处理转义、嵌套规则或外部引用，避免把未知语法拆成安全声明。
+  if (RegExp(r'[^a-zA-Z0-9_.#,!:;(){}%* \t\r\n\f-]').hasMatch(checked) ||
       !layers && css.contains('*')) {
     return false;
   }
@@ -303,6 +346,10 @@ bool _readStyles(
           if (pair.length != 2) return false;
           final property = pair.first.trim();
           final value = pair.last.trim();
+          if (property != 'font-family' &&
+              (value.contains('"') || value.contains("'"))) {
+            return false;
+          }
           if (!accept(node, property, value, name)) return false;
         }
       }

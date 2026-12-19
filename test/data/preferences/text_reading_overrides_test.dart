@@ -12,6 +12,7 @@ void main() {
 
   const custom = TextReadingPreferences(
     epubEngine: EpubEngine.original,
+    epubPageLayout: EpubPageLayout.fixed,
     epubWritingMode: EpubWritingMode.vertical,
     plainTextVertical: true,
     fontId: 'font',
@@ -27,6 +28,19 @@ void main() {
   test('round trips typography, fonts and all remaining preferences in a versioned value', () {
     final encoded = encodeTextReadingPreferences(custom);
     final restored = decodeTextReadingPreferences(encoded);
+    expect(
+      restored.copyWith(fontSize: 22).epubPageLayout,
+      EpubPageLayout.fixed,
+    );
+    for (final legacy in [
+      '{"version":1}',
+      '{"version":1,"epubPageLayout":"unknown"}',
+    ]) {
+      expect(
+        decodeTextReadingPreferences(legacy).epubPageLayout,
+        EpubPageLayout.reflow,
+      );
+    }
     expect(restored.copyWith(fontSize: 22).epubEngine, EpubEngine.original);
     expect(
       decodeTextReadingPreferences('{"version":1,"epubEngine":"other"}')

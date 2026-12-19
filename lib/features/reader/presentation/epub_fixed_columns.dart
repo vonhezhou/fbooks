@@ -340,32 +340,9 @@ double? _addColumnText(
 
 Future<FixedPageLayout?> _checkIllustration(FixedPageLayout layout) async {
   try {
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder);
-    final painter = TextPainter(textDirection: TextDirection.ltr);
-    try {
-      for (final line in layout._lines) {
-        painter.text = line.span;
-        painter.layout();
-        painter.paint(canvas, line.origin);
-      }
-    } finally {
-      painter.dispose();
-    }
-    final picture = recorder.endRecording();
     final width = layout.size.width.toInt();
     final height = layout.size.height.toInt();
-    late final ByteData? pixels;
-    try {
-      final mask = await picture.toImage(width, height);
-      try {
-        pixels = await mask.toByteData();
-      } finally {
-        mask.dispose();
-      }
-    } finally {
-      picture.dispose();
-    }
+    final pixels = await _pagePixels(width, height, layout._lines);
     if (pixels == null) return null;
     final clear = await compute(_clearBehindText, (
       bytes: layout._image!.imageBytes!,

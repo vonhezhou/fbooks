@@ -2221,6 +2221,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.';
 
   @override
+  String get epubZoomToSelect => 'Zoom in to select between nearby passages.';
+
+  @override
+  String get epubPageLayout => 'EPUB page layout';
+
+  @override
+  String get epubReflow => 'Reflowable';
+
+  @override
+  String get epubAutoLayout => 'Automatic (verified pages)';
+
+  @override
+  String get epubPreferFixed => 'Prefer fixed layout';
+
+  @override
   String get plainTextVertical =>
       'Vertical text for plain chapters in TXT, MOBI and FB2';
 

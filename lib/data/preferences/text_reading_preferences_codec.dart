@@ -10,6 +10,7 @@ String encodeTextReadingPreferences(TextReadingPreferences value) =>
       'mode': value.mode.name,
       'doublePage': value.doublePage,
       'epubEngine': value.epubEngine.name,
+      'epubPageLayout': value.epubPageLayout.name,
       'plainTextVertical': value.plainTextVertical,
       'epubWritingMode': value.epubWritingMode.name,
       'direction': value.direction.name,
@@ -51,6 +52,11 @@ TextReadingPreferences decodeTextReadingPreferences(String encoded) {
             .where((mode) => mode.name == value['epubEngine'])
             .firstOrNull ??
         EpubEngine.standard,
+    epubPageLayout:
+        EpubPageLayout.values
+            .where((mode) => mode.name == value['epubPageLayout'])
+            .firstOrNull ??
+        EpubPageLayout.reflow,
     plainTextVertical: value['plainTextVertical'] == true,
     epubWritingMode:
         EpubWritingMode.values

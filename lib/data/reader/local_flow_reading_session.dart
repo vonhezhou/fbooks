@@ -1056,6 +1056,7 @@ Future<String?> _fixedPageMarkup(
       (images.length > 1 && !layered) ||
       (!vertical &&
           images.isEmpty &&
+          document.querySelector('body > div.page')?.nodes.isEmpty != true &&
           document.querySelector(
             'body > div > div > p, body > section > div > p',
           ) == null)) {

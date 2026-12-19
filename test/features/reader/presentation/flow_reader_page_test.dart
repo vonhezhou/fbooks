@@ -1,4 +1,5 @@
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
+import 'package:image/image.dart' as image;
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:drift/native.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
@@ -455,6 +456,260 @@ void main() {
 
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadSourcePreviewFonts);
+  const fixedHtml =
+      '<meta name="viewport" content="width=400,height=600">'
+      '<p style="position:absolute;left:20px;top:450px">First</p>'
+      '<p style="position:absolute;left:20px;top:30px">Second</p>';
+  final fixedBook = FlowDocument(
+    publicationId: _publicationId,
+    chapters: [
+      for (var i = 0; i < 3; i++)
+        FlowChapter(
+          index: i,
+          title: 'Sheet $i',
+          sourceKey: 'epub:$i.xhtml#',
+          text: 'FirstSecond',
+          layoutFeatures: const {FlowLayoutFeature.fixedLayout},
+          fixedLayoutHtml: i == 2 ? '<p>FirstSecond</p>' : fixedHtml,
+        ),
+    ],
+  );
+  final fixedReader = find.byKey(const Key('epub-fixed-reader'));
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1000),
+    const Size(1280, 800),
+  ]) {
+    testWidgets(
+      'fixed reader restores original text and falls back by chapter at $size',
+      (tester) async {
+        await _setWindowSize(tester, size);
+        const preferences = TextReadingPreferences(
+          epubPageLayout: EpubPageLayout.automatic,
+        );
+        final progress = _ReadingProgressRepository();
+        await tester.pumpWidget(
+          _readerApp(
+            fixedBook,
+            preferences: preferences,
+            progressRepository: progress,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(fixedReader, findsOneWidget);
+        await tester.drag(fixedReader, const Offset(-170, 0));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Second', findRichText: true));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 450));
+        final saved = progress.saved!.locator as TextOffsetLocator;
+        expect(saved.chapterIndex, 1);
+        expect(saved.textRange!.start, 5);
+        expect(saved.textRange!.chapterKey, 'epub:1.xhtml#');
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+        final restored = _ReadingProgressRepository(
+          pending: Future.value(progress.saved),
+        );
+        await tester.pumpWidget(
+          _readerApp(
+            fixedBook,
+            preferences: preferences,
+            progressRepository: restored,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 450));
+        expect(
+          (restored.saved!.locator as TextOffsetLocator).textRange!.start,
+          5,
+        );
+        await tester.drag(fixedReader, const Offset(-170, 0));
+        await tester.pumpAndSettle();
+        expect(fixedReader, findsNothing);
+        expect(find.byType(FlowContentViewport), findsWidgets);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets(
+    'fixed reader requires explicit preference for compatibility markup',
+    (tester) async {
+      final book = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [
+          const FlowChapter(
+            index: 0,
+            title: 'Compatible',
+            text: 'FirstSecond',
+            sourceKey: 'epub:legacy.xhtml#',
+            layoutFeatures: {FlowLayoutFeature.fixedLayout},
+            transitionalHtml: fixedHtml,
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        _readerApp(
+          book,
+          preferences: const TextReadingPreferences(
+            epubPageLayout: EpubPageLayout.automatic,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(fixedReader, findsNothing);
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Reading settings');
+      await tester.pumpAndSettle();
+      final field = find.byKey(const Key('epub-page-layout'));
+      await tester.ensureVisible(field);
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Prefer fixed layout').last);
+      await tester.pumpAndSettle();
+      expect(fixedReader, findsOneWidget);
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Reflowable').last);
+      await tester.pumpAndSettle();
+      expect(fixedReader, findsNothing);
+      expect(find.byType(FlowContentViewport), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'fixed reader magnifies ambiguous text without guessing the locator',
+    (tester) async {
+      await _setWindowSize(tester, const Size(800, 600));
+      final book = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [
+          const FlowChapter(
+            index: 0,
+            title: 'Tiny',
+            text: 'AB',
+            sourceKey: 'epub:tiny.xhtml#',
+            layoutFeatures: {FlowLayoutFeature.fixedLayout},
+            fixedLayoutHtml:
+                '<meta name="viewport" content="width=800,height=600">'
+                '<p style="position:absolute;left:383px;top:292px">A</p>'
+                '<p style="position:absolute;left:400px;top:292px">B</p>',
+          ),
+        ],
+      );
+      final progress = _ReadingProgressRepository();
+      await tester.pumpWidget(
+        _readerApp(
+          book,
+          progressRepository: progress,
+          preferences: const TextReadingPreferences(
+            epubPageLayout: EpubPageLayout.automatic,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 450));
+      final original = progress.saved;
+      final target = find.text('B', findRichText: true);
+      await tester.tapAt(tester.getTopLeft(target) + const Offset(1, 5));
+      await tester.pumpAndSettle();
+      expect(find.byType(CloseButton), findsOneWidget);
+      await tester.tapAt(tester.getTopLeft(target) + const Offset(1, 5));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Zoom in to select between nearby passages.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+      expect(progress.saved, same(original));
+      await tester.longPress(fixedReader);
+      await tester.pumpAndSettle();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 450));
+      expect(
+        (progress.saved!.locator as TextOffsetLocator).textRange!.start,
+        1,
+      );
+    },
+  );
+
+  testWidgets('fixed reader scroll commits only the visible chapter', (
+    tester,
+  ) async {
+    final progress = _ReadingProgressRepository();
+    await tester.pumpWidget(
+      _readerApp(
+        fixedBook,
+        progressRepository: progress,
+        preferences: const TextReadingPreferences(
+          epubPageLayout: EpubPageLayout.fixed,
+          mode: TextReadingMode.scroll,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 450));
+    expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 0);
+    await tester.drag(fixedReader, const Offset(0, -450));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 450));
+    expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 1);
+    await tester.drag(fixedReader, const Offset(0, 450));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 450));
+    expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 0);
+  });
+
+  testWidgets('fixed reader skips only the displayed partner in landscape', (
+    tester,
+  ) async {
+    await _setWindowSize(tester, const Size(1280, 800));
+    final png = image.encodePng(image.Image(width: 60, height: 80));
+    final book = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        for (var i = 0; i < 3; i++)
+          FlowChapter(
+            index: i,
+            title: 'Page $i',
+            sourceKey: 'epub:$i.xhtml#',
+            text: '',
+            layoutFeatures: const {FlowLayoutFeature.fixedLayout},
+            fixedLayoutHtml: '<html><head><meta name="viewport" content="width=60,height=80"/></head><body><img src="page.png"/></body></html>',
+            blocks: [FlowBlock.image(png)],
+          ),
+      ],
+    );
+    final progress = _ReadingProgressRepository();
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        progressRepository: progress,
+        sessionFactory: _FixedSessionFactory(_SpreadSession(book)),
+        preferences: const TextReadingPreferences(
+          epubPageLayout: EpubPageLayout.automatic,
+          doublePage: true,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('epub-fixed-spread')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(progress.saved!.progression, closeTo(2 / 3, 0.0001));
+    expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 0);
+    await tester.drag(fixedReader, const Offset(-200, 0));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 450));
+    expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 2);
+    expect(find.byKey(const Key('epub-fixed-spread')), findsNothing);
+    expect(find.text('You have reached the end of the book'), findsNothing);
+    await _showReaderControls(tester);
+    expect(find.text('You have reached the end of the book'), findsOneWidget);
+  });
+
   for (final (size, multiple) in [
     (const Size(390, 844), false),
     (const Size(800, 1000), true),
@@ -4936,6 +5191,14 @@ class _FlowReadingSession implements FlowReadingSession {
 
   @override
   Future<void> close() async {}
+}
+
+class _SpreadSession extends _FlowReadingSession
+    implements FlowFixedSpreadSource {
+  _SpreadSession(super.document);
+  @override
+  Future<FixedSpreadPartner?> fixedSpreadPartner(int index) async =>
+      index < 2 ? (index: 1 - index, onLeft: index == 1) : null;
 }
 
 class _EvidenceSession extends _FlowReadingSession

@@ -1796,6 +1796,15 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
 文档在同一语义解析结果中携带声明。包内样式先展开，缺失样式时保留可用正文和
 已识别的包声明。字体装配在重建章节时继续传递声明集合。
 
+[固定版式正文](epub-rendering-profile.md#固定版式正文)与预览共用 `FixedPageLayout.prepare`。
+`TextReadingPreferences.epubPageLayout` 随全局及单书设置保存。旧设置、缺失值和未知值按可重排处理。
+[固定页视口](../lib/features/reader/presentation/flow_fixed_reader.dart)只接收已核对的整章索引和可恢复位置，
+点选范围经正文带映射回原章。异步校验期间不提前写入进度，邻页预读不参与定位。
+双页只使用 `FlowFixedSpreadSource` 提供且经单页检查的相邻位图，配对失败保留当前页。
+[固定页文字](../lib/features/reader/presentation/epub_fixed_page.dart)按转换后的段落字体列表测量和绘制，
+只读已注册的字体，不从预览 CSS 再取字体文件。点击时按当前变换将屏幕误触距离换算到页面坐标。
+相邻不同范围不能唯一判断时进入缩放预览，仍需通过原文范围校验才能定位。
+
 [竖排正文](epub-rendering-profile.md#竖排正文)与手动预览共用分列和命中规则。
 `TextReadingPreferences.epubWritingMode` 随全局或单书设置保存。仅当整章原文与当前索引一致且位置可恢复时，
 [章节渲染器](../lib/features/reader/presentation/flow_reader_page.dart)才切换到竖排视口。
@@ -1839,13 +1848,17 @@ SHA-256 与产物来源一致时，含单独声明固定版式或竖排的章节
 内联 SVG 可复用无背景分组内的单个已清洗图片块，原文只用于检查页面结构、尺寸和样式。
 SVG 预览沿用 `ReaderImage`，不加载额外资源，图内文字不参与正文定位。
 [静态叠图](../lib/features/reader/presentation/epub_fixed_layers.dart)在后台核对页面和样式，
-按源码顺序复用转换后的图片块或无背景、无装饰的单图分组。打开后按图框尺寸串行解码，
+按源码顺序关联转换后的图片块或无背景、无装饰的单图分组，再按层序稳定排序。打开后按图框尺寸串行解码，
 每层完成或失败后显式释放编解码器、图像描述符和输入缓冲区。
 预览路由通过 `RawImage` 绘制，不写入全局图片缓存。缩放容器因旋转、窗口变化或复位重建时，
 通过同一画布的 `GlobalKey` 保留已解码的句柄。画布销毁时释放所有句柄，晚到的图像也立即释放。
 整页位图上的普通段落与无图页面的分组正文按原文顺序校验语义块和 `FlowTextIndex`，
 共享测量与绘制样式。分组段落的位置按实测高度及段后距累加，独立页码沿用自身坐标。
 封面首个 `h1` 已由转换器提取为章节标题，仅在与原文一致时绘制，不参与正文命中或偏移计算。
+[图文可见性检查](../lib/features/reader/presentation/epub_fixed_visibility.dart)由 `FixedPageLayout.prepare` 异步完成。
+封面和普通图文页将同一底图按白底合成，比较有字和无字时各行命中框内的像素。
+检查图长边最多 1536 像素，文字与命中框按实际解码尺寸缩放，不改变原图和原文位置。
+纯位图不做此比较。无图分组若指定纯白文字，在同步解析时直接回退。
 [多栏预览](../lib/features/reader/presentation/epub_fixed_columns.dart)复用正文已注册的字体，
 按源码顺序测量悬挂首行和续行，保留整段范围。若有底图，先用相同字体绘制临时字形蒙版，
 再由后台任务解码唯一的语义图片块并检查文字覆盖区域。预览不重新读取字体或图片。

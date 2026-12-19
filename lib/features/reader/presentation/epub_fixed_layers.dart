@@ -28,46 +28,83 @@ Future<FixedPageLayout?> _prepareLayers(FlowChapter chapter) async {
   final images = chapter.blocks.map((b) => _layerImage(b)!).toList();
   for (final block in images) {
     final data = block.imageBytes;
-    if (data == null ||
-        data.length < 45 ||
-        block.imageMediaType != null && block.imageMediaType != 'image/png') {
-      return null;
-    }
+    if (data == null || data.length < 45) return null;
     bytes += data.length;
-    if (bytes > 20 * 1024 * 1024) {
-      return null;
-    }
-    final header = ByteData.sublistView(data);
-    final w = header.getUint32(16);
-    final h = header.getUint32(20);
-    if (w == 0 ||
-        h == 0 ||
-        w > 8192 ||
-        h > 8192 ||
-        !image.PngDecoder().isValidFile(data) ||
-        header.getUint32(8) != 13 ||
-        String.fromCharCodes(data, 12, 16) != 'IHDR' ||
-        data[24] != 8 ||
-        !_staticPng(data, header)) {
-      return null;
-    }
-    pixels += w * h;
+    if (bytes > 20 * 1024 * 1024) return null;
+    final count = _layerPixels(data, block.imageMediaType);
+    if (count == null) return null;
+    pixels += count;
     if (pixels > 12000000) {
       return null;
     }
   }
   try {
-    final page = await compute(_layerFrames, source);
+    final page = await compute(_layerFrames, (
+      source,
+      images.map((b) => b.imageBytes!.first == 0xff).toList(),
+    ));
     if (page == null || page.frames.length != chapter.blocks.length) {
       return null;
     }
     return FixedPageLayout._layered(chapter, page.size, [
-      for (final (i, frame) in page.frames.indexed)
-        (frame: frame, bytes: images[i].imageBytes!),
+      for (final layer in page.frames)
+        (frame: layer.frame, bytes: images[layer.index].imageBytes!),
     ]);
   } catch (_) {
     return null;
   }
+}
+
+int? _layerPixels(Uint8List data, String? mime) {
+  final header = ByteData.sublistView(data);
+  if (data.first == 0xff) {
+    if (mime != null && mime != 'image/jpeg' ||
+        header.getUint16(0) != 0xffd8 ||
+        header.getUint16(data.length - 2) != 0xffd9) {
+      return null;
+    }
+    // 只接受基线 JPEG。排除 EXIF 旋转和多图容器，解码前先限制像素。
+    var offset = 2;
+    int? pixels;
+    for (var i = 0; i < 1024 && offset + 4 <= data.length; i++) {
+      final marker = header.getUint16(offset);
+      final length = header.getUint16(offset + 2);
+      if (length < 2 || offset + length + 2 > data.length - 2) return null;
+      if (marker == 0xffda) return length >= 8 ? pixels : null;
+      if (marker == 0xffc0) {
+        if (pixels != null || length < 11 || data[offset + 4] != 8) return null;
+        final h = header.getUint16(offset + 5);
+        final w = header.getUint16(offset + 7);
+        if (w == 0 || h == 0 || w > 8192 || h > 8192) return null;
+        pixels = w * h;
+      } else if (!const {
+        0xffe0,
+        0xffdb,
+        0xffc4,
+        0xffdd,
+        0xfffe,
+      }.contains(marker)) {
+        return null;
+      }
+      offset += 2 + length;
+    }
+    return null;
+  }
+  final w = header.getUint32(16);
+  final h = header.getUint32(20);
+  if (mime != null && mime != 'image/png' ||
+      w == 0 ||
+      h == 0 ||
+      w > 8192 ||
+      h > 8192 ||
+      !image.PngDecoder().isValidFile(data) ||
+      header.getUint32(8) != 13 ||
+      String.fromCharCodes(data, 12, 16) != 'IHDR' ||
+      data[24] != 8 ||
+      !_staticPng(data, header)) {
+    return null;
+  }
+  return w * h;
 }
 
 // 禁止动画、方向元数据和截断文件，完整解码留到打开预览时。
@@ -87,7 +124,10 @@ bool _staticPng(Uint8List bytes, ByteData header) {
   return false;
 }
 
-({Size size, List<Rect> frames})? _layerFrames(String source) {
+typedef _Frame = ({Rect frame, int index, int z});
+
+({Size size, List<_Frame> frames})? _layerFrames((String, List<bool>) input) {
+  final (source, jpeg) = input;
   final doc = html.parse(source);
   final body = doc.body;
   final head = doc.head;
@@ -95,6 +135,7 @@ bool _staticPng(Uint8List bytes, ByteData header) {
       body == null ||
       head == null ||
       head.attributes.isNotEmpty ||
+      body.children.length != jpeg.length ||
       body.children.length < 2 ||
       body.children.length > fixedLayerLimit ||
       body.text.trim().isNotEmpty ||
@@ -139,8 +180,11 @@ bool _staticPng(Uint8List bytes, ByteData header) {
   }
   final ids = <String>{};
   final idPattern = RegExp(r'^[a-zA-Z_][\w-]*$');
-  final localPng = RegExp(r'^(?:[\w-]+/)*[\w.-]+\.png$', caseSensitive: false);
-  for (final box in body.children) {
+  final localImage = RegExp(
+    r'^(?:[\w-]+/)*[\w.-]+\.(png|jpe?g)$',
+    caseSensitive: false,
+  );
+  for (final (i, box) in body.children.indexed) {
     final img = box.children.singleOrNull;
     if (box.localName != 'div' ||
         box.attributes.length != 1 ||
@@ -152,7 +196,8 @@ bool _staticPng(Uint8List bytes, ByteData header) {
         img.attributes.keys.any(
           (k) => !const {'src', 'alt', 'class'}.contains(k),
         ) ||
-        !localPng.hasMatch(img.attributes['src'] ?? '')) {
+        !localImage.hasMatch(img.attributes['src'] ?? '') ||
+        jpeg[i] == img.attributes['src']!.toLowerCase().endsWith('.png')) {
       return null;
     }
   }
@@ -160,10 +205,13 @@ bool _staticPng(Uint8List bytes, ByteData header) {
   if (styles == null) {
     return null;
   }
-  final frames = <Rect>[];
+  final frames = <_Frame>[];
   var pixels = 0;
-  for (final box in body.children) {
-    final frame = _layerRect(styles[box]);
+  for (final (index, box) in body.children.indexed) {
+    final props = styles[box];
+    final order = props?.remove('z-index');
+    if (order != null && !RegExp(r'^[0-9]{1,5}$').hasMatch(order)) return null;
+    final frame = _layerRect(props);
     if (frame == null || frame.right > w || frame.bottom > h) {
       return null;
     }
@@ -171,8 +219,11 @@ bool _staticPng(Uint8List bytes, ByteData header) {
     if (pixels > 4000000) {
       return null;
     }
-    frames.add(frame);
+    frames.add((frame: frame, index: index, z: int.parse(order ?? '0')));
   }
+  frames.sort(
+    (a, b) => a.z == b.z ? a.index.compareTo(b.index) : a.z.compareTo(b.z),
+  );
   return (size: Size(w.toDouble(), h.toDouble()), frames: frames);
 }
 
@@ -181,8 +232,8 @@ Rect? _layerRect(Map<String, String>? values) {
     return null;
   }
   final props = Map.of(values);
-  final width = _coordinate(props.remove('width'));
-  final height = _coordinate(props.remove('height'));
+  var width = _coordinate(props.remove('width'));
+  var height = _coordinate(props.remove('height'));
   if (width == null ||
       height == null ||
       width <= 0 ||
@@ -207,13 +258,20 @@ Rect? _layerRect(Map<String, String>? values) {
       return null;
     }
     final match = RegExp(
-      r'^translate\((\d+(?:\.\d+)?)px,\s*(\d+(?:\.\d+)?)px\)(?: rotate\(0(?:\.0+)?deg\) skew\(0(?:\.0+)?deg\) scale\(1(?:\.0+)?,1(?:\.0+)?\))?$',
+      r'^translate\((\d+(?:\.\d+)?)px,\s*(\d+(?:\.\d+)?)px\)(?: rotate\(0(?:\.0+)?deg\) skew\(0(?:\.0+)?deg\))?(?: scale\((\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?)\))?$',
     ).firstMatch(transform);
     if (match == null) {
       return null;
     }
     x = double.parse(match[1]!);
     y = double.parse(match[2]!);
+    if (match[3] != null) {
+      width *= double.parse(match[3]!);
+      height *= double.parse(match[4]!);
+      if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
+        return null;
+      }
+    }
   }
   if (props.isNotEmpty || x < 0 || y < 0) {
     return null;
@@ -224,8 +282,9 @@ Rect? _layerRect(Map<String, String>? values) {
 // 使用预览路由独占的图像句柄，绕过全局 ImageCache。全部解码后一次显示，防止缺层。
 class _LayerCanvas extends StatefulWidget {
   // 每次打开只创建一次画布。缩放容器因复位或旋转重建时，沿用同一组已解码图像。
-  _LayerCanvas(this.layers) : super(key: GlobalKey());
+  _LayerCanvas(this.layers, this.onFailure) : super(key: GlobalKey());
   final List<_Layer> layers;
+  final VoidCallback? onFailure;
 
   @override
   State<_LayerCanvas> createState() => _LayerCanvasState();
@@ -266,6 +325,7 @@ class _LayerCanvasState extends State<_LayerCanvas> {
       return true;
     } catch (_) {
       _release();
+      if (mounted) widget.onFailure?.call();
       return false;
     }
   }

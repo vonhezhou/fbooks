@@ -7,6 +7,8 @@ enum TextReadingAlignment { inherit, start, justify, center }
 
 enum EpubEngine { standard, automatic, original }
 
+enum EpubPageLayout { reflow, automatic, fixed }
+
 enum EpubWritingMode { author, horizontal, vertical }
 
 enum TextReadingMode { paged, scroll, horizontal }
@@ -19,6 +21,7 @@ class TextReadingPreferences {
     this.mode = TextReadingMode.paged,
     this.doublePage = false,
     this.epubEngine = EpubEngine.standard,
+    this.epubPageLayout = EpubPageLayout.reflow,
     this.epubWritingMode = EpubWritingMode.author,
     this.plainTextVertical = false,
     this.direction = FlowReadingDirection.automatic,
@@ -38,6 +41,7 @@ class TextReadingPreferences {
   final TextReadingMode mode;
   final bool doublePage;
   final EpubEngine epubEngine;
+  final EpubPageLayout epubPageLayout;
   final EpubWritingMode epubWritingMode;
   final bool plainTextVertical;
   final FlowReadingDirection direction;
@@ -69,6 +73,7 @@ class TextReadingPreferences {
     ReadingMode? readingMode,
     bool? doublePage,
     EpubEngine? epubEngine,
+    EpubPageLayout? epubPageLayout,
     EpubWritingMode? epubWritingMode,
     bool? plainTextVertical,
     FlowReadingDirection? direction,
@@ -95,6 +100,7 @@ class TextReadingPreferences {
             },
       doublePage: doublePage ?? this.doublePage,
       epubEngine: epubEngine ?? this.epubEngine,
+      epubPageLayout: epubPageLayout ?? this.epubPageLayout,
       epubWritingMode: epubWritingMode ?? this.epubWritingMode,
       plainTextVertical: plainTextVertical ?? this.plainTextVertical,
       direction: direction ?? this.direction,

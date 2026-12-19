@@ -2106,6 +2106,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerFixedLayoutNotice => '本章声明固定版式。当前按可重排版式显示，图文位置可能改变。';
 
   @override
+  String get epubZoomToSelect => '相邻文字太近，请放大后再点选。';
+
+  @override
+  String get epubPageLayout => 'EPUB 页面布局';
+
+  @override
+  String get epubReflow => '可重排';
+
+  @override
+  String get epubAutoLayout => '自动（已核对的固定页）';
+
+  @override
+  String get epubPreferFixed => '优先固定版式';
+
+  @override
   String get plainTextVertical => 'TXT、MOBI、FB2 纯文字章节竖排';
 
   @override
