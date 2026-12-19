@@ -147,6 +147,68 @@ void main() {
     expect(find.text('Keep this text', findRichText: true), findsWidgets);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
+  testWidgets('原版选文创建批注后可在原版内改色、编辑和删除，投影同步更新', (tester) async {
+    const chapter = FlowChapter(
+      index: 0,
+      title: 'Body',
+      text: '山川草木春夏秋冬',
+      sourceKey: 'epub:a.xhtml#',
+    );
+    const book = FlowDocument(publicationId: _publicationId, chapters: [chapter]);
+    final notes = MemoryReadingAnnotations();
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        sessionFactory: _FixedSessionFactory(
+          _EvidenceSession(book, scope: 'original-file'),
+        ),
+        annotationRepository: notes,
+        preferences: const TextReadingPreferences(epubEngine: EpubEngine.original),
+      ),
+    );
+    await tester.pumpAndSettle();
+    EpubOriginalPage page() =>
+        tester.widget<EpubOriginalPage>(find.byType(EpubOriginalPage));
+    final locator = TextOffsetLocator(
+      chapterIndex: 0,
+      chapterId: chapter.sourceKey,
+      offset: 0,
+      textRange: FlowTextIndex(chapter).range(2, 4),
+    );
+    await page().onAnnotate!(locator, '错误引文', false);
+    await tester.pumpAndSettle();
+    expect(notes.items, isEmpty);
+    final create = page().onAnnotate!(locator, '草木', true);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('annotation-note')), '初稿');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await create;
+    final proof = notes.items.single.anchorProof;
+    expect(proof, isNotNull);
+    expect(page().highlights.single.annotation.note, '初稿');
+    await tester.tap(find.byTooltip('Annotations'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('annotation-color-blue')));
+    await tester.enterText(find.byKey(const Key('annotation-note')), '修订');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    final edited = page().highlights.single;
+    expect(edited.color, AnnotationColor.blue);
+    expect(edited.annotation.note, '修订');
+    expect(edited.annotation.anchorProof, proof);
+    await tester.tap(find.byTooltip('Edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(page().highlights, isEmpty);
+    expect(notes.items, isEmpty);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   testWidgets('原版接续更新书签候选位置，重开后放弃接续仍保留批注和原位置', (tester) async {
     final chapter = FlowChapter(
       index: 0,

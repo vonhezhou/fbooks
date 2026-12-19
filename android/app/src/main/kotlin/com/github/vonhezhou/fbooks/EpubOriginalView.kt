@@ -63,15 +63,22 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
                         }
                     }
                 }
-                "position" -> {
-                    val seek = call.arguments as? Int
+                "position", "selection", "highlights" -> {
+                    val argument = when (call.method) {
+                        "selection" -> "-2"
+                        "position" -> (call.arguments as? Int)?.takeIf { it in -1..262144 }?.toString()
+                        else -> (call.arguments as? List<*>)?.takeIf { values ->
+                            values.size <= 12288 && values.size % 3 == 0 &&
+                                values.all { it is Int && it in 0..262144 }
+                        }?.joinToString(prefix = "[", postfix = "]")
+                    }
                     val view = web
                     val script = measure
-                    if (view == null || script == null || seek == null || seek !in -1..262144) {
+                    if (view == null || script == null || argument == null) {
                         result.success(null)
                     } else {
                         // 只运行打包的固定函数，通道参数只能是数字，不向页面暴露原生接口。
-                        view.evaluateJavascript("$script($seek)") { value ->
+                        view.evaluateJavascript("$script($argument)") { value ->
                             result.success(if (web === view) value else null)
                         }
                     }

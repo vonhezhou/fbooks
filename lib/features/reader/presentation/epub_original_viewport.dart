@@ -8,8 +8,17 @@ Future<OriginalViewport?> readOriginalViewport(
   MethodChannel channel, {
   int? seek,
 }) async {
+  final result = await _read(channel, 'position', seek ?? -1);
+  return _viewport(result);
+}
+
+Future<Object?> _read(
+  MethodChannel channel,
+  String method, [
+  Object? args,
+]) async {
   final value = await channel
-      .invokeMethod<Object>('position', seek ?? -1)
+      .invokeMethod<Object>(method, args)
       .timeout(const Duration(seconds: 2));
   // Android 以 JSON 返回，Apple 直接返回平台数组。缺失或损坏的响应保留旧位置。
   final Object? result;
@@ -18,6 +27,35 @@ Future<OriginalViewport?> readOriginalViewport(
   } on FormatException {
     return null;
   }
+  return result;
+}
+
+Future<({String body, int start, int end})?> readOriginalSelection(
+  MethodChannel channel,
+) async {
+  final result = await _read(channel, 'selection');
+  if (result case [String body, num start, num end]
+      when start >= 0 &&
+          start < end &&
+          end <= body.length &&
+          start == start.truncate() &&
+          end == end.truncate()) {
+    return (body: body, start: start.toInt(), end: end.toInt());
+  }
+  return null;
+}
+
+Future<bool> paintOriginalHighlights(
+  MethodChannel channel,
+  List<int> ranges,
+) async {
+  final result = await _read(channel, 'highlights', ranges);
+  return result is List &&
+      result.length == 1 &&
+      result.single == ranges.length ~/ 3;
+}
+
+OriginalViewport? _viewport(Object? result) {
   if (result case [String body, num start, num x, num y, num width, num height]
       when start >= 0 &&
           start < body.length &&

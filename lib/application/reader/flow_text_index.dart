@@ -193,6 +193,12 @@ class FlowTextIndex {
       normalize(paragraph.substring(0, offset.clamp(0, paragraph.length)))
           .length;
 
+  /// 批量投影多个高亮时只扫描一次原文。
+  static List<int> paragraphOffsets(String paragraph) => [
+    for (var i = 0; i < paragraph.length; i++)
+      if (!_isIgnored(paragraph.codeUnitAt(i))) i,
+  ];
+
   static int paragraphOffset(String paragraph, int normalizedOffset) {
     var count = 0;
     for (var offset = 0; offset < paragraph.length; offset++) {

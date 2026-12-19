@@ -54,7 +54,6 @@ import 'dart:ui' as ui;
 
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/domain/reading/reading_highlight.dart';
-import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/application/reader/annotation_resolver.dart';
 import 'package:fbooks/features/reader/presentation/reader_annotations_panel.dart';
 import 'package:uuid/uuid.dart';
@@ -349,10 +348,6 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   List<ReadingHighlight>? _speechBaseAnnotations;
   TextOffsetLocator? _speechLocator;
   List<ReadingHighlight> _speechAnnotations = const [];
-  List<ReadingAnnotation>? _highlightSource;
-  Map<String, AnnotationResolution>? _highlightResolutions;
-  List<ReadingHighlight> _confirmedHighlights = const [];
-
   static final _sessionPageIndexes = Expando<Map<Object, FlowPageIndex>>();
   late final Map<Object, FlowPageIndex> _pageIndexes;
   late FlowPageIndex _pageIndex;
@@ -536,11 +531,29 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       final target = await Navigator.of(context).push<TextOffsetLocator>(
         MaterialPageRoute(
           fullscreenDialog: true,
-          builder: (_) => EpubOriginalPage(
-            session: session,
-            initialChapter: chapter,
-            initialPosition: initial,
-            open: open,
+          builder: (_) => Consumer(
+            builder: (context, reader, _) => EpubOriginalPage(
+              session: session,
+              initialChapter: chapter,
+              initialPosition: initial,
+              open: open,
+              highlights: reader.watch(flowConfirmedHighlightsProvider(session)),
+              onAnnotate: (locator, quote, withNote) async {
+                if (!mounted || !identical(session, widget.session)) return;
+                await _createAnnotation(
+                  locator,
+                  quote,
+                  withNote,
+                  originalContext: context,
+                );
+              },
+              onAnnotations: (select) => showReaderAnnotations(
+                context,
+                publicationId: session.document.publicationId,
+                onSelected: select,
+                resolver: reader.read(flowAnnotationResolverProvider(session)),
+              ),
+            ),
           ),
         ),
       );
@@ -712,34 +725,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       progress.whenData(_restorePosition);
     }
     final l10n = AppLocalizations.of(context);
-    final sourceAnnotations =
-        ref
-            .watch(readingAnnotationsProvider(widget.publicationId))
-            .asData
-            ?.value ??
-        const <ReadingAnnotation>[];
-    final resolutions = sourceAnnotations.isEmpty
-        ? const <String, AnnotationResolution>{}
-        : ref
-                  .watch(flowAnnotationResolutionsProvider(widget.session))
-                  .asData
-                  ?.value ??
-              const <String, AnnotationResolution>{};
-    if (!identical(_highlightSource, sourceAnnotations) ||
-        !identical(_highlightResolutions, resolutions)) {
-      _highlightSource = sourceAnnotations;
-      _highlightResolutions = resolutions;
-      _confirmedHighlights = sourceAnnotations.isEmpty
-          ? const []
-          : [
-              for (final annotation in sourceAnnotations)
-                if (resolutions[annotation.id]?.isValid == true)
-                  ResolvedReadingHighlight(
-                    annotation,
-                    resolutions[annotation.id]!,
-                  ),
-            ];
-    }
+    final confirmedHighlights = ref.watch(
+      flowConfirmedHighlightsProvider(widget.session),
+    );
     final speech = ref.watch(speechPlaybackProvider).asData?.value;
     ref.listen(speechPlaybackProvider, (previous, next) {
       final value = next.asData?.value;
@@ -795,7 +783,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       }
     });
     final visibleAnnotations = _withOverlayAnnotation(
-      _withSpeechAnnotation(_confirmedHighlights, speech),
+      _withSpeechAnnotation(confirmedHighlights, speech),
       overlay,
     );
     final chapterCount = widget.session.document.chapters.length;
@@ -1412,10 +1400,15 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   Future<void> _createAnnotation(
     ReadingLocator locator,
     String quote,
-    bool withNote,
-  ) async {
+    bool withNote, {
+    BuildContext? originalContext,
+  }) async {
     if (_versionSuspended) return;
     final session = widget.session;
+    bool sameSession() =>
+        !_versionSuspended &&
+        identical(widget.session, session) &&
+        (originalContext == null || originalContext.mounted);
     ({String quote, String anchorProof})? captured;
     try {
       captured = await ref
@@ -1423,10 +1416,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           .capture(
             publicationId: widget.publicationId,
             locator: locator,
-            isCancelled: () =>
-                !mounted ||
-                _versionSuspended ||
-                !identical(widget.session, session),
+            isCancelled: () => !mounted || !sameSession(),
           );
     } on AnnotationResolutionCancelled {
       return;
@@ -1435,12 +1425,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     } on StateError {
       // 已关闭的外部句柄不能提供证据。
     }
-    if (!mounted || _versionSuspended || !identical(widget.session, session)) {
-      return;
-    }
-    if (captured != null &&
-        FlowTextIndex.normalize(captured.quote) !=
-            FlowTextIndex.normalize(quote)) {
+    if (!mounted || !sameSession()) return;
+    if (captured == null
+        ? originalContext != null
+        : FlowTextIndex.normalize(captured.quote) !=
+              FlowTextIndex.normalize(quote)) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -1456,12 +1445,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       publicationId: widget.publicationId,
       target: locator,
       resolver: ref.read(flowAnnotationResolverProvider(session)),
-      isCurrent: () =>
-          mounted && !_versionSuspended && identical(widget.session, session),
+      isCurrent: () => mounted && sameSession(),
     )) {
       return;
     }
-    if (!mounted || _versionSuspended) return;
+    if (!mounted || !sameSession()) return;
     final now = DateTime.now();
     final annotation = ReadingAnnotation(
       id: const Uuid().v4(),
@@ -1487,13 +1475,14 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       return;
     }
     Future<void> save() async {
+      if (!mounted || !sameSession()) return;
       try {
         await repository.save(annotation);
         if (mounted) {
           ref.invalidate(readingAnnotationsProvider(widget.publicationId));
         }
       } catch (_) {
-        if (!mounted) return;
+        if (!mounted || !sameSession()) return;
         final l10n = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

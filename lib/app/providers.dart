@@ -162,6 +162,7 @@ import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/data/reader/file_picker_annotation_export_writer.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 import 'package:fbooks/data/persistence/annotation_anchor_proof_codec.dart';
 import 'package:fbooks/application/reader/annotation_resolver.dart';
 import 'package:fbooks/application/reader/flow_annotation_evidence_reader.dart';
@@ -1520,6 +1521,26 @@ final flowAnnotationResolutionsProvider = FutureProvider.autoDispose
         );
       }
       return Map.unmodifiable(result);
+    });
+
+// 两套渲染引擎只展示当前会话已核实的持久批注。
+final flowConfirmedHighlightsProvider = Provider.autoDispose
+    .family<List<ResolvedReadingHighlight>, FlowReadingSession>((ref, session) {
+      final annotations = ref
+          .watch(readingAnnotationsProvider(session.document.publicationId))
+          .asData
+          ?.value;
+      if (annotations == null || annotations.isEmpty) return const [];
+      final resolutions = ref
+          .watch(flowAnnotationResolutionsProvider(session))
+          .asData
+          ?.value;
+      if (resolutions == null) return const [];
+      return [
+        for (final annotation in annotations)
+          if (resolutions[annotation.id]?.isValid == true)
+            ResolvedReadingHighlight(annotation, resolutions[annotation.id]!),
+      ];
     });
 
 final epubCfiAvailableProvider = FutureProvider.autoDispose

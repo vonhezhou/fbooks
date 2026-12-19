@@ -83,8 +83,15 @@ Future<void> _verify(MethodChannel channel) async {
         !await ready.future.timeout(const Duration(seconds: 15))) {
       throw StateError('Chapter failed to load');
     }
+    if (await readOriginalSelection(channel) != null) {
+      throw StateError('Unexpected selection');
+    }
     for (final line in [50, 120]) {
       final offset = text.indexOf(lines[line]);
+      final ranges = [offset, offset + lines[line].length, line == 50 ? 0 : 3];
+      if (!await paintOriginalHighlights(channel, ranges)) {
+        throw StateError('Highlight unavailable at $line');
+      }
       final moved = await readOriginalViewport(channel, seek: offset);
       final current = await readOriginalViewport(channel);
       if (moved?.body != text || current?.body != text) {
@@ -95,6 +102,25 @@ Future<void> _verify(MethodChannel channel) async {
           'Expected $offset, got ${moved?.start}, ${current?.start}',
         );
       }
+    }
+    if (!await paintOriginalHighlights(channel, [])) {
+      throw StateError('Could not clear highlights');
+    }
+    if (const bool.fromEnvironment('VERIFY_SELECTION')) {
+      debugPrint('SELECT_TEXT_NOW');
+      for (var i = 0; i < 60; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+        final selection = await readOriginalSelection(channel);
+        if (selection == null) continue;
+        if (selection.body != text ||
+            selection.start < text.indexOf(lines[120]) ||
+            selection.end > text.length) {
+          throw StateError('Incorrect selected range');
+        }
+        debugPrint('Selected ${selection.start}..${selection.end}');
+        return;
+      }
+      throw StateError('No selection received');
     }
   } finally {
     channel.setMethodCallHandler(null);

@@ -67,14 +67,30 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         reply(false)
         return
       }
-      if call.method == "position", self.page != nil, !self.fixed,
-        let seek = call.arguments as? Int, (-1...262144).contains(seek), let web = self.view
-      {
-        guard let script = Self.measure else {
+      if ["position", "selection", "highlights"].contains(call.method) {
+        guard self.page != nil, !self.fixed, let web = self.view, let script = Self.measure else {
           reply(nil)
           return
         }
-        web.evaluateJavaScript("\(script)(\(seek))", in: nil, in: .defaultClient) { result in
+        let argument: String
+        switch call.method {
+        case "selection": argument = "-2"
+        case "position":
+          guard let seek = call.arguments as? Int, (-1...262144).contains(seek) else {
+            reply(nil)
+            return
+          }
+          argument = String(seek)
+        default:
+          guard let values = call.arguments as? [Int], values.count <= 12288,
+            values.count % 3 == 0, values.allSatisfy({ (0...262144).contains($0) })
+          else {
+            reply(nil)
+            return
+          }
+          argument = values.description
+        }
+        web.evaluateJavaScript("\(script)(\(argument))", in: nil, in: .defaultClient) { result in
           reply(try? result.get() as? [Any])
         }
         return

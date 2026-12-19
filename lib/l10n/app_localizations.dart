@@ -3134,6 +3134,18 @@ abstract class AppLocalizations {
   /// **'Finish selecting text'**
   String get pdfFinishSelection;
 
+  /// No description provided for @epubSelectText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select text in the chapter before adding an annotation.'**
+  String get epubSelectText;
+
+  /// No description provided for @epubHighlightsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some highlights cannot be shown in the original layout. You can still view and edit them in Annotations.'**
+  String get epubHighlightsUnavailable;
+
   /// No description provided for @selectionPositionUnavailable.
   ///
   /// In en, this message translates to:

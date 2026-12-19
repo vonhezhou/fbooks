@@ -1738,6 +1738,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdfFinishSelection => 'Finish selecting text';
 
   @override
+  String get epubSelectText =>
+      'Select text in the chapter before adding an annotation.';
+
+  @override
+  String get epubHighlightsUnavailable =>
+      'Some highlights cannot be shown in the original layout. You can still view and edit them in Annotations.';
+
+  @override
   String get selectionPositionUnavailable =>
       'This selection cannot be mapped to a stable text range.';
 

@@ -746,6 +746,8 @@
   "pairedNavigationFailed": "Unable to follow the other book. Try linking again.",
   "pdfSelectText": "Select text",
   "pdfFinishSelection": "Finish selecting text",
+  "epubSelectText": "Select text in the chapter before adding an annotation.",
+  "epubHighlightsUnavailable": "Some highlights cannot be shown in the original layout. You can still view and edit them in Annotations.",
   "selectionPositionUnavailable": "This selection cannot be mapped to a stable text range.",
   "highlightYellow": "Yellow",
   "highlightGreen": "Green",

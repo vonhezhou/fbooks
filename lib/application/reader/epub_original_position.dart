@@ -1,6 +1,7 @@
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 
 /// 只接受整章规范正文一致的 DOM。重复引文按原文顺序定位，不搜索首个同名段落。
 class EpubOriginalPosition {
@@ -41,6 +42,65 @@ class EpubOriginalPosition {
     }
     final offset = FlowTextIndex.paragraphOffset(_body, range.start);
     return (_body.codeUnitAt(offset) & 0xfc00) == 0xdc00 ? null : offset;
+  }
+
+  bool matchesBody(String body) => body == _body;
+
+  bool _boundary(int offset) =>
+      offset == _body.length || (_body.codeUnitAt(offset) & 0xfc00) != 0xdc00;
+
+  ({TextOffsetLocator locator, String quote})? selection(
+    String body,
+    int start,
+    int end,
+  ) {
+    if (body != _body ||
+        start < 0 ||
+        end > body.length ||
+        start >= end ||
+        !_boundary(start) ||
+        !_boundary(end)) {
+      return null;
+    }
+    final from = FlowTextIndex.normalizedOffset(body, start);
+    final to = FlowTextIndex.normalizedOffset(body, end);
+    if (from == to) return null;
+    final range = _index.range(from, to);
+    return (
+      locator: TextOffsetLocator(
+        chapterIndex: _chapter,
+        chapterId: _index.chapterKey,
+        offset: 0,
+        textRange: range,
+      ),
+      quote: _index.textFor(range)!,
+    );
+  }
+
+  late final _offsets = FlowTextIndex.paragraphOffsets(_body);
+
+  /// 通道只接收起止偏移和颜色编号，不发送笔记、引文或标识符。
+  List<int> highlights(Iterable<ResolvedReadingHighlight> items) {
+    final values = <int>[];
+    for (final item in items) {
+      for (final segment in item.locator.textSegments) {
+        final range = segment.textRange;
+        if (segment.chapterIndex != _chapter ||
+            (segment.chapterId != null &&
+                segment.chapterId != _index.chapterKey) ||
+            range == null ||
+            range.start >= range.end ||
+            _index.validate(range) != TextRangeStatus.resolved) {
+          continue;
+        }
+        final start = _offsets[range.start];
+        final end = _offsets[range.end - 1] + 1;
+        if (!_boundary(start) || !_boundary(end)) continue;
+        values.addAll([start, end, item.color.index]);
+        if (values.length == 4096 * 3) return values;
+      }
+    }
+    return values;
   }
 
   TextOffsetLocator? resume(

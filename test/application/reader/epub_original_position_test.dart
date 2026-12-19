@@ -2,6 +2,9 @@ import 'package:fbooks/application/reader/epub_original_position.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -20,6 +23,60 @@ void main() {
   }) => (body: text, start: start, scroll: (scroll, 0), size: (width, 800));
   final index = FlowTextIndex(chapter);
   final mapping = EpubOriginalPosition.match(chapter, view())!;
+
+  test('选区保留重复引文的第二次出现，批注反投影排除首尾空白和其他章节', () {
+    final selected = mapping.selection(body, 4, 9)!;
+    expect(selected.quote, '甲𠮷');
+    expect(selected.locator.textRange!.start, 4);
+    expect(selected.locator.textRange!.end, 7);
+    final annotation = ReadingAnnotation(
+      id: 'note',
+      publicationId: 'book',
+      locator: selected.locator,
+      quote: selected.quote,
+      anchorProof: null,
+      color: AnnotationColor.pink,
+      note: 'private',
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    );
+    ResolvedReadingHighlight project(int chapter, int start, int end) =>
+        ResolvedReadingHighlight(
+          annotation,
+          AnnotationResolution(
+            AnnotationResolutionState.valid,
+            targetLocator: TextOffsetLocator(
+              chapterIndex: chapter,
+              offset: 0,
+              textRange: index.range(start, end),
+            ),
+          ),
+        );
+    expect(
+      mapping.highlights([
+        ResolvedReadingHighlight(annotation, AnnotationResolution.valid),
+        project(1, 0, 4),
+        project(2, 0, 2),
+        project(2, 2, 3),
+        project(2, 0, 4),
+      ]),
+      [6, 9, 3, 0, 4, 3],
+    );
+  });
+
+  test('拒绝正文变化、空白选区、越界和截断扩展汉字', () {
+    expect(mapping.selection('乙${body.substring(1)}', 0, 1), isNull);
+    for (final (start, end) in [
+      (4, 6),
+      (-1, 3),
+      (3, 2),
+      (1, 2),
+      (2, 3),
+      (6, 11),
+    ]) {
+      expect(mapping.selection(body, start, end), isNull);
+    }
+  });
 
   test('整章匹配，重复引文按 UTF-16 原文顺序双向转换', () {
     final locator = mapping.resume(

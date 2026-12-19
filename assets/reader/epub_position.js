@@ -15,6 +15,58 @@
     nodes.push([n, text.length]);
     text += n.data;
   }
+  // 选区和高亮复用定位的文本节点表，不能改写正文或插入标记节点。
+  if (seek === -2) {
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return null;
+    const r = selection.getRangeAt(0);
+    const a = nodes.find(([n]) => n === r.startContainer);
+    const b = nodes.find(([n]) => n === r.endContainer);
+    if (!a || !b || (title && r.intersectsNode(title))) return null;
+    const start = a[1] + r.startOffset, end = b[1] + r.endOffset;
+    if (r.toString() !== text.slice(start, end)) return null;
+    return [text, start, end];
+  }
+  if (Array.isArray(seek)) {
+    if (!window.CSS || !CSS.highlights || !window.Highlight) return null;
+    const colors = ['#ffc83d', '#70c989', '#70b5ef', '#f28bb4'];
+    const names = colors.map((_, i) => 'fbooks-' + i);
+    const groups = colors.map(() => new Highlight());
+    let painted = 0;
+    function at(offset) {
+      let lo = 0, hi = nodes.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        const [n, base] = nodes[mid];
+        if (base + n.length <= offset) lo = mid + 1;
+        else hi = mid;
+      }
+      return nodes[lo];
+    }
+    for (let i = 0; i < seek.length; i += 3) {
+      const start = seek[i], end = seek[i+1], group = groups[seek[i+2]];
+      if (!group || start >= end || end > text.length) continue;
+      const [a, x] = at(start), [b, y] = at(end - 1);
+      const r = document.createRange();
+      r.setStart(a, start - x);
+      r.setEnd(b, end - y);
+      if (title && r.intersectsNode(title)) continue;
+      group.add(r);
+      painted++;
+    }
+    if (painted && !document.head.querySelector('style[data-fbooks-highlights]')) {
+      const style = document.createElement('style');
+      style.setAttribute('data-fbooks-highlights', '');
+      style.textContent = names.map((name, i) =>
+        '::highlight(' + name + ') { background-color:' + colors[i] + '80; }').join('');
+      document.head.appendChild(style);
+    }
+    names.forEach((name, i) => {
+      if (groups[i].size) CSS.highlights.set(name, groups[i]);
+      else CSS.highlights.delete(name);
+    });
+    return [painted];
+  }
   const range = document.createRange();
   const viewport = window.visualViewport;
   if (!viewport || viewport.offsetLeft !== 0 || viewport.offsetTop !== 0) return null;

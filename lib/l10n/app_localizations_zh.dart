@@ -1654,6 +1654,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pdfFinishSelection => '结束选文';
 
   @override
+  String get epubSelectText => '请先在正文中选中要批注的文字。';
+
+  @override
+  String get epubHighlightsUnavailable => '部分高亮无法在原版中显示，仍可在批注列表中查看和编辑。';
+
+  @override
   String get selectionPositionUnavailable => '当前选文无法映射到稳定文本范围。';
 
   @override

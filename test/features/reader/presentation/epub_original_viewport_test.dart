@@ -16,6 +16,29 @@ void main() {
     binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
   });
 
+  test('双端只接收有序非空的 UTF-16 选区和完整高亮回执', () async {
+    response = ['文𠮷', 1.0, 3.0];
+    final selected = await readOriginalSelection(channel);
+    expect(selected, (body: '文𠮷', start: 1, end: 3));
+    response = '["文𠮷",1,3]';
+    expect(await readOriginalSelection(channel), selected);
+    for (final range in [
+      [0, 0],
+      [-1, 2],
+      [2, 1],
+      [1, 4],
+      [1.5, 2],
+    ]) {
+      response = ['文𠮷', ...range];
+      expect(await readOriginalSelection(channel), isNull);
+    }
+    response = '[1]';
+    expect(await paintOriginalHighlights(channel, [1, 3, 0]), isTrue);
+    expect(await paintOriginalHighlights(channel, [1, 3, 0, 4, 6, 1]), isFalse);
+    response = [0.0];
+    expect(await paintOriginalHighlights(channel, []), isTrue);
+  });
+
   test('WebKit 传回的整数与浮点数对应同一原文位置', () async {
     response = ['山川', 1.0, -120.5, 0.0, 390.0, 700.0];
     final apple = await readOriginalViewport(channel);

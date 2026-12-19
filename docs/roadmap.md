@@ -7,7 +7,7 @@
 
 | 优先级 | 方向 | 首个交付结果 |
 | --- | --- | --- |
-| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | [普通竖排](epub-rendering-profile.md#竖排正文)已扩展，iOS、macOS、Android 已接入原版阅读、引擎设置和整章原文接续。继续验证跨章混合版式、批注与真机资源开销 |
+| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | [普通竖排](epub-rendering-profile.md#竖排正文)已扩展，iOS、macOS、Android 已接入原版阅读、引擎设置、整章原文接续和原版批注。继续验证混合版式与真机交互及开销 |
 | P2 | [线上朗读](../tasks/reader-feature-backlog.md#p2-线上朗读) | 复用现有朗读分段和定位，验证能否通过 `../tts_flow` 使用 Edge TTS，断网后保留位置并可切回离线朗读 |
 | P3 | [当前书籍问答](../tasks/reader-feature-backlog.md#p3-当前书籍问答) | 验证回答能引用当前书籍并返回原文，评估可配置的 LLM API 和 iOS 端侧模型 |
 
@@ -15,6 +15,8 @@
 
 - [双引擎](architecture.md#epub-双引擎规划)先覆盖 EPUB。普通横竖排优先 Flutter，复杂竖排和需要精确还原的版式优先 WebView。
   引擎、文字排版和翻页方向独立设置。切换须保护原文定位、书签和批注。
+  两套引擎以可支持内容上的功能对等为目标。原版已支持可核对整章内的批注创建、编辑与删除。
+  后续按[阅读器清单](../tasks/reader-feature-backlog.md#普通竖排与-epub-原版阅读)接入其他共用阅读功能。
 - [跨格式扩展](../tasks/reader-feature-backlog.md#跨格式扩展)已支持 TXT、MOBI 和 FB2 的普通文字章手动竖排，默认关闭。
   后续评估 KF8／AZW3 与本地 HTML 的原版阅读。传统 MOBI、FB2 和 TXT 暂不接入 WebView。
 - 保留[固定版式补验](../tasks/reader-feature-backlog.md#固定版式补验)，逐词多图页继续显示可重排正文。

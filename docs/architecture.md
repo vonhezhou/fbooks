@@ -1866,7 +1866,7 @@ Flutter 是默认引擎。iOS、macOS 和 Android 可从工具栏打开[原版�
 [原版会话](../lib/data/reader/local_epub_original.dart)核对原件摘要，用章节来源键唯一匹配 OPF 和 spine，
 在独立 isolate 按需读取本章 XHTML 及声明的样式、图片和字体。Apple 使用非持久 WKWebView 和自定义协议，
 Android 拦截本章虚拟域请求。两端都禁用书籍脚本和外部网络访问。
-[定位函数](../assets/reader/epub_position.js)由应用打包，原生通道只接收数字偏移。
+[定位函数](../assets/reader/epub_position.js)由应用打包，定位与批注命令只接收受限的数字偏移和颜色编号。
 Apple 在隔离环境执行。Android 仅在可测量的可重排整章加载到定位函数时启用 WebView JavaScript，
 所有书籍响应通过 CSP `script-src 'none'` 禁止页面脚本和内联事件，不向页面暴露原生接口。
 固定页、窗口章节和定位资源缺失时 Android 继续关闭 JavaScript。
@@ -1877,7 +1877,16 @@ iOS、macOS 和 Android 的[原文接续](../lib/application/reader/epub_origina
 定位计数沿用 EPUB 转换规则，首个 h1/h2/h3 不含 MathML 时作为独立章标题排除，仍在原版显示。
 打开时按已校验的原文范围恢复。关闭时将首个可见字符映射回原文，滚动坐标只用于判断视口是否移动。
 同章未滚动、窗口尺寸变化、内容改变、固定页或无法核对时保留原进度。换章后可明确选择从章首进入标准阅读。
-书签、批注和 CFI 仍由标准阅读处理。跨引擎验收见[阅读器任务](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎)。
+
+原版与标准阅读共用批注仓储、来源证明、迁移流程和[批注面板](../lib/features/reader/presentation/reader_annotations_panel.dart)。
+可核对的整章支持选中文字后点高亮或添加笔记。选区必须落在本章已核对的文本节点，不能包含被移除的章标题、
+截断代理对或只有空白。新建前再次核对原文引文和来源证明，失败时不落库。通过批注列表可改色、编辑、删除和跳转。
+原版一次只能选本章，已有跨章批注按当前章投影。
+
+两套引擎都订阅 `flowConfirmedHighlightsProvider`，只显示当前会话来源有效的持久批注。
+原版通过 CSS Custom Highlight API 绘制，每章最多 4,096 段。宿主接收数字三元组，不接收笔记或引文。
+缺少该 API 时保留批注列表和编辑入口。固定页、窗口章节及无法核对原文的章节不提供原版选文批注。
+书签和 CFI 仍由标准阅读处理。跨引擎验收见[阅读器任务](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎)。
 
 ## 本地配对音频
 

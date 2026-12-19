@@ -716,6 +716,8 @@
   "pairedNavigationFailed": "无法跟随另一本书，请重新开启联动重试。",
   "pdfSelectText": "选择文本",
   "pdfFinishSelection": "结束选文",
+  "epubSelectText": "请先在正文中选中要批注的文字。",
+  "epubHighlightsUnavailable": "部分高亮无法在原版中显示，仍可在批注列表中查看和编辑。",
   "selectionPositionUnavailable": "当前选文无法映射到稳定文本范围。",
   "highlightYellow": "黄色",
   "highlightGreen": "绿色",
