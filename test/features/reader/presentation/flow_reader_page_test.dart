@@ -61,9 +61,11 @@ import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport
 
 import 'dart:async';
 
+import 'package:fbooks/domain/reading/reading_bookmark.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/reader/epub_original_position.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -206,6 +208,101 @@ void main() {
     expect(find.byKey(const Key('bookmark-name')), findsNothing);
     expect(find.text('Wait until the current reading position is available.'), findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+
+  testWidgets('原版从书签进入第二章编辑跨章批注，再从批注列表返回首段', (tester) async {
+    const book = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        FlowChapter(index: 0, title: 'First', text: '山川草木', sourceKey: 'epub:a#'),
+        FlowChapter(index: 1, title: 'Second', text: '春夏秋冬', sourceKey: 'epub:b#'),
+      ],
+    );
+    final session = _EvidenceSession(book, scope: 'original-file');
+    final locator = TextMultiChapterLocator([
+      for (final chapter in book.chapters)
+        TextOffsetLocator(
+          chapterIndex: chapter.index,
+          chapterId: chapter.sourceKey,
+          offset: 0,
+          textRange: FlowTextIndex(chapter).range(
+            chapter.index == 0 ? 2 : 0,
+            chapter.index == 0 ? 4 : 2,
+          ),
+        ),
+    ]);
+    final captured = (await AnnotationResolver(
+      reader: FlowAnnotationEvidenceReader(session),
+      codec: const JsonAnnotationAnchorProofCodec(),
+    ).capture(publicationId: _publicationId, locator: locator))!;
+    final notes = MemoryReadingAnnotations();
+    notes.items.add(
+      ReadingAnnotation(
+        id: 'multi',
+        publicationId: _publicationId,
+        locator: locator,
+        quote: captured.quote,
+        anchorProof: captured.anchorProof,
+        color: AnnotationColor.yellow,
+        note: '四季',
+        createdAt: DateTime.utc(2026),
+        updatedAt: DateTime.utc(2026),
+      ),
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        sessionFactory: _FixedSessionFactory(session),
+        annotationRepository: notes,
+        bookmarks: [
+          ReadingBookmark(
+            id: 'spring',
+            publicationId: _publicationId,
+            name: '春',
+            locator: locator.ranges.last,
+            createdAt: DateTime.utc(2026),
+          ),
+        ],
+        preferences: const TextReadingPreferences(epubEngine: EpubEngine.original),
+      ),
+    );
+    await tester.pumpAndSettle();
+    EpubOriginalPage page() =>
+        tester.widget<EpubOriginalPage>(find.byType(EpubOriginalPage));
+    EpubOriginalPosition mapping(FlowChapter chapter) =>
+        EpubOriginalPosition.match(chapter, (
+          body: chapter.text,
+          start: 0,
+          scroll: (0, 0),
+          size: (400, 800),
+        ))!;
+    await tester.tap(find.byKey(const Key('epub-original-tools')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bookmarks'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('spring')));
+    await tester.pumpAndSettle();
+    expect(find.text('Second'), findsOneWidget);
+    final second = mapping(book.chapters.last);
+    final hit = second.matchingHighlights(page().highlights, [(0, 2)]).single;
+    final edit = page().onEdit!(hit);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('annotation-color-blue')));
+    await tester.enterText(find.byKey(const Key('annotation-note')), '春夏');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await edit;
+    expect(notes.items.single.locator, same(locator));
+    expect(notes.items.single.anchorProof, captured.anchorProof);
+    expect(notes.items.single.note, '春夏');
+    final blue = AnnotationColor.blue.index;
+    expect(second.highlights(page().highlights), [0, 2, blue]);
+    await tester.tap(find.byTooltip('Annotations'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('multi')));
+    await tester.pumpAndSettle();
+    expect(find.text('First'), findsOneWidget);
+    expect(mapping(book.chapters.first).highlights(page().highlights), [2, 4, blue]);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets('原版选文创建批注后可在原版内改色、编辑和删除，投影同步更新', (tester) async {
     const chapter = FlowChapter(
@@ -4606,11 +4703,16 @@ Widget _readerApp(
   Key? readerKey,
   FlowReadingSessionFactory? sessionFactory,
   ReadingAnnotationRepository? annotationRepository,
+  List<ReadingBookmark>? bookmarks,
   TextReadingOverrideRepository? overrideRepository,
   SpeechController? speechController,
   MediaOverlayController? overlayController,
 }) => ProviderScope(
   overrides: [
+    if (bookmarks != null)
+      readingBookmarksProvider(document.publicationId).overrideWith(
+        (ref) async => bookmarks,
+      ),
     localDatabaseProvider.overrideWith((ref) {
       final database = LocalDatabase.forTesting(NativeDatabase.memory());
       ref.onDispose(() => unawaited(database.close()));
