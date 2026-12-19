@@ -1865,13 +1865,17 @@ Flutter 是默认引擎。iOS、macOS 和 Android 可从工具栏打开[原版�
 
 [原版会话](../lib/data/reader/local_epub_original.dart)核对原件摘要，用章节来源键唯一匹配 OPF 和 spine，
 在独立 isolate 按需读取本章 XHTML 及声明的样式、图片和字体。Apple 使用非持久 WKWebView 和自定义协议，
-Android 拦截本章虚拟域请求。书籍脚本和外部网络访问禁用，Apple 宿主仅在隔离环境执行内置定位代码。
+Android 拦截本章虚拟域请求。两端都禁用书籍脚本和外部网络访问。
+[定位函数](../assets/reader/epub_position.js)由应用打包，原生通道只接收数字偏移。
+Apple 在隔离环境执行。Android 仅在可测量的可重排整章加载到定位函数时启用 WebView JavaScript，
+所有书籍响应通过 CSP `script-src 'none'` 禁止页面脚本和内联事件，不向页面暴露原生接口。
+固定页、窗口章节和定位资源缺失时 Android 继续关闭 JavaScript。
 关闭后停止处理请求，等待读取 isolate 退出并释放快照。
 
-iOS 和 macOS 的[原文接续](../lib/application/reader/epub_original_position.dart)复用 `FlowTextIndex` 和 `TextOffsetLocator`。
+iOS、macOS 和 Android 的[原文接续](../lib/application/reader/epub_original_position.dart)复用 `FlowTextIndex` 和 `TextOffsetLocator`。
 可重排整章的 DOM 和 Flutter 规范文本须完整相等，最多 262,144 个 UTF-16 码元和 4,096 个 DOM 文本节点。
 打开时按已校验的原文范围恢复。关闭时将首个可见字符映射回原文，滚动坐标只用于判断视口是否移动。
-同章未滚动、窗口尺寸变化、内容改变、固定页或无法核对时保留原进度。Android 禁用脚本后无法读回 DOM，保留原进度。换章后可明确选择从章首进入标准阅读。
+同章未滚动、窗口尺寸变化、内容改变、固定页或无法核对时保留原进度。换章后可明确选择从章首进入标准阅读。
 书签、批注和 CFI 仍由标准阅读处理。跨引擎验收见[阅读器任务](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎)。
 
 ## 本地配对音频

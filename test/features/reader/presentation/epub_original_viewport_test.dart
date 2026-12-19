@@ -23,6 +23,28 @@ void main() {
     response = ['山川', 1, -120.5, 0, 390, 700];
     expect(await readOriginalViewport(channel), apple);
   });
+  test('Android JSON 保留扩展汉字、换行和负向滚动的原文坐标', () async {
+    response = r'["𠮷\n川",3,-211.5,0,412.25,731.5]';
+    final view = await readOriginalViewport(channel, seek: 3);
+    expect(view?.body, '𠮷\n川');
+    expect(view?.start, 3);
+    expect(view?.scroll, (-211.5, 0));
+    expect(view?.size, (412.25, 731.5));
+  });
+
+  test('Android 缺失或无效的测量结果不产生定位', () async {
+    for (final invalid in [
+      'null',
+      '["未完成",',
+      '["山川",1.5,0,0,390,700]',
+      '["山川",2,0,0,390,700]',
+      '["山川",1,0,0,0,700]',
+    ]) {
+      response = invalid;
+      expect(await readOriginalViewport(channel), isNull);
+    }
+  });
+
   test('无法确认真实字符时不能截断或钳制偏移', () async {
     for (final value in [-1, 0.5, 2, double.nan, double.infinity]) {
       response = ['山川', value, 0, 0, 390, 700];

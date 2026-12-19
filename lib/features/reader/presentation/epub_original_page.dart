@@ -263,16 +263,20 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   Timer? _deadline;
   EpubOriginalPosition? _position;
 
+  bool get _canMeasure {
+    final session = widget.session;
+    return !_source!.fixed &&
+        (session is! FlowChapterWindowReader ||
+            (session as FlowChapterWindowReader).chapterWindows(
+                  widget.chapter,
+                ) ==
+                null);
+  }
+
   Future<void> _preparePosition(MethodChannel channel) async {
     final reading = widget.session;
     final chapter = widget.chapter;
-    if (defaultTargetPlatform == TargetPlatform.android ||
-        _source!.fixed ||
-        (reading is FlowChapterWindowReader &&
-            (reading as FlowChapterWindowReader).chapterWindows(chapter) !=
-                null)) {
-      return;
-    }
+    if (!_canMeasure) return;
     try {
       final view = await readOriginalViewport(channel);
       if (!mounted || view == null) return;
@@ -365,6 +369,7 @@ class _OriginalChapterState extends State<_OriginalChapter> {
       final opened = await channel.invokeMethod<bool>('open', {
         'url': source.location.toString(),
         'fixed': source.fixed,
+        'measure': _canMeasure,
       });
       if (opened != true) _fail();
     } on Exception {

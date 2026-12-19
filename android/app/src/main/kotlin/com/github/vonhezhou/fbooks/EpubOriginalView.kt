@@ -18,6 +18,7 @@ import io.flutter.plugin.common.StandardMessageCodec
 import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
 import java.io.ByteArrayInputStream
+import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
@@ -33,6 +34,7 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
     private val root = FrameLayout(context)
     private val main = Handler(Looper.getMainLooper())
     private var web: WebView? = null
+    private var measure: String? = null
     @Volatile private var origin: String? = null
 
     init {
@@ -45,10 +47,32 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
                     } else {
                         // 部分设备未安装系统 WebView，保留 Flutter 原位置。
                         try {
-                            open(context, uri, call.argument<Boolean>("fixed") == true)
+                            val fixed = call.argument<Boolean>("fixed") == true
+                            if (!fixed && call.argument<Boolean>("measure") == true) {
+                                measure = try {
+                                    context.assets.open("flutter_assets/assets/reader/epub_position.js")
+                                        .bufferedReader().use { it.readText() }
+                                } catch (_: IOException) {
+                                    null
+                                }
+                            }
+                            open(context, uri, fixed)
                             result.success(true)
                         } catch (_: RuntimeException) {
                             result.success(false)
+                        }
+                    }
+                }
+                "position" -> {
+                    val seek = call.arguments as? Int
+                    val view = web
+                    val script = measure
+                    if (view == null || script == null || seek == null || seek !in -1..262144) {
+                        result.success(null)
+                    } else {
+                        // 只运行打包的固定函数，通道参数只能是数字，不向页面暴露原生接口。
+                        view.evaluateJavascript("$script($seek)") { value ->
+                            result.success(if (web === view) value else null)
                         }
                     }
                 }
@@ -68,7 +92,8 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
         val content = WebView(context)
         web = content
         content.settings.apply {
-            javaScriptEnabled = false
+            // Android 的宿主求值也依赖此开关。所有书籍响应统一禁止页面脚本。
+            javaScriptEnabled = measure != null
             allowFileAccess = false
             allowContentAccess = false
             blockNetworkLoads = true
@@ -134,7 +159,12 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
                             200, "OK", mapOf(
                                 "Cache-Control" to "no-store",
                                 "X-Content-Type-Options" to "nosniff",
-                                "Content-Security-Policy" to "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+                                "Content-Security-Policy" to (
+                                    "default-src 'none'; script-src 'none'; object-src 'none'; " +
+                                        "connect-src 'none'; frame-src 'none'; base-uri 'none'; " +
+                                        "form-action 'none'; img-src 'self'; font-src 'self'; " +
+                                        "style-src 'self' 'unsafe-inline'"
+                                )
                             ), ByteArrayInputStream(bytes))
                     }
                     done.countDown()
@@ -150,6 +180,7 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
 
     override fun dispose() {
         origin = null
+        measure = null
         channel.setMethodCallHandler(null)
         root.removeAllViews()
         web?.destroy()
