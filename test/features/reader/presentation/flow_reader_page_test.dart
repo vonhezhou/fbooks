@@ -1,4 +1,5 @@
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
+import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:drift/native.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:crypto/crypto.dart';
@@ -146,7 +147,7 @@ void main() {
     expect(find.text('Keep this text', findRichText: true), findsWidgets);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets('原版返回经核对的原文范围后按原章保存并重开', (tester) async {
+  testWidgets('原版接续更新书签候选位置，重开后放弃接续仍保留批注和原位置', (tester) async {
     final chapter = FlowChapter(
       index: 0,
       title: 'Original',
@@ -155,17 +156,42 @@ void main() {
     );
     final book = FlowDocument(publicationId: _publicationId, chapters: [chapter]);
     final progress = _ReadingProgressRepository();
+    final index = FlowTextIndex(chapter);
+    final locator = TextOffsetLocator(
+      chapterIndex: 0,
+      offset: 0,
+      textRange: index.range(3100, 3104),
+    );
+    final evidence = _EvidenceSession(book, scope: 'original-file');
+    final captured = (await AnnotationResolver(
+      reader: FlowAnnotationEvidenceReader(evidence),
+      codec: const JsonAnnotationAnchorProofCodec(),
+    ).capture(publicationId: _publicationId, locator: locator))!;
+    await evidence.close();
+    final note = ReadingAnnotation(
+      id: 'note',
+      publicationId: _publicationId,
+      locator: locator,
+      quote: captured.quote,
+      anchorProof: captured.anchorProof,
+      color: AnnotationColor.yellow,
+      note: '四季',
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    );
+    final annotations = MemoryReadingAnnotations()..items.add(note);
     Widget reader(_ReadingProgressRepository repository) => _readerApp(
       book,
       sessionFactory: _FixedSessionFactory(
         _EvidenceSession(book, scope: 'original-file'),
       ),
       progressRepository: repository,
+      annotationRepository: annotations,
       preferences: const TextReadingPreferences(epubEngine: EpubEngine.original),
     );
     await tester.pumpWidget(reader(progress));
     await tester.pumpAndSettle();
-    final range = FlowTextIndex(chapter).range(3100, 3100);
+    final range = index.range(3100, 3100);
     Navigator.of(tester.element(find.byType(EpubOriginalPage))).pop(
       TextOffsetLocator(
         chapterIndex: 0,
@@ -187,6 +213,23 @@ void main() {
     await tester.pumpAndSettle();
     final original = tester.widget<EpubOriginalPage>(find.byType(EpubOriginalPage));
     expect(original.initialPosition?.textRange?.start, 3100);
+    Navigator.of(tester.element(find.byType(EpubOriginalPage))).pop();
+    await tester.pumpAndSettle();
+    final painted = tester
+        .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+        .where((view) => !view.previewOnly)
+        .expand((view) => view.annotations);
+    expect(painted.map((item) => item.annotation?.id).toSet(), {'note'});
+    expect(annotations.items.single, same(note));
+    await _showReaderControls(tester);
+    await tapReaderAction(tester, 'Bookmarks');
+    await tester.pumpAndSettle();
+    final panel = tester.widget<ReaderBookmarksPanel>(
+      find.byType(ReaderBookmarksPanel),
+    );
+    final candidate = panel.currentLocator() as TextOffsetLocator;
+    expect(candidate.textRange?.chapterKey, chapter.sourceKey);
+    expect(candidate.textRange?.start, 3100);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
   TestWidgetsFlutterBinding.ensureInitialized();

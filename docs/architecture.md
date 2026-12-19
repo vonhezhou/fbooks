@@ -1874,6 +1874,7 @@ Apple 在隔离环境执行。Android 仅在可测量的可重排整章加载到
 
 iOS、macOS 和 Android 的[原文接续](../lib/application/reader/epub_original_position.dart)复用 `FlowTextIndex` 和 `TextOffsetLocator`。
 可重排整章的 DOM 和 Flutter 规范文本须完整相等，最多 262,144 个 UTF-16 码元和 4,096 个 DOM 文本节点。
+定位计数沿用 EPUB 转换规则，首个 h1/h2/h3 不含 MathML 时作为独立章标题排除，仍在原版显示。
 打开时按已校验的原文范围恢复。关闭时将首个可见字符映射回原文，滚动坐标只用于判断视口是否移动。
 同章未滚动、窗口尺寸变化、内容改变、固定页或无法核对时保留原进度。换章后可明确选择从章首进入标准阅读。
 书签、批注和 CFI 仍由标准阅读处理。跨引擎验收见[阅读器任务](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎)。

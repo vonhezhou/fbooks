@@ -2,11 +2,16 @@
 ((seek) => {
   const body = document.body;
   if (!body || body.querySelector('input,textarea,select,[contenteditable]')) return null;
+  // 与 EPUB 转换器一致，首个标题单独展示，含公式时仍属于正文。
+  const heading = body.querySelector('h1,h2,h3');
+  const title = heading && !heading.querySelector('math') ? heading : null;
   const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
   const nodes = [];
-  let text = '';
+  let text = '', count = 0, length = 0;
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (nodes.length >= 4096 || text.length + n.length > 262144) return null;
+    length += n.length;
+    if (++count > 4096 || length > 262144) return null;
+    if (title && title.contains(n)) continue;
     nodes.push([n, text.length]);
     text += n.data;
   }

@@ -55,11 +55,13 @@ Future<void> main() async {
 
 Future<void> _verify(MethodChannel channel) async {
   final lines = List.generate(200, (i) => '段落𠮷$i');
-  final text = lines.join();
+  // 只移除首个章标题，后续同名小节仍计入偏移。
+  const subtitle = '一';
+  final text = subtitle + lines.join();
   final html = '''<!doctype html><html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>window.addEventListener("load",()=>document.body.append("SCRIPT"))</script>
-</head><body onload="document.body.append('EVENT')">${lines.map((line) => '<p style="height:60px">$line</p>').join()}</body></html>''';
+</head><body onload="document.body.append('EVENT')"><h2><span>一</span></h2><h3>$subtitle</h3>${lines.map((line) => '<p style="height:60px">$line</p>').join()}</body></html>''';
   final ready = Completer<bool>();
   channel.setMethodCallHandler((call) async {
     if (call.method == 'read' && call.arguments == _url) {
