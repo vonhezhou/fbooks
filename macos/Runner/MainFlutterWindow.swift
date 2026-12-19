@@ -12,6 +12,8 @@ class MainFlutterWindow: NSWindow {
     self.setFrame(windowFrame, display: true)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
+    flutterViewController.registrar(forPlugin: "EpubOriginal").register(
+      EpubOriginalFactory(flutterViewController.engine.binaryMessenger), withId: EpubOriginalFactory.name)
     SystemFileOpenBridge.shared.attach(flutterViewController.engine.binaryMessenger)
 
     let dictionary = FlutterMethodChannel(

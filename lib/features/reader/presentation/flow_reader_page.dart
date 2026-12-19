@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:fbooks/features/reader/presentation/epub_cfi_dialog.dart';
 import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 import 'package:fbooks/application/reader/flow_book_selection_band.dart';
@@ -268,6 +269,11 @@ class _FlowReaderFrame extends StatelessWidget {
   );
 }
 
+bool _supportsPlainVertical(String? source) =>
+    source == 'text:body' ||
+    source?.startsWith('mobi:') == true ||
+    source?.startsWith('fb2:') == true;
+
 Object _textLayoutKey(TextReadingPreferences preferences) => (
   preferences.fontId,
   preferences.fallbackFontId,
@@ -284,6 +290,7 @@ Object _textLayoutKey(TextReadingPreferences preferences) => (
   preferences.appearance,
   preferences.direction,
   preferences.epubWritingMode,
+  preferences.plainTextVertical,
   preferences.mode,
 );
 
@@ -502,6 +509,85 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     if (changed) setState(() {});
   }
 
+  // 关闭原版后，本次阅读保留用户主动切回的标准视图。
+  bool _originalDismissed = false;
+  bool _originalVisible = false;
+  (FlowChapter, EpubEngine, EpubWritingMode)? _checkedOriginal;
+
+  @override
+  void didUpdateWidget(_FlowChapterPager oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.preferences.epubEngine != widget.preferences.epubEngine ||
+        oldWidget.session != widget.session) {
+      _originalDismissed = false;
+      _checkedOriginal = null;
+    }
+  }
+
+  Future<void> _showOriginal() async {
+    if (_originalVisible || _versionSuspended) return;
+    _originalVisible = true;
+    _originalDismissed = true;
+    final open = ref.read(openEpubOriginalProvider);
+    final chapter = _currentChapter;
+    final session = widget.session;
+    try {
+      final target = await Navigator.of(context).push<int>(
+        MaterialPageRoute(
+          fullscreenDialog: true,
+          builder: (_) => EpubOriginalPage(
+            session: session,
+            initialChapter: chapter,
+            open: open,
+          ),
+        ),
+      );
+      if (mounted &&
+          !_versionSuspended &&
+          target != null &&
+          identical(session, widget.session)) {
+        await _goToChapter(target, fromStart: true);
+      }
+    } finally {
+      _originalVisible = false;
+    }
+  }
+
+  void _considerOriginal(FlowChapter chapter) {
+    if (!mounted ||
+        _originalVisible ||
+        _originalDismissed ||
+        !_hasRestoredPosition ||
+        chapter.index != _currentChapter ||
+        widget.preferences.epubEngine == EpubEngine.standard) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted ||
+          _originalDismissed ||
+          _versionSuspended ||
+          _currentChapter != chapter.index ||
+          !identical(_loadedChapters[_currentChapter], chapter) ||
+          ModalRoute.of(context)?.isCurrent != true ||
+          ReaderPaneScope.maybeOf(context)?.paired == true ||
+          ref.read(epubCfiAvailableProvider(widget.publicationId)).value !=
+              true ||
+          !supportsOriginalView(widget.session)) {
+        return;
+      }
+      final key = (
+        chapter,
+        widget.preferences.epubEngine,
+        widget.preferences.epubWritingMode,
+      );
+      if (_checkedOriginal == key) return;
+      _checkedOriginal = key;
+      if (preferOriginalChapter(widget.preferences, chapter)) {
+        unawaited(_showOriginal());
+      }
+    });
+  }
+
   final _failedChapters = <int>{};
   Future<FlowChapter> _loadChapter(int index) async {
     try {
@@ -512,6 +598,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       }
       _loadedChapters.remove(index);
       _loadedChapters[index] = chapter;
+      _considerOriginal(chapter);
       // 当前正文由展示层固定；远处访问过的章节可重新读取，不能在翻遍全书后常驻全部树。
       while (_loadedChapters.length > 3) {
         final retired = _loadedChapters.keys.firstWhere(
@@ -705,6 +792,21 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       overlay,
     );
     final chapterCount = widget.session.document.chapters.length;
+    final canOpenOriginal =
+        chapterCount > 0 &&
+        widget.session.document.chapters[_currentChapter].sourceKey?.startsWith(
+              'epub:',
+            ) ==
+            true &&
+        (_controlsVisible ||
+            widget.preferences.epubEngine != EpubEngine.standard) &&
+        ref.watch(epubCfiAvailableProvider(widget.publicationId)).value ==
+            true &&
+        supportsOriginalView(widget.session);
+    if (canOpenOriginal && ModalRoute.isCurrentOf(context) == true) {
+      final current = _loadedChapters[_currentChapter];
+      if (current != null) _considerOriginal(current);
+    }
     final chapterLabel = l10n.chapterProgress(
       _currentChapter + 1,
       chapterCount,
@@ -741,6 +843,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
+          if (canOpenOriginal)
+            ReaderToolbarAction(
+              label: l10n.epubOriginal,
+              icon: Icons.auto_stories_outlined,
+              onPressed: _showOriginal,
+            ),
           if (ref.watch(epubCfiAvailableProvider(widget.publicationId)).value ==
               true)
             ReaderToolbarAction(
@@ -2059,9 +2167,11 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           width: pageWidth,
           height: constraints.maxHeight,
         );
-        final forceVertical =
-            widget.preferences.epubWritingMode == EpubWritingMode.vertical &&
-            widget.chapter.sourceKey?.startsWith('epub:') == true;
+        final source = widget.chapter.sourceKey ?? '';
+        final forceVertical = source.startsWith('epub:')
+            ? widget.preferences.epubWritingMode == EpubWritingMode.vertical
+            : widget.preferences.plainTextVertical &&
+                  _supportsPlainVertical(source);
         if (_forceVertical != forceVertical ||
             _previewEnabled != (widget.onPreviewLayout != null) ||
             !identical(_indexedChapter, widget.chapter) ||
@@ -2105,7 +2215,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
             : index.validate(range) == TextRangeStatus.resolved;
         if (!widget.previewOnly &&
             _vertical != null &&
-            widget.preferences.epubWritingMode != EpubWritingMode.horizontal &&
+            (forceVertical ||
+                widget.preferences.epubWritingMode !=
+                    EpubWritingMode.horizontal) &&
             restorable) {
           return ColoredBox(
             color: _backgroundColor(widget.preferences.appearance),
@@ -3587,6 +3699,14 @@ Future<void> _showTextReadingSettings(
     child: _TextReadingSettingsPanel(
       ref: ref,
       publicationId: publicationId,
+      source: ref
+          .read(flowReadingSessionProvider(publicationId))
+          .asData
+          ?.value
+          .document
+          .chapters
+          .firstOrNull
+          ?.sourceKey,
       forceBookOnly: ReaderPaneScope.maybeOf(context)?.paired == true,
     ),
   );
@@ -3597,8 +3717,10 @@ class _TextReadingSettingsPanel extends StatefulWidget {
     required this.ref,
     required this.publicationId,
     required this.forceBookOnly,
+    required this.source,
   });
 
+  final String? source;
   final WidgetRef ref;
   final PublicationId publicationId;
   final bool forceBookOnly;
@@ -3760,47 +3882,99 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
           : null,
       timeSetting: const ReaderTimeSetting(),
       children: [
-        InputDecorator(
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).epubWritingMode,
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<EpubWritingMode>(
-              key: const Key('epub-writing-mode'),
-              isExpanded: true,
-              isDense: true,
-              value: preferences.epubWritingMode,
-              items: [
-                for (final mode in EpubWritingMode.values)
-                  DropdownMenuItem(
-                    value: mode,
-                    child: Text(
-                      switch (mode) {
-                        EpubWritingMode.author => AppLocalizations.of(
-                          context,
-                        ).epubFollowAuthor,
-                        EpubWritingMode.horizontal => AppLocalizations.of(
-                          context,
-                        ).epubHorizontal,
-                        EpubWritingMode.vertical => AppLocalizations.of(
-                          context,
-                        ).epubVertical,
-                      },
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+        if (!_bookOnly || !_supportsPlainVertical(widget.source)) ...[
+          if (originalPlatformSupported &&
+              (!_bookOnly || widget.source?.startsWith('epub:') == true))
+            InputDecorator(
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).epubEngine,
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<EpubEngine>(
+                  key: const Key('epub-engine'),
+                  isExpanded: true,
+                  isDense: true,
+                  value: preferences.epubEngine,
+                  items: [
+                    for (final engine in EpubEngine.values)
+                      DropdownMenuItem(
+                        value: engine,
+                        child: Text(switch (engine) {
+                          EpubEngine.standard => AppLocalizations.of(
+                            context,
+                          ).epubFlutter,
+                          EpubEngine.original => AppLocalizations.of(
+                            context,
+                          ).epubOriginal,
+                          EpubEngine.automatic => AppLocalizations.of(
+                            context,
+                          ).epubAutoEngine,
+                        }),
+                      ),
+                  ],
+                  onChanged: _saving
+                      ? null
+                      : (engine) {
+                          if (engine != null) {
+                            _update(preferences.copyWith(epubEngine: engine));
+                          }
+                        },
+                ),
+              ),
+            ),
+          InputDecorator(
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).epubWritingMode,
+            ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<EpubWritingMode>(
+                key: const Key('epub-writing-mode'),
+                isExpanded: true,
+                isDense: true,
+                value: preferences.epubWritingMode,
+                items: [
+                  for (final mode in EpubWritingMode.values)
+                    DropdownMenuItem(
+                      value: mode,
+                      child: Text(
+                        switch (mode) {
+                          EpubWritingMode.author => AppLocalizations.of(
+                            context,
+                          ).epubFollowAuthor,
+                          EpubWritingMode.horizontal => AppLocalizations.of(
+                            context,
+                          ).epubHorizontal,
+                          EpubWritingMode.vertical => AppLocalizations.of(
+                            context,
+                          ).epubVertical,
+                        },
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-              ],
-              onChanged: _saving
-                  ? null
-                  : (mode) {
-                      if (mode != null) {
-                        _update(preferences.copyWith(epubWritingMode: mode));
-                      }
-                    },
+                ],
+                onChanged: _saving
+                    ? null
+                    : (mode) {
+                        if (mode != null) {
+                          _update(preferences.copyWith(epubWritingMode: mode));
+                        }
+                      },
+              ),
             ),
           ),
-        ),
+        ],
+        if (!_bookOnly || _supportsPlainVertical(widget.source))
+          SwitchListTile(
+            key: const Key('plain-text-vertical'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(AppLocalizations.of(context).plainTextVertical),
+            value: preferences.plainTextVertical,
+            onChanged: _saving
+                ? null
+                : (value) =>
+                      _update(preferences.copyWith(plainTextVertical: value)),
+          ),
         InputDecorator(
           decoration: InputDecoration(
             labelText: AppLocalizations.of(context).readerDirection,

@@ -88,6 +88,9 @@ class MainActivity : AudioServiceActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        flutterEngine.platformViewsController.registry.registerViewFactory(
+            EpubOriginalFactory.NAME, EpubOriginalFactory(flutterEngine.dartExecutor.binaryMessenger)
+        )
         flutterEngine.addEngineLifecycleListener(readerEngineListener)
         documentFolders = DocumentFolderBridge(this)
         documentFolderChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fbooks/document_folder").apply {

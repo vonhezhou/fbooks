@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:drift/native.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:crypto/crypto.dart';
@@ -85,6 +86,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/reader_settings_expectations.dart';
 import '../../../support/epub_conversion_fixture.dart';
+import '../../../support/mobi_fixture.dart';
+
+import 'package:fbooks/data/reader/mobi_flow_book.dart';
+import 'package:fbooks/data/reader/fb2_flow_book.dart';
+
 import '../../../support/source_visual_capture.dart';
 
 import 'package:fbooks/app/theme.dart';
@@ -94,6 +100,52 @@ import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 
 void main() {
+  testWidgets('原版原件不可用时可重试，回到标准阅读不会重复打开', (tester) async {
+    const book = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        FlowChapter(
+          index: 0,
+          title: 'Original',
+          text: 'Keep this text',
+          sourceKey: 'epub:a.xhtml#',
+        ),
+        FlowChapter(
+          index: 1,
+          title: 'Other',
+          text: 'Other text',
+          sourceKey: 'epub:b.xhtml#',
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        sessionFactory: _FixedSessionFactory(
+          _EvidenceSession(book, scope: 'original-file'),
+        ),
+        preferences: const TextReadingPreferences(
+          epubEngine: EpubEngine.original,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(EpubOriginalPage), findsOneWidget);
+    final strings = AppLocalizations.of(
+      tester.element(find.byType(EpubOriginalPage)),
+    );
+    expect(find.text(strings.epubOriginalFailed), findsOneWidget);
+    await tester.tap(find.text(strings.retry));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(strings.nextChapter));
+    await tester.pumpAndSettle();
+    expect(find.text('Other'), findsOneWidget);
+    await tester.tap(find.text(strings.epubStandard));
+    await tester.pumpAndSettle();
+    expect(find.byType(EpubOriginalPage), findsNothing);
+    expect(find.text('Keep this text', findRichText: true), findsWidgets);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadSourcePreviewFonts);
   for (final (size, multiple) in [
@@ -219,6 +271,124 @@ void main() {
           FlowTextIndex(chapter).validate(saved),
           TextRangeStatus.resolved,
         );
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+      },
+    );
+  }
+
+  testWidgets(
+    'vertical plain-text preference retains FB2 notes and MOBI images',
+    (tester) async {
+      final fb2 = parseFb2ForFlow(
+        utf8.encode(
+          '<FictionBook xmlns:l="http://www.w3.org/1999/xlink">'
+          '<body><section><p>山<a type="note" l:href="#n">注</a></p></section></body>'
+          '<body name="notes"><section id="n"><p>高山</p></section></body></FictionBook>',
+        ),
+      );
+      final mobi = MobiFlowBook(
+        mobiFixture(
+          body: '<html><body><p>川</p><img recindex="1"></body></html>',
+        ),
+      );
+      for (final chapter in [await fb2.chapter(0), await mobi.chapter(0)]) {
+        await tester.pumpWidget(
+          _readerApp(
+            FlowDocument(publicationId: _publicationId, chapters: [chapter]),
+            preferences: const TextReadingPreferences(plainTextVertical: true),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('epub-vertical-reader')), findsNothing);
+        expect(find.byType(FlowContentViewport), findsOneWidget);
+        final view = tester.widget<FlowChapterRenderer>(
+          find.byType(FlowChapterRenderer),
+        );
+        if (chapter.sourceKey!.startsWith('fb2:')) {
+          final link = view.chapter.blocks
+              .expand((block) => block.inlines)
+              .map((run) => run.linkTarget)
+              .whereType<FlowLinkTarget>()
+              .single;
+          expect((await fb2.linkContent(link))!.footnote?.text, contains('高山'));
+        } else {
+          expect(
+            view.chapter.blocks.any((block) => block.imageBytes != null),
+            isTrue,
+          );
+        }
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+      }
+    },
+  );
+
+  for (final format in ['TXT', 'MOBI', 'FB2']) {
+    testWidgets(
+      '$format vertical reading restores the source and switches back',
+      (tester) async {
+        await _setWindowSize(tester, const Size(390, 844));
+        final lines = List.filled(60, '山川草木春夏秋冬');
+        final paragraphs = lines.map((s) => '<p>$s</p>').join();
+        final chapter = switch (format) {
+          'MOBI' => await MobiFlowBook(
+            mobiFixture(body: '<html><body>$paragraphs</body></html>'),
+          ).chapter(0),
+          'FB2' => await parseFb2ForFlow(
+            utf8.encode(
+              '<FictionBook><body><section>$paragraphs</section></body></FictionBook>',
+            ),
+          ).chapter(0),
+          _ => FlowChapter(
+            index: 0,
+            sourceKey: 'text:body',
+            title: 'TXT',
+            text: lines.join('\n'),
+          ),
+        };
+        final index = FlowTextIndex(chapter);
+        final progress = _ReadingProgressRepository(
+          pending: Future.value(
+            ReadingProgress(
+              publicationId: _publicationId,
+              locator: TextOffsetLocator(
+                chapterIndex: 0,
+                offset: 0,
+                textRange: index.range(160, 160),
+              ),
+              updatedAt: DateTime.now(),
+            ),
+          ),
+        );
+        final book = _BookPreferences()
+          ..value = const TextReadingPreferences(
+            plainTextVertical: true,
+            epubWritingMode: EpubWritingMode.horizontal,
+          );
+        await tester.pumpWidget(
+          _readerApp(
+            FlowDocument(publicationId: _publicationId, chapters: [chapter]),
+            progressRepository: progress,
+            overrideRepository: book,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('epub-vertical-reader')), findsOneWidget);
+        await _showReaderControls(tester);
+        await tapReaderAction(tester, 'Reading settings');
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('epub-writing-mode')), findsNothing);
+        final toggle = find.byKey(const Key('plain-text-vertical'));
+        await tester.ensureVisible(toggle);
+        await tester.tap(toggle);
+        await tester.pumpAndSettle();
+        expect(book.value!.plainTextVertical, isFalse);
+        expect(book.value!.epubWritingMode, EpubWritingMode.horizontal);
+        final view = tester.widget<FlowContentViewport>(
+          find.byType(FlowContentViewport),
+        );
+        expect(view.position.textRange!.start, 160);
         await tester.pumpWidget(const SizedBox());
         await tester.pumpAndSettle();
       },
@@ -4349,11 +4519,16 @@ class _FlowReadingSession implements FlowReadingSession {
 
 class _EvidenceSession extends _FlowReadingSession
     implements FlowAnnotationEvidenceReadingSession {
-  _EvidenceSession(super.document, {super.onLoadChapter});
+  _EvidenceSession(
+    super.document, {
+    super.onLoadChapter,
+    this.scope = 'fixed-text-snapshot',
+  });
+  final String scope;
   bool closed = false;
   int identityReads = 0;
   late final _identity = AnnotationSourceIdentity(
-    scope: 'fixed-text-snapshot',
+    scope: scope,
     sha256: sha256
         .convert(
           utf8.encode(

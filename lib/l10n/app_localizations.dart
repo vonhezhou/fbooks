@@ -3986,6 +3986,60 @@ abstract class AppLocalizations {
   /// **'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.'**
   String get readerFixedLayoutNotice;
 
+  /// No description provided for @plainTextVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical text for plain chapters in TXT, MOBI and FB2'**
+  String get plainTextVertical;
+
+  /// No description provided for @epubEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Open EPUB with'**
+  String get epubEngine;
+
+  /// No description provided for @epubFlutter.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard reader'**
+  String get epubFlutter;
+
+  /// No description provided for @epubAutoEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get epubAutoEngine;
+
+  /// No description provided for @epubOriginalPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Original layout opens by chapter. Closing restores your previous position.'**
+  String get epubOriginalPosition;
+
+  /// No description provided for @epubOpenChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this chapter in the standard reader'**
+  String get epubOpenChapter;
+
+  /// No description provided for @epubOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original layout'**
+  String get epubOriginal;
+
+  /// No description provided for @epubStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to standard reading'**
+  String get epubStandard;
+
+  /// No description provided for @epubOriginalFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this chapter in its original layout. Your reading position is unchanged.'**
+  String get epubOriginalFailed;
+
   /// No description provided for @epubWritingMode.
   ///
   /// In en, this message translates to:

@@ -39,6 +39,8 @@ import 'package:fbooks/data/kavita/secure_kavita_token_repository.dart';
 import 'package:fbooks/data/sources/kavita_source_catalog.dart';
 import 'package:fbooks/application/reader/annotation_cfi_export.dart';
 import 'package:fbooks/application/reader/epub_cfi_mapping.dart';
+import 'package:fbooks/application/reader/epub_original.dart';
+import 'package:fbooks/data/reader/local_epub_original.dart';
 import 'package:fbooks/data/reader/local_epub_cfi_mapping.dart';
 import 'package:fbooks/application/library/publication_versions.dart';
 import 'package:fbooks/application/library/annotation_difference_migration.dart';
@@ -1527,6 +1529,16 @@ final epubCfiAvailableProvider = FutureProvider.autoDispose
               ?.format ==
           PublicationFormat.epub,
     );
+
+final openEpubOriginalProvider = Provider<OpenEpubOriginal>((ref) {
+  final publications = ref.watch(publicationRepositoryProvider);
+  final snapshots = ref.watch(epubSourceSnapshotsProvider);
+  return (session, chapter, cancelled) async {
+    final book = await publications.findById(session.document.publicationId);
+    if (book == null) throw const FormatException('Missing EPUB');
+    return LocalEpubOriginal.open(snapshots, book, session, chapter, cancelled);
+  };
+});
 
 final epubCfiMappingFactoryProvider = Provider<EpubCfiMappingFactory>(
   (ref) =>

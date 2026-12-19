@@ -1,6 +1,6 @@
 # 阅读器剩余任务
 
-更新于 2026-12-19。按[路线图](../docs/roadmap.md)排序。继续 LATER-04G，用同一批真实样本对照两套引擎。
+更新于 2026-12-19。按[路线图](../docs/roadmap.md)排序。继续核对跨引擎原文位置与资源开销。
 环境验收可单独恢复，已完成项见[历史记录](#历史记录)。
 
 ## P1 阅读排版与双引擎
@@ -9,19 +9,18 @@
 
 - [ ] **LATER-04J：普通竖排实书补验**。用繁体中文小说、日文轻小说和中英混排书核对换字号与横竖排切换后的
   复制、查词、批注和进度。分别记录设备默认字体和指定后备字体的生僻字覆盖情况。
-- [ ] **LATER-04G：离线 WebView 原型**。按[双引擎规划](../docs/architecture.md#epub-双引擎规划)
-  接入实际 EPUB 章节及[固定页样本](../docs/epub-rendering-profile.md#固定版式与竖排评估)，与 Flutter 对照版式、
-  首屏耗时和峰值内存。验证真实资源隔离、加载失败回退和各平台可用性。合成样本结果见[历史记录](#历史记录)。
-- [ ] **LATER-04H：手动切换**。阅读器提供自动、标准阅读（Flutter）、原版阅读（WebView），
-  单书选择覆盖全局设置。引擎、文字排版、翻页方向分别保存，按能力展示选项。
-  验证双向切换及重开后的原文位置、书签和批注。无法精确映射时提示并保护原定位。
-- [ ] **LATER-04I：自动选择**。依据版式特征选择引擎。普通 EPUB 2、EPUB 3 和简单竖排优先 Flutter，
-  复杂竖排、图文混排及需精确还原的版式优先 WebView。验证手动选择优先、WebView 不可用时可继续阅读。
+- [ ] **LATER-04G：应用内原版阅读验证**。三端已完成[离线样章冒烟](#历史记录)。
+  用同一原件测量打开到可读首帧的耗时与内存峰值，分列 WebContent 和 GPU 进程开销，补验真机旋转和资源失败。
+- [ ] **LATER-04H：手动切换**。已支持工具栏按章打开及全局和单书引擎偏好。
+  继续按[双引擎规划](../docs/architecture.md#epub-双引擎规划)验证双向切换及重开后的原文位置、书签和批注。
+  当前关闭返回原位置，切到另一章后可明确选择从该章开头进入标准阅读。
+- [ ] **LATER-04I：自动选择**。默认标准阅读，手动开启自动模式后按固定版式、复杂竖排和段内图文混排选择。
+  继续验证真实书籍与跨章混合版式。Windows 和 Linux 保持 Flutter。
 
 ### 跨格式扩展
 
-- [ ] **LATER-04K：复用 Flutter 竖排**。将手动竖排扩展到 TXT、未加密 MOBI／KF7／KF8 和 FB2 的普通文字章。
-  各格式验证横竖排切换及重开定位，含图片或脚注的章节不得丢失内容和交互。
+[LATER-04K 已接入普通章节竖排](#历史记录)。长章、窗口片段和图文交互章节仍沿用横排。
+
 - [ ] **LATER-04L：评估 KF8／AZW3 与本地 HTML 原版阅读**。EPUB 验收后再对照原书样本，
   分别验证样式还原收益、资源隔离和定位往返。保持现有导入限制，暂不为传统 MOBI、FB2 或 TXT 接入 WebView。
 
@@ -72,6 +71,24 @@
 - 完成后的简短结论进入验收记录，待办只保留剩余项；历史快照不用于判断当前状态。
 
 ## 历史记录
+
+- **LATER-04G 至 04I（2026-12-19，应用内）**。macOS、iPhone 17 Pro 模拟器和 Android API 36 模拟器
+  使用同一 EPUB 2 样本，经过[原件快照](../lib/data/reader/local_epub_original.dart)和[阅读视图](../lib/features/reader/presentation/epub_original_page.dart)
+  连续打开两章，关闭后未残留 EPUB 快照。资源测试覆盖来源变化、并发关闭和跨域拒绝。Widget 测试覆盖失败、重试、切章和返回。
+  仅验证加载信号与清理，未据此推断视觉一致性、真机性能或整本 EPUB 3 兼容性。
+- [x] **LATER-04K（2026-12-19）**。阅读设置新增「TXT、MOBI、FB2 纯文字章节竖排」，默认关闭，
+  支持全局或单书设置。已有 EPUB 偏好不影响这些格式。沿用 [Flutter 竖排](../docs/epub-rendering-profile.md#竖排正文)
+  的字形、32,768 个 UTF-16 码元和 4,096 个元素上限。TXT 按整本单章判断。三种格式验证重开定位和切回横排，
+  FB2 脚注和 MOBI 图片验证横排回退。窗口截图检查覆盖 390×844、800×1000、1280×800，未做真机触控验收。
+- **LATER-04G（2026-12-19，整包输入）**。macOS 在项目根目录运行
+  `dart tool/probe_epub_webkit.dart book.epub 0`，末项为从零开始的 spine 序号。
+  [Dart 探针](../tool/probe_epub_webkit.dart)持有只读快照，按 [OPF 清单](../lib/data/reader/epub_web_chapter.dart)
+  提供本章、CSS、图片和字体。WebKit 不接触原件路径。固定页缩小后复核完整视口，可重排覆盖优先。
+  测试《草枕》、Haruko、Cole、Sous le vent、La Page Blanche 和 Hefty Water 各一章。修复 Haruko 右侧裁切后，
+  与 La Page Blanche 一同复核整页。缺图副本触发失败，Flutter 转换路径重新读到原章，未验证应用内切换。
+  《草枕》与 Haruko 的 390×844 首屏均已对照。WebKit 保留原版注音、着重号和作者背景。
+  `loadToSnapshotMs` 从创建 WebKit 配置计时，`hostPeakRssBytes` 包含 Swift 解释器，不含 Dart 和 WebContent。
+  Flutter 测试进程包含转换和测试框架。两者不可直接比较，不能据此设定引擎选择阈值。
 
 - **LATER-04J（2026-12-19）**。[Flutter 竖排](../docs/epub-rendering-profile.md#竖排正文)补齐字素定位和书名号禁则。
   [bambook](https://pub.dev/packages/bambook) 和 [tategaki](https://pub.dev/packages/tategaki) 仅作能力参考。

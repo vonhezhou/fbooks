@@ -2100,6 +2100,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerFixedLayoutNotice => '本章声明固定版式。当前按可重排版式显示，图文位置可能改变。';
 
   @override
+  String get plainTextVertical => 'TXT、MOBI、FB2 纯文字章节竖排';
+
+  @override
+  String get epubEngine => 'EPUB 打开方式';
+
+  @override
+  String get epubFlutter => '标准阅读';
+
+  @override
+  String get epubAutoEngine => '自动选择';
+
+  @override
+  String get epubOriginalPosition => '原版按章显示，关闭后返回原阅读位置。';
+
+  @override
+  String get epubOpenChapter => '在标准阅读中打开本章';
+
+  @override
+  String get epubOriginal => '原版阅读';
+
+  @override
+  String get epubStandard => '返回标准阅读';
+
+  @override
+  String get epubOriginalFailed => '无法载入本章原版内容，已保留原阅读位置。';
+
+  @override
   String get epubWritingMode => 'EPUB 排版';
 
   @override

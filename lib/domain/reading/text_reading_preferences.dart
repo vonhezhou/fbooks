@@ -5,6 +5,8 @@ enum TextReadingAppearance { light, dark, sepia, gray }
 
 enum TextReadingAlignment { inherit, start, justify, center }
 
+enum EpubEngine { standard, automatic, original }
+
 enum EpubWritingMode { author, horizontal, vertical }
 
 enum TextReadingMode { paged, scroll, horizontal }
@@ -16,7 +18,9 @@ class TextReadingPreferences {
     this.fallbackFontId = '',
     this.mode = TextReadingMode.paged,
     this.doublePage = false,
+    this.epubEngine = EpubEngine.standard,
     this.epubWritingMode = EpubWritingMode.author,
+    this.plainTextVertical = false,
     this.direction = FlowReadingDirection.automatic,
     this.lineHeight = 1.7,
     this.horizontalPadding = 24,
@@ -33,7 +37,9 @@ class TextReadingPreferences {
 
   final TextReadingMode mode;
   final bool doublePage;
+  final EpubEngine epubEngine;
   final EpubWritingMode epubWritingMode;
+  final bool plainTextVertical;
   final FlowReadingDirection direction;
   final double fontSize;
   final String fontId;
@@ -62,7 +68,9 @@ class TextReadingPreferences {
     TextReadingMode? mode,
     ReadingMode? readingMode,
     bool? doublePage,
+    EpubEngine? epubEngine,
     EpubWritingMode? epubWritingMode,
+    bool? plainTextVertical,
     FlowReadingDirection? direction,
     double? fontSize,
     String? fontId,
@@ -86,7 +94,9 @@ class TextReadingPreferences {
               ReadingMode.horizontalScroll => TextReadingMode.horizontal,
             },
       doublePage: doublePage ?? this.doublePage,
+      epubEngine: epubEngine ?? this.epubEngine,
       epubWritingMode: epubWritingMode ?? this.epubWritingMode,
+      plainTextVertical: plainTextVertical ?? this.plainTextVertical,
       direction: direction ?? this.direction,
       fontSize: fontSize ?? this.fontSize,
       fontId: fontId ?? this.fontId,

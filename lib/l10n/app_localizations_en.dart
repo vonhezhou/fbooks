@@ -2213,6 +2213,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.';
 
   @override
+  String get plainTextVertical =>
+      'Vertical text for plain chapters in TXT, MOBI and FB2';
+
+  @override
+  String get epubEngine => 'Open EPUB with';
+
+  @override
+  String get epubFlutter => 'Standard reader';
+
+  @override
+  String get epubAutoEngine => 'Automatic';
+
+  @override
+  String get epubOriginalPosition =>
+      'Original layout opens by chapter. Closing restores your previous position.';
+
+  @override
+  String get epubOpenChapter => 'Open this chapter in the standard reader';
+
+  @override
+  String get epubOriginal => 'Original layout';
+
+  @override
+  String get epubStandard => 'Return to standard reading';
+
+  @override
+  String get epubOriginalFailed =>
+      'Unable to load this chapter in its original layout. Your reading position is unchanged.';
+
+  @override
   String get epubWritingMode => 'EPUB writing mode';
 
   @override

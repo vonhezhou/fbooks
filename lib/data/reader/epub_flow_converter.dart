@@ -24,6 +24,8 @@ import 'package:path/path.dart' as path;
 import 'package:xml/xml.dart';
 import 'package:xml/xml_events.dart';
 
+part 'epub_web_chapter.dart';
+
 enum EpubConversionNotice { authorStylesReduced, activeContentRemoved }
 
 class EpubFlowConversion {
@@ -80,6 +82,11 @@ class EpubFlowConverter {
   Future<T> useFile<T>(
     File file,
     Future<T> Function(EpubFlowConversion conversion) consume,
+  ) => _useArchive(file, (book) => _readBook(book, consume, lazyMarkup: true));
+
+  Future<T> _useArchive<T>(
+    File file,
+    Future<T> Function(EpubBookRef) consume,
   ) async {
     final input = InputFileStream(file.path);
     Archive? archive;
@@ -88,7 +95,7 @@ class EpubFlowConverter {
       input.position = 0;
       archive = ZipDecoder().decodeStream(input);
       final book = await openEpubArchive(archive);
-      return await _readBook(book, consume, lazyMarkup: true);
+      return await consume(book);
     } finally {
       try {
         await archive?.clear();
@@ -96,6 +103,20 @@ class EpubFlowConverter {
         await input.close();
       }
     }
+  }
+
+  EpubFontObfuscation _fontObfuscation(
+    EpubBookRef book,
+    ({String path, XmlDocument document}) packageXml,
+  ) {
+    final encryption = book.epubArchive.findFile('META-INF/encryption.xml');
+    return EpubFontObfuscation.parse(
+      encryptionXml: encryption == null
+          ? null
+          : decodeMarkupText(Uint8List.fromList(encryption.content)),
+      package: packageXml.document,
+      packagePath: packageXml.path,
+    );
   }
 
   Future<T> _readBook<T>(
@@ -133,14 +154,7 @@ class EpubFlowConverter {
       if (packageXml == null) {
         throw const FormatException('Missing EPUB package');
       }
-      final encryption = book.epubArchive.findFile('META-INF/encryption.xml');
-      final obfuscation = EpubFontObfuscation.parse(
-        encryptionXml: encryption == null
-            ? null
-            : decodeMarkupText(Uint8List.fromList(encryption.content)),
-        package: packageXml.document,
-        packagePath: packageXml.path,
-      );
+      final obfuscation = _fontObfuscation(book, packageXml);
       final legacyPrefixes = <String, Set<String>>{};
       List<EpubChapterRef> pendingLegacy;
       try {
@@ -486,14 +500,7 @@ class EpubFlowConverter {
     }
   }
 
-  ({
-    String markup,
-    Set<EpubConversionNotice> notices,
-    String? title,
-    List<String> headingAnchors,
-    Set<String> footnoteAnchors,
-  })
-  _prepareMarkup(String source) {
+  (dom.Document, Set<EpubConversionNotice>) _passiveDocument(String source) {
     final document = html.parse(source);
     final notices = <EpubConversionNotice>{};
     final pending = <(dom.Node, int)>[(document, 0)];
@@ -533,6 +540,18 @@ class EpubFlowConverter {
         notices.add(EpubConversionNotice.authorStylesReduced);
       }
     }
+    return (document, notices);
+  }
+
+  ({
+    String markup,
+    Set<EpubConversionNotice> notices,
+    String? title,
+    List<String> headingAnchors,
+    Set<String> footnoteAnchors,
+  })
+  _prepareMarkup(String source) {
+    final (document, notices) = _passiveDocument(source);
     // 原始输入不能伪造阅读器专用公式标签，沿用旧 EPUB 入口的展开规则。
     for (final element in document.querySelectorAll(flowFormulaTag)) {
       element.replaceWith(dom.Text(element.text));

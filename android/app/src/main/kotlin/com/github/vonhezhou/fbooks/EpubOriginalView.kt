@@ -1,0 +1,158 @@
+package com.github.vonhezhou.fbooks
+
+import android.content.Context
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import io.flutter.plugin.common.BinaryMessenger
+import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.StandardMessageCodec
+import io.flutter.plugin.platform.PlatformView
+import io.flutter.plugin.platform.PlatformViewFactory
+import java.io.ByteArrayInputStream
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+internal class EpubOriginalFactory(private val messenger: BinaryMessenger) :
+    PlatformViewFactory(StandardMessageCodec.INSTANCE) {
+    companion object { const val NAME = "fbooks/epub-original" }
+
+    override fun create(context: Context, viewId: Int, args: Any?): PlatformView =
+        EpubOriginalView(context, MethodChannel(messenger, "$NAME/$viewId"))
+}
+
+private class EpubOriginalView(context: Context, private val channel: MethodChannel) : PlatformView {
+    private val root = FrameLayout(context)
+    private val main = Handler(Looper.getMainLooper())
+    private var web: WebView? = null
+    @Volatile private var origin: String? = null
+
+    init {
+        channel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "open" -> {
+                    val uri = Uri.parse(call.argument<String>("url").orEmpty())
+                    if (uri.scheme != "epub-local" || uri.host == null || web != null) {
+                        result.success(false)
+                    } else {
+                        // 部分设备未安装系统 WebView，保留 Flutter 原位置。
+                        try {
+                            open(context, uri, call.argument<Boolean>("fixed") == true)
+                            result.success(true)
+                        } catch (_: RuntimeException) {
+                            result.success(false)
+                        }
+                    }
+                }
+                "close" -> {
+                    dispose()
+                    result.success(true)
+                }
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    private fun open(context: Context, uri: Uri, fixed: Boolean) {
+        val host = "${uri.host}.invalid"
+        val url = "https://$host${uri.encodedPath}"
+        origin = host
+        val content = WebView(context)
+        web = content
+        content.settings.apply {
+            javaScriptEnabled = false
+            allowFileAccess = false
+            allowContentAccess = false
+            blockNetworkLoads = true
+            cacheMode = WebSettings.LOAD_NO_CACHE
+            domStorageEnabled = false
+            useWideViewPort = fixed
+            loadWithOverviewMode = fixed
+            builtInZoomControls = true
+            displayZoomControls = false
+        }
+        content.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
+                val target = request.url
+                if (origin != host || target.scheme != "https" || target.encodedAuthority != host ||
+                    target.query != null || request.method != "GET" ||
+                    (request.isForMainFrame && target.toString() != url)) return denied()
+                val response = read("epub-local://${uri.host}${target.encodedPath}")
+                if (response == null && target.encodedPath != "/favicon.ico") {
+                    main.post { if (origin == host) channel.invokeMethod("failed", null) }
+                }
+                return response ?: denied()
+            }
+
+            override fun onPageFinished(view: WebView, address: String) {
+                if (origin == host && address == url) channel.invokeMethod("ready", null)
+            }
+
+            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                if (request.isForMainFrame && origin == host) channel.invokeMethod("failed", null)
+            }
+
+            override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, response: WebResourceResponse) {
+                if (request.isForMainFrame && origin == host) channel.invokeMethod("failed", null)
+            }
+        }
+        root.addView(content)
+        content.loadUrl(url)
+    }
+
+    private fun denied() = WebResourceResponse(
+        "text/plain", "utf-8", 403, "Forbidden", emptyMap(), ByteArrayInputStream(byteArrayOf())
+    )
+
+    // shouldInterceptRequest 在 WebView 工作线程调用。主线程只转交通道消息，不等待解压。
+    private fun read(address: String): WebResourceResponse? {
+        if (Looper.myLooper() == Looper.getMainLooper()) return null
+        val done = CountDownLatch(1)
+        var response: WebResourceResponse? = null
+        main.post {
+            if (origin == null) {
+                done.countDown()
+                return@post
+            }
+            channel.invokeMethod("read", address, object : MethodChannel.Result {
+                override fun success(result: Any?) {
+                    val data = result as? Map<*, *>
+                    val type = data?.get("type") as? String
+                    val bytes = data?.get("bytes") as? ByteArray
+                    if (origin != null && type != null && bytes != null) {
+                        response = WebResourceResponse(type, if (type.startsWith("text/")) "utf-8" else null,
+                            200, "OK", mapOf(
+                                "Cache-Control" to "no-store",
+                                "X-Content-Type-Options" to "nosniff",
+                                "Content-Security-Policy" to "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+                            ), ByteArrayInputStream(bytes))
+                    }
+                    done.countDown()
+                }
+                override fun error(code: String, message: String?, details: Any?) = done.countDown()
+                override fun notImplemented() = done.countDown()
+            })
+        }
+        return if (done.await(10, TimeUnit.SECONDS) && origin != null) response else null
+    }
+
+    override fun getView(): View = root
+
+    override fun dispose() {
+        origin = null
+        channel.setMethodCallHandler(null)
+        root.removeAllViews()
+        web?.destroy()
+        web = null
+    }
+}

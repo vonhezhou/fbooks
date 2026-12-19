@@ -103,9 +103,11 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
   @override
   void didUpdateWidget(covariant FlowBookSelectionView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // 横竖排使用不同的视口，重建时从最近的真实原文位置重新投影。
-    if (oldWidget.preferences.epubWritingMode !=
-            widget.preferences.epubWritingMode &&
+    // 不同版式使用不同的视口，重建时从最近的真实原文位置重新投影。
+    if ((oldWidget.preferences.plainTextVertical !=
+                widget.preferences.plainTextVertical ||
+            oldWidget.preferences.epubWritingMode !=
+                widget.preferences.epubWritingMode) &&
         _band != null) {
       _virtualPosition = _project(_band!, _sourcePosition);
       _selectionChanged(false);

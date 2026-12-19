@@ -25,6 +25,8 @@ import UniformTypeIdentifiers
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    engineBridge.applicationRegistrar.register(
+      EpubOriginalFactory(engineBridge.applicationRegistrar.messenger()), withId: EpubOriginalFactory.name)
     SystemFileOpenBridge.shared.attach(engineBridge.applicationRegistrar.messenger())
     DocumentFolderBridge.shared.attach(engineBridge.applicationRegistrar.messenger())
     let dictionary = FlutterMethodChannel(
