@@ -146,6 +146,49 @@ void main() {
     expect(find.text('Keep this text', findRichText: true), findsWidgets);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
+  testWidgets('原版返回经核对的原文范围后按原章保存并重开', (tester) async {
+    final chapter = FlowChapter(
+      index: 0,
+      title: 'Original',
+      text: '山川草木春夏秋冬' * 600,
+      sourceKey: 'epub:a.xhtml#',
+    );
+    final book = FlowDocument(publicationId: _publicationId, chapters: [chapter]);
+    final progress = _ReadingProgressRepository();
+    Widget reader(_ReadingProgressRepository repository) => _readerApp(
+      book,
+      sessionFactory: _FixedSessionFactory(
+        _EvidenceSession(book, scope: 'original-file'),
+      ),
+      progressRepository: repository,
+      preferences: const TextReadingPreferences(epubEngine: EpubEngine.original),
+    );
+    await tester.pumpWidget(reader(progress));
+    await tester.pumpAndSettle();
+    final range = FlowTextIndex(chapter).range(3100, 3100);
+    Navigator.of(tester.element(find.byType(EpubOriginalPage))).pop(
+      TextOffsetLocator(
+        chapterIndex: 0,
+        chapterId: chapter.sourceKey,
+        offset: 0,
+        textRange: range,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 450));
+    final saved = progress.saved!.locator as TextOffsetLocator;
+    expect(saved.textRange!.chapterKey, chapter.sourceKey);
+    expect(saved.textRange!.start, 3100);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(reader(
+      _ReadingProgressRepository(pending: Future.value(progress.saved)),
+    ));
+    await tester.pumpAndSettle();
+    final original = tester.widget<EpubOriginalPage>(find.byType(EpubOriginalPage));
+    expect(original.initialPosition?.textRange?.start, 3100);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadSourcePreviewFonts);
   for (final (size, multiple) in [

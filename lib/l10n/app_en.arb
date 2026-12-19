@@ -951,6 +951,7 @@
   "epubEngine": "Open EPUB with",
   "epubFlutter": "Standard reader",
   "epubAutoEngine": "Automatic",
+  "epubOriginalResume": "Closing resumes at the verified text position.",
   "epubOriginalPosition": "Original layout opens by chapter. Closing restores your previous position.",
   "epubOpenChapter": "Open this chapter in the standard reader",
   "epubOriginal": "Original layout",

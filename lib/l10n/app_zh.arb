@@ -921,6 +921,7 @@
   "epubEngine": "EPUB 打开方式",
   "epubFlutter": "标准阅读",
   "epubAutoEngine": "自动选择",
+  "epubOriginalResume": "关闭时接续到可核对的原文位置。",
   "epubOriginalPosition": "原版按章显示，关闭后返回原阅读位置。",
   "epubOpenChapter": "在标准阅读中打开本章",
   "epubOriginal": "原版阅读",

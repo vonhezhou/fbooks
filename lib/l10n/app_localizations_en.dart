@@ -2226,6 +2226,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get epubAutoEngine => 'Automatic';
 
   @override
+  String get epubOriginalResume =>
+      'Closing resumes at the verified text position.';
+
+  @override
   String get epubOriginalPosition =>
       'Original layout opens by chapter. Closing restores your previous position.';
 

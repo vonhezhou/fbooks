@@ -532,12 +532,14 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     final chapter = _currentChapter;
     final session = widget.session;
     try {
-      final target = await Navigator.of(context).push<int>(
+      final initial = _chapterPositions[chapter];
+      final target = await Navigator.of(context).push<TextOffsetLocator>(
         MaterialPageRoute(
           fullscreenDialog: true,
           builder: (_) => EpubOriginalPage(
             session: session,
             initialChapter: chapter,
+            initialPosition: initial,
             open: open,
           ),
         ),
@@ -546,7 +548,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           !_versionSuspended &&
           target != null &&
           identical(session, widget.session)) {
-        await _goToChapter(target, fromStart: true);
+        if (target.textRange != null) {
+          _goToTextLocator(target, showControls: false);
+          _savePosition(target);
+        } else {
+          await _goToChapter(target.chapterIndex, fromStart: true);
+        }
       }
     } finally {
       _originalVisible = false;

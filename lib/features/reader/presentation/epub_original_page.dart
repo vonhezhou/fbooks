@@ -1,7 +1,11 @@
 import 'dart:async';
 
 import 'package:fbooks/application/reader/epub_original.dart';
+import 'package:fbooks/application/reader/epub_original_position.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/features/reader/presentation/epub_original_viewport.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
@@ -61,17 +65,19 @@ bool preferOriginalChapter(
   }
 }
 
-/// 独立视图不发布临时滚动坐标。关闭或加载失败时原阅读器仍持有原文位置。
+/// 只有整章原文核对成功后才允许自动返回阅读位置。
 class EpubOriginalPage extends StatefulWidget {
   const EpubOriginalPage({
     super.key,
     required this.session,
     required this.initialChapter,
+    this.initialPosition,
     required this.open,
   });
 
   final FlowReadingSession session;
   final int initialChapter;
+  final TextOffsetLocator? initialPosition;
   final OpenEpubOriginal open;
 
   @override
@@ -82,10 +88,27 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
   late int _chapter = widget.initialChapter;
   int _attempt = 0;
   bool _failed = false;
+  bool _closing = false;
+  GlobalKey<_OriginalChapterState> _key = GlobalKey();
+  bool _mapped = false;
+
+  Future<void> _close() async {
+    if (_closing) return;
+    _closing = true;
+    final attempt = _attempt;
+    final result = _failed ? null : await _key.currentState?.position();
+    if (!mounted) return;
+    _closing = false;
+    if (attempt == _attempt && ModalRoute.of(context)?.isCurrent == true) {
+      Navigator.pop(context, _failed ? null : result);
+    }
+  }
 
   void _show(int index) => setState(() {
     _chapter = index;
     _attempt++;
+    _key = GlobalKey();
+    _mapped = false;
     _failed = false;
   });
 
@@ -95,84 +118,106 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
     final chapters = widget.session.document.chapters;
     final attempt = _attempt;
     final chapter = _chapter;
-    return Scaffold(
-      appBar: AppBar(
-        leading: const CloseButton(),
-        actions: [
-          if (!_failed && chapter != widget.initialChapter)
-            IconButton(
-              tooltip: strings.epubOpenChapter,
-              onPressed: () => Navigator.pop(context, chapter),
-              icon: const Icon(Icons.menu_book),
-            ),
-        ],
-        title: Text(chapters[chapter].title, overflow: TextOverflow.ellipsis),
-      ),
-      body: SafeArea(
-        child: _failed
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(strings.epubOriginalFailed),
-                      TextButton(
-                        onPressed: () => _show(chapter),
-                        child: Text(strings.retry),
-                      ),
-                      FilledButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: Text(strings.epubStandard),
-                      ),
-                    ],
-                  ),
+    return PopScope<TextOffsetLocator>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) unawaited(_close());
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: CloseButton(onPressed: _close),
+          actions: [
+            if (!_failed && chapter != widget.initialChapter)
+              IconButton(
+                tooltip: strings.epubOpenChapter,
+                onPressed: () => Navigator.pop(
+                  context,
+                  TextOffsetLocator(chapterIndex: chapter, offset: 0),
                 ),
-              )
-            : _OriginalChapter(
-                key: ValueKey(attempt),
-                open: (cancelled) =>
-                    widget.open(widget.session, chapter, cancelled),
-                onFailure: () {
-                  if (mounted && attempt == _attempt) {
-                    setState(() => _failed = true);
-                  }
-                },
+                icon: const Icon(Icons.menu_book),
               ),
-      ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              strings.epubOriginalPosition,
-              style: Theme.of(context).textTheme.bodySmall,
-              textAlign: TextAlign.center,
-            ),
-            Row(
-              children: [
-                IconButton(
-                  tooltip: strings.previousChapter,
-                  onPressed: chapter == 0 ? null : () => _show(chapter - 1),
-                  icon: const Icon(Icons.skip_previous),
-                ),
-                Expanded(
-                  child: Text(
-                    strings.chapterProgress(chapter + 1, chapters.length),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                IconButton(
-                  tooltip: strings.nextChapter,
-                  onPressed: chapter + 1 == chapters.length
-                      ? null
-                      : () => _show(chapter + 1),
-                  icon: const Icon(Icons.skip_next),
-                ),
-              ],
-            ),
           ],
+          title: Text(chapters[chapter].title, overflow: TextOverflow.ellipsis),
+        ),
+        body: SafeArea(
+          child: _failed
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(strings.epubOriginalFailed),
+                        TextButton(
+                          onPressed: () => _show(chapter),
+                          child: Text(strings.retry),
+                        ),
+                        FilledButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(strings.epubStandard),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : _OriginalChapter(
+                  key: _key,
+                  session: widget.session,
+                  chapter: chapter,
+                  sameChapter: chapter == widget.initialChapter,
+                  initial: chapter == widget.initialChapter
+                      ? widget.initialPosition
+                      : null,
+                  onMapped: () {
+                    if (mounted && attempt == _attempt) {
+                      setState(() => _mapped = true);
+                    }
+                  },
+                  open: (cancelled) =>
+                      widget.open(widget.session, chapter, cancelled),
+                  onFailure: () {
+                    if (mounted && attempt == _attempt) {
+                      setState(() => _failed = true);
+                    }
+                  },
+                ),
+        ),
+        bottomNavigationBar: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                _mapped && !_failed
+                    ? strings.epubOriginalResume
+                    : strings.epubOriginalPosition,
+                style: Theme.of(context).textTheme.bodySmall,
+                textAlign: TextAlign.center,
+              ),
+              Row(
+                children: [
+                  IconButton(
+                    tooltip: strings.previousChapter,
+                    onPressed: chapter == 0 ? null : () => _show(chapter - 1),
+                    icon: const Icon(Icons.skip_previous),
+                  ),
+                  Expanded(
+                    child: Text(
+                      strings.chapterProgress(chapter + 1, chapters.length),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: strings.nextChapter,
+                    onPressed: chapter + 1 == chapters.length
+                        ? null
+                        : () => _show(chapter + 1),
+                    icon: const Icon(Icons.skip_next),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -184,9 +229,19 @@ class _OriginalChapter extends StatefulWidget {
     super.key,
     required this.open,
     required this.onFailure,
+    required this.session,
+    required this.chapter,
+    required this.sameChapter,
+    required this.initial,
+    required this.onMapped,
   });
   final Future<EpubOriginal> Function(bool Function() cancelled) open;
   final VoidCallback onFailure;
+  final FlowReadingSession session;
+  final int chapter;
+  final bool sameChapter;
+  final TextOffsetLocator? initial;
+  final VoidCallback onMapped;
 
   @override
   State<_OriginalChapter> createState() => _OriginalChapterState();
@@ -197,6 +252,57 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   MethodChannel? _channel;
   bool _ready = false;
   Timer? _deadline;
+  EpubOriginalPosition? _position;
+
+  Future<void> _preparePosition(MethodChannel channel) async {
+    final reading = widget.session;
+    final chapter = widget.chapter;
+    if (defaultTargetPlatform == TargetPlatform.android ||
+        _source!.fixed ||
+        (reading is FlowChapterWindowReader &&
+            (reading as FlowChapterWindowReader).chapterWindows(chapter) !=
+                null)) {
+      return;
+    }
+    try {
+      final view = await readOriginalViewport(channel);
+      if (!mounted || view == null) return;
+      final content = await reading.loadChapter(chapter);
+      if (!mounted ||
+          content.index != chapter ||
+          content.sourceKey != reading.document.chapters[chapter].sourceKey) {
+        return;
+      }
+      var match = EpubOriginalPosition.match(content, view);
+      if (match == null) return;
+      final seek = match.restore(widget.initial);
+      if (widget.initial?.textRange != null && seek == null) return;
+      if (seek != null && seek > 0) {
+        final restored = await readOriginalViewport(channel, seek: seek);
+        if (!mounted || restored == null || restored.body != view.body) return;
+        match = EpubOriginalPosition.match(content, restored);
+      }
+      _position = match;
+      if (match != null) widget.onMapped();
+    } on StateError {
+      // 切换版本或关闭会话时，读取可能已失效。
+    } on Exception {
+      // 定位是可选能力，不能阻断原版显示。
+    }
+  }
+
+  Future<TextOffsetLocator?> position() async {
+    final match = _position;
+    final channel = _channel;
+    if (!_ready || match == null || channel == null) return null;
+    try {
+      final view = await readOriginalViewport(channel);
+      if (!mounted || view == null) return null;
+      return match.resume(view, sameChapter: widget.sameChapter);
+    } on Exception {
+      return null;
+    }
+  }
 
   @override
   void initState() {
@@ -236,6 +342,9 @@ class _OriginalChapterState extends State<_OriginalChapter> {
           if (!mounted || result == null || channel != _channel) return null;
           return {'type': result.mimeType, 'bytes': result.bytes};
         case 'ready':
+          if (_ready) return null;
+          await _preparePosition(channel);
+          if (!mounted) return null;
           _deadline?.cancel();
           setState(() => _ready = true);
         case 'failed':

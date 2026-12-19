@@ -4010,6 +4010,12 @@ abstract class AppLocalizations {
   /// **'Automatic'**
   String get epubAutoEngine;
 
+  /// No description provided for @epubOriginalResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing resumes at the verified text position.'**
+  String get epubOriginalResume;
+
   /// No description provided for @epubOriginalPosition.
   ///
   /// In en, this message translates to:

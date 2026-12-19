@@ -2112,6 +2112,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get epubAutoEngine => '自动选择';
 
   @override
+  String get epubOriginalResume => '关闭时接续到可核对的原文位置。';
+
+  @override
   String get epubOriginalPosition => '原版按章显示，关闭后返回原阅读位置。';
 
   @override

@@ -1859,14 +1859,20 @@ SVG 预览沿用 `ReaderImage`，不加载额外资源，图内文字不参与�
 
 ## EPUB 双引擎规划
 
-当前只有 Flutter 正文渲染。计划保留 Flutter 作为普通书籍的默认引擎，为复杂版式按需加载
-WebView。两者共用出版物解析、目录、包内资源校验和阅读会话。WebView 从受控资源入口
-读取经安全处理的原始 XHTML 与 CSS，避免从已简化的 `FlowDocument` 反推版式。
-首版禁止书籍脚本、网络访问和跨书资源访问。
+Flutter 是默认引擎。iOS、macOS 和 Android 可从工具栏打开[原版阅读](../lib/features/reader/presentation/epub_original_page.dart)。
+全局及单书偏好分别保存引擎、排版和翻页方向。自动模式优先用 Flutter 显示普通章节，
+固定页、无法完整分列的竖排和段内图文混排可进入原版。Windows 和 Linux 保留 Flutter。
 
-引擎分别负责排版、分页、选区和高亮绘制。切换时按同一原件的 spine 项和 EPUB CFI
-映射原文位置，复用已有进度与批注。无法精确映射时提示并回到可确认的段落或章节，
-保留原定位和批注，不以临时回退位置覆盖。原型验收见[阅读器任务](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎)。
+[原版会话](../lib/data/reader/local_epub_original.dart)核对原件摘要，用章节来源键唯一匹配 OPF 和 spine，
+在独立 isolate 按需读取本章 XHTML 及声明的样式、图片和字体。Apple 使用非持久 WKWebView 和自定义协议，
+Android 拦截本章虚拟域请求。书籍脚本和外部网络访问禁用，Apple 宿主仅在隔离环境执行内置定位代码。
+关闭后停止处理请求，等待读取 isolate 退出并释放快照。
+
+iOS 和 macOS 的[原文接续](../lib/application/reader/epub_original_position.dart)复用 `FlowTextIndex` 和 `TextOffsetLocator`。
+可重排整章的 DOM 和 Flutter 规范文本须完整相等，最多 262,144 个 UTF-16 码元和 4,096 个 DOM 文本节点。
+打开时按已校验的原文范围恢复。关闭时将首个可见字符映射回原文，滚动坐标只用于判断视口是否移动。
+同章未滚动、窗口尺寸变化、内容改变、固定页或无法核对时保留原进度。Android 禁用脚本后无法读回 DOM，保留原进度。换章后可明确选择从章首进入标准阅读。
+书签、批注和 CFI 仍由标准阅读处理。跨引擎验收见[阅读器任务](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎)。
 
 ## 本地配对音频
 
