@@ -3,6 +3,11 @@ import 'dart:async';
 import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/epub_original_position.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/reader/flow_link_resolver.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
+import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
+import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_highlight.dart';
@@ -76,6 +81,9 @@ class EpubOriginalPage extends StatefulWidget {
     required this.open,
     this.onAnnotate,
     this.onAnnotations,
+    this.onEdit,
+    this.onContents,
+    this.search,
     this.highlights = const [],
   });
 
@@ -85,6 +93,10 @@ class EpubOriginalPage extends StatefulWidget {
   final OpenEpubOriginal open;
   final Future<void> Function(ReadingLocator, String, bool)? onAnnotate;
   final Future<void> Function(ValueChanged<ReadingLocator>)? onAnnotations;
+  final Future<void> Function(ResolvedReadingHighlight)? onEdit;
+  final Future<void> Function(int, ValueChanged<FlowTableOfContentsEntry>)?
+  onContents;
+  final ReaderSearchController? search;
   final List<ResolvedReadingHighlight> highlights;
 
   @override
@@ -113,6 +125,7 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
 
   bool _annotating = false;
   TextOffsetLocator? _jump;
+  bool _fromContents = false;
 
   void _unavailable() {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -124,7 +137,66 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
     );
   }
 
-  Future<void> _annotate(bool withNote) async {
+  final _dictionary = FlowDictionary();
+
+  Future<void> _bookmarks() async {
+    final attempt = _attempt;
+    final current = await _key.currentState?.position(bookmark: true);
+    if (!mounted ||
+        _closing ||
+        attempt != _attempt ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    final document = widget.session.document;
+    final chapter = _chapter;
+    await showReaderBookmarks(
+      context,
+      publicationId: document.publicationId,
+      currentLocator: () => current,
+      defaultName: () => document.chapters[chapter].title,
+      onSelected: _select,
+    );
+  }
+
+  Future<void> _contents(FlowTableOfContentsEntry entry) async {
+    final attempt = _attempt;
+    if (!mounted || _closing) return;
+    if (entry.anchor?.isNotEmpty != true) {
+      if (entry.chapterIndex >= 0 &&
+          entry.chapterIndex < widget.session.document.chapters.length) {
+        _show(entry.chapterIndex, fromContents: true);
+      }
+      return;
+    }
+    FlowLinkContent? content;
+    try {
+      content = await resolveFlowLink(
+        widget.session,
+        FlowLinkTarget(chapterIndex: entry.chapterIndex, anchor: entry.anchor),
+      );
+    } on Exception {
+      // 锚点无法核对时不猜测章内位置。
+    } on StateError {
+      return;
+    }
+    if (!mounted ||
+        _closing ||
+        attempt != _attempt ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    if (content == null) {
+      _unavailable();
+    } else {
+      await _select(content.locator);
+    }
+  }
+
+  Future<void> _useSelection({
+    bool withNote = false,
+    bool lookup = false,
+  }) async {
     final state = _key.currentState;
     if (state == null || _annotating || _closing) return;
     _annotating = true;
@@ -142,7 +214,15 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
         );
         return;
       }
-      await widget.onAnnotate!(selected.locator, selected.quote, withNote);
+      if (lookup) {
+        await _dictionary.lookup(
+          context,
+          selected.quote,
+          () => state == _key.currentState,
+        );
+      } else {
+        await widget.onAnnotate!(selected.locator, selected.quote, withNote);
+      }
     } finally {
       _annotating = false;
     }
@@ -152,13 +232,18 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
     final target = locator.textSegments.firstOrNull;
     if (!mounted || _closing || target == null) return;
     final state = _key.currentState;
+    final chapters = widget.session.document.chapters;
+    final range = target.textRange;
+    if (range == null ||
+        target.chapterIndex < 0 ||
+        target.chapterIndex >= chapters.length ||
+        chapters[target.chapterIndex].sourceKey != range.chapterKey ||
+        (target.chapterId != null && target.chapterId != range.chapterKey)) {
+      _unavailable();
+      return;
+    }
     if (target.chapterIndex != _chapter) {
-      if (target.chapterIndex < 0 ||
-          target.chapterIndex >= widget.session.document.chapters.length) {
-        _unavailable();
-        return;
-      }
-      _show(target.chapterIndex, target);
+      _show(target.chapterIndex, jump: target);
     } else if (await state?.seek(target) != true &&
         mounted &&
         state == _key.currentState) {
@@ -166,14 +251,33 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
     }
   }
 
-  void _show(int index, [TextOffsetLocator? jump]) => setState(() {
-    _jump = jump;
-    _chapter = index;
-    _attempt++;
-    _key = GlobalKey();
-    _mapped = false;
-    _failed = false;
-  });
+  void _show(int index, {TextOffsetLocator? jump, bool fromContents = false}) =>
+      setState(() {
+        _fromContents = fromContents;
+        _jump = jump;
+        _chapter = index;
+        _attempt++;
+        _key = GlobalKey();
+        _mapped = false;
+        _failed = false;
+      });
+
+  Future<void> _edit(List<ResolvedReadingHighlight> hits) async {
+    if (_annotating || _closing || ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    if (hits.length > 1) {
+      await widget.onAnnotations?.call(_select);
+      return;
+    }
+    if (hits.isEmpty) return;
+    _annotating = true;
+    try {
+      await widget.onEdit?.call(hits.single);
+    } finally {
+      _annotating = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -195,6 +299,31 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
                 tooltip: strings.annotations,
                 onPressed: () => widget.onAnnotations!(_select),
                 icon: const Icon(Icons.edit_note),
+              ),
+            if (widget.onContents != null)
+              PopupMenuButton<VoidCallback>(
+                key: const Key('epub-original-tools'),
+                tooltip: strings.readingActions,
+                onSelected: (action) => action(),
+                itemBuilder: (_) => [
+                  PopupMenuItem(
+                    value: () => widget.onContents!(chapter, _contents),
+                    child: Text(strings.tableOfContents),
+                  ),
+                  PopupMenuItem(
+                    value: _bookmarks,
+                    child: Text(strings.bookmarks),
+                  ),
+                  if (widget.search case final search?)
+                    PopupMenuItem(
+                      value: () => showReaderSearch(
+                        context,
+                        controller: search,
+                        onSelected: (hit) => _select(hit.locator),
+                      ),
+                      child: Text(strings.searchInBook),
+                    ),
+                ],
               ),
             if (!_failed && chapter != widget.initialChapter)
               IconButton(
@@ -235,9 +364,10 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
                   chapter: chapter,
                   sameChapter: chapter == widget.initialChapter,
                   highlights: widget.highlights,
+                  onEdit: _edit,
                   initial:
                       _jump ??
-                      (chapter == widget.initialChapter
+                      (!_fromContents && chapter == widget.initialChapter
                           ? widget.initialPosition
                           : null),
                   onUnmapped: () {
@@ -290,8 +420,14 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
                   if (_mapped && !_failed && widget.onAnnotate != null)
                     IconButton(
                       tooltip: strings.highlightSelection,
-                      onPressed: () => _annotate(false),
+                      onPressed: () => _useSelection(),
                       icon: const Icon(Icons.highlight),
+                    ),
+                  if (_mapped && !_failed && _dictionary.supported)
+                    IconButton(
+                      tooltip: strings.lookupSelection,
+                      onPressed: () => _useSelection(lookup: true),
+                      icon: const Icon(Icons.menu_book_outlined),
                     ),
                   Expanded(
                     child: Text(
@@ -302,7 +438,7 @@ class _EpubOriginalPageState extends State<EpubOriginalPage> {
                   if (_mapped && !_failed && widget.onAnnotate != null)
                     IconButton(
                       tooltip: strings.addNote,
-                      onPressed: () => _annotate(true),
+                      onPressed: () => _useSelection(withNote: true),
                       icon: const Icon(Icons.note_add_outlined),
                     ),
                   IconButton(
@@ -334,6 +470,7 @@ class _OriginalChapter extends StatefulWidget {
     required this.onMapped,
     required this.onUnmapped,
     required this.highlights,
+    required this.onEdit,
   });
   final Future<EpubOriginal> Function(bool Function() cancelled) open;
   final VoidCallback onFailure;
@@ -343,6 +480,7 @@ class _OriginalChapter extends StatefulWidget {
   final TextOffsetLocator? initial;
   final VoidCallback onMapped;
   final VoidCallback onUnmapped;
+  final ValueChanged<List<ResolvedReadingHighlight>> onEdit;
   final List<ResolvedReadingHighlight> highlights;
 
   @override
@@ -431,17 +569,24 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   }
 
   bool _hasHighlights = false;
+  List<ResolvedReadingHighlight>? _paintedItems;
   bool _warned = false;
   Future<void> _paintHighlights() async {
     final match = _position;
     final channel = _channel;
     if (!_ready || match == null || channel == null) return;
     final items = widget.highlights;
+    _paintedItems = null;
     final ranges = match.highlights(items);
     if (ranges.isEmpty && !_hasHighlights) return;
     _hasHighlights = ranges.isNotEmpty;
     try {
-      if (await paintOriginalHighlights(channel, ranges)) return;
+      if (await paintOriginalHighlights(channel, ranges)) {
+        if (mounted && identical(items, widget.highlights)) {
+          _paintedItems = items;
+        }
+        return;
+      }
     } on Exception {
       // 旧版 WebView 仍可在批注面板中修改笔记。
     }
@@ -454,14 +599,55 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     );
   }
 
-  Future<TextOffsetLocator?> position() async {
+  PointerDownEvent? _down;
+
+  void _up(PointerUpEvent event) {
+    final down = _down;
+    _down = null;
+    if (down == null ||
+        event.pointer != down.pointer ||
+        event.timeStamp - down.timeStamp > const Duration(milliseconds: 350) ||
+        (event.localPosition - down.localPosition).distance > 8) {
+      return;
+    }
+    final size = context.size;
+    if (size == null || size.isEmpty) return;
+    unawaited(
+      _hit(
+        event.localPosition.dx / size.width,
+        event.localPosition.dy / size.height,
+      ),
+    );
+  }
+
+  Future<void> _hit(double x, double y) async {
+    final match = _position;
+    final channel = _channel;
+    final items = _paintedItems;
+    if (items == null || !_hasHighlights || match == null || channel == null) {
+      return;
+    }
+    try {
+      final hits = await readOriginalHits(channel, x, y);
+      if (!mounted || hits.isEmpty || !identical(items, widget.highlights)) {
+        return;
+      }
+      widget.onEdit(match.matchingHighlights(items, hits).toList());
+    } on Exception {
+      // 平台视图已关闭时丢弃点击。
+    }
+  }
+
+  Future<TextOffsetLocator?> position({bool bookmark = false}) async {
     final match = _position;
     final channel = _channel;
     if (!_ready || match == null || channel == null) return null;
     try {
       final view = await readOriginalViewport(channel);
       if (!mounted || view == null) return null;
-      return match.resume(view, sameChapter: widget.sameChapter);
+      return bookmark
+          ? match.visiblePosition(view)
+          : match.resume(view, sameChapter: widget.sameChapter);
     } on Exception {
       return null;
     }
@@ -498,6 +684,10 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     channel.setMethodCallHandler((call) async {
       if (!mounted || channel != _channel) return null;
       switch (call.method) {
+        case 'tap':
+          if (call.arguments case [num x, num y]) {
+            unawaited(_hit(x.toDouble(), y.toDouble()));
+          }
         case 'read':
           final uri = Uri.tryParse(call.arguments as String);
           if (uri == null) return null;
@@ -549,26 +739,41 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   }
 
   @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      if (_source != null)
-        switch (defaultTargetPlatform) {
-          TargetPlatform.iOS => UiKitView(
-            viewType: _viewType,
-            onPlatformViewCreated: _created,
-          ),
-          TargetPlatform.macOS => AppKitView(
-            viewType: _viewType,
-            onPlatformViewCreated: _created,
-          ),
-          TargetPlatform.android => AndroidView(
-            viewType: _viewType,
-            onPlatformViewCreated: _created,
-          ),
-          _ => const SizedBox.shrink(),
-        },
-      if (!_ready) const Center(child: CircularProgressIndicator()),
-    ],
+  Widget build(BuildContext context) => Listener(
+    onPointerDown: (event) {
+      if (defaultTargetPlatform != TargetPlatform.macOS) {
+        _down = _down == null && event.buttons == 1 ? event : null;
+      }
+    },
+    onPointerMove: (event) {
+      if (_down case final down?
+          when (event.position - down.position).distance > 8) {
+        _down = null;
+      }
+    },
+    onPointerCancel: (_) => _down = null,
+    onPointerUp: _up,
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        if (_source != null)
+          switch (defaultTargetPlatform) {
+            TargetPlatform.iOS => UiKitView(
+              viewType: _viewType,
+              onPlatformViewCreated: _created,
+            ),
+            TargetPlatform.macOS => AppKitView(
+              viewType: _viewType,
+              onPlatformViewCreated: _created,
+            ),
+            TargetPlatform.android => AndroidView(
+              viewType: _viewType,
+              onPlatformViewCreated: _created,
+            ),
+            _ => const SizedBox.shrink(),
+          },
+        if (!_ready) const Center(child: CircularProgressIndicator()),
+      ],
+    ),
   );
 }

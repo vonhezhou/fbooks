@@ -547,6 +547,29 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                   originalContext: context,
                 );
               },
+              search: _search,
+              onContents: (current, select) => _showTableOfContents(
+                context,
+                _tableOfContents,
+                select,
+                currentChapter: current,
+                chapterCount: session.document.chapters.length,
+              ),
+              onEdit: (highlight) async {
+                if (!mounted || _versionSuspended ||
+                    !identical(session, widget.session) ||
+                    !reader.read(flowConfirmedHighlightsProvider(session)).contains(highlight)) {
+                  return;
+                }
+                final saved = await editReadingAnnotation(
+                  context,
+                  highlight.annotation,
+                  reader.read(readingAnnotationRepositoryProvider),
+                );
+                if (saved == true && mounted) {
+                  ref.invalidate(readingAnnotationsProvider(session.document.publicationId));
+                }
+              },
               onAnnotations: (select) => showReaderAnnotations(
                 context,
                 publicationId: session.document.publicationId,

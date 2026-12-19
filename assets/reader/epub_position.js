@@ -31,6 +31,35 @@
     if (!window.CSS || !CSS.highlights || !window.Highlight) return null;
     const colors = ['#ffc83d', '#70c989', '#70b5ef', '#f28bb4'];
     const names = colors.map((_, i) => 'fbooks-' + i);
+    // 按视口比例命中实际绘制的行框。跨行空白、链接和已有选区不触发编辑。
+    if (seek.length === 2) {
+      const viewport = window.visualViewport;
+      if (!viewport || viewport.offsetLeft || viewport.offsetTop ||
+          !window.getSelection()?.isCollapsed) return null;
+      const x = seek[0] * viewport.width / 100000;
+      const y = seek[1] * viewport.height / 100000;
+      const element = document.elementFromPoint(x, y);
+      if (!element || element.closest('a,button')) return null;
+      const hits = [];
+      for (const name of names) {
+        const group = CSS.highlights.get(name);
+        if (!group) continue;
+        for (const r of group) {
+          if (!r.intersectsNode(element)) continue;
+          const contains = rect => x >= rect.left && x < rect.right &&
+                                   y >= rect.top && y < rect.bottom;
+          if (!contains(r.getBoundingClientRect()) ||
+              !Array.from(r.getClientRects()).some(contains)) continue;
+          const a = nodes.find(([n]) => n === r.startContainer);
+          const b = nodes.find(([n]) => n === r.endContainer);
+          if (!a || !b) return null;
+          hits.push([a[1] + r.startOffset, b[1] + r.endOffset]);
+          if (hits.length === 2) break;
+        }
+        if (hits.length === 2) break;
+      }
+      return hits;
+    }
     const groups = colors.map(() => new Highlight());
     let painted = 0;
     function at(offset) {

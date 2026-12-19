@@ -39,6 +39,20 @@ void main() {
     expect(await paintOriginalHighlights(channel, []), isTrue);
   });
 
+  test('命中回执支持两端数字格式，重叠时保留两个范围，拒绝半损坏结果', () async {
+    response = [
+      [1.0, 3.0],
+    ];
+    expect(await readOriginalHits(channel, .4, .3), [(1, 3)]);
+    response = '[[0,5],[1,3]]';
+    expect(await readOriginalHits(channel, .4, .3), [(0, 5), (1, 3)]);
+    expect(await readOriginalHits(channel, double.nan, .3), isEmpty);
+    for (final bad in ['[[1,3],[2,1]]', '[[0.5,3]]', '[[0,262145]]', '[1]']) {
+      response = bad;
+      expect(await readOriginalHits(channel, .4, .3), isEmpty);
+    }
+  });
+
   test('WebKit 传回的整数与浮点数对应同一原文位置', () async {
     response = ['山川', 1.0, -120.5, 0.0, 390.0, 700.0];
     final apple = await readOriginalViewport(channel);

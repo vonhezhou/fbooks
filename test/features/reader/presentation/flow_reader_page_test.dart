@@ -138,6 +138,15 @@ void main() {
     expect(find.text(strings.epubOriginalFailed), findsOneWidget);
     await tester.tap(find.text(strings.retry));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('epub-original-tools')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(strings.tableOfContents));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('text-reader-toc-1')));
+    await tester.pumpAndSettle();
+    expect(find.text('Other'), findsOneWidget);
+    await tester.tap(find.byTooltip(strings.previousChapter));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip(strings.nextChapter));
     await tester.pumpAndSettle();
     expect(find.text('Other'), findsOneWidget);
@@ -146,6 +155,57 @@ void main() {
     expect(find.byType(EpubOriginalPage), findsNothing);
     expect(find.text('Keep this text', findRichText: true), findsWidgets);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('原版跨章搜索进入目标章节，无法核对时书签不冒用旧位置', (tester) async {
+    const book = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        FlowChapter(index: 0, title: 'First', text: 'One', sourceKey: 'epub:a#'),
+        FlowChapter(index: 1, title: 'Second', text: 'Two', sourceKey: 'epub:b#'),
+      ],
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        sessionFactory: _FixedSessionFactory(
+          _EvidenceSession(book, scope: 'original-file'),
+        ),
+        preferences: const TextReadingPreferences(epubEngine: EpubEngine.original),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> openTool(String label) async {
+      await tester.tap(find.byKey(const Key('epub-original-tools')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+    await openTool('Search in book');
+    final search = tester.widget<ReaderSearchPanel>(
+      find.byType(ReaderSearchPanel),
+    ).controller;
+    await tester.runAsync(() async {
+      search.submit('Two');
+      while (search.searching) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+    });
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reader-search-hit-0')));
+    await tester.pumpAndSettle();
+    expect(find.text('Second'), findsOneWidget);
+    expect(find.byType(EpubOriginalPage), findsOneWidget);
+    await openTool('Bookmarks');
+    final panel = tester.widget<ReaderBookmarksPanel>(
+      find.byType(ReaderBookmarksPanel),
+    );
+    expect(panel.defaultName(), 'Second');
+    expect(panel.currentLocator(), isNull);
+    await tester.tap(find.byTooltip('Add bookmark'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('bookmark-name')), findsNothing);
+    expect(find.text('Wait until the current reading position is available.'), findsOneWidget);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
   testWidgets('原版选文创建批注后可在原版内改色、编辑和删除，投影同步更新', (tester) async {
     const chapter = FlowChapter(
@@ -187,20 +247,22 @@ void main() {
     final proof = notes.items.single.anchorProof;
     expect(proof, isNotNull);
     expect(page().highlights.single.annotation.note, '初稿');
-    await tester.tap(find.byTooltip('Annotations'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Edit'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Edit'));
+    final originalHit = page().highlights.single;
+    final edit = page().onEdit!(originalHit);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('annotation-color-blue')));
     await tester.enterText(find.byKey(const Key('annotation-note')), '修订');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
+    await edit;
     final edited = page().highlights.single;
     expect(edited.color, AnnotationColor.blue);
     expect(edited.annotation.note, '修订');
     expect(edited.annotation.anchorProof, proof);
+    await page().onEdit!(originalHit);
+    expect(find.byKey(const Key('annotation-note')), findsNothing);
+    await tester.tap(find.byTooltip('Annotations'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Edit'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));

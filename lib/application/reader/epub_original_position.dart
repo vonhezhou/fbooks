@@ -81,7 +81,27 @@ class EpubOriginalPosition {
 
   /// 通道只接收起止偏移和颜色编号，不发送笔记、引文或标识符。
   List<int> highlights(Iterable<ResolvedReadingHighlight> items) {
-    final values = <int>[];
+    return [
+      for (final segment in _segments(items).take(4096)) ...[
+        segment.start,
+        segment.end,
+        segment.item.color.index,
+      ],
+    ];
+  }
+
+  Iterable<ResolvedReadingHighlight> matchingHighlights(
+    Iterable<ResolvedReadingHighlight> items,
+    List<(int, int)> hits,
+  ) sync* {
+    for (final segment in _segments(items).take(4096)) {
+      if (hits.contains((segment.start, segment.end))) yield segment.item;
+    }
+  }
+
+  Iterable<({int start, int end, ResolvedReadingHighlight item})> _segments(
+    Iterable<ResolvedReadingHighlight> items,
+  ) sync* {
     for (final item in items) {
       for (final segment in item.locator.textSegments) {
         final range = segment.textRange;
@@ -96,24 +116,28 @@ class EpubOriginalPosition {
         final start = _offsets[range.start];
         final end = _offsets[range.end - 1] + 1;
         if (!_boundary(start) || !_boundary(end)) continue;
-        values.addAll([start, end, item.color.index]);
-        if (values.length == 4096 * 3) return values;
+        yield (start: start, end: end, item: item);
       }
     }
-    return values;
   }
 
   TextOffsetLocator? resume(
     OriginalViewport current, {
     required bool sameChapter,
   }) {
-    final offset = current.start;
-    if (current.body != _body ||
-        offset < 0 ||
-        offset >= _body.length ||
-        _initial.size != current.size ||
+    if (_initial.size != current.size ||
         (sameChapter &&
-            (_initial.scroll == current.scroll || _initial.start == offset))) {
+            (_initial.scroll == current.scroll ||
+                _initial.start == current.start))) {
+      return null;
+    }
+    return visiblePosition(current);
+  }
+
+  // 显式添加书签时，即使用户未滚动也要记录当前可见原文。
+  TextOffsetLocator? visiblePosition(OriginalViewport current) {
+    final offset = current.start;
+    if (current.body != _body || offset < 0 || offset >= _body.length) {
       return null;
     }
     final start = FlowTextIndex.normalizedOffset(_body, offset);

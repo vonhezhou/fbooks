@@ -24,6 +24,17 @@ void main() {
   final index = FlowTextIndex(chapter);
   final mapping = EpubOriginalPosition.match(chapter, view())!;
 
+  test('添加书签读取当前可见原文，未滚动时仍不覆盖阅读进度', () {
+    final current = view(start: 7);
+    final mark = mapping.visiblePosition(current)!;
+    expect(mark.textRange!.start, 5);
+    expect(mapping.restore(mark), 7);
+    expect(mapping.resume(current, sameChapter: true), isNull);
+    expect(mapping.visiblePosition(view(start: 4)), isNull);
+    expect(mapping.visiblePosition(view(text: '旧版')), isNull);
+    expect(mapping.visiblePosition(view(start: 8)), isNull);
+  });
+
   test('选区保留重复引文的第二次出现，批注反投影排除首尾空白和其他章节', () {
     final selected = mapping.selection(body, 4, 9)!;
     expect(selected.quote, '甲𠮷');
@@ -52,6 +63,16 @@ void main() {
             ),
           ),
         );
+    final first = project(2, 0, 3);
+    final second = project(2, 4, 7);
+    final wrong = project(1, 4, 7);
+    final items = [first, second, wrong];
+    expect(mapping.matchingHighlights(items, [(6, 9)]), [second]);
+    expect(mapping.matchingHighlights(items, [(0, 3), (6, 9)]), [
+      first,
+      second,
+    ]);
+    expect(mapping.matchingHighlights(items, [(6, 8)]), isEmpty);
     expect(
       mapping.highlights([
         ResolvedReadingHighlight(annotation, AnnotationResolution.valid),

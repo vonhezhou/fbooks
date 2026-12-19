@@ -60,6 +60,8 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
     web.navigationDelegate = self
     #if os(iOS)
       web.allowsLinkPreview = false
+    #else
+      web.addGestureRecognizer(NSClickGestureRecognizer(target: self, action: #selector(clicked(_:))))
     #endif
     view = web
     channel.setMethodCallHandler { [weak self] call, reply in
@@ -67,7 +69,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         reply(false)
         return
       }
-      if ["position", "selection", "highlights"].contains(call.method) {
+      if ["position", "selection", "highlights", "hit"].contains(call.method) {
         guard self.page != nil, !self.fixed, let web = self.view, let script = Self.measure else {
           reply(nil)
           return
@@ -75,11 +77,42 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         let argument: String
         switch call.method {
         case "selection": argument = "-2"
+        case "hit":
+          guard let point = call.arguments as? [Int], point.count == 2,
+            point.allSatisfy({ (0...100000).contains($0) })
+          else {
+            reply(nil)
+            return
+          }
+          argument = point.description
         case "position":
           guard let seek = call.arguments as? Int, (-1...262144).contains(seek) else {
             reply(nil)
             return
           }
+          #if os(iOS)
+            if seek >= 0 {
+              // WKWebView 的异步滚动可能在合成时覆盖脚本刚读到的位置。
+              // 等待上一帧提交，只移动一次，再核对后续帧实际显示的原文。
+              let seekScript = """
+                const locate = \(script);
+                const frame = () => new Promise(done => requestAnimationFrame(done));
+                const began = performance.now();
+                await frame();
+                if (performance.now() - began > 1000) return null;
+                const moved = locate(offset);
+                if (!moved) return null;
+                await frame();
+                await frame();
+                const current = locate(-1);
+                return current && current[1] === moved[1] ? current : null;
+                """
+              web.callAsyncJavaScript(seekScript, arguments: ["offset": seek], in: nil, in: .defaultClient) { result in
+                reply(try? result.get() as? [Any])
+              }
+              return
+            }
+          #endif
           argument = String(seek)
         default:
           guard let values = call.arguments as? [Int], values.count <= 12288,
@@ -118,6 +151,16 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
     }
     return web
   }
+
+  #if os(macOS)
+    // AppKit 原生视图直接接收鼠标事件，不依赖 Flutter 的触摸分发。
+    @objc private func clicked(_ gesture: NSClickGestureRecognizer) {
+      guard let web = view, page != nil, !fixed, web.bounds.width > 0, web.bounds.height > 0 else { return }
+      let point = gesture.location(in: web)
+      let y = point.y / web.bounds.height
+      channel.invokeMethod("tap", arguments: [point.x / web.bounds.width, web.isFlipped ? y : 1 - y])
+    }
+  #endif
 
   func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
     guard let url = task.request.url, let page, url.host == page.host else {

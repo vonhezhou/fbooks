@@ -93,9 +93,22 @@ Future<void> _verify(MethodChannel channel) async {
         throw StateError('Highlight unavailable at $line');
       }
       final moved = await readOriginalViewport(channel, seek: offset);
+      // 平台视图在下一帧合成，先核对合成后的视口，再按比例测试命中。
+      await WidgetsBinding.instance.endOfFrame;
       final current = await readOriginalViewport(channel);
       if (moved?.body != text || current?.body != text) {
         throw StateError('Missing or modified chapter text at $line');
+      }
+      // 定位后第一行靠近视口左上角，右侧留白不应触发编辑。
+      final hit = await readOriginalHits(channel, .04, .01);
+      final blank = await readOriginalHits(channel, .9, .01);
+      if (hit.length != 1 ||
+          hit.single != (ranges.first, ranges[1]) ||
+          blank.isNotEmpty) {
+        throw StateError(
+          'Unexpected hit at $line: $hit / $blank, '
+          'view=${current?.size} start=${current?.start} scroll=${current?.scroll}',
+        );
       }
       if (moved?.start != offset || current?.start != offset) {
         throw StateError(

@@ -45,6 +45,33 @@ Future<({String body, int start, int end})?> readOriginalSelection(
   return null;
 }
 
+Future<List<(int, int)>> readOriginalHits(
+  MethodChannel channel,
+  double x,
+  double y,
+) async {
+  if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) return const [];
+  final result = await _read(channel, 'hit', [
+    (x * 100000).round(),
+    (y * 100000).round(),
+  ]);
+  if (result is! List || result.length > 2) return const [];
+  final hits = <(int, int)>[];
+  for (final pair in result) {
+    if (pair case [num start, num end]
+        when start >= 0 &&
+            start < end &&
+            end <= EpubOriginalPosition.maxLength &&
+            start == start.truncate() &&
+            end == end.truncate()) {
+      hits.add((start.toInt(), end.toInt()));
+    } else {
+      return const [];
+    }
+  }
+  return hits;
+}
+
 Future<bool> paintOriginalHighlights(
   MethodChannel channel,
   List<int> ranges,
