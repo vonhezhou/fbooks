@@ -1,6 +1,6 @@
 # 阅读器剩余任务
 
-更新于 2026-12-18。按[路线图](../docs/roadmap.md)排序。先验证 LATER-06 能否脱离示例应用独立使用。
+更新于 2026-12-19。按[路线图](../docs/roadmap.md)排序。先验证 LATER-06 能否脱离示例应用独立使用。
 环境验收可单独恢复，已完成项见[历史记录](#历史记录)。
 
 ## P1 线上朗读
@@ -28,10 +28,6 @@
 
 按以下顺序补验，缺少条件时可先处理其他项。
 
-- [ ] **ENV-03：电池供电与省电模式**。在 Redmi K70 Pro 和 iPhone 12 mini 上补测
-  系统朗读、本地有声书和 EPUB 配音的长时间锁屏播放，覆盖厂商省电限制。
-  拔线前先确认进度推进，暂停后回读位置。接电对照见[双端预检与长测](../docs/validation/background-power-20261214.json)
-  和 [iOS 锁屏交接与长测](../docs/validation/ios-playback-handoff-20261215.json)。
 - [ ] **ENV-02：物理耳机与真实来电**。覆盖 TTS、本地有声书及 EPUB 配音的真实
   中断和恢复。沿用 2026-11-18 的暂缓决定，待耳机与真实来电条件具备后补验。
 
@@ -55,5 +51,10 @@
 
 ## 历史记录
 
+- [x] **ENV-03：电池供电与省电模式**。2026-12-19，Redmi K70 Pro 和 iPhone 12 mini
+  在省电模式下锁屏播放本地有声书、EPUB 配音和系统朗读，每项均超过 31 分钟。
+  [长测与暂停回读补测](../docs/validation/background-power-20261219.json)通过。
+  接电对照见[双端预检与长测](../docs/validation/background-power-20261214.json)
+  和 [iOS 锁屏交接与长测](../docs/validation/ios-playback-handoff-20261215.json)。
 - [截至 2026-12-18 的验收记录及早期归档](reader-feature-backlog-archive-20261218.md)
 - 已交付能力的范围见[WebDAV 同步](../docs/architecture.md#独立-webdav-目录的阅读进度书签与高亮同步)和 [EPUB 呈现配置](../docs/epub-rendering-profile.md)。

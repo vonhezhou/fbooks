@@ -1881,6 +1881,9 @@ SVG 预览沿用 `ReaderImage`，不加载额外资源，图内文字不参与�
 - iOS 连续播放切换引擎时，直接启动目标控制器，由共享媒体会话中断旧引擎并保存位置。
   先显式停止会释放音频会话，此时后台重新激活可能被系统拒绝（`CannotInterruptOthers`）。
   [真机对照](validation/ios-playback-handoff-20261215.json)分别验证这两条路径。
+- 验收 EPUB 配音切换到系统朗读时，朗读入队后配音可能仍在播放。等配音进入 `paused`
+  且朗读进入 `playing` 后，重新加载偏好，核对配音片段编号和资源内位置。朗读暂停后
+  再次回读，确认位置未变。见[双端省电模式锁屏验收](validation/background-power-20261219.json)。
 - `JustAudioFileInspector` 与 `JustAudioEngine` 共用 `loadAudioDuration`。后端 ready
   仍可返回未知时长；同一次加载返回 null 后，从重放当前值的 duration 流等待真实正时长，
   上限三秒，覆盖 Android 暂停态的一秒缓冲检查。订阅在加载完成后建立，避免复用播放器时

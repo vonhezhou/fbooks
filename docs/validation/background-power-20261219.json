@@ -1,0 +1,118 @@
+{
+  "task": "ENV-03",
+  "date": "2026-12-19",
+  "status": "passed",
+  "scope": "Redmi K70 Pro 普通省电模式和 iPhone 12 mini 低电量模式。隔离 Release 包使用本地合成语音、有声书音轨、EPUB 配音和系统离线朗读。",
+  "protocol": [
+    "接电预检每项 6 秒，确认长测进度推进后拔线。按本地有声书、EPUB 配音、系统朗读的顺序直接交接。",
+    "每项取同一进程中连续合格采样的首尾时间差，至少 1800000 ms，间隔不超过 30000 ms。仅目标引擎播放，进度持续推进。",
+    "有效采样期间全程电池供电、省电开启、Flutter paused。Android 要求熄屏、锁定且未豁免电池优化，iOS 要求后台且受保护数据不可用。",
+    "音频位置为从资源起点计算的毫秒数，朗读位置为文本偏移。片段编号从 0 开始。电量为首个合格采样和结束时的系统百分比，不能据此推算续航或单项耗电。"
+  ],
+  "epubHandoff": "长测读取时配音仍在播放。另在锁屏省电条件下跳至音轨第 1842 秒（片段编号 15）播放，交接给系统朗读。等配音 paused 且朗读 playing 后重新加载偏好并回读，在朗读暂停后再次回读。两次均核对片段和位置。",
+  "devices": {
+    "Redmi K70 Pro": {
+      "longRunSha256": "357b9688f0e44135e9edac3a83bdcbdd9bb1e15b0ad2c0efd3b3300874708970",
+      "spanMs": 5608568,
+      "batteryPercent": [
+        100,
+        99
+      ],
+      "audio": {
+        "samples": 125,
+        "spanMs": 1862197,
+        "maxGapMs": 15040,
+        "first": 98259,
+        "last": 1960513,
+        "paused": 1961873,
+        "stored": 1961873,
+        "idleSamples": 81
+      },
+      "epub": {
+        "samples": 129,
+        "spanMs": 1870271,
+        "maxGapMs": 15036,
+        "first": 1760,
+        "last": 1861271,
+        "earlyReadWhilePlayingMs": 1861271,
+        "nextLaunchStoredMs": 1861490,
+        "nextLaunchCue": 15,
+        "idleSamples": 129
+      },
+      "tts": {
+        "samples": 129,
+        "spanMs": 1870594,
+        "maxGapMs": 15038,
+        "first": 0,
+        "last": 8866,
+        "paused": 8866,
+        "stored": 8866,
+        "idleSamples": 127,
+        "completedUtterances": 806
+      },
+      "epubHandoff": {
+        "sha256": "f20538c1941280d84195aadff3432be32d095c23cf93fae5fd2ff595537a0e2e",
+        "delayMs": 621,
+        "cue": 15,
+        "pausedMs": 1859997,
+        "storedMs": [
+          1859997,
+          1859997
+        ],
+        "readIntervalMs": 18228
+      }
+    },
+    "iPhone 12 mini": {
+      "longRunSha256": "75282d4437398709c77301633d9bff6730f1a16117f05b4b3d22a661b4ebe055",
+      "spanMs": 5604408,
+      "batteryPercent": [
+        100,
+        95
+      ],
+      "audio": {
+        "samples": 125,
+        "spanMs": 1860806,
+        "maxGapMs": 15008,
+        "first": 138252,
+        "last": 1998990,
+        "paused": 2000341,
+        "stored": 2000341
+      },
+      "epub": {
+        "samples": 129,
+        "spanMs": 1868865,
+        "maxGapMs": 15009,
+        "first": 1753,
+        "last": 1862753,
+        "earlyReadWhilePlayingMs": 1860752,
+        "nextLaunchStoredMs": 1862727,
+        "nextLaunchCue": 15
+      },
+      "tts": {
+        "samples": 129,
+        "spanMs": 1868921,
+        "maxGapMs": 15013,
+        "first": 0,
+        "last": 8767,
+        "paused": 8767,
+        "stored": 8767,
+        "completedUtterances": 797
+      },
+      "epubHandoff": {
+        "sha256": "a8557ade37c1e1aa7692a86d13a3804a1661a6b84b54d4c401480ef22fdd3601",
+        "delayMs": 582,
+        "cue": 15,
+        "pausedMs": 1859983,
+        "storedMs": [
+          1859983,
+          1859983
+        ],
+        "readIntervalMs": 18660
+      },
+      "excludedHandoff": {
+        "sha256": "91fe757c1f6677caa3b026f2e1d6c03089f8fdc5df816df8107bb0282e67d001",
+        "reason": "首次补测交接时受保护数据可用，无法确认连续锁屏。保留该次记录，重新锁屏后独立补测。"
+      }
+    }
+  }
+}
