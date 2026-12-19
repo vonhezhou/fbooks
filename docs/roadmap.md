@@ -1,26 +1,22 @@
 # Fbooks roadmap
 
-更新于 2026-12-19。Flutter 普通竖排和 EPUB 双引擎已接入。iOS、macOS、Android 可核对的整章支持原文接续，《草枕》已验证竖排接续，下一步补验混合版式与真机资源开销。设备验收按环境恢复，不阻塞功能评估。
-具体测试条件见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
+更新于 2026-12-19。下一步让 Flutter 和 WebView 阅读模式共用应用内播放器，支持 EPUB 正文中的独立音视频。
+具体验收条件见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
 
 | 优先级 | 方向 | 首个交付结果 |
 | --- | --- | --- |
-| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | [普通竖排](epub-rendering-profile.md#竖排正文)已扩展，iOS、macOS、Android 已接入原版阅读、引擎设置、整章原文接续和原版批注。继续验证混合版式与真机交互及开销 |
+| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | 两套引擎都能点按播放书内音视频，资源不可用时仍可继续阅读 |
 | P2 | [线上朗读](../tasks/reader-feature-backlog.md#p2-线上朗读) | 复用现有朗读分段和定位，验证能否通过 `../tts_flow` 使用 Edge TTS，断网后保留位置并可切回离线朗读 |
 | P3 | [当前书籍问答](../tasks/reader-feature-backlog.md#p3-当前书籍问答) | 验证回答能引用当前书籍并返回原文，评估可配置的 LLM API 和 iOS 端侧模型 |
 
 ### P1 交付范围
 
-- [双引擎](architecture.md#epub-双引擎规划)先覆盖 EPUB。普通横竖排优先 Flutter，复杂竖排和需要精确还原的版式优先 WebView。
-  引擎、文字排版和翻页方向独立设置。切换须保护原文定位、书签和批注。
-  两套引擎以可支持内容上的功能对等为目标。原版已接入目录、书签、全文搜索及 Apple 系统查词，可在能核对正文的整章内直接点高亮编辑。
-  书内跳转和嵌套脚注复用标准阅读的链接解析。原版支持朗读和 EPUB 同步音频跟随。
-  后续按[阅读器清单](../tasks/reader-feature-backlog.md#普通竖排与-epub-原版阅读)接入图片查看、独立音视频与主题。
-- [跨格式扩展](../tasks/reader-feature-backlog.md#跨格式扩展)已支持 TXT、MOBI 和 FB2 的普通文字章手动竖排，默认关闭。
-  后续评估 KF8／AZW3 与本地 HTML 的原版阅读。传统 MOBI、FB2 和 TXT 暂不接入 WebView。
-- 保留[固定版式补验](../tasks/reader-feature-backlog.md#固定版式补验)，逐词多图页继续显示可重排正文。
+1. [共用播放器](../tasks/reader-feature-backlog.md#双引擎共用播放器)先评估跨平台视频依赖，再接入书内音视频。保留 WebView 资源隔离。随后完善原版图片查看与主题。
+2. [双引擎与竖排补验](../tasks/reader-feature-backlog.md#普通竖排与-epub-原版阅读)覆盖混合版式选择、跨章定位、真机交互、可读首帧与内存开销。
+   [固定版式](../tasks/reader-feature-backlog.md#固定版式补验)补验相邻小词点选和缩放。
+3. EPUB 验收后再[评估 KF8／AZW3 与本地 HTML 原版阅读](../tasks/reader-feature-backlog.md#跨格式扩展)。传统 MOBI、FB2 和 TXT 暂不接入 WebView。
 
 ## 等待环境
 
@@ -38,6 +34,7 @@
 
 ## 历史记录
 
+- [2026-12-19 双引擎、竖排、固定版式及省电模式验收](../tasks/reader-feature-backlog-archive-20261219.md)
 - [2026-12-18 桌面平台、WebDAV 同步、EPUB 呈现与系统查词验收](../tasks/reader-feature-backlog-archive-20261218.md)
 - [2026-12-15 收听与远程阅读完成后的快照](roadmap-archive-20261215-4efadc5a.md) · [任务与验收索引](../tasks/reader-feature-backlog-archive-20261215-4efadc5a.md) · [CBZ 性能对照](validation/remote-cbz-performance-20261215.json)
 - [2026-12-15 roadmap 快照](roadmap-archive-20261215.md) · [任务与验收索引](../tasks/reader-feature-backlog-archive-20261215.md)
