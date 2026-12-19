@@ -161,9 +161,13 @@ class VerticalTextPreview extends EpubLayoutPreview {
 
     var cursor = 0;
     var space = false;
-    // 首期只排单码元字形，复杂字素和双向文本不拆开绘制。
+    // 按字素排版，原文定位仍以 UTF-16 码元计。仅接受有基字的变体选择符和假名浊点。
     final supported = RegExp(
-      r'^[\x21-\x7e\u3001-\u301f\u3041-\u3096\u30a1-\u30fe\u3400-\u9fff\uff01-\uff60—…]+$',
+      r'^(?:[\x21-\x7e\u3001-\u301f\uff01-\uff60\uac00-\ud7a3—…]'
+      r'|[\u3041-\u3096\u30a1-\u30fe][\u3099\u309a]?'
+      r'|[\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{2a6df}\u{2a700}-\u{2ee5f}'
+      r'\u{2f800}-\u{2fa1f}\u{30000}-\u{3347f}][\ufe00-\ufe0f\u{e0100}-\u{e01ef}]?)+$',
+      unicode: true,
     );
     bool add(String base, {String ruby = '', bool combined = false}) {
       final raw = base + ruby;
@@ -199,11 +203,10 @@ class VerticalTextPreview extends EpubLayoutPreview {
     bool visit(dom.Node node, int depth) {
       if (depth > 32) return false;
       if (node is dom.Text) {
-        final text = node.data;
-        for (int i = 0; i < text.length; i++) {
-          if (FlowTextIndex.normalize(text[i]).isEmpty) {
+        for (final glyph in node.data.characters) {
+          if (FlowTextIndex.normalize(glyph).isEmpty) {
             space = true;
-          } else if (!add(text[i])) {
+          } else if (!add(glyph)) {
             return false;
           }
         }
@@ -224,9 +227,9 @@ class VerticalTextPreview extends EpubLayoutPreview {
         final base = FlowTextIndex.normalize(parts.first.text!);
         final ruby = FlowTextIndex.normalize(rt.text);
         return base.isNotEmpty &&
-            base.length <= 6 &&
+            base.characters.length <= 6 &&
             ruby.isNotEmpty &&
-            ruby.length <= 12 &&
+            ruby.characters.length <= 12 &&
             add(base, ruby: ruby);
       }
       final block = const {
@@ -276,8 +279,10 @@ class VerticalTextPreview extends EpubLayoutPreview {
   static double _height(_VerticalRun run, double size) {
     if (run.combined) return size;
     if (run.latinWidth case final width?) return width;
-    final base = run.base.length * 2;
-    return (base > run.ruby.length ? base : run.ruby.length) * size / 2;
+    if (run.ruby.isEmpty) return size;
+    final base = run.base.characters.length * 2;
+    final ruby = run.ruby.characters.length;
+    return (base > ruby ? base : ruby) * size / 2;
   }
 
   // 混排段落只合并连续的 ASCII 字母和词内数字。注音和纵中横始终独立占格。
@@ -366,8 +371,8 @@ class VerticalTextPreview extends EpubLayoutPreview {
         final limit = end;
         while (end > start &&
             end < row.length &&
-            ('、。，．？！：；」』）】ーぁぃぅぇぉっゃゅょァィゥェォッャュョ'.contains(row[end].base) ||
-                '「『（【'.contains(row[end - 1].base))) {
+            ('、。，．？！：；」』）】》〉〕］｝ーぁぃぅぇぉっゃゅょァィゥェォッャュョ'.contains(row[end].base) ||
+                '「『（【《〈〔［｛'.contains(row[end - 1].base))) {
           end--;
         }
         if (end == start) end = limit;
@@ -652,19 +657,21 @@ class _VerticalViewportState extends State<_VerticalViewport> {
           for (final run in column.runs) {
             final height = VerticalTextPreview._height(run, size);
             void strip(String text, double left, double em, int offset) {
-              final top = y + (height - text.length * em) / 2;
-              for (int j = 0; j < text.length; j++) {
-                final at = offset + j;
-                final c = text[j];
+              final glyphs = text.characters;
+              var top = y + (height - glyphs.length * em) / 2;
+              for (final c in glyphs) {
+                final end = offset + c.length;
                 cells.add(
                   Positioned(
                     left: left,
-                    top: top + j * em,
+                    top: top,
                     width: em,
                     height: em,
-                    child: _cell(at, at + 1, _glyph(c, em)),
+                    child: _cell(offset, end, _glyph(c, em)),
                   ),
                 );
+                offset = end;
+                top += em;
               }
             }
 
@@ -875,6 +882,16 @@ class _VerticalViewportState extends State<_VerticalViewport> {
       '）': '︶',
       '【': '︻',
       '】': '︼',
+      '《': '︽',
+      '》': '︾',
+      '〈': '︿',
+      '〉': '﹀',
+      '〔': '︹',
+      '〕': '︺',
+      '［': '﹇',
+      '］': '﹈',
+      '｛': '︷',
+      '｝': '︸',
     };
     final offset = '、。，．'.contains(c)
         ? const Offset(.55, -.55)

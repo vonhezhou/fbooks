@@ -1,20 +1,28 @@
 # Fbooks roadmap
 
-更新于 2026-12-18。下一步优先评估线上朗读。设备验收按环境恢复，不阻塞功能评估。
+更新于 2026-12-19。优先完善 Flutter 普通竖排，再验证 EPUB 原版阅读。设备验收按环境恢复，不阻塞功能评估。
 具体测试条件见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
 
 | 优先级 | 方向 | 首个交付结果 |
 | --- | --- | --- |
-| P1 | [线上朗读](../tasks/reader-feature-backlog.md#p1-线上朗读) | 复用现有朗读分段和定位，验证能否通过 `../tts_flow` 使用 Edge TTS，断网后保留位置并可切回离线朗读 |
-| P2 | [当前书籍问答](../tasks/reader-feature-backlog.md#p2-当前书籍问答) | 验证回答能引用当前书籍并返回原文，评估可配置的 LLM API 和 iOS 端侧模型 |
-| P3 | [EPUB 完整呈现](../tasks/reader-feature-backlog.md#p3-epub-完整呈现) | [竖排正文](epub-rendering-profile.md#竖排正文)已支持跟随作者及手动切换横竖排。固定版式等待现有预览无法呈现的新静态样本 |
+| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | 先完善 Flutter [普通竖排](epub-rendering-profile.md#竖排正文)，用同组中日文样本对照离线 WebView，再支持手动切换、按书记忆和自动选择 |
+| P2 | [线上朗读](../tasks/reader-feature-backlog.md#p2-线上朗读) | 复用现有朗读分段和定位，验证能否通过 `../tts_flow` 使用 Edge TTS，断网后保留位置并可切回离线朗读 |
+| P3 | [当前书籍问答](../tasks/reader-feature-backlog.md#p3-当前书籍问答) | 验证回答能引用当前书籍并返回原文，评估可配置的 LLM API 和 iOS 端侧模型 |
+
+### P1 交付范围
+
+- [双引擎](architecture.md#epub-双引擎规划)先覆盖 EPUB。普通横竖排优先 Flutter，复杂竖排和需要精确还原的版式优先 WebView。
+  引擎、文字排版和翻页方向独立设置。切换须保护原文定位、书签和批注。
+- [跨格式扩展](../tasks/reader-feature-backlog.md#跨格式扩展)复用 Flutter 竖排支持 TXT、MOBI 和 FB2。
+  后续评估 KF8／AZW3 与本地 HTML 的原版阅读。传统 MOBI、FB2 和 TXT 暂不接入 WebView。
+- 保留[固定版式补验](../tasks/reader-feature-backlog.md#固定版式补验)，逐词多图页继续显示可重排正文。
 
 ## 等待环境
 
 [补验顺序](../tasks/reader-feature-backlog.md#等待环境)按播放中断或进度丢失的风险排列。
-条件具备时优先恢复手机电池供电长测和真实中断测试。桌面收书、硬件出声和第三方文件交接可分别补验。
+条件具备时优先恢复物理耳机与真实来电中断测试。桌面收书、硬件出声和第三方文件交接可分别补验。
 
 ## 范围与暂缓事项
 

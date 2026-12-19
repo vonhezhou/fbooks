@@ -160,7 +160,7 @@ void main() {
       'vertical reading saves source ranges and turns pages at $size',
       (tester) async {
         await _setWindowSize(tester, size);
-        const text = '山路やまみちを登る。';
+        const text = '𠮷野よしのを登る。';
         final chapter = FlowChapter(
           index: 0,
           sourceKey: 'epub:poem.xhtml#',
@@ -169,7 +169,7 @@ void main() {
           layoutFeatures: const {FlowLayoutFeature.verticalWriting},
           fixedLayoutHtml:
               '<style>body{writing-mode:vertical-rl}</style>'
-              '<p><ruby>山路<rt>やまみち</rt></ruby>を登る。</p>${'<p>春</p>' * 80}',
+              '<p><ruby>𠮷野<rt>よしの</rt></ruby>を登る。</p>${'<p>春</p>' * 80}',
         );
         final document = FlowDocument(
           publicationId: _publicationId,
@@ -196,13 +196,13 @@ void main() {
               .rightToLeft,
           isTrue,
         );
-        await tester.longPress(find.text('山'));
+        await tester.longPress(find.text('𠮷'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('る'));
         await tester.pumpAndSettle();
         await tester.tap(find.byTooltip('Highlight'));
         await tester.pumpAndSettle();
-        expect(notes.items.single.quote, '山路やまみちを登る');
+        expect(notes.items.single.quote, '𠮷野よしのを登る');
         final range =
             (notes.items.single.locator as TextOffsetLocator).textRange!;
         expect(

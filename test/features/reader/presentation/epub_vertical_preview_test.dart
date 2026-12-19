@@ -52,12 +52,70 @@ void main() {
           body: '<p><ruby>山<img src="old.png"/><rt>やま</rt></ruby></p>',
           text: '山やま',
         ),
+        chapter(body: '<p>\u3099山</p>', text: '\u3099山'),
+        chapter(
+          body: '<p>山\u{E0100}\u{E0100}</p>',
+          text: '山\u{E0100}\u{E0100}',
+        ),
+        chapter(body: '<p>山👩‍💻</p>', text: '山👩‍💻'),
         chapter(text: '川'),
       ]) {
         expect(VerticalTextPreview.parse(c), isNull, reason: c.fixedLayoutHtml);
       }
     },
   );
+  testWidgets('vertical CJK cells keep graphemes and UTF-16 ruby ranges', (
+    tester,
+  ) async {
+    const base = '𠮷';
+    const kana = 'か\u3099';
+    const variant = '葛\u{E0100}';
+    const text = '$base$kana$variant韓글山';
+    final c = chapter(
+      text: text,
+      body: '<p><ruby>$base<rt>$kana</rt></ruby>$variant韓글山</p>',
+    );
+    final hits = <reading.TextRange>[];
+    await tester.pumpWidget(
+      MaterialApp(home: VerticalTextPreview.parse(c)!.buildColumns(hits.add)),
+    );
+    for (final glyph in [base, kana, variant, '韓', '글', '山']) {
+      await tester.tap(find.text(glyph));
+    }
+    expect(hits.map((r) => r.start), [0, 2, 4, 7, 8, 9]);
+    expect(hits.map(FlowTextIndex(c).textFor).join(), text);
+    final y = tester.getCenter(find.text(base)).dy;
+    expect(tester.getCenter(find.text(variant)).dy - y, 22);
+    expect(tester.getCenter(find.text('韓')).dy - y, 44);
+  });
+
+  testWidgets(
+    'vertical book title brackets wrap with text and copy unchanged',
+    (tester) async {
+      const text = '甲乙丙丁戊《書中自有玉》';
+      final c = chapter(text: text, body: '<p>$text</p>');
+      final hits = <reading.TextRange>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              height: 156,
+              child: VerticalTextPreview.parse(c)!.buildColumns(hits.add),
+            ),
+          ),
+        ),
+      );
+      final x = tester.getCenter(find.text('書')).dx;
+      expect(tester.getCenter(find.text('︽')).dx, x);
+      expect(x, lessThan(tester.getCenter(find.text('戊')).dx));
+      expect(tester.getCenter(find.text('玉')).dx, lessThan(x));
+      await tester.tap(find.text('︽'));
+      await tester.tap(find.text('︾'));
+      expect(hits.map(FlowTextIndex(c).textFor).join(), '《》');
+      expect(hits.last.start, text.length - 1);
+    },
+  );
+
   testWidgets(
     'Latin word space has no locator and does not shift the next hit',
     (tester) async {
