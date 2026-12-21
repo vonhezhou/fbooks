@@ -222,6 +222,9 @@ EPUB 栈，项目保留 `html 0.15.6`、`xml 6.6.1` overrides，根入口的 XML
 完整样本保留在仓库外，不将字体/图片资源补回目录fixture。全书逐图视觉与其他设备
 未由该取样覆盖；目录fixture初次中心输入失败仍保留未定因，不用完整样本成功追认。
 
+[KF8 与本地 HTML 原版阅读评估](validation/kf8-html-original-evaluation-20261220.md)记录了完整资源样本的浮动图文和字体对照。
+旧目录夹具不能验证原书图片或字体。当前 KF8 仍使用标准阅读。
+
 ## FB2 接入
 
 FB2 使用现有 XML 6 与 ZIP 依赖解析，支持 `.fb2`、`.fbz` 和 `.fb2.zip`。
@@ -255,6 +258,10 @@ MOBI 与 FB2 共用 `HtmlFlowBook` 和后台会话，复用语义块、链接、
 Markdown 使用 `markdown 7.3.0` 的 GFM 转换，支持任务状态、标题目录和脚注引用。
 HTML 元数据使用 title 与 author，缺少标题 ID 时生成可持久化的 Unicode 锚点。
 两种格式均经 `MarkupDocument`、`HtmlFlowBook` 和后台会话进入同一语义块阅读器。
+
+HTML 原始列表项可能已有文字圆点，标准正文还可生成列表标记。
+[KF8 与 HTML 定位实验](validation/kf8-html-original-evaluation-20261220.md#列表定位补验)保留首标题和手写圆点，
+只跳过语义块明确生成的正文标记与分隔符。整章其余非空白字符必须按顺序完全相同。该映射仅供评估，未接入阅读会话。
 
 `LocalDocumentAssetWriter` 将入口、沿本地链接可达的文档、图片、CSS 导入与 URL
 资源复制为单一 `.fbooksdoc` ZIP。每个文件先快照，再从快照发现引用和打包，

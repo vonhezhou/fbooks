@@ -1,8 +1,16 @@
 # Fbooks
 
 Fbooks is a local-first reader for comics and ebooks. It is designed around
-local libraries and OPDS catalogs, system offline read-aloud playback, and
+local libraries and OPDS catalogs, offline and opt-in online read-aloud playback, and
 contextual AI questions reserved as a later extension.
+
+Read aloud uses system voices by default. To try Edge TTS, open the read-aloud
+panel, enable **Edge online speech (experimental)** and confirm for this session.
+The app fetches the voice list, then sends the current passage to Microsoft as
+you play through the queue. Switching engines pauses playback. Resume to replay
+the current passage. Restarting the app restores offline mode.
+The [Edge package](https://github.com/vonhezhou/dart_edge_tts/blob/cd02058c512e1beca5ec69eb83889304e97ea182/README.md)
+specifies non-commercial use only.
 
 ## Status
 
@@ -20,6 +28,10 @@ This repository is a clean implementation with a working first reading slice:
   retaining failed batches for retry and recognizing repeated shared files.
 - receive CBZ, EPUB, PDF, TXT, MOBI, FB2 and MP3/M4A/M4B files through a manually enabled
   Wi-Fi browser upload page, with a session code and a durable import queue.
+- open chapter images, zoom and reset the view in the original EPUB reader.
+  Reflowable full chapters offer four reading backgrounds and the book's own colors.
+- play local EPUB chapter audio and video on Android, iOS and macOS from
+  the standard reader’s Chapter media menu or links in the original layout.
 - play EPUB Media Overlays with packaged audio, canonical passage highlighting,
   optional text following, per-book clocks and paused restart recovery.
 - import MP3/M4A/M4B as standalone audiobooks, with a dedicated player,

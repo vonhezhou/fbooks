@@ -117,6 +117,9 @@ iPhone 12 准备／预检为 13248／2300 ms（缓存中位数），Android 16 �
 20395／3676 ms，原件和精确位置恢复通过。模式／样本不同不直接比较；尚无
 发布性能上限，不将观测数据称为达标、净正文内存或稳定冷转换基准。
 
+当前[文档编码 v3](flow-conversion-artifacts.md)保留 EPUB 段内混排标志，可直接读取自包含 v1 和 v2。
+旧分章缓存从原件重建，用户定位记录不变。
+
 [文档编码 v2](epub-codec-v2-scale-validation.md)共享不可变样式、只省略固定默认值，
 并统一写读逻辑值计数；仍支持解码旧 v1，旧文档缓存按版本从原件重建，用户
 定位记录不改写。约 147.6 万字符的本地中文书从 v1 预算失败转为正式语义路径
@@ -421,7 +424,7 @@ presentation -> application -> domain <- data / infrastructure
 ## 后台系统朗读
 
 - 文字阅读工具栏从当前位置建立朗读队列，共用 TXT、EPUB、MOBI、FB2、Markdown
-  与受限 HTML 的 `FlowReadingSession`。漫画和 PDF 暂无该入口。系统语音和持久化
+  与受限 HTML 的 `FlowReadingSession`。漫画和 PDF 暂无该入口。系统语音、Edge 语音和持久化
   经 `SpeechEngine`、`SpeechPlaybackRepository` 装配，媒体控制经 `SpeechMedia` 装配。
 - `speechPassages` 保留原文空白，在句末、换行和约 280 个 UTF-16 单元处分段，
   长度边界避开代理对。每段使用 `FlowTextIndex` 的章节身份、修订和规范范围。
@@ -430,6 +433,12 @@ presentation -> application -> domain <- data / infrastructure
   写入串行执行，当前段保存成功后才朗读。重启恢复为暂停，书籍缺失、正文修订、
   离线语音消失和持久化失败均保留队列，用户可修复后重试或从阅读页重新开始。
   该键属于设备播放状态，当前 ZIP 备份范围沿用既有白名单。
+- 系统离线朗读为默认值。用户在朗读面板确认后才读取 Edge 语音列表，播放时按队列顺序逐段发送当前正文。
+  授权与线上语音选择仅保留在当前控制器内。切换引擎时暂停，切回离线或关闭会话后，迟到的语音列表不得覆盖当前状态。
+- [Edge 适配器](../lib/data/speech/edge_speech_engine.dart)用 `dart_edge_tts` 收集单段音频，拒绝错误请求编号、
+  缺失结束事件和超过 4 MiB 的结果。用 `tts_flow_dart` 检查 MP3 帧头后，通过独立的 `JustAudioEngine`
+  播放临时文件。只有播放完成回执才能推进原文位置。停止等待订阅和播放器释放，正常结束、取消与异常均清理临时目录。
+  网络或播放失败保留当前段，用户可重试或切回系统语音。线上错误提示不展示服务端异常原文。
 - 播放会话独立于阅读页，按需加载搜索正文或当前章，结束后关闭会话。传输命令
   使用代次取消，迟到的章节和语音结果不推进新队列。系统停止等待原生取消信号，
   三秒内未确认时显示失败并保留当前段，避免旧回调接管下一次朗读。
@@ -732,6 +741,9 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 由可替换的 `LocalDocumentFolderPicker` 提供。`LocalPublicationAssetWriter` 在 data 层
 生成自包含文档包，复用托管文件和备份。application 只编排资产写入与持久化，
 包内文档、CSS、字体和图片的解析归属独立适配器。格式契约见[流式核心](flow-reading-core.md)。
+
+[KF8 与本地 HTML 原版对照](validation/kf8-html-original-evaluation-20261220.md)仅在隔离工程进行。两者的标准正文可包含首标题和生成的列表标记，
+不能直接沿用 EPUB 的 DOM 偏移。产品继续按各自的来源键进入标准阅读，原版会话仍限 EPUB。
 
 iOS 目录与入口使用 `fbooks/document_folder` 的原位系统选择器，保留两次选择的原始
 URL；不使用会将入口复制到临时目录的文件导入模式。原生持有 security-scoped
@@ -1810,6 +1822,7 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
 [章节渲染器](../lib/features/reader/presentation/flow_reader_page.dart)才切换到竖排视口。
 分列、分页与滚动偏移只用于显示。多章阅读通过 `FlowBookSelectionBand` 将临时范围还原为来源章节，
 切换排版时重新投影最近的原文位置。批注沿用原有来源证明和引文校验。
+竖排引号替换仅影响绘制。混排选区按规范索引定位，复制和批注从原文取回区间内的空格，见[实书节选验收](validation/epub-vertical-books-20261220.md)。
 
 横排降级时，阅读器在声明版式的章节开头显示单个 `FlowLayoutNotice`。分页测量将显示标题和提示计为
 两个非正文段落，提供“预览布局”或“预览竖排”时再计入按钮文字。提示与按钮均禁用选择，
@@ -1875,6 +1888,9 @@ SVG 预览沿用 `ReaderImage`，不加载额外资源，图内文字不参与�
 Flutter 是默认引擎。iOS、macOS 和 Android 可从工具栏打开[原版阅读](../lib/features/reader/presentation/epub_original_page.dart)。
 全局及单书偏好分别保存引擎、排版和翻页方向。自动模式优先用 Flutter 显示普通章节，
 固定页、无法完整分列的竖排和段内图文混排可进入原版。Windows 和 Linux 保留 Flutter。
+转换器在拆块前识别同一段内的图片和正文，独立图片与另起的图注不会合并判断。
+关闭原版后，标准阅读停留在返回的目标章，即使在原版内换过章也不会立即重开。
+从标准阅读切到另一章时重新判断，回访同样适用。见[混合版式验收](validation/epub-mixed-layout-20261219.md)。
 
 [原版会话](../lib/data/reader/local_epub_original.dart)核对原件摘要，用章节来源键唯一匹配 OPF 和 spine，
 在独立 isolate 按需读取本章 XHTML 及声明的样式、图片和字体。Apple 使用非持久 WKWebView 和自定义协议，
@@ -1885,11 +1901,17 @@ Apple 在隔离环境执行。Android 仅在可测量的可重排整章加载到
 固定页、窗口章节和定位资源缺失时 Android 继续关闭 JavaScript。
 关闭后停止处理请求，等待读取 isolate 退出并释放快照。
 
+原版完成视口映射时，屏幕可能仍未显示正文。对比双引擎首帧时，以截图确认目标引擎正文可读的时间为上界，
+分别记录宿主和 WebKit 各进程的 RSS。采样口径和章节资源读取失败后的接续结果见[性能与恢复验收](validation/epub-original-performance-recovery-20261220.md)。
+
 iOS、macOS 和 Android 的[原文接续](../lib/application/reader/epub_original_position.dart)复用 `FlowTextIndex` 和 `TextOffsetLocator`。
 可重排整章的 DOM 和 Flutter 规范文本须完整相等，最多 262,144 个 UTF-16 码元和 4,096 个 DOM 文本节点。
 定位计数沿用 EPUB 转换规则，首个 h1/h2/h3 不含 MathML 时作为独立章标题排除，仍在原版显示。
 打开时按已校验的原文范围恢复。关闭时将首个可见字符映射回原文，滚动坐标只用于判断视口是否移动。
-同章未滚动、窗口尺寸变化、内容改变、固定页或无法核对时保留原进度。换章后可明确选择从章首进入标准阅读。
+打开原版后没有跳转或滚动时保留原进度。通过书签或批注跨章跳回入口章时，新视口已在目标位置，
+即使没有再滚动也按首个可见字符接续。章末受滚动范围限制，首个可见字符可能早于目标引文。
+窗口尺寸变化、内容改变、固定页或无法核对时仍保留原进度。换章后可明确选择从章首进入标准阅读。
+见[跨引擎定位验收](validation/epub-cross-engine-position-20261220.md)。
 
 原版与标准阅读共用批注仓储、来源证明、迁移流程和[批注面板](../lib/features/reader/presentation/reader_annotations_panel.dart)。
 可核对的整章支持选中文字后点高亮或添加笔记。选区必须落在本章已核对的文本节点，不能包含被移除的章标题、
@@ -1909,8 +1931,32 @@ iOS 定位只滚动一次，等待 WebKit 合成后复核可见原文，避免�
 播放时的临时高亮沿用批注的范围校验，暂停后移除，不写入批注库，也不作为编辑目标。
 同步音频使用应用内的 SMIL 播放流程，WebView 仍不加载独立音视频资源。
 
+独立音视频由 Flutter 的“本章音视频”菜单和原版正文的播放链接打开同一个应用内播放器。
+原版只传回章节内的链接编号，WebView 保持禁用书籍脚本、外网和直接媒体加载。
+`LocalEpubOriginal` 核对原件与阅读快照、定位当前章，按索引读取本章引用且在 OPF 声明的本地资源。
+仅接受 `audio/mpeg`、`audio/mp4` 和 `video/mp4`，具体解码能力取决于平台。
+
+Android、iOS 和 macOS 通过 `video_player` 播放。每次播放使用独立临时目录，
+关闭时先释放控制器再删除目录。播放时间不写入阅读进度。Linux 和 Windows 提示播放不可用，
+资源缺失或解码失败时仍可继续阅读。
+
+原版按正文顺序给 `img` 和 SVG `image` 引用的本地图片编号，每章最多 4,096 项。
+只接收 OPF 已声明且包内存在的受支持图片，清除原书伪造的编号。预览按编号向当前章请求，
+独立 SVG 先经过 `LocalSvgImage` 清洗。[图片查看器](../lib/features/reader/presentation/epub_original_images.dart)
+支持缩放、复位和前后切换。带链接的图片优先跳转，可从“本章图片”单独查看。
+
+可测量的可重排整章支持点图和“阅读背景”。macOS 在 WebKit 隔离环境监听主文档短按，
+仅向应用回传视口比例坐标。图片与高亮共用命中检查，链接、已有选区和拖动不打开预览。
+固定页和窗口章节保留原书配色，仍可从菜单查看图片。
+
+原版默认沿用原书配色。浅色、灰色、护眼棕和深色仅在本次原版阅读中跨章沿用，
+不改写标准阅读偏好。切换时只在文档头更新颜色样式，保留正文节点、滚动位置和高亮范围。
+详见[图片与主题验收记录](validation/epub-original-images-theme-20261219.md)。
+
 原版工具菜单共用目录、书签和全文搜索。章内跳转须通过正文校验。添加书签显式读取当前视口首个可见字符，
 不要求发生滚动，不可定位时不使用标准阅读的旧位置。iOS 与 macOS 可对已核对选区调用系统查词。
+macOS 在应用内展示系统词典返回的释义。iOS 在系统确认有释义后打开词典面板，未命中时提示检查词典。
+工具、选区、朗读和同步音频跟随的实测范围见[原版交互验收](validation/epub-original-interactions-20261220.md)。
 
 [原版书内链接](../lib/data/reader/epub_web_chapter.dart)按当前会话来源键匹配目标，优先匹配完整路径和锚点，
 再尝试唯一章节路径。外部链接、带查询参数的链接和有歧义的目标不启用。每章最多登记 4,096 个链接。
