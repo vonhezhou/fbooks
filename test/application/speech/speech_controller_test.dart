@@ -176,6 +176,63 @@ void main() {
     await speechTick();
   });
 
+  test('线上断流保留当前句和系统语音，切换及重启均不自动发送', () async {
+    final edge = SpeechTestEngine();
+    final c = SpeechController(
+      engine: engine,
+      onlineEngine: edge,
+      repository: store,
+      publications: publications,
+      sessions: sessions,
+    );
+    await c.configure(voiceId: 'voice');
+    await c.setOnline(true);
+    await speechTick();
+    expect(edge.utterances, isEmpty);
+    await c.add(
+      book('one', locator: speechPassages(chapters.first)[1].locator),
+      play: true,
+    );
+    await speechTick();
+    expect(edge.utterances, ['Second sentence!']);
+    edge.pending.single.completeError(StateError('Disconnected'));
+    await speechTick();
+    expect(c.state.status, SpeechPlaybackStatus.failed);
+    expect(store.value.queue.single.locator.textRange!.start, 14);
+    await c.configure(voiceId: 'edge-only');
+    expect(store.value.voiceId, 'voice');
+    await c.setOnline(false);
+    expect(engine.utterances, isEmpty);
+    await c.play();
+    await speechTick();
+    expect(engine.utterances, ['Second sentence!']);
+    await c.setOnline(true);
+    await c.close();
+    await controller.initialize();
+    expect(controller.online, isFalse);
+    expect(controller.state.status, SpeechPlaybackStatus.paused);
+    expect(controller.selectedVoice, 'voice');
+    expect(edge.utterances, hasLength(1));
+  });
+
+  test('语音列表仍在加载时允许切回离线并忽略迟到结果', () async {
+    final edge = SpeechTestEngine()..initializeGate = Completer<void>();
+    final c = SpeechController(
+      engine: engine,
+      onlineEngine: edge,
+      repository: store,
+      publications: publications,
+      sessions: sessions,
+    );
+    await c.setOnline(true);
+    await c.setOnline(false);
+    edge.initializeGate!.complete();
+    await speechTick();
+    expect(c.online, isFalse);
+    expect(c.state.voices, isEmpty);
+    await c.close();
+  });
+
   test(
     'media interruption pauses durably and waits for explicit resume',
     () async {

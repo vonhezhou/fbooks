@@ -2370,6 +2370,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'This file cannot seek or resume after reopening. Playback starts from the beginning; your saved progress will not move backwards.';
 
   @override
+  String get speechEdge => 'Edge online speech (experimental)';
+
+  @override
+  String get speechEdgeConfirm => 'Enable Edge online speech?';
+
+  @override
+  String get speechEdgePrivacy =>
+      'For non-commercial use only. This fetches voices online and sends the text being read from your queue to Microsoft one sentence at a time. Turn it off or restart the app to return to offline speech.';
+
+  @override
+  String get speechEdgeEnable => 'Enable for this session';
+
+  @override
+  String get speechEdgeOff => 'Switch to offline speech';
+
+  @override
+  String get speechEdgeError =>
+      'Online speech failed. Check the network and book files, or switch to offline speech and resume.';
+
+  @override
   String get speechTitle => 'Read aloud';
 
   @override

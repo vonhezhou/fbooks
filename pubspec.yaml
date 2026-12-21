@@ -81,6 +81,15 @@ dependencies:
   flutter_svg: ^2.4.0
   flutter_math_fork: ^0.7.4
   flutter_tts: ^4.2.5
+  dart_edge_tts:
+    git:
+      url: https://github.com/vonhezhou/dart_edge_tts.git
+      ref: cd02058c512e1beca5ec69eb83889304e97ea182
+  tts_flow_dart:
+    git:
+      url: https://github.com/vonhezhou/tts_flow.git
+      ref: 4f9391e9a0d09fa4741af60b59096247b2024f6f
+      path: packages/tts_flow_dart
   audio_service: ^0.18.19
   audio_session: ^0.2.4
   video_player: ^2.11.1

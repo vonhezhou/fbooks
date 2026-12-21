@@ -26,6 +26,7 @@ void main() {
       final engine = support.SpeechTestEngine();
       final controller = SpeechController(
         engine: engine,
+        onlineEngine: support.SpeechTestEngine(),
         repository: support.SpeechTestStore(),
         publications: support.SpeechTestPublications(),
         sessions: support.SpeechTestSessions(),
@@ -44,6 +45,21 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      final edge = find.byKey(const Key('speech-edge'));
+      await tester.tap(edge);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('取消'));
+      await tester.pumpAndSettle();
+      expect(controller.online, isFalse);
+      await tester.tap(edge);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('本次启用'));
+      await tester.pumpAndSettle();
+      expect(controller.online, isTrue);
+      expect(find.text('切回系统离线朗读'), findsOneWidget);
+      await tester.tap(edge);
+      await tester.pumpAndSettle();
+      expect(controller.online, isFalse);
       await tester.tap(find.text('从当前位置朗读'));
       await tester.pumpAndSettle();
       expect(controller.state.status, SpeechPlaybackStatus.playing);
@@ -54,7 +70,7 @@ void main() {
       await tester.tap(find.byTooltip('继续朗读'));
       await tester.pumpAndSettle();
       expect(controller.state.status, SpeechPlaybackStatus.playing);
-      await tester.tap(find.byType(Switch));
+      await tester.tap(find.text('跟随朗读段落'));
       await tester.pumpAndSettle();
       expect(controller.follow, isFalse);
       expect(tester.takeException(), isNull);

@@ -257,6 +257,15 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.0.5"
+  dart_edge_tts:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: cd02058c512e1beca5ec69eb83889304e97ea182
+      resolved-ref: cd02058c512e1beca5ec69eb83889304e97ea182
+      url: "https://github.com/vonhezhou/dart_edge_tts.git"
+    source: git
+    version: "1.0.0"
   dart_smb2:
     dependency: "direct main"
     description:
@@ -564,6 +573,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  freezed_annotation:
+    dependency: transitive
+    description:
+      name: freezed_annotation
+      sha256: "7294967ff0a6d98638e7acb774aac3af2550777accd8149c90af5b014e6d44d8"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "3.1.0"
   glob:
     dependency: transitive
     description:
@@ -1457,6 +1474,15 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.1.6"
+  tts_flow_dart:
+    dependency: "direct main"
+    description:
+      path: "packages/tts_flow_dart"
+      ref: "4f9391e9a0d09fa4741af60b59096247b2024f6f"
+      resolved-ref: "4f9391e9a0d09fa4741af60b59096247b2024f6f"
+      url: "https://github.com/vonhezhou/tts_flow.git"
+    source: git
+    version: "0.2.0"
   tuple:
     dependency: transitive
     description:

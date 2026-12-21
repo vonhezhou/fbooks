@@ -24,6 +24,7 @@ abstract interface class SpeechMedia {
 class SpeechController {
   SpeechController({
     required this.engine,
+    this.onlineEngine,
     required this.repository,
     required this.publications,
     required this.sessions,
@@ -31,6 +32,13 @@ class SpeechController {
     this.closeMediaOnDispose = true,
   });
   final SpeechEngine engine;
+  final SpeechEngine? onlineEngine;
+  bool _online = false;
+  bool get online => _online;
+  String? _onlineVoice;
+  String? get selectedVoice =>
+      online ? _onlineVoice : _state.checkpoint.voiceId;
+  SpeechEngine get _activeEngine => online ? onlineEngine! : engine;
   final SpeechPlaybackRepository repository;
   final PublicationRepository publications;
   final FlowReadingSessionFactory sessions;
@@ -101,7 +109,7 @@ class SpeechController {
       if (_closed) return;
       try {
         await initialize();
-        await engine.stop();
+        await _activeEngine.stop();
         if (!_valid(token)) return;
         await action(token);
       } catch (error) {
@@ -184,17 +192,52 @@ class SpeechController {
     if (_valid(token)) _launch(token);
   });
 
+  // 线上授权只在本次运行中有效，检查点始终保存系统语音。
+  Future<void> setOnline(bool enabled) => _command((token) async {
+    if (enabled && onlineEngine == null) {
+      throw StateError('Online speech unavailable');
+    }
+    await media?.setActive(false);
+    if (!_valid(token)) return;
+    _online = enabled;
+    _state = SpeechPlayback(checkpoint: _state.checkpoint);
+    _emit(
+      _state.current == null
+          ? SpeechPlaybackStatus.idle
+          : SpeechPlaybackStatus.paused,
+    );
+    await _save();
+    if (enabled && _valid(token)) unawaited(_loadOnlineVoices(token));
+  });
+
+  Future<void> _loadOnlineVoices(int token) async {
+    try {
+      final voices = await onlineEngine!.initialize();
+      if (!_valid(token)) return;
+      if (voices.isEmpty) throw StateError('No online voices');
+      _state = SpeechPlayback(
+        checkpoint: _state.checkpoint,
+        status: _state.status,
+        voices: List.unmodifiable(voices),
+      );
+      _emit(_state.status);
+    } catch (error) {
+      if (_valid(token)) _emit(SpeechPlaybackStatus.failed, error: error);
+    }
+  }
+
   Future<void> configure({String? voiceId, double? rate}) =>
       _command((_) async {
         if (rate != null && (!rate.isFinite || rate < .1 || rate > 1)) {
           throw ArgumentError('Invalid speech rate');
         }
+        if (online && voiceId != null) _onlineVoice = voiceId;
         final old = _state.checkpoint;
         _checkpoint(
           SpeechCheckpoint(
             queue: old.queue,
             index: old.index,
-            voiceId: voiceId ?? old.voiceId,
+            voiceId: online ? old.voiceId : voiceId ?? old.voiceId,
             rate: rate ?? old.rate,
           ),
         );
@@ -308,9 +351,9 @@ class SpeechController {
   }
 
   Future<void> _run(int token) async {
-    final voices = await engine.initialize();
+    final voices = await _activeEngine.initialize();
     if (!_valid(token)) return;
-    if (voices.isEmpty) throw StateError('No installed offline speech voices');
+    if (voices.isEmpty) throw StateError('No speech voices available');
     _state = SpeechPlayback(
       checkpoint: _state.checkpoint,
       status: _state.status,
@@ -358,14 +401,14 @@ class SpeechController {
             await _save();
             if (!_valid(token)) return;
             _emit(SpeechPlaybackStatus.playing, passage: passage.text);
-            final selected = _state.checkpoint.voiceId;
+            final selected = selectedVoice;
             final voice = selected == null
                 ? voices.first
                 : voices.where((v) => v.id == selected).firstOrNull;
             if (voice == null) {
-              throw StateError('Selected offline voice is no longer installed');
+              throw StateError('Selected voice unavailable');
             }
-            final finished = await engine.speak(
+            final finished = await _activeEngine.speak(
               passage.text,
               voice,
               _state.checkpoint.rate,
@@ -418,7 +461,7 @@ class SpeechController {
   /// 共享媒体会话切换时直接失效旧任务，避免等待相互嵌套的播放命令。
   Future<void> interrupt() async {
     ++_epoch;
-    await engine.stop();
+    await _activeEngine.stop();
     if (_closed) return;
     if (_state.current != null) _emit(SpeechPlaybackStatus.paused);
     await media?.setActive(false);
@@ -429,7 +472,7 @@ class SpeechController {
     _closed = true;
     ++_epoch;
     await _commands;
-    await engine.stop();
+    await _activeEngine.stop();
     await _writes.catchError((Object _) {});
     if (closeMediaOnDispose) {
       await media?.close();

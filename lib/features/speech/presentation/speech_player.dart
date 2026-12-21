@@ -287,6 +287,44 @@ class SpeechPlayer extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
+                  if (controller.onlineEngine != null)
+                    SwitchListTile(
+                      key: const Key('speech-edge'),
+                      contentPadding: EdgeInsets.zero,
+                      value: controller.online,
+                      title: Text(l10n.speechEdge),
+                      subtitle: Text(
+                        controller.online
+                            ? l10n.speechEdgeOff
+                            : l10n.speechVoice,
+                      ),
+                      onChanged: (enabled) async {
+                        if (!enabled) {
+                          await controller.setOnline(false);
+                          return;
+                        }
+                        final accepted = await showDialog<bool>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: Text(l10n.speechEdgeConfirm),
+                            content: Text(l10n.speechEdgePrivacy),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: Text(l10n.cancel),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(context, true),
+                                child: Text(l10n.speechEdgeEnable),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (accepted == true && context.mounted) {
+                          await controller.setOnline(true);
+                        }
+                      },
+                    ),
                   if (start case final item?) ...[
                     FilledButton.icon(
                       onPressed: () => controller.add(item, play: true),
@@ -304,7 +342,9 @@ class SpeechPlayer extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: Text(
-                        '${l10n.speechErrorHint}\n${state.error}',
+                        controller.online
+                            ? l10n.speechEdgeError
+                            : '${l10n.speechErrorHint}\n${state.error}',
                         key: const Key('speech-error'),
                       ),
                     ),
@@ -374,16 +414,24 @@ class SpeechPlayer extends ConsumerWidget {
                   ),
                   if (state.voices.isNotEmpty)
                     DropdownButtonFormField<String>(
-                      key: ValueKey(state.checkpoint.voiceId),
+                      key: ValueKey(controller.selectedVoice),
                       isExpanded: true,
                       initialValue:
                           state.voices.any(
-                            (v) => v.id == state.checkpoint.voiceId,
+                            (v) => v.id == controller.selectedVoice,
                           )
-                          ? state.checkpoint.voiceId
+                          ? controller.selectedVoice
                           : null,
-                      decoration: InputDecoration(labelText: l10n.speechVoice),
-                      hint: Text(l10n.speechSystemVoice),
+                      decoration: InputDecoration(
+                        labelText: controller.online
+                            ? l10n.speechEdge
+                            : l10n.speechVoice,
+                      ),
+                      hint: Text(
+                        controller.online
+                            ? state.voices.first.name
+                            : l10n.speechSystemVoice,
+                      ),
                       items: [
                         for (final voice in state.voices)
                           DropdownMenuItem(

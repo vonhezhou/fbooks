@@ -2246,6 +2246,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get audioStartOnlyHint => '此文件无法跳转或在重新打开后续播，将从头播放；已有进度不会倒退。';
 
   @override
+  String get speechEdge => 'Edge 线上朗读（实验性）';
+
+  @override
+  String get speechEdgeConfirm => '启用 Edge 线上朗读？';
+
+  @override
+  String get speechEdgePrivacy =>
+      '仅限非商业使用。启用后将联网获取语音，播放时会把队列中正在朗读的正文逐句发送至 Microsoft。关闭或重启应用后恢复系统离线朗读。';
+
+  @override
+  String get speechEdgeEnable => '本次启用';
+
+  @override
+  String get speechEdgeOff => '切回系统离线朗读';
+
+  @override
+  String get speechEdgeError => '线上朗读失败。请检查网络和书籍文件，或切回离线朗读后继续。';
+
+  @override
   String get speechTitle => '朗读';
 
   @override

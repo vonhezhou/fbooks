@@ -4274,6 +4274,42 @@ abstract class AppLocalizations {
   /// **'This file cannot seek or resume after reopening. Playback starts from the beginning; your saved progress will not move backwards.'**
   String get audioStartOnlyHint;
 
+  /// No description provided for @speechEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge online speech (experimental)'**
+  String get speechEdge;
+
+  /// No description provided for @speechEdgeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Edge online speech?'**
+  String get speechEdgeConfirm;
+
+  /// No description provided for @speechEdgePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'For non-commercial use only. This fetches voices online and sends the text being read from your queue to Microsoft one sentence at a time. Turn it off or restart the app to return to offline speech.'**
+  String get speechEdgePrivacy;
+
+  /// No description provided for @speechEdgeEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable for this session'**
+  String get speechEdgeEnable;
+
+  /// No description provided for @speechEdgeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to offline speech'**
+  String get speechEdgeOff;
+
+  /// No description provided for @speechEdgeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Online speech failed. Check the network and book files, or switch to offline speech and resume.'**
+  String get speechEdgeError;
+
   /// No description provided for @speechTitle.
   ///
   /// In en, this message translates to:
