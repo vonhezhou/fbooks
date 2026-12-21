@@ -163,7 +163,7 @@ class VerticalTextPreview extends EpubLayoutPreview {
     var space = false;
     // 按字素排版，原文定位仍以 UTF-16 码元计。仅接受有基字的变体选择符和假名浊点。
     final supported = RegExp(
-      r'^(?:[\x21-\x7e\u3001-\u301f\uff01-\uff60\uac00-\ud7a3—…]'
+      r'^(?:[\x21-\x7e\u3001-\u301f\uff01-\uff60\uac00-\ud7a3—―…×“”]'
       r'|[\u3041-\u3096\u30a1-\u30fe][\u3099\u309a]?'
       r'|[\u3400-\u9fff\uf900-\ufaff\u{20000}-\u{2a6df}\u{2a700}-\u{2ee5f}'
       r'\u{2f800}-\u{2fa1f}\u{30000}-\u{3347f}][\ufe00-\ufe0f\u{e0100}-\u{e01ef}]?)+$',
@@ -371,8 +371,8 @@ class VerticalTextPreview extends EpubLayoutPreview {
         final limit = end;
         while (end > start &&
             end < row.length &&
-            ('、。，．？！：；」』）】》〉〕］｝ーぁぃぅぇぉっゃゅょァィゥェォッャュョ'.contains(row[end].base) ||
-                '「『（【《〈〔［｛'.contains(row[end - 1].base))) {
+            ('、。，．？！：；”」』）】》〉〕］｝ーぁぃぅぇぉっゃゅょァィゥェォッャュョ'.contains(row[end].base) ||
+                '“「『（【《〈〔［｛'.contains(row[end - 1].base))) {
           end--;
         }
         if (end == start) end = limit;
@@ -874,6 +874,8 @@ class _VerticalViewportState extends State<_VerticalViewport> {
 
   Widget _glyph(String c, double em) {
     const forms = {
+      '“': '﹃',
+      '”': '﹄',
       '「': '﹁',
       '」': '﹂',
       '『': '﹃',
@@ -902,7 +904,7 @@ class _VerticalViewportState extends State<_VerticalViewport> {
       child: FractionalTranslation(
         translation: offset,
         child: RotatedBox(
-          quarterTurns: 'ー…—'.contains(c) || c.codeUnitAt(0) < 128 ? 1 : 0,
+          quarterTurns: 'ー…—―'.contains(c) || c.codeUnitAt(0) < 128 ? 1 : 0,
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(

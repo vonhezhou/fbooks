@@ -88,9 +88,9 @@ Future<Uint8List> _readVerifiedResource(
   return content;
 }
 
-// 内部产物使用固定类型与字段白名单；v2 共享不可变样式，仍可读取 v1。
+// 内部产物使用固定类型与字段白名单；v3 记录段内混排，整本文档仍可读取 v1/v2。
 class FlowDocumentCodec {
-  static const version = 2;
+  static const version = 3;
   static const maxFileBytes = 256 * 1024 * 1024;
   static const maxResourceBytes = 128 * 1024 * 1024;
   static const maxResources = 4096;
@@ -294,14 +294,16 @@ class FlowDocumentCodec {
       validateJsonNesting(source);
       final root = jsonDecode(source) as Map<String, dynamic>;
       final encodedVersion = root['version'];
-      if (encodedVersion != 1 && encodedVersion != version) {
+      if (encodedVersion != 1 &&
+          encodedVersion != 2 &&
+          encodedVersion != version) {
         throw const FormatException('Unsupported internal document version');
       }
       _keys(root, {
         'version',
         'resources',
         'document',
-        if (encodedVersion == 2) 'styles',
+        if (encodedVersion != 1) 'styles',
       });
       final rawResources = root['resources'] as Map<String, dynamic>;
       if (rawResources.length > maxResources) {
@@ -326,7 +328,8 @@ class FlowDocumentCodec {
         root['document'],
         root['styles'],
         resources,
-        allowStyles: encodedVersion == 2,
+        allowStyles: encodedVersion != 1,
+        hasImageLayout: encodedVersion == version,
       );
     } on FormatException {
       rethrow;
@@ -344,6 +347,7 @@ class FlowDocumentCodec {
     Object? rawStyles,
     Map<String, Uint8List> resources, {
     required bool allowStyles,
+    bool hasImageLayout = true,
     Object? rawShapes,
     bool allowDerivedChapterText = false,
     bool allowShapeStyles = false,
@@ -351,6 +355,7 @@ class FlowDocumentCodec {
     final reader = _DocumentReader(
       resources,
       allowStyles: allowStyles,
+      hasImageLayout: hasImageLayout,
       allowDerivedChapterText: allowDerivedChapterText,
     );
     if (rawShapes != null) {
@@ -584,6 +589,7 @@ class _DocumentWriter {
         'embeddedFonts': value.embeddedFonts,
         'blocks': value.blocks,
         'layoutFeatures': value.layoutFeatures,
+        'hasMixedImages': value.hasMixedImages,
         'inlines': value.inlines,
         'estimatedCharacterCount': value.estimatedCharacterCount,
       },
@@ -870,10 +876,12 @@ class _DocumentReader {
   _DocumentReader(
     this.resources, {
     required this.allowStyles,
+    required this.hasImageLayout,
     this.allowDerivedChapterText = false,
   });
   final Map<String, Uint8List> resources;
   final bool allowStyles;
+  final bool hasImageLayout;
   final bool allowDerivedChapterText;
   final styles = <Object>[];
   var nodes = 0;
@@ -1107,28 +1115,18 @@ class _DocumentReader {
         final derivedText = type == _blockTextChapterType;
         _keys(
           fields,
-          derivedText
-              ? const {
-                  'index',
-                  'title',
-                  'sourceKey',
-                  'embeddedFonts',
-                  'blocks',
-                  'layoutFeatures',
-                  'inlines',
-                  'estimatedCharacterCount',
-                }
-              : const {
-                  'index',
-                  'title',
-                  'text',
-                  'sourceKey',
-                  'embeddedFonts',
-                  'blocks',
-                  'layoutFeatures',
-                  'inlines',
-                  'estimatedCharacterCount',
-                },
+          {
+            'index',
+            'title',
+            if (!derivedText) 'text',
+            'sourceKey',
+            'embeddedFonts',
+            'blocks',
+            'layoutFeatures',
+            if (hasImageLayout) 'hasMixedImages',
+            'inlines',
+            'estimatedCharacterCount',
+          },
         );
         final blocks = List<FlowBlock>.unmodifiable(
           (fields['blocks'] as List).map((item) => item as FlowBlock),
@@ -1146,6 +1144,9 @@ class _DocumentReader {
             ),
           ),
           blocks: blocks,
+          hasMixedImages: hasImageLayout
+              ? fields['hasMixedImages'] as bool
+              : false,
           layoutFeatures: Set<FlowLayoutFeature>.unmodifiable(
             (fields['layoutFeatures'] as List).map(
               (item) => item as FlowLayoutFeature,

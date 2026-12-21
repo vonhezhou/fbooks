@@ -61,6 +61,7 @@ List<FlowChapterWindow> partitionFlowChapter(
           text: flowBlocksText(blocks),
           blocks: List.unmodifiable(blocks),
           embeddedFonts: chapter.embeddedFonts,
+          hasMixedImages: chapter.hasMixedImages,
         ),
       ),
   ];

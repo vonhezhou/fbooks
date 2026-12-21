@@ -4154,6 +4154,48 @@ abstract class AppLocalizations {
   /// **'Playback failed'**
   String get audioFailedStatus;
 
+  /// No description provided for @epubImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter images'**
+  String get epubImages;
+
+  /// No description provided for @epubBookColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Book colors'**
+  String get epubBookColors;
+
+  /// No description provided for @epubMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter media'**
+  String get epubMedia;
+
+  /// No description provided for @epubMediaEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter contains no audio or video.'**
+  String get epubMediaEmpty;
+
+  /// No description provided for @epubMediaUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This media is missing or cannot be played on this device.'**
+  String get epubMediaUnavailable;
+
+  /// No description provided for @epubAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get epubAudio;
+
+  /// No description provided for @epubVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get epubVideo;
+
   /// No description provided for @audioPlay.
   ///
   /// In en, this message translates to:

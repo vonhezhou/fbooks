@@ -4,10 +4,12 @@ class FlowLinkTarget {
   const FlowLinkTarget({
     required this.chapterIndex,
     this.anchor,
+    this.mediaIndex,
     this.isFootnote = false,
   });
   final int chapterIndex;
   final String? anchor;
+  final int? mediaIndex;
   final bool isFootnote;
 }
 

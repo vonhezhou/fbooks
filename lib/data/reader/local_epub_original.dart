@@ -10,13 +10,18 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 
-class LocalEpubOriginal implements EpubOriginal {
+class LocalEpubOriginal
+    implements EpubOriginal, EpubChapterMedia, EpubChapterImages {
   LocalEpubOriginal._(this._snapshot);
   final EpubSourceSnapshot _snapshot;
   final _events = ReceivePort();
   final _ready = Completer<void>();
   final _exited = Completer<void>();
   final _pending = <int, Completer<OriginalResource?>>{};
+  @override
+  List<EpubMediaItem> media = const [];
+  @override
+  int imageCount = 0;
   static int _nextHost = 0;
   SendPort? _commands;
   List<FlowLinkTarget> _links = const [];
@@ -123,12 +128,28 @@ class LocalEpubOriginal implements EpubOriginal {
           var count = 0;
           await for (final request in requests) {
             if (request == null) break;
-            final (id, uri) = request as (int, Uri);
+            final (id, target) = request as (int, Object);
+            if (target is! Uri) {
+              // 预览按单项预算读取，重复查看不能耗尽正文资源配额。
+              try {
+                final data = switch (target) {
+                  (image: int index) => chapter.readImage(index),
+                  (media: int index) => chapter.readMedia(index),
+                  _ => null,
+                };
+                events.send((id, data));
+              } on Exception {
+                events.send((id, null));
+              }
+              continue;
+            }
             if (++count > EpubFlowConverter.maxEntries) break;
-            final result = chapter.read(uri);
+            final result = chapter.read(target);
             bytes += result?.bytes.length ?? 0;
             if (bytes > EpubFlowConverter.maxExpandedBytes) break;
-            if (uri == chapter.location) events.send(chapter.links);
+            if (target == chapter.location) {
+              events.send((chapter.links, chapter.media, chapter.imageCount));
+            }
             events.send((id, result));
           }
         },
@@ -148,7 +169,9 @@ class LocalEpubOriginal implements EpubOriginal {
         location = url;
         fixed = isFixed;
         _ready.complete();
-      case List<FlowLinkTarget> links:
+      case (List<FlowLinkTarget> links, List<EpubMediaItem> items, int count):
+        imageCount = count;
+        media = List.unmodifiable(items);
         _links = links;
       case (int id, OriginalResource? data):
         _pending.remove(id)?.complete(data);
@@ -175,10 +198,36 @@ class LocalEpubOriginal implements EpubOriginal {
         url.scheme != location.scheme) {
       return null;
     }
+    return _request(url);
+  }
+
+  @override
+  Future<OriginalResource?> readMedia(int index) async {
+    if (_closing != null ||
+        _exited.isCompleted ||
+        index < 0 ||
+        index >= media.length) {
+      return null;
+    }
+    return _request((media: index));
+  }
+
+  @override
+  Future<OriginalResource?> readImage(int index) async {
+    if (_closing != null ||
+        _exited.isCompleted ||
+        index < 0 ||
+        index >= imageCount) {
+      return null;
+    }
+    return _request((image: index));
+  }
+
+  Future<OriginalResource?> _request(Object target) async {
     final request = Completer<OriginalResource?>();
     final id = _next++;
     _pending[id] = request;
-    _commands!.send((id, url));
+    _commands!.send((id, target));
     final data = await request.future;
     return _closing == null ? data : null;
   }

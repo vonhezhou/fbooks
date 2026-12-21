@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/epub_media_player.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:fbooks/features/reader/presentation/epub_cfi_dialog.dart';
 import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
@@ -327,7 +328,20 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   bool _versionSuspended = false;
   late final ReaderSearchController _search;
   bool _hasRestoredPosition = false;
-  var _currentChapter = 0;
+  final _media = EpubMediaDialog();
+  var _activeChapter = 0;
+  int get _currentChapter => _activeChapter;
+  set _currentChapter(int value) {
+    if (value == _activeChapter) return;
+    _media.close();
+    if (widget.preferences.epubEngine == EpubEngine.automatic) {
+      // 自动模式按章判断。从原版跨章返回时，目标章也应先留在标准阅读。
+      _originalDismissed = _originalVisible;
+      _checkedOriginal = null;
+    }
+    _activeChapter = value;
+  }
+
   int? _selectionAnchorChapter;
   final _chapterPositions = <int, TextOffsetLocator>{};
   Timer? _pendingProgressWrite;
@@ -544,6 +558,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.preferences.epubEngine != widget.preferences.epubEngine ||
         oldWidget.session != widget.session) {
+      _media.close();
       _originalDismissed = false;
       _checkedOriginal = null;
     }
@@ -767,6 +782,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   @override
   void dispose() {
+    _media.close();
     _releaseVersionReader?.call();
     WidgetsBinding.instance.removeObserver(this);
     _search.dispose();
@@ -864,12 +880,13 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       overlay,
     );
     final chapterCount = widget.session.document.chapters.length;
-    final canOpenOriginal =
+    final isEpubChapter =
         chapterCount > 0 &&
         widget.session.document.chapters[_currentChapter].sourceKey?.startsWith(
               'epub:',
             ) ==
-            true &&
+            true;
+    final canOpenOriginal = isEpubChapter &&
         (_controlsVisible ||
             widget.preferences.epubEngine != EpubEngine.standard) &&
         ref.watch(epubCfiAvailableProvider(widget.publicationId)).value ==
@@ -915,6 +932,13 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
+          if (isEpubChapter)
+            ReaderToolbarAction(
+              label: l10n.epubMedia,
+              icon: Icons.perm_media_outlined,
+              onPressed: () =>
+                  _media.show(context, widget.session, _currentChapter),
+            ),
           if (canOpenOriginal)
             ReaderToolbarAction(
               label: l10n.epubOriginal,

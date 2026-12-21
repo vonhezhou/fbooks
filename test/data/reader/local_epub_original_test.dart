@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:fbooks/application/reader/epub_original.dart';
+import 'package:fbooks/data/reader/epub_media_controller.dart';
 import 'package:fbooks/application/reader/flow_link_resolver.dart';
 
 import 'package:fbooks/application/reader/flow_reading_session.dart';
@@ -11,6 +13,7 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:html/parser.dart' as parser;
 
 import '../../support/epub_conversion_fixture.dart';
 import '../../support/epub_link_fixture.dart';
@@ -64,6 +67,139 @@ void main() {
       isEmpty,
     );
   }
+
+  test('图片预览只接受本章声明的编号，保留链接并隔离不安全 SVG', () async {
+    await reading.close();
+    await book.writeAsBytes(
+      epubConversionFixture(
+        first: """
+        <p data-fbooks-image="0">caption</p>
+        <img src="../images/pixel.gif"/>
+        <a href="b.xhtml"><img src="../images/pixel.gif"/></a>
+        <img src="../unsafe.svg"/>
+        <img src="https://invalid.example/pixel.gif" data-fbooks-image="1"/>
+        <img src="../styles/main.css"/>
+        <img src="../unlisted.png"/>
+        <img src="../images/pixel.gif?other"/>
+        <img src="../valid.svg"/>
+        <img src="../broken.svg"/>
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink"><image xlink:href="../images/pixel.gif"/></svg>
+      """,
+        extraManifest: """
+        <item id="bad" href="unsafe.svg" media-type="image/svg+xml"/>
+        <item id="broken" href="broken.svg" media-type="image/svg+xml"/>
+        <item id="good" href="valid.svg" media-type="image/svg+xml"/>
+      """,
+        extraFiles: const {
+          'OPS/broken.svg': '<svg>',
+          'OPS/unsafe.svg': '<svg><script>alert(1)</script></svg>',
+          'OPS/valid.svg': '<svg width="40" height="20"><rect width="30" height="10"/></svg>',
+          'OPS/unlisted.png': 'unlisted',
+        },
+      ),
+    );
+    reading = await LocalFlowReadingSessionFactory().open(publication);
+    final page = await LocalEpubOriginal.open(
+      snapshots,
+      publication,
+      reading,
+      0,
+      () => false,
+    );
+    addTearDown(page.close);
+    final images = page as EpubChapterImages;
+    expect(await images.readImage(0), isNull);
+    final doc = parser.parse(
+      utf8.decode((await page.read(page.location))!.bytes),
+    );
+    expect(
+      doc
+          .querySelectorAll('[data-fbooks-image]')
+          .map((e) => e.attributes['data-fbooks-image']),
+      ['0', '1', '2', '3', '4', '5'],
+    );
+    expect(doc.querySelector('a > img')?.attributes['data-fbooks-image'], '1');
+    expect(page.linkAt(0)?.chapterIndex, 1);
+    expect((await images.readImage(0))?.mimeType, 'image/gif');
+    final sanitized = utf8.decode((await images.readImage(2))!.bytes);
+    expect(sanitized, isNot(contains('script')));
+    expect(sanitized, isNot(contains('alert')));
+    expect(await images.readImage(4), isNull);
+    expect((await images.readImage(3))?.mimeType, 'image/svg+xml');
+    expect((await images.readImage(5))?.mimeType, 'image/gif');
+    expect(await images.readImage(6), isNull);
+    expect(await images.readImage(-1), isNull);
+    await page.close();
+    expect(await images.readImage(0), isNull);
+  });
+
+  test('音视频仅按当前章编号读取，拒绝未声明、缺失、远程、伪装列表和跨类型资源', () async {
+    await reading.close();
+    await book.writeAsBytes(
+      epubConversionFixture(
+        first: """
+        <p>before</p>
+        <audio title="music" src="../song.mp3" autoplay>fallback</audio>
+        <video><source src="https://invalid.example/v"/><source src="../clip.mp4"/></video>
+        <audio src="../missing.mp3"></audio>
+        <audio src="../other.mp3"></audio>
+        <audio src="file:///tmp/song.mp3"></audio>
+        <video src="../song.mp3"></video>
+        <audio src="../fake.mp3"></audio>
+        <p>after</p>
+      """,
+        extraManifest: """
+        <item id="song" href="song.mp3" media-type="audio/mpeg"/>
+        <item id="movie" href="clip.mp4" media-type="video/mp4"/>
+        <item id="missing" href="missing.mp3" media-type="audio/mpeg"/>
+        <item id="fake" href="fake.mp3" media-type="audio/mpeg"/>
+      """,
+        extraFiles: const {
+          'OPS/song.mp3': 'ID3music',
+          'OPS/clip.mp4': '0000ftypisom',
+          'OPS/other.mp3': 'ID3other',
+          'OPS/fake.mp3': '#EXTM3U\nhttps://invalid.example',
+        },
+      ),
+    );
+    reading = await LocalFlowReadingSessionFactory().open(publication);
+    final page = await LocalEpubOriginal.open(
+      snapshots,
+      publication,
+      reading,
+      0,
+      () => false,
+    );
+    addTearDown(page.close);
+    final media = page as EpubChapterMedia;
+    final html = utf8.decode((await page.read(page.location))!.bytes);
+    expect(
+      parser.parse(html).body!.text.replaceAll(RegExp(r'\s+'), ''),
+      'beforefallbackafter',
+    );
+    expect(html, contains('?fbooks-link=0'));
+    expect(
+      html,
+      isNot(matches(RegExp(r'<audio|<video|<source|autoplay|invalid.example'))),
+    );
+    expect(page.linkAt(1)?.mediaIndex, 1);
+    expect(await page.read(page.location.resolve('../song.mp3')), isNull);
+    expect(media.media.first.label, 'music');
+    final data = (await media.readMedia(0))!;
+    expect(utf8.decode(data.bytes), 'ID3music');
+    final controller = await EpubMediaController.prepare(data);
+    final file = File.fromUri(Uri.parse(controller.dataSource));
+    expect(await file.readAsString(), 'ID3music');
+    await controller.dispose();
+    expect(await file.parent.exists(), isFalse);
+    expect((await media.readMedia(1))?.mimeType, 'video/mp4');
+    for (final index in [-1, 2, 3, 4, 5, 6, 7]) {
+      expect(await media.readMedia(index), isNull, reason: 'index $index');
+    }
+    await page.close();
+    expect(await media.readMedia(0), isNull);
+    await expectReleased();
+  });
 
   test('按阅读会话顺序打开 NCX 逆序的章节，隔离两个同时打开的视图', () async {
     final first = await LocalEpubOriginal.open(

@@ -16,6 +16,27 @@ void main() {
     binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
   });
 
+  test('主题核对宿主实际应用编号，图片与批注分开命中', () async {
+    response = '[4]';
+    expect(await applyOriginalTheme(channel, OriginalTheme.dark), isTrue);
+    expect(await applyOriginalTheme(channel, OriginalTheme.book), isFalse);
+    response = [0.0];
+    expect(await applyOriginalTheme(channel, OriginalTheme.book), isTrue);
+    final images = <int>[];
+    for (final reply in [
+      '[1]',
+      [0.0],
+      '[1.5]',
+      '[-1]',
+      '[4096]',
+      '[[1,3]]',
+    ]) {
+      response = reply;
+      await readOriginalHits(channel, .5, .4, onImage: images.add);
+    }
+    expect(images, [1, 0]);
+  });
+
   test('双端只接收有序非空的 UTF-16 选区和完整高亮回执', () async {
     response = ['文𠮷', 1.0, 3.0];
     final selected = await readOriginalSelection(channel);

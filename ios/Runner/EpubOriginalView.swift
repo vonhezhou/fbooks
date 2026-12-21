@@ -56,12 +56,13 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
     config.defaultWebpagePreferences.allowsContentJavaScript = false
     config.preferences.javaScriptCanOpenWindowsAutomatically = false
     config.setURLSchemeHandler(self, forURLScheme: "epub-local")
+    #if os(macOS)
+      config.userContentController.add(self, contentWorld: .defaultClient, name: "originalTap")
+    #endif
     let web = WKWebView(frame: frame, configuration: config)
     web.navigationDelegate = self
     #if os(iOS)
       web.allowsLinkPreview = false
-    #else
-      web.addGestureRecognizer(NSClickGestureRecognizer(target: self, action: #selector(clicked(_:))))
     #endif
     view = web
     channel.setMethodCallHandler { [weak self] call, reply in
@@ -69,7 +70,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         reply(false)
         return
       }
-      if ["position", "selection", "highlights", "hit"].contains(call.method) {
+      if ["position", "selection", "highlights", "hit", "theme"].contains(call.method) {
         guard self.page != nil, !self.fixed, let web = self.view, let script = Self.measure else {
           reply(nil)
           return
@@ -77,6 +78,12 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         let argument: String
         switch call.method {
         case "selection": argument = "-2"
+        case "theme":
+          guard let index = call.arguments as? Int, (0...4).contains(index) else {
+            reply(nil)
+            return
+          }
+          argument = [index].description
         case "hit":
           guard let point = call.arguments as? [Int], point.count == 2,
             point.allSatisfy({ (0...100000).contains($0) })
@@ -152,16 +159,6 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
     return web
   }
 
-  #if os(macOS)
-    // AppKit 原生视图直接接收鼠标事件，不依赖 Flutter 的触摸分发。
-    @objc private func clicked(_ gesture: NSClickGestureRecognizer) {
-      guard let web = view, page != nil, !fixed, web.bounds.width > 0, web.bounds.height > 0 else { return }
-      let point = gesture.location(in: web)
-      let y = point.y / web.bounds.height
-      channel.invokeMethod("tap", arguments: [point.x / web.bounds.width, web.isFlipped ? y : 1 - y])
-    }
-  #endif
-
   func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
     guard let url = task.request.url, let page, url.host == page.host else {
       task.didFailWithError(URLError(.noPermissionsToReadFile))
@@ -217,7 +214,30 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     // 仅读回布局数据，页面脚本始终禁用。固定版式整页缩放，可重排正文保持列宽。
-    let script = """
+    var script = ""
+    #if os(macOS)
+      // WKWebView 会先消费 AppKit 点击。在隔离环境观察可信的短按，不阻止链接和原生选区。
+      if !fixed {
+        script = """
+          (() => {
+            let down;
+            document.addEventListener('mousedown', e => {
+              down = e.isTrusted && e.button === 0 ? e : null;
+            }, true);
+            document.addEventListener('click', e => {
+              const start = down;
+              down = null;
+              if (!start || !e.isTrusted || e.button !== 0 || e.detail !== 1 ||
+                  e.timeStamp - start.timeStamp > 350 || e.target.closest('a,button') ||
+                  Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 8) return;
+              window.webkit.messageHandlers.originalTap.postMessage(
+                [e.clientX / visualViewport.width, e.clientY / visualViewport.height]);
+            }, true);
+          })();
+          """
+      }
+    #endif
+    script += """
       (() => {
         const root = document.documentElement;
         if (!document.body || Array.from(document.images).some(i=>!i.naturalWidth)) return null;
@@ -260,3 +280,15 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
   ) { fail() }
   func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { fail() }
 }
+
+#if os(macOS)
+  extension OriginalBridge: WKScriptMessageHandler {
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+      guard page != nil, !fixed, message.webView === view, message.frameInfo.isMainFrame,
+        let point = message.body as? [Double], point.count == 2,
+        point.allSatisfy({ (0...1).contains($0) })
+      else { return }
+      channel.invokeMethod("tap", arguments: point)
+    }
+  }
+#endif

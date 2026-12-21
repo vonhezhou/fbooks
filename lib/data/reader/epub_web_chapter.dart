@@ -2,11 +2,33 @@ part of 'epub_flow_converter.dart';
 
 /// 单章资源只在回调内可读。宿主还须禁用书籍脚本、限制导航并执行内容安全策略。
 class EpubWebChapter {
-  EpubWebChapter._(this.location, this.isFixedLayout, this.links, this._read);
+  EpubWebChapter._(
+    this.location,
+    this.isFixedLayout,
+    this.links,
+    this.media,
+    this._images,
+    this._readMedia,
+    this._read,
+  );
 
   final Uri location;
   final bool isFixedLayout;
   final List<FlowLinkTarget> links;
+  final List<EpubMediaItem> media;
+  final List<Uri> _images;
+  int get imageCount => _images.length;
+
+  OriginalResource? readImage(int index) {
+    if (index < 0 || index >= imageCount) return null;
+    final data = read(_images[index]);
+    if (data == null || data.mimeType != 'image/svg+xml') return data;
+    final svg = LocalSvgImage(data.bytes).prepare();
+    return (bytes: svg.bytes, mimeType: data.mimeType);
+  }
+
+  final OriginalResource? Function(int) _readMedia;
+  OriginalResource? readMedia(int index) => _readMedia(index);
   final EpubStyleResource? Function(Uri) _read;
   static int _nextId = 0;
 
@@ -81,6 +103,7 @@ extension EpubWebSource on EpubFlowConverter {
       host: host ?? 'reader-${++EpubWebChapter._nextId}',
     );
     final resources = <Uri, ({String name, String type})>{};
+    final declarations = <String, String?>{};
     Uri? page;
     for (final item in manifest) {
       final type = item.mediaType?.toLowerCase();
@@ -95,6 +118,7 @@ extension EpubWebSource on EpubFlowConverter {
           name.contains(':')) {
         continue;
       }
+      declarations[name] = declarations.containsKey(name) ? null : type;
       if (!selected &&
           !EpubWebChapter._media.contains(type) &&
           !EpubFontObfuscation.isSupportedFont(type)) {
@@ -110,6 +134,27 @@ extension EpubWebSource on EpubFlowConverter {
     if (page == null) throw const FormatException('EPUB chapter unavailable');
     final links = <FlowLinkTarget>[];
     var closed = false;
+    final images = <Uri>[];
+    final media = <EpubMediaItem>[];
+    final sources = <({String name, String type})?>[];
+    OriginalResource? readMedia(int index) {
+      if (closed || index < 0 || index >= sources.length) return null;
+      final source = sources[index];
+      if (source == null) return null;
+      final entry = book.epubArchive.findFile(source.name);
+      if (entry == null || !entry.isFile) return null;
+      final bytes = _readBytes(entry);
+      // 不把伪装成媒体的播放列表、HTML 或任意文件交给原生解码器。
+      final valid = source.type == 'audio/mpeg'
+          ? bytes.length >= 4 &&
+                (ascii.decode(bytes.sublist(0, 3), allowInvalid: true) ==
+                        'ID3' ||
+                    (bytes[0] == 0xff && bytes[1] & 0xe0 == 0xe0))
+          : bytes.length >= 12 &&
+                ascii.decode(bytes.sublist(4, 8), allowInvalid: true) == 'ftyp';
+      return valid ? (bytes: bytes, mimeType: source.type) : null;
+    }
+
     EpubStyleResource? read(Uri url) {
       if (closed) throw StateError('EPUB web chapter closed');
       final resource = resources[url];
@@ -139,6 +184,106 @@ extension EpubWebSource on EpubFlowConverter {
         }
         links.clear();
         _prepareOriginalLinks(doc, chapterKey, chapterKeys, links);
+        media.clear();
+        sources.clear();
+        final elements = doc.querySelectorAll('audio, video');
+        if (elements.isNotEmpty) {
+          // 位置映射逐个读取正文文本节点。按钮文案用伪元素渲染，保留原有回退文字。
+          doc.head?.append(
+            dom.Element.tag('style')..text = 'a[data-fbooks-play]::before { content: attr(data-fbooks-play); }',
+          );
+        }
+        for (final node in elements) {
+          final video = node.localName == 'video';
+          final label =
+              (node.attributes['title'] ?? node.attributes['aria-label'] ?? '')
+                  .trim();
+          final refs = [
+            ?node.attributes['src'],
+            for (final child in node.children)
+              if (child.localName == 'source') ?child.attributes['src'],
+          ];
+          ({String name, String type})? source;
+          for (final ref in refs) {
+            final uri = Uri.tryParse(ref);
+            if (uri == null ||
+                uri.hasQuery ||
+                uri.hasFragment ||
+                ref.contains('\\')) {
+              continue;
+            }
+            final name = resolveEpubPath(resource.name, ref);
+            if (name == null) continue;
+            final type = declarations[name];
+            if (type == null ||
+                (video
+                    ? type != 'video/mp4'
+                    : type != 'audio/mpeg' && type != 'audio/mp4')) {
+              continue;
+            }
+            if (book.epubArchive.findFile(name)?.isFile != true) continue;
+            source = (name: name, type: type);
+            break;
+          }
+          if (links.length >= EpubFlowConverter.maxEntries) {
+            node.remove();
+            continue;
+          }
+          final replacement = dom.Element.tag('a')
+            ..attributes['href'] = '?fbooks-link=${links.length}'
+            ..attributes['data-fbooks-play'] =
+                '▶ ${label.isEmpty ? media.length + 1 : label} '
+            ..attributes['aria-label'] = label.isEmpty
+                ? '▶ ${media.length + 1}'
+                : label
+            ..text = node.text;
+          if (node.id.isNotEmpty) replacement.id = node.id;
+          node.replaceWith(replacement);
+          links.add(
+            FlowLinkTarget(chapterIndex: spineIndex, mediaIndex: media.length),
+          );
+          media.add((label: label, video: video, available: source != null));
+          sources.add(source);
+        }
+        for (final node in doc.querySelectorAll('source, track')) {
+          node.remove();
+        }
+        // 不给图片套链接，避免改变作者的子元素选择器、图文布局和原有链接。
+        for (final node in doc.querySelectorAll('[data-fbooks-theme]')) {
+          node.attributes.remove('data-fbooks-theme');
+        }
+        images.clear();
+        for (final node in doc.querySelectorAll('[data-fbooks-image]')) {
+          node.attributes.remove('data-fbooks-image');
+        }
+        for (final node in doc.querySelectorAll('img, svg image')) {
+          if (images.length >= EpubFlowConverter.maxEntries) break;
+          final ref = node.localName == 'img'
+              ? node.attributes['src']
+              : node.attributes['href'] ??
+                    node.attributes.entries
+                        .where((entry) => entry.key.toString() == 'xlink:href')
+                        .firstOrNull
+                        ?.value;
+          if (ref == null ||
+              ref.contains('\\') ||
+              ref.contains('?') ||
+              ref.contains('#')) {
+            continue;
+          }
+          final name = resolveEpubPath(resource.name, ref);
+          if (name == null ||
+              declarations[name]?.startsWith('image/') != true) {
+            continue;
+          }
+          final image = origin.replace(pathSegments: name.split('/'));
+          if (!resources.containsKey(image) ||
+              book.epubArchive.findFile(name)?.isFile != true) {
+            continue;
+          }
+          node.attributes['data-fbooks-image'] = images.length.toString();
+          images.add(image);
+        }
         return (bytes: utf8.encode(doc.outerHtml), mimeType: 'text/html');
       }
       if (EpubFontObfuscation.isSupportedFont(mimeType)) {
@@ -155,7 +300,9 @@ extension EpubWebSource on EpubFlowConverter {
         resources[page]!.name,
         packageXml: package,
       );
-      return await consume(EpubWebChapter._(page, fixed, links, read));
+      return await consume(
+        EpubWebChapter._(page, fixed, links, media, images, readMedia, read),
+      );
     } finally {
       closed = true;
     }

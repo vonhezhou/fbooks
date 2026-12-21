@@ -263,6 +263,7 @@ class _LazyEpubFlowReadingSession
           transitionalHtml: chapter.transitionalHtml,
           layoutFeatures: chapter.layoutFeatures,
           embeddedFonts: List.unmodifiable(fonts),
+          hasMixedImages: chapter.hasMixedImages,
         );
         if (!_closed) {
           _chapterCache[index] = loaded;
@@ -911,6 +912,7 @@ Future<FlowChapter> _readEpubChapter(
         : title,
     text: textOnly ? document.body?.text.trim() ?? '' : _epubBodyText(document),
     transitionalHtml: textOnly ? null : document.outerHtml,
+    hasMixedImages: !textOnly && flowHasMixedImages(document),
     embeddedFonts: fonts,
     layoutFeatures: textOnly
         ? const {}

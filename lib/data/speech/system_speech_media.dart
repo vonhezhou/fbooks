@@ -185,6 +185,11 @@ class SystemSpeechMedia implements SpeechMedia, AudioMedia {
     return _activation;
   }
 
+  Future<void> pauseForChapterMedia() async {
+    final active = _requestedOwner ?? _owner;
+    if (active != null) await _interruptSource(active);
+  }
+
   Future<void> _interruptSource(_MediaOwner owner) => switch (owner) {
     _MediaOwner.speech =>
       interruptSpeech?.call() ?? _speech?.pause() ?? Future.value(),

@@ -638,6 +638,7 @@ class _SelectedFlowSession
       blocks: chapter.blocks,
       inlines: chapter.inlines,
       embeddedFonts: chapter.embeddedFonts,
+      hasMixedImages: chapter.hasMixedImages,
       estimatedCharacterCount: chapter.estimatedCharacterCount,
       layoutFeatures: chapter.layoutFeatures,
       fixedLayoutHtml: html,

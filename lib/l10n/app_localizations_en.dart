@@ -2306,6 +2306,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioFailedStatus => 'Playback failed';
 
   @override
+  String get epubImages => 'Chapter images';
+
+  @override
+  String get epubBookColors => 'Book colors';
+
+  @override
+  String get epubMedia => 'Chapter media';
+
+  @override
+  String get epubMediaEmpty => 'This chapter contains no audio or video.';
+
+  @override
+  String get epubMediaUnavailable =>
+      'This media is missing or cannot be played on this device.';
+
+  @override
+  String get epubAudio => 'Audio';
+
+  @override
+  String get epubVideo => 'Video';
+
+  @override
   String get audioPlay => 'Play';
 
   @override

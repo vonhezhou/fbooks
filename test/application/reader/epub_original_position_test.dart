@@ -155,6 +155,19 @@ void main() {
       isNull,
     );
   });
+  test('跨章批注跳回入口章后直接关闭，接续已核对的首个可见字', () {
+    final landed = view(start: 7, scroll: 120);
+    final restored = EpubOriginalPosition.match(chapter, landed)!;
+    expect(restored.resume(landed, sameChapter: true), isNull);
+    TextOffsetLocator? close(OriginalViewport current) =>
+        restored.resume(current, sameChapter: true, jumped: true);
+    final result = close(landed)!;
+    expect(result.chapterIndex, chapter.index);
+    expect(result.textRange!.start, 5);
+    expect(close(view(start: 7, scroll: 120, width: 600)), isNull);
+    expect(close(view(start: 7, scroll: 120, text: '不同正文')), isNull);
+  });
+
   test('同章未移动或窗口变化保留旧定位，换章可接续首字', () {
     for (final current in [
       view(),

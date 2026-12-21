@@ -1,3 +1,4 @@
+import 'package:fbooks/data/reader/epub_media_controller.dart';
 import 'package:fbooks/application/webdav/highlight_sync.dart';
 import 'package:fbooks/data/persistence/webdav_highlight_store.dart';
 import 'package:fbooks/application/webdav/bookmark_sync.dart';
@@ -1550,6 +1551,8 @@ final epubCfiAvailableProvider = FutureProvider.autoDispose
               ?.format ==
           PublicationFormat.epub,
     );
+
+final prepareEpubMediaProvider = Provider((ref) => EpubMediaController.prepare);
 
 final openEpubOriginalProvider = Provider<OpenEpubOriginal>((ref) {
   final publications = ref.watch(publicationRepositoryProvider);

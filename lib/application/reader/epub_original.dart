@@ -14,6 +14,20 @@ abstract interface class EpubOriginal {
   Future<void> close();
 }
 
+/// 图片编号仅对已加载的单章有效，页面不能指定预览路径。
+abstract interface class EpubChapterImages {
+  int get imageCount;
+  Future<OriginalResource?> readImage(int index);
+}
+
+/// 媒体编号只在当前章有效，不经 WebView 的 URL 资源接口读取。
+typedef EpubMediaItem = ({String label, bool video, bool available});
+
+abstract interface class EpubChapterMedia {
+  List<EpubMediaItem> get media;
+  Future<OriginalResource?> readMedia(int index);
+}
+
 typedef OpenEpubOriginal = Future<EpubOriginal> Function(
   FlowReadingSession session,
   int chapter,

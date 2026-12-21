@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/epub_original_position.dart';
+import 'package:fbooks/features/reader/presentation/epub_media_player.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_link_resolver.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
@@ -12,6 +13,7 @@ import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_highlight.dart';
+import 'package:fbooks/features/reader/presentation/epub_original_images.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_viewport.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
@@ -59,6 +61,7 @@ bool preferOriginalChapter(
             VerticalTextPreview.parse(chapter) == null;
       }
       // 只有文字与图片共用段落或背景时才依赖作者布局，独立插图仍走标准阅读。
+      if (chapter.hasMixedImages) return true;
       bool mixed(List<FlowInline> spans) =>
           spans.any((span) => span.isImage) &&
           spans.any((span) => !span.isImage && span.text.trim().isNotEmpty);
@@ -120,7 +123,9 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
     if (_closing) return;
     _closing = true;
     final attempt = _attempt;
-    final result = _failed ? null : await _key.currentState?.position();
+    final result = _failed
+        ? null
+        : await _key.currentState?.position(jumped: _jump != null);
     if (!mounted) return;
     _closing = false;
     if (attempt == _attempt && ModalRoute.of(context)?.isCurrent == true) {
@@ -197,6 +202,47 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
     );
   }
 
+  OriginalTheme _theme = OriginalTheme.book;
+
+  Future<void> _chooseTheme() async {
+    final state = _key.currentState;
+    if (state == null || !state.canStyle) return;
+    final strings = AppLocalizations.of(context);
+    final selected = await showDialog<OriginalTheme>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(strings.readerBackground),
+        children: [
+          for (final option in OriginalTheme.values)
+            ListTile(
+              selected: option == _theme,
+              trailing: option == _theme ? const Icon(Icons.check) : null,
+              title: Text(switch (option) {
+                OriginalTheme.book => strings.epubBookColors,
+                OriginalTheme.light => strings.light,
+                OriginalTheme.gray => strings.readerBackgroundGray,
+                OriginalTheme.sepia => strings.readerBackgroundSepia,
+                OriginalTheme.dark => strings.dark,
+              }),
+              onTap: () => Navigator.pop(context, option),
+            ),
+        ],
+      ),
+    );
+    if (selected == null || !mounted || state != _key.currentState) return;
+    if (await state.applyTheme(selected)) {
+      if (mounted && state == _key.currentState) _theme = selected;
+    }
+  }
+
+  final _media = EpubMediaDialog();
+
+  @override
+  void dispose() {
+    _media.close();
+    super.dispose();
+  }
+
   int _linkRequest = 0;
 
   Future<void> _contents(FlowTableOfContentsEntry entry) => _follow(
@@ -207,6 +253,19 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
   Future<void> _follow(FlowLinkTarget target, {bool previewNote = true}) async {
     if (!mounted || _closing) return;
     final attempt = _attempt;
+    if (target.mediaIndex case final index?) {
+      final source = _key.currentState?._source;
+      if (source is EpubChapterMedia) {
+        await _media.show(
+          context,
+          widget.session,
+          _chapter,
+          source: source as EpubChapterMedia,
+          index: index,
+        );
+      }
+      return;
+    }
     final request = ++_linkRequest;
     if (target.chapterIndex < 0 ||
         target.chapterIndex >= widget.session.document.chapters.length) {
@@ -312,6 +371,7 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
       setState(() {
         _fromContents = fromContents;
         _jump = jump;
+        _media.close();
         _chapter = index;
         _attempt++;
         _key = GlobalKey();
@@ -342,6 +402,9 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
     final chapters = widget.session.document.chapters;
     final attempt = _attempt;
     final chapter = _chapter;
+    final current = _failed ? null : _key.currentState;
+    final canStyle = current?.canStyle == true;
+    final hasImages = current?.images != null;
     return PopScope<TextOffsetLocator>(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
@@ -357,16 +420,27 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                 onPressed: () => widget.onAnnotations!(_select),
                 icon: const Icon(Icons.edit_note),
               ),
-            if (widget.onContents != null)
+            if (widget.onContents != null || canStyle || hasImages)
               PopupMenuButton<VoidCallback>(
                 key: const Key('epub-original-tools'),
                 tooltip: strings.readingActions,
                 onSelected: (action) => action(),
                 itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: () => widget.onContents!(chapter, _contents),
-                    child: Text(strings.tableOfContents),
-                  ),
+                  if (hasImages)
+                    PopupMenuItem(
+                      value: () => current?.showImage(0),
+                      child: Text(strings.epubImages),
+                    ),
+                  if (canStyle)
+                    PopupMenuItem(
+                      value: _chooseTheme,
+                      child: Text(strings.readerBackground),
+                    ),
+                  if (widget.onContents != null)
+                    PopupMenuItem(
+                      value: () => widget.onContents!(chapter, _contents),
+                      child: Text(strings.tableOfContents),
+                    ),
                   PopupMenuItem(
                     value: _bookmarks,
                     child: Text(strings.bookmarks),
@@ -438,6 +512,10 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                       (!_fromContents && chapter == widget.initialChapter
                           ? widget.initialPosition
                           : null),
+                  theme: _theme,
+                  onReady: () {
+                    if (mounted && attempt == _attempt) setState(() {});
+                  },
                   onUnmapped: () {
                     if (mounted && attempt == _attempt && _jump != null) {
                       _unavailable();
@@ -536,6 +614,8 @@ class _OriginalChapter extends StatefulWidget {
     required this.sameChapter,
     required this.initial,
     required this.onMapped,
+    required this.theme,
+    required this.onReady,
     required this.onUnmapped,
     required this.highlights,
     required this.onEdit,
@@ -548,6 +628,8 @@ class _OriginalChapter extends StatefulWidget {
   final bool sameChapter;
   final TextOffsetLocator? initial;
   final VoidCallback onMapped;
+  final OriginalTheme theme;
+  final VoidCallback onReady;
   final VoidCallback onUnmapped;
   final ValueChanged<FlowLinkTarget> onLink;
   final ValueChanged<List<ResolvedReadingHighlight>> onEdit;
@@ -564,6 +646,49 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   Timer? _deadline;
   EpubOriginalPosition? _position;
   TextOffsetLocator? _pendingSeek;
+
+  bool get canStyle => _ready && _canMeasure;
+  EpubChapterImages? get images {
+    final source = _source;
+    if (!_ready || source is! EpubChapterImages) return null;
+    final images = source as EpubChapterImages;
+    return images.imageCount > 0 ? images : null;
+  }
+
+  MaterialPageRoute<void>? _preview;
+  Future<void> showImage(int index) async {
+    if (!mounted ||
+        _preview != null ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    final source = images;
+    if (source == null || index < 0 || index >= source.imageCount) return;
+    final route = MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => EpubOriginalImages(source: source, index: index),
+    );
+    _preview = route;
+    try {
+      await Navigator.of(context).push(route);
+    } finally {
+      _preview = null;
+    }
+  }
+
+  Future<bool> applyTheme(OriginalTheme theme) async {
+    try {
+      if (await applyOriginalTheme(_channel!, theme)) return true;
+    } on Exception {
+      // 宿主缺少脚本或章节已关闭时仍可继续阅读。
+    }
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).unavailable)),
+      );
+    }
+    return false;
+  }
 
   bool get _canMeasure {
     final session = widget.session;
@@ -700,12 +825,16 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     final match = _position;
     final channel = _channel;
     final items = _paintedItems;
-    if (items == null || !_hasHighlights || match == null || channel == null) {
+    if (channel == null || !canStyle || (!_hasHighlights && images == null)) {
       return;
     }
     try {
-      final hits = await readOriginalHits(channel, x, y);
-      if (!mounted || hits.isEmpty || !identical(items, widget.highlights)) {
+      final hits = await readOriginalHits(channel, x, y, onImage: showImage);
+      if (!mounted ||
+          hits.isEmpty ||
+          items == null ||
+          match == null ||
+          !identical(items, widget.highlights)) {
         return;
       }
       final edits = match.matchingHighlights(items, hits).toList();
@@ -715,7 +844,10 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     }
   }
 
-  Future<TextOffsetLocator?> position({bool bookmark = false}) async {
+  Future<TextOffsetLocator?> position({
+    bool bookmark = false,
+    bool jumped = false,
+  }) async {
     final match = _position;
     final channel = _channel;
     if (!_ready || match == null || channel == null) return null;
@@ -724,7 +856,7 @@ class _OriginalChapterState extends State<_OriginalChapter> {
       if (!mounted || view == null) return null;
       return bookmark
           ? match.visiblePosition(view)
-          : match.resume(view, sameChapter: widget.sameChapter);
+          : match.resume(view, sameChapter: widget.sameChapter, jumped: jumped);
     } on Exception {
       return null;
     }
@@ -779,10 +911,15 @@ class _OriginalChapterState extends State<_OriginalChapter> {
           return {'type': result.mimeType, 'bytes': result.bytes};
         case 'ready':
           if (_ready) return null;
+          if (_canMeasure && widget.theme != OriginalTheme.book) {
+            await applyTheme(widget.theme);
+            if (!mounted) return null;
+          }
           await _preparePosition(channel);
           if (!mounted) return null;
           _deadline?.cancel();
           setState(() => _ready = true);
+          widget.onReady();
           if (_position == null) widget.onUnmapped();
           if (_pendingSeek case final target?) {
             _pendingSeek = null;
@@ -820,6 +957,12 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   @override
   void dispose() {
     _deadline?.cancel();
+    final preview = _preview;
+    if (preview != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (preview.isActive) preview.navigator?.removeRoute(preview);
+      });
+    }
     if (_channel case final channel?) unawaited(_closeChannel(channel));
     unawaited(_source?.close());
     super.dispose();

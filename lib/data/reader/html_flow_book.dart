@@ -152,7 +152,7 @@ class HtmlFlowBook {
   Future<String> _markup(int index) async =>
       await readMarkup?.call(_files[index].key) ?? _files[index].value;
 
-  Future<(FlowHtmlContent, List<FlowEmbeddedFont>)> _content(
+  Future<(FlowHtmlContent, List<FlowEmbeddedFont>, bool)> _content(
     int index, {
     required bool resources,
   }) async {
@@ -223,18 +223,21 @@ class HtmlFlowBook {
         layoutFeatures: content.layoutFeatures,
       );
     }
-    return (content, fonts);
+    final mixed =
+        resources && formatKey == 'epub' && flowHasMixedImages(document);
+    return (content, fonts, mixed);
   }
 
   Future<FlowChapter> chapter(int index, {bool textOnly = false}) async {
-    final (content, fonts) = await _content(index, resources: !textOnly);
-    return _chapter(index, content, fonts, textOnly: textOnly);
+    final (content, fonts, mixed) = await _content(index, resources: !textOnly);
+    return _chapter(index, content, fonts, mixed, textOnly: textOnly);
   }
 
   FlowChapter _chapter(
     int index,
     FlowHtmlContent content,
-    List<FlowEmbeddedFont> fonts, {
+    List<FlowEmbeddedFont> fonts,
+    bool mixed, {
     bool textOnly = false,
   }) => FlowChapter(
     index: index,
@@ -242,6 +245,7 @@ class HtmlFlowBook {
     sourceKey: _key(index),
     text: content.text,
     blocks: textOnly ? const [] : content.blocks,
+    hasMixedImages: mixed,
     layoutFeatures: {
       ...content.layoutFeatures,
       ...chapterLayoutFeatures[_files[index].key] ?? <FlowLayoutFeature>{},
@@ -297,8 +301,8 @@ class HtmlFlowBook {
 
     for (var i = 0; i < _files.length; i++) {
       checkCancelled();
-      final (content, fonts) = await _content(i, resources: true);
-      final chapter = _chapter(i, content, fonts);
+      final (content, fonts, mixed) = await _content(i, resources: true);
+      final chapter = _chapter(i, content, fonts, mixed);
       final text = FlowTextIndex(chapter).text;
       chapters.add(
         FlowChapter(
@@ -308,6 +312,7 @@ class HtmlFlowBook {
           sourceKey: chapter.sourceKey,
           estimatedCharacterCount: text.length,
           layoutFeatures: Set.unmodifiable(chapter.layoutFeatures),
+          hasMixedImages: chapter.hasMixedImages,
         ),
       );
       digests.add(sha256.convert(utf8.encode(text)).toString());
@@ -431,7 +436,7 @@ class HtmlFlowBook {
       return null;
     }
     if (target.isFootnote && target.anchor?.isNotEmpty != true) return null;
-    final (content, _) = await _content(target.chapterIndex, resources: false);
+    final (content, _, _) = await _content(target.chapterIndex, resources: false);
     var offset = 0;
     if (target.anchor case final anchor? when anchor.isNotEmpty) {
       final positions = content.anchors[anchor];

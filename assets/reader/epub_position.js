@@ -2,6 +2,38 @@
 ((seek) => {
   const body = document.body;
   if (!body || body.querySelector('input,textarea,select,[contenteditable]')) return null;
+  // 只在 head 覆盖颜色。不要重载、重写正文或清空已有的 Highlight 范围。
+  if (Array.isArray(seek) && seek.length === 1) {
+    const id = seek[0];
+    const palette = [null, ['#fff', '#000'], ['#e8e7e2', '#000'],
+      ['#f5f1e8', '#333'], ['#242424', '#e0e0e0']];
+    if (!Number.isInteger(id) || id < 0 || id >= palette.length || !document.head) return null;
+    document.head.querySelector('style[data-fbooks-theme]')?.remove();
+    if (id) {
+      const [paper, ink] = palette[id];
+      const style = document.createElement('style');
+      style.setAttribute('data-fbooks-theme', '');
+      style.textContent =
+        'html,body { background-color:' + paper + '!important; color:' + ink + '!important; }' +
+        'body :not(svg,svg *,img,math,math *) { background-color:transparent!important; color:' + ink + '!important; }' +
+        'body a[href],body a[href] * { color:' + (id === 4 ? '#93c5fd' : '#134da2') + '!important; text-decoration:underline; }';
+      document.head.appendChild(style);
+    }
+    return [id];
+  }
+  let point;
+  if (Array.isArray(seek) && seek.length === 2) {
+    const viewport = window.visualViewport;
+    if (!viewport || viewport.offsetLeft || viewport.offsetTop ||
+        !window.getSelection()?.isCollapsed) return null;
+    const x = seek[0] * viewport.width / 100000;
+    const y = seek[1] * viewport.height / 100000;
+    const element = document.elementFromPoint(x, y);
+    if (!element || element.closest('a,button')) return null;
+    const image = element.getAttribute('data-fbooks-image');
+    if (image !== null) return [Number(image)];
+    point = {x, y, element};
+  }
   // 与 EPUB 转换器一致，首个标题单独展示，含公式时仍属于正文。
   const heading = body.querySelector('h1,h2,h3');
   const title = heading && !heading.querySelector('math') ? heading : null;
@@ -33,13 +65,7 @@
     const names = colors.map((_, i) => 'fbooks-' + i);
     // 按视口比例命中实际绘制的行框。跨行空白、链接和已有选区不触发编辑。
     if (seek.length === 2) {
-      const viewport = window.visualViewport;
-      if (!viewport || viewport.offsetLeft || viewport.offsetTop ||
-          !window.getSelection()?.isCollapsed) return null;
-      const x = seek[0] * viewport.width / 100000;
-      const y = seek[1] * viewport.height / 100000;
-      const element = document.elementFromPoint(x, y);
-      if (!element || element.closest('a,button')) return null;
+      const {x, y, element} = point;
       const hits = [];
       for (const name of names) {
         const group = CSS.highlights.get(name);

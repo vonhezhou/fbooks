@@ -102,6 +102,36 @@ void main() {
     await source.writeAsBytes(epubConversionFixture());
   });
 
+  test('长章末尾的段内图片在窗口重组、冷重开和来源键映射后仍可识别', () async {
+    await source.writeAsBytes(
+      epubConversionFixture(
+        first:
+            '<body>${'<p>${'段落' * 100}</p>' * 180}'
+            '<p><a href="b.xhtml"><img src="../images/pixel.gif"/></a>行内文字</p></body>',
+        extraFiles: const {
+          'OPS/text/b.xhtml':
+              '<body><figure><img src="../images/pixel.gif"/>'
+              '<figcaption>图注</figcaption></figure><p>独立段落</p></body>',
+        },
+      ),
+    );
+    final service = LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    );
+    final first = await service.convertChapters(publication());
+    await first.reader.close();
+    final reopened = await service.convertChapters(publication());
+    final session = ConvertedFlowReadingSession.chapters(
+      reopened,
+      chapterKeys: ['epub:a#', 'epub:b#'],
+    );
+    addTearDown(session.close);
+    expect(session.chapterWindows(0)!.ends.length, greaterThan(1));
+    expect((await session.loadWindow(0, 0)).content.hasMixedImages, isTrue);
+    expect((await session.loadChapter(0)).hasMixedImages, isTrue);
+    expect((await session.loadChapter(1)).hasMixedImages, isFalse);
+  });
+
   test('file-backed worker publishes million-character paragraph windows and preserves legacy chapter keys', () async {
     final text = '中文 ordinary paragraph ' * 50;
     await source.writeAsBytes(

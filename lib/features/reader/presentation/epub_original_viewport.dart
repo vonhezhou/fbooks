@@ -45,16 +45,32 @@ Future<({String body, int start, int end})?> readOriginalSelection(
   return null;
 }
 
+enum OriginalTheme { book, light, gray, sepia, dark }
+
+Future<bool> applyOriginalTheme(
+  MethodChannel channel,
+  OriginalTheme theme,
+) async {
+  final result = await _read(channel, 'theme', theme.index);
+  return result is List && result.length == 1 && result.single == theme.index;
+}
+
 Future<List<(int, int)>> readOriginalHits(
   MethodChannel channel,
   double x,
-  double y,
-) async {
+  double y, {
+  void Function(int)? onImage,
+}) async {
   if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1)) return const [];
   final result = await _read(channel, 'hit', [
     (x * 100000).round(),
     (y * 100000).round(),
   ]);
+  if (result case [num index]
+      when index >= 0 && index < 4096 && index == index.truncate()) {
+    onImage?.call(index.toInt());
+    return const [];
+  }
   if (result is! List || result.length > 2) return const [];
   final hits = <(int, int)>[];
   for (final pair in result) {

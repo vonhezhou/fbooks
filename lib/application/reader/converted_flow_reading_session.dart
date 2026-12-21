@@ -91,6 +91,7 @@ class ConvertedFlowReadingSession
     blocks: chapter.blocks,
     inlines: chapter.inlines,
     embeddedFonts: chapter.embeddedFonts,
+    hasMixedImages: chapter.hasMixedImages,
     layoutFeatures: chapter.layoutFeatures,
     estimatedCharacterCount: chapter.estimatedCharacterCount,
     transitionalHtml: chapter.transitionalHtml,

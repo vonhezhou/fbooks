@@ -104,6 +104,97 @@ import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 
 void main() {
+  testWidgets('混合版式自动选择在离开已关闭的原版章节后恢复', (tester) async {
+    final book = (await tester.runAsync(() async {
+      final dir = await Directory.systemTemp.createTemp('fbooks-mixed-');
+      addTearDown(() => dir.delete(recursive: true));
+      final file = await File('${dir.path}/mixed.epub')
+          .writeAsBytes(mixedLayoutEpubFixture());
+      final session =
+          await ConvertingFlowReadingSessionFactory(
+            legacy: LocalFlowReadingSessionFactory(),
+            converter: () async => LocalEpubFlowConversion(
+              LocalFlowConversionArtifacts(Directory('${dir.path}/cache')),
+            ),
+            loadRecords: (_) async => const FlowReadingCompatibilityRecords(),
+          ).open(
+            Publication(
+              id: _publicationId,
+              title: 'Layouts',
+              source: _publication.source,
+              format: PublicationFormat.epub,
+              assets: [
+                PublicationAsset(
+                  id: 'mixed',
+                  publicationId: _publicationId,
+                  kind: PublicationAssetKind.localFile,
+                  location: file.uri,
+                ),
+              ],
+            ),
+          );
+      try {
+        return FlowDocument(
+          publicationId: _publicationId,
+          chapters: [
+            for (var i = 0; i < session.document.chapters.length; i++)
+              await session.loadChapter(i),
+          ],
+        );
+      } finally {
+        await session.close();
+      }
+    }))!;
+    expect(book.chapters, hasLength(4));
+    expect(
+      book.chapters[1].layoutFeatures,
+      contains(FlowLayoutFeature.verticalWriting),
+    );
+    expect(
+      book.chapters[2].layoutFeatures,
+      isNot(contains(FlowLayoutFeature.fixedLayout)),
+    );
+    expect(
+      book.chapters[3].layoutFeatures,
+      contains(FlowLayoutFeature.fixedLayout),
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        sessionFactory: _FixedSessionFactory(
+          _EvidenceSession(book, scope: 'original-file'),
+        ),
+        preferences: const TextReadingPreferences(
+          epubEngine: EpubEngine.automatic,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final original = find.byType(EpubOriginalPage);
+    expect(original, findsNothing);
+    for (final index in [1, 2, 3, 0, 3]) {
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Table of contents');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('text-reader-toc-$index')));
+      await tester.pumpAndSettle();
+      if (index != 0) {
+        expect(original, findsOneWidget, reason: 'chapter $index');
+        expect(tester.widget<EpubOriginalPage>(original).initialChapter, index);
+        if (index == 3) {
+          // 模拟原版中明确选择从另一混排章的章首进入标准阅读。
+          Navigator.of(tester.element(original))
+              .pop(const TextOffsetLocator(chapterIndex: 2, offset: 0));
+        } else {
+          // 测试书库不提供原件。失败后回到标准阅读，不能立即重开当前章。
+          await tester.tap(find.text('Return to standard reading'));
+        }
+        await tester.pumpAndSettle();
+      }
+      expect(original, findsNothing);
+    }
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   testWidgets('原版原件不可用时可重试，回到标准阅读不会重复打开', (tester) async {
     const book = FlowDocument(
       publicationId: _publicationId,

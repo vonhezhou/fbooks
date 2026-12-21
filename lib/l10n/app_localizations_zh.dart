@@ -2185,6 +2185,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get audioFailedStatus => '播放失败';
 
   @override
+  String get epubImages => '本章图片';
+
+  @override
+  String get epubBookColors => '原书配色';
+
+  @override
+  String get epubMedia => '本章音视频';
+
+  @override
+  String get epubMediaEmpty => '本章没有音视频。';
+
+  @override
+  String get epubMediaUnavailable => '资源缺失或当前设备无法播放，可关闭后继续阅读。';
+
+  @override
+  String get epubAudio => '音频';
+
+  @override
+  String get epubVideo => '视频';
+
+  @override
   String get audioPlay => '播放';
 
   @override

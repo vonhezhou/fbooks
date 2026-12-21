@@ -63,9 +63,10 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
                         }
                     }
                 }
-                "position", "selection", "highlights", "hit" -> {
+                "position", "selection", "highlights", "hit", "theme" -> {
                     val argument = when (call.method) {
                         "selection" -> "-2"
+                        "theme" -> (call.arguments as? Int)?.takeIf { it in 0..4 }?.let { "[$it]" }
                         "hit" -> (call.arguments as? List<*>)?.takeIf { point ->
                             point.size == 2 && point.all { it is Int && it in 0..100000 }
                         }?.joinToString(prefix = "[", postfix = "]")

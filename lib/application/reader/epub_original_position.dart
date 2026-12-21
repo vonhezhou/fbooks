@@ -128,9 +128,12 @@ class EpubOriginalPosition {
   TextOffsetLocator? resume(
     OriginalViewport current, {
     required bool sameChapter,
+    bool jumped = false,
   }) {
     if (_initial.size != current.size ||
+        // 跨章跳回入口章时，初始视口已经是跳转后的落点。
         (sameChapter &&
+            !jumped &&
             (_initial.scroll == current.scroll ||
                 _initial.start == current.start))) {
       return null;

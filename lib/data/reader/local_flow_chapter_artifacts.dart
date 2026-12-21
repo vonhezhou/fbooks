@@ -291,6 +291,7 @@ class _LocalFlowChapterArtifacts {
           blocks: List.unmodifiable(parts.expand((p) => p.blocks)),
           embeddedFonts: first.embeddedFonts,
           layoutFeatures: first.layoutFeatures,
+          hasMixedImages: first.hasMixedImages,
         );
       }
       // 全章修订与正文摘要共用同一次规范化，避免长章再分配一份完整文本。
@@ -308,6 +309,7 @@ class _LocalFlowChapterArtifacts {
                   .convert(utf8.encode(text))
                   .toString() !=
               index.canonicalTextDigests[i] ||
+          chapter.hasMixedImages != header.hasMixedImages ||
           chapter.layoutFeatures.length != header.layoutFeatures.length ||
           !chapter.layoutFeatures.containsAll(header.layoutFeatures)) {
         throw const FormatException('Invalid chapter snapshot identity');

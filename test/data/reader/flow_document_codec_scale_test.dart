@@ -52,7 +52,7 @@ void main() {
     final codec = FlowDocumentCodec();
     final bytes = codec.encode(original);
     final root = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
-    expect(root['version'], 2);
+    expect(root['version'], FlowDocumentCodec.version);
     expect((root['styles'] as List).length, lessThan(20));
     final restored = codec.decode(bytes);
     final before = FlowTextIndex(original.chapters.single);
@@ -104,9 +104,23 @@ void main() {
     final codec = FlowDocumentCodec();
     final restored = codec.decode(jsonBytes(old));
     expect(restored.chapters.single.text, '旧正文');
-    expect(jsonDecode(utf8.decode(codec.encode(restored)))['version'], 2);
+    expect(jsonDecode(utf8.decode(codec.encode(restored)))['version'], FlowDocumentCodec.version);
     old['styles'] = <Object?>[];
     expect(() => codec.decode(jsonBytes(old)), throwsFormatException);
+  });
+
+  test('v3 必须显式保存混排信息，v2 沿用旧字段集合', () {
+    final codec = FlowDocumentCodec();
+    final data = jsonDecode(utf8.decode(codec.encode(longBook(2))));
+    final fields = data['document']['v']['chapters'][0]['v'] as Map;
+    fields.remove('hasMixedImages');
+    expect(() => codec.decode(jsonBytes(data)), throwsFormatException);
+    data['version'] = 2;
+    final legacy = codec.decode(jsonBytes(data)).chapters.single;
+    expect(legacy.hasMixedImages, isFalse);
+    expect(legacy.text, longBook(2).chapters.single.text);
+    fields['hasMixedImages'] = true;
+    expect(() => codec.decode(jsonBytes(data)), throwsFormatException);
   });
 
   test('style references reject invalid indices, cycles, unknown fields and content nodes', () {

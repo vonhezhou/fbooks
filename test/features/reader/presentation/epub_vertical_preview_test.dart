@@ -116,6 +116,29 @@ void main() {
     },
   );
 
+  testWidgets('普通竖排保留弯引号和日文符号的原文位置', (tester) async {
+    const c = FlowChapter(index: 0, title: '書', text: '甲乙丙丁戊“二〇×年―”');
+    final hits = <reading.TextRange>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            height: 156,
+            child: VerticalTextPreview.fromText(c)!.buildColumns(hits.add),
+          ),
+        ),
+      ),
+    );
+    double column(String glyph) => tester.getCenter(find.text(glyph)).dx;
+    expect(column('﹃'), lessThan(column('戊')));
+    expect(column('﹃'), column('二'));
+    expect(column('﹄'), column('―'));
+    for (final glyph in ['﹃', '二', '〇', '×', '年', '―', '﹄']) {
+      await tester.tap(find.text(glyph));
+    }
+    expect(hits.map(FlowTextIndex(c).textFor).join(), '“二〇×年―”');
+  });
+
   testWidgets(
     'Latin word space has no locator and does not shift the next hit',
     (tester) async {

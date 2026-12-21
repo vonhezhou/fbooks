@@ -24,7 +24,7 @@ class LocalEpubFlowConversion
 
   final FlowConversionArtifactRepository repository;
   final EpubSourceSnapshots sourceSnapshots;
-  static const converterVersion = 'fbooks-epub-4/epub_pro-5.6.0';
+  static const converterVersion = 'fbooks-epub-5/epub_pro-5.6.0';
   static const profileVersion = 1;
   static const chapterConverterVersion =
       '$converterVersion/chapters-2/windows-3/parts-4';

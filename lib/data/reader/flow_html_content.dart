@@ -1171,6 +1171,33 @@ String _firstFamily(String source) {
   return (match?.group(1) ?? match?.group(2) ?? match?.group(3) ?? '').trim();
 }
 
+/// 同一连续行内容中同时出现正文和图片。跨块、图注和 SVG 内部文字不拼接。
+bool flowHasMixedImages(dom.Document document) {
+  var text = false;
+  var image = false;
+  bool visit(dom.Node node) {
+    if (node is dom.Text) {
+      text = text || node.data.trim().isNotEmpty;
+      return text && image;
+    }
+    if (node is! dom.Element || _ignored.contains(node.localName)) return false;
+    final tag = node.localName;
+    if (tag == 'img' || tag == 'svg') {
+      image = true;
+      return text;
+    }
+    final block = _blockTags.contains(tag) ||
+        const {'figure', 'figcaption', 'table', 'td', 'th', 'hr', 'br'}.contains(tag);
+    if (block) text = image = false;
+    if (node.nodes.any(visit)) return true;
+    if (block) text = image = false;
+    return false;
+  }
+
+  final body = document.body;
+  return body != null && visit(body);
+}
+
 /// 使用受控 CSS 级联识别实际正文的竖排声明，包含已展开的包内样式。
 Set<FlowLayoutFeature> flowHtmlLayoutFeatures(dom.Document document) =>
     _layoutFeatures(
