@@ -1,3 +1,6 @@
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/statistics/reading_statistics.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/statistics/reading_statistics_coordinator.dart';
 import 'package:fbooks/application/statistics/reading_timer.dart';
@@ -49,7 +52,20 @@ void main() {
           ),
           readingStatisticsClockProvider.overrideWithValue(clock),
           readingStatisticsCoordinatorProvider.overrideWithValue(coordinator),
-          libraryPublicationsProvider.overrideWith((ref) => Stream.value([])),
+          libraryPublicationsProvider.overrideWith(
+            (ref) => Stream.value(const [
+              Publication(
+                id: 'book',
+                title: '漫长的旅途：沿着海岸线穿过四季的旅行手记.epub',
+                format: PublicationFormat.epub,
+                source: LibrarySource(
+                  id: 'local',
+                  kind: LibrarySourceKind.local,
+                  name: 'Local',
+                ),
+              ),
+            ]),
+          ),
           readerAssistancePreferencesProvider.overrideWith(
             (ref) async => const ReaderAssistancePreferences(),
           ),
@@ -298,6 +314,47 @@ void main() {
     await advance(tester, 10);
     expect(state(tester).record!.durationMs, 0);
   });
+  Future<void> openTimerSettings(WidgetTester tester) async {
+    final settings = find.text('Timer settings');
+    await tester.ensureVisible(settings);
+    await tester.tap(settings);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'book history excludes the active snapshot but totals count it once',
+    (tester) async {
+      final yesterday = clock.now.subtract(const Duration(days: 1));
+      await repository.save(
+        ReadingSessionRecord(
+          id: 'previous',
+          publicationId: 'book',
+          generation: 0,
+          startedAt: yesterday,
+          updatedAt: yesterday.add(const Duration(minutes: 12)),
+          durationMs: 720000,
+          pagesRead: 9,
+        ),
+      );
+      await pump(tester);
+      await advance(tester, 5);
+      await tester.tap(find.byKey(const Key('reading-timer-status')));
+      await tester.pumpAndSettle();
+      expect(repository.records, hasLength(2));
+      expect(find.textContaining('漫长的旅途'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('00:05'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('12:00'), findsOneWidget);
+      expect(find.text('Total 12:05  ·  10 page visits'), findsOneWidget);
+      expect(find.byKey(const Key('reading-idle-timeout')), findsNothing);
+    },
+  );
+
   testWidgets('failed timeout save keeps the committed choice and retries', (
     tester,
   ) async {
@@ -305,6 +362,7 @@ void main() {
     await advance(tester, 4);
     await tester.tap(find.byKey(const Key('reading-timer-status')));
     await tester.pumpAndSettle();
+    await openTimerSettings(tester);
     preferences.failSave = true;
     await tester.tap(find.byKey(const Key('reading-idle-timeout')));
     await tester.pumpAndSettle();
@@ -353,6 +411,7 @@ void main() {
       final oldId = state(tester).record!.id;
       await tester.tap(find.byKey(const Key('reading-timer-status')));
       await tester.pumpAndSettle();
+      await openTimerSettings(tester);
       final clear = find.byKey(const Key('reading-statistics-clear'));
       await tester.ensureVisible(clear);
       await tester.tap(clear);
@@ -388,6 +447,7 @@ void main() {
       await tester.tap(find.byKey(const Key('reading-timer-status')));
       await tester.pumpAndSettle();
       expect(state(tester).timer!.status, ReadingTimerStatus.waiting);
+      await openTimerSettings(tester);
       final dropdown = find.byKey(const Key('reading-idle-timeout'));
       await tester.ensureVisible(dropdown);
       await tester.tap(dropdown);
@@ -395,6 +455,11 @@ void main() {
       await tester.tap(find.text('2 minutes').last);
       await tester.pumpAndSettle();
       expect(preferences.value.idleMinutes, 2);
+      await tester.ensureVisible(find.text('Timer settings'));
+      await tester.tap(find.text('Timer settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pause after 2 min'), findsOneWidget);
+      expect(find.byType(AlertDialog), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

@@ -289,29 +289,46 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
     await showReadingStatistics(
       context,
       publicationId: widget.publicationId,
+      currentSession: () => record,
       sessionControls: ValueListenableBuilder(
         valueListenable: _updates,
         builder: (context, _, _) {
           final l10n = AppLocalizations.of(context);
           final paused = _core?.manualPaused ?? false;
-          return ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(
-              paused ? Icons.timer_off_outlined : Icons.timer_outlined,
-            ),
-            title: Text(
-              formatReadingDuration(
-                Duration(milliseconds: record?.durationMs ?? 0),
+          final theme = Theme.of(context);
+          return Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 8,
+            spacing: 8,
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.readingCurrentSession,
+                    style: theme.textTheme.labelLarge,
+                  ),
+                  Text(
+                    formatReadingDuration(
+                      Duration(milliseconds: record?.durationMs ?? 0),
+                    ),
+                    style: theme.textTheme.headlineLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text(_label(context), style: theme.textTheme.bodySmall),
+                ],
               ),
-            ),
-            subtitle: Text(_label(context)),
-            trailing: TextButton(
-              key: const Key('reading-timer-toggle'),
-              onPressed: _core == null ? null : (paused ? resume : pause),
-              child: Text(
-                paused ? l10n.readingTimerResume : l10n.readingTimerPause,
+              FilledButton(
+                key: const Key('reading-timer-toggle'),
+                onPressed: _core == null ? null : (paused ? resume : pause),
+                child: Text(
+                  paused ? l10n.readingTimerResume : l10n.readingTimerPause,
+                ),
               ),
-            ),
+            ],
           );
         },
       ),

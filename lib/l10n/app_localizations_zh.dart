@@ -2009,11 +2009,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readingStatsOperationFailed => '统计操作失败，请重试。';
 
   @override
-  String get readingStatsPolicy =>
-      '阅读操作会恢复计时，闲置超时、后台和面板会暂停。手动暂停后需点继续。页面停留满3秒计入页次，重复阅读重新计入，文字页数随排版变化。';
+  String get readingStatsRules => '统计规则';
 
   @override
-  String get readingIdleTimeout => '闲置超时';
+  String get readingStatsPolicy =>
+      '切到后台或打开面板时，计时暂停。再次操作正文后自动恢复。手动暂停后，请点「继续计时」。\n\n每页读满 3 秒计 1 页次，重读另计。文字页数随排版变化。';
+
+  @override
+  String get readingIdleTimeout => '闲置多久后暂停计时';
+
+  @override
+  String readingIdleSummary(int minutes) {
+    return '闲置 $minutes 分钟后暂停';
+  }
 
   @override
   String readingIdleMinutes(int minutes) {
@@ -2021,20 +2029,29 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get readingCurrentSession => '本次阅读';
+
+  @override
+  String get readingStatsHistory => '阅读历史';
+
+  @override
+  String get readingTimerSettings => '计时设置';
+
+  @override
   String readingStatsTotals(String duration, int pages) {
-    return '有效时长 $duration · 阅读 $pages 页次';
+    return '累计 $duration  ·  $pages 页次';
   }
 
   @override
   String readingEstimatedRemaining(String duration) {
-    return '预计剩余约 $duration（按当前页数估算）';
+    return '约剩 $duration';
   }
 
   @override
-  String get readingEstimateUnavailable => '预计剩余时间需要至少 3 个有效页次。';
+  String get readingEstimateUnavailable => '读满 3 页后估算剩余时间';
 
   @override
-  String get readingStatsEmpty => '暂无阅读记录。';
+  String get readingStatsEmpty => '暂无历史记录';
 
   @override
   String get readingStatsClear => '清除全部统计';

@@ -3818,17 +3818,29 @@ abstract class AppLocalizations {
   /// **'Statistics operation failed. Try again.'**
   String get readingStatsOperationFailed;
 
+  /// No description provided for @readingStatsRules.
+  ///
+  /// In en, this message translates to:
+  /// **'How statistics work'**
+  String get readingStatsRules;
+
   /// No description provided for @readingStatsPolicy.
   ///
   /// In en, this message translates to:
-  /// **'Reading input resumes timing. Idle timeout, backgrounding and panels pause it. Resume manual pauses explicitly. Page visits count after 3 seconds, including rereading. Text pages depend on layout.'**
+  /// **'Opening a panel or leaving the app pauses the timer. Interact with the page to resume. After a manual pause, tap Resume timer.\n\nReading a page for 3 seconds counts as one visit. Rereading counts again. Text page counts vary by layout.'**
   String get readingStatsPolicy;
 
   /// No description provided for @readingIdleTimeout.
   ///
   /// In en, this message translates to:
-  /// **'Idle timeout'**
+  /// **'Pause timer after inactivity'**
   String get readingIdleTimeout;
+
+  /// No description provided for @readingIdleSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause after {minutes} min'**
+  String readingIdleSummary(int minutes);
 
   /// No description provided for @readingIdleMinutes.
   ///
@@ -3836,28 +3848,46 @@ abstract class AppLocalizations {
   /// **'{minutes} minutes'**
   String readingIdleMinutes(int minutes);
 
+  /// No description provided for @readingCurrentSession.
+  ///
+  /// In en, this message translates to:
+  /// **'This session'**
+  String get readingCurrentSession;
+
+  /// No description provided for @readingStatsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading history'**
+  String get readingStatsHistory;
+
+  /// No description provided for @readingTimerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer settings'**
+  String get readingTimerSettings;
+
   /// No description provided for @readingStatsTotals.
   ///
   /// In en, this message translates to:
-  /// **'Active time {duration} · {pages} page visits'**
+  /// **'Total {duration}  ·  {pages} page visits'**
   String readingStatsTotals(String duration, int pages);
 
   /// No description provided for @readingEstimatedRemaining.
   ///
   /// In en, this message translates to:
-  /// **'Estimated remaining {duration} (current page count)'**
+  /// **'About {duration} left'**
   String readingEstimatedRemaining(String duration);
 
   /// No description provided for @readingEstimateUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Remaining-time estimate needs at least 3 qualified page visits.'**
+  /// **'Estimate available after 3 page visits'**
   String get readingEstimateUnavailable;
 
   /// No description provided for @readingStatsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No reading records yet.'**
+  /// **'No previous sessions'**
   String get readingStatsEmpty;
 
   /// No description provided for @readingStatsClear.

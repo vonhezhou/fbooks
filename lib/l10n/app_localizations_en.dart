@@ -2119,11 +2119,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Statistics operation failed. Try again.';
 
   @override
-  String get readingStatsPolicy =>
-      'Reading input resumes timing. Idle timeout, backgrounding and panels pause it. Resume manual pauses explicitly. Page visits count after 3 seconds, including rereading. Text pages depend on layout.';
+  String get readingStatsRules => 'How statistics work';
 
   @override
-  String get readingIdleTimeout => 'Idle timeout';
+  String get readingStatsPolicy =>
+      'Opening a panel or leaving the app pauses the timer. Interact with the page to resume. After a manual pause, tap Resume timer.\n\nReading a page for 3 seconds counts as one visit. Rereading counts again. Text page counts vary by layout.';
+
+  @override
+  String get readingIdleTimeout => 'Pause timer after inactivity';
+
+  @override
+  String readingIdleSummary(int minutes) {
+    return 'Pause after $minutes min';
+  }
 
   @override
   String readingIdleMinutes(int minutes) {
@@ -2131,21 +2139,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get readingCurrentSession => 'This session';
+
+  @override
+  String get readingStatsHistory => 'Reading history';
+
+  @override
+  String get readingTimerSettings => 'Timer settings';
+
+  @override
   String readingStatsTotals(String duration, int pages) {
-    return 'Active time $duration · $pages page visits';
+    return 'Total $duration  ·  $pages page visits';
   }
 
   @override
   String readingEstimatedRemaining(String duration) {
-    return 'Estimated remaining $duration (current page count)';
+    return 'About $duration left';
   }
 
   @override
   String get readingEstimateUnavailable =>
-      'Remaining-time estimate needs at least 3 qualified page visits.';
+      'Estimate available after 3 page visits';
 
   @override
-  String get readingStatsEmpty => 'No reading records yet.';
+  String get readingStatsEmpty => 'No previous sessions';
 
   @override
   String get readingStatsClear => 'Clear all statistics';

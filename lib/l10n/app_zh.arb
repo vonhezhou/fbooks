@@ -865,15 +865,27 @@
   "readingTimerResume": "继续计时",
   "readingStatsSavePending": "统计待保存",
   "readingStatsOperationFailed": "统计操作失败，请重试。",
-  "readingStatsPolicy": "阅读操作会恢复计时，闲置超时、后台和面板会暂停。手动暂停后需点继续。页面停留满3秒计入页次，重复阅读重新计入，文字页数随排版变化。",
-  "readingIdleTimeout": "闲置超时",
+  "readingStatsRules": "统计规则",
+  "readingStatsPolicy": "切到后台或打开面板时，计时暂停。再次操作正文后自动恢复。手动暂停后，请点「继续计时」。\n\n每页读满 3 秒计 1 页次，重读另计。文字页数随排版变化。",
+  "readingIdleTimeout": "闲置多久后暂停计时",
+  "readingIdleSummary": "闲置 {minutes} 分钟后暂停",
   "readingIdleMinutes": "{minutes} 分钟",
-  "readingStatsTotals": "有效时长 {duration} · 阅读 {pages} 页次",
-  "readingEstimatedRemaining": "预计剩余约 {duration}（按当前页数估算）",
-  "readingEstimateUnavailable": "预计剩余时间需要至少 3 个有效页次。",
-  "readingStatsEmpty": "暂无阅读记录。",
+  "readingCurrentSession": "本次阅读",
+  "readingStatsHistory": "阅读历史",
+  "readingTimerSettings": "计时设置",
+  "readingStatsTotals": "累计 {duration}  ·  {pages} 页次",
+  "readingEstimatedRemaining": "约剩 {duration}",
+  "readingEstimateUnavailable": "读满 3 页后估算剩余时间",
+  "readingStatsEmpty": "暂无历史记录",
   "readingStatsClear": "清除全部统计",
   "readingStatsClearConfirm": "清除所有书籍的阅读统计与历史，正在阅读的会话从零重新累计。",
+  "@readingIdleSummary": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "@readingIdleMinutes": {
     "placeholders": {
       "minutes": {
