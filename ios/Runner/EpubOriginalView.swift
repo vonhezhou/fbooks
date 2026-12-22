@@ -70,7 +70,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         reply(false)
         return
       }
-      if ["position", "selection", "highlights", "hit", "theme"].contains(call.method) {
+      if ["position", "selection", "highlights", "hit", "theme", "fontScale"].contains(call.method) {
         guard self.page != nil, !self.fixed, let web = self.view, let script = Self.measure else {
           reply(nil)
           return
@@ -78,6 +78,12 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         let argument: String
         switch call.method {
         case "selection": argument = "-2"
+        case "fontScale":
+          guard let percent = call.arguments as? Int, (80...200).contains(percent) else {
+            reply(nil)
+            return
+          }
+          argument = "{fontScale:\(percent)}"
         case "theme":
           guard let index = call.arguments as? Int, (0...4).contains(index) else {
             reply(nil)

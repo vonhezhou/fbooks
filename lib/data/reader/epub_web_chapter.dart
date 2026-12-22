@@ -155,6 +155,12 @@ extension EpubWebSource on EpubFlowConverter {
       return valid ? (bytes: bytes, mimeType: source.type) : null;
     }
 
+    final fixed = epubUsesFixedLayout(
+      book,
+      resources[page]!.name,
+      packageXml: package,
+    );
+
     EpubStyleResource? read(Uri url) {
       if (closed) throw StateError('EPUB web chapter closed');
       final resource = resources[url];
@@ -166,11 +172,13 @@ extension EpubWebSource on EpubFlowConverter {
       if (url == page) {
         // 保留作者标题和内联样式。HTML 解析器序列化的结果按 HTML 发送。
         final (doc, _) = _passiveDocument(decodeMarkupText(bytes));
+        var hasViewport = false;
         for (final node in doc.querySelectorAll(
           'base, meta, link, frame, portal',
         )) {
           if (node.localName == 'meta' &&
               node.attributes['name']?.toLowerCase() == 'viewport') {
+            hasViewport = true;
             continue;
           }
           if (node.localName == 'link' &&
@@ -178,6 +186,14 @@ extension EpubWebSource on EpubFlowConverter {
             continue;
           }
           node.remove();
+        }
+        // 无视口声明时 WKWebView 会按桌面宽度排版，再把整页缩到手机屏幕。
+        if (!fixed && !hasViewport) {
+          doc.head!.append(
+            dom.Element.tag('meta')
+              ..attributes['name'] = 'viewport'
+              ..attributes['content'] = 'width=device-width, initial-scale=1',
+          );
         }
         for (final node in doc.querySelectorAll('[ping]')) {
           node.attributes.remove('ping');
@@ -249,8 +265,11 @@ extension EpubWebSource on EpubFlowConverter {
           node.remove();
         }
         // 不给图片套链接，避免改变作者的子元素选择器、图文布局和原有链接。
-        for (final node in doc.querySelectorAll('[data-fbooks-theme]')) {
+        for (final node in doc.querySelectorAll(
+          '[data-fbooks-theme], [data-fbooks-scale]',
+        )) {
           node.attributes.remove('data-fbooks-theme');
+          node.attributes.remove('data-fbooks-scale');
         }
         images.clear();
         for (final node in doc.querySelectorAll('[data-fbooks-image]')) {
@@ -295,11 +314,6 @@ extension EpubWebSource on EpubFlowConverter {
     }
 
     try {
-      final fixed = epubUsesFixedLayout(
-        book,
-        resources[page]!.name,
-        packageXml: package,
-      );
       return await consume(
         EpubWebChapter._(page, fixed, links, media, images, readMedia, read),
       );

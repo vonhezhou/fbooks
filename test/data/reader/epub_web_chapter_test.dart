@@ -70,6 +70,11 @@ void main() {
       );
       await converter.useWebChapter(file, 0, (chapter) async {
         expect(chapter.isFixedLayout, !reflow);
+        final markup = utf8.decode(chapter.read(chapter.location)!.bytes);
+        expect(markup.contains('name="viewport"'), reflow);
+        if (reflow) {
+          expect(markup, contains('width=device-width, initial-scale=1'));
+        }
       });
     }
   });
@@ -93,6 +98,7 @@ void main() {
         expect(markup, contains('<h1>書名</h1>'));
         expect(markup, contains('writing-mode:vertical-rl'));
         expect(markup, contains('width=600'));
+        expect(markup, isNot(contains('width=device-width')));
         expect(markup, contains('../styles/main.css'));
         for (final token in [
           'bad()',

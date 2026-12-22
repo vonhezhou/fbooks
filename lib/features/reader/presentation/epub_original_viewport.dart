@@ -47,6 +47,12 @@ Future<({String body, int start, int end})?> readOriginalSelection(
 
 enum OriginalTheme { book, light, gray, sepia, dark }
 
+Future<bool> applyOriginalFontScale(MethodChannel channel, int percent) async {
+  if (percent < 80 || percent > 200) return false;
+  final result = await _read(channel, 'fontScale', percent);
+  return result is List && result.length == 1 && result.single == percent;
+}
+
 Future<bool> applyOriginalTheme(
   MethodChannel channel,
   OriginalTheme theme,

@@ -2,6 +2,19 @@
 ((seek) => {
   const body = document.body;
   if (!body || body.querySelector('input,textarea,select,[contenteditable]')) return null;
+  // 让正文重新排版，保留书中不同元素的字号比例和已有高亮。复位时还原作者样式。
+  if (Number.isInteger(seek?.fontScale)) {
+    const percent = seek.fontScale;
+    if (percent < 80 || percent > 200 || !document.head) return null;
+    document.head.querySelector('style[data-fbooks-scale]')?.remove();
+    if (percent !== 100) {
+      const style = document.createElement('style');
+      style.setAttribute('data-fbooks-scale', '');
+      style.textContent = 'body { zoom:' + percent + '%!important; }';
+      document.head.appendChild(style);
+    }
+    return [percent];
+  }
   // 只在 head 覆盖颜色。不要重载、重写正文或清空已有的 Highlight 范围。
   if (Array.isArray(seek) && seek.length === 1) {
     const id = seek[0];

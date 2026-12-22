@@ -16,6 +16,16 @@ void main() {
     binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
   });
 
+  test('原版字号只接受范围内的比例和对应平台回执', () async {
+    response = '[125]';
+    expect(await applyOriginalFontScale(channel, 125), isTrue);
+    expect(await applyOriginalFontScale(channel, 100), isFalse);
+    response = [100.0];
+    expect(await applyOriginalFontScale(channel, 100), isTrue);
+    response = [201];
+    expect(await applyOriginalFontScale(channel, 201), isFalse);
+  });
+
   test('主题核对宿主实际应用编号，图片与批注分开命中', () async {
     response = '[4]';
     expect(await applyOriginalTheme(channel, OriginalTheme.dark), isTrue);

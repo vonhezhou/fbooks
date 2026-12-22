@@ -203,37 +203,67 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
   }
 
   OriginalTheme _theme = OriginalTheme.book;
+  int _fontScale = 100;
 
-  Future<void> _chooseTheme() async {
+  Future<void> _chooseStyle<T extends Object>(
+    String title,
+    T current,
+    Map<T, String> options,
+    Future<bool> Function(_OriginalChapterState, T) apply,
+    ValueChanged<T> remember,
+  ) async {
     final state = _key.currentState;
     if (state == null || !state.canStyle) return;
-    final strings = AppLocalizations.of(context);
-    final selected = await showDialog<OriginalTheme>(
+    final selected = await showDialog<T>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text(strings.readerBackground),
+        title: Text(title),
         children: [
-          for (final option in OriginalTheme.values)
+          for (final option in options.entries)
             ListTile(
-              selected: option == _theme,
-              trailing: option == _theme ? const Icon(Icons.check) : null,
-              title: Text(switch (option) {
-                OriginalTheme.book => strings.epubBookColors,
-                OriginalTheme.light => strings.light,
-                OriginalTheme.gray => strings.readerBackgroundGray,
-                OriginalTheme.sepia => strings.readerBackgroundSepia,
-                OriginalTheme.dark => strings.dark,
-              }),
-              onTap: () => Navigator.pop(context, option),
+              selected: option.key == current,
+              trailing: option.key == current ? const Icon(Icons.check) : null,
+              title: Text(option.value),
+              onTap: () => Navigator.pop(context, option.key),
             ),
         ],
       ),
     );
-    if (selected == null || !mounted || state != _key.currentState) return;
-    if (await state.applyTheme(selected)) {
-      if (mounted && state == _key.currentState) _theme = selected;
+    if (selected == null ||
+        selected == current ||
+        !mounted ||
+        state != _key.currentState) {
+      return;
+    }
+    if (await apply(state, selected) && mounted && state == _key.currentState) {
+      remember(selected);
     }
   }
+
+  Future<void> _chooseTheme() {
+    final strings = AppLocalizations.of(context);
+    return _chooseStyle(
+      strings.readerBackground,
+      _theme,
+      {
+        OriginalTheme.book: strings.epubBookColors,
+        OriginalTheme.light: strings.light,
+        OriginalTheme.gray: strings.readerBackgroundGray,
+        OriginalTheme.sepia: strings.readerBackgroundSepia,
+        OriginalTheme.dark: strings.dark,
+      },
+      (state, theme) => state.applyTheme(theme),
+      (theme) => _theme = theme,
+    );
+  }
+
+  Future<void> _chooseFontScale() => _chooseStyle(
+    AppLocalizations.of(context).textSize,
+    _fontScale,
+    {for (final scale in [80, 100, 110, 125, 150, 175, 200]) scale: '$scale%'},
+    (state, scale) => state.applyFontScale(scale),
+    (scale) => _fontScale = scale,
+  );
 
   final _media = EpubMediaDialog();
 
@@ -433,6 +463,11 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                     ),
                   if (canStyle)
                     PopupMenuItem(
+                      value: _chooseFontScale,
+                      child: Text(strings.textSize),
+                    ),
+                  if (canStyle)
+                    PopupMenuItem(
                       value: _chooseTheme,
                       child: Text(strings.readerBackground),
                     ),
@@ -513,6 +548,7 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                           ? widget.initialPosition
                           : null),
                   theme: _theme,
+                  fontScale: _fontScale,
                   onReady: () {
                     if (mounted && attempt == _attempt) setState(() {});
                   },
@@ -615,6 +651,7 @@ class _OriginalChapter extends StatefulWidget {
     required this.initial,
     required this.onMapped,
     required this.theme,
+    required this.fontScale,
     required this.onReady,
     required this.onUnmapped,
     required this.highlights,
@@ -629,6 +666,7 @@ class _OriginalChapter extends StatefulWidget {
   final TextOffsetLocator? initial;
   final VoidCallback onMapped;
   final OriginalTheme theme;
+  final int fontScale;
   final VoidCallback onReady;
   final VoidCallback onUnmapped;
   final ValueChanged<FlowLinkTarget> onLink;
@@ -676,9 +714,22 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     }
   }
 
-  Future<bool> applyTheme(OriginalTheme theme) async {
+  Future<bool> applyTheme(OriginalTheme theme) =>
+      _applyStyle((channel) => applyOriginalTheme(channel, theme));
+
+  Future<bool> applyFontScale(int percent) => _applyStyle((channel) async {
+    // 首次载入时由 _preparePosition 恢复位置。阅读中换字号则锚定当前原文。
+    final before = _ready ? await readOriginalViewport(channel) : null;
+    if (!mounted || !await applyOriginalFontScale(channel, percent)) return false;
+    if (mounted && before != null && before.scroll != (0, 0)) {
+      await readOriginalViewport(channel, seek: before.start);
+    }
+    return true;
+  });
+
+  Future<bool> _applyStyle(Future<bool> Function(MethodChannel) apply) async {
     try {
-      if (await applyOriginalTheme(_channel!, theme)) return true;
+      if (await apply(_channel!)) return true;
     } on Exception {
       // 宿主缺少脚本或章节已关闭时仍可继续阅读。
     }
@@ -913,6 +964,10 @@ class _OriginalChapterState extends State<_OriginalChapter> {
           if (_ready) return null;
           if (_canMeasure && widget.theme != OriginalTheme.book) {
             await applyTheme(widget.theme);
+            if (!mounted) return null;
+          }
+          if (_canMeasure && widget.fontScale != 100) {
+            await applyFontScale(widget.fontScale);
             if (!mounted) return null;
           }
           await _preparePosition(channel);
