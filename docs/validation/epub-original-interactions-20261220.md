@@ -2,7 +2,7 @@
 
 2026-12-20，macOS 实机、iPhone 17 模拟器和 Android 模拟器均确认系统朗读及 EPUB 同步音频有声，正文逐段跟随。
 Apple 选词和查词结果分平台记录。后续见[移动端播放跟随复验](#移动端播放跟随复验)
-和[阅读清单](../../tasks/reader-feature-backlog.md#普通竖排与-epub-原版阅读)。
+和[双引擎验收记录](../../tasks/reader-feature-backlog-archive-20261223.md#普通竖排与-epub-原版阅读)。
 
 ## 样本与方法
 
