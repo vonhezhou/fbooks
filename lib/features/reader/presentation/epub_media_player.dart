@@ -60,10 +60,12 @@ class _PlayerState extends ConsumerState<_Player> {
   EpubOriginal? _owned;
   EpubChapterMedia? _source;
   VideoPlayerController? _controller;
+  Completer<void>? _cancelInitialization;
   bool _failed = false;
   bool _loading = true;
   bool _video = false;
   double? _drag;
+  int _seekRevision = 0;
 
   @override
   void initState() {
@@ -121,10 +123,32 @@ class _PlayerState extends ConsumerState<_Player> {
     final controller = await ref.read(prepareEpubMediaProvider)(data);
     if (!mounted) return controller.dispose();
     _controller = controller;
-    await controller.initialize();
+    await _initialize(controller);
     if (!mounted) return;
     setState(() => _loading = false);
     await _resume(controller);
+  }
+
+  Future<void> _initialize(VideoPlayerController controller) async {
+    // 不支持的本地视频可能只收到结束事件，或始终收不到就绪和错误事件。
+    final cancel = _cancelInitialization = Completer<void>();
+    void checkEnd() {
+      final value = controller.value;
+      if (!value.isInitialized && value.isCompleted && !cancel.isCompleted) {
+        cancel.completeError(StateError('Media ended before initialization'));
+      }
+    }
+
+    controller.addListener(checkEnd);
+    try {
+      await Future.any([
+        cancel.future,
+        controller.initialize(),
+      ]).timeout(const Duration(seconds: 15));
+    } finally {
+      controller.removeListener(checkEnd);
+      _cancelInitialization = null;
+    }
   }
 
   Future<void> _resume(VideoPlayerController controller) async {
@@ -134,6 +158,8 @@ class _PlayerState extends ConsumerState<_Player> {
 
   @override
   void dispose() {
+    final cancel = _cancelInitialization;
+    if (cancel != null && !cancel.isCompleted) cancel.complete();
     unawaited(_owned?.close());
     unawaited(_controller?.dispose());
     super.dispose();
@@ -234,12 +260,17 @@ class _PlayerState extends ConsumerState<_Player> {
                           0,
                           duration,
                         ),
-                    onChanged: (v) => setState(() => _drag = v),
+                    onChanged: (v) => setState(() {
+                      _seekRevision++;
+                      _drag = v;
+                    }),
                     onChangeEnd: (v) => _guard(() async {
+                      // iOS 暂停时，上一次跳转可能直到下一次拖动才完成。
+                      final revision = _seekRevision;
                       await controller.seekTo(
                         Duration(milliseconds: v.round()),
                       );
-                      if (mounted) {
+                      if (mounted && revision == _seekRevision) {
                         setState(() => _drag = null);
                       }
                     }),

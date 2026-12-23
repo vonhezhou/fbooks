@@ -1890,7 +1890,15 @@ Flutter 是默认引擎。iOS、macOS 和 Android 可从工具栏打开[原版�
 固定页、无法完整分列的竖排和段内图文混排可进入原版。Windows 和 Linux 保留 Flutter。
 转换器在拆块前识别同一段内的图片和正文，独立图片与另起的图注不会合并判断。
 关闭原版后，标准阅读停留在返回的目标章，即使在原版内换过章也不会立即重开。
+原版返回有效原文位置或明确指定的章首时，标准阅读收起工具栏，避免遮住目标首行。取消或加载失败且没有返回位置时，保留原界面。
 从标准阅读切到另一章时重新判断，回访同样适用。见[混合版式验收](validation/epub-mixed-layout-20261219.md)。
+
+[原版视图](../lib/features/reader/presentation/epub_original_page.dart)通过 Flutter Platform Views 直接嵌入
+[Apple WKWebView](../ios/Runner/EpubOriginalView.swift) 和 [Android WebView](../android/app/src/main/kotlin/com/github/vonhezhou/fbooks/EpubOriginalView.kt)，
+经 MethodChannel 调用打包的定位脚本。未接入 epub.js 或第三方 Flutter WebView 插件。
+原版默认连续滚动，完成整章映射的普通从左到右横排可在当前会话切换 CSS 多栏分页。
+翻页使用当前栏宽，跨章仅接受明确的边界回执。旋转和缩放按原文偏移重新定位，栏号不写入进度。
+固定页、竖排和无法核对的章节保留原显示方式。见[横排分页真机验收](validation/epub-original-pagination-20261222.md)。
 
 [原版会话](../lib/data/reader/local_epub_original.dart)核对原件摘要，用章节来源键唯一匹配 OPF 和 spine，
 在独立 isolate 按需读取本章 XHTML 及声明的样式、图片和字体。Apple 使用非持久 WKWebView 和自定义协议，

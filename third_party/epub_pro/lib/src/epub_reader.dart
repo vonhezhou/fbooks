@@ -100,8 +100,14 @@ class EpubReader {
   ///
   /// The caller owns [epubArchive] and its backing stream and must keep both
   /// open until all reads complete. This method does not close either handle.
-  static Future<EpubBookRef> openArchive(Archive epubArchive) async {
-    final schema = await SchemaReader.readSchema(epubArchive);
+  static Future<EpubBookRef> openArchive(
+    Archive epubArchive, {
+    bool allowSpineFallback = false,
+  }) async {
+    final schema = await SchemaReader.readSchema(
+      epubArchive,
+      allowSpineFallback: allowSpineFallback,
+    );
     final title = schema.package!.metadata!.titles
         .firstWhere((String name) => true, orElse: () => '');
     final authors = schema.package!.metadata!.creators

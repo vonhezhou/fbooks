@@ -42,6 +42,8 @@ class MediaOverlayController {
   Timer? _pendingSave;
   int _epoch = 0;
   int? _loadedCue;
+  int _lastLoadedCue = 0;
+  Duration _clipEnd = Duration.zero;
   bool _ready = false, _closing = false, _closed = false;
   bool _valid(int token) => !_closing && !_closed && token == _epoch;
 
@@ -232,6 +234,17 @@ class MediaOverlayController {
     if (_valid(token)) await _playCue(token);
   });
 
+  Duration? _cueEnd(MediaOverlayCue cue, Duration duration) {
+    final end = cue.end ?? duration;
+    if (cue.begin >= duration || end <= cue.begin) return null;
+    if (end <= duration) return end;
+    // 同一 M4A 在 iOS 上实测比容器时长短 50 ms，只向内裁剪资源尾端。
+    final tolerance = cue.audioResource.toLowerCase().endsWith('.m4a')
+        ? const Duration(milliseconds: 50)
+        : const Duration(milliseconds: 1);
+    return end - duration <= tolerance ? duration : null;
+  }
+
   Future<void> _playCue(int token) async {
     final cue = _state.cue;
     final session = _session;
@@ -245,15 +258,8 @@ class MediaOverlayController {
     );
     if (!_valid(token)) return;
     final declaredEnd = cue.end ?? duration;
-    var end = declaredEnd;
-    // 同一 M4A 在 iOS 上实测比容器时长短 50 ms，只向内裁剪资源尾端。
-    final tolerance = cue.audioResource.toLowerCase().endsWith('.m4a')
-        ? const Duration(milliseconds: 50)
-        : const Duration(milliseconds: 1);
-    if (end > duration && end - duration <= tolerance) {
-      end = duration;
-    }
-    if (cue.begin >= duration || end > duration || end <= cue.begin) {
+    final end = _cueEnd(cue, duration);
+    if (end == null) {
       throw StateError('Media Overlay interval exceeds the audio duration');
     }
     var position = _state.position;
@@ -268,10 +274,26 @@ class MediaOverlayController {
       throw StateError('Saved narration position exceeds its audio interval');
     }
     final start = position == end ? cue.begin : position;
+    // 同一资源中首尾相接的片段共用一次解码，间隙、重叠和未验证的区间仍分开加载。
+    final cues = _state.plan!.cues;
+    var last = _state.cueIndex;
+    var clipEnd = end;
+    while (last + 1 < cues.length && clipEnd < duration) {
+      final next = cues[last + 1];
+      if (next.audioResource != cue.audioResource || next.begin != clipEnd) {
+        break;
+      }
+      final nextEnd = _cueEnd(next, duration);
+      if (nextEnd == null) break;
+      clipEnd = nextEnd;
+      last++;
+    }
     _loadedCue = null;
-    await engine.load(file, start, clipStart: cue.begin, clipEnd: end);
+    await engine.load(file, start, clipStart: cue.begin, clipEnd: clipEnd);
     if (!_valid(token)) return;
     _loadedCue = _state.cueIndex;
+    _lastLoadedCue = last;
+    _clipEnd = clipEnd;
     await engine.setRate(_state.rate);
     await media.initializeAudio(
       play: play,
@@ -281,7 +303,7 @@ class MediaOverlayController {
       previous: previousCue,
       select: (index) =>
           index == 0 ? selectCue(_state.cueIndex) : Future.value(),
-      seek: (position) => seek(cue.begin + position),
+      seek: (position) => seek((_state.cue?.begin ?? Duration.zero) + position),
     );
     if (!_valid(token)) return;
     await media.setAudioActive(true);
@@ -298,13 +320,7 @@ class MediaOverlayController {
     if (_loadedCue == _state.cueIndex &&
         _state.cue != null &&
         _state.end > Duration.zero) {
-      final position = Duration(
-        microseconds: engine.state.position.inMicroseconds.clamp(
-          _state.cue!.begin.inMicroseconds,
-          _state.end.inMicroseconds,
-        ),
-      );
-      _emit(AudioPlaybackStatus.paused, position: position);
+      _reportPosition(AudioPlaybackStatus.paused, engine.state.position);
     }
     await _save();
   }
@@ -439,6 +455,31 @@ class MediaOverlayController {
     _emit(AudioPlaybackStatus.idle);
   });
 
+  void _reportPosition(AudioPlaybackStatus status, Duration clock) {
+    final cues = _state.plan!.cues;
+    var index = _state.cueIndex;
+    var end = _state.end;
+    // 时钟回调可能跨过多个短句，暂停时也要按最新时钟保存对应的正文位置。
+    while (index < _lastLoadedCue &&
+        _state.position != _state.end &&
+        (clock >= end || status == AudioPlaybackStatus.completed)) {
+      index++;
+      end = index == _lastLoadedCue ? _clipEnd : cues[index + 1].begin;
+    }
+    _loadedCue = index;
+    _emit(
+      status,
+      cueIndex: index,
+      end: end,
+      position: Duration(
+        microseconds: clock.inMicroseconds.clamp(
+          cues[index].begin.inMicroseconds,
+          end.inMicroseconds,
+        ),
+      ),
+    );
+  }
+
   void _engineChanged(AudioEngineState value) {
     if (!_ready || _closed || _state.cue == null) return;
     if (value.error != null) {
@@ -446,19 +487,13 @@ class MediaOverlayController {
       unawaited(_fail(value.error!));
       return;
     }
-    final position = Duration(
-      microseconds: value.position.inMicroseconds.clamp(
-        _state.cue!.begin.inMicroseconds,
-        _state.end.inMicroseconds,
-      ),
-    );
-    _emit(
+    _reportPosition(
       value.completed
           ? AudioPlaybackStatus.completed
           : value.playing
           ? AudioPlaybackStatus.playing
           : AudioPlaybackStatus.paused,
-      position: position,
+      value.position,
     );
     if (value.completed) {
       _ready = false;

@@ -40,6 +40,7 @@ class _Controller extends VideoPlayerController {
   final ready = Completer<void>();
   bool released = false;
   int plays = 0;
+  Completer<void>? seekGate;
   @override
   Future<void> initialize() async {
     await ready.future;
@@ -61,8 +62,10 @@ class _Controller extends VideoPlayerController {
   @override
   Future<void> pause() async => value = value.copyWith(isPlaying: false);
   @override
-  Future<void> seekTo(Duration position) async =>
-      value = value.copyWith(position: position);
+  Future<void> seekTo(Duration position) async {
+    await seekGate?.future;
+    value = value.copyWith(position: position);
+  }
   @override
   Future<void> dispose() async {
     released = true;
@@ -141,6 +144,67 @@ void main() {
     await tester.tap(find.byType(CloseButton));
     await tester.pumpAndSettle();
     expect(controller.released, isTrue);
+    expect(source.closed, isFalse);
+  });
+
+  testWidgets('暂停视频连续跳转，前一次完成时滑块仍显示最新目标', (tester) async {
+    await open(tester, index: 2);
+    controller.ready.complete();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.pause));
+    await tester.pumpAndSettle();
+
+    final slider = find.byType(Slider);
+    double shown() => tester.widget<Slider>(slider).value;
+    final center = tester.getCenter(slider);
+    final first = controller.seekGate = Completer<void>();
+    await tester.tapAt(center + const Offset(40, 0));
+    await tester.pumpAndSettle();
+    final forward = shown();
+    final second = controller.seekGate = Completer<void>();
+    await tester.tapAt(center - const Offset(40, 0));
+    await tester.pumpAndSettle();
+    final back = shown();
+    expect(back, lessThan(forward));
+    first.complete();
+    await tester.pumpAndSettle();
+    expect(shown(), back);
+    second.complete();
+    await tester.pumpAndSettle();
+    expect(shown(), back.roundToDouble());
+    await tester.tap(find.byIcon(Icons.play_arrow));
+    await tester.pumpAndSettle();
+    controller.value = controller.value.copyWith(
+      position: const Duration(seconds: 31),
+    );
+    await tester.pump();
+    expect(shown(), 31000);
+  });
+
+  testWidgets('解码器在初始化前报告结束时释放资源，迟到的就绪事件不能启动播放', (tester) async {
+    await open(tester, index: 2);
+    controller.value = controller.value.copyWith(isCompleted: true);
+    await tester.pump();
+    await tester.pump();
+    expect(find.textContaining('cannot be played'), findsOneWidget);
+    expect(controller.released, isTrue);
+    controller.ready.complete();
+    await tester.pumpAndSettle();
+    expect(controller.plays, 0);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(find.text('read'), findsOneWidget);
+  });
+
+  testWidgets('解码器始终没有回执时退出加载，关闭后可继续阅读', (tester) async {
+    await open(tester, index: 2);
+    await tester.pump(const Duration(seconds: 15));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('cannot be played'), findsOneWidget);
+    expect(controller.released, isTrue);
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(find.text('read'), findsOneWidget);
     expect(source.closed, isFalse);
   });
 

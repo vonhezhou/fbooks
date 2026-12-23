@@ -12,6 +12,7 @@ import '../speech/speech_controller_test.dart' show speechTick;
 
 void main() {
   late TestAudioEngine engine;
+  late TestAudioMedia media;
   late MemoryOverlayProgress progress;
   late TestOverlaySessions sessions;
   late MediaOverlayController controller;
@@ -21,7 +22,7 @@ void main() {
     progress: progress,
     publications: TestOverlayPublications(),
     sessions: sessions,
-    media: TestAudioMedia(),
+    media: media = TestAudioMedia(),
     cacheRoot: () async => Uri.directory('/tmp/overlay-cache'),
   );
   setUp(() {
@@ -66,6 +67,68 @@ void main() {
       expect(controller.state.position, const Duration(seconds: 5));
     },
   );
+  test('连续配音不重新加载，系统拖动与恢复使用当前句的时间', () async {
+    final plan = overlayPlan();
+    final last = plan.cues.last;
+    sessions.plan = MediaOverlayPlan(
+      revision: plan.revision,
+      cues: [
+        plan.cues.first,
+        MediaOverlayCue(
+          audioResource: last.audioResource,
+          begin: const Duration(seconds: 6),
+          end: last.end,
+          locator: last.locator,
+          text: last.text,
+        ),
+      ],
+    );
+    await controller.start('overlay-book');
+    expect(engine.state.duration, last.end);
+    expect(controller.state.end, const Duration(seconds: 6));
+    engine.at(const Duration(seconds: 6));
+    expect(controller.state.cueIndex, 1);
+    expect(controller.state.status, AudioPlaybackStatus.playing);
+    expect(controller.state.end, last.end);
+    await media.seekTrack(const Duration(seconds: 1));
+    expect(engine.seekPositions.single, const Duration(seconds: 7));
+    expect(engine.loadPositions, [const Duration(seconds: 2)]);
+    await controller.pause();
+    expect(progress.value!.cueIndex, 1);
+    expect(progress.value!.position, const Duration(seconds: 7));
+    await controller.play();
+    expect(engine.loadPositions.last, const Duration(seconds: 7));
+  });
+  test('短句跨越多个回调边界，末段只裁剪解码尾差且不跨资源', () async {
+    final plan = overlayPlan();
+    MediaOverlayCue cue(int begin, int end, [String file = 'book.m4a']) =>
+        MediaOverlayCue(
+          audioResource: file,
+          begin: Duration(milliseconds: begin),
+          end: Duration(milliseconds: end),
+          locator: plan.cues.last.locator,
+          text: plan.cues.last.text,
+        );
+    sessions.plan = MediaOverlayPlan(
+      revision: plan.revision,
+      cues: [
+        plan.cues.first,
+        cue(6000, 6100),
+        cue(6100, 8000),
+        cue(8000, 30050, 'next.m4a'),
+      ],
+    );
+    await controller.start('overlay-book');
+    expect(engine.state.duration, const Duration(seconds: 8));
+    engine.at(const Duration(milliseconds: 6230));
+    expect(controller.state.cueIndex, 2);
+    engine.at(const Duration(seconds: 8), completed: true);
+    await speechTick();
+    await speechTick();
+    expect(controller.state.cueIndex, 3);
+    expect(engine.loadPositions.length, 2);
+    expect(controller.state.end, const Duration(seconds: 30));
+  });
   test('native completion advances the ordered timeline and skips unvoiced audio gaps', () async {
     await controller.start('overlay-book');
     engine.at(const Duration(seconds: 6), completed: true);
@@ -243,6 +306,21 @@ void main() {
         ],
       );
     }
+
+    test('手动拖到句尾后暂停仍保存本句，重新播放后连续跟随至裁剪尾端', () async {
+      setLastCue(30050, beginMs: 6000);
+      await controller.start('overlay-book');
+      await controller.seek(const Duration(seconds: 6));
+      await controller.pause();
+      expect(progress.value!.cueIndex, 0);
+      expect(progress.value!.position, const Duration(seconds: 6));
+      await controller.play();
+      engine.at(const Duration(seconds: 30), completed: true);
+      await speechTick();
+      expect(controller.state.cueIndex, 1);
+      expect(controller.state.end, const Duration(seconds: 30));
+      expect(controller.state.status, AudioPlaybackStatus.completed);
+    });
 
     test('automatic advance clips a 50 ms decoder shortfall', () async {
       setLastCue(30050);

@@ -206,6 +206,7 @@ class TestAudioEngine implements AudioEngine {
 
 class TestAudioMedia implements AudioMedia {
   bool active = false;
+  late Future<void> Function(Duration) seekTrack;
   @override
   Future<void> initializeAudio({
     required Future<void> Function() play,
@@ -215,7 +216,9 @@ class TestAudioMedia implements AudioMedia {
     required Future<void> Function() previous,
     required Future<void> Function(int) select,
     required Future<void> Function(Duration) seek,
-  }) async {}
+  }) async {
+    seekTrack = seek;
+  }
   @override
   Future<void> setAudioActive(bool value) async {
     active = value;

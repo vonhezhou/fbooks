@@ -142,9 +142,9 @@ class NavigationReader {
     } else {
       //Version 3
 
-      final tocManifestItem = package.manifest?.items.firstWhereOrNull(
-        (element) => element.properties == 'nav',
-      );
+      final tocManifestItem = package.manifest?.items.where(
+        (item) => item.properties?.split(RegExp(r'[ \t\r\n]+')).contains('nav') == true,
+      ).singleOrNull;
       if (tocManifestItem == null) {
         throw Exception(
           'EPUB parsing error: TOC item, not found in EPUB manifest.',
@@ -196,7 +196,10 @@ class NavigationReader {
           'EPUB parsing error: TOC file does not contain head element.',
         );
       }
-      final navMapNode = navNode.findElements('ol').single;
+      final navMapNode = navNode.findElements('ol').singleOrNull;
+      if (navMapNode == null) {
+        throw const FormatException('Invalid EPUB navigation list');
+      }
 
       final navMap = readNavigationMapV3(navMapNode);
 

@@ -104,6 +104,49 @@ import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 
 void main() {
+  testWidgets('原版取消时保留工具栏，接续原文时收起工具栏并可再次唤出', (tester) async {
+    const chapter = FlowChapter(
+      index: 0,
+      title: 'First',
+      text: 'Before\nTarget',
+      sourceKey: 'epub:a.xhtml#',
+    );
+    const book = FlowDocument(publicationId: _publicationId, chapters: [chapter]);
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        sessionFactory: _FixedSessionFactory(
+          _EvidenceSession(book, scope: 'original-file'),
+        ),
+        preferences: const TextReadingPreferences(mode: TextReadingMode.scroll),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _showReaderControls(tester);
+    final controls = find.byTooltip('Reading settings').hitTestable();
+    await tapReaderAction(tester, 'Original layout');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Return to standard reading'));
+    await tester.pumpAndSettle();
+    expect(controls, findsOneWidget);
+
+    await tapReaderAction(tester, 'Original layout');
+    await tester.pumpAndSettle();
+    final index = FlowTextIndex(chapter);
+    final target = index.text.indexOf('Target');
+    Navigator.of(tester.element(find.byType(EpubOriginalPage))).pop(
+      TextOffsetLocator(
+        chapterIndex: 0,
+        offset: 0,
+        textRange: index.range(target, target),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(controls, findsNothing);
+    await _showReaderControls(tester);
+    expect(controls, findsOneWidget);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   testWidgets('混合版式自动选择在离开已关闭的原版章节后恢复', (tester) async {
     final book = (await tester.runAsync(() async {
       final dir = await Directory.systemTemp.createTemp('fbooks-mixed-');
@@ -1177,6 +1220,43 @@ void main() {
       await tester.pumpAndSettle();
     },
   );
+
+  testWidgets('竖排复制只写入选区原文，保留引号、标点和空格', (tester) async {
+    final writes = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') writes.add(call.arguments);
+        return null;
+      },
+    );
+    const chapter = FlowChapter(
+      index: 0,
+      sourceKey: 'epub:plain.xhtml#',
+      title: 'Plain',
+      text: '甲“春眠，A B。”乙',
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        const FlowDocument(publicationId: _publicationId, chapters: [chapter]),
+        preferences: const TextReadingPreferences(
+          epubWritingMode: EpubWritingMode.vertical,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.longPress(find.text('﹃'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('﹄'));
+    await tester.pumpAndSettle();
+    expect(writes, isEmpty);
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+    expect(writes, [
+      {'text': '“春眠，A B。”'},
+    ]);
+    expect(find.byTooltip('Copy'), findsNothing);
+  });
 
   testWidgets(
     'vertical dictionary misses leave controls usable for immediate reselection',

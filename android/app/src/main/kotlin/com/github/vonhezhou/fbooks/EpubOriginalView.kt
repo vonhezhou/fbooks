@@ -63,9 +63,11 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
                         }
                     }
                 }
-                "position", "selection", "highlights", "hit", "theme", "fontScale" -> {
+                "position", "selection", "highlights", "hit", "theme", "fontScale", "pagination" -> {
                     val argument = when (call.method) {
                         "selection" -> "-2"
+                        "pagination" -> (call.arguments as? Int)?.takeIf { it in -2..2 }
+                            ?.let { "{page:$it}" }
                         "fontScale" -> (call.arguments as? Int)?.takeIf { it in 80..200 }
                             ?.let { "{fontScale:$it}" }
                         "theme" -> (call.arguments as? Int)?.takeIf { it in 0..4 }?.let { "[$it]" }

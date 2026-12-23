@@ -45,6 +45,42 @@ Future<({String body, int start, int end})?> readOriginalSelection(
   return null;
 }
 
+enum OriginalPageAction {
+  last(-2),
+  previous(-1),
+  scroll(0),
+  paginate(1),
+  next(2);
+
+  const OriginalPageAction(this.code);
+  final int code;
+}
+
+enum OriginalPageResult { applied, boundary, unavailable }
+
+Future<OriginalPageResult> changeOriginalPage(
+  MethodChannel channel,
+  OriginalPageAction action,
+) async {
+  try {
+    final result = await _read(channel, 'pagination', action.code);
+    if (action == OriginalPageAction.scroll) {
+      return result is List && result.length == 1 && result.single == 0
+          ? OriginalPageResult.applied
+          : OriginalPageResult.unavailable;
+    }
+    if (result case [1]) return OriginalPageResult.applied;
+    if (result case [0]
+        when action == OriginalPageAction.previous ||
+            action == OriginalPageAction.next) {
+      return OriginalPageResult.boundary;
+    }
+  } on Exception {
+    // 通道关闭或超时时不能把失败当成章末。
+  }
+  return OriginalPageResult.unavailable;
+}
+
 enum OriginalTheme { book, light, gray, sepia, dark }
 
 Future<bool> applyOriginalFontScale(MethodChannel channel, int percent) async {

@@ -1,6 +1,6 @@
 # 阅读器剩余任务
 
-更新于 2026-12-21。优先级见[路线图](../docs/roadmap.md)。Mac 已完成双引擎性能采样，跨引擎定位、原版交互与失败恢复已在 Mac 和模拟器分项验收。移动真机补验待设备可用后进行。
+更新于 2026-12-23。优先级见[路线图](../docs/roadmap.md)。Mac 已完成双引擎性能采样，跨引擎定位、原版交互与失败恢复已在 Mac 和模拟器分项验收。移动真机已完成普通横排分页和普通竖排补验。
 
 ## 换机真机验收
 
@@ -18,8 +18,9 @@
 - [x] **LATER-04M：正文音视频接入与双引擎点按**。Flutter 和原版共用应用内播放器，WebView 保持资源隔离。
   macOS 实机窗口及 Android、iOS 模拟器均通过播放、暂停、拖动、继续播放、关闭清理、缺失资源恢复和跨章阅读。
   详见[双引擎点按记录](../docs/validation/epub-chapter-media-20261219.md)。
-- [ ] **LATER-04M：正文音视频真机补验**。用有声素材在 macOS 补验出声与音画同步，在 Android、iOS 真机核对两种入口、出声与画面、
-  拖动、换章及退出释放，确认缺失资源和不支持的编码不会阻断阅读。
+- [x] **LATER-04M：正文音视频真机播放与恢复**。双端已复核[播放和损坏资源恢复](../docs/validation/epub-chapter-media-20261219.md#移动真机补验)、[暂停时连续跳转](../docs/validation/epub-chapter-media-20261219.md#暂停时连续跳转)及[不支持的编码与加载恢复](../docs/validation/epub-chapter-media-20261219.md#不支持的编码与加载恢复)。
+  [iPhone 原生网页点按](../docs/validation/epub-chapter-media-20261219.md#iphone-原生网页点按)已核对动态画面和异常恢复。Mac、iPhone 和 Redmi 均已核对[暂停跳转与续播画面](../docs/validation/epub-chapter-media-20261219.md#暂停跳转画面与-apple-本地补丁)。
+- [ ] **LATER-04M：正文音视频人工听测**。在 Mac、iPhone 和 Redmi 检查实际出声和音画同步。
 
 ### 原版图片与主题
 
@@ -28,33 +29,39 @@
 
 ### 普通竖排与 EPUB 原版阅读
 
+- [x] **原版横排分页**。iPhone 12 mini 和 Redmi K70 Pro 已核对按钮、滑动、跨章往返、书签、字号、旋转及返回标准阅读。见[真机记录](../docs/validation/epub-original-pagination-20261222.md)。
+- [x] **原版分页补验**。iPhone 和 Redmi 均已核对[长表分页与图片预览](../docs/validation/epub-original-pagination-20261222.md#图文分页真机补验)、切入分窗章降级及回访普通章恢复分页。
 - [x] **LATER-04I：混合版式自动选择**。macOS 实机与 iPhone 模拟器已在同一本书中连续核对普通正文、复杂竖排、段内图文混排和固定页的引擎选择与返回位置。
   macOS 另核对跨章回访。见[混合版式验收](../docs/validation/epub-mixed-layout-20261219.md)。
 - [x] **LATER-04H：跨引擎定位**。macOS 实机、iPhone 和 Android 模拟器核对跨章书签、多段批注的可见文字与关闭原版后的标准阅读位置。
   见[跨引擎定位验收](../docs/validation/epub-cross-engine-position-20261220.md)。
-- [ ] **LATER-04H：移动真机补验**。在 iOS、Android 真机复核上述跳转和返回位置，特别是跳回入口章后不再滚动就关闭的路径。
+- [x] **LATER-04H：移动真机补验**。iPhone 与 Redmi 已用[无目录样书](../docs/validation/epub-cross-engine-position-20261220.md#无目录样书双端真机补验)核对书签、跨章批注及返回入口章后直接关闭的进度。
 - [x] **LATER-04M：原版工具与播放跟随**。macOS 实机、iPhone 和 Android 模拟器已核对工具菜单、朗读和 EPUB 同步音频出声及逐段跟随。
   Mac 拖选查词命中，iPhone 模拟器长按选词、添加笔记入口和查词未命中提示通过。见[交互验收](../docs/validation/epub-original-interactions-20261220.md)。
-- [ ] **LATER-04M：移动真机交互与播放连续性**。在 iOS、Android 真机复核工具、朗读、同步音频与跟随。
-  iOS 用已安装词典的设备确认长按选词后能打开系统释义。Android 重点复核模拟器录音中出现的短暂断续。
+- [ ] **LATER-04M：移动真机交互与播放连续性**。iPhone 与 Redmi 已完成[工具栏、配音换段和离线朗读跟随复验](../docs/validation/epub-original-interactions-20261220.md#移动端播放跟随复验)。iPhone 原版长按选中 `river` 后已核对系统词典的中英文释义。
+  双端补听实际输出，Android 用同一文件独立播放作对照，核对模拟器录音中的短暂断续。
 - [x] **LATER-04G：原版性能与恢复**。Mac 同一原件对照采集双引擎可读首帧时间上界和分进程 RSS 峰值，分列 WebContent 与 GPU。
   Mac 已验证资源失败后重试和直接回退，iPhone 模拟器已验证重试、左右横屏、转回竖屏及切章返回。见[性能与恢复验收](../docs/validation/epub-original-performance-recovery-20261220.md)。
-- [ ] **LATER-04G：移动真机恢复补验**。在 iOS、Android 真机复核旋转后的阅读位置，以及资源加载失败后重试和直接返回的进度。
+- [x] **LATER-04G：移动真机恢复补验**。两台真机核对横排分页旋转、原版资源读取失败后直接返回与重试位置。接续后收起工具栏，目标首行完整可见。见[补验记录](../docs/validation/epub-original-pagination-20261222.md#工具栏竖排与失败恢复)。
 - [x] **LATER-04J：普通竖排实书节选**。Mac 和 iPhone 17 模拟器已用繁体中文小说、日文轻小说和中英混排书核对换字号及横竖排切换后的复制内容、查词、高亮和进度。
   默认字体链和指定后备字体均显示全部 13 个对照字。见[实书节选验收](../docs/validation/epub-vertical-books-20261220.md)。
-- [ ] **LATER-04J：移动真机补验**。复核原书的选区、高亮、进度与字体覆盖，检查跨应用粘贴，并在已安装对应词典的 iOS 设备上确认释义命中。
+- [x] **LATER-04J：竖排样章真机补验**。双端已用[编号竖排样章](../docs/validation/epub-original-pagination-20261222.md#工具栏竖排与失败恢复)核对滚动、切章回访、选区和高亮。[iPhone 竖排选词复验](../docs/validation/epub-original-pagination-20261222.md#iphone-竖排选词复验)另核对了“春”的系统词典中英文释义。
+- [x] **LATER-04J：原书进度与样本字形**。iPhone 和 Redmi 已用[《紅樓夢》完整 EPUB](../docs/validation/epub-vertical-books-20261220.md#原书真机补验)核对第一回换字号与横竖排切换后的进度，独立样章的 13 个对照字均可见。
+- [x] **LATER-04J：跨应用粘贴**。iPhone 和 Redmi 从竖排选区复制到独立应用，12 个字符、标点和字序均与原文一致。见[双端粘贴验收](../docs/validation/epub-vertical-books-20261220.md#竖排跨应用粘贴)。
 
 ### 跨格式扩展
 
 - [x] **LATER-04L：KF8／AZW3 与本地 HTML 原版阅读评估**。Mac 与 iPhone 17 模拟器完成[原书对照](../docs/validation/kf8-html-original-evaluation-20261220.md)，核对样式、资源隔离与原文往返。建议优先评估 KF8 手动单章预览，两类格式仍用标准阅读，保留导入限制。
 - [x] **LATER-04L：首标题与列表定位补验**。Mac 与 iPhone 17 模拟器各通过 46 个采样点，重开原件后 92 条记录均有效。见[列表定位补验](../docs/validation/kf8-html-original-evaluation-20261220.md#列表定位补验)。
 - [x] **LATER-04L：图文章节补验**。两种 iPhone 模拟器分别检查 23 张插图前后位置及第二章偏移 2191，重开后 94 条记录均有效。见[插图两侧定位补验](../docs/validation/kf8-html-original-evaluation-20261220.md#插图两侧定位补验)。
-- [ ] **LATER-04L：真机补验**。第二章偏移 2191 首次失败仍未定因。移动真机复核资源隔离、章末插图及返回位置。整章未对齐时禁止写回。
+- [x] **LATER-04L：Android 模拟器补验**。KF8 与 HTML 共 92 个采样点定位和重开校验通过，已核对首标题偏移、插图两侧及未授权资源拒绝。见[Android 模拟器定位与隔离](../docs/validation/kf8-html-original-evaluation-20261220.md#android-模拟器定位与隔离)。
+- [x] **LATER-04L：真机补验**。Redmi 与 iPhone 各通过 92 个定位请求和重开校验，已核对资源隔离、章末插图及返回位置。见[双端真机定位与隔离](../docs/validation/kf8-html-original-evaluation-20261220.md#双端真机定位与隔离)。第二章偏移 2191 首次失败未复现，原因仍未确定。整章未对齐时禁止写回。
 
 ### 固定版式补验
 
 - [x] **LATER-04E：相邻小词自动点选与缩放**。Mac 横竖窗口和 iPhone 17 模拟器横竖屏已核对歧义提示、空白点按、放大平移、复位与关闭。放大后 12 次中心点按均返回目标原文范围。见[固定页点选验收](../docs/validation/epub-fixed-word-selection-20261220.md)。
-- [ ] **LATER-04E：字体与人工点选**。对照[固定页样本矩阵](../docs/epub-rendering-profile.md#固定页样本矩阵)，在移动真机横竖屏下检查字体替换、相邻小词误选率及偏心缩放后的操作体验。
+- [x] **LATER-04E：双端固定页自动补验**。Redmi 与 iPhone 横竖屏均已核对字体替换、相邻小词、词间空白、歧义提示、[偏心缩放与复位](../docs/validation/epub-fixed-word-selection-20261220.md#双端偏心缩放与复位)及点选后的原文范围。
+- [ ] **LATER-04E：双端人工点选**。参照[移动真机分项记录](../docs/validation/epub-fixed-word-selection-20261220.md#移动真机分项记录)，按[固定页样本矩阵](../docs/epub-rendering-profile.md#固定页样本矩阵)在两端核对原书字体、人工误选率及偏心缩放体验。
 
 ## P2 线上朗读
 

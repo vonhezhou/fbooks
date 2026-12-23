@@ -99,6 +99,7 @@ import 'package:logging/logging.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
+import 'package:fbooks/data/reader/epub_book_opener.dart';
 import 'package:fbooks/data/reader/epub_source_snapshots.dart';
 import 'package:fbooks/application/audio/audio_controller.dart';
 import 'package:fbooks/application/audio/local_audio_importer.dart';
@@ -1327,7 +1328,12 @@ final flowReadingSessionProvider = FutureProvider.autoDispose
       }
       ref.onDispose(() => unawaited(session.close()));
       return session;
-    });
+    }, retry: _flowSessionRetry);
+
+Duration? _flowSessionRetry(int count, Object error) =>
+    error is EpubNavigationException
+        ? null
+        : ProviderContainer.defaultRetry(count, error);
 
 /// Loads an exact page count for fixed-layout publications, or the chapter
 /// count for reflowable publications whose page count changes with appearance.

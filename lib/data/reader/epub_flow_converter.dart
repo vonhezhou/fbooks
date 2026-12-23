@@ -182,6 +182,10 @@ class EpubFlowConverter {
       final visited = <String>{};
       for (final item in package.spine?.items ?? <EpubSpineItemRef>[]) {
         final reference = manifest[item.idRef];
+        if (book.schema!.navigation == null &&
+            !hasEpubChapter(book, reference?.href)) {
+          continue;
+        }
         final name = resolveEpubPath('book.opf', reference?.href);
         final source = content.html[name];
         if (name == null || source == null || !visited.add(name)) {
@@ -195,6 +199,9 @@ class EpubFlowConverter {
         notices[name] = Set.unmodifiable(prepared.notices);
         if (prepared.title case final title? when title.isNotEmpty) {
           titles[name] = title;
+        } else if (book.schema!.navigation == null &&
+            prepared.documentTitle.isNotEmpty) {
+          titles[name] = prepared.documentTitle;
         }
         headings[name] = prepared.headingAnchors;
         footnotes[name] = prepared.footnoteAnchors;
@@ -277,6 +284,18 @@ class EpubFlowConverter {
         }
       }
       final navigation = await _navigation(book);
+      navigation.removeWhere(
+        (item) => !visited.contains(resolveEpubPath('book.opf', item.reference)),
+      );
+      if (navigation.isEmpty) {
+        for (final (index, file) in files.indexed) {
+          final name = path.posix.basenameWithoutExtension(file.key).trim();
+          navigation.add((
+            title: titles[file.key] ?? (name.isEmpty ? 'Chapter ${index + 1}' : name),
+            reference: Uri(path: file.key).toString(),
+          ));
+        }
+      }
       final relativeNavigation = [
         for (final entry in navigation)
           (
@@ -361,6 +380,8 @@ class EpubFlowConverter {
   Future<List<({String title, String reference})>> _navigation(
     EpubBookRef book,
   ) async {
+    // 已判定不可用的目录不能在转换阶段再次读取。
+    if (book.schema!.navigation == null) return [];
     final package = book.schema!.package!;
     final items = package.manifest?.items ?? <EpubManifestItem>[];
     final nav =
@@ -480,25 +501,33 @@ class EpubFlowConverter {
       }.contains(path.posix.extension(header.filename).toLowerCase())) {
         continue;
       }
-      final source = decodeMarkupText(header.file!.getStream().toUint8List());
-      var depth = 0;
-      var nodes = 0;
-      for (final event in parseEvents(
-        source,
-        validateNesting: true,
-        validateDocument: true,
-      )) {
-        if (++nodes > maxNodes) {
-          throw const FormatException('EPUB XML budget exceeded');
+      try {
+        _validateXml(decodeMarkupText(header.file!.getStream().toUint8List()));
+      } on XmlException {
+        // 损坏的 NCX 由目录解析器降级；深度和节点预算错误仍需拒绝。
+        if (!header.filename.toLowerCase().endsWith('.ncx')) rethrow;
+      }
+    }
+  }
+
+  void _validateXml(String source) {
+    var depth = 0;
+    var nodes = 0;
+    for (final event in parseEvents(
+      source,
+      validateNesting: true,
+      validateDocument: true,
+    )) {
+      if (++nodes > maxNodes) {
+        throw const FormatException('EPUB XML budget exceeded');
+      }
+      if (event is XmlStartElementEvent) {
+        if (depth + 1 > maxDepth) {
+          throw const FormatException('EPUB XML depth exceeded');
         }
-        if (event is XmlStartElementEvent) {
-          if (depth + 1 > maxDepth) {
-            throw const FormatException('EPUB XML depth exceeded');
-          }
-          if (!event.isSelfClosing) depth++;
-        } else if (event is XmlEndElementEvent) {
-          depth--;
-        }
+        if (!event.isSelfClosing) depth++;
+      } else if (event is XmlEndElementEvent) {
+        depth--;
       }
     }
   }
@@ -550,6 +579,7 @@ class EpubFlowConverter {
     String markup,
     Set<EpubConversionNotice> notices,
     String? title,
+    String documentTitle,
     List<String> headingAnchors,
     Set<String> footnoteAnchors,
   })
@@ -598,6 +628,7 @@ class EpubFlowConverter {
       markup: document.outerHtml,
       notices: notices,
       title: title,
+      documentTitle: document.head?.querySelector('title')?.text.trim() ?? '',
       headingAnchors: List.unmodifiable(headingAnchors),
       footnoteAnchors: Set.unmodifiable(footnoteAnchors),
     );

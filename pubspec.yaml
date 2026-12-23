@@ -104,6 +104,9 @@ dependencies:
 dependency_overrides:
   html: 0.15.6
   xml: 6.6.1
+  # Apple 暂停跳转期间需继续取帧，详见 EPUB 正文音视频验收记录。
+  video_player_avfoundation:
+    path: third_party/video_player_avfoundation
 
 dev_dependencies:
   flutter_test:

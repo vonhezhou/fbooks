@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -23,9 +24,90 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/epub_conversion_fixture.dart';
+import '../support/epub_nav_properties_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  group('EPUB 阅读会话重试', () {
+    late File source;
+    late ProviderContainer container;
+    final provider = flowReadingSessionProvider('book');
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      final directory = await Directory.systemTemp.createTemp('fbooks-nav-');
+      source = File('${directory.path}/book.epub');
+      final database = LocalDatabase.forTesting(NativeDatabase.memory());
+      container = ProviderContainer(
+        overrides: [
+          localDatabaseProvider.overrideWithValue(database),
+          flowConversionDirectoryProvider.overrideWith(
+            (ref) async => Directory('${directory.path}/cache'),
+          ),
+        ],
+      );
+      addTearDown(() async {
+        container.dispose();
+        await database.close();
+        await directory.delete(recursive: true);
+      });
+      await container
+          .read(publicationRepositoryProvider)
+          .save(_epubPublication(source));
+    });
+
+    Future<AsyncValue<FlowReadingSession>> firstResult() {
+      final first = Completer<AsyncValue<FlowReadingSession>>();
+      container.listen(provider, (_, state) {
+        if (!first.isCompleted && (state.hasError || state.hasValue)) {
+          first.complete(state);
+        }
+      });
+      return first.future;
+    }
+
+    Future<void> expectRecovered() async {
+      final session = await container.read(provider.future);
+      // Provider 销毁时异步释放租约，先等会话关闭再清理临时目录。
+      addTearDown(session.close);
+      expect((await session.loadChapter(0)).text, contains('Before'));
+    }
+
+    test('缺少目录仍可打开正文并按 spine 切章', () async {
+      await source.writeAsBytes(epubNavPropertiesFixture(properties: 'scripted'));
+      final first = await firstResult();
+      final session = first.requireValue;
+      addTearDown(session.close);
+      expect(session.document.tableOfContents.map((e) => e.chapterIndex), [0, 1]);
+      expect((await session.loadChapter(1)).text, contains('Second target'));
+    });
+
+    test('缺少目录且无可读 spine 时立即报错，修复原件后可重新打开', () async {
+      await source.writeAsBytes(
+        epubNavPropertiesFixture(
+          properties: 'scripted',
+          base: epubConversionFixture(spine: '<itemref idref="missing"/>'),
+        ),
+      );
+      final failure = await firstResult();
+      expect(failure.error, isA<FormatException>());
+      expect(failure.retrying, isFalse);
+
+      await source.writeAsBytes(epubNavPropertiesFixture());
+      container.invalidate(provider);
+      await expectRecovered();
+    });
+
+    test('本地文件暂时不可用时仍自动重试并恢复阅读', () async {
+      final failure = await firstResult();
+      expect(failure.error, isA<FileSystemException>());
+      expect(failure.retrying, isTrue);
+
+      await source.writeAsBytes(epubNavPropertiesFixture());
+      await expectRecovered();
+    });
+  });
+
   test('lazy artifact Provider reclaims crashed leases and preserves fresh cache and library metadata', () async {
     final directory = await Directory.systemTemp.createTemp(
       'fbooks-cache-provider-',
@@ -83,24 +165,7 @@ void main() {
         first: '<html><body><p id="first">First 中文 bold</p></body></html>',
       ),
     );
-    final publication = Publication(
-      id: 'book',
-      title: 'Saved metadata',
-      format: PublicationFormat.epub,
-      source: const LibrarySource(
-        id: 'local',
-        kind: LibrarySourceKind.local,
-        name: 'Local',
-      ),
-      assets: [
-        PublicationAsset(
-          id: 'asset',
-          publicationId: 'book',
-          kind: PublicationAssetKind.localFile,
-          location: source.uri,
-        ),
-      ],
-    );
+    final publication = _epubPublication(source);
     final databasePath = '${directory.path}/library.sqlite';
     final legacy = await LocalFlowReadingSessionFactory().open(publication);
     final chapter = await (legacy as FlowSearchReadingSession)
@@ -233,3 +298,22 @@ void main() {
     }
   });
 }
+
+Publication _epubPublication(File source) => Publication(
+  id: 'book',
+  title: 'Saved metadata',
+  format: PublicationFormat.epub,
+  source: const LibrarySource(
+    id: 'local',
+    kind: LibrarySourceKind.local,
+    name: 'Local',
+  ),
+  assets: [
+    PublicationAsset(
+      id: 'asset',
+      publicationId: 'book',
+      kind: PublicationAssetKind.localFile,
+      location: source.uri,
+    ),
+  ],
+);

@@ -43,6 +43,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
   private weak var view: WKWebView?
   private var page: URL?
   private var fixed = false
+  private var canMeasure = false
   private var pending = Set<ObjectIdentifier>()
 
   init(_ messenger: FlutterBinaryMessenger, _ id: Int64) {
@@ -70,14 +71,20 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         reply(false)
         return
       }
-      if ["position", "selection", "highlights", "hit", "theme", "fontScale"].contains(call.method) {
-        guard self.page != nil, !self.fixed, let web = self.view, let script = Self.measure else {
+      if ["position", "selection", "highlights", "hit", "theme", "fontScale", "pagination"].contains(call.method) {
+        guard self.page != nil, self.canMeasure, let web = self.view, let script = Self.measure else {
           reply(nil)
           return
         }
         let argument: String
         switch call.method {
         case "selection": argument = "-2"
+        case "pagination":
+          guard let action = call.arguments as? Int, (-2...2).contains(action) else {
+            reply(nil)
+            return
+          }
+          argument = "{page:\(action)}"
         case "fontScale":
           guard let percent = call.arguments as? Int, (80...200).contains(percent) else {
             reply(nil)
@@ -159,6 +166,8 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
       }
       self.page = url
       self.fixed = params["fixed"] as? Bool == true
+      // 分窗章只展示原文，不能用整章 DOM 偏移定位局部正文。
+      self.canMeasure = !self.fixed && params["measure"] as? Bool == true
       view.load(URLRequest(url: url))
       reply(true)
     }
@@ -223,7 +232,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
     var script = ""
     #if os(macOS)
       // WKWebView 会先消费 AppKit 点击。在隔离环境观察可信的短按，不阻止链接和原生选区。
-      if !fixed {
+      if canMeasure {
         script = """
           (() => {
             let down;
@@ -290,7 +299,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
 #if os(macOS)
   extension OriginalBridge: WKScriptMessageHandler {
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-      guard page != nil, !fixed, message.webView === view, message.frameInfo.isMainFrame,
+      guard page != nil, canMeasure, message.webView === view, message.frameInfo.isMainFrame,
         let point = message.body as? [Double], point.count == 2,
         point.allSatisfy({ (0...1).contains($0) })
       else { return }

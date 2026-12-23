@@ -116,6 +116,27 @@ void main() {
     },
   );
 
+  testWidgets('普通竖排保留原书缺字占位符和小型花括号的位置', (tester) async {
+    const c = FlowChapter(index: 0, title: '書', text: '甲乙丙丁戊﹛窄□襖﹜');
+    final hits = <reading.TextRange>[];
+    final preview = VerticalTextPreview.fromText(c);
+    expect(preview, isNotNull);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(height: 156, child: preview!.buildColumns(hits.add)),
+        ),
+      ),
+    );
+    double column(String glyph) => tester.getCenter(find.text(glyph)).dx;
+    expect(column('︷'), lessThan(column('戊')));
+    expect(column('︷'), column('窄'));
+    for (final glyph in ['︷', '窄', '□', '襖', '︸']) {
+      await tester.tap(find.text(glyph));
+    }
+    expect(hits.map(FlowTextIndex(c).textFor).join(), '﹛窄□襖﹜');
+  });
+
   testWidgets('普通竖排保留弯引号和日文符号的原文位置', (tester) async {
     const c = FlowChapter(index: 0, title: '書', text: '甲乙丙丁戊“二〇×年―”');
     final hits = <reading.TextRange>[];

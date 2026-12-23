@@ -1,0 +1,167 @@
+import 'package:fbooks/application/reader/epub_original.dart';
+import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('原版翻页失败不跳章，分窗章退回滚动，回访普通章恢复分页', (tester) async {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final commands = <int>[];
+    final opened = <int>[];
+    final measured = <bool>[];
+    late MethodChannel channel;
+    Object? turn;
+    messenger.setMockMethodCallHandler(SystemChannels.platform_views, (
+      call,
+    ) async {
+      if (call.method != 'create') return null;
+      final id = call.arguments['id'];
+      final view = channel = MethodChannel('fbooks/epub-original/$id');
+      messenger.setMockMethodCallHandler(view, (call) async {
+        if (call.method == 'open') {
+          measured.add(call.arguments['measure'] as bool);
+          return true;
+        }
+        if (call.method == 'position') return ['正文', 0, 0, 0, 375, 630];
+        if (call.method == 'pagination') {
+          final code = call.arguments as int;
+          commands.add(code);
+          if (code == 2 || code == -1) return turn;
+          return [code == 0 ? 0 : 1];
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(view, null));
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(
+        SystemChannels.platform_views,
+        null,
+      ),
+    );
+
+    Future<void> ready() async {
+      await tester.pump();
+      await tester.pump();
+      await messenger.handlePlatformMessage(
+        channel.name,
+        channel.codec.encodeMethodCall(const MethodCall('ready')),
+        (_) {},
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: EpubOriginalPage(
+          initialChapter: 0,
+          session: _Session(),
+          open: (_, index, _) async {
+            opened.add(index);
+            return _Original();
+          },
+        ),
+      ),
+    );
+    await ready();
+    final strings = AppLocalizations.of(
+      tester.element(find.byType(EpubOriginalPage)),
+    );
+    Future<void> mode(String text) async {
+      await tester.tap(find.byKey(const Key('epub-original-tools')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(text));
+      await tester.pumpAndSettle();
+    }
+
+    expect(commands, isEmpty);
+    await mode(strings.textPagedMode);
+    await tester.tap(find.byTooltip(strings.nextPage));
+    await tester.pumpAndSettle();
+    expect(opened, [0]);
+    expect(find.text(strings.unavailable), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    turn = [1.0];
+    await tester.drag(find.byType(UiKitView), const Offset(-150, 0));
+    await tester.pumpAndSettle();
+    expect(commands, [1, 2, 2]);
+    expect(opened, [0]);
+    turn = '[0]';
+    await tester.tap(find.byTooltip(strings.nextPage));
+    await ready();
+    expect(opened, [0, 1]);
+
+    // 窗口目录的局部正文不能与原版整章互换定位。
+    await tester.tap(find.byTooltip(strings.nextPage));
+    await ready();
+    expect(measured, [true, true, false]);
+    expect(find.byTooltip(strings.nextPage), findsNothing);
+    expect(commands.last, 2);
+    await tester.tap(find.byTooltip(strings.previousChapter));
+    await ready();
+    expect(find.byTooltip(strings.previousPage), findsOneWidget);
+    await tester.tap(find.byTooltip(strings.previousPage));
+    await ready();
+    expect(opened, [0, 1, 2, 1, 0]);
+    expect(commands, [1, 2, 2, 2, 1, 2, 1, -1, 1, -2]);
+    await mode(strings.textScrollMode);
+    expect(commands.last, 0);
+    expect(find.byTooltip(strings.nextPage), findsNothing);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+}
+
+class _Session implements FlowReadingSession, FlowChapterWindowReader {
+  @override
+  FlowChapterWindowIndex? chapterWindows(int chapter) => chapter == 2
+      ? FlowChapterWindowIndex(
+          chapterIndex: chapter,
+          chapterKey: 'epub:2.xhtml#',
+          revision: 'test',
+          ends: [150000, 300000],
+        )
+      : null;
+
+  @override
+  Future<FlowChapterWindow> loadWindow(int chapter, int window) =>
+      throw StateError('原版不应读取局部窗口');
+
+  @override
+  final document = FlowDocument(
+    publicationId: 'book',
+    chapters: [
+      for (var i = 0; i < 3; i++)
+        FlowChapter(
+          index: i,
+          title: '章$i',
+          text: i == 2 ? '' : '正文',
+          sourceKey: 'epub:$i.xhtml#',
+        ),
+    ],
+  );
+  @override
+  Future<FlowChapter> loadChapter(int index) async => document.chapters[index];
+  @override
+  Future<void> close() async {}
+}
+
+class _Original implements EpubOriginal {
+  @override
+  bool get fixed => false;
+  @override
+  Uri get location => Uri.parse('fbooks://test/chapter');
+  @override
+  Future<void> close() async {}
+  @override
+  FlowLinkTarget? linkAt(int id) => null;
+  @override
+  Future<OriginalResource?> read(Uri url) async => null;
+}

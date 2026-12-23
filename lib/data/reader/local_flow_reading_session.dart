@@ -461,13 +461,12 @@ class _EpubWorkerClient {
     _commandPort!.send(_EpubWorkerCommand(request, _events.sendPort, id));
     return switch (await response.future) {
       _EpubWorkerSuccess(:final value) => value as T,
-      _EpubWorkerFailure(:final message) => _workerFailure(message),
+      _EpubWorkerFailure(:final error) => _workerFailure(error),
       _ => throw StateError('The EPUB worker returned an invalid response'),
     };
   }
 
-  T _workerFailure<T>(String message) {
-    final error = FormatException(message);
+  T _workerFailure<T>(FormatException error) {
     _logger.severe(
       'EPUB worker request failed: errorType=${error.runtimeType}.',
     );
@@ -556,9 +555,9 @@ class _EpubWorkerSuccess {
 }
 
 class _EpubWorkerFailure {
-  const _EpubWorkerFailure(this.message);
+  const _EpubWorkerFailure(this.error);
 
-  final String message;
+  final FormatException error;
 }
 
 Future<void> _runEpubWorker(SendPort controlPort) async {
@@ -607,6 +606,12 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
             archive = ZipDecoder().decodeStream(input);
             book = await openEpubArchive(archive);
             chapters = _flattenChapters(book.getChapters()).toList();
+            if (book.schema!.navigation == null) {
+              final opened = book;
+              chapters.removeWhere(
+                (chapter) => !hasEpubChapter(opened, chapter.contentFileName),
+              );
+            }
             if (chapters.isEmpty) {
               throw FormatException(
                 'The EPUB contains no readable spine content',
@@ -787,7 +792,13 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
             return;
         }
       } catch (error) {
-        command.respond(_EpubWorkerFailure(error.toString()));
+        command.respond(
+          _EpubWorkerFailure(
+            error is EpubNavigationException
+                ? error
+                : FormatException(error.toString()),
+          ),
+        );
       }
     }
   } finally {

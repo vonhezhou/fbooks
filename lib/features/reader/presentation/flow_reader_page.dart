@@ -654,6 +654,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           !_versionSuspended &&
           target != null &&
           identical(session, widget.session)) {
+        // 从菜单进入原版时工具栏仍然展开，接续时收起以免遮住目标首行。
+        if (_controlsVisible) setState(() => _controlsVisible = false);
         if (target.textRange != null) {
           _goToTextLocator(target, showControls: false);
           _savePosition(target);

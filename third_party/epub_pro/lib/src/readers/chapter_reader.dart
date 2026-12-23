@@ -43,7 +43,15 @@ class ChapterReader {
   /// including any spine items not present in the NCX/NAV.
   static List<EpubChapterRef> getChapters(EpubBookRef bookRef) {
     if (bookRef.schema!.navigation == null) {
-      return <EpubChapterRef>[];
+      // 没有目录时只建立引用，不为了生成目录预先解压每章正文。
+      final package = bookRef.schema!.package!;
+      final manifest = {for (final item in package.manifest!.items) item.id: item};
+      return [
+        for (final entry in package.spine!.items)
+          if (manifest[entry.idRef]?.href case final name?)
+            if (bookRef.content!.html[name] case final source?)
+              EpubChapterRef(epubTextContentFileRef: source, contentFileName: name),
+      ];
     }
 
     // For both EPUB2 and EPUB3, we need to consider both the navigation and spine order
@@ -172,7 +180,11 @@ class ChapterReader {
       anchor =
           navPoint.content!.source!.substring(contentSourceAnchorCharIndex + 1);
     }
-    contentFileName = Uri.decodeFull(contentFileName!);
+    try {
+      contentFileName = Uri.decodeFull(contentFileName!);
+    } on FormatException {
+      return null;
+    }
 
     // Check if we've already processed this base file (ignore anchors for duplicate detection)
     if (seenContentFiles.contains(contentFileName)) {
@@ -180,11 +192,8 @@ class ChapterReader {
     }
     seenContentFiles.add(contentFileName);
 
-    if (!bookRef.content!.html.containsKey(contentFileName)) {
-      throw Exception(
-        'Incorrect EPUB manifest: item with href = "$contentFileName" is missing.',
-      );
-    }
+    // 失效目录项不能阻断其余章节；后续仍按 spine 补齐未命中的正文。
+    if (!bookRef.content!.html.containsKey(contentFileName)) return null;
 
     final htmlContentFileRef = bookRef.content!.html[contentFileName];
     handledSpineItems.add(contentFileName);

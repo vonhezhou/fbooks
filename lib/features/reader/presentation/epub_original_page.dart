@@ -119,6 +119,45 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
   GlobalKey<_OriginalChapterState> _key = GlobalKey();
   bool _mapped = false;
 
+  bool _preferPages = false;
+  bool _paged = false;
+  bool _turning = false;
+  bool _startAtEnd = false;
+
+  Future<void> _page(OriginalPageAction action) async {
+    final state = _key.currentState;
+    if (_turning || _closing || _failed || state == null || !state.canPage) {
+      return;
+    }
+    _turning = true;
+    final result = await state.page(action);
+    if (!mounted || state != _key.currentState || _failed || _closing) return;
+    _turning = false;
+    switch (result) {
+      case OriginalPageResult.applied:
+        if (action == OriginalPageAction.paginate ||
+            action == OriginalPageAction.scroll) {
+          setState(
+            () => _preferPages = _paged = action == OriginalPageAction.paginate,
+          );
+          if (_paged && _startAtEnd) {
+            _startAtEnd = false;
+            await _page(OriginalPageAction.last);
+          }
+        }
+      case OriginalPageResult.boundary:
+        final back = action == OriginalPageAction.previous;
+        final index = _chapter + (back ? -1 : 1);
+        if (index >= 0 && index < widget.session.document.chapters.length) {
+          _show(index, fromContents: true, startAtEnd: back);
+        }
+      case OriginalPageResult.unavailable:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).unavailable)),
+        );
+    }
+  }
+
   Future<void> _close() async {
     if (_closing) return;
     _closing = true;
@@ -260,7 +299,9 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
   Future<void> _chooseFontScale() => _chooseStyle(
     AppLocalizations.of(context).textSize,
     _fontScale,
-    {for (final scale in [80, 100, 110, 125, 150, 175, 200]) scale: '$scale%'},
+    {
+      for (final scale in [80, 100, 110, 125, 150, 175, 200]) scale: '$scale%',
+    },
     (state, scale) => state.applyFontScale(scale),
     (scale) => _fontScale = scale,
   );
@@ -397,17 +438,24 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
     }
   }
 
-  void _show(int index, {TextOffsetLocator? jump, bool fromContents = false}) =>
-      setState(() {
-        _fromContents = fromContents;
-        _jump = jump;
-        _media.close();
-        _chapter = index;
-        _attempt++;
-        _key = GlobalKey();
-        _mapped = false;
-        _failed = false;
-      });
+  void _show(
+    int index, {
+    TextOffsetLocator? jump,
+    bool fromContents = false,
+    bool startAtEnd = false,
+  }) => setState(() {
+    _fromContents = fromContents;
+    _startAtEnd = startAtEnd;
+    _paged = false;
+    _turning = false;
+    _jump = jump;
+    _media.close();
+    _chapter = index;
+    _attempt++;
+    _key = GlobalKey();
+    _mapped = false;
+    _failed = false;
+  });
 
   Future<void> _edit(List<ResolvedReadingHighlight> hits) async {
     if (_annotating || _closing || ModalRoute.of(context)?.isCurrent != true) {
@@ -460,6 +508,29 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                     PopupMenuItem(
                       value: () => current?.showImage(0),
                       child: Text(strings.epubImages),
+                    ),
+                  if (_paged && !_failed) ...[
+                    if (chapter > 0)
+                      PopupMenuItem(
+                        value: () => _show(chapter - 1),
+                        child: Text(strings.previousChapter),
+                      ),
+                    if (chapter + 1 < chapters.length)
+                      PopupMenuItem(
+                        value: () => _show(chapter + 1),
+                        child: Text(strings.nextChapter),
+                      ),
+                  ],
+                  if (current?.canPage == true)
+                    PopupMenuItem(
+                      value: () => _page(
+                        _paged
+                            ? OriginalPageAction.scroll
+                            : OriginalPageAction.paginate,
+                      ),
+                      child: Text(
+                        _paged ? strings.textScrollMode : strings.textPagedMode,
+                      ),
                     ),
                   if (canStyle)
                     PopupMenuItem(
@@ -549,8 +620,13 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                           : null),
                   theme: _theme,
                   fontScale: _fontScale,
+                  onTurn: _paged ? _page : null,
                   onReady: () {
-                    if (mounted && attempt == _attempt) setState(() {});
+                    if (!mounted || attempt != _attempt) return;
+                    setState(() {});
+                    if (_preferPages) {
+                      unawaited(_page(OriginalPageAction.paginate));
+                    }
                   },
                   onUnmapped: () {
                     if (mounted && attempt == _attempt && _jump != null) {
@@ -594,11 +670,18 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
               ),
               Row(
                 children: [
-                  IconButton(
-                    tooltip: strings.previousChapter,
-                    onPressed: chapter == 0 ? null : () => _show(chapter - 1),
-                    icon: const Icon(Icons.skip_previous),
-                  ),
+                  if (_paged && !_failed)
+                    IconButton(
+                      tooltip: strings.previousPage,
+                      onPressed: () => _page(OriginalPageAction.previous),
+                      icon: const Icon(Icons.chevron_left),
+                    )
+                  else
+                    IconButton(
+                      tooltip: strings.previousChapter,
+                      onPressed: chapter == 0 ? null : () => _show(chapter - 1),
+                      icon: const Icon(Icons.skip_previous),
+                    ),
                   if (_mapped && !_failed && widget.onAnnotate != null)
                     IconButton(
                       tooltip: strings.highlightSelection,
@@ -623,13 +706,20 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                       onPressed: () => _useSelection(withNote: true),
                       icon: const Icon(Icons.note_add_outlined),
                     ),
-                  IconButton(
-                    tooltip: strings.nextChapter,
-                    onPressed: chapter + 1 == chapters.length
-                        ? null
-                        : () => _show(chapter + 1),
-                    icon: const Icon(Icons.skip_next),
-                  ),
+                  if (_paged && !_failed)
+                    IconButton(
+                      tooltip: strings.nextPage,
+                      onPressed: () => _page(OriginalPageAction.next),
+                      icon: const Icon(Icons.chevron_right),
+                    )
+                  else
+                    IconButton(
+                      tooltip: strings.nextChapter,
+                      onPressed: chapter + 1 == chapters.length
+                          ? null
+                          : () => _show(chapter + 1),
+                      icon: const Icon(Icons.skip_next),
+                    ),
                 ],
               ),
             ],
@@ -652,6 +742,7 @@ class _OriginalChapter extends StatefulWidget {
     required this.onMapped,
     required this.theme,
     required this.fontScale,
+    required this.onTurn,
     required this.onReady,
     required this.onUnmapped,
     required this.highlights,
@@ -667,6 +758,7 @@ class _OriginalChapter extends StatefulWidget {
   final VoidCallback onMapped;
   final OriginalTheme theme;
   final int fontScale;
+  final ValueChanged<OriginalPageAction>? onTurn;
   final VoidCallback onReady;
   final VoidCallback onUnmapped;
   final ValueChanged<FlowLinkTarget> onLink;
@@ -684,6 +776,11 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   Timer? _deadline;
   EpubOriginalPosition? _position;
   TextOffsetLocator? _pendingSeek;
+
+  bool _horizontal = false;
+  bool get canPage => _ready && _position != null && _horizontal;
+  Future<OriginalPageResult> page(OriginalPageAction action) =>
+      changeOriginalPage(_channel!, action);
 
   bool get canStyle => _ready && _canMeasure;
   EpubChapterImages? get images {
@@ -719,8 +816,12 @@ class _OriginalChapterState extends State<_OriginalChapter> {
 
   Future<bool> applyFontScale(int percent) => _applyStyle((channel) async {
     // 首次载入时由 _preparePosition 恢复位置。阅读中换字号则锚定当前原文。
-    final before = _ready ? await readOriginalViewport(channel) : null;
-    if (!mounted || !await applyOriginalFontScale(channel, percent)) return false;
+    final before = _ready && widget.onTurn == null
+        ? await readOriginalViewport(channel)
+        : null;
+    if (!mounted || !await applyOriginalFontScale(channel, percent)) {
+      return false;
+    }
     if (mounted && before != null && before.scroll != (0, 0)) {
       await readOriginalViewport(channel, seek: before.start);
     }
@@ -774,6 +875,9 @@ class _OriginalChapterState extends State<_OriginalChapter> {
         if (!mounted || restored == null || restored.body != view.body) return;
         match = EpubOriginalPosition.match(content, restored);
       }
+      _horizontal = !content.layoutFeatures.contains(
+        FlowLayoutFeature.verticalWriting,
+      );
       _position = match;
       if (match != null) {
         widget.onMapped();
@@ -852,6 +956,24 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   }
 
   PointerDownEvent? _down;
+  PointerDownEvent? _swipe;
+  void _finishPointer(PointerUpEvent event) {
+    final start = _swipe;
+    _swipe = null;
+    if (start != null &&
+        start.pointer == event.pointer &&
+        event.timeStamp - start.timeStamp < const Duration(milliseconds: 500)) {
+      final delta = event.position - start.position;
+      if (delta.dx.abs() > 48 && delta.dx.abs() > 2 * delta.dy.abs()) {
+        _down = null;
+        widget.onTurn?.call(
+          delta.dx < 0 ? OriginalPageAction.next : OriginalPageAction.previous,
+        );
+        return;
+      }
+    }
+    _up(event);
+  }
 
   void _up(PointerUpEvent event) {
     final down = _down;
@@ -1026,6 +1148,9 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   @override
   Widget build(BuildContext context) => Listener(
     onPointerDown: (event) {
+      if (widget.onTurn != null) {
+        _swipe = _swipe == null && event.buttons == 1 ? event : null;
+      }
       if (defaultTargetPlatform != TargetPlatform.macOS) {
         _down = _down == null && event.buttons == 1 ? event : null;
       }
@@ -1036,8 +1161,8 @@ class _OriginalChapterState extends State<_OriginalChapter> {
         _down = null;
       }
     },
-    onPointerCancel: (_) => _down = null,
-    onPointerUp: _up,
+    onPointerCancel: (_) => _down = _swipe = null,
+    onPointerUp: _finishPointer,
     child: Stack(
       fit: StackFit.expand,
       children: [
