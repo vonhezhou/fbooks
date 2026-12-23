@@ -1,5 +1,5 @@
 // 由宿主传入已校验的数字偏移。按 DOM 顺序查找首个可见字符，像素不作为进度。
-(function locate(seek) {
+(function locate(seek, verifyOnly = false) {
   const body = document.body;
   if (!body || body.querySelector('input,textarea,select,[contenteditable]')) return null;
   const pages = document.head?.querySelector('style[data-fbooks-pages]');
@@ -224,7 +224,9 @@
     const [n, base] = entry;
     const r = box(n, seek-base, seek-base+1);
     if (!r.width || !r.height) return null;
-    if (pages) {
+    if (verifyOnly) {
+      if (!visible(r)) return null;
+    } else if (pages) {
       const rect = body.getBoundingClientRect();
       const column = (r.left - rect.left) / rect.width + body.scrollLeft / pages.width;
       body.scrollLeft = Math.floor(column) * pages.width;
@@ -257,7 +259,7 @@
     if (i >= 0) {
       if (pages) {
         // 读取视口不覆盖显式定位，避免连续缩放或旋转时逐页向前漂移。
-        if (seek >= 0 || pages.anchor == null) pages.anchor = seek >= 0 ? seek : base+i;
+        if (!verifyOnly && (seek >= 0 || pages.anchor == null)) pages.anchor = seek >= 0 ? seek : base+i;
         return [text,base+i,body.scrollLeft,0,w,h];
       }
       return [text,base+i,window.scrollX,window.scrollY,w,h];

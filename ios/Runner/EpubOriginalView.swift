@@ -124,8 +124,22 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
                 if (!moved) return null;
                 await frame();
                 await frame();
-                const current = locate(-1);
-                return current && current[1] === moved[1] ? current : null;
+                // 合成时滚动位置可能取整，上一行残边消失。只读复核目标和连续两帧的首字。
+                const sameScroll = (x, y) =>
+                  Math.abs(x - moved[2]) <= 1 && Math.abs(y - moved[3]) <= 1;
+                const matches = v => v && v[0] === moved[0] && v[4] === moved[4] &&
+                  v[5] === moved[5] && sameScroll(v[2], v[3]);
+                let current = locate(offset, true);
+                // 合成期间首个只读样本可能缺失。仅在滚动未变时等下一帧开始确认，
+                // 不再移动，不用末帧补救已观测到的冲突。
+                if (!current && sameScroll(window.scrollX, window.scrollY)) {
+                  await frame();
+                  current = locate(offset, true);
+                }
+                if (!matches(current)) return null;
+                await frame();
+                const stable = locate(offset, true);
+                return matches(stable) && current[1] === stable[1] ? stable : null;
                 """
               web.callAsyncJavaScript(seekScript, arguments: ["offset": seek], in: nil, in: .defaultClient) { result in
                 reply(try? result.get() as? [Any])
