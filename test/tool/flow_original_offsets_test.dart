@@ -1,10 +1,13 @@
 import 'dart:io';
 
+import 'package:fbooks/application/reader/epub_original_position.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/data/reader/mobi_flow_book.dart';
 import 'package:fbooks/data/reader/mobi_parser.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' as html;
 
@@ -86,6 +89,70 @@ void main() {
     for (final changed in ['首甲𠮷甲', '首••甲𠮷甲', '首•甲𠮷乙', '首•甲𠮷甲乙']) {
       expect(FlowOriginalOffsets.match(chapter, changed), isNull);
     }
+  });
+
+  test('KF8 第二章 2191 保留可见首字，像素取整不影响重开位置', () async {
+    final bytes = await File('test/fixtures/mobi/kf8-navigation.azw3')
+        .readAsBytes();
+    final chapter = await MobiFlowBook(bytes).chapter(2);
+    final markup = parseMobiForFlow(bytes).files.html[2].content;
+    final body = html.parse(markup).body!.text;
+    final offsets = FlowOriginalOffsets.match(chapter, body)!;
+    expect(offsets.toDom(2191), 2844);
+    OriginalViewport view(int y, {int start = 2819}) =>
+        (body: body, start: start, scroll: (0, y), size: (402, 778));
+    // 回退字体下合成前仍露出上一行，不能用稳定后的回读补作成功。
+    expect(
+      () => offsets.verifySeek(
+        target: 2191,
+        moved: view(1577, start: 2756),
+        reread: view(1578),
+      ),
+      throwsA(isA<StateError>().having((e) => e.message, '阶段', '首字不稳定')),
+    );
+    final first = offsets.verifySeek(
+      target: 2191,
+      moved: view(1578),
+      reread: view(1579),
+    );
+    expect(first, 2171);
+    final stored = ReadingLocatorCodec.encode(
+      TextOffsetLocator(
+        chapterIndex: 2,
+        chapterId: chapter.sourceKey,
+        offset: 0,
+        textRange: FlowTextIndex(chapter).range(first, first),
+      ),
+    );
+    final restored = ReadingLocatorCodec.decode(
+      type: stored.type,
+      value: stored.value,
+    ) as TextOffsetLocator;
+    final reopened = FlowTextIndex(await MobiFlowBook(bytes).chapter(2));
+    expect(restored.chapterId, reopened.chapterKey);
+    expect(reopened.validate(restored.textRange!), TextRangeStatus.resolved);
+    expect(restored.textRange!.start, 2171);
+  });
+
+  test('后续回读不能补救首次定位失败、正文不符或首字漂移', () {
+    const markup = '<h2>题</h2><p>春 夏秋</p>';
+    final offsets = FlowOriginalOffsets.matchViewport(
+      chapterFor(markup),
+      html.parse(markup).body!,
+      '春 夏秋',
+    )!;
+    OriginalViewport view(int start, {String body = '春 夏秋', int width = 390}) =>
+        (body: body, start: start, scroll: (0, 0), size: (width, 800));
+    int verify(OriginalViewport? moved, OriginalViewport? reread) =>
+        offsets.verifySeek(target: 2, moved: moved, reread: reread);
+    expect(verify(view(0), view(0)), 1);
+    expect(() => verify(null, view(0)), throwsStateError);
+    expect(() => verify(view(0), null), throwsStateError);
+    expect(() => verify(view(0, body: '春 夏冬'), view(0)), throwsStateError);
+    expect(() => verify(view(0), view(0, body: '春 夏冬')), throwsStateError);
+    expect(() => verify(view(0), view(0, width: 800)), throwsStateError);
+    expect(() => verify(view(1), view(1)), throwsStateError);
+    expect(() => verify(view(3), view(3)), throwsStateError);
   });
 
   test('KF8 目录的十二个同类列表项均按原文顺序往返', () async {

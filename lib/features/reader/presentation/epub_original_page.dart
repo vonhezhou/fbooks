@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/epub_original_position.dart';
 import 'package:fbooks/features/reader/presentation/epub_media_player.dart';
@@ -81,6 +82,7 @@ class EpubOriginalPage extends StatefulWidget {
     super.key,
     required this.session,
     required this.initialChapter,
+    this.singleChapter = false,
     this.onSpeech,
     this.onOverlay,
     this.initialPosition,
@@ -95,6 +97,7 @@ class EpubOriginalPage extends StatefulWidget {
 
   final FlowReadingSession session;
   final int initialChapter;
+  final bool singleChapter;
   final ValueChanged<TextOffsetLocator?>? onSpeech;
   final VoidCallback? onOverlay;
   final TextOffsetLocator? initialPosition;
@@ -444,6 +447,7 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
     bool fromContents = false,
     bool startAtEnd = false,
   }) => setState(() {
+    if (widget.singleChapter && index != widget.initialChapter) return;
     _fromContents = fromContents;
     _startAtEnd = startAtEnd;
     _paged = false;
@@ -547,10 +551,11 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                       value: () => widget.onContents!(chapter, _contents),
                       child: Text(strings.tableOfContents),
                     ),
-                  PopupMenuItem(
-                    value: _bookmarks,
-                    child: Text(strings.bookmarks),
-                  ),
+                  if (!widget.singleChapter)
+                    PopupMenuItem(
+                      value: _bookmarks,
+                      child: Text(strings.bookmarks),
+                    ),
                   if (widget.onSpeech != null)
                     PopupMenuItem(
                       value: _speech,
@@ -676,7 +681,7 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                       onPressed: () => _page(OriginalPageAction.previous),
                       icon: const Icon(Icons.chevron_left),
                     )
-                  else
+                  else if (!widget.singleChapter)
                     IconButton(
                       tooltip: strings.previousChapter,
                       onPressed: chapter == 0 ? null : () => _show(chapter - 1),
@@ -688,7 +693,10 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                       onPressed: () => _useSelection(),
                       icon: const Icon(Icons.highlight),
                     ),
-                  if (_mapped && !_failed && _dictionary.supported)
+                  if (!widget.singleChapter &&
+                      _mapped &&
+                      !_failed &&
+                      _dictionary.supported)
                     IconButton(
                       tooltip: strings.lookupSelection,
                       onPressed: () => _useSelection(lookup: true),
@@ -712,7 +720,7 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                       onPressed: () => _page(OriginalPageAction.next),
                       icon: const Icon(Icons.chevron_right),
                     )
-                  else
+                  else if (!widget.singleChapter)
                     IconButton(
                       tooltip: strings.nextChapter,
                       onPressed: chapter + 1 == chapters.length
@@ -775,6 +783,7 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   bool _ready = false;
   Timer? _deadline;
   EpubOriginalPosition? _position;
+  Kf8PreviewPosition? _kf8;
   TextOffsetLocator? _pendingSeek;
 
   bool _horizontal = false;
@@ -863,6 +872,25 @@ class _OriginalChapterState extends State<_OriginalChapter> {
       if (!mounted ||
           content.index != chapter ||
           content.sourceKey != reading.document.chapters[chapter].sourceKey) {
+        return;
+      }
+      if (_source case final Kf8Preview preview) {
+        var position = Kf8PreviewPosition.match(preview, content, view);
+        if (position == null) return;
+        final initial = widget.initial;
+        if (initial != null && initial.textRange != null) {
+          final seek = position.restore(initial);
+          if (seek == null) return;
+          final moved = await readOriginalViewport(channel, seek: seek);
+          if (!mounted) return;
+          await WidgetsBinding.instance.endOfFrame;
+          if (!mounted) return;
+          final current = await readOriginalViewport(channel);
+          if (!mounted || current == null) return;
+          position = position.restored(initial.textRange!.start, moved, current);
+        }
+        _kf8 = position;
+        widget.onMapped();
         return;
       }
       var match = EpubOriginalPosition.match(content, view);
@@ -1023,10 +1051,23 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   }) async {
     final match = _position;
     final channel = _channel;
-    if (!_ready || match == null || channel == null) return null;
+    final kf8 = _kf8;
+    if (!_ready || (match == null && kf8 == null) || channel == null) return null;
     try {
       final view = await readOriginalViewport(channel);
       if (!mounted || view == null) return null;
+      if (kf8 != null) {
+        final result = kf8.resume(view);
+        if (result == null) return null;
+        await WidgetsBinding.instance.endOfFrame;
+        if (!mounted) return null;
+        final next = await readOriginalViewport(channel);
+        return mounted && next != null && next.start == view.start &&
+                next.size == view.size && kf8.offsets.matchesBody(next.body)
+            ? result
+            : null;
+      }
+      if (match == null) return null;
       return bookmark
           ? match.visiblePosition(view)
           : match.resume(view, sameChapter: widget.sameChapter, jumped: jumped);
@@ -1097,7 +1138,7 @@ class _OriginalChapterState extends State<_OriginalChapter> {
           _deadline?.cancel();
           setState(() => _ready = true);
           widget.onReady();
-          if (_position == null) widget.onUnmapped();
+          if (_position == null && _kf8 == null) widget.onUnmapped();
           if (_pendingSeek case final target?) {
             _pendingSeek = null;
             unawaited(seek(target));

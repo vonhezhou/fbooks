@@ -1,17 +1,16 @@
-import 'dart:isolate';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
-import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
-
-import 'package:fbooks/data/reader/local_document_bundle.dart';
-
-import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/data/reader/fb2_flow_book.dart';
 import 'package:fbooks/data/reader/html_flow_book.dart';
-
-import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/data/reader/local_document_bundle.dart';
+import 'package:fbooks/data/reader/local_kf8_preview.dart';
 import 'package:fbooks/data/reader/mobi_flow_book.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/reading/annotation_anchor_proof.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:logging/logging.dart';
@@ -20,7 +19,7 @@ final _logger = Logger('reader.packaged_flow');
 
 class PackagedFlowReadingSession
     implements
-        FlowReadingSession,
+        Kf8PreviewSession,
         FlowSearchReadingSession,
         FlowAnnotationEvidenceReadingSession,
         FlowLinkReadingSession {
@@ -42,11 +41,12 @@ class PackagedFlowReadingSession
     control.close();
     final session = PackagedFlowReadingSession._(isolate, port, registerFont);
     try {
-      final opened = await session._request<(FlowDocument, String)>((
+      final opened = await session._request<(FlowDocument, String, bool)>((
         operation: 'open',
         value: (publicationId, filePath, format),
       ));
       session.document = opened.$1;
+      session._kf8 = opened.$3;
       session._sourceIdentity = AnnotationSourceIdentity(
         scope: 'original-file',
         sha256: opened.$2,
@@ -56,6 +56,29 @@ class PackagedFlowReadingSession
       await session.close();
       rethrow;
     }
+  }
+
+  static int _nextPreview = 0;
+  final _previews = <LocalKf8Preview>{};
+  late final bool _kf8;
+  @override
+  bool get canPreviewKf8 => _kf8 && !_closed;
+
+  @override
+  Future<Kf8Preview> openKf8(int index, bool Function() cancelled) async {
+    if (!canPreviewKf8 || cancelled()) throw StateError('KF8 unavailable');
+    final key = document.chapters[index].sourceKey;
+    final preview = await _request<LocalKf8Preview>((
+      operation: 'kf8',
+      value: (index, key, _sourceIdentity.sha256, 'kf8-${++_nextPreview}'),
+    ));
+    if (_closed || cancelled()) {
+      await preview.close();
+      throw StateError('KF8 preview closed');
+    }
+    _previews.add(preview);
+    preview.onClose = () => _previews.remove(preview);
+    return preview;
   }
 
   final Isolate _isolate;
@@ -146,6 +169,9 @@ class PackagedFlowReadingSession
     }
     _responses.clear();
     _isolate.kill(priority: Isolate.immediate);
+    for (final preview in _previews.toList()) {
+      await preview.close();
+    }
   }
 }
 
@@ -153,6 +179,7 @@ Future<void> _runWorker(SendPort control) async {
   final commands = ReceivePort();
   control.send(commands.sendPort);
   HtmlFlowBook? book;
+  String? digest;
   await for (final message in commands) {
     final (request, response) =
         message as (({String operation, Object value}), SendPort);
@@ -163,7 +190,7 @@ Future<void> _runWorker(SendPort control) async {
           final (id, filePath, format) =
               request.value as (String, String, PublicationFormat);
           final bytes = await File(filePath).readAsBytes();
-          final digest = sha256.convert(bytes).toString();
+          digest = sha256.convert(bytes).toString();
           book = switch (format) {
             PublicationFormat.mobi => MobiFlowBook(bytes),
             PublicationFormat.fb2 => parseFb2ForFlow(bytes),
@@ -175,7 +202,18 @@ Future<void> _runWorker(SendPort control) async {
             ),
             _ => throw UnsupportedError('Unsupported packaged text format'),
           };
-          result = (book.document(id), digest);
+          result = (
+            book.document(id),
+            digest,
+            book is MobiFlowBook && book.isKf8,
+          );
+        case 'kf8':
+          final (index, key, expected, host) =
+              request.value as (int, String?, String, String);
+          if (book is! MobiFlowBook || !book.isKf8 || expected != digest) {
+            throw const FormatException('Invalid KF8 source');
+          }
+          result = await LocalKf8Preview.open(book, index, key, host);
         case 'chapter':
           result = await book!.chapter(request.value as int);
         case 'search':

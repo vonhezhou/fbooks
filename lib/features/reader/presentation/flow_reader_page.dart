@@ -1,3 +1,4 @@
+import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/features/reader/presentation/epub_media_player.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:fbooks/features/reader/presentation/epub_cfi_dialog.dart';
@@ -564,10 +565,17 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     }
   }
 
+  bool get _canPreviewKf8 {
+    final session = widget.session;
+    return session is Kf8PreviewSession && session.canPreviewKf8 &&
+        supportsOriginalView(session);
+  }
+
   Future<void> _showOriginal() async {
     if (_originalVisible || _versionSuspended) return;
     _originalVisible = true;
     _originalDismissed = true;
+    final singleChapter = _canPreviewKf8;
     final open = ref.read(openEpubOriginalProvider);
     final chapter = _currentChapter;
     final session = widget.session;
@@ -576,7 +584,15 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       final target = await Navigator.of(context).push<TextOffsetLocator>(
         MaterialPageRoute(
           fullscreenDialog: true,
-          builder: (_) => Consumer(
+          builder: singleChapter
+              ? (_) => EpubOriginalPage(
+                  session: session,
+                  initialChapter: chapter,
+                  initialPosition: initial,
+                  open: open,
+                  singleChapter: true,
+                )
+              : (_) => Consumer(
             builder: (context, reader, _) => EpubOriginalPage(
               session: session,
               initialChapter: chapter,
@@ -653,7 +669,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       if (mounted &&
           !_versionSuspended &&
           target != null &&
-          identical(session, widget.session)) {
+          identical(session, widget.session) &&
+          (!singleChapter || (_canPreviewKf8 && target.chapterIndex == chapter))) {
         // 从菜单进入原版时工具栏仍然展开，接续时收起以免遮住目标首行。
         if (_controlsVisible) setState(() => _controlsVisible = false);
         if (target.textRange != null) {
@@ -941,7 +958,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
               onPressed: () =>
                   _media.show(context, widget.session, _currentChapter),
             ),
-          if (canOpenOriginal)
+          if (canOpenOriginal || (_controlsVisible && _canPreviewKf8))
             ReaderToolbarAction(
               label: l10n.epubOriginal,
               icon: Icons.auto_stories_outlined,

@@ -10,7 +10,8 @@ import 'package:unseal/mobi.dart' as mobi;
 class MobiFlowBook extends HtmlFlowBook {
   MobiFlowBook(Uint8List bytes) : this._(parseMobiForFlow(bytes));
   MobiFlowBook._(mobi.MobiBook book)
-    : super(
+    : isKf8 = book.format == mobi.BookFormat.azw3,
+      super(
         formatKey: 'mobi',
         files: [
           for (final file in book.files.html) MapEntry(file.path, file.content),
@@ -32,6 +33,8 @@ class MobiFlowBook extends HtmlFlowBook {
             (title: point.label, reference: point.content),
         ],
       );
+  final bool isKf8;
+
   static Future<MobiFlowBook> open(String filePath) async =>
       MobiFlowBook(await File(filePath).readAsBytes());
 }

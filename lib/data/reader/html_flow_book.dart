@@ -67,6 +67,9 @@ class HtmlFlowBook {
 
   final String formatKey;
   final List<MapEntry<String, String>> _files;
+
+  /// 仅对内存中已重建的章节有效，不调用外部读取器。
+  MapEntry<String, String> embeddedChapter(int index) => _files[index];
   final PublicationInspection inspection;
 
   /// 输入作用域提供的正文读取器；未提供时使用内存中的文件正文。

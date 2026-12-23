@@ -1,3 +1,4 @@
+import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:image/image.dart' as image;
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
@@ -104,6 +105,44 @@ import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 
 void main() {
+  testWidgets('KF8 只手动预览当前章，打开失败可返回标准阅读', (tester) async {
+    const book = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        FlowChapter(index: 0, title: 'First', text: 'Alice', sourceKey: 'mobi:a.html'),
+        FlowChapter(index: 1, title: 'Next', text: 'Rabbit', sourceKey: 'mobi:b.html'),
+      ],
+    );
+    final session = _UnavailableKf8Session(book);
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        publication: Publication(
+          id: _publicationId,
+          source: _publication.source,
+          title: 'Alice',
+          format: PublicationFormat.mobi,
+        ),
+        sessionFactory: _FixedSessionFactory(session),
+        preferences: const TextReadingPreferences(
+          mode: TextReadingMode.scroll,
+          epubEngine: EpubEngine.original,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(EpubOriginalPage), findsNothing);
+    await _showReaderControls(tester);
+    await tapReaderAction(tester, 'Original layout');
+    await tester.pumpAndSettle();
+    expect(session.requested, [0]);
+    expect(find.byIcon(Icons.skip_next), findsNothing);
+    await tester.tap(find.text('Return to standard reading'));
+    await tester.pumpAndSettle();
+    expect(find.byType(EpubOriginalPage), findsNothing);
+    expect(find.byTooltip('Reading settings').hitTestable(), findsOneWidget);
+  });
+
   testWidgets('原版取消时保留工具栏，接续原文时收起工具栏并可再次唤出', (tester) async {
     const chapter = FlowChapter(
       index: 0,
@@ -5230,6 +5269,7 @@ const _documentWithTableOfContents = FlowDocument(
 
 Widget _readerApp(
   FlowDocument document, {
+  Publication publication = _publication,
   TextReadingPreferences preferences = TextReadingPreferences.defaults,
   _ReadingProgressRepository? progressRepository,
   _TextReadingPreferencesRepository? preferencesRepository,
@@ -5284,7 +5324,7 @@ Widget _readerApp(
       annotationRepository ?? MemoryReadingAnnotations(),
     ),
     publicationRepositoryProvider.overrideWithValue(
-      _PublicationRepository(_publication),
+      _PublicationRepository(publication),
     ),
     flowReadingSessionFactoryProvider.overrideWithValue(
       sessionFactory ??
@@ -5521,6 +5561,20 @@ class _ReloadableChapterSession implements FlowReadingSession {
 
   @override
   Future<void> close() async {}
+}
+
+class _UnavailableKf8Session extends _EvidenceSession implements Kf8PreviewSession {
+  _UnavailableKf8Session(super.document) : super(scope: 'original-file');
+
+  final requested = <int>[];
+  @override
+  bool get canPreviewKf8 => true;
+
+  @override
+  Future<Kf8Preview> openKf8(int index, bool Function() cancelled) async {
+    requested.add(index);
+    throw const FormatException('Missing chapter');
+  }
 }
 
 class _FixedSessionFactory implements FlowReadingSessionFactory {

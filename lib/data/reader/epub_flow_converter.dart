@@ -532,6 +532,8 @@ class EpubFlowConverter {
     }
   }
 
+  dom.Document passiveDocument(String source) => _passiveDocument(source).$1;
+
   (dom.Document, Set<EpubConversionNotice>) _passiveDocument(String source) {
     final document = html.parse(source);
     final notices = <EpubConversionNotice>{};

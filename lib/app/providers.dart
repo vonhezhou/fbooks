@@ -40,6 +40,7 @@ import 'package:fbooks/data/kavita/secure_kavita_token_repository.dart';
 import 'package:fbooks/data/sources/kavita_source_catalog.dart';
 import 'package:fbooks/application/reader/annotation_cfi_export.dart';
 import 'package:fbooks/application/reader/epub_cfi_mapping.dart';
+import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/data/reader/local_epub_original.dart';
 import 'package:fbooks/data/reader/local_epub_cfi_mapping.dart';
@@ -1567,6 +1568,10 @@ final openEpubOriginalProvider = Provider<OpenEpubOriginal>((ref) {
   return (session, chapter, cancelled) async {
     final book = await publications.findById(session.document.publicationId);
     if (book == null) throw const FormatException('Missing EPUB');
+    if (book.format == PublicationFormat.mobi && session is Kf8PreviewSession &&
+        session.canPreviewKf8 && book.id == session.document.publicationId) {
+      return session.openKf8(chapter, cancelled);
+    }
     return LocalEpubOriginal.open(snapshots, book, session, chapter, cancelled);
   };
 });
