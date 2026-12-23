@@ -742,8 +742,10 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 生成自包含文档包，复用托管文件和备份。application 只编排资产写入与持久化，
 包内文档、CSS、字体和图片的解析归属独立适配器。格式契约见[流式核心](flow-reading-core.md)。
 
-[KF8 与本地 HTML 原版对照](validation/kf8-html-original-evaluation-20261220.md)仅在隔离工程进行。两者的标准正文可包含首标题和生成的列表标记，
-不能直接沿用 EPUB 的 DOM 偏移。产品继续按各自的来源键进入标准阅读，原版会话仍限 EPUB。
+[KF8 单章预览](validation/kf8-original-preview-20261223.md)复用标准会话固定的原件和后台 isolate。
+按解析结果开放入口，校验原件 SHA-256 和章节键。[资源会话](../lib/data/reader/local_kf8_preview.dart)只向本次预览提供清洗后的正文及获准的本地资源，关闭或取消后释放。URL 不直接映射磁盘路径。
+[位置转换](../lib/application/reader/kf8_preview.dart)保留标准阅读的来源键和正文修订，整章比对时处理首标题、列表标记和空白。
+定位须经宿主确认和回读。仅在视口尺寸不变、滚动及首字改变、可见首字可双向映射时接续。纯图章或校验失败保留原进度。本地 HTML 仍只用标准阅读。
 
 iOS 目录与入口使用 `fbooks/document_folder` 的原位系统选择器，保留两次选择的原始
 URL；不使用会将入口复制到临时目录的文件导入模式。原生持有 security-scoped

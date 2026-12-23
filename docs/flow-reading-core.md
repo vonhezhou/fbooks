@@ -223,7 +223,7 @@ EPUB 栈，项目保留 `html 0.15.6`、`xml 6.6.1` overrides，根入口的 XML
 未由该取样覆盖；目录fixture初次中心输入失败仍保留未定因，不用完整样本成功追认。
 
 [KF8 与本地 HTML 原版阅读评估](validation/kf8-html-original-evaluation-20261220.md)记录了完整资源样本的浮动图文和字体对照。
-旧目录夹具不能验证原书图片或字体。当前 KF8 仍使用标准阅读。
+旧目录夹具不能验证原书图片或字体。KF8 默认标准阅读，支持[手动单章原版预览](validation/kf8-original-preview-20261223.md)。
 
 ## FB2 接入
 
