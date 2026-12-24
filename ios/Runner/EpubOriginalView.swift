@@ -120,6 +120,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
                 const began = performance.now();
                 await frame();
                 if (performance.now() - began > 1000) return null;
+                const beforeX = window.scrollX, beforeY = window.scrollY;
                 const moved = locate(offset);
                 if (!moved) return null;
                 await frame();
@@ -130,9 +131,10 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
                 const matches = v => v && v[0] === moved[0] && v[4] === moved[4] &&
                   v[5] === moved[5] && sameScroll(v[2], v[3]);
                 let current = locate(offset, true);
-                // 合成期间首个只读样本可能缺失。仅在滚动未变时等下一帧开始确认，
-                // 不再移动，不用末帧补救已观测到的冲突。
-                if (!current && sameScroll(window.scrollX, window.scrollY)) {
+                // 首次合成可能短暂读回移动前的坐标。只在缺帧且坐标属于移动前后
+                // 两个已知位置时等待一帧，仍须连续两帧确认目标，绝不重新滚动。
+                if (!current && (sameScroll(window.scrollX, window.scrollY) ||
+                    (window.scrollX === beforeX && window.scrollY === beforeY))) {
                   await frame();
                   current = locate(offset, true);
                 }

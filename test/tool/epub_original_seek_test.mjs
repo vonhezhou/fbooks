@@ -15,18 +15,30 @@ async function replay(samples, scrollY = 6321) {
   let count = 0;
   let frame = 0;
   let lastFrame = -1;
+  const viewport = { scrollX: 0, scrollY: 0 };
   return seek((target, readOnly = false) => {
     assert.equal(target, 4145);
     assert.equal(readOnly, count !== 0);
     assert.ok(frame > lastFrame);
     lastFrame = frame;
     assert.ok(count < samples.length);
+    viewport.scrollY = scrollY;
     return samples[count++];
-  }, done => { frame++; done(); }, { scrollX: 0, scrollY }, 4145);
+  }, done => { frame++; done(); }, viewport, 4145);
 }
 
 test('道德經中间帧缺失后，连续两帧确认同一首字才接续', async () => {
   assert.deepEqual(await replay([view, null, view, view]), view);
+});
+
+test('首次合成短暂返回旧坐标时，只接受随后连续两帧确认的目标', async () => {
+  const moved = [body, 4142, 0, 6495, 375, 636];
+  const stable = [body, 4142, 0, 6496, 375, 636];
+  const old = [body, 6, 0, 0, 375, 636];
+  assert.deepEqual(await replay([moved, null, stable, stable], 0), stable);
+  assert.equal(await replay([moved, null, old, old], 0), null);
+  assert.equal(await replay([moved, null, stable, stable], 1), null);
+  assert.equal(await replay([moved, old, stable], 0), null);
 });
 
 test('首次定位失败、连续缺帧或末帧缺失都拒绝确认', async () => {
