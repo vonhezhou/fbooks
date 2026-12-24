@@ -1,6 +1,6 @@
 # 阅读器剩余任务
 
-更新于 2026-12-23。按[路线图](../docs/roadmap.md)排序，已验收内容见[历史记录](#历史记录)。
+更新于 2026-12-24。按[路线图](../docs/roadmap.md)排序，已验收内容见[历史记录](#历史记录)。
 
 ## P1 阅读排版与双引擎
 
@@ -13,11 +13,6 @@
 
 - [ ] **LATER-04E：双端人工点选**。在 iPhone 和 Redmi 横竖屏对照[固定页样本](../docs/epub-rendering-profile.md#固定页样本矩阵)的原书字体与后备字体，检查遮挡和重叠。
   整页和放大后分别记录相邻短词的命中、误选、落空和歧义提示次数，计算人工误选率。检查偏心放大后的平移、复位和关闭体验。见[点选方法](../docs/validation/epub-fixed-word-selection-20261220.md#结论与待验)。
-
-### 跨格式扩展
-
-- [ ] **LATER-04L** 在真机补验[单帧缺失后的定位确认](../docs/validation/kf8-original-preview-20261223.md#单帧缺失处理)，覆盖《道德經》3780 和 [Alice 2191](../docs/validation/kf8-html-original-evaluation-20261220.md#双端真机定位与隔离)。分别核对目标可见性、首字和重开位置。
-- [ ] 在 iOS、Android 真机从阅读操作打开 KF8 原版，核对图文加载、定位、原地返回、滚动退出和冷启动恢复。验证定位失败和纯图封面不改旧进度。历史隔离探针不能替代正式入口验收。
 
 ## P2 线上朗读
 
@@ -66,6 +61,7 @@
 
 ## 历史记录
 
+- [2026-12-24 KF8 单章预览双端真机验收](../docs/validation/kf8-original-preview-20261223.md#双端真机验收)
 - [2026-12-23 双引擎、播放、跨格式定位、线上朗读与问答预验](reader-feature-backlog-archive-20261223.md)
 - [2026-12-19 双引擎、竖排、固定版式及省电模式验收](reader-feature-backlog-archive-20261219.md)
 - [截至 2026-12-18 的验收记录及早期归档](reader-feature-backlog-archive-20261218.md)
