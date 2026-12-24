@@ -54,7 +54,12 @@ class SystemSpeechEngine implements SpeechEngine {
       final locale = data['locale'] as String?;
       if (name == null || locale == null) continue;
       final id = data['identifier'] as String? ?? '$locale/$name';
-      voices[id] = SpeechVoice(id: id, name: name, locale: locale);
+      voices[id] = SpeechVoice(
+        id: id,
+        name: name,
+        locale: locale,
+        gender: SpeechGender.parse(data['gender']),
+      );
     }
     final result = voices.values.toList();
     final preferred = Platform.localeName.split(RegExp('[-_]')).first;

@@ -29,12 +29,16 @@ void main() {
         ],
         voiceId: 'installed',
         rate: .7,
+        recentSystem: ['installed'],
+        recentEdge: ['online'],
       );
       final repo = SharedPreferencesSpeechRepository();
       await repo.save(value);
       final loaded = await SharedPreferencesSpeechRepository().load();
       expect(loaded.voiceId, 'installed');
       expect(loaded.rate, .7);
+      expect(loaded.recentSystem, ['installed']);
+      expect(loaded.recentEdge, ['online']);
       expect(loaded.queue.single.locator.textRange!.chapterKey, 'body');
       expect(loaded.queue.single.locator.chapterIndex, 3);
       expect(loaded.queue.single.locator.textRange!.end, 11);

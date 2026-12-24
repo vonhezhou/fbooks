@@ -35,6 +35,7 @@ class EdgeSpeechEngine implements SpeechEngine {
           id: v.shortName,
           name: v.localName.isEmpty ? v.shortName : v.localName,
           locale: v.locale,
+          gender: SpeechGender.parse(v.gender),
         ),
     ];
     result.sort((a, b) {

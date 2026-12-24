@@ -5,6 +5,7 @@ import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
+import 'package:fbooks/features/speech/presentation/voice_picker.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -412,40 +413,7 @@ class SpeechPlayer extends ConsumerWidget {
                     label: state.checkpoint.rate.toStringAsFixed(1),
                     onChanged: (rate) => controller.configure(rate: rate),
                   ),
-                  if (state.voices.isNotEmpty)
-                    DropdownButtonFormField<String>(
-                      key: ValueKey(controller.selectedVoice),
-                      isExpanded: true,
-                      initialValue:
-                          state.voices.any(
-                            (v) => v.id == controller.selectedVoice,
-                          )
-                          ? controller.selectedVoice
-                          : null,
-                      decoration: InputDecoration(
-                        labelText: controller.online
-                            ? l10n.speechEdge
-                            : l10n.speechVoice,
-                      ),
-                      hint: Text(
-                        controller.online
-                            ? state.voices.first.name
-                            : l10n.speechSystemVoice,
-                      ),
-                      items: [
-                        for (final voice in state.voices)
-                          DropdownMenuItem(
-                            value: voice.id,
-                            child: Text(
-                              '${voice.locale} · ${voice.name}',
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                      ],
-                      onChanged: (id) {
-                        if (id != null) controller.configure(voiceId: id);
-                      },
-                    ),
+                  VoicePickerTile(controller: controller),
                   const SizedBox(height: 16),
                   Text(
                     l10n.speechQueue,

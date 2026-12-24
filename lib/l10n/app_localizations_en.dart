@@ -2400,7 +2400,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speechEdgePrivacy =>
-      'For non-commercial use only. This fetches voices online and sends the text being read from your queue to Microsoft one sentence at a time. Turn it off or restart the app to return to offline speech.';
+      'For non-commercial use only. This fetches voices online. Previews send only a fixed sample to Microsoft. Playback sends the text being read from your queue to Microsoft one sentence at a time. Turn it off or restart the app to return to offline speech.';
 
   @override
   String get speechEdgeEnable => 'Enable for this session';
@@ -2457,6 +2457,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speechRate => 'Speech rate';
+
+  @override
+  String get voicePicker => 'Choose voice';
+
+  @override
+  String get voiceLanguages => 'Language and region';
+
+  @override
+  String get voiceAllLanguages => 'All languages';
+
+  @override
+  String get voiceAll => 'All';
+
+  @override
+  String get voiceFemale => 'Female';
+
+  @override
+  String get voiceMale => 'Male';
+
+  @override
+  String get voiceSearch => 'Search voices, languages or codes';
+
+  @override
+  String get voiceRecent => 'Recently used';
+
+  @override
+  String get voicePreview => 'Preview';
+
+  @override
+  String get voiceStop => 'Stop preview';
+
+  @override
+  String get voiceEmpty => 'No matching voices';
+
+  @override
+  String get voiceReset => 'Clear filters';
+
+  @override
+  String get voicePreviewFailed => 'Preview failed. Try again.';
+
+  @override
+  String get voiceUnavailable => 'Could not load voices. Try again.';
 
   @override
   String get speechVoice => 'Offline voice';

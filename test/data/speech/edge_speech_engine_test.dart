@@ -46,6 +46,7 @@ void main() {
     player = TestAudioEngine();
     engine = EdgeSpeechEngine(() => player, client: client);
     voice = (await engine.initialize()).single;
+    expect(voice.gender, SpeechGender.female);
   });
   tearDown(() async {
     await engine.close();

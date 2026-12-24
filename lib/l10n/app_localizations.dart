@@ -4331,7 +4331,7 @@ abstract class AppLocalizations {
   /// No description provided for @speechEdgePrivacy.
   ///
   /// In en, this message translates to:
-  /// **'For non-commercial use only. This fetches voices online and sends the text being read from your queue to Microsoft one sentence at a time. Turn it off or restart the app to return to offline speech.'**
+  /// **'For non-commercial use only. This fetches voices online. Previews send only a fixed sample to Microsoft. Playback sends the text being read from your queue to Microsoft one sentence at a time. Turn it off or restart the app to return to offline speech.'**
   String get speechEdgePrivacy;
 
   /// No description provided for @speechEdgeEnable.
@@ -4441,6 +4441,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speech rate'**
   String get speechRate;
+
+  /// No description provided for @voicePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose voice'**
+  String get voicePicker;
+
+  /// No description provided for @voiceLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and region'**
+  String get voiceLanguages;
+
+  /// No description provided for @voiceAllLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'All languages'**
+  String get voiceAllLanguages;
+
+  /// No description provided for @voiceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get voiceAll;
+
+  /// No description provided for @voiceFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get voiceFemale;
+
+  /// No description provided for @voiceMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get voiceMale;
+
+  /// No description provided for @voiceSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search voices, languages or codes'**
+  String get voiceSearch;
+
+  /// No description provided for @voiceRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently used'**
+  String get voiceRecent;
+
+  /// No description provided for @voicePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get voicePreview;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop preview'**
+  String get voiceStop;
+
+  /// No description provided for @voiceEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching voices'**
+  String get voiceEmpty;
+
+  /// No description provided for @voiceReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get voiceReset;
+
+  /// No description provided for @voicePreviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview failed. Try again.'**
+  String get voicePreviewFailed;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load voices. Try again.'**
+  String get voiceUnavailable;
 
   /// No description provided for @speechVoice.
   ///

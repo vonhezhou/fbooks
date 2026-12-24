@@ -2276,7 +2276,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get speechEdgePrivacy =>
-      '仅限非商业使用。启用后将联网获取语音，播放时会把队列中正在朗读的正文逐句发送至 Microsoft。关闭或重启应用后恢复系统离线朗读。';
+      '仅限非商业使用。启用后将联网获取语音。试听只发送固定示例，播放时会把队列中正在朗读的正文逐句发送至 Microsoft。关闭或重启应用后恢复系统离线朗读。';
 
   @override
   String get speechEdgeEnable => '本次启用';
@@ -2331,6 +2331,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get speechRate => '语速';
+
+  @override
+  String get voicePicker => '选择音色';
+
+  @override
+  String get voiceLanguages => '语言与地区';
+
+  @override
+  String get voiceAllLanguages => '全部语言';
+
+  @override
+  String get voiceAll => '全部';
+
+  @override
+  String get voiceFemale => '女声';
+
+  @override
+  String get voiceMale => '男声';
+
+  @override
+  String get voiceSearch => '搜索音色、语言或代码';
+
+  @override
+  String get voiceRecent => '最近使用';
+
+  @override
+  String get voicePreview => '试听';
+
+  @override
+  String get voiceStop => '停止试听';
+
+  @override
+  String get voiceEmpty => '没有匹配的音色';
+
+  @override
+  String get voiceReset => '清除筛选';
+
+  @override
+  String get voicePreviewFailed => '试听失败，请重试';
+
+  @override
+  String get voiceUnavailable => '无法加载音色，请重试';
 
   @override
   String get speechVoice => '离线语音';

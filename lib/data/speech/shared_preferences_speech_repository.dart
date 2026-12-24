@@ -12,6 +12,8 @@ String encodeSpeechCheckpoint(SpeechCheckpoint value) => jsonEncode({
   'index': value.index,
   'voice': value.voiceId,
   'rate': value.rate,
+  'recentSystem': value.recentSystem,
+  'recentEdge': value.recentEdge,
   'queue': [
     for (final item in value.queue)
       {
@@ -56,7 +58,12 @@ SpeechCheckpoint decodeSpeechCheckpoint(String encoded) {
       queue.map((item) => item.publicationId).toSet().length != queue.length) {
     throw const FormatException('Invalid speech checkpoint');
   }
+  List<String> recent(Object? data) => data is List
+      ? List.unmodifiable(data.whereType<String>().toSet().take(5))
+      : const [];
   return SpeechCheckpoint(
+    recentSystem: recent(data['recentSystem']),
+    recentEdge: recent(data['recentEdge']),
     queue: List.unmodifiable(queue),
     index: index,
     voiceId: data['voice'] as String?,

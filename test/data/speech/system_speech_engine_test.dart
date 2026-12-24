@@ -40,6 +40,7 @@ void main() {
             'name': 'Offline',
             'locale': 'en-US',
             'identifier': 'installed',
+            'gender': 'Male',
             'network_required': '0',
           },
           {'name': 'Online', 'locale': 'en-US', 'network_required': '1'},
@@ -59,6 +60,7 @@ void main() {
       final engine = SystemSpeechEngine();
       final voices = await engine.initialize();
       expect(voices.map((v) => v.name), ['Offline']);
+      expect(voices.single.gender?.name, 'male');
       var completed = false;
       final speech = engine.speak('Hello.', voices.single, .5).then((value) {
         completed = value;

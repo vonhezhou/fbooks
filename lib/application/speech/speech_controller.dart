@@ -38,6 +38,8 @@ class SpeechController {
   String? _onlineVoice;
   String? get selectedVoice =>
       online ? _onlineVoice : _state.checkpoint.voiceId;
+  List<String> get recentVoices =>
+      online ? _state.checkpoint.recentEdge : _state.checkpoint.recentSystem;
   SpeechEngine get _activeEngine => online ? onlineEngine! : engine;
   final SpeechPlaybackRepository repository;
   final PublicationRepository publications;
@@ -139,11 +141,9 @@ class SpeechController {
     }
     final old = _state.checkpoint;
     _checkpoint(
-      SpeechCheckpoint(
+      old.copyWith(
         queue: List.unmodifiable(items),
         index: play ? (existing < 0 ? items.length - 1 : existing) : old.index,
-        voiceId: old.voiceId,
-        rate: old.rate,
       ),
     );
     await _save();
@@ -166,12 +166,7 @@ class SpeechController {
   });
 
   Future<void> stop() => _command((_) async {
-    _checkpoint(
-      SpeechCheckpoint(
-        voiceId: _state.checkpoint.voiceId,
-        rate: _state.checkpoint.rate,
-      ),
-    );
+    _checkpoint(_state.checkpoint.copyWith(queue: const [], index: 0));
     _emit(SpeechPlaybackStatus.idle, passage: '');
     await media?.setActive(false);
     await _save();
@@ -180,14 +175,7 @@ class SpeechController {
   Future<void> select(int index) => _command((token) async {
     if (index < 0 || index >= _state.checkpoint.queue.length) return;
     final old = _state.checkpoint;
-    _checkpoint(
-      SpeechCheckpoint(
-        queue: old.queue,
-        index: index,
-        voiceId: old.voiceId,
-        rate: old.rate,
-      ),
-    );
+    _checkpoint(old.copyWith(index: index));
     await _save();
     if (_valid(token)) _launch(token);
   });
@@ -207,20 +195,46 @@ class SpeechController {
           : SpeechPlaybackStatus.paused,
     );
     await _save();
-    if (enabled && _valid(token)) unawaited(_loadOnlineVoices(token));
+    if (enabled && _valid(token)) unawaited(loadVoices());
   });
 
-  Future<void> _loadOnlineVoices(int token) async {
+  Future<void>? _loadingVoices;
+  int? _loadingEpoch;
+
+  Future<void> loadVoices() async {
+    final token = _epoch;
+    await initialize();
+    if (!_valid(token) || _state.voices.isNotEmpty) return;
+    if (_loadingEpoch == token) return _loadingVoices;
+    _loadingEpoch = token;
     try {
-      final voices = await onlineEngine!.initialize();
+      await (_loadingVoices = _loadVoices(token));
+    } finally {
+      if (_loadingEpoch == token) {
+        _loadingEpoch = null;
+        _loadingVoices = null;
+      }
+    }
+  }
+
+  Future<void> _loadVoices(int token) async {
+    try {
+      final voices = await _activeEngine.initialize();
       if (!_valid(token)) return;
-      if (voices.isEmpty) throw StateError('No online voices');
+      if (voices.isEmpty) throw StateError('No speech voices available');
       _state = SpeechPlayback(
         checkpoint: _state.checkpoint,
         status: _state.status,
+        passage: _state.passage,
         voices: List.unmodifiable(voices),
       );
-      _emit(_state.status);
+      _emit(
+        _state.status == SpeechPlaybackStatus.failed
+            ? (_state.current == null
+                  ? SpeechPlaybackStatus.idle
+                  : SpeechPlaybackStatus.paused)
+            : _state.status,
+      );
     } catch (error) {
       if (_valid(token)) _emit(SpeechPlaybackStatus.failed, error: error);
     }
@@ -233,12 +247,15 @@ class SpeechController {
         }
         if (online && voiceId != null) _onlineVoice = voiceId;
         final old = _state.checkpoint;
+        final recent = voiceId == null
+            ? null
+            : List<String>.unmodifiable({voiceId, ...recentVoices}.take(5));
         _checkpoint(
-          SpeechCheckpoint(
-            queue: old.queue,
-            index: old.index,
-            voiceId: online ? old.voiceId : voiceId ?? old.voiceId,
-            rate: rate ?? old.rate,
+          old.copyWith(
+            voiceId: online ? null : voiceId,
+            rate: rate,
+            recentSystem: online ? null : recent,
+            recentEdge: online ? recent : null,
           ),
         );
         _emit(SpeechPlaybackStatus.paused);
@@ -311,14 +328,7 @@ class SpeechController {
     final old = _state.checkpoint;
     final items = [...old.queue];
     items[old.index] = items[old.index].at(locator);
-    _checkpoint(
-      SpeechCheckpoint(
-        queue: List.unmodifiable(items),
-        index: old.index,
-        voiceId: old.voiceId,
-        rate: old.rate,
-      ),
-    );
+    _checkpoint(old.copyWith(queue: List.unmodifiable(items)));
   }
 
   Future<void> _withSession(
@@ -350,15 +360,7 @@ class SpeechController {
     );
   }
 
-  Future<void> _run(int token) async {
-    final voices = await _activeEngine.initialize();
-    if (!_valid(token)) return;
-    if (voices.isEmpty) throw StateError('No speech voices available');
-    _state = SpeechPlayback(
-      checkpoint: _state.checkpoint,
-      status: _state.status,
-      voices: List.unmodifiable(voices),
-    );
+  Future<void> _activateMedia(int token) async {
     await media?.initialize(
       play: play,
       pause: pause,
@@ -369,6 +371,60 @@ class SpeechController {
     );
     if (!_valid(token)) return;
     await media?.setActive(true);
+  }
+
+  // 试听与正文共用音频焦点和取消序号，但不移动队列，也不等待发声结束才接受下一条命令。
+  int? _previewToken;
+  Future<bool> preview(SpeechVoice voice) async {
+    if (!_state.voices.contains(voice)) return false;
+    Future<bool>? result;
+    final command = _command((token) async {
+      if (!_state.voices.contains(voice)) return;
+      if (_state.running) _emit(SpeechPlaybackStatus.paused);
+      await _activateMedia(token);
+      if (_valid(token)) result = _playSample(token, voice);
+    });
+    _previewToken = _epoch;
+    await command;
+    return await result ?? false;
+  }
+
+  Future<bool> _playSample(int token, SpeechVoice voice) async {
+    try {
+      return await _activeEngine.speak(
+        voice.sample,
+        voice,
+        _state.checkpoint.rate,
+      );
+    } catch (_) {
+      return false;
+    } finally {
+      if (_valid(token)) {
+        _previewToken = null;
+        await media?.setActive(false);
+      }
+    }
+  }
+
+  Future<void> stopPreview() async {
+    if (_previewToken != _epoch || _closed) return;
+    _previewToken = null;
+    await _command((_) async {
+      if (_state.running) _emit(SpeechPlaybackStatus.paused);
+      await media?.setActive(false);
+    });
+  }
+
+  Future<void> _run(int token) async {
+    final voices = await _activeEngine.initialize();
+    if (!_valid(token)) return;
+    if (voices.isEmpty) throw StateError('No speech voices available');
+    _state = SpeechPlayback(
+      checkpoint: _state.checkpoint,
+      status: _state.status,
+      voices: List.unmodifiable(voices),
+    );
+    await _activateMedia(token);
     if (!_valid(token)) return;
     while (_valid(token) && _state.current != null) {
       await _withSession(token, (session) async {
@@ -445,14 +501,7 @@ class SpeechController {
       _emit(SpeechPlaybackStatus.completed, passage: '');
       await media?.setActive(false);
     } else {
-      _checkpoint(
-        SpeechCheckpoint(
-          queue: old.queue,
-          index: old.index + 1,
-          voiceId: old.voiceId,
-          rate: old.rate,
-        ),
-      );
+      _checkpoint(old.copyWith(index: old.index + 1));
       _emit(SpeechPlaybackStatus.loading, passage: '');
     }
     if (_valid(token)) await _save();

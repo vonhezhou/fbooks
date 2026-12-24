@@ -176,6 +176,53 @@ void main() {
     await speechTick();
   });
 
+  test('试听可抢占、失败后恢复，退出不会停止已恢复的正文', () async {
+    await controller.add(book('one'), play: true);
+    await speechTick();
+    final voice = controller.state.voices.single;
+    final prior = store.value;
+    final first = controller.preview(voice);
+    await speechTick();
+    expect(engine.utterances.last, voice.sample);
+    expect(controller.state.status, SpeechPlaybackStatus.paused);
+    final second = controller.preview(voice);
+    await speechTick();
+    expect(await first, isFalse);
+    engine.pending.last.completeError(StateError('Unavailable'));
+    expect(await second, isFalse);
+    expect(store.value, same(prior));
+    final third = controller.preview(voice);
+    await speechTick();
+    await controller.play();
+    await controller.stopPreview();
+    await speechTick();
+    expect(await third, isFalse);
+    expect(controller.state.status, SpeechPlaybackStatus.playing);
+    expect(engine.utterances.last, 'First sentence.');
+  });
+
+  test('最近音色按引擎隔离、去重限五条，清空队列保留选择记录', () async {
+    final c = SpeechController(
+      engine: engine,
+      onlineEngine: SpeechTestEngine(),
+      repository: store,
+      publications: publications,
+      sessions: sessions,
+    );
+    for (final id in ['a', 'b', 'c', 'd', 'e', 'f', 'b']) {
+      await c.configure(voiceId: id);
+    }
+    await c.setOnline(true);
+    expect(c.recentVoices, isEmpty);
+    await c.configure(voiceId: 'online');
+    await c.stop();
+    expect(c.recentVoices, ['online']);
+    await c.close();
+    await controller.initialize();
+    expect(controller.online, isFalse);
+    expect(controller.recentVoices, ['b', 'f', 'e', 'd', 'c']);
+  });
+
   test('线上断流保留当前句和系统语音，切换及重启均不自动发送', () async {
     final edge = SpeechTestEngine();
     final c = SpeechController(
