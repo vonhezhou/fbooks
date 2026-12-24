@@ -38,3 +38,23 @@ target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
 
 # Run the Flutter tool portions of the build. This must not be removed.
 add_dependencies(${BINARY_NAME} flutter_assemble)
+
+# 仅依赖固定版本的 WebView2 SDK，运行时由系统提供。
+if(POLICY CMP0135)
+  cmake_policy(SET CMP0135 NEW)
+endif()
+include(FetchContent)
+FetchContent_Declare(webview2
+  URL https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.2903.40/microsoft.web.webview2.1.0.2903.40.nupkg
+  URL_HASH SHA256=ef128016dd1e51c59178c827ed5b8aa3322c57afa8675d930f8109505542ad74)
+FetchContent_MakeAvailable(webview2)
+if(CMAKE_VS_PLATFORM_NAME STREQUAL "ARM64")
+  set(WEBVIEW_ARCH arm64)
+else()
+  set(WEBVIEW_ARCH x64)
+endif()
+target_sources(${BINARY_NAME} PRIVATE epub_view.cpp)
+target_include_directories(${BINARY_NAME} SYSTEM PRIVATE "${webview2_SOURCE_DIR}/build/native/include")
+target_link_libraries(${BINARY_NAME} PRIVATE
+  "${webview2_SOURCE_DIR}/build/native/${WEBVIEW_ARCH}/WebView2LoaderStatic.lib" shlwapi.lib version.lib)
+set_source_files_properties(epub_view.cpp PROPERTIES COMPILE_OPTIONS "/utf-8")

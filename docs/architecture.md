@@ -1887,9 +1887,9 @@ SVG 预览沿用 `ReaderImage`，不加载额外资源，图内文字不参与�
 
 ## EPUB 双引擎规划
 
-Flutter 是默认引擎。iOS、macOS 和 Android 可从工具栏打开[原版阅读](../lib/features/reader/presentation/epub_original_page.dart)。
+Flutter 是默认引擎。iOS、macOS、Android、Windows 和 Linux 可从工具栏打开[原版阅读](../lib/features/reader/presentation/epub_original_page.dart)。
 全局及单书偏好分别保存引擎、排版和翻页方向。自动模式优先用 Flutter 显示普通章节，
-固定页、无法完整分列的竖排和段内图文混排可进入原版。Windows 和 Linux 保留 Flutter。
+固定页、无法完整分列的竖排和段内图文混排可进入原版。
 转换器在拆块前识别同一段内的图片和正文，独立图片与另起的图注不会合并判断。
 关闭原版后，标准阅读停留在返回的目标章，即使在原版内换过章也不会立即重开。
 原版返回有效原文位置或明确指定的章首时，标准阅读收起工具栏，避免遮住目标首行。取消或加载失败且没有返回位置时，保留原界面。
@@ -1898,6 +1898,12 @@ Flutter 是默认引擎。iOS、macOS 和 Android 可从工具栏打开[原版�
 [原版视图](../lib/features/reader/presentation/epub_original_page.dart)通过 Flutter Platform Views 直接嵌入
 [Apple WKWebView](../ios/Runner/EpubOriginalView.swift) 和 [Android WebView](../android/app/src/main/kotlin/com/github/vonhezhou/fbooks/EpubOriginalView.kt)，
 经 MethodChannel 调用打包的定位脚本。未接入 epub.js 或第三方 Flutter WebView 插件。
+[桌面视图](../lib/features/reader/presentation/desktop_original_view.dart)在正文区域嵌入原生子窗口，
+弹窗和预览路由覆盖时隐藏。[Windows](../windows/runner/epub_view.cpp)用 WebView2 的 InPrivate 控制器拦截虚拟域请求，
+[Linux](../linux/runner/epub_view.cc)用 WebKitGTK 临时上下文处理自定义协议。两端都按章开关通道，
+只把本章清单允许的资源交给视图，限制导航，禁用作者脚本，并通过响应头设置内容安全策略。
+定位脚本跨调用保留同一页的分页状态。验证范围见[桌面原版阅读记录](validation/desktop-original-20261224.md)。
+
 原版默认连续滚动，完成整章映射的普通从左到右横排可在当前会话切换 CSS 多栏分页。
 翻页使用当前栏宽，跨章仅接受明确的边界回执。旋转和缩放按原文偏移重新定位，栏号不写入进度。
 固定页、竖排和无法核对的章节保留原显示方式。见[横排分页真机验收](validation/epub-original-pagination-20261222.md)。

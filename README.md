@@ -17,7 +17,7 @@ specifies non-commercial use only.
 This repository is a clean implementation with a working first reading slice:
 
 - import and read local CBZ, EPUB, PDF, TXT, unencrypted MOBI/KF7/KF8, and FB2 publications;
-- manually preview the current chapter of reflowable, unencrypted KF8 books on iOS, Android and macOS. Standard reading remains the default. [Validation notes](docs/validation/kf8-original-preview-20261223.md) cover position recovery and limitations.
+- manually preview the current chapter of reflowable, unencrypted KF8 books on iOS, Android, macOS, Windows and Linux. Standard reading remains the default. [Validation notes](docs/validation/kf8-original-preview-20261223.md) cover position recovery and limitations.
 - import a Markdown or restricted HTML folder by selecting its entry document,
   with referenced chapters, images, CSS, and fonts copied into managed storage.
 - import an image folder as an app-managed CBZ with natural page ordering,
@@ -31,7 +31,7 @@ This repository is a clean implementation with a working first reading slice:
   Wi-Fi browser upload page, with a session code and a durable import queue.
 - open chapter images, zoom and reset the view in the original EPUB reader.
   Reflowable full chapters offer four reading backgrounds and the book's own colors.
-- play local EPUB chapter audio and video on Android, iOS and macOS from
+- play local EPUB chapter audio and video on Android, iOS, macOS, Windows and Linux from
   the standard reader’s Chapter media menu or links in the original layout.
 - play EPUB Media Overlays with packaged audio, canonical passage highlighting,
   optional text following, per-book clocks and paused restart recovery.
@@ -174,6 +174,9 @@ cold-recovery checks pass.
 The SDK guard resolves file URIs using host path rules and rejects remote Flutter
 package roots, including remote URIs with a matching local path.
 On Windows, use `python tool/flutter_sdk.py` in place of `tool/flutter`.
+Desktop original-layout reading uses the [native WebView hosts](docs/validation/desktop-original-20261224.md).
+Windows builds fetch the pinned WebView2 SDK from NuGet and require the WebView2 Runtime to open chapters.
+Linux builds require `webkit2gtk-4.1` version 2.40 or newer (`libwebkit2gtk-4.1-dev` on Ubuntu).
 Keep `PUB_HOSTED_URL` consistent with `pubspec.lock` when resolving dependencies.
 
 See [the architecture notes](docs/architecture.md) for dependency rules and

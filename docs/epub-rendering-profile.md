@@ -1,6 +1,6 @@
 # EPUB 阅读呈现配置（v107）
 
-Fbooks 使用 Flutter 作为默认阅读引擎。iOS、macOS 和 Android 还支持通过 WebView
+Fbooks 使用 Flutter 作为默认阅读引擎。iOS、macOS、Android、[Windows 和 Linux](validation/desktop-original-20261224.md) 还支持通过 WebView
 阅读原版。两种引擎均只读取书内资源，禁止执行书籍脚本。
 
 本文主要描述 Flutter 引擎。全局和单书偏好可选择自动、标准阅读和原版阅读。

@@ -1,4 +1,5 @@
 #include "flutter_window.h"
+#include "epub_view.h"
 
 #include <optional>
 
@@ -26,6 +27,8 @@ bool FlutterWindow::OnCreate() {
   }
   RegisterPlugins(flutter_controller_->engine());
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
+  RegisterEpubView(flutter_controller_->engine()->messenger(),
+                   flutter_controller_->view()->GetNativeWindow());
 
   return true;
 }

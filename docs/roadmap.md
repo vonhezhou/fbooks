@@ -15,12 +15,13 @@
 按[环境清单](../tasks/reader-feature-backlog.md#等待环境)优先验证物理耳机和来电中断恢复。
 Windows、Linux 的浏览器收书与硬件出声，以及第三方文件交接可分项补验。
 
-EPUB 和 KF8 的标准阅读已支持段内图片及正文音视频。Windows 和 Linux 已通过
+EPUB 和可重排 KF8 的标准阅读已支持段内图片、左右浮动环绕和正文音视频。
+Windows 和 Linux 已接入[原版视图](validation/desktop-original-20261224.md)，并已通过
 [静音播放验证](validation/flow-inline-media-20261224.md)，完整阅读页操作、硬件出声和音画同步待人工复验。
 
 ## 范围与暂缓事项
 
-- 未加密、可重排的 KF8／AZW3 已在 iOS、Android 和 macOS 接入[手动单章原版预览](validation/kf8-original-preview-20261223.md#双端真机验收)。默认标准阅读。跨章原版阅读暂缓，传统 MOBI／KF7 和本地 HTML 仍只用标准阅读。
+- 未加密、可重排的 KF8／AZW3 已在 iOS、Android、macOS 和 [Windows、Linux](validation/desktop-original-20261224.md) 接入[手动单章原版预览](validation/kf8-original-preview-20261223.md#双端真机验收)。默认标准阅读。跨章原版阅读暂缓，传统 MOBI／KF7 和本地 HTML 仍只用标准阅读。
 - 系统离线朗读保持默认。Edge 须手动启用，重启后恢复离线。端侧问答不可用时不得自动转发到云端。
 - 不接入 SFTP、FTPS、FTP。桌面端暂未开放 SMB 入口。SMB 与 WebDAV 文件来源保持只读，保留完整下载入口。
   EPUB 保持完整下载。若重启按章读取评估，先验证拆分全书正文预处理对导航和定位的影响。

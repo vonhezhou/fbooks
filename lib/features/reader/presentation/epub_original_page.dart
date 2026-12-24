@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/features/reader/presentation/desktop_original_view.dart';
 import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/epub_original_position.dart';
@@ -32,6 +33,8 @@ bool get originalPlatformSupported =>
     const {
       TargetPlatform.iOS,
       TargetPlatform.macOS,
+      TargetPlatform.windows,
+      TargetPlatform.linux,
       TargetPlatform.android,
     }.contains(defaultTargetPlatform);
 
@@ -1108,13 +1111,20 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     }
   }
 
-  Future<void> _created(int id) async {
+  void _created(int id) => unawaited(_connect(MethodChannel('$_viewType/$id')));
+
+  Future<void> _connect(MethodChannel channel) async {
     if (!mounted) return;
     final source = _source!;
-    final channel = _channel = MethodChannel('$_viewType/$id');
+    _channel = channel;
     channel.setMethodCallHandler((call) async {
       if (!mounted || channel != _channel) return null;
       switch (call.method) {
+        case 'navigate':
+          if (!_ready || call.arguments is! String) return null;
+          final id = desktopLinkId(source.location, call.arguments as String);
+          final target = id == null ? null : source.linkAt(id);
+          if (target != null) widget.onLink(target);
         case 'link':
           if (!_ready) return null;
           if (call.arguments case final int id) {
@@ -1129,6 +1139,10 @@ class _OriginalChapterState extends State<_OriginalChapter> {
           final uri = Uri.tryParse(call.arguments as String);
           if (uri == null) return null;
           final result = await source.read(uri);
+          if (channel is DesktopOriginalChannel && mounted &&
+              result == null && uri == source.location && channel == _channel) {
+            _fail();
+          }
           if (!mounted || result == null || channel != _channel) return null;
           return {'type': result.mimeType, 'bytes': result.bytes};
         case 'ready':
@@ -1217,6 +1231,10 @@ class _OriginalChapterState extends State<_OriginalChapter> {
       children: [
         if (_source != null)
           switch (defaultTargetPlatform) {
+            TargetPlatform.windows || TargetPlatform.linux => DesktopOriginalView(
+              onCreated: _connect,
+              onFailure: _fail,
+            ),
             TargetPlatform.iOS => UiKitView(
               viewType: _viewType,
               onPlatformViewCreated: _created,
