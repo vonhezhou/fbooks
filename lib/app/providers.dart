@@ -1,3 +1,4 @@
+export 'package:fbooks/data/reader/epub_media_controller.dart' show desktopVideoOutput;
 import 'package:fbooks/data/reader/epub_media_controller.dart';
 import 'package:fbooks/application/webdav/highlight_sync.dart';
 import 'package:fbooks/data/persistence/webdav_highlight_store.dart';

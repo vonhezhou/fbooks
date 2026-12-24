@@ -219,7 +219,11 @@ void main() {
     await tester.pump();
     expect(controllers.every((controller) => controller.released), isTrue);
     expect(chapterSource.closed, isTrue);
-  });
+  }, variant: const TargetPlatformVariant({
+    TargetPlatform.android,
+    TargetPlatform.windows,
+    TargetPlatform.linux,
+  }));
 
   testWidgets('滚入视口才加载，解码失败尝试下一来源，离屏释放', (tester) async {
     final scroll = ScrollController();

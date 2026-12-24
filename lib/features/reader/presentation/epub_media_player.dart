@@ -11,6 +11,7 @@ import 'package:fbooks/features/audio/presentation/audio_player.dart'
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:media_kit_video/media_kit_video.dart' as desktop;
 import 'package:video_player/video_player.dart';
 
 /// 弹窗属于打开它的章节。跟随朗读等外部跳转也必须关闭它。
@@ -51,7 +52,16 @@ bool get _videoSupported => const {
   TargetPlatform.android,
   TargetPlatform.iOS,
   TargetPlatform.macOS,
+  TargetPlatform.windows,
+  TargetPlatform.linux,
 }.contains(defaultTargetPlatform);
+
+Widget _videoSurface(VideoPlayerController controller) {
+  final output = desktopVideoOutput(controller);
+  return output == null
+      ? VideoPlayer(controller)
+      : desktop.Video(controller: output, controls: desktop.NoVideoControls);
+}
 
 /// 预览和播放共用当前可见的播放器，离屏后释放。
 class InlineEpubMedia extends ConsumerStatefulWidget {
@@ -493,7 +503,7 @@ class _PlayerState extends ConsumerState<_Player> {
               if (_video)
                 AspectRatio(
                   aspectRatio: value.aspectRatio,
-                  child: VideoPlayer(controller),
+                  child: _videoSurface(controller),
                 ),
               Text('${audioTime(position)} / ${audioTime(value.duration)}'),
               Row(
@@ -538,7 +548,7 @@ class _PlayerState extends ConsumerState<_Player> {
                 child: Center(
                   child: AspectRatio(
                     aspectRatio: value.aspectRatio,
-                    child: VideoPlayer(controller),
+                    child: _videoSurface(controller),
                   ),
                 ),
               ),
