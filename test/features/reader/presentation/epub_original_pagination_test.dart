@@ -1,5 +1,7 @@
 import 'package:fbooks/application/reader/epub_original.dart';
+import 'package:fbooks/application/reader/flow_original_offsets.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
@@ -10,6 +12,46 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('iOS 的 KF8 预览等全屏转场结束后才创建 WebView', (tester) async {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final navigator = GlobalKey<NavigatorState>();
+    final created = <AnimationStatus>[];
+    late final MaterialPageRoute<void> route;
+    messenger.setMockMethodCallHandler(SystemChannels.platform_views, (call) async {
+      if (call.method == 'create') created.add(route.animation!.status);
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform_views, null),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: navigator,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: const SizedBox(),
+      ),
+    );
+    route = MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => EpubOriginalPage(
+        initialChapter: 0,
+        singleChapter: true,
+        session: _Session(),
+        open: (_, _, _) async => _Preview(),
+      ),
+    );
+    navigator.currentState!.push(route);
+    await tester.pump();
+    await tester.pump(route.transitionDuration ~/ 2);
+    expect(route.animation!.status, AnimationStatus.forward);
+    expect(created, isEmpty);
+    await tester.pump(route.transitionDuration);
+    await tester.pump();
+    await tester.pump();
+    expect(created, [AnimationStatus.completed]);
+    await tester.pumpWidget(const SizedBox());
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
   testWidgets('原版翻页失败不跳章，分窗章退回滚动，回访普通章恢复分页', (tester) async {
     final messenger = tester.binding.defaultBinaryMessenger;
     final commands = <int>[];
@@ -164,4 +206,13 @@ class _Original implements EpubOriginal {
   FlowLinkTarget? linkAt(int id) => null;
   @override
   Future<OriginalResource?> read(Uri url) async => null;
+}
+
+class _Preview extends _Original implements Kf8Preview {
+  @override
+  String get chapterKey => 'mobi:a.html';
+  @override
+  String get revision => 'test';
+  @override
+  FlowOriginalOffsets? get offsets => null;
 }

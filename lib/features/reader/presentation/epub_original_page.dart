@@ -1090,6 +1090,14 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   Future<void> _open() async {
     try {
       final source = await widget.open(() => !mounted);
+      // iOS 全屏转场会改变 WebView 的可见高度。先准备章节，入场结束后再创建视图，
+      // 避免首次定位与只读复核使用不同的视口。
+      if (mounted && source is Kf8Preview && defaultTargetPlatform == TargetPlatform.iOS) {
+        final animation = ModalRoute.of(context)?.animation;
+        while (mounted && animation?.status == AnimationStatus.forward) {
+          await WidgetsBinding.instance.endOfFrame;
+        }
+      }
       if (!mounted) {
         await source.close();
         return;
