@@ -15,6 +15,9 @@
 按[环境清单](../tasks/reader-feature-backlog.md#等待环境)优先验证物理耳机和来电中断恢复。
 Windows、Linux 的浏览器收书与硬件出声，以及第三方文件交接可分项补验。
 
+EPUB 和 KF8 的标准阅读已支持段内图片及正文音视频。Windows 和 Linux 已通过
+[静音播放验证](validation/flow-inline-media-20261224.md)，完整阅读页操作、硬件出声和音画同步待人工复验。
+
 ## 范围与暂缓事项
 
 - 未加密、可重排的 KF8／AZW3 已在 iOS、Android 和 macOS 接入[手动单章原版预览](validation/kf8-original-preview-20261223.md#双端真机验收)。默认标准阅读。跨章原版阅读暂缓，传统 MOBI／KF7 和本地 HTML 仍只用标准阅读。

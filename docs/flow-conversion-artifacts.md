@@ -40,6 +40,13 @@
 自包含 v1、v2 没有此字段，直接解码时按未标记处理。旧分章缓存按新键从原件重建。
 见[混合版式验收](validation/epub-mixed-layout-20261219.md)。
 
+转换器 v7 在文档 v3 中新增 `FlowInline.image` 节点，保存图片资源引用、类型、替代说明、
+链接、作者宽高、垂直对齐及 SVG 固有尺寸。图片不向规范正文插入字符，缺图时保留行内位置。
+章级 `hasMixedImages` 继续用于自动选引擎，不能单凭此字段判断某张图片的显示方式。
+`FlowInline.media` 只保存章节、媒体索引、音视频类别与标签，媒体字节由阅读会话按需读取。
+[转换器版本](../lib/data/reader/local_epub_flow_conversion.dart)进入缓存键，旧书从原件重建派生缓存。
+[冷重开回归](../test/data/reader/local_epub_flow_conversion_test.dart)检查窗口重组后的段内图片及跳转目标。
+
 ## 文档 v2：长篇规模与固定默认值
 
 2026-11-23，普通中文长篇暴露了 v1 的重复样式与包装开销。同一文档的诊断计数

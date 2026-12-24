@@ -1941,14 +1941,21 @@ iOS 定位只滚动一次，等待 WebKit 合成后复核可见原文，避免�
 播放时的临时高亮沿用批注的范围校验，暂停后移除，不写入批注库，也不作为编辑目标。
 同步音频使用应用内的 SMIL 播放流程，WebView 仍不加载独立音视频资源。
 
-独立音视频由 Flutter 的“本章音视频”菜单和原版正文的播放链接打开同一个应用内播放器。
-原版只传回章节内的链接编号，WebView 保持禁用书籍脚本、外网和直接媒体加载。
-`LocalEpubOriginal` 核对原件与阅读快照、定位当前章，按索引读取本章引用且在 OPF 声明的本地资源。
-仅接受 `audio/mpeg`、`audio/mp4` 和 `video/mp4`，具体解码能力取决于平台。
+EPUB 和未加密可重排 KF8 的标准阅读按正文顺序显示音频控件和视频预览。
+[正文播放器](../lib/features/reader/presentation/epub_media_player.dart)进入视口后加载，默认暂停，
+离屏释放。播放控件不计入正文定位，播放时间不写入阅读进度。
+EPUB 原版正文的链接只传回章内编号，由应用弹窗播放，WebView 禁用书籍脚本、外网和直接媒体加载。
 
-Android、iOS 和 macOS 通过 `video_player` 播放。每次播放使用独立临时目录，
-关闭时先释放控制器再删除目录。播放时间不写入阅读进度。Linux 和 Windows 提示播放不可用，
-资源缺失或解码失败时仍可继续阅读。
+`LocalEpubOriginal` 核对原件与阅读快照，仅读取当前章引用且在 OPF 声明的包内资源。
+KF8 通过 [MobiFlowBook](../lib/data/reader/mobi_flow_book.dart) 解析本章引用的 AUDI、VIDE 记录。
+[媒体格式检查](../lib/data/reader/epub_media_format.dart)核对容器签名，实际编码支持取决于本机解码器。
+资源缺失或解码失败时可尝试下一候选来源，所有来源失效仍可继续阅读。
+
+[媒体控制器](../lib/data/reader/epub_media_controller.dart)在 Android、iOS 和 macOS 使用 `video_player`。
+Windows 和 Linux 的音频沿用 `JustAudioEngine`，视频用 `media_kit` 软件解码并通过
+`media_kit_video` 输出 Flutter 纹理。创建纹理时主动请求下一帧，避免静止页面一直等待。
+每次播放独占临时目录，关闭时先释放控制器再删除目录。
+见[桌面验收与未覆盖项](validation/flow-inline-media-20261224.md)。
 
 原版按正文顺序给 `img` 和 SVG `image` 引用的本地图片编号，每章最多 4,096 项。
 只接收 OPF 已声明且包内存在的受支持图片，清除原书伪造的编号。预览按编号向当前章请求，
