@@ -594,9 +594,18 @@ class _DocumentWriter {
         'estimatedCharacterCount': value.estimatedCharacterCount,
       },
     },
+    FlowInline(:final clear?) => {
+      't': 'FlowInline.clear',
+      'v': {'side': clear.name},
+    },
     FlowInline value when value.imageLayout != null => {
-      't': 'FlowInline.image',
+      't': value.floating == null ? 'FlowInline.image' : 'FlowInline.float',
       'v': {
+        if (value.floating case final floating?) ...{
+          'side': floating.side.name,
+          'margin': floating.margin,
+          'figure': floating.figure,
+        },
         'bytes': value.imageBytes,
         'mime': value.imageMimeType,
         'link': value.linkTarget,
@@ -1182,8 +1191,17 @@ class _DocumentReader {
               ? null
               : fields['estimatedCharacterCount'] as int,
         );
+      case 'FlowInline.clear':
+        _keys(fields, const {'side'});
+        return FlowInline(
+          text: '',
+          clear: FlowClear.values.byName(fields['side'] as String),
+        );
+      case 'FlowInline.float':
       case 'FlowInline.image':
-        _keys(fields, const {
+        final floating = type == 'FlowInline.float';
+        _keys(fields, {
+          if (floating) ...{'side', 'margin', 'figure'},
           'bytes',
           'mime',
           'link',
@@ -1199,6 +1217,13 @@ class _DocumentReader {
           imageBytes: fields['bytes'] as Uint8List?,
           imageMimeType: fields['mime'] as String?,
           linkTarget: fields['link'] as FlowLinkTarget?,
+          floating: floating
+              ? (
+                  side: FlowFloatSide.values.byName(fields['side'] as String),
+                  margin: fields['margin'] as FlowDirectionalBoxMargin?,
+                  figure: fields['figure'] as bool,
+                )
+              : null,
           imageLayout: (
             width: fields['width'] as FlowLength?,
             height: fields['height'] as FlowLength?,

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_image.dart';
 import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/features/reader/presentation/epub_media_player.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
@@ -106,6 +107,312 @@ import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 
 void main() {
+  FlowDocument floatBook(String html, {Uint8List? png}) {
+    final content = parseFlowHtml(
+      html,
+      resolveImage: (_) => png,
+      inlineImages: true,
+      preserveBlockStyles: true,
+    );
+    return FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        FlowChapter(
+          index: 0,
+          title: 'First',
+          text: content.text,
+          blocks: content.blocks,
+          sourceKey: 'epub:a.xhtml#',
+        ),
+      ],
+    );
+  }
+
+  Finder starts(String prefix) => find.byWidgetPredicate(
+    (w) => w is RichText && w.text.toPlainText().startsWith(prefix),
+  );
+
+  testWidgets('浮动多图左右避让，跨段清除一侧和双侧后恢复正文宽度', (tester) async {
+    await _setWindowSize(tester, const Size(410, 800));
+    final book = floatBook(
+      '<p><img style="float:left;width:60px;height:102px;margin-right:8px">\n  '
+      '<img style="float:left;width:30px;height:65px">'
+      '<img style="float:right;width:54px;height:190px">Alpha</p>'
+      '<p>Bravo</p><p style="clear:left">Charlie</p>'
+      '<p style="clear:both">Delta</p>',
+    );
+    await tester.pumpWidget(_readerApp(book));
+    await tester.pumpAndSettle();
+    final images = find.byType(FlowFigureBoundary);
+    expect(images, findsNWidgets(3));
+    final left = tester.getRect(images.at(0));
+    final next = tester.getRect(images.at(1));
+    final right = tester.getRect(images.at(2));
+    expect(next.top, left.top);
+    expect(next.left, closeTo(left.right + 8, 0.01));
+    for (final prefix in ['Alpha', 'Bravo']) {
+      final text = tester.getRect(starts(prefix));
+      expect(text.left, closeTo(next.right, .01));
+      expect(text.right, closeTo(right.left, .01));
+    }
+    final partial = tester.getRect(starts('Charlie'));
+    expect(partial.top, greaterThanOrEqualTo(left.bottom));
+    expect(partial.left, closeTo(left.left, .01));
+    expect(partial.right, closeTo(right.left, .01));
+    final full = tester.getRect(starts('Delta'));
+    expect(full.top, greaterThanOrEqualTo(right.bottom));
+    expect(full.left, closeTo(left.left, .01));
+    expect(full.right, closeTo(right.right, .01));
+  });
+
+  testWidgets('浮动图跨行后在同段恢复全宽，缩放窗口时选文坐标保持一致', (tester) async {
+    final book = floatBook(
+      '<p><img style="float:right;width:25%;height:100px">'
+      'START <b>${"word " * 65}</b>END</p>',
+    );
+    final index = FlowTextIndex(book.chapters.single);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final size in const [
+      Size(375, 812),
+      Size(768, 1024),
+      Size(1280, 800),
+    ]) {
+      await tester.binding.setSurfaceSize(size);
+      await tester.pumpWidget(_readerApp(book));
+      await tester.pumpAndSettle();
+      final figure = tester.getRect(find.byType(FlowFigureBoundary));
+      final first = tester.getRect(starts('START'));
+      final last = tester.getRect(
+        find.byWidgetPredicate(
+          (w) => w is RichText && w.text.toPlainText().endsWith('END'),
+        ),
+      );
+      expect(first.right, closeTo(figure.left, .01));
+      expect(last.top, greaterThanOrEqualTo(figure.bottom));
+      expect(last.right, closeTo(figure.right, .01));
+      expect(figure.width, closeTo(last.width * .25, .01));
+      final pieces = tester
+          .widgetList<RichText>(
+            find.descendant(
+              of: find.byType(FlowContentViewport),
+              matching: find.byType(RichText),
+            ),
+          )
+          .map((w) => w.text.toPlainText())
+          .where((s) => s.contains('word') || s.contains('END'))
+          .toList();
+      final quote = pieces.join();
+      final range = index.selectionRange(pieces, 0, quote.length, quote);
+      expect(range?.start, 0);
+      expect(range?.end, index.text.length);
+      expect(find.byKey(const Key('flow-position-unavailable')), findsNothing);
+    }
+  });
+
+  testWidgets('浮动图注在页尾整体移到下一页，超高图片缩放后仍可翻回', (tester) async {
+    await _setWindowSize(tester, const Size(400, 480));
+    final book = floatBook(
+      '<p>Lead</p><p>More</p><p>Before</p>'
+      '<figure style="float:left"><img width="190" height="720">'
+      '<figcaption>Caption</figcaption></figure><p>${"body " * 90}</p>',
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        preferences: const TextReadingPreferences(
+          mode: TextReadingMode.horizontal,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final viewport = tester.getRect(find.byType(FlowContentViewport));
+    final figure = find.byType(FlowFigureBoundary);
+    expect(tester.getRect(figure).height, lessThan(viewport.height));
+    expect(starts('Caption').hitTestable(), findsNothing);
+    await tester.tapAt(Offset(360, viewport.center.dy));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    final rect = tester.getRect(figure);
+    expect(rect.top, greaterThanOrEqualTo(viewport.top));
+    expect(rect.bottom, lessThanOrEqualTo(viewport.bottom));
+    expect(starts('Caption').hitTestable(), findsOneWidget);
+    await tester.tapAt(Offset(35, viewport.center.dy));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(starts('Lead').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('浮动图旁选文拖到恢复全宽的文字后保存原文高亮', (tester) async {
+    await _setWindowSize(tester, const Size(820, 600));
+    final annotations = MemoryReadingAnnotations();
+    final book = floatBook(
+      '<p><img style="float:right;width:25%;height:60px">'
+      'Alpha ${"word " * 28}Omega</p>',
+    );
+    await tester.pumpWidget(
+      _readerApp(book, annotationRepository: annotations),
+    );
+    await tester.pumpAndSettle();
+    Offset point(Finder finder, int offset) {
+      final paragraph = tester.renderObject<RenderParagraph>(finder);
+      return paragraph.localToGlobal(
+        paragraph
+            .getBoxesForSelection(
+              TextSelection(baseOffset: offset, extentOffset: offset + 1),
+            )
+            .first
+            .toRect()
+            .center,
+      );
+    }
+
+    final last = find.byWidgetPredicate(
+      (w) => w is RichText && w.text.toPlainText().endsWith('Omega'),
+    );
+    final end = point(
+      last,
+      tester.widget<RichText>(last).text.toPlainText().length - 1,
+    );
+    await tester.longPressAt(point(starts('Alpha'), 2));
+    await tester.pumpAndSettle();
+    StaticSelectionContainerDelegate selection() =>
+        tester
+                .widgetList<SelectionContainer>(find.byType(SelectionContainer))
+                .firstWhere((view) => view.child is Listener)
+                .delegate!
+            as StaticSelectionContainerDelegate;
+    final endpoint = selection().value.endSelectionPoint!;
+    final handle =
+        MatrixUtils.transformPoint(
+          selection().getTransformTo(null),
+          endpoint.localPosition,
+        ) -
+        materialTextSelectionHandleControls.getHandleAnchor(
+          endpoint.handleType,
+          endpoint.lineHeight,
+        ) +
+        materialTextSelectionHandleControls
+            .getHandleSize(endpoint.lineHeight)
+            .center(Offset.zero);
+    final gesture = await tester.startGesture(handle);
+
+    await gesture.moveBy(const Offset(0, 25));
+    await tester.pump();
+    await gesture.moveTo(end + Offset(0, endpoint.lineHeight));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    if (find.text('Highlight').evaluate().isEmpty) {
+      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text('Highlight'));
+    await tester.pumpAndSettle();
+    final saved = annotations.items.single;
+
+    expect(saved.quote, startsWith('Alpha'));
+    expect(saved.quote, contains('Ome'));
+    final range = (saved.locator as TextOffsetLocator).textRange!;
+    expect(
+      FlowTextIndex(book.chapters.single).text
+          .substring(range.start, range.end),
+      FlowTextIndex.normalize(saved.quote),
+    );
+  });
+
+  testWidgets('浮动图在双页排版中按单页宽度环绕并保留图片比例', (tester) async {
+    await _setWindowSize(tester, const Size(1000, 500));
+    final book = floatBook(
+      '<p>Lead</p><p>Intro</p><p>More</p>'
+      '<p><img style="float:left;width:190px;height:720px">Alpha ${"word " * 120}</p>',
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        book,
+        preferences: const TextReadingPreferences(
+          doublePage: true,
+          mode: TextReadingMode.horizontal,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final bounds = tester.getRect(find.byType(FlowContentViewport));
+    final picture = tester.getRect(find.byType(FlowFigureBoundary).last);
+    expect(picture.left, greaterThanOrEqualTo(bounds.center.dx));
+    expect(picture.top, greaterThanOrEqualTo(bounds.top));
+    expect(picture.bottom, lessThanOrEqualTo(bounds.bottom));
+    expect(picture.width / picture.height, closeTo(190 / 720, .001));
+    expect(
+      tester.getRect(starts('Alpha').last).left,
+      closeTo(picture.right, .01),
+    );
+    expect(starts('Lead').hitTestable(), findsOneWidget);
+    expect(starts('Alpha').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('浮动位图读取固有比例后，滚动模式按字号重排并清除浮动', (tester) async {
+    await _setWindowSize(tester, const Size(480, 820));
+    final book = floatBook(
+      '<p><img src="side.png" style="float:right;width:4em">Alpha'
+      '<br style="clear:right">Bravo</p>',
+      png: image.encodePng(image.Image(width: 96, height: 144)),
+    );
+    for (final fontSize in [18.0, 25.0]) {
+      await tester.pumpWidget(
+        _readerApp(
+          book,
+          preferences: TextReadingPreferences(
+            mode: TextReadingMode.scroll,
+            fontSize: fontSize,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final bytes = tester.widget<ReaderImage>(find.byType(ReaderImage)).bytes;
+      final natural = await tester.runAsync(() => ReaderImage.rasterSize(bytes));
+      expect(natural, const Size(96, 144));
+      await tester.pumpAndSettle();
+      final picture = tester.getRect(find.byType(FlowFigureBoundary));
+      expect(picture.size, Size(fontSize * 4, fontSize * 6));
+      expect(tester.getRect(starts('Alpha')).right, closeTo(picture.left, .01));
+      expect(tester.getRect(starts('Bravo')).top, closeTo(picture.bottom, .01));
+      expect(find.byKey(const Key('flow-position-unavailable')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('浮动插图在不同屏宽下与真实字体的正文分行避让', (tester) async {
+    final book = floatBook(
+      '<style>p {font-family: SourcePreview}</style>'
+      '<p><svg style="float:left;width:26%;margin-right:12px" width="120" height="100" viewBox="0 0 120 100">'
+      '<rect width="120" height="100" fill="#72adca"/><circle cx="90" cy="28" r="16" fill="#fff0be"/>'
+      '<path d="M0 80L35 35L95 100H0Z" fill="#245e65"/></svg>'
+      '${"山路向北，河水从松林下穿过。清晨的阳光照亮远处的山峰。" * 12}</p>',
+    );
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    const key = Key('float-preview');
+    for (final size in const [
+      Size(375, 812),
+      Size(768, 1024),
+      Size(1280, 800),
+    ]) {
+      await tester.binding.setSurfaceSize(size);
+      await tester.pumpWidget(
+        RepaintBoundary(key: key, child: _readerApp(book)),
+      );
+      await tester.pumpAndSettle();
+      final figure = tester.getRect(find.byType(FlowFigureBoundary));
+      final text = tester.getRect(starts('山路').first);
+      expect(text.left, closeTo(figure.right + 12, .01));
+      expect(text.bottom, greaterThanOrEqualTo(figure.bottom));
+      await captureSourcePreview(
+        tester,
+        key,
+        '/private/tmp/float-${size.width.toInt()}.png',
+      );
+    }
+  });
+
   testWidgets('标准阅读的图标与前后文字同行，CSS 尺寸覆盖 HTML，手机平板桌面均适用', (tester) async {
     final content = parseFlowHtml(
       '<style>img { width: 18px; height: 16px; vertical-align: middle }</style>'

@@ -20,6 +20,47 @@ Iterable<FlowBlock> blocks(Iterable<FlowBlock> source) sync* {
 }
 
 void main() {
+  test('浮动图文经分章缓存保留左右侧、图注、清除及书内链接', () async {
+    final converted = await EpubFlowConverter().convert(
+      epubConversionFixture(
+        first:
+            '<style>.side{float:right;margin:2px 7px;width:25%}</style>'
+            '<body><p><a href="b.xhtml"><img class="side" src="../images/pixel.gif"/></a>开头</p>'
+            '<figure style="float:left;width:90px"><a href="b.xhtml"><img src="../images/pixel.gif"/></a>'
+            '<figcaption>图<strong>注</strong></figcaption></figure>'
+            '<p style="clear:both">下段</p></body>',
+      ),
+    );
+    final chapter = await converted.book.chapter(0);
+    final codec = FlowDocumentCodec();
+    final parts = codec.encodeChapterParts(
+      chapter,
+      compact: true,
+      deriveChapterText: true,
+      shareShapeStyles: true,
+    );
+    final restored = await codec.decodeChapterParts(
+      parts.chapterBytes,
+      readResource: (hash, _) async => parts.resources[hash]!,
+    );
+    final runs = blocks(restored.blocks).expand((block) => block.inlines);
+    final pictures = runs.where((r) => r.isImage).toList();
+    expect(pictures.first.floating?.side, FlowFloatSide.right);
+    expect(pictures.first.floating?.margin?.leftToRight.left?.value, 7);
+    expect(pictures.first.linkTarget?.chapterIndex, 1);
+    expect(pictures.last.floating?.side, FlowFloatSide.left);
+    expect(pictures.last.floating?.figure, isTrue);
+    expect(pictures.last.linkTarget?.chapterIndex, 1);
+    expect(pictures.last.imageLayout?.width?.value, 90);
+    expect(runs.where((r) => r.clear != null).single.clear, FlowClear.both);
+    expect(FlowTextIndex(restored).text, '开头图注下段');
+    expect(
+      FlowTextIndex(restored).revision,
+      FlowTextIndex(await converted.book.chapter(0, textOnly: true)).revision,
+    );
+    expect(parts.resources, hasLength(1));
+  });
+
   test('正文媒体在章节缓存往返后保留顺序和索引，控件不进入搜索正文', () async {
     final converted = await EpubFlowConverter().convert(
       epubConversionFixture(

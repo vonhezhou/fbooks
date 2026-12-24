@@ -33,8 +33,7 @@ void main() {
     addTearDown(() => dir.delete(recursive: true));
     final file = await File('${dir.path}/inline.azw3').writeAsBytes(
       kf8MediaFixture(
-        markup:
-            '<p>前<img src="kindle:embed:0009?mime=image/gif" width="24"/>后</p>',
+        markup: '<p>前<img src="kindle:embed:0009?mime=image/gif" width="24"/>后</p><img style="float:left" src="kindle:embed:0009?mime=image/gif"/>',
         image: base64Decode('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='),
         audio: utf8.encode('RIFF0000WAVE'),
         video: utf8.encode('0000ftypisom'),
@@ -48,6 +47,11 @@ void main() {
     final image = runs.singleWhere((run) => run.isImage);
     expect(image.imageBytes, isNotEmpty);
     expect(image.imageLayout?.width?.value, 24);
+    final floating = chapter.blocks
+        .expand((b) => b.inlines)
+        .singleWhere((r) => r.floating != null);
+    expect(floating.floating?.side, FlowFloatSide.left);
+    expect(floating.imageBytes, image.imageBytes);
     expect(
       FlowTextIndex(await session.loadSearchChapter(0)).revision,
       FlowTextIndex(chapter).revision,

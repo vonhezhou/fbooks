@@ -284,7 +284,7 @@ class _FlowHtmlParser {
         : null,
     properties: {
       ..._cssProperties,
-      if (inlineImages) ...{'width', 'height', 'display', 'float'},
+      if (inlineImages) ...{'width', 'height', 'display', 'float', 'clear'},
       if (listMarkerMode == FlowListMarkerMode.decoration)
         ...flowCssListStyleProperties,
     },
@@ -323,6 +323,10 @@ class _FlowHtmlParser {
               : null,
         )
       : const <dom.Element, FlowDirectionalBoxInsets>{};
+
+  late final _floatMargins = preserveBlockStyles
+      ? _margins
+      : resolveFlowCssMargin(document);
 
   late final _margins = preserveBlockStyles
       ? resolveFlowCssMargin(
@@ -560,43 +564,21 @@ class _FlowHtmlParser {
     }
     if (tag == 'br') {
       _ensure(context);
+      if (inlineImages && _clearSide(node) != null) {
+        _clear(node);
+        return;
+      }
       _append(_part!.runs, '\n', properties, preserve: true);
       return;
     }
-    if ((tag == 'img' || tag == 'svg') &&
-        inlineImages &&
-        _mixedImages.contains(node)) {
-      final style = _styles[node] ?? const <String, String>{};
-      if (style['display'] != 'block' &&
-          !const {'left', 'right'}.contains(style['float'])) {
-        final image = _image(node);
-        FlowLength? dimension(String key) {
-          final value = style[key] ?? node.attributes[key]?.trim();
-          if (value == null) return null;
-          final pixels = double.tryParse(value);
-          if (pixels != null && pixels.isFinite && pixels >= 0) {
-            return FlowLength(pixels);
-          }
-          return parseFlowCssLength(value);
-        }
-
+    if (inlineImages && tag == 'figure' && _figure(node, properties)) return;
+    if (inlineImages && (tag == 'img' || tag == 'svg')) {
+      final side = _floatSide(node);
+      if (side != null ||
+          _mixedImages.contains(node) && _styles[node]?['display'] != 'block') {
         _ensure(context);
-        _part!.runs.add(
-          FlowInline(
-            text: '',
-            imageBytes: image.imageBytes,
-            imageMimeType: image.imageMediaType,
-            linkTarget: _link(properties),
-            imageLayout: (
-              width: dimension('width'),
-              height: dimension('height'),
-              alignment: style['vertical-align'] ?? 'baseline',
-              alt: image.alternativeText,
-              intrinsicWidth: image.imageWidth,
-              intrinsicHeight: image.imageHeight,
-            ),
-          ),
-        );
+        _clear(node);
+        _part!.runs.add(_picture(node, properties, side: side));
         return;
       }
     }
@@ -687,6 +669,10 @@ class _FlowHtmlParser {
             : context.depth,
         marker: marker,
       );
+      if (inlineImages && _clearSide(node) != null) {
+        _ensure(childContext);
+        _clear(node);
+      }
       for (final child in node.nodes) {
         _visit(child, properties, childContext);
       }
@@ -760,6 +746,114 @@ class _FlowHtmlParser {
     if (marker != null && listMarkerMode == FlowListMarkerMode.text) {
       _offset += FlowTextIndex.normalize(marker).length;
     }
+  }
+
+  FlowFloatSide? _floatSide(dom.Element node) =>
+      switch (_styles[node]?['float']?.trim().toLowerCase()) {
+        'left' => FlowFloatSide.left,
+        'right' => FlowFloatSide.right,
+        _ => null,
+      };
+
+  FlowClear? _clearSide(dom.Element node) =>
+      switch (_styles[node]?['clear']?.trim().toLowerCase()) {
+        'left' => FlowClear.left,
+        'right' => FlowClear.right,
+        'both' => FlowClear.both,
+        _ => null,
+      };
+
+  void _clear(dom.Element node) {
+    if (_clearSide(node) case final side?) {
+      _part!.runs.add(FlowInline(text: '', clear: side));
+    }
+  }
+
+  FlowInline _picture(
+    dom.Element node,
+    Map<String, String> properties, {
+    FlowFloatSide? side,
+    dom.Element? figure,
+  }) {
+    final image = _image(node);
+    final style = _styles[node];
+    FlowLength? dimension(String key) {
+      final value =
+          (figure == null ? null : _styles[figure]?[key]) ??
+          style?[key] ??
+          node.attributes[key]?.trim();
+      if (value == null) return null;
+      final pixels = double.tryParse(value);
+      if (pixels != null && pixels.isFinite && pixels >= 0) {
+        return FlowLength(pixels);
+      }
+      return parseFlowCssLength(value);
+    }
+
+    return FlowInline(
+      text: '',
+      imageBytes: image.imageBytes,
+      imageMimeType: image.imageMediaType,
+      linkTarget: _link(properties),
+      floating: side == null
+          ? null
+          : (
+              side: side,
+              margin: _floatMargins[figure ?? node],
+              figure: figure != null,
+            ),
+      imageLayout: (
+        width: dimension('width'),
+        height: dimension('height'),
+        alignment: style?['vertical-align'] ?? 'baseline',
+        alt: image.alternativeText,
+        intrinsicWidth: image.imageWidth,
+        intrinsicHeight: image.imageHeight,
+      ),
+    );
+  }
+
+  // 单图与其后图注组成一个分页单元。复杂结构继续逐节点读取，避免吞掉正文。
+  bool _figure(dom.Element node, Map<String, String> properties) {
+    final children = node.children;
+    if (children.isEmpty ||
+        children.length > 2 ||
+        node.nodes.whereType<dom.Text>().any((n) => n.data.trim().isNotEmpty)) {
+      return false;
+    }
+    final wrapper = children.first;
+    final linked =
+        wrapper.localName == 'a' &&
+        wrapper.children.length == 1 &&
+        wrapper.text.trim().isEmpty;
+    final picture = linked ? wrapper.children.single : wrapper;
+    if (!const {'img', 'svg'}.contains(picture.localName)) return false;
+    final caption = children.length == 2 ? children.last : null;
+    if (caption != null &&
+        (caption.localName != 'figcaption' ||
+            caption.querySelector('img,svg,video,audio,table,math,figure') !=
+                null)) {
+      return false;
+    }
+    final side = _floatSide(node) ?? _floatSide(picture);
+    if (side == null && caption == null) return false;
+    _flush();
+    if (linked) _record(wrapper);
+    _record(picture);
+    final inherited = linked ? _properties(wrapper, properties) : properties;
+    final runs = <FlowInline>[
+      if (_clearSide(node) case final clear?)
+        FlowInline(text: '', clear: clear),
+      _picture(
+        picture,
+        _properties(picture, inherited),
+        side: side ?? FlowFloatSide.center,
+        figure: node,
+      ),
+    ];
+    if (caption != null) _cell(caption, properties, runs, []);
+    _blocks.add(FlowBlock.text(List.unmodifiable(runs)));
+    return true;
   }
 
   FlowBlock _image(dom.Element node) {

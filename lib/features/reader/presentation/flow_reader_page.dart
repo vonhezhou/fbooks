@@ -101,6 +101,7 @@ import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 
 part 'flow_fixed_reader.dart';
+part 'flow_float_layout.dart';
 part 'flow_vertical_reader.dart';
 part 'flow_window_chapter_view.dart';
 part 'flow_book_selection_view.dart';
@@ -2896,8 +2897,9 @@ Widget _paragraphImage(
   FlowImageLayout layout,
   double fontSize,
   double rootFontSize,
-  _FlowLinkRecognizer linkRecognizerFor,
-) {
+  _FlowLinkRecognizer linkRecognizerFor, {
+  Size? resolvedSize,
+}) {
   final target = segment.linkTarget;
   final bytes = segment.imageBytes;
   return GestureDetector(
@@ -2918,8 +2920,11 @@ Widget _paragraphImage(
             rootFontSize: scaler.scale(rootFontSize),
             containingWidth: width,
           );
-          final w = resolve(layout.width)?.clamp(0.0, width);
-          final h = resolve(layout.height)?.clamp(0.0, height);
+          final w =
+              resolvedSize?.width ?? resolve(layout.width)?.clamp(0.0, width);
+          final h =
+              resolvedSize?.height ??
+              resolve(layout.height)?.clamp(0.0, height);
           if (w == 0 || h == 0) return const SizedBox.shrink();
           return Container(
             width: w,
@@ -3022,6 +3027,34 @@ List<InlineSpan> _flowInlineSpans(
 }
 
 List<Widget> _flowBlockWidgets(
+  BuildContext context,
+  List<FlowBlock> blocks,
+  TextReadingPreferences preferences,
+  _FlowLinkRecognizer linkRecognizerFor, {
+  Object? blockScope,
+  required double maxImageWidth,
+  required double maxImageHeight,
+}) {
+  List<Widget> normal(List<FlowBlock> items) => _regularFlowBlocks(
+    context,
+    items,
+    preferences,
+    linkRecognizerFor,
+    blockScope: blockScope,
+    maxImageWidth: maxImageWidth,
+    maxImageHeight: maxImageHeight,
+  );
+  if (!blocks.any(_startsFloat)) return normal(blocks);
+  return _wrapFlowBlocks(
+    blocks,
+    preferences,
+    linkRecognizerFor,
+    normal,
+    maxImageHeight,
+  );
+}
+
+List<Widget> _regularFlowBlocks(
   BuildContext context,
   List<FlowBlock> blocks,
   TextReadingPreferences preferences,
@@ -3280,6 +3313,29 @@ List<Widget> _flowBlockWidgetsWithoutMargins(
 bool _hasFlowMargin(FlowBlock block) =>
     block.margin != null || block.children.any(_hasFlowMargin);
 
+TextStyle? _blockTextStyle(
+  BuildContext context,
+  FlowBlock block,
+  TextReadingPreferences preferences,
+  double scale,
+) {
+  final heading = block.kind == FlowBlockKind.heading;
+  final preformatted = block.kind == FlowBlockKind.preformatted;
+  return Theme.of(context).textTheme.bodyLarge?.copyWith(
+    color: _foregroundColor(preferences.appearance),
+    fontSize: preferences.fontSize * scale,
+    height: preferences.lineHeight,
+    letterSpacing: preferences.letterSpacing,
+    fontStyle: _flowFontStyle(block.fontStyle),
+    fontWeight:
+        _flowFontWeight(block.fontWeight) ?? (heading ? FontWeight.bold : null),
+    fontFamily:
+        preformatted && preferences.fontId.isEmpty && block.fontFamilies == null
+        ? 'monospace'
+        : null,
+  );
+}
+
 Widget _flowTextBlock(
   BuildContext context,
   FlowBlock block,
@@ -3313,19 +3369,7 @@ Widget _flowTextBlock(
   final scale = heading
       ? const [2.0, 1.5, 1.17, 1.0, .83, .67][block.headingLevel - 1]
       : 1.0;
-  final baseStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
-    color: _foregroundColor(preferences.appearance),
-    fontSize: preferences.fontSize * scale,
-    height: preferences.lineHeight,
-    letterSpacing: preferences.letterSpacing,
-    fontStyle: _flowFontStyle(block.fontStyle),
-    fontWeight:
-        _flowFontWeight(block.fontWeight) ?? (heading ? FontWeight.bold : null),
-    fontFamily:
-        preformatted && preferences.fontId.isEmpty && block.fontFamilies == null
-        ? 'monospace'
-        : null,
-  );
+  final baseStyle = _blockTextStyle(context, block, preferences, scale);
   final markerStyle = _flowFontFamilyStyle(
     baseStyle,
     block.fontFamilies,

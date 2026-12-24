@@ -26,16 +26,28 @@ class FlowMediaViewport extends InheritedWidget {
   const FlowMediaViewport({
     super.key,
     required this.bounds,
+    this.pageHeight,
     required this.scroll,
     required super.child,
   });
 
   final Rect? Function() bounds;
+  final double? pageHeight;
   final ScrollController? scroll;
 
   @override
   bool updateShouldNotify(FlowMediaViewport oldWidget) => true;
 }
+
+/// 分页时将图片和图注视为整体，仍向下遍历图注以建立正文坐标。
+class FlowFigureBoundary extends SingleChildRenderObjectWidget {
+  const FlowFigureBoundary({super.key, required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderFlowFigure();
+}
+
+class _RenderFlowFigure extends RenderProxyBox {}
 
 bool _curlPipelineWarming = false;
 
@@ -415,6 +427,12 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
           intervals.add((top: top, bottom: top + object.size.height));
         }
         return;
+      }
+      if (object is _RenderFlowFigure &&
+          object.hasSize &&
+          object.size.height <= _height) {
+        final top = object.localToGlobal(Offset.zero, ancestor: content).dy;
+        intervals.add((top: top, bottom: top + object.size.height));
       }
       if (object is RenderParagraph && object.hasSize) {
         final text = object.text.toPlainText();
@@ -1362,6 +1380,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                   );
                 }
                 content = FlowMediaViewport(
+                  pageHeight: height,
                   scroll: _paged ? null : _scroll,
                   bounds: () {
                     if (!_ready || widget.previewOnly) return null;

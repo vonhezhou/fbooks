@@ -28,6 +28,9 @@ class ReaderImage extends StatelessWidget {
 
   static final _rasterSizes = Expando<Future<Size>>();
 
+  static Future<Size> rasterSize(Uint8List bytes) =>
+      _rasterSizes[bytes] ??= _readRasterSize(bytes);
+
   static Future<Size> _readRasterSize(Uint8List bytes) async {
     final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
     ui.ImageDescriptor? descriptor;
@@ -62,7 +65,7 @@ class ReaderImage extends StatelessWidget {
       }
       return FutureBuilder<Size>(
         key: ObjectKey(bytes),
-        future: _rasterSizes[bytes] ??= _readRasterSize(bytes),
+        future: rasterSize(bytes),
         builder: (context, snapshot) {
           if (snapshot.hasError) return const Icon(Icons.broken_image_outlined);
           final size = snapshot.data;

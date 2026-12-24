@@ -95,6 +95,17 @@ typedef FlowImageLayout = ({
   double? intrinsicHeight,
 });
 
+enum FlowFloatSide { left, right, center }
+
+enum FlowClear { left, right, both }
+
+/// 图注沿用同一文字块中图片之后的行内内容，保持正文顺序与选区坐标。
+typedef FlowFloatLayout = ({
+  FlowFloatSide side,
+  FlowDirectionalBoxMargin? margin,
+  bool figure,
+});
+
 class FlowInline {
   const FlowInline({
     required this.text,
@@ -103,6 +114,8 @@ class FlowInline {
     this.imageBytes,
     this.imageMimeType,
     this.imageLayout,
+    this.floating,
+    this.clear,
     this.table,
     this.strong = false,
     this.fontWeight,
@@ -132,6 +145,8 @@ class FlowInline {
   final Uint8List? imageBytes;
   final String? imageMimeType;
   final FlowImageLayout? imageLayout;
+  final FlowFloatLayout? floating;
+  final FlowClear? clear;
   final FlowTable? table;
   final bool strong;
 
