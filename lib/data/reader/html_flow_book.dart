@@ -155,6 +155,8 @@ class HtmlFlowBook {
   Future<String> _markup(int index) async =>
       await readMarkup?.call(_files[index].key) ?? _files[index].value;
 
+  bool get inlineImages => formatKey == 'epub';
+
   bool prepareMedia(dom.Document document, int index) => formatKey == 'epub';
 
   Future<(FlowHtmlContent, List<FlowEmbeddedFont>, bool)> _content(
@@ -188,6 +190,7 @@ class HtmlFlowBook {
     var content = parseFlowHtml(
       document.outerHtml,
       includeImages: resources,
+      inlineImages: inlineImages,
       mediaChapter: hasMedia ? index : null,
       preserveBlockStyles: preserveBlockStyles,
       listMarkerMode: listMarkerMode,

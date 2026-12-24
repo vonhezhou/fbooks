@@ -128,7 +128,14 @@ void main() {
     addTearDown(session.close);
     expect(session.chapterWindows(0)!.ends.length, greaterThan(1));
     expect((await session.loadWindow(0, 0)).content.hasMixedImages, isTrue);
-    expect((await session.loadChapter(0)).hasMixedImages, isTrue);
+    final chapter = await session.loadChapter(0);
+    expect(chapter.hasMixedImages, isTrue);
+    final paragraph = chapter.blocks.last;
+    expect(paragraph.text, '行内文字');
+    final image = paragraph.inlines.first;
+    expect(image.imageBytes, isNotEmpty);
+    expect(image.linkTarget?.chapterIndex, 1);
+    expect(image.imageLayout, isNotNull);
     expect((await session.loadChapter(1)).hasMixedImages, isFalse);
   });
 

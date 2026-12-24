@@ -594,6 +594,20 @@ class _DocumentWriter {
         'estimatedCharacterCount': value.estimatedCharacterCount,
       },
     },
+    FlowInline value when value.imageLayout != null => {
+      't': 'FlowInline.image',
+      'v': {
+        'bytes': value.imageBytes,
+        'mime': value.imageMimeType,
+        'link': value.linkTarget,
+        'width': value.imageLayout!.width,
+        'height': value.imageLayout!.height,
+        'alignment': value.imageLayout!.alignment,
+        'alt': value.imageLayout!.alt,
+        'intrinsicWidth': value.imageLayout!.intrinsicWidth,
+        'intrinsicHeight': value.imageLayout!.intrinsicHeight,
+      },
+    },
     FlowInline(:final media?) => {
       't': 'FlowInline.media',
       'v': {
@@ -1167,6 +1181,32 @@ class _DocumentReader {
           estimatedCharacterCount: fields['estimatedCharacterCount'] == null
               ? null
               : fields['estimatedCharacterCount'] as int,
+        );
+      case 'FlowInline.image':
+        _keys(fields, const {
+          'bytes',
+          'mime',
+          'link',
+          'width',
+          'height',
+          'alignment',
+          'alt',
+          'intrinsicWidth',
+          'intrinsicHeight',
+        });
+        return FlowInline(
+          text: '',
+          imageBytes: fields['bytes'] as Uint8List?,
+          imageMimeType: fields['mime'] as String?,
+          linkTarget: fields['link'] as FlowLinkTarget?,
+          imageLayout: (
+            width: fields['width'] as FlowLength?,
+            height: fields['height'] as FlowLength?,
+            alignment: fields['alignment'] as String,
+            alt: fields['alt'] as String,
+            intrinsicWidth: fields['intrinsicWidth'] as double?,
+            intrinsicHeight: fields['intrinsicHeight'] as double?,
+          ),
         );
       case 'FlowInline.media':
         _keys(fields, const {'chapter', 'index', 'video', 'label'});
@@ -1956,6 +1996,16 @@ void _validate(Object value, {bool chapterTextFromBlocks = false}) {
       }
     case FlowInline():
       weight(value.fontWeight);
+      if (value.imageLayout case final image?) {
+        for (final size in [
+          image.width?.value,
+          image.height?.value,
+          image.intrinsicWidth,
+          image.intrinsicHeight,
+        ]) {
+          require(size == null || size.isFinite && size >= 0);
+        }
+      }
     case FlowLength():
       require(value.value.isFinite);
     case FlowBoxInsets():

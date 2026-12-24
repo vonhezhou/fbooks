@@ -7,6 +7,36 @@ import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('混排保留前后锚点与段落边界，缺图不请求外网，块图仍独立', () {
+    const html =
+        '<p>前<img src="https://invalid.example/a" alt="缺图">'
+        '<span id="after">后</span></p><p><img src="cover"/></p>'
+        '<p>左<img style="display:block" src="large">右</p>';
+    final requests = <String>[];
+    final mixed = parseFlowHtml(
+      html,
+      inlineImages: true,
+      resolveImage: (key) {
+        requests.add(key);
+        return Uint8List(1);
+      },
+    );
+    expect(requests, ['cover', 'large']);
+    expect(mixed.blocks.first.text, '前后');
+    final missing = mixed.blocks.first.inlines[1];
+    expect(missing.imageBytes, isNull);
+    expect(missing.imageLayout?.alt, '缺图');
+    expect(mixed.anchors['after'], [1]);
+    expect(
+      mixed.blocks.where((b) => b.kind == FlowBlockKind.image),
+      hasLength(2),
+    );
+    expect(
+      FlowTextIndex.normalize(mixed.text),
+      FlowTextIndex.normalize(parseFlowHtml(html).text),
+    );
+  });
+
   test('SVG raster image wrappers resolve package resources', () {
     final bytes = Uint8List.fromList([1, 2]);
     final result = parseFlowHtml(

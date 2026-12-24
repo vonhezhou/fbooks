@@ -106,6 +106,70 @@ import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 
 void main() {
+  testWidgets('标准阅读的图标与前后文字同行，CSS 尺寸覆盖 HTML，手机平板桌面均适用', (tester) async {
+    final content = parseFlowHtml(
+      '<style>img { width: 18px; height: 16px; vertical-align: middle }</style>'
+      '<p>前<img width="96" src="icon.png" alt="图标">后</p>',
+      inlineImages: true,
+      resolveImage: (_) => image.encodePng(
+        image.fillCircle(
+          image.Image(width: 18, height: 16, numChannels: 4),
+          x: 9,
+          y: 8,
+          radius: 7,
+          color: image.ColorRgb8(211, 45, 45),
+        ),
+      ),
+    );
+    final book = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        FlowChapter(
+          index: 0,
+          title: 'First',
+          text: content.text,
+          blocks: content.blocks,
+          sourceKey: 'epub:a.xhtml#',
+        ),
+      ],
+    );
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final size in const [
+      Size(375, 812),
+      Size(768, 1024),
+      Size(1280, 800),
+    ]) {
+      await tester.binding.setSurfaceSize(size);
+      await tester.pumpWidget(_readerApp(book));
+      await tester.pumpAndSettle();
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find
+            .byWidgetPredicate(
+              (w) => w is RichText && w.text.toPlainText().contains('前\uFFFC后'),
+            )
+            .first,
+      );
+      final start = paragraph.text.toPlainText().indexOf('前');
+      Rect glyph(int offset) => paragraph
+          .getBoxesForSelection(
+            TextSelection(
+              baseOffset: start + offset,
+              extentOffset: start + offset + 1,
+            ),
+          )
+          .single
+          .toRect();
+      expect(glyph(1).size, const Size(18, 16));
+      expect(glyph(0).right, lessThanOrEqualTo(glyph(1).left));
+      expect(glyph(1).right, lessThanOrEqualTo(glyph(2).left));
+      expect(
+        glyph(1).center.dy,
+        inInclusiveRange(glyph(0).top, glyph(0).bottom),
+      );
+      expect(glyph(2).top, glyph(0).top);
+    }
+  });
+
   testWidgets('兼容阅读也能在原位置显示媒体', (tester) async {
     const book = FlowDocument(
       publicationId: _publicationId,

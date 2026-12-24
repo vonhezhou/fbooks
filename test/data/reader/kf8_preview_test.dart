@@ -28,6 +28,32 @@ void main() {
     return session;
   }
 
+  test('KF8 段内图片与文字共用一段，搜索和阅读保持相同定位', () async {
+    final dir = await Directory.systemTemp.createTemp();
+    addTearDown(() => dir.delete(recursive: true));
+    final file = await File('${dir.path}/inline.azw3').writeAsBytes(
+      kf8MediaFixture(
+        markup:
+            '<p>前<img src="kindle:embed:0009?mime=image/gif" width="24"/>后</p>',
+        image: base64Decode('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='),
+        audio: utf8.encode('RIFF0000WAVE'),
+        video: utf8.encode('0000ftypisom'),
+      ),
+    );
+    final session = await open(file.path);
+    final chapter = await session.loadChapter(0);
+    final runs = chapter.blocks
+        .firstWhere((b) => b.text.trim() == '前后')
+        .inlines;
+    final image = runs.singleWhere((run) => run.isImage);
+    expect(image.imageBytes, isNotEmpty);
+    expect(image.imageLayout?.width?.value, 24);
+    expect(
+      FlowTextIndex(await session.loadSearchChapter(0)).revision,
+      FlowTextIndex(chapter).revision,
+    );
+  });
+
   test('KF8 媒体按资源区编号和记录偏移读取，跨类型、越界和外部引用不可用', () async {
     final dir = await Directory.systemTemp.createTemp();
     addTearDown(() => dir.delete(recursive: true));

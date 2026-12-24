@@ -13,6 +13,7 @@ Uint8List kf8MediaFixture({
   required String markup,
   required Uint8List audio,
   required Uint8List video,
+  Uint8List? image,
 }) {
   final bytes = File('test/fixtures/mobi/kf8-navigation.azw3')
       .readAsBytesSync();
@@ -54,6 +55,7 @@ Uint8List kf8MediaFixture({
   }
 
   final base = layout.resourceOffsets.first.$1;
+  if (image != null) records[base + 8] = image;
   records[base + 9] = resource('AUDI', 16, audio);
   records[base + 10] = resource('VIDE', 16, video);
   records[base + 11] = resource('AUDI', 0xffffffff, audio);

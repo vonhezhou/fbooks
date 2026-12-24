@@ -38,7 +38,7 @@ class VerticalTextPreview extends EpubLayoutPreview {
       return null;
     }
     bool plain(FlowInline span) =>
-        span.imageBytes == null &&
+        !span.isImage &&
         span.table == null &&
         span.formula == null &&
         span.linkTarget == null &&

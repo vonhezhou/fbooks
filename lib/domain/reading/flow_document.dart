@@ -85,7 +85,16 @@ class FlowChapter {
 /// 仅记录章内位置与显示信息，资源由阅读会话按需核验。
 typedef FlowMedia = ({int chapter, int index, bool video, String label});
 
-/// A small inline content unit rendered by the shared flow reader.
+/// 段内图片的作者尺寸与 SVG 固有视口分开保存。
+typedef FlowImageLayout = ({
+  FlowLength? width,
+  FlowLength? height,
+  String alignment,
+  String alt,
+  double? intrinsicWidth,
+  double? intrinsicHeight,
+});
+
 class FlowInline {
   const FlowInline({
     required this.text,
@@ -93,6 +102,7 @@ class FlowInline {
     this.linkTargetChapterIndex,
     this.imageBytes,
     this.imageMimeType,
+    this.imageLayout,
     this.table,
     this.strong = false,
     this.fontWeight,
@@ -121,6 +131,7 @@ class FlowInline {
   /// The image referenced by an EPUB spine document, when available.
   final Uint8List? imageBytes;
   final String? imageMimeType;
+  final FlowImageLayout? imageLayout;
   final FlowTable? table;
   final bool strong;
 
@@ -144,7 +155,7 @@ class FlowInline {
   final FlowFormula? formula;
   final FlowMedia? media;
 
-  bool get isImage => imageBytes != null;
+  bool get isImage => imageBytes != null || imageLayout != null;
   bool get isTable => table != null;
 
   String get plainText => isImage || formula != null ? '' : table?.text ?? text;

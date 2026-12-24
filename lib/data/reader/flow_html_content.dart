@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_length.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_table_spacing.dart';
 import 'package:fbooks/application/reader/flow_css_table_dimensions.dart';
@@ -76,6 +77,7 @@ FlowHtmlContent parseFlowHtml(
   Uint8List? Function(String reference)? resolveImage,
   int? mediaChapter,
   bool includeImages = true,
+  bool inlineImages = false,
   bool preserveBlockStyles = false,
   FlowListMarkerMode listMarkerMode = FlowListMarkerMode.text,
 }) {
@@ -88,6 +90,7 @@ FlowHtmlContent parseFlowHtml(
       resolveImage,
       mediaChapter,
       includeImages,
+      inlineImages,
       listMarkerMode,
       preserveBlockStyles,
     ).parse(),
@@ -214,6 +217,7 @@ class _FlowHtmlParser {
     this.resolveImage,
     this.mediaChapter,
     this.includeImages,
+    this.inlineImages,
     this.listMarkerMode,
     this.preserveBlockStyles,
   );
@@ -240,6 +244,8 @@ class _FlowHtmlParser {
   }
 
   final bool includeImages;
+  final bool inlineImages;
+  late final _mixedImages = _flowMixedImages(document);
   final bool preserveBlockStyles;
   final FlowListMarkerMode listMarkerMode;
   final dom.Document document;
@@ -278,6 +284,7 @@ class _FlowHtmlParser {
         : null,
     properties: {
       ..._cssProperties,
+      if (inlineImages) ...{'width', 'height', 'display', 'float'},
       if (listMarkerMode == FlowListMarkerMode.decoration)
         ...flowCssListStyleProperties,
     },
@@ -556,6 +563,43 @@ class _FlowHtmlParser {
       _append(_part!.runs, '\n', properties, preserve: true);
       return;
     }
+    if ((tag == 'img' || tag == 'svg') &&
+        inlineImages &&
+        _mixedImages.contains(node)) {
+      final style = _styles[node] ?? const <String, String>{};
+      if (style['display'] != 'block' &&
+          !const {'left', 'right'}.contains(style['float'])) {
+        final image = _image(node);
+        FlowLength? dimension(String key) {
+          final value = style[key] ?? node.attributes[key]?.trim();
+          if (value == null) return null;
+          final pixels = double.tryParse(value);
+          if (pixels != null && pixels.isFinite && pixels >= 0) {
+            return FlowLength(pixels);
+          }
+          return parseFlowCssLength(value);
+        }
+
+        _ensure(context);
+        _part!.runs.add(
+          FlowInline(
+            text: '',
+            imageBytes: image.imageBytes,
+            imageMimeType: image.imageMediaType,
+            linkTarget: _link(properties),
+            imageLayout: (
+              width: dimension('width'),
+              height: dimension('height'),
+              alignment: style['vertical-align'] ?? 'baseline',
+              alt: image.alternativeText,
+              intrinsicWidth: image.imageWidth,
+              intrinsicHeight: image.imageHeight,
+            ),
+          ),
+        );
+        return;
+      }
+    }
     if (tag == 'img' || tag == 'svg' || tag == 'hr') {
       if (context.marker?.used == false) _ensure(context);
       _flush();
@@ -788,6 +832,21 @@ class _FlowHtmlParser {
       ? parseFlowCssFontFamilies(properties['font-family'] ?? '') ?? const []
       : null;
 
+  FlowLinkTarget? _link(Map<String, String> properties) {
+    final reference = properties['_href'];
+    final target =
+        reference != null && _localReference(reference, applicationLinks: true)
+        ? resolveLink?.call(reference)
+        : null;
+    return target == null
+        ? null
+        : FlowLinkTarget(
+            chapterIndex: target.chapterIndex,
+            anchor: target.anchor,
+            isFootnote: target.isFootnote || properties['_note'] == '1',
+          );
+  }
+
   void _append(
     List<FlowInline> runs,
     String value,
@@ -807,11 +866,6 @@ class _FlowHtmlParser {
       text = text.replaceFirst(RegExp(r'^ +'), '');
     }
     if (text.isEmpty) return;
-    final reference = properties['_href'];
-    final target =
-        reference != null && _localReference(reference, applicationLinks: true)
-        ? resolveLink?.call(reference)
-        : null;
     final family = properties['font-family'];
     final families = _computedFontFamilies(properties);
     final weight = properties['font-weight'];
@@ -857,13 +911,7 @@ class _FlowHtmlParser {
           'sub' => FlowInlineScript.subscript,
           _ => FlowInlineScript.normal,
         },
-        linkTarget: target == null
-            ? null
-            : FlowLinkTarget(
-                chapterIndex: target.chapterIndex,
-                anchor: target.anchor,
-                isFootnote: target.isFootnote || properties['_note'] == '1',
-              ),
+        linkTarget: _link(properties),
       ),
     );
     _offset += FlowTextIndex.normalize(text).length;
@@ -1219,30 +1267,49 @@ String _firstFamily(String source) {
 }
 
 /// 同一连续行内容中同时出现正文和图片。跨块、图注和 SVG 内部文字不拼接。
-bool flowHasMixedImages(dom.Document document) {
+bool flowHasMixedImages(dom.Document document) =>
+    _flowMixedImages(document).isNotEmpty;
+
+Set<dom.Element> _flowMixedImages(dom.Document document) {
+  final mixed = <dom.Element>{};
+  final pending = <dom.Element>[];
   var text = false;
-  var image = false;
-  bool visit(dom.Node node) {
-    if (node is dom.Text) {
-      text = text || node.data.trim().isNotEmpty;
-      return text && image;
-    }
-    if (node is! dom.Element || _ignored.contains(node.localName)) return false;
-    final tag = node.localName;
-    if (tag == 'img' || tag == 'svg') {
-      image = true;
-      return text;
-    }
-    final block = _blockTags.contains(tag) ||
-        const {'figure', 'figcaption', 'table', 'td', 'th', 'hr', 'br'}.contains(tag);
-    if (block) text = image = false;
-    if (node.nodes.any(visit)) return true;
-    if (block) text = image = false;
-    return false;
+  void finish() {
+    if (text) mixed.addAll(pending);
+    pending.clear();
+    text = false;
   }
 
-  final body = document.body;
-  return body != null && visit(body);
+  void visit(dom.Node node) {
+    if (node is dom.Text) {
+      text = text || node.data.trim().isNotEmpty;
+      return;
+    }
+    if (node is! dom.Element || _ignored.contains(node.localName)) return;
+    final tag = node.localName;
+    if (tag == 'img' || tag == 'svg') {
+      pending.add(node);
+      return;
+    }
+    final block =
+        _blockTags.contains(tag) ||
+        const {
+          'figure',
+          'figcaption',
+          'table',
+          'td',
+          'th',
+          'hr',
+          'br',
+        }.contains(tag);
+    if (block) finish();
+    node.nodes.forEach(visit);
+    if (block) finish();
+  }
+
+  if (document.body case final body?) visit(body);
+  finish();
+  return mixed;
 }
 
 /// 使用受控 CSS 级联识别实际正文的竖排声明，包含已展开的包内样式。

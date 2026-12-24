@@ -53,6 +53,9 @@ class MobiFlowBook extends HtmlFlowBook {
   );
 
   @override
+  bool get inlineImages => isKf8;
+
+  @override
   bool prepareMedia(dom.Document document, int index) {
     if (!isKf8) return false;
     final nodes = indexFlowMedia(document);

@@ -2891,6 +2891,60 @@ WidgetSpan _mediaSpan(FlowMedia media) => WidgetSpan(
   ),
 );
 
+Widget _paragraphImage(
+  FlowInline segment,
+  FlowImageLayout layout,
+  double fontSize,
+  double rootFontSize,
+  _FlowLinkRecognizer linkRecognizerFor,
+) {
+  final target = segment.linkTarget;
+  final bytes = segment.imageBytes;
+  return GestureDetector(
+    onTap: target == null ? null : linkRecognizerFor(target).onTap,
+    child: Semantics(
+      image: true,
+      label: layout.alt,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final scaler = MediaQuery.textScalerOf(context);
+          final screen = MediaQuery.sizeOf(context);
+          final width = constraints.hasBoundedWidth
+              ? constraints.maxWidth
+              : screen.width;
+          final height = math.max(1.0, screen.height - 96);
+          double? resolve(FlowLength? length) => length?.resolve(
+            fontSize: scaler.scale(fontSize),
+            rootFontSize: scaler.scale(rootFontSize),
+            containingWidth: width,
+          );
+          final w = resolve(layout.width)?.clamp(0.0, width);
+          final h = resolve(layout.height)?.clamp(0.0, height);
+          if (w == 0 || h == 0) return const SizedBox.shrink();
+          return Container(
+            width: w,
+            height: h,
+            constraints: BoxConstraints(maxWidth: width, maxHeight: height),
+            child: bytes == null
+                ? Icon(
+                    Icons.broken_image_outlined,
+                    size: scaler.scale(fontSize),
+                  )
+                : ReaderImage(
+                    bytes: bytes,
+                    mediaType: segment.imageMimeType,
+                    intrinsicWidth: layout.intrinsicWidth,
+                    intrinsicHeight: layout.intrinsicHeight,
+                    maxWidth: w ?? width,
+                    maxHeight: h ?? height,
+                  ),
+          );
+        },
+      ),
+    ),
+  );
+}
+
 List<InlineSpan> _flowInlineSpans(
   BuildContext context,
   List<FlowInline> segments,
@@ -2918,6 +2972,23 @@ List<InlineSpan> _flowInlineSpans(
             formula: segment.formula!,
             style: baseStyle,
             tableCell: formulaTableCell,
+          ),
+        )
+      else if (segment.imageLayout case final layout?)
+        WidgetSpan(
+          alignment: switch (layout.alignment) {
+            'top' => PlaceholderAlignment.top,
+            'bottom' => PlaceholderAlignment.bottom,
+            'middle' => PlaceholderAlignment.middle,
+            _ => PlaceholderAlignment.baseline,
+          },
+          baseline: TextBaseline.alphabetic,
+          child: _paragraphImage(
+            segment,
+            layout,
+            baseStyle?.fontSize ?? preferences.fontSize,
+            preferences.fontSize,
+            linkRecognizerFor,
           ),
         )
       else if (segment.isImage)
