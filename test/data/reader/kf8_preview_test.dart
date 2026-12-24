@@ -12,6 +12,7 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' show parse;
 
+import '../../support/kf8_media_fixture.dart';
 import '../../support/mobi_fixture.dart';
 
 void main() {
@@ -26,6 +27,44 @@ void main() {
     addTearDown(session.close);
     return session;
   }
+
+  test('KF8 媒体按资源区编号和记录偏移读取，跨类型、越界和外部引用不可用', () async {
+    final dir = await Directory.systemTemp.createTemp();
+    addTearDown(() => dir.delete(recursive: true));
+    final file = await File('${dir.path}/media.azw3').writeAsBytes(
+      kf8MediaFixture(
+        markup: '<p>前<audio title="歌"><source src="kindle:embed:C"/>'
+            '<source src="kindle:embed:000A"/></audio>中'
+            '<video src="kindle:embed:000B?mime=video/mp4"></video>后</p>'
+            '<audio src="kindle:embed:B"></audio>'
+            '<video src="https://example.org/x.mp4"></video>',
+        audio: utf8.encode('RIFF0000WAVE'),
+        video: utf8.encode('0000ftypisom'),
+      ),
+    );
+    final session = await open(file.path);
+    final chapter = await session.loadChapter(0);
+    expect(chapter.text.trim(), '前中后');
+    expect((await session.loadSearchChapter(0)).text, chapter.text);
+    final runs = chapter.blocks.expand((block) => block.inlines);
+    expect(runs.map((run) => run.media?.index).whereType<int>(), [0, 1, 2, 3]);
+    final media = await session.openChapterMedia(0);
+    expect(media.media.map((item) => item.sourceCount), [1, 1, 0, 0]);
+    expect(media.media.first.label, '歌');
+    await file.writeAsBytes(mobiFixture());
+    final audio = (await media.readMedia(0))!;
+    expect(audio.mimeType, 'audio/wav');
+    expect(utf8.decode(audio.bytes), 'RIFF0000WAVE');
+    expect((await media.readMedia(1))!.mimeType, 'video/mp4');
+    expect(await media.readMedia(0, candidate: 1), isNull);
+    expect(await media.readMedia(2), isNull);
+    expect(await media.readMedia(3), isNull);
+    expect(await (await session.openChapterMedia(1)).readMedia(0), isNull);
+    final preview = await session.openKf8(0, () => false);
+    expect(await preview.read(preview.location.resolve('a')), isNull);
+    await session.close();
+    expect(await media.readMedia(0), isNull);
+  });
 
   test('单图封面只提取本地位图引用，复杂图层和远端地址不降级为封面', () {
     final svg = parse(
@@ -55,6 +94,7 @@ void main() {
         .writeAsBytes(mobiFixture());
     final session = await open(file.path);
     expect(session.canPreviewKf8, isFalse);
+    await expectLater(session.openChapterMedia(0), throwsStateError);
     await expectLater(session.openKf8(0, () => false), throwsStateError);
   });
 

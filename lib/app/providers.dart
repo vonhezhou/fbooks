@@ -1576,6 +1576,24 @@ final openEpubOriginalProvider = Provider<OpenEpubOriginal>((ref) {
   };
 });
 
+// 同章可见控件复用已核验的原件快照和解析进程，最后一个离屏时关闭。
+final epubMediaChapterProvider = FutureProvider.autoDispose
+    .family<EpubChapterMedia, (FlowReadingSession, int)>((ref, key) async {
+      final session = key.$1;
+      if (session is FlowChapterMediaSession) {
+        return (session as FlowChapterMediaSession).openChapterMedia(key.$2);
+      }
+      final open = ref.watch(openEpubOriginalProvider);
+      final source = await open(key.$1, key.$2, () => !ref.mounted);
+      if (!ref.mounted) {
+        await source.close();
+        throw StateError('Reader closed');
+      }
+      ref.onDispose(() => unawaited(source.close()));
+      await source.read(source.location);
+      return source as EpubChapterMedia;
+    }, retry: (_, _) => null);
+
 final epubCfiMappingFactoryProvider = Provider<EpubCfiMappingFactory>(
   (ref) =>
       LocalEpubCfiMapping(snapshots: ref.watch(epubSourceSnapshotsProvider))

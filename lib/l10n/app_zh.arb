@@ -966,6 +966,8 @@
   "epubVideo": "视频",
   "audioPlay": "播放",
   "audioPause": "暂停",
+  "mediaMute": "静音",
+  "mediaUnmute": "取消静音",
   "audioStop": "结束播放",
   "audioPreviousTrack": "上一音轨",
   "audioNextTrack": "下一音轨",

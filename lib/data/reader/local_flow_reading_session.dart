@@ -894,6 +894,7 @@ Future<FlowChapter> _readEpubChapter(
   final document =
       sourceDocument ?? html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
+  if (!textOnly) indexFlowMedia(document);
   _prepareMathMl(document, textOnly: textOnly);
   _moveBodyStyleSheets(document);
   final heading = document.querySelector('h1, h2, h3');

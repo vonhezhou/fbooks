@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/kf8_preview.dart';
+import 'package:fbooks/features/reader/presentation/epub_media_player.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:image/image.dart' as image;
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
@@ -105,6 +106,66 @@ import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 
 void main() {
+  testWidgets('兼容阅读也能在原位置显示媒体', (tester) async {
+    const book = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [
+        FlowChapter(
+          index: 0,
+          title: 'First',
+          sourceKey: 'epub:a.xhtml#',
+          text: '前后',
+          transitionalHtml: '<p>前<audio data-fbooks-media="0" title="歌"></audio>后</p>',
+        ),
+      ],
+    );
+    await tester.pumpWidget(_readerApp(book));
+    await tester.pumpAndSettle();
+    expect(find.text('歌').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('标准阅读在正文中按顺序呈现音视频，无需打开菜单', (tester) async {
+    const chapter = FlowChapter(
+      index: 0,
+      title: 'First',
+      sourceKey: 'epub:a.xhtml#',
+      text: '前中后',
+      blocks: [
+        FlowBlock.text([
+          FlowInline(text: '前'),
+          FlowInline(
+            text: '',
+            media: (chapter: 0, index: 0, video: false, label: '歌曲'),
+          ),
+          FlowInline(text: '中'),
+          FlowInline(
+            text: '',
+            media: (chapter: 0, index: 1, video: true, label: '短片'),
+          ),
+          FlowInline(text: '后'),
+        ]),
+      ],
+    );
+    const book = FlowDocument(publicationId: _publicationId, chapters: [chapter]);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final size in const [
+      Size(375, 812),
+      Size(768, 1024),
+      Size(1280, 800),
+    ]) {
+      await tester.binding.setSurfaceSize(size);
+      await tester.pumpWidget(_readerApp(book));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('flow-position-unavailable')), findsNothing);
+      final audio = find.text('歌曲').hitTestable();
+      final video = find.text('短片').hitTestable();
+      expect(tester.getCenter(audio).dy, lessThan(tester.getCenter(video).dy));
+      final player = find.ancestor(of: video, matching: find.byType(InlineEpubMedia));
+      expect(tester.getCenter(player).dx, closeTo(size.width / 2, 1));
+      expect(find.byType(Dialog), findsNothing);
+    }
+  });
+
   testWidgets('KF8 只手动预览当前章，打开失败可返回标准阅读', (tester) async {
     const book = FlowDocument(
       publicationId: _publicationId,

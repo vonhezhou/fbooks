@@ -12,8 +12,10 @@ import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/data/reader/epub_reading_direction.dart';
 import 'package:fbooks/data/reader/epub_layout_features.dart';
+import 'package:fbooks/data/reader/epub_media_format.dart';
 import 'package:fbooks/data/reader/epub_resource_path.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
+import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/data/reader/html_flow_book.dart';
 import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/data/reader/markup_document.dart';
@@ -587,6 +589,7 @@ class EpubFlowConverter {
   })
   _prepareMarkup(String source) {
     final (document, notices) = _passiveDocument(source);
+    indexFlowMedia(document);
     // 原始输入不能伪造阅读器专用公式标签，沿用旧 EPUB 入口的展开规则。
     for (final element in document.querySelectorAll(flowFormulaTag)) {
       element.replaceWith(dom.Text(element.text));
@@ -606,7 +609,8 @@ class EpubFlowConverter {
         formula.replaceWith(dom.Text(''));
       }
       title = copy.text.trim();
-      if (!heading.querySelectorAll('*').any(isMathMlRoot)) {
+      if (heading.querySelector('audio, video') == null &&
+          !heading.querySelectorAll('*').any(isMathMlRoot)) {
         for (final node in [heading, ...heading.querySelectorAll('*')]) {
           headingAnchors.addAll(names(node));
         }

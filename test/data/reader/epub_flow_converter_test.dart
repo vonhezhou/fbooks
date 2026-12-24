@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:archive/archive.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/epub_flow_converter.dart';
+import 'package:fbooks/data/reader/flow_document_codec.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
@@ -19,6 +20,36 @@ Iterable<FlowBlock> blocks(Iterable<FlowBlock> source) sync* {
 }
 
 void main() {
+  test('正文媒体在章节缓存往返后保留顺序和索引，控件不进入搜索正文', () async {
+    final converted = await EpubFlowConverter().convert(
+      epubConversionFixture(
+        first: '<p>前<audio src="a.mp3" title="歌" autoplay></audio>中'
+            '<video aria-label="片"><source src="v.mp4"></video>后</p>',
+      ),
+    );
+    final chapter = await converted.book.chapter(0);
+    final codec = FlowDocumentCodec();
+    final parts = codec.encodeChapterParts(
+      chapter,
+      compact: true,
+      deriveChapterText: true,
+      shareShapeStyles: true,
+    );
+    final restored = await codec.decodeChapterParts(
+      parts.chapterBytes,
+      readResource: (_, _) async => fail('媒体不应写入章节资源'),
+    );
+    final spans = blocks(restored.blocks).expand((block) => block.inlines);
+    expect(spans.map((span) => span.media ?? span.text), [
+      '前',
+      (chapter: 0, index: 0, video: false, label: '歌'),
+      '中',
+      (chapter: 0, index: 1, video: true, label: '片'),
+      '后',
+    ]);
+    expect(restored.text, '前中后');
+  });
+
   test('input cannot spoof a reader formula tag or manufacture protected formula content', () async {
     final converted = await EpubFlowConverter().convert(
       epubConversionFixture(

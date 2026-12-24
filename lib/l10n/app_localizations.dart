@@ -4238,6 +4238,18 @@ abstract class AppLocalizations {
   /// **'Pause'**
   String get audioPause;
 
+  /// No description provided for @mediaMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get mediaMute;
+
+  /// No description provided for @mediaUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get mediaUnmute;
+
   /// No description provided for @audioStop.
   ///
   /// In en, this message translates to:

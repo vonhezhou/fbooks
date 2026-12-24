@@ -71,10 +71,41 @@ MobiBook parseMobiForFlow(Uint8List bytes) {
       css: assembly.css,
       html: assembly.html,
       fonts: assembly.fonts,
-      others: const [],
+      others: _kf8Media(pdb, layout.resourceOffsets),
     ),
     cover: cover,
     header: header,
     format: BookFormat.azw3,
   );
+}
+
+// unseal 会跳过 AUDI/VIDE。编号与图片、字体共用，混合版两个资源区连续计数。
+List<BinaryFile> _kf8Media(PdbHeader pdb, List<(int, int)> ranges) {
+  final media = <BinaryFile>[];
+  var index = 0;
+  for (final (start, end) in ranges) {
+    for (var i = start; i < end && i < pdb.count; i++) {
+      index++;
+      final record = pdb.record(i);
+      if (record.length < 12) continue;
+      final kind = switch (ByteData.sublistView(record).getUint32(0)) {
+        0x41554449 => 'audio', // AUDI
+        0x56494445 => 'video', // VIDE
+        _ => null,
+      };
+      if (kind == null) continue;
+      final offset = ByteData.sublistView(record).getUint32(4);
+      if (offset < 12 || offset >= record.length) continue;
+      final name = index.toRadixString(32);
+      media.add(
+        BinaryFile(
+          name: name,
+          path: name,
+          type: kind,
+          content: Uint8List.sublistView(record, offset),
+        ),
+      );
+    }
+  }
+  return media;
 }

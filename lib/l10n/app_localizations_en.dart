@@ -2351,6 +2351,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioPause => 'Pause';
 
   @override
+  String get mediaMute => 'Mute';
+
+  @override
+  String get mediaUnmute => 'Unmute';
+
+  @override
   String get audioStop => 'End playback';
 
   @override

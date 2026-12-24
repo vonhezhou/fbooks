@@ -329,12 +329,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   bool _versionSuspended = false;
   late final ReaderSearchController _search;
   bool _hasRestoredPosition = false;
-  final _media = EpubMediaDialog();
+  final _media = ValueNotifier<Object?>(null);
   var _activeChapter = 0;
   int get _currentChapter => _activeChapter;
   set _currentChapter(int value) {
     if (value == _activeChapter) return;
-    _media.close();
+    _media.value = null;
     if (widget.preferences.epubEngine == EpubEngine.automatic) {
       // 自动模式按章判断。从原版跨章返回时，目标章也应先留在标准阅读。
       _originalDismissed = _originalVisible;
@@ -531,6 +531,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           previous?.pageCount != value.pageCount ||
           previous?.canGoBack != value.canGoBack ||
           previous?.canGoForward != value.canGoForward) {
+        if (previous != null && previous.pageIndex != value.pageIndex) {
+          _media.value = null;
+        }
         _pagination.value = value;
         if (directionChanged && !changed) setState(() {});
       }
@@ -559,7 +562,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.preferences.epubEngine != widget.preferences.epubEngine ||
         oldWidget.session != widget.session) {
-      _media.close();
+      _media.value = null;
       _originalDismissed = false;
       _checkedOriginal = null;
     }
@@ -573,6 +576,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   Future<void> _showOriginal() async {
     if (_originalVisible || _versionSuspended) return;
+    _media.value = null;
     _originalVisible = true;
     _originalDismissed = true;
     final singleChapter = _canPreviewKf8;
@@ -801,7 +805,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   @override
   void dispose() {
-    _media.close();
+    _media.dispose();
     _releaseVersionReader?.call();
     WidgetsBinding.instance.removeObserver(this);
     _search.dispose();
@@ -951,13 +955,6 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
-          if (isEpubChapter)
-            ReaderToolbarAction(
-              label: l10n.epubMedia,
-              icon: Icons.perm_media_outlined,
-              onPressed: () =>
-                  _media.show(context, widget.session, _currentChapter),
-            ),
           if (canOpenOriginal || (_controlsVisible && _canPreviewKf8))
             ReaderToolbarAction(
               label: l10n.epubOriginal,
@@ -2578,6 +2575,21 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           ReaderHtmlBackgroundExtension(),
           const ReaderHtmlListImageExtension(),
           const ReaderHtmlListNumberingExtension(),
+          if (chapter.sourceKey?.startsWith('epub:') == true)
+            TagExtension.inline(
+              tagsToExtend: const {'audio', 'video'},
+              builder: (node) {
+                final attrs = node.attributes;
+                final index = int.tryParse(attrs['data-fbooks-media'] ?? '');
+                if (index == null) return const TextSpan();
+                return _mediaSpan((
+                  chapter: chapter.index,
+                  index: index,
+                  video: node.elementName == 'video',
+                  label: (attrs['title'] ?? attrs['aria-label'] ?? '').trim(),
+                ));
+              },
+            ),
           TagExtension.inline(
             tagsToExtend: const {flowFormulaTag},
             builder: (formula) => WidgetSpan(
@@ -2854,6 +2866,31 @@ List<InlineSpan> _chapterTextSpans(
   );
 }
 
+WidgetSpan _mediaSpan(FlowMedia media) => WidgetSpan(
+  alignment: PlaceholderAlignment.middle,
+  child: Builder(
+    builder: (context) {
+      final pager = context.findAncestorStateOfType<_FlowChapterPagerState>();
+      if (pager == null) return const SizedBox.shrink();
+      // 整行参与分页，但按钮、标题和播放时间不参与正文定位。
+      return FlowTextDecoration(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Center(
+            heightFactor: 1,
+            child: InlineEpubMedia(
+              key: ValueKey(media),
+              session: pager.widget.session,
+              media: media,
+              active: pager._media,
+            ),
+          ),
+        ),
+      );
+    },
+  ),
+);
+
 List<InlineSpan> _flowInlineSpans(
   BuildContext context,
   List<FlowInline> segments,
@@ -2872,7 +2909,9 @@ List<InlineSpan> _flowInlineSpans(
       );
   return [
     for (final segment in segments)
-      if (segment.formula != null)
+      if (segment.media case final media?)
+        _mediaSpan(media)
+      else if (segment.formula != null)
         WidgetSpan(
           alignment: PlaceholderAlignment.middle,
           child: ReaderFormula(

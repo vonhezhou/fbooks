@@ -155,6 +155,8 @@ class HtmlFlowBook {
   Future<String> _markup(int index) async =>
       await readMarkup?.call(_files[index].key) ?? _files[index].value;
 
+  bool prepareMedia(dom.Document document, int index) => formatKey == 'epub';
+
   Future<(FlowHtmlContent, List<FlowEmbeddedFont>, bool)> _content(
     int index, {
     required bool resources,
@@ -182,9 +184,11 @@ class HtmlFlowBook {
     if (_conversionLogger.isLoggable(Level.FINEST)) {
       _conversionLogger.finest('EPUB content $index styles resolved.');
     }
+    final hasMedia = prepareMedia(document, index);
     var content = parseFlowHtml(
       document.outerHtml,
       includeImages: resources,
+      mediaChapter: hasMedia ? index : null,
       preserveBlockStyles: preserveBlockStyles,
       listMarkerMode: listMarkerMode,
       resolveLink: (reference) => link(file.key, reference),

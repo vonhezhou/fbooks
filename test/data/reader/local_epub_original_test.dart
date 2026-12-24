@@ -133,13 +133,51 @@ void main() {
     expect(await images.readImage(0), isNull);
   });
 
+  test('同一媒体按原顺序提供本地备选，忽略重复、跨类型和远程，拒绝伪装资源', () async {
+    await reading.close();
+    await book.writeAsBytes(epubConversionFixture(
+      first: '''
+        <audio><source src="../track.ogg"/><source src="../track.ogg"/>
+          <source src="../movie.mov"/><source src="https://example.com/x.wav"/>
+          <source src="../next.wav"/></audio>
+        <video src="../movie.mov"></video>
+        <audio src="../fake.flac"></audio>
+      ''',
+      extraManifest: '''
+        <item id="ogg" href="track.ogg" media-type="audio/ogg"/>
+        <item id="mov" href="movie.mov" media-type="video/quicktime"/>
+        <item id="wav" href="next.wav" media-type="audio/x-wav"/>
+        <item id="flac" href="fake.flac" media-type="audio/flac"/>
+      ''',
+      extraFiles: const {
+        'OPS/track.ogg': 'OggSdata',
+        'OPS/next.wav': 'RIFF0000WAVE',
+        'OPS/movie.mov': '0000ftypqt  ',
+        'OPS/fake.flac': '#EXTM3U',
+      },
+    ));
+    reading = await LocalFlowReadingSessionFactory().open(publication);
+    final page = await LocalEpubOriginal.open(
+      snapshots, publication, reading, 0, () => false,
+    );
+    addTearDown(page.close);
+    await page.read(page.location);
+    final media = page as EpubChapterMedia;
+    expect(media.media.first.sourceCount, 2);
+    expect((await media.readMedia(0))?.mimeType, 'audio/ogg');
+    expect((await media.readMedia(0, candidate: 1))?.mimeType, 'audio/x-wav');
+    expect(await media.readMedia(0, candidate: 2), isNull);
+    expect((await media.readMedia(1))?.mimeType, 'video/quicktime');
+    expect(await media.readMedia(2), isNull);
+  });
+
   test('音视频仅按当前章编号读取，拒绝未声明、缺失、远程、伪装列表和跨类型资源', () async {
     await reading.close();
     await book.writeAsBytes(
       epubConversionFixture(
         first: """
         <p>before</p>
-        <audio title="music" src="../song.mp3" autoplay>fallback</audio>
+        <audio title="music" data-fbooks-media="8" src="../song.mp3" autoplay>fallback</audio>
         <video><source src="https://invalid.example/v"/><source src="../clip.mp4"/></video>
         <audio src="../missing.mp3"></audio>
         <audio src="../other.mp3"></audio>
@@ -163,6 +201,10 @@ void main() {
       ),
     );
     reading = await LocalFlowReadingSessionFactory().open(publication);
+    final chapter = await reading.loadChapter(0);
+    final nodes = parser.parse(chapter.transitionalHtml!).querySelectorAll('audio, video');
+    expect(nodes.map((node) => node.attributes['data-fbooks-media']),
+        ['0', '1', '2', '3', '4', '5', '6']);
     final page = await LocalEpubOriginal.open(
       snapshots,
       publication,

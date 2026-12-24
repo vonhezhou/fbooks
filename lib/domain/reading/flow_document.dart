@@ -82,6 +82,9 @@ class FlowChapter {
   bool get hasTransitionalHtml => transitionalHtml != null;
 }
 
+/// 仅记录章内位置与显示信息，资源由阅读会话按需核验。
+typedef FlowMedia = ({int chapter, int index, bool video, String label});
+
 /// A small inline content unit rendered by the shared flow reader.
 class FlowInline {
   const FlowInline({
@@ -103,6 +106,7 @@ class FlowInline {
     this.fontFamilies,
     this.linkTarget,
     this.formula,
+    this.media,
   }) : assert(
          fontWeight == null ||
              fontWeight >= 100 && fontWeight <= 900 && fontWeight % 100 == 0,
@@ -138,6 +142,7 @@ class FlowInline {
   final List<String>? fontFamilies;
   final FlowLinkTarget? linkTarget;
   final FlowFormula? formula;
+  final FlowMedia? media;
 
   bool get isImage => imageBytes != null;
   bool get isTable => table != null;

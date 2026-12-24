@@ -134,7 +134,8 @@ class LocalEpubOriginal
               try {
                 final data = switch (target) {
                   (image: int index) => chapter.readImage(index),
-                  (media: int index) => chapter.readMedia(index),
+                  (media: int index, candidate: int candidate) =>
+                    chapter.readMedia(index, candidate),
                   _ => null,
                 };
                 events.send((id, data));
@@ -202,14 +203,14 @@ class LocalEpubOriginal
   }
 
   @override
-  Future<OriginalResource?> readMedia(int index) async {
+  Future<OriginalResource?> readMedia(int index, {int candidate = 0}) async {
     if (_closing != null ||
         _exited.isCompleted ||
         index < 0 ||
         index >= media.length) {
       return null;
     }
-    return _request((media: index));
+    return _request((media: index, candidate: candidate));
   }
 
   @override

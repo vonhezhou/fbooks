@@ -50,6 +50,22 @@ class FlowHtmlContent {
   String get text => flowBlocksText(blocks);
 }
 
+/// 与原版按相同顺序编号。标题、隐藏元素和公式在后续排版中可能被移除。
+List<dom.Element> indexFlowMedia(dom.Document document) {
+  final nodes = <dom.Element>[];
+  media: for (final node in document.querySelectorAll('audio, video')) {
+    node.attributes.remove('data-fbooks-media');
+    for (var parent = node.parent; parent != null; parent = parent.parent) {
+      if (const {'script', 'iframe', 'object', 'embed'}.contains(parent.localName)) {
+        continue media;
+      }
+    }
+    node.attributes['data-fbooks-media'] = '${nodes.length}';
+    nodes.add(node);
+  }
+  return nodes;
+}
+
 /// 将 HTML 转换为受控语义块及规范正文锚点。
 ///
 /// [listMarkerMode] 默认保留标记正文；使用装饰模式前须核对格式已有的持久化坐标。
@@ -58,6 +74,7 @@ FlowHtmlContent parseFlowHtml(
   String source, {
   FlowLinkTarget? Function(String reference)? resolveLink,
   Uint8List? Function(String reference)? resolveImage,
+  int? mediaChapter,
   bool includeImages = true,
   bool preserveBlockStyles = false,
   FlowListMarkerMode listMarkerMode = FlowListMarkerMode.text,
@@ -69,6 +86,7 @@ FlowHtmlContent parseFlowHtml(
       document,
       resolveLink,
       resolveImage,
+      mediaChapter,
       includeImages,
       listMarkerMode,
       preserveBlockStyles,
@@ -194,10 +212,33 @@ class _FlowHtmlParser {
     this.document,
     this.resolveLink,
     this.resolveImage,
+    this.mediaChapter,
     this.includeImages,
     this.listMarkerMode,
     this.preserveBlockStyles,
   );
+  final int? mediaChapter;
+
+  FlowInline? _media(dom.Element node) {
+    final chapter = mediaChapter;
+    if (chapter == null ||
+        (node.localName != 'audio' && node.localName != 'video')) {
+      return null;
+    }
+    final index = int.tryParse(node.attributes['data-fbooks-media'] ?? '');
+    if (index == null) return null;
+    return FlowInline(
+      text: '',
+      media: (
+        chapter: chapter,
+        index: index,
+        video: node.localName == 'video',
+        label: (node.attributes['title'] ?? node.attributes['aria-label'] ?? '')
+            .trim(),
+      ),
+    );
+  }
+
   final bool includeImages;
   final bool preserveBlockStyles;
   final FlowListMarkerMode listMarkerMode;
@@ -494,6 +535,11 @@ class _FlowHtmlParser {
     _TextContext context,
   ) {
     final tag = node.localName;
+    if (_media(node) case final media?) {
+      _ensure(context);
+      _part!.runs.add(media);
+      // 继续解析回退正文，保留已有搜索、批注与朗读坐标。
+    }
     if (isMathMlRoot(node)) {
       final formula = parseMathMlFormula(node);
       if (formula.displayStyle) {
@@ -1121,6 +1167,7 @@ class _FlowHtmlParser {
     } else if (node is dom.Element && !_ignored.contains(node.localName)) {
       _record(node);
       final properties = _properties(node, inherited);
+      if (_media(node) case final media?) runs.add(media);
       if (isMathMlRoot(node)) {
         runs.add(FlowInline(text: '', formula: parseMathMlFormula(node)));
       } else if (node.localName == 'img') {

@@ -27,8 +27,8 @@ class EpubWebChapter {
     return (bytes: svg.bytes, mimeType: data.mimeType);
   }
 
-  final OriginalResource? Function(int) _readMedia;
-  OriginalResource? readMedia(int index) => _readMedia(index);
+  final OriginalResource? Function(int, int) _readMedia;
+  OriginalResource? readMedia(int index, int candidate) => _readMedia(index, candidate);
   final EpubStyleResource? Function(Uri) _read;
   static int _nextId = 0;
 
@@ -136,23 +136,17 @@ extension EpubWebSource on EpubFlowConverter {
     var closed = false;
     final images = <Uri>[];
     final media = <EpubMediaItem>[];
-    final sources = <({String name, String type})?>[];
-    OriginalResource? readMedia(int index) {
+    final sources = <List<({String name, String type})>>[];
+    OriginalResource? readMedia(int index, int candidate) {
       if (closed || index < 0 || index >= sources.length) return null;
-      final source = sources[index];
-      if (source == null) return null;
+      final options = sources[index];
+      if (candidate < 0 || candidate >= options.length) return null;
+      final source = options[candidate];
       final entry = book.epubArchive.findFile(source.name);
       if (entry == null || !entry.isFile) return null;
       final bytes = _readBytes(entry);
-      // 不把伪装成媒体的播放列表、HTML 或任意文件交给原生解码器。
-      final valid = source.type == 'audio/mpeg'
-          ? bytes.length >= 4 &&
-                (ascii.decode(bytes.sublist(0, 3), allowInvalid: true) ==
-                        'ID3' ||
-                    (bytes[0] == 0xff && bytes[1] & 0xe0 == 0xe0))
-          : bytes.length >= 12 &&
-                ascii.decode(bytes.sublist(4, 8), allowInvalid: true) == 'ftyp';
-      return valid ? (bytes: bytes, mimeType: source.type) : null;
+      if (!matchesEpubMedia(source.type, bytes)) return null;
+      return (bytes: bytes, mimeType: source.type);
     }
 
     final fixed = epubUsesFixedLayout(
@@ -219,7 +213,7 @@ extension EpubWebSource on EpubFlowConverter {
             for (final child in node.children)
               if (child.localName == 'source') ?child.attributes['src'],
           ];
-          ({String name, String type})? source;
+          final options = <({String name, String type})>{};
           for (final ref in refs) {
             final uri = Uri.tryParse(ref);
             if (uri == null ||
@@ -230,16 +224,14 @@ extension EpubWebSource on EpubFlowConverter {
             }
             final name = resolveEpubPath(resource.name, ref);
             if (name == null) continue;
-            final type = declarations[name];
+            final type = declarations[name]?.split(';').first.trim();
             if (type == null ||
-                (video
-                    ? type != 'video/mp4'
-                    : type != 'audio/mpeg' && type != 'audio/mp4')) {
+                !type.startsWith(video ? 'video/' : 'audio/') ||
+                epubMediaExtension(type) == null) {
               continue;
             }
             if (book.epubArchive.findFile(name)?.isFile != true) continue;
-            source = (name: name, type: type);
-            break;
+            options.add((name: name, type: type));
           }
           if (links.length >= EpubFlowConverter.maxEntries) {
             node.remove();
@@ -258,8 +250,8 @@ extension EpubWebSource on EpubFlowConverter {
           links.add(
             FlowLinkTarget(chapterIndex: spineIndex, mediaIndex: media.length),
           );
-          media.add((label: label, video: video, available: source != null));
-          sources.add(source);
+          media.add((label: label, video: video, sourceCount: options.length));
+          sources.add(options.toList(growable: false));
         }
         for (final node in doc.querySelectorAll('source, track')) {
           node.remove();

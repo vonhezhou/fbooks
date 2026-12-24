@@ -21,11 +21,16 @@ abstract interface class EpubChapterImages {
 }
 
 /// 媒体编号只在当前章有效，不经 WebView 的 URL 资源接口读取。
-typedef EpubMediaItem = ({String label, bool video, bool available});
+typedef EpubMediaItem = ({String label, bool video, int sourceCount});
 
 abstract interface class EpubChapterMedia {
   List<EpubMediaItem> get media;
-  Future<OriginalResource?> readMedia(int index);
+  Future<OriginalResource?> readMedia(int index, {int candidate = 0});
+}
+
+/// 已持有原件的阅读会话可直接按章提供媒体，无需另开原版预览。
+abstract interface class FlowChapterMediaSession {
+  Future<EpubChapterMedia> openChapterMedia(int chapter);
 }
 
 typedef OpenEpubOriginal = Future<EpubOriginal> Function(

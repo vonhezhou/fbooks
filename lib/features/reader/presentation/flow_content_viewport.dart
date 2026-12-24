@@ -21,6 +21,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
+/// 双页模式下左右各有一份完整正文，只有落在对应裁剪区域的控件需要解码。
+class FlowMediaViewport extends InheritedWidget {
+  const FlowMediaViewport({
+    super.key,
+    required this.bounds,
+    required this.scroll,
+    required super.child,
+  });
+
+  final Rect? Function() bounds;
+  final ScrollController? scroll;
+
+  @override
+  bool updateShouldNotify(FlowMediaViewport oldWidget) => true;
+}
+
 bool _curlPipelineWarming = false;
 
 typedef FlowPagePreview = Widget Function(VoidCallback onReady);
@@ -1345,6 +1361,16 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     ),
                   );
                 }
+                content = FlowMediaViewport(
+                  scroll: _paged ? null : _scroll,
+                  bounds: () {
+                    if (!_ready || widget.previewOnly) return null;
+                    if (_paged) return _spreadPageBounds(right);
+                    final rect = _selectionViewport();
+                    return rect == null ? null : widget.pagePadding.deflateRect(rect);
+                  },
+                  child: content,
+                );
                 return ColoredBox(
                   key: right
                       ? _rightSelectionViewportKey

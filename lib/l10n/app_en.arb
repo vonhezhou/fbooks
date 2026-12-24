@@ -996,6 +996,8 @@
   "epubVideo": "Video",
   "audioPlay": "Play",
   "audioPause": "Pause",
+  "mediaMute": "Mute",
+  "mediaUnmute": "Unmute",
   "audioStop": "End playback",
   "audioPreviousTrack": "Previous track",
   "audioNextTrack": "Next track",

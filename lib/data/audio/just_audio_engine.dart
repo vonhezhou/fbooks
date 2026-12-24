@@ -136,6 +136,8 @@ class JustAudioEngine implements AudioEngine {
   @override
   Future<void> seek(Duration position) async =>
       _audio?.seek(position - _clipStart);
+  Future<void> setVolume(double volume) async => _audio?.setVolume(volume);
+
   @override
   Future<void> setRate(double rate) async => _audio?.setSpeed(rate);
   @override

@@ -2229,6 +2229,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get audioPause => '暂停';
 
   @override
+  String get mediaMute => '静音';
+
+  @override
+  String get mediaUnmute => '取消静音';
+
+  @override
   String get audioStop => '结束播放';
 
   @override

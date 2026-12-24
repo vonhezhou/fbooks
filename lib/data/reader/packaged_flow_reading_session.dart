@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/data/reader/fb2_flow_book.dart';
@@ -20,6 +21,7 @@ final _logger = Logger('reader.packaged_flow');
 class PackagedFlowReadingSession
     implements
         Kf8PreviewSession,
+        FlowChapterMediaSession,
         FlowSearchReadingSession,
         FlowAnnotationEvidenceReadingSession,
         FlowLinkReadingSession {
@@ -63,6 +65,17 @@ class PackagedFlowReadingSession
   late final bool _kf8;
   @override
   bool get canPreviewKf8 => _kf8 && !_closed;
+
+  @override
+  Future<EpubChapterMedia> openChapterMedia(int chapter) async {
+    if (!canPreviewKf8) throw StateError('KF8 unavailable');
+    await loadChapter(chapter);
+    final items = await _request<List<EpubMediaItem>>((
+      operation: 'kf8Media',
+      value: chapter,
+    ));
+    return _Kf8ChapterMedia(this, chapter, List.unmodifiable(items));
+  }
 
   @override
   Future<Kf8Preview> openKf8(int index, bool Function() cancelled) async {
@@ -214,6 +227,16 @@ Future<void> _runWorker(SendPort control) async {
             throw const FormatException('Invalid KF8 source');
           }
           result = await LocalKf8Preview.open(book, index, key, host);
+        case 'kf8Media':
+          if (book is! MobiFlowBook || !book.isKf8) {
+            throw const FormatException('Invalid KF8 source');
+          }
+          result = switch (request.value) {
+            int chapter => book.chapterMedia(chapter),
+            (int chapter, int index, int candidate) =>
+              book.readMedia(chapter, index, candidate),
+            _ => throw const FormatException('Invalid KF8 media request'),
+          };
         case 'chapter':
           result = await book!.chapter(request.value as int);
         case 'search':
@@ -227,5 +250,23 @@ Future<void> _runWorker(SendPort control) async {
     } catch (_) {
       response.send((false, null));
     }
+  }
+}
+
+class _Kf8ChapterMedia implements EpubChapterMedia {
+  const _Kf8ChapterMedia(this._session, this._chapter, this.media);
+
+  final PackagedFlowReadingSession _session;
+  final int _chapter;
+  @override
+  final List<EpubMediaItem> media;
+
+  @override
+  Future<OriginalResource?> readMedia(int index, {int candidate = 0}) async {
+    if (!_session.canPreviewKf8) return null;
+    return _session._request<OriginalResource?>((
+      operation: 'kf8Media',
+      value: (_chapter, index, candidate),
+    ));
   }
 }

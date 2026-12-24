@@ -594,6 +594,15 @@ class _DocumentWriter {
         'estimatedCharacterCount': value.estimatedCharacterCount,
       },
     },
+    FlowInline(:final media?) => {
+      't': 'FlowInline.media',
+      'v': {
+        'chapter': media.chapter,
+        'index': media.index,
+        'video': media.video,
+        'label': media.label,
+      },
+    },
     FlowInline value => {
       't': 'FlowInline',
       'v': {
@@ -1158,6 +1167,22 @@ class _DocumentReader {
           estimatedCharacterCount: fields['estimatedCharacterCount'] == null
               ? null
               : fields['estimatedCharacterCount'] as int,
+        );
+      case 'FlowInline.media':
+        _keys(fields, const {'chapter', 'index', 'video', 'label'});
+        final chapter = fields['chapter'] as int;
+        final index = fields['index'] as int;
+        if (chapter < 0 || index < 0) {
+          throw const FormatException('Invalid media position');
+        }
+        return FlowInline(
+          text: '',
+          media: (
+            chapter: chapter,
+            index: index,
+            video: fields['video'] as bool,
+            label: fields['label'] as String,
+          ),
         );
       case 'FlowInline':
         _keys(fields, const {
