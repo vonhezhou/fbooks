@@ -1,6 +1,6 @@
 # Fbooks roadmap
 
-更新于 2026-12-24。具体验收步骤和环境要求见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
+更新于 2026-12-25。具体验收步骤和环境要求见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
 
@@ -16,8 +16,9 @@
 Windows、Linux 的浏览器收书与硬件出声，以及第三方文件交接可分项补验。
 
 EPUB 和可重排 KF8 的标准阅读已支持段内图片、左右浮动环绕和正文音视频。
-Windows 和 Linux 已接入[原版视图](validation/desktop-original-20261224.md)，并已通过
-[静音播放验证](validation/flow-inline-media-20261224.md)，完整阅读页操作、硬件出声和音画同步待人工复验。
+Windows 和 Linux 的 [EPUB 原版阅读页](validation/desktop-original-20261224.md#2026-12-25-正式阅读页交互补验)已通过自动拖选、高亮保存与重开、跨章链接、菜单分页和窗口缩放验证。
+KF8 已验证单章加载、中文和图片显示。两端仍需用实体鼠标复验，并检查跨显示器缩放。
+书内音视频已通过[静音播放验证](validation/flow-inline-media-20261224.md)，硬件出声和音画同步待人工复验。
 
 ## 范围与暂缓事项
 

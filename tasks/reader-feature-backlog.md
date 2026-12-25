@@ -1,6 +1,6 @@
 # 阅读器剩余任务
 
-更新于 2026-12-24。按[路线图](../docs/roadmap.md)排序，已验收内容见[历史记录](#历史记录)。
+更新于 2026-12-25。按[路线图](../docs/roadmap.md)排序，已验收内容见[历史记录](#历史记录)。
 
 ## P1 阅读排版与双引擎
 
@@ -64,6 +64,7 @@
 
 ## 历史记录
 
+- [2026-12-25 Windows 与 Linux 原版阅读页交互补验及 Linux 底栏遮挡修复](../docs/validation/desktop-original-20261224.md#2026-12-25-正式阅读页交互补验)
 - [2026-12-24 KF8 单章预览双端真机验收](../docs/validation/kf8-original-preview-20261223.md#双端真机验收)
 - [2026-12-23 双引擎、播放、跨格式定位、线上朗读与问答预验](reader-feature-backlog-archive-20261223.md)
 - [2026-12-19 双引擎、竖排、固定版式及省电模式验收](reader-feature-backlog-archive-20261219.md)

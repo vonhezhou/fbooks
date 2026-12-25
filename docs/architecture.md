@@ -1899,7 +1899,9 @@ Flutter 是默认引擎。iOS、macOS、Android、Windows 和 Linux 可从工具
 [Apple WKWebView](../ios/Runner/EpubOriginalView.swift) 和 [Android WebView](../android/app/src/main/kotlin/com/github/vonhezhou/fbooks/EpubOriginalView.kt)，
 经 MethodChannel 调用打包的定位脚本。未接入 epub.js 或第三方 Flutter WebView 插件。
 [桌面视图](../lib/features/reader/presentation/desktop_original_view.dart)在正文区域嵌入原生子窗口，
-弹窗和预览路由覆盖时隐藏。[Windows](../windows/runner/epub_view.cpp)用 WebView2 的 InPrivate 控制器拦截虚拟域请求，
+弹窗和预览路由覆盖时隐藏。Windows 按设备像素比将正文框换算为物理像素。
+Linux 在 GTK 的 `get-child-position` 回调中直接分配正文矩形，避免网页的首选高度在缩放后盖住底栏。
+[Windows](../windows/runner/epub_view.cpp)用 WebView2 的 InPrivate 控制器拦截虚拟域请求，
 [Linux](../linux/runner/epub_view.cc)用 WebKitGTK 临时上下文处理自定义协议。两端都按章开关通道，
 只把本章清单允许的资源交给视图，限制导航，禁用作者脚本，并通过响应头设置内容安全策略。
 定位脚本跨调用保留同一页的分页状态。验证范围见[桌面原版阅读记录](validation/desktop-original-20261224.md)。
