@@ -580,7 +580,6 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     _media.value = null;
     _originalVisible = true;
     _originalDismissed = true;
-    final singleChapter = _canPreviewKf8;
     final open = ref.read(openEpubOriginalProvider);
     final chapter = _currentChapter;
     final session = widget.session;
@@ -589,15 +588,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       final target = await Navigator.of(context).push<TextOffsetLocator>(
         MaterialPageRoute(
           fullscreenDialog: true,
-          builder: singleChapter
-              ? (_) => EpubOriginalPage(
-                  session: session,
-                  initialChapter: chapter,
-                  initialPosition: initial,
-                  open: open,
-                  singleChapter: true,
-                )
-              : (_) => Consumer(
+          builder: (_) => Consumer(
             builder: (context, reader, _) => EpubOriginalPage(
               session: session,
               initialChapter: chapter,
@@ -674,8 +665,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       if (mounted &&
           !_versionSuspended &&
           target != null &&
-          identical(session, widget.session) &&
-          (!singleChapter || (_canPreviewKf8 && target.chapterIndex == chapter))) {
+          identical(session, widget.session)) {
         // 从菜单进入原版时工具栏仍然展开，接续时收起以免遮住目标首行。
         if (_controlsVisible) setState(() => _controlsVisible = false);
         if (target.textRange != null) {
@@ -707,8 +697,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           !identical(_loadedChapters[_currentChapter], chapter) ||
           ModalRoute.of(context)?.isCurrent != true ||
           ReaderPaneScope.maybeOf(context)?.paired == true ||
-          ref.read(epubCfiAvailableProvider(widget.publicationId)).value !=
-              true ||
+          (!_canPreviewKf8 &&
+              ref.read(epubCfiAvailableProvider(widget.publicationId)).value != true) ||
           !supportsOriginalView(widget.session)) {
         return;
       }
@@ -910,12 +900,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
               'epub:',
             ) ==
             true;
-    final canOpenOriginal = isEpubChapter &&
-        (_controlsVisible ||
-            widget.preferences.epubEngine != EpubEngine.standard) &&
-        ref.watch(epubCfiAvailableProvider(widget.publicationId)).value ==
-            true &&
-        supportsOriginalView(widget.session);
+    final canOpenOriginal =
+        (_controlsVisible || widget.preferences.epubEngine != EpubEngine.standard) &&
+        (_canPreviewKf8 ||
+            (isEpubChapter &&
+                ref.watch(epubCfiAvailableProvider(widget.publicationId)).value == true &&
+                supportsOriginalView(widget.session)));
     if (canOpenOriginal && ModalRoute.isCurrentOf(context) == true) {
       final current = _loadedChapters[_currentChapter];
       if (current != null) _considerOriginal(current);
@@ -956,7 +946,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
-          if (canOpenOriginal || (_controlsVisible && _canPreviewKf8))
+          if (canOpenOriginal)
             ReaderToolbarAction(
               label: l10n.epubOriginal,
               icon: Icons.auto_stories_outlined,
@@ -3998,20 +3988,15 @@ Future<void> _showTextReadingSettings(
   WidgetRef ref,
   PublicationId publicationId,
 ) {
+  final session = ref.read(flowReadingSessionProvider(publicationId)).asData?.value;
   return showReaderPanel(
     context,
     desktopKey: const Key('text-reader-desktop-settings'),
     child: _TextReadingSettingsPanel(
       ref: ref,
       publicationId: publicationId,
-      source: ref
-          .read(flowReadingSessionProvider(publicationId))
-          .asData
-          ?.value
-          .document
-          .chapters
-          .firstOrNull
-          ?.sourceKey,
+      source: session?.document.chapters.firstOrNull?.sourceKey,
+      kf8: session is Kf8PreviewSession && session.canPreviewKf8,
       forceBookOnly: ReaderPaneScope.maybeOf(context)?.paired == true,
     ),
   );
@@ -4022,6 +4007,7 @@ class _TextReadingSettingsPanel extends StatefulWidget {
     required this.ref,
     required this.publicationId,
     required this.forceBookOnly,
+    required this.kf8,
     required this.source,
   });
 
@@ -4029,6 +4015,7 @@ class _TextReadingSettingsPanel extends StatefulWidget {
   final WidgetRef ref;
   final PublicationId publicationId;
   final bool forceBookOnly;
+  final bool kf8;
 
   @override
   State<_TextReadingSettingsPanel> createState() =>
@@ -4187,46 +4174,46 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
           : null,
       timeSetting: const ReaderTimeSetting(),
       children: [
-        if (!_bookOnly || !_supportsPlainVertical(widget.source)) ...[
-          if (originalPlatformSupported &&
-              (!_bookOnly || widget.source?.startsWith('epub:') == true))
-            InputDecorator(
-              decoration: InputDecoration(
-                labelText: AppLocalizations.of(context).epubEngine,
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<EpubEngine>(
-                  key: const Key('epub-engine'),
-                  isExpanded: true,
-                  isDense: true,
-                  value: preferences.epubEngine,
-                  items: [
-                    for (final engine in EpubEngine.values)
-                      DropdownMenuItem(
-                        value: engine,
-                        child: Text(switch (engine) {
-                          EpubEngine.standard => AppLocalizations.of(
-                            context,
-                          ).epubFlutter,
-                          EpubEngine.original => AppLocalizations.of(
-                            context,
-                          ).epubOriginal,
-                          EpubEngine.automatic => AppLocalizations.of(
-                            context,
-                          ).epubAutoEngine,
-                        }),
-                      ),
-                  ],
-                  onChanged: _saving
-                      ? null
-                      : (engine) {
-                          if (engine != null) {
-                            _update(preferences.copyWith(epubEngine: engine));
-                          }
-                        },
-                ),
+        if (originalPlatformSupported &&
+            (!_bookOnly || widget.kf8 || widget.source?.startsWith('epub:') == true))
+          InputDecorator(
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context).epubEngine,
+            ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<EpubEngine>(
+                key: const Key('epub-engine'),
+                isExpanded: true,
+                isDense: true,
+                value: preferences.epubEngine,
+                items: [
+                  for (final engine in EpubEngine.values)
+                    DropdownMenuItem(
+                      value: engine,
+                      child: Text(switch (engine) {
+                        EpubEngine.standard => AppLocalizations.of(
+                          context,
+                        ).epubFlutter,
+                        EpubEngine.original => AppLocalizations.of(
+                          context,
+                        ).epubOriginal,
+                        EpubEngine.automatic => AppLocalizations.of(
+                          context,
+                        ).epubAutoEngine,
+                      }),
+                    ),
+                ],
+                onChanged: _saving
+                    ? null
+                    : (engine) {
+                        if (engine != null) {
+                          _update(preferences.copyWith(epubEngine: engine));
+                        }
+                      },
               ),
             ),
+          ),
+        if (!_bookOnly || !_supportsPlainVertical(widget.source)) ...[
           InputDecorator(
             decoration: InputDecoration(
               labelText: AppLocalizations.of(context).epubPageLayout,

@@ -89,6 +89,7 @@ class PackagedFlowReadingSession
       await preview.close();
       throw StateError('KF8 preview closed');
     }
+    preview.mediaSource = _Kf8ChapterMedia(this, index, preview.media);
     _previews.add(preview);
     preview.onClose = () => _previews.remove(preview);
     return preview;
@@ -137,6 +138,7 @@ class PackagedFlowReadingSession
           text: chapter.text,
           blocks: chapter.blocks,
           layoutFeatures: chapter.layoutFeatures,
+          hasMixedImages: chapter.hasMixedImages,
           embeddedFonts: List.unmodifiable(fonts),
         );
       } catch (_) {

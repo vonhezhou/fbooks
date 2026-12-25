@@ -60,6 +60,12 @@ void main() {
   test('独立插图保留标准阅读，图文同段交由原版', () {
     final image = FlowInline(text: '', imageBytes: Uint8List(1));
     expect(preferOriginalChapter(automatic, sample(spans: [image])), isFalse);
+    final kf8 = sample(
+      key: 'mobi:part0001.html',
+      spans: [image, const FlowInline(text: '春')],
+    );
+    expect(preferOriginalChapter(TextReadingPreferences.defaults, kf8), isFalse);
+    expect(preferOriginalChapter(automatic, kf8), isTrue);
     expect(
       preferOriginalChapter(
         automatic,

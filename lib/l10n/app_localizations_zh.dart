@@ -2141,7 +2141,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get plainTextVertical => 'TXT、MOBI、FB2 纯文字章节竖排';
 
   @override
-  String get epubEngine => 'EPUB 打开方式';
+  String get epubEngine => 'EPUB / KF8 打开方式';
 
   @override
   String get epubFlutter => '标准阅读';

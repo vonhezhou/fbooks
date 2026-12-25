@@ -937,7 +937,7 @@
   "epubAutoLayout": "自动（已核对的固定页）",
   "epubPreferFixed": "优先固定版式",
   "plainTextVertical": "TXT、MOBI、FB2 纯文字章节竖排",
-  "epubEngine": "EPUB 打开方式",
+  "epubEngine": "EPUB / KF8 打开方式",
   "epubFlutter": "标准阅读",
   "epubAutoEngine": "自动选择",
   "epubOriginalResume": "关闭时接续到可核对的原文位置。",

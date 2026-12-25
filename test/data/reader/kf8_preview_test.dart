@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/epub_original_position.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/kf8_preview.dart';
@@ -8,6 +9,8 @@ import 'package:fbooks/data/reader/local_kf8_preview.dart';
 import 'package:fbooks/data/reader/packaged_flow_reading_session.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_highlight.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' show parse;
@@ -27,6 +30,63 @@ void main() {
     addTearDown(session.close);
     return session;
   }
+
+  test('KF8 只将书内链接改写为本章编号，目标章独立授权', () async {
+    final dir = await Directory.systemTemp.createTemp();
+    addTearDown(() => dir.delete(recursive: true));
+    final file = await File('${dir.path}/links.azw3').writeAsBytes(
+      kf8MediaFixture(
+        markup: '<a href="part0002.html#ch" target="_blank">下章</a>'
+            '<a href="https://example.org/">外部</a>'
+            '<a href="?fbooks-link=0">伪造</a><a href="missing.html">缺失</a>',
+        audio: utf8.encode(''), video: utf8.encode(''),
+      ),
+    );
+    final session = await open(file.path);
+    final page = await session.openKf8(0, () => false);
+    final doc = parse(utf8.decode((await page.read(page.location))!.bytes));
+    expect(doc.querySelectorAll('a[href]').single.attributes['href'], '?fbooks-link=0');
+    expect(doc.querySelectorAll('[target]'), isEmpty);
+    final target = page.linkAt(0)!;
+    expect(target.chapterIndex, 2);
+    expect(target.anchor, 'ch');
+    expect(page.linkAt(1), isNull);
+    expect(await page.read(page.location.resolve('part0002.html')), isNull);
+    await page.close();
+    expect(page.linkAt(0), isNull);
+    final next = await session.openKf8(target.chapterIndex, () => false);
+    expect(next.chapterKey, 'mobi:part0002.html');
+  });
+
+  test('KF8 首标题与列表标记不占 DOM 坐标，选区、高亮和朗读可双向定位', () async {
+    final dir = await Directory.systemTemp.createTemp();
+    addTearDown(() => dir.delete(recursive: true));
+    final file = await File('${dir.path}/text.azw3').writeAsBytes(
+      kf8MediaFixture(
+        markup: '<h1>标题</h1><ol><li>甲😀</li><li>甲😀</li></ol>',
+        audio: utf8.encode(''), video: utf8.encode(''),
+      ),
+    );
+    final session = await open(file.path);
+    final page = await session.openKf8(0, () => false);
+    final chapter = await session.loadChapter(0);
+    final doc = parse(utf8.decode((await page.read(page.location))!.bytes));
+    doc.querySelector('h1')!.remove();
+    final body = doc.body!.text;
+    final start = body.lastIndexOf('甲');
+    final view = (body: body, start: start, scroll: (0, 0), size: (390, 720));
+    final position = page.matchPosition(chapter, view)!;
+    final selected = position.selection(body, start, start + 3)!;
+    expect(selected.quote, '甲😀');
+    final first = FlowTextIndex(chapter).text.lastIndexOf('甲');
+    expect(selected.locator.textRange!.start, first);
+    expect(position.selection(body, start, start + 2), isNull);
+    expect(position.restore(selected.locator), start);
+    expect(position.resume(view, sameChapter: false)!.textRange!.start, first);
+    expect(position.highlights([
+      TransientReadingHighlight(locator: selected.locator, color: AnnotationColor.pink),
+    ]), [start, start + 3, AnnotationColor.pink.index]);
+  });
 
   test('KF8 段内图片与文字共用一段，搜索和阅读保持相同定位', () async {
     final dir = await Directory.systemTemp.createTemp();
@@ -52,6 +112,12 @@ void main() {
         .singleWhere((r) => r.floating != null);
     expect(floating.floating?.side, FlowFloatSide.left);
     expect(floating.imageBytes, image.imageBytes);
+    final source = await session.openKf8(0, () => false);
+    final gallery = source as EpubChapterImages;
+    expect(gallery.imageCount, 2);
+    expect((await gallery.readImage(1))!.bytes, image.imageBytes);
+    await source.close();
+    expect(await gallery.readImage(1), isNull);
     expect(
       FlowTextIndex(await session.loadSearchChapter(0)).revision,
       FlowTextIndex(chapter).revision,
@@ -92,6 +158,14 @@ void main() {
     expect(await (await session.openChapterMedia(1)).readMedia(0), isNull);
     final preview = await session.openKf8(0, () => false);
     expect(await preview.read(preview.location.resolve('a')), isNull);
+    final doc = parse(utf8.decode((await preview.read(preview.location))!.bytes));
+    expect(doc.querySelectorAll('a[data-fbooks-play]'), hasLength(4));
+    expect(doc.querySelectorAll('audio,video,source'), isEmpty);
+    final originalMedia = preview as EpubChapterMedia;
+    expect(preview.linkAt(1)!.mediaIndex, 1);
+    expect((await originalMedia.readMedia(1))!.mimeType, 'video/mp4');
+    await preview.close();
+    expect(await originalMedia.readMedia(1), isNull);
     await session.close();
     expect(await media.readMedia(0), isNull);
   });
@@ -183,22 +257,22 @@ void main() {
     OriginalViewport view(int start, int y, {String? text}) =>
         (body: text ?? body, start: start, scroll: (0, y), size: (402, 778));
     final initial = view(2819, 1578);
-    final position = Kf8PreviewPosition.match(preview, chapter, initial)!;
+    final position = preview.matchPosition(chapter, initial)!;
     final changed = FlowChapter(
       index: 2,
       title: chapter.title,
       sourceKey: chapter.sourceKey,
       text: '${chapter.text}x',
     );
-    expect(Kf8PreviewPosition.match(preview, changed, initial), isNull);
+    expect(preview.matchPosition(changed, initial), isNull);
     expect(
-      Kf8PreviewPosition.match(preview, chapter, view(0, 0, text: 'x')),
+      preview.matchPosition(chapter, view(0, 0, text: 'x')),
       isNull,
     );
-    expect(position.resume(initial), isNull);
-    expect(position.resume(view(2819, 1579)), isNull);
-    expect(position.resume(view(2844, 1800, text: '${body}x')), isNull);
-    final saved = position.resume(view(2844, 1800))!;
+    expect(position.resume(initial, sameChapter: true), isNull);
+    expect(position.resume(view(2819, 1579), sameChapter: true), isNull);
+    expect(position.resume(view(2844, 1800, text: '${body}x'), sameChapter: true), isNull);
+    final saved = position.resume(view(2844, 1800), sameChapter: true)!;
     expect(saved.textRange!.start, 2191);
     expect(position.restore(saved), 2844);
     expect(

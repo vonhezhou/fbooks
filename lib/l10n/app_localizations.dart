@@ -4067,7 +4067,7 @@ abstract class AppLocalizations {
   /// No description provided for @epubEngine.
   ///
   /// In en, this message translates to:
-  /// **'Open EPUB with'**
+  /// **'Open EPUB / KF8 with'**
   String get epubEngine;
 
   /// No description provided for @epubFlutter.

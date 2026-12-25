@@ -537,7 +537,7 @@ void main() {
     }
   });
 
-  testWidgets('KF8 只手动预览当前章，打开失败可返回标准阅读', (tester) async {
+  testWidgets('KF8 遵循原版打开偏好，失败后可尝试下一章或返回标准阅读', (tester) async {
     const book = FlowDocument(
       publicationId: _publicationId,
       chapters: [
@@ -563,16 +563,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(EpubOriginalPage), findsNothing);
-    await _showReaderControls(tester);
-    await tapReaderAction(tester, 'Original layout');
-    await tester.pumpAndSettle();
     expect(session.requested, [0]);
-    expect(find.byIcon(Icons.skip_next), findsNothing);
+    await tester.tap(find.byIcon(Icons.skip_next));
+    await tester.pumpAndSettle();
+    expect(session.requested, [0, 1]);
     await tester.tap(find.text('Return to standard reading'));
     await tester.pumpAndSettle();
     expect(find.byType(EpubOriginalPage), findsNothing);
-    expect(find.byTooltip('Reading settings').hitTestable(), findsOneWidget);
+    expect(find.text('Alice'), findsWidgets);
   });
 
   testWidgets('原版取消时保留工具栏，接续原文时收起工具栏并可再次唤出', (tester) async {

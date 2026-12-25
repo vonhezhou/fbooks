@@ -12,7 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('iOS 的 KF8 预览等全屏转场结束后才创建 WebView', (tester) async {
+  testWidgets('iOS 的 KF8 原版等全屏转场结束后才创建 WebView', (tester) async {
     final messenger = tester.binding.defaultBinaryMessenger;
     final navigator = GlobalKey<NavigatorState>();
     final created = <AnimationStatus>[];
@@ -35,7 +35,6 @@ void main() {
       fullscreenDialog: true,
       builder: (_) => EpubOriginalPage(
         initialChapter: 0,
-        singleChapter: true,
         session: _Session(),
         open: (_, _, _) async => _Preview(),
       ),

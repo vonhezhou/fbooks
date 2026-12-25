@@ -967,7 +967,7 @@
   "epubAutoLayout": "Automatic (verified pages)",
   "epubPreferFixed": "Prefer fixed layout",
   "plainTextVertical": "Vertical text for plain chapters in TXT, MOBI and FB2",
-  "epubEngine": "Open EPUB with",
+  "epubEngine": "Open EPUB / KF8 with",
   "epubFlutter": "Standard reader",
   "epubAutoEngine": "Automatic",
   "epubOriginalResume": "Closing resumes at the verified text position.",

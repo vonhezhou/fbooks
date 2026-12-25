@@ -1,3 +1,4 @@
+import 'package:fbooks/application/reader/flow_original_offsets.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
@@ -5,7 +6,17 @@ import 'package:fbooks/domain/reading/reading_highlight.dart';
 
 /// 只接受整章规范正文一致的 DOM。重复引文按原文顺序定位，不搜索首个同名段落。
 class EpubOriginalPosition {
-  EpubOriginalPosition._(this._index, this._chapter, this._initial);
+  EpubOriginalPosition._(this._index, this._chapter, this._initial)
+    : _mapping = null;
+
+  EpubOriginalPosition.mapped(
+    this._index,
+    this._chapter,
+    this._initial,
+    FlowOriginalOffsets mapping,
+  ) : _mapping = mapping;
+
+  final FlowOriginalOffsets? _mapping;
 
   static const maxLength = 256 * 1024;
   final FlowTextIndex _index;
@@ -31,17 +42,19 @@ class EpubOriginalPosition {
     return EpubOriginalPosition._(index, chapter.index, view);
   }
 
+  bool matchesLocator(TextOffsetLocator locator) {
+    final range = locator.textRange;
+    return range != null &&
+        locator.chapterIndex == _chapter &&
+        (locator.chapterId == null || locator.chapterId == _index.chapterKey) &&
+        _index.validate(range) == TextRangeStatus.resolved &&
+        range.start < _index.end;
+  }
+
   int? restore(TextOffsetLocator? locator) {
-    final range = locator?.textRange;
-    if (range == null ||
-        locator!.chapterIndex != _chapter ||
-        (locator.chapterId != null && locator.chapterId != _index.chapterKey) ||
-        _index.validate(range) != TextRangeStatus.resolved ||
-        range.start >= _index.end) {
-      return null;
-    }
-    final offset = FlowTextIndex.paragraphOffset(_body, range.start);
-    return (_body.codeUnitAt(offset) & 0xfc00) == 0xdc00 ? null : offset;
+    if (locator == null || !matchesLocator(locator)) return null;
+    final offset = _domStart(locator.textRange!.start);
+    return offset != null && _boundary(offset) ? offset : null;
   }
 
   bool matchesBody(String body) => body == _body;
@@ -65,7 +78,12 @@ class EpubOriginalPosition {
     final from = FlowTextIndex.normalizedOffset(body, start);
     final to = FlowTextIndex.normalizedOffset(body, end);
     if (from == to) return null;
-    final range = _index.range(from, to);
+    // KF8 的首标题和自动列表标记只存在于标准正文，不能直接套用 DOM 下标。
+    final first = _mapping == null ? from : _mapping.toSource(_offsets[from]);
+    if (first == null) return null;
+    final last = first + to - from;
+    if (_mapping != null && _domEnd(last) != _offsets[to - 1] + 1) return null;
+    final range = _index.range(first, last);
     return (
       locator: TextOffsetLocator(
         chapterIndex: _chapter,
@@ -78,6 +96,18 @@ class EpubOriginalPosition {
   }
 
   late final _offsets = FlowTextIndex.paragraphOffsets(_body);
+
+  int? _domStart(int start) =>
+      _mapping == null ? _offsets[start] : _mapping.toDom(start);
+
+  // 映射表只存 Unicode 字符起点，末尾代理对须整体纳入。
+  int? _domEnd(int end) {
+    if (end <= 0 || end > _index.end) return null;
+    if (_mapping == null) return _offsets[end - 1] + 1;
+    final width = (_index.text.codeUnitAt(end - 1) & 0xfc00) == 0xdc00 ? 2 : 1;
+    final start = _mapping.toDom(end - width);
+    return start == null ? null : start + width;
+  }
 
   /// 通道只接收起止偏移和颜色编号，不发送笔记、引文或标识符。
   List<int> highlights(Iterable<ReadingHighlight> items) {
@@ -117,8 +147,9 @@ class EpubOriginalPosition {
             _index.validate(range) != TextRangeStatus.resolved) {
           continue;
         }
-        final start = _offsets[range.start];
-        final end = _offsets[range.end - 1] + 1;
+        final start = _domStart(range.start);
+        final end = _domEnd(range.end);
+        if (start == null || end == null || start >= end) continue;
         if (!_boundary(start) || !_boundary(end)) continue;
         yield (start: start, end: end, item: item);
       }
@@ -147,8 +178,12 @@ class EpubOriginalPosition {
     if (current.body != _body || offset < 0 || offset >= _body.length) {
       return null;
     }
-    final start = FlowTextIndex.normalizedOffset(_body, offset);
-    if (FlowTextIndex.paragraphOffset(_body, start) != offset ||
+    final start = _mapping == null
+        ? FlowTextIndex.normalizedOffset(_body, offset)
+        : _mapping.toSource(offset);
+    if (start == null ||
+        start >= _index.end ||
+        _domStart(start) != offset ||
         (_body.codeUnitAt(offset) & 0xfc00) == 0xdc00) {
       return null;
     }

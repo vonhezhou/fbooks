@@ -2257,7 +2257,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Vertical text for plain chapters in TXT, MOBI and FB2';
 
   @override
-  String get epubEngine => 'Open EPUB with';
+  String get epubEngine => 'Open EPUB / KF8 with';
 
   @override
   String get epubFlutter => 'Standard reader';
