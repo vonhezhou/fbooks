@@ -169,8 +169,6 @@ void handle(FlMethodChannel* channel, FlMethodCall* call, gpointer data) {
           return FALSE;
         }),
         c);
-    gtk_widget_set_halign(widget, GTK_ALIGN_START);
-    gtk_widget_set_valign(widget, GTK_ALIGN_START);
     gtk_overlay_add_overlay(c->overlay, widget);
     webkit_web_view_load_uri(c->web, c->page.c_str());
     g_autoptr(FlValue) ok = fl_value_new_bool(TRUE);
@@ -184,9 +182,11 @@ void handle(FlMethodChannel* channel, FlMethodCall* call, gpointer data) {
         return static_cast<int>(
             fl_value_get_int(fl_value_get_list_value(args, index)));
       };
-      gtk_widget_set_margin_start(w, get(0));
-      gtk_widget_set_margin_top(w, get(1));
-      gtk_widget_set_size_request(w, get(2), get(3));
+      auto* bounds = new GtkAllocation{get(0), get(1), get(2), get(3)};
+      g_object_set_data_full(G_OBJECT(w), "epub-bounds", bounds, [](gpointer p) {
+        delete static_cast<GtkAllocation*>(p);
+      });
+      gtk_widget_queue_resize(w);
       gtk_widget_show(w);
     } else
       gtk_widget_hide(w);
@@ -212,6 +212,18 @@ void handle(FlMethodChannel* channel, FlMethodCall* call, gpointer data) {
 }  // namespace
 
 void register_epub_view(FlView* view, GtkOverlay* overlay) {
+  // size_request 只提供最小尺寸。重排后的网页可能要求更高的窗口，盖住底栏。
+  g_signal_connect(
+      overlay, "get-child-position",
+      G_CALLBACK(+[](GtkOverlay*, GtkWidget* child, GtkAllocation* allocation,
+                     gpointer) -> gboolean {
+        auto* bounds = static_cast<GtkAllocation*>(
+            g_object_get_data(G_OBJECT(child), "epub-bounds"));
+        if (!bounds) return FALSE;
+        *allocation = *bounds;
+        return TRUE;
+      }),
+      nullptr);
   auto* messenger = fl_engine_get_binary_messenger(fl_view_get_engine(view));
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   g_autoptr(FlMethodChannel) factory = fl_method_channel_new(
