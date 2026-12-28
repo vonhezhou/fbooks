@@ -42,6 +42,15 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
   private let channel: FlutterMethodChannel
   private weak var view: WKWebView?
   private var page: URL?
+  #if os(iOS)
+    // 部署目标包含 iOS 17 之前的系统，闭包仅在系统提供文本放大镜时持有会话。
+    private var editMenu: ((CGPoint?, Bool) -> Void)?
+    private var updateLoupe: ((CGPoint?) -> Void)?
+    private func hideLoupe() {
+      updateLoupe?(nil)
+      updateLoupe = nil
+    }
+  #endif
   private var fixed = false
   private var canMeasure = false
   private var pending = Set<ObjectIdentifier>()
@@ -59,11 +68,34 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
     config.setURLSchemeHandler(self, forURLScheme: "epub-local")
     #if os(macOS)
       config.userContentController.add(self, contentWorld: .defaultClient, name: "originalTap")
+    #else
+      config.userContentController.add(self, contentWorld: .defaultClient, name: "fixedLoupe")
     #endif
     let web = WKWebView(frame: frame, configuration: config)
     web.navigationDelegate = self
     #if os(iOS)
       web.allowsLinkPreview = false
+      config.userContentController.add(self, contentWorld: .defaultClient, name: "fixedMenu")
+      if #available(iOS 16.0, *) {
+        let menu = UIEditMenuInteraction(delegate: nil)
+        editMenu = { [weak web] point, below in
+          guard let web else { return }
+          if point != nil && menu.view == nil { web.addInteraction(menu) }
+          guard let point else { menu.dismissMenu(); return }
+          let configuration = UIEditMenuConfiguration(identifier: nil, sourcePoint: point)
+          configuration.preferredArrowDirection = below ? .up : .down
+          menu.presentEditMenu(with: configuration)
+        }
+      } else {
+        editMenu = { [weak web] point, _ in
+          guard let web else { return }
+          if let point {
+            UIMenuController.shared.showMenu(from: web, rect: CGRect(origin: point, size: .zero))
+          } else {
+            UIMenuController.shared.hideMenu(from: web)
+          }
+        }
+      }
     #endif
     view = web
     channel.setMethodCallHandler { [weak self] call, reply in
@@ -71,6 +103,31 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         reply(false)
         return
       }
+      #if os(iOS)
+        if call.method == "fixedGrip" {
+          guard self.page != nil, self.fixed, let web = self.view,
+            let args = call.arguments as? [Any], args.count == 3,
+            let phase = args[0] as? String, ["start", "move", "end", "cancel"].contains(phase),
+            let x = args[1] as? Double, let y = args[2] as? Double, x.isFinite, y.isFinite
+          else { reply(false); return }
+          web.callAsyncJavaScript(
+            "return window[Symbol.for('fbooks.fixedGrip')]?.(phase, x, y) ?? false",
+            arguments: ["phase": phase, "x": x, "y": y], in: nil, in: .defaultClient
+          ) { result in reply((try? result.get() as? Bool) ?? false) }
+          return
+        }
+        if call.method == "fixedDoubleTap" {
+          guard self.page != nil, self.fixed, let web = self.view,
+            let point = call.arguments as? [Double], point.count == 2,
+            point.allSatisfy({ $0.isFinite && $0 >= 0 })
+          else { reply(false); return }
+          web.callAsyncJavaScript(
+            "window[Symbol.for('fbooks.fixedDoubleTap')]?.(x, y)",
+            arguments: ["x": point[0], "y": point[1]], in: nil, in: .defaultClient
+          ) { _ in reply(true) }
+          return
+        }
+      #endif
       if call.method == "fixedZoom" {
         guard self.page != nil, self.fixed, let web = self.view, let script = Self.fixedZoom,
           let values = call.arguments as? [Int],
@@ -183,6 +240,10 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         return
       }
       if call.method == "close" {
+        #if os(iOS)
+          self.editMenu?(nil, false)
+          self.hideLoupe()
+        #endif
         self.page = nil
         self.pending.removeAll()
         self.view?.stopLoading()
@@ -321,6 +382,9 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
   }
 
   private func fail() {
+    #if os(iOS)
+      hideLoupe()
+    #endif
     if page != nil { channel.invokeMethod("failed", arguments: nil) }
   }
   func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
@@ -341,6 +405,39 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         point.allSatisfy({ (0...1).contains($0) })
       else { return }
       channel.invokeMethod("tap", arguments: point)
+    }
+  }
+#else
+  extension OriginalBridge: WKScriptMessageHandler {
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+      guard fixed, page != nil, message.webView === view,
+        message.frameInfo.isMainFrame, let web = view, let values = message.body as? [Double]
+      else { return }
+      if message.name == "fixedMenu" {
+        guard values.count == 3, values.allSatisfy({ $0.isFinite }) else {
+          editMenu?(nil, false)
+          return
+        }
+        editMenu?(CGPoint(x: values[0], y: values[1]), values[2] == 1)
+        return
+      }
+      guard (2...3).contains(values.count), values.allSatisfy({ $0.isFinite }) else {
+        hideLoupe()
+        return
+      }
+      if values.count == 3 { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+      guard #available(iOS 17.0, *) else { return }
+      let point = CGPoint(x: values[0], y: values[1])
+      if let updateLoupe {
+        updateLoupe(point)
+        return
+      }
+      if let session = UITextLoupeSession.begin(at: point, fromSelectionWidgetView: nil, in: web) {
+        updateLoupe = { point in
+          guard let point else { session.invalidate(); return }
+          session.move(to: point, withCaretRect: .null, trackingCaret: false)
+        }
+      }
     }
   }
 #endif

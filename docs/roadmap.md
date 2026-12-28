@@ -1,12 +1,12 @@
 # Fbooks roadmap
 
-更新于 2026-12-25。具体验收步骤和环境要求见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
+更新于 2026-12-28。具体验收步骤和环境要求见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
 
-| 优先级 | 方向 | 剩余交付条件 |
+| 优先级 | 方向 | 交付状态与剩余条件 |
 | --- | --- | --- |
-| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | 复验 iPhone 固定页单字拖选和原版选区调整，并在双端确认取消选区后能平移、复位和翻页 |
+| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | [移动端固定页选词与平移](validation/epub-fixed-word-selection-20261220.md#双引擎选词与平移真机补验)已通过双端复验，桌面硬件补验见下文 |
 | P2 | [线上朗读](../tasks/reader-feature-backlog.md#p2-线上朗读) | 验证真机网络切换、音频中断和后台续播，分发前核实许可 |
 | P3 | [当前书籍问答](../tasks/reader-feature-backlog.md#p3-当前书籍问答) | 实现当前书籍内的检索、回答与引用跳转，验证切书隔离及端侧模型不可用时的处理 |
 

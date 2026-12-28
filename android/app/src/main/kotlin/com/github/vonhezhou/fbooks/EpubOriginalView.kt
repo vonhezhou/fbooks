@@ -1,10 +1,16 @@
 package com.github.vonhezhou.fbooks
 
 import android.content.Context
+import android.graphics.PointF
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.view.ActionMode
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -12,6 +18,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.Magnifier
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.StandardMessageCodec
@@ -118,11 +125,87 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
         null
     }
 
+    private inner class FixedWebView(context: Context) : WebView(context) {
+        private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+        private var finger: PointF? = null
+        private var selecting: ActionMode? = null
+        private var lens: Magnifier? = null
+
+        // 系统会限制每次隐藏的时长，持续按住时续期。抬手后仍由系统提供菜单。
+        private val deferMenu = object : Runnable {
+            override fun run() {
+                val mode = selecting ?: return
+                mode.hide(2000)
+                postDelayed(this, 1500)
+            }
+        }
+
+        private fun dismissPressLens() {
+            finger = null
+            if (Build.VERSION.SDK_INT >= 28) {
+                lens?.dismiss()
+                lens = null
+            }
+        }
+
+        private fun finishPress() {
+            dismissPressLens()
+            removeCallbacks(deferMenu)
+            selecting?.hide(0)
+            selecting = null
+        }
+
+        override fun onTouchEvent(event: MotionEvent): Boolean {
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    finishPress()
+                    finger = PointF(event.x, event.y)
+                }
+                MotionEvent.ACTION_MOVE -> finger?.let { start ->
+                    // WebView 拖选时自带放大镜。交接后仍等松手再显示菜单。
+                    if (PointF.length(event.x - start.x, event.y - start.y) > touchSlop) {
+                        dismissPressLens()
+                    }
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL,
+                MotionEvent.ACTION_POINTER_DOWN -> finishPress()
+            }
+            return super.onTouchEvent(event)
+        }
+
+        override fun onDetachedFromWindow() {
+            finishPress()
+            super.onDetachedFromWindow()
+        }
+
+        // WebView 在长按识别时会先震动一次。改为系统选区操作建立后再确认，避免双响。
+        override fun performHapticFeedback(feedbackConstant: Int): Boolean =
+            feedbackConstant != HapticFeedbackConstants.LONG_PRESS &&
+                super.performHapticFeedback(feedbackConstant)
+
+        override fun startActionMode(callback: ActionMode.Callback, type: Int): ActionMode? {
+            val mode = super.startActionMode(callback, type)
+            if (mode != null && type == ActionMode.TYPE_FLOATING) {
+                finger?.let { point ->
+                    if (selecting == null) root.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                    removeCallbacks(deferMenu)
+                    selecting = mode
+                    deferMenu.run()
+                    if (Build.VERSION.SDK_INT >= 28 && lens == null) {
+                        @Suppress("DEPRECATION")
+                        lens = Magnifier(this).also { it.show(point.x, point.y) }
+                    }
+                }
+            }
+            return mode
+        }
+    }
+
     private fun open(context: Context, uri: Uri, fixed: Boolean) {
         val host = "${uri.host}.invalid"
         val url = "https://$host${uri.encodedPath}"
         origin = host
-        val content = WebView(context)
+        val content = if (fixed) FixedWebView(context) else WebView(context)
         web = content
         content.settings.apply {
             // Android 的宿主求值也依赖此开关。所有书籍响应统一禁止页面脚本。

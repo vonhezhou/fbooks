@@ -457,6 +457,9 @@ class _FixedCanvasState extends State<_FixedCanvas> {
         ? transformed
         : _FixedSelectionArea(
             start: start,
+            onPan: scale > 1 || overflowY > 0
+                ? (delta) => _transform(scale, shift + delta)
+                : null,
             onDismiss: () => setState(() => press = null),
             child: transformed,
           );
@@ -472,6 +475,9 @@ class _FixedCanvasState extends State<_FixedCanvas> {
       },
       onLongPressMoveUpdate: (details) => press?.move(details.globalPosition),
       onLongPressEnd: (_) => press?.release(),
+      onLongPressCancel: () {
+        if (press?.released == false) setState(() => press = null);
+      },
       onDoubleTapDown: start != null
           ? null
           : (event) => tap = event.localPosition,
@@ -542,10 +548,12 @@ class _FixedPress {
 class _FixedSelectionArea extends StatefulWidget {
   const _FixedSelectionArea({
     required this.start,
+    required this.onPan,
     required this.onDismiss,
     required this.child,
   });
   final _FixedPress start;
+  final ValueChanged<Offset>? onPan;
   final VoidCallback onDismiss;
   final Widget child;
 
@@ -555,6 +563,8 @@ class _FixedSelectionArea extends StatefulWidget {
 
 class _FixedSelectionAreaState extends State<_FixedSelectionArea> {
   final _area = GlobalKey<SelectionAreaState>();
+  final _lens = MagnifierController();
+  final _lensInfo = ValueNotifier(MagnifierInfo.empty);
   late final _selection = _FixedSelectionDelegate(widget.start);
   late final _controls = flowSelectionHandleControls(
     context,
@@ -576,13 +586,49 @@ class _FixedSelectionAreaState extends State<_FixedSelectionArea> {
     if (!mounted) return;
     widget.start.onChange = _update;
     _update();
+    if (mounted && _selection.value.status == SelectionStatus.uncollapsed) {
+      if (Theme.of(context).platform == TargetPlatform.android) {
+        unawaited(HapticFeedback.vibrate());
+      } else if (Theme.of(context).platform == TargetPlatform.iOS) {
+        unawaited(HapticFeedback.mediumImpact());
+      }
+    }
   }
 
   void _update() {
     if (!widget.start.released) {
       _selection.updatePress();
+      final platform = Theme.of(context).platform;
+      if ((platform == TargetPlatform.android ||
+              platform == TargetPlatform.iOS) &&
+          _selection.value.status == SelectionStatus.uncollapsed) {
+        // 首次长按由画布识别，松手后才交给 SelectionArea 管理手柄和菜单。
+        final finger = widget.start.focus ?? widget.start.origin;
+        final point = _selection._snapToLine(finger);
+        final box = context.findRenderObject()! as RenderBox;
+        final bounds = box.localToGlobal(Offset.zero) & box.size;
+        _lensInfo.value = MagnifierInfo(
+          globalGesturePosition: finger,
+          caretRect: point & Size.zero,
+          fieldBounds: bounds,
+          currentLineBoundaries: bounds,
+        );
+        if (_lens.overlayEntry == null) {
+          _lens.show(
+            context: context,
+            builder: (context) =>
+                TextMagnifier.adaptiveMagnifierConfiguration.magnifierBuilder(
+                  context,
+                  _lens,
+                  _lensInfo,
+                ) ??
+                const SizedBox.shrink(),
+          );
+        }
+      }
       return;
     }
+    _lens.hide();
     _area.currentState!.selectableRegion.selectAll(
       SelectionChangedCause.toolbar,
     );
@@ -592,6 +638,8 @@ class _FixedSelectionAreaState extends State<_FixedSelectionArea> {
   @override
   void dispose() {
     widget.start.onChange = null;
+    _lens.hide();
+    _lensInfo.dispose();
     _selection.dispose();
     super.dispose();
   }
@@ -625,10 +673,30 @@ class _FixedSelectionAreaState extends State<_FixedSelectionArea> {
         onPointerDown: (_) => ReaderTapRegion.consumePointerDown(context),
         child: ListenableBuilder(
           listenable: _selection,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onDismiss,
-            child: IgnorePointer(child: widget.child),
+          child: MediaQuery(
+            // Pan 默认阈值是横拖的两倍。让正文平移与 SelectionArea 横拖同一时刻竞争。
+            data: MediaQuery.of(context).copyWith(
+              gestureSettings: DeviceGestureSettings(
+                touchSlop:
+                    (MediaQuery.gestureSettingsOf(context).touchSlop ??
+                        kTouchSlop) /
+                    2,
+              ),
+            ),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onDismiss,
+              dragStartBehavior: DragStartBehavior.down,
+              onPanUpdate: widget.onPan == null
+                  ? null
+                  : (details) {
+                      widget.onPan!(details.delta);
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted) _selection.layoutDidChange();
+                      });
+                    },
+              child: IgnorePointer(child: widget.child),
+            ),
           ),
           builder: (context, child) => Stack(
             fit: StackFit.expand,

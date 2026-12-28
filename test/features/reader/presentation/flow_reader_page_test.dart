@@ -1435,9 +1435,11 @@ void main() {
     'fixed reader extends a selection after zoom and copies the range',
     (tester) async {
       final writes = <Object?>[];
+      var feedback = 0;
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
         (call) async {
+          if (call.method == 'HapticFeedback.vibrate') feedback++;
           if (call.method == 'Clipboard.setData') writes.add(call.arguments);
           return null;
         },
@@ -1511,6 +1513,17 @@ void main() {
                   .firstWhere((view) => view.child is Listener)
                   .delegate!
               as StaticSelectionContainerDelegate;
+      final beforePan = delegate.value.endSelectionPoint!.localPosition;
+      final blank = tester.getRect(fixedReader).bottomCenter - const Offset(0, 80);
+      await tester.dragFrom(blank, const Offset(-65, -45));
+      await tester.pumpAndSettle();
+      final delta = tester.getRect(word).center - bounds.center;
+      expect(delta.dx, lessThan(0));
+      expect(delta.dy, lessThan(0));
+      expect(delegate.getSelectedContent()?.plainText, 'river');
+      expect(delegate.value.endSelectionPoint!.localPosition, beforePan + delta);
+      await tester.dragFrom(blank, const Offset(65, 45));
+      await tester.pumpAndSettle();
       final controls =
           Theme.of(tester.element(word)).platform == TargetPlatform.iOS
           ? cupertinoTextSelectionHandleControls
@@ -1554,11 +1567,15 @@ void main() {
         await tester.tapAt(tester.getCenter(fixedReader));
         await tester.pumpAndSettle();
       }
+      feedback = 0;
       final finger = await tester.startGesture(
         paragraph.localToGlobal(last.center),
       );
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 20));
       await tester.pumpAndSettle();
+      expect(feedback, 1);
+      expect(find.byType(RawMagnifier), findsOneWidget);
+      expect(find.text('Copy'), findsNothing);
       await finger.moveTo(bounds.centerRight - const Offset(8, 0));
       await tester.pumpAndSettle();
       final live =
@@ -1570,6 +1587,9 @@ void main() {
                   .delegate!
               as StaticSelectionContainerDelegate;
       expect(live.getSelectedContent()?.plainText, 'river flows');
+      expect(feedback, 1);
+      expect(find.byType(RawMagnifier), findsOneWidget);
+      expect(find.text('Copy'), findsNothing);
       await finger.up();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 80));
@@ -1588,6 +1608,7 @@ void main() {
       await immediate.moveBy(const Offset(-36, -4));
       await immediate.up();
       await tester.pumpAndSettle();
+      expect(find.byType(RawMagnifier), findsNothing);
       expect(live.getSelectedContent()?.plainText, 'A river flows');
       expect(find.text('Copy'), findsOneWidget);
       await tester.tapAt(tester.getCenter(fixedReader));
@@ -1601,6 +1622,16 @@ void main() {
         find.descendant(of: fixedReader, matching: find.byType(SelectionArea)),
         findsNothing,
       );
+      final cancelled = await tester.startGesture(
+        paragraph.localToGlobal(last.center),
+      );
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 20));
+      await tester.pumpAndSettle();
+      expect(find.byType(RawMagnifier), findsOneWidget);
+      await cancelled.cancel();
+      await tester.pumpAndSettle();
+      expect(find.byType(RawMagnifier), findsNothing);
+      expect(find.text('Copy'), findsNothing);
       await tester.drag(fixedReader, const Offset(-100, 0));
       await tester.pumpAndSettle();
       expect(tester.getCenter(word).dx, lessThan(bounds.center.dx));

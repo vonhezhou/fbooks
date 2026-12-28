@@ -23,7 +23,9 @@ import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/epub_fixed_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show PlatformViewHitTestBehavior;
 import 'package:flutter/services.dart';
 
 const _viewType = 'fbooks/epub-original';
@@ -1081,7 +1083,47 @@ class _OriginalChapterState extends State<_OriginalChapter> {
 
   PointerDownEvent? _down;
   PointerDownEvent? _swipe;
+  PointerUpEvent? _firstTap;
+  int? _gripPointer;
+  PointerMoveEvent? _pendingMove;
+  bool _sendingGrip = false;
+
+  // 网页可能收不到系统选区手柄的移动。仅命中端点后才转发位移，
+  // 等待 WebKit 回应期间只留最新位置，抬手和取消则始终按顺序送达。
+  Future<void> _sendGrip(String phase, PointerEvent event) async {
+    final pointer = event.pointer;
+    final position = event.localPosition;
+    if (phase == 'start' || phase == 'move') {
+      _sendingGrip = true;
+    } else {
+      _gripPointer = null;
+      _pendingMove = null;
+    }
+    var active = false;
+    try {
+      active =
+          await _channel?.invokeMethod<bool>('fixedGrip', [
+            phase,
+            position.dx,
+            position.dy,
+          ]) ??
+          false;
+    } on PlatformException {
+      // 转屏或退出时宿主可能已经销毁。
+    }
+    if (!mounted || _gripPointer != pointer) return;
+    _sendingGrip = false;
+    final pending = _pendingMove;
+    _pendingMove = null;
+    if (!active) {
+      _gripPointer = null;
+    } else if (pending != null) {
+      unawaited(_sendGrip('move', pending));
+    }
+  }
+
   void _finishPointer(PointerUpEvent event) {
+    if (_gripPointer == event.pointer) unawaited(_sendGrip('end', event));
     final start = _swipe;
     _swipe = null;
     if (start != null &&
@@ -1102,6 +1144,8 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   void _up(PointerUpEvent event) {
     final down = _down;
     _down = null;
+    final previous = _firstTap;
+    _firstTap = null;
     if (down == null ||
         event.pointer != down.pointer ||
         event.timeStamp - down.timeStamp > const Duration(milliseconds: 350) ||
@@ -1110,12 +1154,35 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     }
     final size = context.size;
     if (size == null || size.isEmpty) return;
+    // 放大后的 WKWebView 可能只上报一次网页触摸。使用外层完整的触点序列，
+    // 不参加手势竞争，让链接和选区菜单仍由原版页响应。
+    if (canZoom && defaultTargetPlatform == TargetPlatform.iOS) {
+      if (previous != null &&
+          event.timeStamp - previous.timeStamp < kDoubleTapTimeout &&
+          (event.localPosition - previous.localPosition).distance < 40) {
+        unawaited(_fixedDoubleTap(event.localPosition));
+      } else {
+        _firstTap = event;
+      }
+      return;
+    }
     unawaited(
       _hit(
         event.localPosition.dx / size.width,
         event.localPosition.dy / size.height,
       ),
     );
+  }
+
+  Future<void> _fixedDoubleTap(Offset position) async {
+    try {
+      await _channel?.invokeMethod<bool>('fixedDoubleTap', [
+        position.dx,
+        position.dy,
+      ]);
+    } on PlatformException {
+      // 转屏或退出后宿主可能已经销毁。
+    }
   }
 
   Future<void> _hit(double x, double y) async {
@@ -1312,6 +1379,14 @@ class _OriginalChapterState extends State<_OriginalChapter> {
 
   Widget _viewport() => Listener(
     onPointerDown: (event) {
+      if (canZoom && defaultTargetPlatform == TargetPlatform.iOS) {
+        if (_gripPointer != null) {
+          unawaited(_sendGrip('cancel', event));
+        } else if (_down == null && event.buttons == 1) {
+          _gripPointer = event.pointer;
+          unawaited(_sendGrip('start', event));
+        }
+      }
       if (widget.onTurn != null) {
         _swipe = _swipe == null && event.buttons == 1 ? event : null;
       }
@@ -1320,12 +1395,23 @@ class _OriginalChapterState extends State<_OriginalChapter> {
       }
     },
     onPointerMove: (event) {
+      if (_gripPointer == event.pointer) {
+        if (_sendingGrip) {
+          _pendingMove = event;
+        } else {
+          unawaited(_sendGrip('move', event));
+        }
+      }
       if (_down case final down?
           when (event.position - down.position).distance > 8) {
         _down = null;
       }
     },
-    onPointerCancel: (_) => _down = _swipe = null,
+    onPointerCancel: (event) {
+      if (_gripPointer == event.pointer) unawaited(_sendGrip('cancel', event));
+      _down = _swipe = null;
+      _firstTap = null;
+    },
     onPointerUp: _finishPointer,
     child: Stack(
       fit: StackFit.expand,
@@ -1343,6 +1429,25 @@ class _OriginalChapterState extends State<_OriginalChapter> {
             TargetPlatform.macOS => AppKitView(
               viewType: _viewType,
               onPlatformViewCreated: _created,
+            ),
+            // 系统选词放大镜从原生窗口采样，纹理合成的 WebView 在部分手机上只显示灰块。
+            TargetPlatform.android when _source!.fixed => PlatformViewLink(
+              viewType: _viewType,
+              surfaceFactory: (context, controller) => AndroidViewSurface(
+                controller: controller as AndroidViewController,
+                hitTestBehavior: PlatformViewHitTestBehavior.opaque,
+                gestureRecognizers: const {},
+              ),
+              onCreatePlatformView: (params) =>
+                  PlatformViewsService.initExpensiveAndroidView(
+                      id: params.id,
+                      viewType: params.viewType,
+                      layoutDirection: Directionality.of(context),
+                      onFocus: () => params.onFocusChanged(true),
+                    )
+                    ..addOnPlatformViewCreatedListener(params.onPlatformViewCreated)
+                    ..addOnPlatformViewCreatedListener(_created)
+                    ..create(),
             ),
             TargetPlatform.android => AndroidView(
               viewType: _viewType,

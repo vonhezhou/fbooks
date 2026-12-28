@@ -36,7 +36,7 @@ import 'package:fbooks/features/reader/presentation/reader_progress_gate.dart';
 
 import 'dart:async';
 
-import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:flutter/services.dart' show Clipboard, ClipboardData, HapticFeedback;
 import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
 import 'package:fbooks/features/reader/presentation/annotation_colors.dart';
 
