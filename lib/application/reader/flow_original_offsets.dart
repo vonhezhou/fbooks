@@ -3,6 +3,8 @@ import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:html/dom.dart' as dom;
 
+enum _TextRole { body, heading, ignored }
+
 /// 仅转换已核对的整章文字坐标，不授予原件读取权限。
 class FlowOriginalOffsets {
   FlowOriginalOffsets._(this._dom, this._source, this._measured);
@@ -55,23 +57,44 @@ class FlowOriginalOffsets {
     FlowChapter chapter,
     dom.Element body,
   ) {
-    final text = body.text;
-    if (text.length > EpubOriginalPosition.maxLength) return null;
-    final title = body.querySelector('h1,h2,h3');
-    if (title == null || title.querySelector('math') != null) {
-      return match(chapter, text);
-    }
+    final heading = body.querySelector('h1,h2,h3');
+    final title = heading?.querySelector('math') == null ? heading : null;
+    // 与定位脚本使用同一文本节点顺序，排除样式和插图内部文字，不改变原始 DOM。
+    final buffer = StringBuffer();
     var start = 0;
-    final pending = <dom.Node>[body];
+    var end = 0;
+    var count = 0;
+    var length = 0;
+    const ignored = {'style', 'script', 'template', 'svg', 'title'};
+    final pending = <(dom.Node, _TextRole)>[(body, _TextRole.body)];
     while (pending.isNotEmpty) {
-      final node = pending.removeLast();
-      if (node == title) break;
-      if (node is dom.Text) start += node.data.length;
-      pending.addAll(node.nodes.reversed);
+      final (node, role) = pending.removeLast();
+      if (node is dom.Text) {
+        // 宿主先检查整棵树的预算，再跳过不参与定位的文字。
+        length += node.data.length;
+        if (++count > 4096 || length > EpubOriginalPosition.maxLength) {
+          return null;
+        }
+        if (role == _TextRole.ignored) continue;
+        buffer.write(node.data);
+        if (role == _TextRole.heading) end = buffer.length;
+        continue;
+      }
+      if (node is! dom.Element) continue;
+      var childRole = role;
+      if (ignored.contains(node.localName)) {
+        childRole = _TextRole.ignored;
+      } else if (node == title && role == _TextRole.body) {
+        childRole = _TextRole.heading;
+        start = end = buffer.length;
+      }
+      for (final child in node.nodes.reversed) {
+        pending.add((child, childRole));
+      }
     }
-    final end = start + title.text.length;
-    final measured = text.replaceRange(start, end, '');
-    return _match(chapter, text, measured, start, end);
+    final text = buffer.toString();
+    if (start == end) return match(chapter, text);
+    return _match(chapter, text, text.replaceRange(start, end, ''), start, end);
   }
 
   /// body 按 DOM 顺序包含首标题，不包含浏览器绘制的列表编号。

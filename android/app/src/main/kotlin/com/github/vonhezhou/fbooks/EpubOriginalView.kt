@@ -34,6 +34,7 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
     private val root = FrameLayout(context)
     private val main = Handler(Looper.getMainLooper())
     private var web: WebView? = null
+    private var fixedZoom: String? = null
     private var measure: String? = null
     @Volatile private var origin: String? = null
 
@@ -48,18 +49,29 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
                         // 部分设备未安装系统 WebView，保留 Flutter 原位置。
                         try {
                             val fixed = call.argument<Boolean>("fixed") == true
-                            if (!fixed && call.argument<Boolean>("measure") == true) {
-                                measure = try {
-                                    context.assets.open("flutter_assets/assets/reader/epub_position.js")
-                                        .bufferedReader().use { it.readText() }
-                                } catch (_: IOException) {
-                                    null
-                                }
+                            if (fixed) {
+                                fixedZoom = script(context, "epub_fixed_zoom")
+                            } else if (call.argument<Boolean>("measure") == true) {
+                                measure = script(context, "epub_position")
                             }
                             open(context, uri, fixed)
                             result.success(true)
                         } catch (_: RuntimeException) {
                             result.success(false)
+                        }
+                    }
+                }
+                "fixedZoom" -> {
+                    val view = web
+                    val script = fixedZoom
+                    val args = call.arguments as? List<*>
+                    if (view == null || script == null || args == null ||
+                        !(args.isEmpty() || (args.size == 6 && args.all { it is Int && it > 0 }))) {
+                        result.success(null)
+                    } else {
+                        view.evaluateJavascript("$script($args)") { value ->
+                            if (web === view && value == "[1]") view.settings.setSupportZoom(false)
+                            result.success(if (web === view) value else null)
                         }
                     }
                 }
@@ -100,6 +112,12 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
         }
     }
 
+    private fun script(context: Context, name: String): String? = try {
+        context.assets.open("flutter_assets/assets/reader/$name.js").bufferedReader().use { it.readText() }
+    } catch (_: IOException) {
+        null
+    }
+
     private fun open(context: Context, uri: Uri, fixed: Boolean) {
         val host = "${uri.host}.invalid"
         val url = "https://$host${uri.encodedPath}"
@@ -108,7 +126,7 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
         web = content
         content.settings.apply {
             // Android 的宿主求值也依赖此开关。所有书籍响应统一禁止页面脚本。
-            javaScriptEnabled = measure != null
+            javaScriptEnabled = measure != null || fixedZoom != null
             allowFileAccess = false
             allowContentAccess = false
             blockNetworkLoads = true
@@ -205,6 +223,7 @@ private class EpubOriginalView(context: Context, private val channel: MethodChan
     override fun dispose() {
         origin = null
         measure = null
+        fixedZoom = null
         channel.setMethodCallHandler(null)
         root.removeAllViews()
         web?.destroy()

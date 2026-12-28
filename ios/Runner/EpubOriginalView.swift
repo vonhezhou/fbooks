@@ -71,6 +71,24 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         reply(false)
         return
       }
+      if call.method == "fixedZoom" {
+        guard self.page != nil, self.fixed, let web = self.view, let script = Self.fixedZoom,
+          let values = call.arguments as? [Int],
+          values.isEmpty || (values.count == 6 && values.allSatisfy({ (1...2147483647).contains($0) }))
+        else {
+          reply(nil)
+          return
+        }
+        // 只有确认作者视口后才接管缩放。缺少可靠尺寸时保留原有 WebKit 适配。
+        let previous = web.pageZoom
+        if !values.isEmpty { web.pageZoom = 1 }
+        web.evaluateJavaScript("\(script)(\(values))", in: nil, in: .defaultClient) { result in
+          let response = try? result.get() as? [Any]
+          if response == nil { web.pageZoom = previous }
+          reply(response)
+        }
+        return
+      }
       if ["position", "selection", "highlights", "hit", "theme", "fontScale", "pagination"].contains(call.method) {
         guard self.page != nil, self.canMeasure, let web = self.view, let script = Self.measure else {
           reply(nil)
@@ -291,13 +309,16 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
   }
 
   // 从应用包读取，绝不从出版物或通道接收可执行文本。
-  private static let measure: String? = {
+  private static let measure = bundledScript("epub_position")
+  private static let fixedZoom = bundledScript("epub_fixed_zoom")
+
+  private static func bundledScript(_ name: String) -> String? {
     guard let path = Bundle.main.privateFrameworksURL?.appendingPathComponent("App.framework"),
       let resources = Bundle(url: path)?.resourceURL
     else { return nil }
-    let script = resources.appendingPathComponent("flutter_assets/assets/reader/epub_position.js")
+    let script = resources.appendingPathComponent("flutter_assets/assets/reader/\(name).js")
     return try? String(contentsOf: script, encoding: .utf8)
-  }()
+  }
 
   private func fail() {
     if page != nil { channel.invokeMethod("failed", arguments: nil) }

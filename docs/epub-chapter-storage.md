@@ -1,7 +1,7 @@
 # EPUB 正式分章仓储与读取
 
-2026-12-19 起，正式分章键为 `fbooks-epub-5/epub_pro-5.6.0/chapters-2/windows-3/parts-4`，
-使用[文档 v3](flow-conversion-artifacts.md)保存章级混排标志。下文旧键及测量数据对应各阶段版本。
+当前正式分章键为 `fbooks-epub-8/epub_pro-5.6.0/chapters-2/windows-3/parts-4`，
+使用[文档 v4](flow-conversion-artifacts.md)保存章级混排和空间布局标志。下文旧键及测量数据对应各阶段版本。
 
 2026-11-23：S2c 已接入正式 Provider、转换服务和阅读会话。S1 的逐章输出、S2a 的
 会话租约和 S2b 的外置资源编码组成实际磁盘路径；[增量转换总览](epub-incremental-conversion.md)

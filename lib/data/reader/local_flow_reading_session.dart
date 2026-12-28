@@ -264,6 +264,7 @@ class _LazyEpubFlowReadingSession
           layoutFeatures: chapter.layoutFeatures,
           embeddedFonts: List.unmodifiable(fonts),
           hasMixedImages: chapter.hasMixedImages,
+          requiresSpatialLayout: chapter.requiresSpatialLayout,
         );
         if (!_closed) {
           _chapterCache[index] = loaded;
@@ -916,6 +917,7 @@ Future<FlowChapter> _readEpubChapter(
     }
   }
 
+  final layout = textOnly ? null : flowHtmlLayout(document);
   return FlowChapter(
     index: index,
     sourceKey: _epubChapterKey(chapter),
@@ -925,13 +927,14 @@ Future<FlowChapter> _readEpubChapter(
     text: textOnly ? document.body?.text.trim() ?? '' : _epubBodyText(document),
     transitionalHtml: textOnly ? null : document.outerHtml,
     hasMixedImages: !textOnly && flowHasMixedImages(document),
+    requiresSpatialLayout: layout?.spatial ?? false,
     embeddedFonts: fonts,
     layoutFeatures: textOnly
         ? const {}
         : {
             if (epubUsesFixedLayout(book, sourceFileName))
               FlowLayoutFeature.fixedLayout,
-            ...flowHtmlLayoutFeatures(document),
+            ...layout!.features,
           },
   );
 }

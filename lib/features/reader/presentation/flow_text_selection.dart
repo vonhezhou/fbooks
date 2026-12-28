@@ -14,15 +14,54 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
+TextSelectionControls flowSelectionHandleControls(
+  BuildContext context,
+  StaticSelectionContainerDelegate selection, {
+  bool cupertino = false,
+}) {
+  final controls = cupertino
+      ? cupertinoTextSelectionHandleControls
+      : materialTextSelectionHandleControls;
+  Offset handleCenter(SelectionPoint point) {
+    final caret = MatrixUtils.transformPoint(
+      selection.getTransformTo(null),
+      point.localPosition,
+    );
+    return caret -
+        controls.getHandleAnchor(point.handleType, point.lineHeight) +
+        controls.getHandleSize(point.lineHeight).center(Offset.zero);
+  }
+
+  bool acceptHandleHit(Offset position, Offset center) {
+    if (!context.mounted) return false;
+    final geometry = selection.value;
+    final start = geometry.startSelectionPoint;
+    final end = geometry.endSelectionPoint;
+    if (start == null || end == null) return true;
+    final first = handleCenter(start);
+    final last = handleCenter(end);
+    // 两个 48px 扩展区重叠时，各自只接收离自身中心更近的指针。
+    // 不能让 Overlay 中后绘制的另一手柄抢走实际点击的手柄。
+    final isStart =
+        (center - first).distanceSquared < (center - last).distanceSquared;
+    final nearerStart =
+        (position - first).distanceSquared < (position - last).distanceSquared;
+    return isStart == nearerStart;
+  }
+
+  return _FlowSelectionControls(controls, acceptHandleHit);
+}
+
 // 让手柄原有的最小触摸区独占命中，避免透明扩展区同时把指针传给正文，
 // 导致滚动／翻页识别器抢走慢速拖动。扩大布局并平移锚点，图形位置保持不变。
-class _FlowMaterialSelectionControls extends MaterialTextSelectionControls
+class _FlowSelectionControls extends EmptyTextSelectionControls
     with TextSelectionHandleControls {
-  _FlowMaterialSelectionControls(this.acceptsHit);
+  _FlowSelectionControls(this.controls, this.acceptsHit);
+  final TextSelectionControls controls;
   final bool Function(Offset position, Offset center) acceptsHit;
 
   Offset _padding(double lineHeight) {
-    final size = super.getHandleSize(lineHeight);
+    final size = controls.getHandleSize(lineHeight);
     return Offset(
       (kMinInteractiveDimension - size.width).clamp(0, double.infinity) / 2,
       (kMinInteractiveDimension - size.height).clamp(0, double.infinity) / 2,
@@ -31,14 +70,14 @@ class _FlowMaterialSelectionControls extends MaterialTextSelectionControls
 
   @override
   Size getHandleSize(double textLineHeight) {
-    final size = super.getHandleSize(textLineHeight);
+    final size = controls.getHandleSize(textLineHeight);
     final padding = _padding(textLineHeight);
     return Size(size.width + padding.dx * 2, size.height + padding.dy * 2);
   }
 
   @override
   Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight) =>
-      super.getHandleAnchor(type, textLineHeight) + _padding(textLineHeight);
+      controls.getHandleAnchor(type, textLineHeight) + _padding(textLineHeight);
 
   @override
   Widget buildHandle(
@@ -57,7 +96,7 @@ class _FlowMaterialSelectionControls extends MaterialTextSelectionControls
             horizontal: padding.dx,
             vertical: padding.dy,
           ),
-          child: super.buildHandle(context, type, textHeight, onTap),
+          child: controls.buildHandle(context, type, textHeight, onTap),
         ),
       ),
     );
@@ -282,36 +321,10 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
     _adjustSelectionEdge,
     _selectionCleared,
   );
-  late final _materialControls = _FlowMaterialSelectionControls(
-    _acceptHandleHit,
+  late final _materialControls = flowSelectionHandleControls(
+    context,
+    _selection,
   );
-
-  Offset _handleCenter(SelectionPoint point, TextSelectionControls controls) {
-    final caret = MatrixUtils.transformPoint(
-      _selection.getTransformTo(null),
-      point.localPosition,
-    );
-    return caret -
-        controls.getHandleAnchor(point.handleType, point.lineHeight) +
-        controls.getHandleSize(point.lineHeight).center(Offset.zero);
-  }
-
-  bool _acceptHandleHit(Offset position, Offset center) {
-    if (!mounted) return false;
-    final geometry = _selection.value;
-    final start = geometry.startSelectionPoint;
-    final end = geometry.endSelectionPoint;
-    if (start == null || end == null) return true;
-    final first = _handleCenter(start, materialTextSelectionHandleControls);
-    final last = _handleCenter(end, materialTextSelectionHandleControls);
-    // 两个 48px 扩展区重叠时，各自只接收离自身中心更近的指针。
-    // 不能让 Overlay 中后绘制的另一手柄抢走实际点击的手柄。
-    final isStart =
-        (center - first).distanceSquared < (center - last).distanceSquared;
-    final nearerStart =
-        (position - first).distanceSquared < (position - last).distanceSquared;
-    return isStart == nearerStart;
-  }
 
   bool _updatingSourceRects = false;
   int? _modifierPointer;

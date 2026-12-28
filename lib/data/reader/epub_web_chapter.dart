@@ -189,14 +189,22 @@ extension EpubWebSource on EpubFlowConverter {
               ..attributes['content'] = 'width=device-width, initial-scale=1',
           );
         }
-        for (final node in doc.querySelectorAll('[ping]')) {
-          node.attributes.remove('ping');
+        // 分页、缩放、高亮等脚本依赖宿主标记，须在生成播放链接和图片编号前清理。
+        for (final node in doc.querySelectorAll('*')) {
+          node.attributes.removeWhere(
+            (name, _) =>
+                name == 'ping' ||
+                name.toString().toLowerCase().startsWith('data-fbooks-'),
+          );
+        }
+        final elements = doc.querySelectorAll('audio, video');
+        for (final node in elements) {
+          flattenOriginalMediaFallback(node);
         }
         links.clear();
         _prepareOriginalLinks(doc, chapterKey, chapterKeys, links);
         media.clear();
         sources.clear();
-        final elements = doc.querySelectorAll('audio, video');
         if (elements.isNotEmpty) {
           // 位置映射逐个读取正文文本节点。按钮文案用伪元素渲染，保留原有回退文字。
           doc.head?.append(
@@ -257,16 +265,7 @@ extension EpubWebSource on EpubFlowConverter {
           node.remove();
         }
         // 不给图片套链接，避免改变作者的子元素选择器、图文布局和原有链接。
-        for (final node in doc.querySelectorAll(
-          '[data-fbooks-theme], [data-fbooks-scale]',
-        )) {
-          node.attributes.remove('data-fbooks-theme');
-          node.attributes.remove('data-fbooks-scale');
-        }
         images.clear();
-        for (final node in doc.querySelectorAll('[data-fbooks-image]')) {
-          node.attributes.remove('data-fbooks-image');
-        }
         for (final node in doc.querySelectorAll('img, svg image')) {
           if (images.length >= EpubFlowConverter.maxEntries) break;
           final ref = node.localName == 'img'

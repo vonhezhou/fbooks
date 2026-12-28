@@ -122,12 +122,17 @@
   const title = heading && !heading.querySelector('math') ? heading : null;
   const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
   const nodes = [];
-  let text = '', count = 0, length = 0;
+  let text = '', count = 0, length = 0, section = 0;
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     length += n.length;
     if (++count > 4096 || length > 262144) return null;
-    if (title && title.contains(n)) continue;
-    nodes.push([n, text.length]);
+    // 样式和 SVG 插图内部文字不占标准正文的偏移，仍计入原有扫描预算。
+    if ((title && title.contains(n)) ||
+        n.parentElement?.closest('style,script,template,svg,title')) {
+      if (n.length) section++;
+      continue;
+    }
+    nodes.push([n, text.length, section]);
     text += n.data;
   }
   // 选区和高亮复用定位的文本节点表，不能改写正文或插入标记节点。
@@ -137,7 +142,7 @@
     const r = selection.getRangeAt(0);
     const a = nodes.find(([n]) => n === r.startContainer);
     const b = nodes.find(([n]) => n === r.endContainer);
-    if (!a || !b || (title && r.intersectsNode(title))) return null;
+    if (!a || !b || a[2] !== b[2] || (title && r.intersectsNode(title))) return null;
     const start = a[1] + r.startOffset, end = b[1] + r.endOffset;
     if (r.toString() !== text.slice(start, end)) return null;
     return [text, start, end];
@@ -184,7 +189,9 @@
     for (let i = 0; i < seek.length; i += 3) {
       const start = seek[i], end = seek[i+1], group = groups[seek[i+2]];
       if (!group || start >= end || end > text.length) continue;
-      const [a, x] = at(start), [b, y] = at(end - 1);
+      // 规范正文相邻的两字可能隔着整幅 SVG，不能把图内文字一起涂亮。
+      const [a, x, firstSection] = at(start), [b, y, lastSection] = at(end - 1);
+      if (firstSection !== lastSection) continue;
       const r = document.createRange();
       r.setStart(a, start - x);
       r.setEnd(b, end - y);
@@ -222,7 +229,11 @@
     const entry = nodes.find(([n, base]) => seek >= base && seek < base + n.length);
     if (!entry) return null;
     const [n, base] = entry;
-    const r = box(n, seek-base, seek-base+1);
+    const start = seek - base;
+    const code = n.data.codePointAt(start);
+    if (code >= 0xd800 && code <= 0xdfff) return null;
+    const end = start + (code > 0xffff ? 2 : 1);
+    const r = box(n, start, end);
     if (!r.width || !r.height) return null;
     if (verifyOnly) {
       if (!visible(r)) return null;
@@ -241,16 +252,19 @@
       }
       window.scrollBy({left:dx,top:dy,behavior:'instant'});
     }
-    if (!visible(box(n, seek-base, seek-base+1))) return null;
+    if (!visible(box(n, start, end))) return null;
   }
   let budget = 8192;
   function first(n, lo, hi) {
     if (--budget < 0 || lo >= hi || !visible(box(n,lo,hi))) return -1;
-    if (hi-lo === 1) {
+    // UTF-16 偏移仍按码元计数，测量和二分都保持代理对完整。
+    const width = n.data.codePointAt(lo) > 0xffff ? 2 : 1;
+    if (hi-lo === width) {
       if (/[\s\uFFFC\uDC00-\uDFFF]/.test(n.data[lo])) return -1;
       return getComputedStyle(n.parentElement).visibility === 'visible' ? lo : -1;
     }
-    const mid = (lo+hi) >> 1;
+    let mid = (lo+hi) >> 1;
+    if (n.data.codePointAt(mid - 1) > 0xffff) mid++;
     const left = first(n,lo,mid);
     return left >= 0 ? left : first(n,mid,hi);
   }

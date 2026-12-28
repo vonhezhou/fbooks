@@ -37,6 +37,25 @@ void main() {
     expect(FlowOriginalOffsets.matchViewport(chapter, changed, '春春𠮷'), isNull);
   });
 
+  test('样式和 SVG 不改变标题位置，仍计入宿主文本预算', () {
+    final chapter = chapterFor('<p>甲</p><h1>题</h1><p>𠮷</p>');
+    const markup =
+        '<style>p{color:red}</style><p>甲</p><h1>题</h1>'
+        '<svg><text>图中文字</text></svg><p>𠮷</p>';
+    final body = html.parse('<body>$markup</body>').body!;
+    final offsets = FlowOriginalOffsets.matchViewport(chapter, body, '甲𠮷')!;
+    expect(offsets.toSource(1), 2);
+    expect(offsets.toDom(2), 1);
+    expect(body.text, contains('图中文字'));
+    for (final extra in [
+      '<style>${'x' * EpubOriginalPosition.maxLength}</style>',
+      '<style>x</style>' * 4096,
+    ]) {
+      final large = html.parse('<body>$extra$markup</body>').body!;
+      expect(FlowOriginalOffsets.matchViewport(chapter, large, '甲𠮷'), isNull);
+    }
+  });
+
   test('含公式的首标题仍参与宿主定位，纯标题跳过后无可用位置', () {
     final body = html.parse('<h1><math><mi>x</mi></math></h1><p>山</p>').body!;
     final chapter = chapterFor('<p>x山</p>');

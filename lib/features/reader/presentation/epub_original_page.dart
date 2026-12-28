@@ -58,25 +58,33 @@ bool preferOriginalChapter(
     case EpubEngine.original:
       return true;
     case EpubEngine.automatic:
-      if (chapter.layoutFeatures.contains(FlowLayoutFeature.fixedLayout)) {
+      if (chapter.requiresSpatialLayout ||
+          chapter.layoutFeatures.contains(FlowLayoutFeature.fixedLayout)) {
         return true;
       }
       if (chapter.layoutFeatures.contains(FlowLayoutFeature.verticalWriting)) {
         return preferences.epubWritingMode != EpubWritingMode.horizontal &&
             VerticalTextPreview.parse(chapter) == null;
       }
-      // 只有文字与图片共用段落或背景时才依赖作者布局，独立插图仍走标准阅读。
-      if (chapter.hasMixedImages) return true;
-      bool mixed(List<FlowInline> spans) =>
-          spans.any((span) => span.isImage) &&
-          spans.any((span) => !span.isImage && span.text.trim().isNotEmpty);
+      // 旧章节可能已把同段图片拆成独立块，不能仅凭相邻文字推断原位置。
+      var hasInlineImage = false;
+      bool needsOriginal(List<FlowInline> spans) {
+        var missing = false;
+        for (final span in spans) {
+          if (!span.isImage) continue;
+          hasInlineImage = true;
+          if (span.imageBytes == null) missing = true;
+        }
+        return missing && spans.any((run) => run.plainText.trim().isNotEmpty);
+      }
+
       bool requiresLayout(FlowBlock block) =>
-          (block.background != null && block.text.trim().isNotEmpty) ||
-          mixed(block.inlines) ||
+          needsOriginal(block.inlines) ||
           block.children.any(requiresLayout);
-      return chapter.blocks.isEmpty
-          ? mixed(chapter.inlines)
+      final unsupported = chapter.blocks.isEmpty
+          ? needsOriginal(chapter.inlines)
           : chapter.blocks.any(requiresLayout);
+      return unsupported || (chapter.hasMixedImages && !hasInlineImage);
   }
 }
 
@@ -169,7 +177,10 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
     final attempt = _attempt;
     final result = _failed
         ? null
-        : await _key.currentState?.position(jumped: _jump != null);
+        : await _key.currentState?.position(
+            // 目录、无锚点链接或跨章翻页也能重新进入入口章。
+            jumped: _jump != null || _fromContents,
+          );
     if (!mounted) return;
     _closing = false;
     if (attempt == _attempt && ModalRoute.of(context)?.isCurrent == true) {
@@ -248,6 +259,17 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
 
   OriginalTheme _theme = OriginalTheme.book;
   int _fontScale = 100;
+  bool _fitWidth = false;
+
+  Future<void> _fitFixed(bool width) async {
+    final current = _key.currentState;
+    if (current == null || !current.canZoom) return;
+    if (await current.fitFixed(width) &&
+        mounted &&
+        current == _key.currentState) {
+      setState(() => _fitWidth = width);
+    }
+  }
 
   Future<void> _chooseStyle<T extends Object>(
     String title,
@@ -487,6 +509,7 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
     final chapter = _chapter;
     final current = _failed ? null : _key.currentState;
     final canStyle = current?.canStyle == true;
+    final canZoom = current?.canZoom == true;
     final hasImages = current?.images != null;
     return PopScope<TextOffsetLocator>(
       canPop: false,
@@ -503,12 +526,24 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                 onPressed: () => widget.onAnnotations!(_select),
                 icon: const Icon(Icons.edit_note),
               ),
-            if (widget.onContents != null || canStyle || hasImages)
+            if (widget.onContents != null || canStyle || canZoom || hasImages)
               PopupMenuButton<VoidCallback>(
                 key: const Key('epub-original-tools'),
                 tooltip: strings.readingActions,
                 onSelected: (action) => action(),
                 itemBuilder: (_) => [
+                  if (canZoom) ...[
+                    PopupMenuItem(
+                      value: () => _fitFixed(!_fitWidth),
+                      child: Text(
+                        _fitWidth ? strings.pdfFitPage : strings.pdfFitWidth,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: () => _fitFixed(_fitWidth),
+                      child: Text(strings.resetZoom),
+                    ),
+                  ],
                   if (hasImages)
                     PopupMenuItem(
                       value: () => current?.showImage(0),
@@ -599,7 +634,12 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                       children: [
                         Text(strings.epubOriginalFailed),
                         TextButton(
-                          onPressed: () => _show(chapter),
+                          onPressed: () => _show(
+                            chapter,
+                            jump: _jump,
+                            fromContents: _fromContents,
+                            startAtEnd: _startAtEnd,
+                          ),
                           child: Text(strings.retry),
                         ),
                         FilledButton(
@@ -625,6 +665,7 @@ class EpubOriginalPageState extends State<EpubOriginalPage> {
                           : null),
                   theme: _theme,
                   fontScale: _fontScale,
+                  fitWidth: _fitWidth,
                   onTurn: _paged ? _page : null,
                   onReady: () {
                     if (!mounted || attempt != _attempt) return;
@@ -749,6 +790,7 @@ class _OriginalChapter extends StatefulWidget {
     required this.onMapped,
     required this.theme,
     required this.fontScale,
+    required this.fitWidth,
     required this.onTurn,
     required this.onReady,
     required this.onUnmapped,
@@ -765,6 +807,7 @@ class _OriginalChapter extends StatefulWidget {
   final VoidCallback onMapped;
   final OriginalTheme theme;
   final int fontScale;
+  final bool fitWidth;
   final ValueChanged<OriginalPageAction>? onTurn;
   final VoidCallback onReady;
   final VoidCallback onUnmapped;
@@ -790,6 +833,41 @@ class _OriginalChapterState extends State<_OriginalChapter> {
       changeOriginalPage(_channel!, action);
 
   bool get canStyle => _ready && _canMeasure;
+
+  Size? _fixedSize;
+  bool get canZoom => _ready && _fixedSize != null;
+
+  Future<bool> fitFixed(bool width) => _applyStyle(
+    (channel) =>
+        fitOriginalPage(channel, _fixedSize!, context.size!, fitWidth: width),
+  );
+
+  Future<void> _prepareFixed(MethodChannel channel) async {
+    try {
+      final size = await readFixedViewport(channel);
+      if (!mounted || size == null) return;
+      if (await fitOriginalPage(
+        channel,
+        size,
+        context.size!,
+        fitWidth: widget.fitWidth,
+      )) {
+        _fixedSize = size;
+      }
+    } on Exception {
+      // 旧宿主或无效视口仍可使用原生缩放。
+    }
+  }
+
+  bool _resizeFixed(SizeChangedLayoutNotification notification) {
+    if (canZoom) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && canZoom) unawaited(fitFixed(widget.fitWidth));
+      });
+    }
+    return false;
+  }
+
   EpubChapterImages? get images {
     final source = _source;
     if (!_ready || source is! EpubChapterImages) return null;
@@ -889,20 +967,8 @@ class _OriginalChapterState extends State<_OriginalChapter> {
         return;
       }
       if (seek != null && (seek > 0 || source is Kf8Preview)) {
-        var restored = await readOriginalViewport(channel, seek: seek);
-        if (!mounted || restored == null || restored.body != view.body) return;
-        if (source is Kf8Preview) {
-          await WidgetsBinding.instance.endOfFrame;
-          if (!mounted) return;
-          final current = await readOriginalViewport(channel);
-          if (!mounted || current == null) return;
-          source.offsets!.verifySeek(
-            target: initial!.textRange!.start,
-            moved: restored,
-            reread: current,
-          );
-          restored = current;
-        }
+        final restored = await _seekViewport(channel, match, initial!, seek);
+        if (restored == null) return;
         match = matchView(restored);
       }
       _horizontal = !content.layoutFeatures.contains(
@@ -934,13 +1000,41 @@ class _OriginalChapterState extends State<_OriginalChapter> {
     }
   }
 
-  Future<bool> seek(TextOffsetLocator target) async {
-    final offset = _position?.restore(target);
-    final channel = _channel;
-    if (!_ready || offset == null || channel == null) return false;
+  // 首次恢复、同章跳转和朗读跟随共用相同的落点校验。
+  Future<OriginalViewport?> _seekViewport(
+    MethodChannel channel,
+    EpubOriginalPosition match,
+    TextOffsetLocator target,
+    int offset,
+  ) async {
+    final source = _source;
+    final moved = await readOriginalViewport(channel, seek: offset);
+    if (!mounted || moved == null || !match.matchesBody(moved.body)) return null;
+    if (source is! Kf8Preview) return moved;
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return null;
+    final current = await readOriginalViewport(channel);
+    if (!mounted || current == null) return null;
     try {
-      final view = await readOriginalViewport(channel, seek: offset);
-      return mounted && view != null && _position!.matchesBody(view.body);
+      source.offsets!.verifySeek(
+        target: target.textRange!.start,
+        moved: moved,
+        reread: current,
+      );
+      return current;
+    } on StateError {
+      return null;
+    }
+  }
+
+  Future<bool> seek(TextOffsetLocator target) async {
+    final match = _position;
+    final channel = _channel;
+    if (!_ready || match == null || channel == null) return false;
+    final offset = match.restore(target);
+    if (offset == null) return false;
+    try {
+      return await _seekViewport(channel, match, target, offset) != null;
     } on Exception {
       return false;
     }
@@ -1141,6 +1235,10 @@ class _OriginalChapterState extends State<_OriginalChapter> {
           return {'type': result.mimeType, 'bytes': result.bytes};
         case 'ready':
           if (_ready) return null;
+          if (source.fixed) {
+            await _prepareFixed(channel);
+            if (!mounted) return null;
+          }
           if (_canMeasure && widget.theme != OriginalTheme.book) {
             await applyTheme(widget.theme);
             if (!mounted) return null;
@@ -1203,7 +1301,16 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   }
 
   @override
-  Widget build(BuildContext context) => Listener(
+  Widget build(BuildContext context) {
+    final viewport = _viewport();
+    if (_source?.fixed != true) return viewport;
+    return NotificationListener<SizeChangedLayoutNotification>(
+      onNotification: _resizeFixed,
+      child: SizeChangedLayoutNotifier(child: viewport),
+    );
+  }
+
+  Widget _viewport() => Listener(
     onPointerDown: (event) {
       if (widget.onTurn != null) {
         _swipe = _swipe == null && event.buttons == 1 ? event : null;

@@ -52,6 +52,7 @@ class FlowChapter {
     this.blocks = const [],
     this.layoutFeatures = const {},
     this.hasMixedImages = false,
+    this.requiresSpatialLayout = false,
   });
 
   final int index;
@@ -64,6 +65,9 @@ class FlowChapter {
 
   /// 原文中的图文同段关系，转换为独立图片块后无法从相邻块推断。
   final bool hasMixedImages;
+
+  /// 坐标标注或逐行对照内容依赖原版布局，按普通段落重排会丢失对应关系。
+  final bool requiresSpatialLayout;
   final List<FlowInline> inlines;
 
   /// 轻量目录索引中的字符数，估算分页时无需加载图片和样式。

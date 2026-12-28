@@ -1,10 +1,12 @@
 import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/flow_original_offsets.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/kf8_preview.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +53,171 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
-  testWidgets('原版翻页失败不跳章，分窗章退回滚动，回访普通章恢复分页', (tester) async {
+  testWidgets('KF8 同章批注跳转拒绝漂移的首字，视口稳定后可再次跳转', (tester) async {
+    const chapter = FlowChapter(
+      index: 0,
+      title: '章',
+      text: '正文',
+      sourceKey: 'mobi:a.html',
+      blocks: [FlowBlock.text([FlowInline(text: '正文')])],
+    );
+    final index = FlowTextIndex(chapter);
+    final target = TextOffsetLocator(
+      chapterIndex: 0,
+      offset: 0,
+      textRange: index.range(1, 2),
+    );
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final requests = <int>[];
+    final preview = _Preview(chapter);
+    final session = _Session(chapter);
+    var stable = false;
+    late MethodChannel channel;
+    messenger.setMockMethodCallHandler(SystemChannels.platform_views, (call) async {
+      if (call.method != 'create') return null;
+      channel = MethodChannel("fbooks/epub-original/${call.arguments['id']}");
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'open') return true;
+        if (call.method != 'position') return null;
+        requests.add(call.arguments as int);
+        final first = call.arguments == 1 || stable ? 1 : 0;
+        return ['正文', first, 0, 0, 375, 630];
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform_views, null),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: EpubOriginalPage(
+          initialChapter: 0,
+          session: session,
+          open: (_, _, _) async => preview,
+          onAnnotations: (select) async => select(target),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    await messenger.handlePlatformMessage(
+      channel.name,
+      channel.codec.encodeMethodCall(const MethodCall('ready')),
+      (_) {},
+    );
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(EpubOriginalPage));
+    final error = find.text(
+      AppLocalizations.of(context).selectionPositionUnavailable,
+    );
+    expect(requests, [-1]);
+    for (final success in [false, true]) {
+      stable = success;
+      requests.clear();
+      await tester.tap(find.byIcon(Icons.edit_note));
+      await tester.pumpAndSettle();
+      expect(requests, [1, -1], reason: 'stable=$success');
+      expect(error, success ? findsNothing : findsOneWidget);
+      ScaffoldMessenger.of(context).removeCurrentSnackBar();
+      await tester.pumpAndSettle();
+    }
+    await tester.pumpWidget(const SizedBox());
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('原版固定页按视口适配，复位和转屏沿用适宽，缺失尺寸时保留原生显示', (tester) async {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final commands = <List<int>>[];
+    final other = <String>[];
+    late MethodChannel channel;
+    var valid = true;
+    messenger.setMockMethodCallHandler(SystemChannels.platform_views, (
+      call,
+    ) async {
+      if (call.method != 'create') return null;
+      final view = channel = MethodChannel(
+        "fbooks/epub-original/${call.arguments['id']}",
+      );
+      messenger.setMockMethodCallHandler(view, (call) async {
+        if (call.method == 'open') {
+          expect(call.arguments['fixed'], isTrue);
+          expect(call.arguments['measure'], isFalse);
+          return true;
+        }
+        if (call.method == 'fixedZoom') {
+          final args = List<int>.from(call.arguments as List);
+          if (args.isEmpty) return valid ? '[800,1000]' : [800.0, 0.0];
+          commands.add(args);
+          return [1.0];
+        }
+        if (call.method != 'close') other.add(call.method);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(view, null));
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(
+        SystemChannels.platform_views,
+        null,
+      ),
+    );
+    Future<void> ready() async {
+      await tester.pump();
+      await tester.pump();
+      await messenger.handlePlatformMessage(
+        channel.name,
+        channel.codec.encodeMethodCall(const MethodCall('ready')),
+        (_) {},
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: EpubOriginalPage(
+          initialChapter: 0,
+          session: _Session(),
+          open: (_, _, _) async => _FixedOriginal(),
+        ),
+      ),
+    );
+    await ready();
+    final strings = AppLocalizations.of(
+      tester.element(find.byType(EpubOriginalPage)),
+    );
+    final menu = find.byKey(const Key('epub-original-tools'));
+    final web = find.byType(UiKitView);
+    final view = tester.getSize(web);
+    expect(commands.single.first, (view.height * 1000).round());
+    Future<void> choose(String label) async {
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.textSize), findsNothing);
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+
+    await choose(strings.pdfFitWidth);
+    expect(commands.last.first, (view.width * 1250).round());
+    await choose(strings.resetZoom);
+    expect(commands.last, commands[1]);
+    await tester.binding.setSurfaceSize(const Size(940, 540));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpAndSettle();
+    expect(commands.last.first, (tester.getSize(web).width * 1250).round());
+    expect(commands.last.last, tester.getSize(web).height.round());
+    valid = false;
+    await tester.tap(find.byTooltip(strings.nextChapter));
+    await ready();
+    expect(menu, findsNothing);
+    expect(web, findsOneWidget);
+    expect(other, isEmpty);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('原版翻页失败不跳章，分窗章退回滚动，跨章回翻重试后仍定位末页', (tester) async {
     final messenger = tester.binding.defaultBinaryMessenger;
     final commands = <int>[];
     final opened = <int>[];
@@ -69,7 +235,10 @@ void main() {
           measured.add(call.arguments['measure'] as bool);
           return true;
         }
-        if (call.method == 'position') return ['正文', 0, 0, 0, 375, 630];
+        if (call.method == 'position') {
+          final start = call.arguments == 1 ? 1 : 0;
+          return ['正文', start, 0, start * 100, 375, 630];
+        }
         if (call.method == 'pagination') {
           final code = call.arguments as int;
           commands.add(code);
@@ -99,14 +268,30 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    final navigator = GlobalKey<NavigatorState>();
     await tester.pumpWidget(
       MaterialApp(
+        navigatorKey: navigator,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: EpubOriginalPage(
+        home: const SizedBox(),
+      ),
+    );
+    final session = _Session();
+    final entry = FlowTextIndex(session.document.chapters.first);
+    final result = navigator.currentState!.push<TextOffsetLocator>(
+      MaterialPageRoute(
+        builder: (_) => EpubOriginalPage(
           initialChapter: 0,
-          session: _Session(),
+          initialPosition: TextOffsetLocator(
+            chapterIndex: 0,
+            offset: 0,
+            textRange: entry.range(1, 1),
+          ),
+          session: session,
           open: (_, index, _) async {
+            final fail = index == 0 && opened.lastOrNull == 1;
             opened.add(index);
+            if (fail) throw StateError('上一章首次重开失败');
             return _Original();
           },
         ),
@@ -151,16 +336,31 @@ void main() {
     await ready();
     expect(find.byTooltip(strings.previousPage), findsOneWidget);
     await tester.tap(find.byTooltip(strings.previousPage));
-    await ready();
+    await tester.pumpAndSettle();
     expect(opened, [0, 1, 2, 1, 0]);
+    expect(commands.last, -1);
+    await tester.tap(find.text(strings.retry));
+    await ready();
+    expect(opened, [0, 1, 2, 1, 0, 0]);
     expect(commands, [1, 2, 2, 2, 1, 2, 1, -1, 1, -2]);
     await mode(strings.textScrollMode);
     expect(commands.last, 0);
     expect(find.byTooltip(strings.nextPage), findsNothing);
+
+    // 翻回入口章时已显式换页，即使落点之后没有再滚动也应接续。
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    final resumed = await result;
+    expect(resumed?.chapterId, entry.chapterKey);
+    expect(resumed?.textRange?.start, 0);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 }
 
 class _Session implements FlowReadingSession, FlowChapterWindowReader {
+  _Session([this.firstChapter]);
+
+  final FlowChapter? firstChapter;
+
   @override
   FlowChapterWindowIndex? chapterWindows(int chapter) => chapter == 2
       ? FlowChapterWindowIndex(
@@ -176,10 +376,11 @@ class _Session implements FlowReadingSession, FlowChapterWindowReader {
       throw StateError('原版不应读取局部窗口');
 
   @override
-  final document = FlowDocument(
+  late final document = FlowDocument(
     publicationId: 'book',
     chapters: [
-      for (var i = 0; i < 3; i++)
+      ?firstChapter,
+      for (var i = firstChapter == null ? 0 : 1; i < 3; i++)
         FlowChapter(
           index: i,
           title: '章$i',
@@ -207,11 +408,23 @@ class _Original implements EpubOriginal {
   Future<OriginalResource?> read(Uri url) async => null;
 }
 
+class _FixedOriginal extends _Original {
+  @override
+  bool get fixed => true;
+}
+
 class _Preview extends _Original implements Kf8Preview {
+  _Preview([this.chapter]);
+
+  final FlowChapter? chapter;
+
   @override
   String get chapterKey => 'mobi:a.html';
   @override
-  String get revision => 'test';
+  String get revision =>
+      chapter == null ? 'test' : FlowTextIndex(chapter!).revision;
   @override
-  FlowOriginalOffsets? get offsets => null;
+  late final FlowOriginalOffsets? offsets = chapter == null
+      ? null
+      : FlowOriginalOffsets.match(chapter!, chapter!.text);
 }

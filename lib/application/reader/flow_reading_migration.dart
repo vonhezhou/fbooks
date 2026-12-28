@@ -201,6 +201,8 @@ class FlowReadingMigrationPlan {
               transitionalHtml: chapter.transitionalHtml,
               embeddedFonts: chapter.embeddedFonts,
               layoutFeatures: chapter.layoutFeatures,
+              hasMixedImages: chapter.hasMixedImages,
+              requiresSpatialLayout: chapter.requiresSpatialLayout,
               estimatedCharacterCount: chapter.estimatedCharacterCount,
             ),
         ],

@@ -88,9 +88,9 @@ Future<Uint8List> _readVerifiedResource(
   return content;
 }
 
-// 内部产物使用固定类型与字段白名单；v3 记录段内混排，整本文档仍可读取 v1/v2。
+// 内部产物使用固定类型与字段白名单；v4 记录空间布局依赖，整本文档仍可读取 v1 至 v3。
 class FlowDocumentCodec {
-  static const version = 3;
+  static const version = 4;
   static const maxFileBytes = 256 * 1024 * 1024;
   static const maxResourceBytes = 128 * 1024 * 1024;
   static const maxResources = 4096;
@@ -296,6 +296,7 @@ class FlowDocumentCodec {
       final encodedVersion = root['version'];
       if (encodedVersion != 1 &&
           encodedVersion != 2 &&
+          encodedVersion != 3 &&
           encodedVersion != version) {
         throw const FormatException('Unsupported internal document version');
       }
@@ -329,7 +330,7 @@ class FlowDocumentCodec {
         root['styles'],
         resources,
         allowStyles: encodedVersion != 1,
-        hasImageLayout: encodedVersion == version,
+        documentVersion: encodedVersion as int,
       );
     } on FormatException {
       rethrow;
@@ -347,7 +348,7 @@ class FlowDocumentCodec {
     Object? rawStyles,
     Map<String, Uint8List> resources, {
     required bool allowStyles,
-    bool hasImageLayout = true,
+    int documentVersion = version,
     Object? rawShapes,
     bool allowDerivedChapterText = false,
     bool allowShapeStyles = false,
@@ -355,7 +356,7 @@ class FlowDocumentCodec {
     final reader = _DocumentReader(
       resources,
       allowStyles: allowStyles,
-      hasImageLayout: hasImageLayout,
+      documentVersion: documentVersion,
       allowDerivedChapterText: allowDerivedChapterText,
     );
     if (rawShapes != null) {
@@ -590,6 +591,7 @@ class _DocumentWriter {
         'blocks': value.blocks,
         'layoutFeatures': value.layoutFeatures,
         'hasMixedImages': value.hasMixedImages,
+        'requiresSpatialLayout': value.requiresSpatialLayout,
         'inlines': value.inlines,
         'estimatedCharacterCount': value.estimatedCharacterCount,
       },
@@ -908,12 +910,12 @@ class _DocumentReader {
   _DocumentReader(
     this.resources, {
     required this.allowStyles,
-    required this.hasImageLayout,
+    required this.documentVersion,
     this.allowDerivedChapterText = false,
   });
   final Map<String, Uint8List> resources;
   final bool allowStyles;
-  final bool hasImageLayout;
+  final int documentVersion;
   final bool allowDerivedChapterText;
   final styles = <Object>[];
   var nodes = 0;
@@ -1155,7 +1157,8 @@ class _DocumentReader {
             'embeddedFonts',
             'blocks',
             'layoutFeatures',
-            if (hasImageLayout) 'hasMixedImages',
+            if (documentVersion >= 3) 'hasMixedImages',
+            if (documentVersion >= 4) 'requiresSpatialLayout',
             'inlines',
             'estimatedCharacterCount',
           },
@@ -1176,7 +1179,10 @@ class _DocumentReader {
             ),
           ),
           blocks: blocks,
-          hasMixedImages: hasImageLayout
+          requiresSpatialLayout: documentVersion >= 4
+              ? fields['requiresSpatialLayout'] as bool
+              : false,
+          hasMixedImages: documentVersion >= 3
               ? fields['hasMixedImages'] as bool
               : false,
           layoutFeatures: Set<FlowLayoutFeature>.unmodifiable(

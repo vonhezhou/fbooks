@@ -102,6 +102,45 @@ void main() {
     await source.writeAsBytes(epubConversionFixture());
   });
 
+  test('共享 CSS 只标记带坐标文字的底图章，分窗缓存重开保留判断', () async {
+    const head =
+        '<head><link rel="stylesheet" href="../styles/main.css"/></head>';
+    await source.writeAsBytes(
+      epubConversionFixture(
+        first:
+            '$head<body>${'<p>${'正文' * 100}</p>' * 180}'
+            '<div class="map"><span class="pin">港口</span></div></body>',
+        extraFiles: const {
+          'OPS/text/b.xhtml': '$head<body><div class="map">普通正文</div></body>',
+          'OPS/styles/main.css':
+              '.map{position:relative;background-image:url(../images/pixel.gif)}'
+              '.pin{position:absolute;right:2em;top:20%}',
+        },
+      ),
+    );
+    final service = LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    );
+    final first = await service.convertChapters(publication());
+    await first.reader.close();
+    final session = ConvertedFlowReadingSession.chapters(
+      await service.convertChapters(publication()),
+      chapterKeys: ['epub:a#', 'epub:b#'],
+    );
+    addTearDown(session.close);
+    expect(session.document.chapters.first.requiresSpatialLayout, isTrue);
+    expect(
+      (await session.loadWindow(0, 0)).content.requiresSpatialLayout,
+      isTrue,
+    );
+    final chapter = await session.loadChapter(0);
+    expect(chapter.requiresSpatialLayout, isTrue);
+    expect(chapter.text, endsWith('港口'));
+    final ordinary = await session.loadChapter(1);
+    expect(ordinary.blocks.single.background, isNotNull);
+    expect(ordinary.requiresSpatialLayout, isFalse);
+  });
+
   test('长章末尾的段内图片在窗口重组、冷重开和来源键映射后仍可识别', () async {
     await source.writeAsBytes(
       epubConversionFixture(

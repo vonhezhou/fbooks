@@ -117,7 +117,7 @@ iPhone 12 准备／预检为 13248／2300 ms（缓存中位数），Android 16 �
 20395／3676 ms，原件和精确位置恢复通过。模式／样本不同不直接比较；尚无
 发布性能上限，不将观测数据称为达标、净正文内存或稳定冷转换基准。
 
-当前[文档编码 v3](flow-conversion-artifacts.md)保留 EPUB 段内混排标志，可直接读取自包含 v1 和 v2。
+当前[文档编码 v4](flow-conversion-artifacts.md)保留段内混排与空间布局标志，可直接读取自包含 v1 至 v3。
 旧分章缓存从原件重建，用户定位记录不变。
 
 [文档编码 v2](epub-codec-v2-scale-validation.md)共享不可变样式、只省略固定默认值，
@@ -232,6 +232,14 @@ presentation -> application -> domain <- data / infrastructure
 - Database schema changes require an explicit migration before the schema
   version changes; an unimplemented migration fails loudly instead of risking
   the user's library data.
+
+## Drift 测试连接
+
+应用由 `localDatabaseProvider` 管理书库连接。Widget 测试替换所需的仓储或用例，避免意外打开应用数据库。
+迁移测试在独立目录逐次关闭、重开文件，不初始化普通仓储的内存库。
+Drift 按运行时类型检查重复实例。双端同步、备份恢复和并发读锁测试用
+[PeerDatabase](../test/support/peer_database.dart) 显式创建第二个独立执行器，主库和对端各自关闭。
+同一角色重复打开仍会警告，测试不关闭 Drift 的全局检查。
 
 ## 书库排序与书单成员事务
 
@@ -742,10 +750,10 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 生成自包含文档包，复用托管文件和备份。application 只编排资产写入与持久化，
 包内文档、CSS、字体和图片的解析归属独立适配器。格式契约见[流式核心](flow-reading-core.md)。
 
-[KF8 单章预览](validation/kf8-original-preview-20261223.md)复用标准会话固定的原件和后台 isolate。
-按解析结果开放入口，校验原件 SHA-256 和章节键。[资源会话](../lib/data/reader/local_kf8_preview.dart)只向本次预览提供清洗后的正文及获准的本地资源，关闭或取消后释放。URL 不直接映射磁盘路径。
+KF8 整书原版阅读复用标准会话固定的原件和后台 isolate，早期[单章真机记录](validation/kf8-original-preview-20261223.md)仅覆盖当时的预览入口。
+按解析结果开放入口，校验原件 SHA-256 和章节键。[资源会话](../lib/data/reader/local_kf8_preview.dart)只向当前章提供清洗后的正文及获准的本地资源，关闭或取消后释放。URL 不直接映射磁盘路径。
 [位置转换](../lib/application/reader/kf8_preview.dart)保留标准阅读的来源键和正文修订，整章比对时处理首标题、列表标记和空白。
-定位须经宿主确认和回读。仅在视口尺寸不变、滚动及首字改变、可见首字可双向映射时接续。纯图章或校验失败保留原进度。本地 HTML 仍只用标准阅读。
+定位须经宿主确认和回读，视口尺寸与首字须稳定。显式跳转或实际滚动后按可双向映射的首字接续。纯图章或校验失败保留原进度。本地 HTML 仍只用标准阅读。
 
 iOS 目录与入口使用 `fbooks/document_folder` 的原位系统选择器，保留两次选择的原始
 URL；不使用会将入口复制到临时目录的文件导入模式。原生持有 security-scoped
@@ -1887,9 +1895,18 @@ SVG 预览沿用 `ReaderImage`，不加载额外资源，图内文字不参与�
 
 ## EPUB 双引擎规划
 
-Flutter 是默认引擎。iOS、macOS、Android、Windows 和 Linux 可从工具栏打开[原版阅读](../lib/features/reader/presentation/epub_original_page.dart)。
+EPUB 与可重排 KF8 共用 Flutter 标准阅读。格式适配器解析章节和书内资源，标准阅读负责
+常用 CSS、正文分页和图文音视频混排。WebView 负责需要保留空间关系的复杂版式。
+EPUB 和未加密可重排 KF8 均支持按章自动选择以及原版跨章翻页、目录和书内链接跳转。换章时重新核对来源并授权资源。
+两种格式在标准阅读和原版中都不执行出版物 JavaScript。宿主调用的内置定位、分页和缩放脚本
+由应用提供，书籍不能提供或替换这些脚本。
+
+自动模式按[章节重排后的可读性](epub-rendering-profile.md#按章选择引擎的目标)判断。
+例如，段内图标可随文字换行时应留在标准阅读，依赖底图坐标的文字标注应优先用原版。
+
+EPUB 与可重排 KF8 默认使用 Flutter。iOS、macOS、Android、Windows 和 Linux 可从工具栏打开[原版阅读](../lib/features/reader/presentation/epub_original_page.dart)。
 全局及单书偏好分别保存引擎、排版和翻页方向。自动模式优先用 Flutter 显示普通章节，
-固定页、无法完整分列的竖排和段内图文混排可进入原版。
+固定页、无法完整分列的竖排、依赖空间关系的标注与对照栏，以及缺图或丢失段内图位的混排可进入原版。
 转换器在拆块前识别同一段内的图片和正文，独立图片与另起的图注不会合并判断。
 关闭原版后，标准阅读停留在返回的目标章，即使在原版内换过章也不会立即重开。
 原版返回有效原文位置或明确指定的章首时，标准阅读收起工具栏，避免遮住目标首行。取消或加载失败且没有返回位置时，保留原界面。
@@ -1907,7 +1924,7 @@ Linux 在 GTK 的 `get-child-position` 回调中直接分配正文矩形，避�
 定位脚本跨调用保留同一页的分页状态。验证范围见[桌面原版阅读记录](validation/desktop-original-20261224.md)。
 
 原版默认连续滚动，完成整章映射的普通从左到右横排可在当前会话切换 CSS 多栏分页。
-翻页使用当前栏宽，跨章仅接受明确的边界回执。旋转和缩放按原文偏移重新定位，栏号不写入进度。
+翻页使用当前栏宽，跨章仅接受明确的边界回执。加载失败后重试保留跳转目标，回翻时恢复上一章末页。旋转和缩放按原文偏移重新定位，栏号不写入进度。
 固定页、竖排和无法核对的章节保留原显示方式。见[横排分页真机验收](validation/epub-original-pagination-20261222.md)。
 
 [原版会话](../lib/data/reader/local_epub_original.dart)核对原件摘要，用章节来源键唯一匹配 OPF 和 spine，
@@ -1926,7 +1943,7 @@ iOS、macOS 和 Android 的[原文接续](../lib/application/reader/epub_origina
 可重排整章的 DOM 和 Flutter 规范文本须完整相等，最多 262,144 个 UTF-16 码元和 4,096 个 DOM 文本节点。
 定位计数沿用 EPUB 转换规则，首个 h1/h2/h3 不含 MathML 时作为独立章标题排除，仍在原版显示。
 打开时按已校验的原文范围恢复。关闭时将首个可见字符映射回原文，滚动坐标只用于判断视口是否移动。
-打开原版后没有跳转或滚动时保留原进度。通过书签或批注跨章跳回入口章时，新视口已在目标位置，
+打开原版后没有跳转或滚动时保留原进度。通过目录、书内链接、翻页、书签或批注跨章跳回入口章时，新视口已在目标位置，
 即使没有再滚动也按首个可见字符接续。章末受滚动范围限制，首个可见字符可能早于目标引文。
 窗口尺寸变化、内容改变、固定页或无法核对时仍保留原进度。换章后可明确选择从章首进入标准阅读。
 见[跨引擎定位验收](validation/epub-cross-engine-position-20261220.md)。
@@ -1952,7 +1969,8 @@ iOS 定位只滚动一次，等待 WebKit 合成后复核可见原文，避免�
 EPUB 和未加密可重排 KF8 的标准阅读按正文顺序显示音频控件和视频预览。
 [正文播放器](../lib/features/reader/presentation/epub_media_player.dart)进入视口后加载，默认暂停，
 离屏释放。播放控件不计入正文定位，播放时间不写入阅读进度。
-EPUB 原版正文的链接只传回章内编号，由应用弹窗播放，WebView 禁用书籍脚本、外网和直接媒体加载。
+两种格式的原版播放链接只传回章内编号，由应用弹窗播放，WebView 禁用书籍脚本、外网和直接媒体加载。
+生成编号前仅保留音视频的回退正文，排除样式和 SVG 内部文字。回退子树中的链接和图片不占用原版编号。
 
 `LocalEpubOriginal` 核对原件与阅读快照，仅读取当前章引用且在 OPF 声明的包内资源。
 KF8 通过 [MobiFlowBook](../lib/data/reader/mobi_flow_book.dart) 解析本章引用的 AUDI、VIDE 记录。

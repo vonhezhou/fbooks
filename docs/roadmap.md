@@ -6,9 +6,12 @@
 
 | 优先级 | 方向 | 剩余交付条件 |
 | --- | --- | --- |
-| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | 实机确认音画同步、配音和朗读连续性，核对固定页字体、人工误选率和缩放体验 |
+| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | 复验 iPhone 固定页单字拖选和原版选区调整，并在双端确认取消选区后能平移、复位和翻页 |
 | P2 | [线上朗读](../tasks/reader-feature-backlog.md#p2-线上朗读) | 验证真机网络切换、音频中断和后台续播，分发前核实许可 |
 | P3 | [当前书籍问答](../tasks/reader-feature-backlog.md#p3-当前书籍问答) | 实现当前书籍内的检索、回答与引用跳转，验证切书隔离及端侧模型不可用时的处理 |
+
+EPUB 与可重排 KF8 的标准阅读聚焦常用 CSS、文字分页和图文音视频混排。自动模式按
+[章节重排后的可读性](epub-rendering-profile.md#按章选择引擎的目标)选择引擎。两种格式均不支持执行书籍 JavaScript。
 
 ## 等待环境
 
@@ -22,7 +25,7 @@ KF8 已验证单章加载、中文和图片显示。两端仍需用实体鼠标�
 
 ## 范围与暂缓事项
 
-- 未加密、可重排的 KF8／AZW3 已在 iOS、Android、macOS 和 [Windows、Linux](validation/desktop-original-20261224.md) 接入[手动单章原版预览](validation/kf8-original-preview-20261223.md#双端真机验收)。默认标准阅读。跨章原版阅读暂缓，传统 MOBI／KF7 和本地 HTML 仍只用标准阅读。
+- 未加密、可重排的 KF8／AZW3 已在 iOS、Android、macOS 和 [Windows、Linux](validation/desktop-original-20261224.md) 接入[整书原版阅读](architecture.md#epub-双引擎规划)，默认标准阅读。[早期双端真机验收](validation/kf8-original-preview-20261223.md#双端真机验收)仅覆盖单章。传统 MOBI／KF7 和本地 HTML 仍只用标准阅读。
 - 系统离线朗读保持默认。Edge 须手动启用，重启后恢复离线。端侧问答不可用时不得自动转发到云端。
 - 不接入 SFTP、FTPS、FTP。桌面端暂未开放 SMB 入口。SMB 与 WebDAV 文件来源保持只读，保留完整下载入口。
   EPUB 保持完整下载。若重启按章读取评估，先验证拆分全书正文预处理对导航和定位的影响。

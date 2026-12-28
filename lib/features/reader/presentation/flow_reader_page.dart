@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/kf8_preview.dart';
+import 'package:fbooks/features/reader/presentation/page_fit.dart';
 import 'package:fbooks/features/reader/presentation/epub_media_player.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:fbooks/features/reader/presentation/epub_cfi_dialog.dart';
@@ -356,6 +357,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   int _positionRequest = 0;
   TextOffsetLocator? _bookmarkPosition;
   var _controlsVisible = false;
+  bool _fixedFitWidth = false;
+  int _fixedReset = 0;
   final _pagination = ValueNotifier<FlowPagination?>(null);
   bool get _rightToLeft =>
       _pagination.value?.verticalRightToLeft ?? widget.preferences.rightToLeft;
@@ -536,7 +539,10 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           _media.value = null;
         }
         _pagination.value = value;
-        if (directionChanged && !changed) setState(() {});
+        if (!changed &&
+            (directionChanged || previous?.fixedLayout != value.fixedLayout)) {
+          setState(() {});
+        }
       }
     }
     refreshPairedNavigation();
@@ -680,6 +686,24 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     }
   }
 
+  FlowChapter? get _originalCandidate {
+    if (_versionSuspended || !_hasRestoredPosition) return null;
+    final loaded = _loadedChapters[_currentChapter];
+    if (loaded != null) return loaded;
+    // 分窗阅读不加载整章。索引能确认空间布局依赖，不能凭混排标记推断行内图片缺失。
+    final session = widget.session;
+    if (_currentChapter >= session.document.chapters.length) return null;
+    final header = session.document.chapters[_currentChapter];
+    if ((header.requiresSpatialLayout ||
+            widget.preferences.epubEngine == EpubEngine.original) &&
+        session is FlowChapterWindowReader &&
+        (session as FlowChapterWindowReader).chapterWindows(_currentChapter) !=
+            null) {
+      return header;
+    }
+    return null;
+  }
+
   void _considerOriginal(FlowChapter chapter) {
     if (!mounted ||
         _originalVisible ||
@@ -694,7 +718,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           _originalDismissed ||
           _versionSuspended ||
           _currentChapter != chapter.index ||
-          !identical(_loadedChapters[_currentChapter], chapter) ||
+          !identical(_originalCandidate, chapter) ||
           ModalRoute.of(context)?.isCurrent != true ||
           ReaderPaneScope.maybeOf(context)?.paired == true ||
           (!_canPreviewKf8 &&
@@ -907,7 +931,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                 ref.watch(epubCfiAvailableProvider(widget.publicationId)).value == true &&
                 supportsOriginalView(widget.session)));
     if (canOpenOriginal && ModalRoute.isCurrentOf(context) == true) {
-      final current = _loadedChapters[_currentChapter];
+      final current = _originalCandidate;
       if (current != null) _considerOriginal(current);
     }
     final chapterLabel = l10n.chapterProgress(
@@ -946,6 +970,20 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
+          if (_pagination.value?.fixedLayout == true) ...[
+            ReaderToolbarAction(
+              label: _fixedFitWidth ? l10n.pdfFitPage : l10n.pdfFitWidth,
+              icon: _fixedFitWidth
+                  ? Icons.fit_screen
+                  : Icons.fit_screen_outlined,
+              onPressed: () => setState(() => _fixedFitWidth = !_fixedFitWidth),
+            ),
+            ReaderToolbarAction(
+              label: l10n.resetZoom,
+              icon: Icons.center_focus_strong,
+              onPressed: () => setState(() => _fixedReset++),
+            ),
+          ],
           if (canOpenOriginal)
             ReaderToolbarAction(
               label: l10n.epubOriginal,
@@ -1105,7 +1143,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
             : null,
         child: !_hasRestoredPosition && progress.isLoading
             ? const Center(child: CircularProgressIndicator())
-            : _buildReader(context, chapterCount, visibleAnnotations),
+            : _FixedViewSettings(
+                fitWidth: _fixedFitWidth,
+                reset: _fixedReset,
+                child: _buildReader(context, chapterCount, visibleAnnotations),
+              ),
       ),
     );
   }

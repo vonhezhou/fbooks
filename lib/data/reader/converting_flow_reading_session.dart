@@ -639,6 +639,7 @@ class _SelectedFlowSession
       inlines: chapter.inlines,
       embeddedFonts: chapter.embeddedFonts,
       hasMixedImages: chapter.hasMixedImages,
+      requiresSpatialLayout: chapter.requiresSpatialLayout,
       estimatedCharacterCount: chapter.estimatedCharacterCount,
       layoutFeatures: chapter.layoutFeatures,
       fixedLayoutHtml: html,

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:fbooks/data/reader/epub_flow_converter.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:html/parser.dart' as parser;
 
 import '../../support/epub_conversion_fixture.dart';
 import '../../support/layout_fixture.dart';
@@ -17,6 +18,36 @@ void main() {
     final dir = await Directory.systemTemp.createTemp('web-chapter-');
     addTearDown(() => dir.delete(recursive: true));
     file = File('${dir.path}/sample.epub');
+  });
+
+  test('原版只使用宿主生成的分页、播放、图片和高亮标记', () async {
+    await file.writeAsBytes(
+      epubConversionFixture(
+        first: '''
+      <head><style data-fbooks-pages data-fbooks-highlights>p{color:red}</style></head>
+      <body><p data-fbooks-play="旧入口" data-fbooks-image="3" data-name="keep">正文</p>
+      <audio title="听">回<style>b{color:red}</style><a href="b.xhtml#two">退</a><svg><title>插图</title></svg></audio>
+      <img src="../images/pixel.gif"/></body>
+    ''',
+      ),
+    );
+    await converter.useWebChapter(file, 0, (chapter) async {
+      final doc = parser.parse(
+        utf8.decode(chapter.read(chapter.location)!.bytes),
+      );
+      expect(
+        doc.querySelectorAll('[data-fbooks-pages],[data-fbooks-highlights]'),
+        isEmpty,
+      );
+      expect(doc.querySelector('style')!.text, 'p{color:red}');
+      expect(doc.querySelector('p')!.attributes['data-name'], 'keep');
+      expect(doc.querySelectorAll('[data-fbooks-play]').single.text, '回退');
+      expect(chapter.links.single.mediaIndex, 0);
+      expect(
+        doc.querySelectorAll('[data-fbooks-image]').single.localName,
+        'img',
+      );
+    });
   });
 
   test('书内链接只接受可唯一匹配的本书路径，拒绝原书伪造的编号', () async {

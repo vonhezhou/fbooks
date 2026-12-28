@@ -150,6 +150,9 @@ class LocalKf8Preview
     )) {
       node.remove();
     }
+    for (final player in players) {
+      flattenOriginalMediaFallback(player);
+    }
     // 仅取单张位图，避免把出版物提供的 SVG 或事件送入 WebView。
     for (final svg in doc.querySelectorAll('svg')) {
       final image = kf8CoverImage(svg);
@@ -259,7 +262,9 @@ class LocalKf8Preview
         dom.Element.tag('a')
           ..attributes['href'] = '?fbooks-link=${links.length}'
           ..attributes['aria-label'] = '▶ $label'
-          ..attributes['data-fbooks-play'] = '▶ $label ',
+          ..attributes['data-fbooks-play'] = '▶ $label '
+          // 回退文字属于标准正文。只保留文本，不把作者的子标签移进播放链接。
+          ..text = node.text,
       );
       links.add(FlowLinkTarget(chapterIndex: index, mediaIndex: id));
     }

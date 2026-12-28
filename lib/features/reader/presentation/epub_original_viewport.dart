@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:fbooks/application/reader/epub_original_position.dart';
+import 'package:fbooks/features/reader/presentation/page_fit.dart';
 import 'package:flutter/services.dart';
 
 /// 通道只传入 UTF-16 偏移，WebKit 的 JS 数字通常由平台解码为 double。
@@ -157,4 +158,39 @@ OriginalViewport? _viewport(Object? result) {
     );
   }
   return null;
+}
+
+/// 固定页的视口只用于显示，不能当作原文位置。
+Future<Size?> readFixedViewport(MethodChannel channel) async {
+  final result = await _read(channel, 'fixedZoom', const <int>[]);
+  if (result case [num width, num height]
+      when width >= 1 && width <= 100000 && height >= 1 && height <= 100000) {
+    return Size(width.toDouble(), height.toDouble());
+  }
+  return null;
+}
+
+Future<bool> fitOriginalPage(
+  MethodChannel channel,
+  Size page,
+  Size viewport, {
+  required bool fitWidth,
+}) async {
+  if (viewport.isEmpty || !viewport.isFinite) return false;
+  final scale = pageFitScale(page, viewport, fitWidth: fitWidth);
+  // 通道沿用整数白名单，六位小数精度足以覆盖大画布。
+  final units = (scale * 1000000).round();
+  if (units <= 0 || units > 0x7fffffff) return false;
+  final result = await _read(channel, 'fixedZoom', [
+    units,
+    fixedReadingSize,
+    fixedDoubleTapMin,
+    fixedMagnificationMax,
+    viewport.width.round(),
+    viewport.height.round(),
+  ]);
+  return switch (result) {
+    [1] => true,
+    _ => false,
+  };
 }

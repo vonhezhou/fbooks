@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_color.dart'
+    show splitFlowCssComponents;
 import 'package:fbooks/application/reader/flow_css_length.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_table_spacing.dart';
@@ -38,15 +40,19 @@ import 'package:fbooks/data/reader/flow_html_table_span.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
 
+part 'flow_spatial_layout.dart';
+
 /// 清洗后的语义正文及其规范坐标中的锚点。重复锚点保留全部候选。
 class FlowHtmlContent {
   const FlowHtmlContent({
     required this.blocks,
     required this.anchors,
     this.layoutFeatures = const {},
+    this.requiresSpatialLayout = false,
   });
   final List<FlowBlock> blocks;
   final Set<FlowLayoutFeature> layoutFeatures;
+  final bool requiresSpatialLayout;
   final Map<String, List<int>> anchors;
   String get text => flowBlocksText(blocks);
 }
@@ -65,6 +71,22 @@ List<dom.Element> indexFlowMedia(dom.Document document) {
     nodes.add(node);
   }
   return nodes;
+}
+
+/// 在原版登记链接和图片之前折叠媒体回退内容，避免为不会显示的子节点授权。
+/// 保留直接的 source 供 EPUB 选择播放资源，正文计数与标准阅读一致。
+void flattenOriginalMediaFallback(dom.Element player) {
+  final sources = player.children
+      .where((child) => child.localName == 'source')
+      .toList();
+  for (final node in player.querySelectorAll('style,script,template,svg,title')) {
+    node.remove();
+  }
+  final fallback = player.text;
+  player.text = fallback;
+  for (final source in sources) {
+    player.append(source);
+  }
 }
 
 /// 将 HTML 转换为受控语义块及规范正文锚点。
@@ -284,7 +306,13 @@ class _FlowHtmlParser {
         : null,
     properties: {
       ..._cssProperties,
-      if (inlineImages) ...{'width', 'height', 'display', 'float', 'clear'},
+      if (inlineImages) ...{
+        'width',
+        'height',
+        'float',
+        'clear',
+        ..._spatialProperties,
+      },
       if (listMarkerMode == FlowListMarkerMode.decoration)
         ...flowCssListStyleProperties,
     },
@@ -381,6 +409,19 @@ class _FlowHtmlParser {
     return FlowHtmlContent(
       blocks: List.unmodifiable(_blocks),
       layoutFeatures: _layoutFeatures(document, _styles),
+      requiresSpatialLayout:
+          inlineImages &&
+          includeImages &&
+          _requiresSpatialLayout(
+            document,
+            _styles,
+            () => preserveBlockStyles
+                ? _backgrounds
+                : resolveFlowCssBackgrounds(
+                    document,
+                    resolveImage: resolveImage,
+                  ),
+          ),
       anchors: Map.unmodifiable({
         for (final entry in _anchors.entries)
           entry.key: List<int>.unmodifiable(entry.value),
@@ -1406,12 +1447,26 @@ Set<dom.Element> _flowMixedImages(dom.Document document) {
   return mixed;
 }
 
-/// 使用受控 CSS 级联识别实际正文的竖排声明，包含已展开的包内样式。
 Set<FlowLayoutFeature> flowHtmlLayoutFeatures(dom.Document document) =>
-    _layoutFeatures(
+    flowHtmlLayout(document).features;
+
+/// 旧版 EPUB 的正文使用同一份已展开的 CSS 判断竖排和空间布局依赖。
+({Set<FlowLayoutFeature> features, bool spatial}) flowHtmlLayout(
+  dom.Document document,
+) {
+  final styles = resolveFlowCss(
+    document,
+    properties: {..._cssProperties, ..._spatialProperties},
+  );
+  return (
+    features: _layoutFeatures(document, styles),
+    spatial: _requiresSpatialLayout(
       document,
-      resolveFlowCss(document, properties: _cssProperties),
-    );
+      styles,
+      () => resolveFlowCssBackgrounds(document),
+    ),
+  );
+}
 
 Set<FlowLayoutFeature> _layoutFeatures(
   dom.Document document,

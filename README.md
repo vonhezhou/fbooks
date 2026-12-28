@@ -17,7 +17,7 @@ specifies non-commercial use only.
 This repository is a clean implementation with a working first reading slice:
 
 - import and read local CBZ, EPUB, PDF, TXT, unencrypted MOBI/KF7/KF8, and FB2 publications;
-- manually preview the current chapter of reflowable, unencrypted KF8 books on iOS, Android, macOS, Windows and Linux. Standard reading remains the default. [Validation notes](docs/validation/kf8-original-preview-20261223.md) cover position recovery and limitations.
+- read reflowable, unencrypted KF8 books across chapters in [original layout](docs/architecture.md#epub-双引擎规划) on iOS, Android, macOS, Windows and Linux. Standard reading remains the default. The [earlier device checks](docs/validation/kf8-original-preview-20261223.md) covered single chapters.
 - import a Markdown or restricted HTML folder by selecting its entry document,
   with referenced chapters, images, CSS, and fonts copied into managed storage.
 - import an image folder as an app-managed CBZ with natural page ordering,

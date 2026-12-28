@@ -213,6 +213,26 @@ class FixedPageLayout extends EpubLayoutPreview {
   final Size size;
   final List<_Paragraph> _lines;
 
+  /// 点击留白时也能参考最近的正文。字号来自排版数据，与截屏字形高度无关。
+  double? fontSizeNear(Offset point) {
+    double? result;
+    var nearest = double.infinity;
+    for (final line in _lines) {
+      if (line.range == null) continue;
+      final local = point - line.origin;
+      for (final box in line.hits) {
+        final dx = local.dx - local.dx.clamp(box.left, box.right);
+        final dy = local.dy - local.dy.clamp(box.top, box.bottom);
+        final distance = dx * dx + dy * dy;
+        if (distance < nearest) {
+          nearest = distance;
+          result = line.span.style?.fontSize;
+        }
+      }
+    }
+    return result;
+  }
+
   static FixedPageLayout? parse(FlowChapter chapter) => _parse(chapter);
 
   /// 叠图样式解析和图文可见性检查异步完成，其他页面同步决定入口。
@@ -645,6 +665,7 @@ class FixedPageLayout extends EpubLayoutPreview {
     ValueChanged<reading.TextRange> onHit, {
     VoidCallback? onFailure,
     VoidCallback? onAmbiguous,
+    GlobalKey? selectionKey,
   }) => FittedBox(
     fit: BoxFit.contain,
     child: SizedBox.fromSize(
@@ -652,6 +673,7 @@ class FixedPageLayout extends EpubLayoutPreview {
       child: ColoredBox(
         color: _paper,
         child: Stack(
+          key: selectionKey,
           children: [
             if (_layers case final frames?)
               Positioned.fill(child: _LayerCanvas(frames, onFailure)),
@@ -707,6 +729,13 @@ class FixedPageLayout extends EpubLayoutPreview {
                       text: line.span,
                       textAlign: line.align,
                       textDirection: TextDirection.ltr,
+                      selectionRegistrar: selectionKey == null
+                          ? null
+                          : SelectionContainer.maybeOf(context),
+                      selectionColor:
+                          DefaultSelectionStyle.of(context).selectionColor ??
+                          Theme.of(context).colorScheme.primary
+                              .withValues(alpha: 0.35),
                     ),
                   ),
                 ),
@@ -716,6 +745,47 @@ class FixedPageLayout extends EpubLayoutPreview {
       ),
     ),
   );
+
+  /// 只修正长按落点。单点定位仍要求命中原始行框。
+  Offset? wordPoint(RenderBox page, Offset global, VoidCallback onAmbiguous) {
+    final local = page.globalToLocal(global);
+    final scale =
+        (page.localToGlobal(const Offset(1, 0)) -
+                page.localToGlobal(Offset.zero))
+            .distance;
+    if (!scale.isFinite || scale <= 0) return null;
+    Offset? target;
+    var nearest = double.infinity;
+    var tied = false;
+    for (final line in _lines) {
+      for (final hit in line.hits) {
+        final box = hit.shift(line.origin);
+        final dx = local.dx - local.dx.clamp(box.left, box.right);
+        final dy = local.dy - local.dy.clamp(box.top, box.bottom);
+        final distance = Offset(dx, dy).distance * scale;
+        if (distance > (box.height * scale / 2).clamp(8.0, 14.0)) continue;
+        if (distance < nearest) {
+          tied = nearest - distance < 1;
+          nearest = distance;
+          final x =
+              box.center.dx +
+              (local.dx - box.center.dx).clamp(
+                -box.width * .49,
+                box.width * .49,
+              );
+          target = Offset(x, box.center.dy);
+          if (distance == 0) return global;
+        } else if (distance - nearest < 1) {
+          tied = true;
+        }
+      }
+    }
+    if (tied) {
+      onAmbiguous();
+      return null;
+    }
+    return target == null ? null : page.localToGlobal(target);
+  }
 }
 
 ({double width, TextStyle font, TextAlign align})? _overlayText(

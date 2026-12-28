@@ -109,10 +109,17 @@ void main() {
     expect(() => codec.decode(jsonBytes(old)), throwsFormatException);
   });
 
-  test('v3 必须显式保存混排信息，v2 沿用旧字段集合', () {
+  test('v4 保存空间布局依赖，v3 保留混排标记，v2 沿用旧字段集合', () {
     final codec = FlowDocumentCodec();
     final data = jsonDecode(utf8.decode(codec.encode(longBook(2))));
     final fields = data['document']['v']['chapters'][0]['v'] as Map;
+    fields.remove('requiresSpatialLayout');
+    expect(() => codec.decode(jsonBytes(data)), throwsFormatException);
+    data['version'] = 3;
+    fields['hasMixedImages'] = true;
+    final previous = codec.decode(jsonBytes(data)).chapters.single;
+    expect(previous.hasMixedImages, isTrue);
+    expect(previous.requiresSpatialLayout, isFalse);
     fields.remove('hasMixedImages');
     expect(() => codec.decode(jsonBytes(data)), throwsFormatException);
     data['version'] = 2;

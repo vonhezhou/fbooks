@@ -139,6 +139,7 @@ class PackagedFlowReadingSession
           blocks: chapter.blocks,
           layoutFeatures: chapter.layoutFeatures,
           hasMixedImages: chapter.hasMixedImages,
+          requiresSpatialLayout: chapter.requiresSpatialLayout,
           embeddedFonts: List.unmodifiable(fonts),
         );
       } catch (_) {

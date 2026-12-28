@@ -4,6 +4,72 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' as html;
 
 void main() {
+  test('双栏逐行对照依赖原版，单行、隐藏、未命中和普通卡片留在标准阅读', () {
+    const pairs =
+        '<span lang="zh">甲</span><span lang="en">A</span>'
+        '<span lang="zh">乙</span><span lang="en">B</span>';
+    const terms = '<dt>甲</dt><dd>A</dd><dt>乙</dt><dd>B</dd>';
+    const grid = 'display:grid;grid-template-columns:1fr 1fr';
+    for (final entry in {
+      '<div style="$grid">$pairs</div>': true,
+      '<dl style="display:grid;grid-template-columns:auto 1fr">$terms</dl>':
+          true,
+      '<dl style="display:grid;grid-template-columns:repeat(2, 1fr)">$terms</dl>':
+          true,
+      '<dl style="$grid"><dt>甲</dt><dd>A</dd></dl>': false,
+      '<div style="$grid"><p>甲</p><p>A</p><p>乙</p><p>B</p></div>': false,
+      '<dl style="$grid"><dt>甲</dt><dd>A</dd><dt>乙</dt><dd><b hidden>B</b></dd></dl>':
+          false,
+      '<div style="$grid;grid-auto-flow:column">$pairs</div>': false,
+      '<div style="$grid;display:flex">$pairs</div>': false,
+      '<div style="$grid;grid-template-columns:1fr 1fr 1fr">$pairs</div>':
+          false,
+      '<div hidden><div style="$grid">$pairs</div></div>': false,
+      '<style>.other{$grid}</style><dl>$terms</dl>': false,
+    }.entries) {
+      expect(
+        parseFlowHtml(entry.key, inlineImages: true).requiresSpatialLayout,
+        entry.value,
+        reason: entry.key,
+      );
+    }
+  });
+
+  test('只有在同一底图上实际生效的坐标文字才需要原版', () {
+    const css =
+        '<style>.map{position:relative}.pin{position:absolute;'
+        'left:25%;bottom:0}.hidden{display:none}</style>';
+    const image = '<img src="map.png">';
+    const pin = '<span class="pin"><b>港口</b></span>';
+    final cases = {
+      '<div class="map">$image$pin</div>': true,
+      '<div class="map"><a>$image</a><p>$pin</p></div>': true,
+      '<div class="map"><img src="https://example.org/a.png">$pin</div>': false,
+      '<div class="map">$image<span>图注</span></div>': false,
+      '<div class="map">$image<span class="pin"> </span></div>': false,
+      '<div class="map">$image<div class="hidden">$pin</div></div>': false,
+      '<div class="map">$image</div><div class="map">$pin</div>': false,
+      '<div class="map">$image<span class="pin" style="position:static">港口</span></div>':
+          false,
+      '<div class="map">$image<span class="pin" style="left:auto">港口</span></div>':
+          false,
+      '<div class="map"><svg><text class="pin">港口</text></svg></div>': false,
+    };
+    for (final entry in cases.entries) {
+      final source = css + entry.key;
+      expect(
+        flowHtmlLayout(html.parse(source)).spatial,
+        entry.value,
+        reason: source,
+      );
+      expect(
+        parseFlowHtml(source, inlineImages: true).requiresSpatialLayout,
+        entry.value,
+        reason: source,
+      );
+    }
+  });
+
   test('vertical declarations follow applied selectors, aliases and CSS cascade', () {
     for (final source in [
       '<html style="writing-mode:vertical-rl"><body><p>Text</p></body></html>',

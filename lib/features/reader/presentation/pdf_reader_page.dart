@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/page_fit.dart';
 import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/data/reader/pdf_annotation_ranges.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
@@ -822,18 +823,17 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       rect = rect.expandToInclude(layouts[first + 1]);
     }
     rect = rect.inflate(preferences.pageGap);
-    _fittedZoom = preferences.fit == PdfPageFit.width
-        ? _viewer.viewSize.width / rect.width
-        : math.min(
-            _viewer.viewSize.width / rect.width,
-            _viewer.viewSize.height / rect.height,
-          );
+    final zoom = pageFitScale(
+      rect.size,
+      _viewer.viewSize,
+      fitWidth: preferences.fit == PdfPageFit.width,
+    );
+    _fittedZoom = zoom;
     if (_zoomed) setState(() => _zoomed = false);
     final request = ++_pageNavigationRequest;
     _pendingPageFit = (request: request, page: page);
     final Future<void> navigation;
     if (preferences.fit == PdfPageFit.width) {
-      final zoom = _viewer.viewSize.width / rect.width;
       final center = Offset(
         rect.center.dx,
         rect.top + _viewer.viewSize.height / zoom / 2,

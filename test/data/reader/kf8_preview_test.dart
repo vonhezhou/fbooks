@@ -88,6 +88,51 @@ void main() {
     ]), [start, start + 3, AnnotationColor.pink.index]);
   });
 
+  test('KF8 双语逐行对照使用生效的两列声明，保留原文顺序', () async {
+    final dir = await Directory.systemTemp.createTemp();
+    addTearDown(() => dir.delete(recursive: true));
+    final file = await File('${dir.path}/parallel.azw3').writeAsBytes(
+      kf8MediaFixture(
+        markup: '<div style="display:grid;grid-template-columns:1fr 1fr">'
+            '<p lang="zh">甲</p><p lang="en">A</p>'
+            '<p lang="zh">乙</p><p lang="en">B</p></div>',
+        audio: utf8.encode(''),
+        video: utf8.encode(''),
+      ),
+    );
+    final session = await open(file.path);
+    final chapter = await session.loadChapter(0);
+    expect(chapter.requiresSpatialLayout, isTrue);
+    expect(FlowTextIndex(chapter).text, '甲A乙B');
+  });
+
+  test('KF8 底图标注保留坐标依赖，搜索与原版仍使用同一正文', () async {
+    final dir = await Directory.systemTemp.createTemp();
+    addTearDown(() => dir.delete(recursive: true));
+    final file = await File('${dir.path}/map.azw3').writeAsBytes(
+      kf8MediaFixture(
+        markup:
+            '<div style="position:relative"><img src="kindle:embed:0009?mime=image/gif"/>'
+            '<span style="position:absolute;top:20%;left:15%">港口</span></div>',
+        image: base64Decode('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='),
+        audio: utf8.encode(''),
+        video: utf8.encode(''),
+      ),
+    );
+    final session = await open(file.path);
+    final chapter = await session.loadChapter(0);
+    expect(chapter.requiresSpatialLayout, isTrue);
+    final page = await session.openKf8(0, () => false);
+    final body = parse(utf8.decode((await page.read(page.location))!.bytes))
+        .body!
+        .text;
+    expect(page.offsets?.matchesBody(body), isTrue);
+    expect(
+      page.revision,
+      FlowTextIndex(await session.loadSearchChapter(0)).revision,
+    );
+  });
+
   test('KF8 段内图片与文字共用一段，搜索和阅读保持相同定位', () async {
     final dir = await Directory.systemTemp.createTemp();
     addTearDown(() => dir.delete(recursive: true));
@@ -121,6 +166,65 @@ void main() {
     expect(
       FlowTextIndex(await session.loadSearchChapter(0)).revision,
       FlowTextIndex(chapter).revision,
+    );
+  });
+
+  test('KF8 回退文字和段内样式不干扰重复引文的选区、高亮与续读', () async {
+    final dir = await Directory.systemTemp.createTemp();
+    addTearDown(() => dir.delete(recursive: true));
+    final file = await File('${dir.path}/fallback.azw3').writeAsBytes(
+      kf8MediaFixture(
+        markup:
+            '<style>p{color:red}</style><h1>首题</h1>'
+            '<p>甲𠮷<audio title="播放">请<style>b{color:red}</style>'
+            '<a href="part0002.html#ch"><b>听</b></a>'
+            '<img src="kindle:embed:0009?mime=image/gif"/></audio>'
+            '<video>看&amp;读</video>甲𠮷</p>',
+        image: base64Decode('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='),
+        audio: utf8.encode(''),
+        video: utf8.encode(''),
+      ),
+    );
+    final session = await open(file.path);
+    final chapter = await session.loadChapter(0);
+    final page = await session.openKf8(0, () => false);
+    final doc = parse(utf8.decode((await page.read(page.location))!.bytes));
+    final players = doc.querySelectorAll('a[data-fbooks-play]');
+    expect(players.map((node) => node.text), ['请听', '看&读']);
+    expect(players.expand((node) => node.children), isEmpty);
+    expect(page.linkAt(0)?.mediaIndex, 0);
+    expect(page.linkAt(1)?.mediaIndex, 1);
+    expect(page.linkAt(2), isNull);
+    expect((page as EpubChapterImages).imageCount, 0);
+    expect(doc.body!.querySelector('style'), isNotNull);
+    doc.body!.querySelector('style')!.remove();
+    doc.body!.querySelector('h1')!.remove();
+    final body = doc.body!.text;
+    expect(body.trim(), '甲𠮷请听看&读甲𠮷');
+    expect(FlowTextIndex(chapter).text, '首题甲𠮷请听看&读甲𠮷');
+    expect(page.offsets?.matchesBody(body), isTrue);
+    final start = body.lastIndexOf('甲');
+    final view = (body: body, start: start, scroll: (0, 100), size: (400, 800));
+    final match = page.matchPosition(chapter, view)!;
+    final selection = match.selection(body, start, body.length)!;
+    expect(selection.quote, '甲𠮷');
+    expect(
+      selection.locator.textRange!.start,
+      FlowTextIndex(chapter).text.lastIndexOf('甲'),
+    );
+    expect(match.restore(match.visiblePosition(view)), start);
+    expect(
+      match.highlights([
+        TransientReadingHighlight(
+          locator: selection.locator,
+          color: AnnotationColor.pink,
+        ),
+      ]),
+      [start, start + 3, AnnotationColor.pink.index],
+    );
+    expect(
+      match.selection(body.replaceFirst('请听', '不同'), start, body.length),
+      isNull,
     );
   });
 

@@ -41,6 +41,7 @@ class VerticalTextPreview extends EpubLayoutPreview {
         !span.isImage &&
         span.table == null &&
         span.formula == null &&
+        span.media == null &&
         span.linkTarget == null &&
         span.linkTargetChapterIndex == null &&
         span.script == FlowInlineScript.normal;

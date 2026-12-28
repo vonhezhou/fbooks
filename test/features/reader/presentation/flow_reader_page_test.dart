@@ -1,5 +1,7 @@
 import 'package:fbooks/features/reader/presentation/reader_image.dart';
 import 'package:fbooks/application/reader/kf8_preview.dart';
+import 'package:fbooks/application/reader/flow_chapter_windows.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/features/reader/presentation/epub_media_player.dart';
 import 'package:fbooks/features/reader/presentation/epub_original_page.dart';
 import 'package:image/image.dart' as image;
@@ -48,6 +50,7 @@ import 'package:fbooks/features/reader/presentation/reader_font_settings.dart';
 import 'package:flutter_html/flutter_html.dart';
 
 import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:flutter/cupertino.dart' show cupertinoTextSelectionHandleControls;
 import 'package:flutter/rendering.dart';
 
 import 'dart:io';
@@ -616,6 +619,46 @@ void main() {
     expect(controls, findsOneWidget);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
+  for (final (engine, positioned, opens) in [
+    (EpubEngine.automatic, true, true),
+    (EpubEngine.automatic, false, false),
+    (EpubEngine.original, false, true),
+    (EpubEngine.standard, true, false),
+  ]) {
+    testWidgets('EPUB 分窗章按索引选引擎，不整章加载 $engine positioned=$positioned', (
+      tester,
+    ) async {
+      final book = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [
+          FlowChapter(
+            index: 0,
+            title: 'Map',
+            text: '',
+            sourceKey: 'epub:map.xhtml#',
+            estimatedCharacterCount: 4,
+            hasMixedImages: true,
+            requiresSpatialLayout: positioned,
+          ),
+        ],
+      );
+      final session = _WindowEvidenceSession(book);
+      await tester.pumpWidget(
+        _readerApp(
+          book,
+          sessionFactory: _FixedSessionFactory(session),
+          preferences: TextReadingPreferences(epubEngine: engine),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(EpubOriginalPage),
+        opens ? findsOneWidget : findsNothing,
+      );
+      expect(session.wholeReads, 0);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+  }
+
   testWidgets('混合版式自动选择在离开已关闭的原版章节后恢复', (tester) async {
     final book = (await tester.runAsync(() async {
       final dir = await Directory.systemTemp.createTemp('fbooks-mixed-');
@@ -690,13 +733,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key('text-reader-toc-$index')));
       await tester.pumpAndSettle();
-      if (index != 0) {
+      if (index == 1 || index == 3) {
         expect(original, findsOneWidget, reason: 'chapter $index');
         expect(tester.widget<EpubOriginalPage>(original).initialChapter, index);
         if (index == 3) {
-          // 模拟原版中明确选择从另一混排章的章首进入标准阅读。
+          // 从原版返回复杂竖排章，不能立刻再次打开原版。
           Navigator.of(tester.element(original))
-              .pop(const TextOffsetLocator(chapterIndex: 2, offset: 0));
+              .pop(const TextOffsetLocator(chapterIndex: 1, offset: 0));
         } else {
           // 测试书库不提供原件。失败后回到标准阅读，不能立即重开当前章。
           await tester.tap(find.text('Return to standard reading'));
@@ -1103,6 +1146,7 @@ void main() {
         await tester.drag(fixedReader, const Offset(-170, 0));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Second', findRichText: true));
+        await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
         await tester.pump(const Duration(milliseconds: 450));
         final saved = progress.saved!.locator as TextOffsetLocator;
@@ -1213,9 +1257,17 @@ void main() {
       );
       await tester.pumpAndSettle();
       await tester.pump(const Duration(milliseconds: 450));
+      await tester.longPressAt(const Offset(399.5, 300));
+      await tester.pumpAndSettle();
+      expect(find.byType(CloseButton), findsNothing);
+      expect(find.text('Copy'), findsNothing);
+      expect(find.text('Zoom in to select between nearby passages.'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
       final original = progress.saved;
       final target = find.text('B', findRichText: true);
       await tester.tapAt(tester.getTopLeft(target) + const Offset(1, 5));
+      await tester.pump(kDoubleTapTimeout);
       await tester.pumpAndSettle();
       expect(find.byType(CloseButton), findsOneWidget);
       await tester.tapAt(tester.getTopLeft(target) + const Offset(1, 5));
@@ -1227,7 +1279,10 @@ void main() {
       await tester.tap(find.byType(CloseButton));
       await tester.pumpAndSettle();
       expect(progress.saved, same(original));
-      await tester.longPress(fixedReader);
+      // 页面中心正好是 B，长按空白进入预览，再验证预览中的定位。
+      await tester.longPressAt(
+        tester.getCenter(fixedReader) + const Offset(0, 80),
+      );
       await tester.pumpAndSettle();
       await tester.tap(target);
       await tester.pumpAndSettle();
@@ -1236,6 +1291,492 @@ void main() {
         (progress.saved!.locator as TextOffsetLocator).textRange!.start,
         1,
       );
+    },
+  );
+
+  Future<void> doubleTapFixed(WidgetTester tester, Offset point) async {
+    await tester.tapAt(point);
+    await tester.pump(const Duration(milliseconds: 80));
+    await tester.tapAt(point);
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'fixed reader keeps one Chinese character while dragging either way',
+    (tester) async {
+      await _setWindowSize(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        _readerApp(
+          const FlowDocument(
+            publicationId: _publicationId,
+            chapters: [
+              FlowChapter(
+                index: 0,
+                title: 'Words',
+                sourceKey: 'epub:words.xhtml#',
+                text: '甲乙丙丁戊己庚辛',
+                layoutFeatures: {FlowLayoutFeature.fixedLayout},
+                fixedLayoutHtml:
+                    '<meta name="viewport" content="width=800,height=1000">'
+                    '<p style="position:absolute;left:336px;top:400px">甲乙丙丁戊己庚辛</p>',
+              ),
+            ],
+          ),
+          preferences: const TextReadingPreferences(
+            epubPageLayout: EpubPageLayout.fixed,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final word = find.text('甲乙丙丁戊己庚辛', findRichText: true);
+      await doubleTapFixed(tester, tester.getCenter(word));
+      final paragraph = tester.renderObject<RenderParagraph>(word);
+      Offset at(int i) => paragraph.localToGlobal(
+        paragraph
+            .getBoxesForSelection(
+              TextSelection(baseOffset: i, extentOffset: i + 1),
+            )
+            .single
+            .toRect()
+            .center,
+      );
+      await tester.longPressAt(at(3));
+      await tester.pumpAndSettle();
+      final selected =
+          tester
+                  .widgetList<SelectionContainer>(
+                    find.byType(SelectionContainer),
+                  )
+                  .firstWhere((view) => view.child is Listener)
+                  .delegate!
+              as StaticSelectionContainerDelegate;
+      final first = selected.value.startSelectionPoint!;
+      final origin = MatrixUtils.transformPoint(
+        selected.getTransformTo(null),
+        first.localPosition,
+      );
+      final handle =
+          origin -
+          cupertinoTextSelectionHandleControls.getHandleAnchor(
+            first.handleType,
+            first.lineHeight,
+          ) +
+          cupertinoTextSelectionHandleControls
+              .getHandleSize(first.lineHeight)
+              .center(Offset.zero);
+      final left = await tester.startGesture(handle);
+      await left.moveBy(const Offset(-22, 0));
+      await tester.pump();
+      await left.moveBy(Offset(at(1).dx - at(3).dx + 22, 0));
+      await left.up();
+      await tester.pumpAndSettle();
+      expect(selected.getSelectedContent()?.plainText, '乙丙丁');
+      final last = selected.value.endSelectionPoint!;
+      final rightHandle =
+          MatrixUtils.transformPoint(
+            selected.getTransformTo(null),
+            last.localPosition,
+          ) -
+          cupertinoTextSelectionHandleControls.getHandleAnchor(
+            last.handleType,
+            last.lineHeight,
+          ) +
+          cupertinoTextSelectionHandleControls
+              .getHandleSize(last.lineHeight)
+              .center(Offset.zero);
+      final right = await tester.startGesture(rightHandle);
+      await right.moveBy(at(1) - at(4));
+      await tester.pump();
+      await right.moveBy(at(6) - at(1));
+      await right.up();
+      await tester.pumpAndSettle();
+      expect(selected.getSelectedContent()?.plainText, '乙丙丁戊己');
+      await tester.tapAt(tester.getCenter(fixedReader));
+      await tester.pumpAndSettle();
+      final finger = await tester.startGesture(at(3));
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 20));
+      await tester.pumpAndSettle();
+      final live =
+          tester
+                  .widgetList<SelectionContainer>(
+                    find.byType(SelectionContainer),
+                  )
+                  .firstWhere((view) => view.child is Listener)
+                  .delegate!
+              as StaticSelectionContainerDelegate;
+      expect(live.getSelectedContent()?.plainText, '丁');
+      for (final x in [0.45, -0.46, -0.53, 0.53]) {
+        await finger.moveTo(at(3) + (at(4) - at(3)) * x);
+        await tester.pump();
+        expect(
+          live.getSelectedContent()?.plainText,
+          contains('丁'),
+          reason: 'drift $x',
+        );
+      }
+      for (final i in [4, 3, 2, 1, 3, 5]) {
+        await finger.moveTo(at(i));
+        await tester.pump();
+        expect(
+          live.getSelectedContent()?.plainText,
+          contains('丁'),
+          reason: 'at $i',
+        );
+      }
+      await finger.up();
+      await tester.pumpAndSettle();
+      expect(live.getSelectedContent()?.plainText, '丁戊己');
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+  );
+
+  testWidgets(
+    'fixed reader extends a selection after zoom and copies the range',
+    (tester) async {
+      final writes = <Object?>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') writes.add(call.arguments);
+          return null;
+        },
+      );
+      await _setWindowSize(tester, const Size(560, 844));
+      await tester.pumpWidget(
+        _readerApp(
+          FlowDocument(
+            publicationId: _publicationId,
+            chapters: const [
+              FlowChapter(
+                index: 0,
+                title: 'Words',
+                sourceKey: 'epub:words.xhtml#',
+                text: 'A river flows',
+                layoutFeatures: {FlowLayoutFeature.fixedLayout},
+                fixedLayoutHtml:
+                    '<meta name="viewport" content="width=560,height=600">'
+                    '<p style="position:absolute;left:176px;top:160px">A river flows</p>',
+              ),
+            ],
+          ),
+          preferences: const TextReadingPreferences(
+            epubPageLayout: EpubPageLayout.fixed,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final word = find.text('A river flows', findRichText: true);
+      final width = tester.getRect(word).width;
+      await doubleTapFixed(tester, tester.getCenter(word));
+      expect(tester.getRect(word).width, greaterThan(width));
+      final paragraph = tester.renderObject<RenderParagraph>(word);
+      final last = paragraph
+          .getBoxesForSelection(
+            const TextSelection(baseOffset: 6, extentOffset: 7),
+          )
+          .single
+          .toRect();
+      await tester.longPressAt(
+        paragraph.localToGlobal(last.centerRight - const Offset(1, 0)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(CloseButton), findsNothing);
+      await tester.tap(find.text('Copy'));
+      await tester.pumpAndSettle();
+      expect(writes, [
+        {'text': 'river'},
+      ]);
+      expect(tester.getRect(word).width, greaterThan(width));
+      // Redmi 上偏出行框约 4 个逻辑像素就会误开全屏预览。
+      final bounds = tester.getRect(word);
+      for (final y in [bounds.top - 5, bounds.bottom + 5]) {
+        await tester.longPressAt(
+          Offset(paragraph.localToGlobal(last.center).dx, y),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(CloseButton), findsNothing);
+        await tester.tap(find.text('Copy'));
+        await tester.pumpAndSettle();
+        expect(writes.last, {'text': 'river'});
+      }
+      expect(writes, hasLength(3));
+      await tester.longPressAt(paragraph.localToGlobal(last.center));
+      await tester.pumpAndSettle();
+      final delegate =
+          tester
+                  .widgetList<SelectionContainer>(
+                    find.byType(SelectionContainer),
+                  )
+                  .firstWhere((view) => view.child is Listener)
+                  .delegate!
+              as StaticSelectionContainerDelegate;
+      final controls =
+          Theme.of(tester.element(word)).platform == TargetPlatform.iOS
+          ? cupertinoTextSelectionHandleControls
+          : materialTextSelectionHandleControls;
+      Future<void> moveHandle(bool start, int to, double drift) async {
+        final endpoint = (start
+            ? delegate.value.startSelectionPoint
+            : delegate.value.endSelectionPoint)!;
+        final origin = MatrixUtils.transformPoint(
+          delegate.getTransformTo(null),
+          endpoint.localPosition,
+        );
+        final handle =
+            origin -
+            controls.getHandleAnchor(endpoint.handleType, endpoint.lineHeight) +
+            controls.getHandleSize(endpoint.lineHeight).center(Offset.zero);
+        final dx = bounds.left + bounds.width * to / 13 - origin.dx;
+        final drag = await tester.startGesture(handle);
+        await drag.moveBy(Offset(dx.sign * 24, 0));
+        await tester.pump();
+        await drag.moveBy(Offset(dx - dx.sign * 24, drift));
+        await tester.pump();
+        await drag.up();
+        await tester.pumpAndSettle();
+        expect(tester.getRect(word), bounds);
+      }
+
+      await moveHandle(false, 13, 0);
+      expect(delegate.getSelectedContent()?.plainText, 'river flows');
+      await moveHandle(false, 7, 17);
+      expect(delegate.getSelectedContent()?.plainText, 'river');
+      await moveHandle(true, 0, -16);
+      expect(delegate.getSelectedContent()?.plainText, 'A river');
+      await moveHandle(true, 2, 15);
+      expect(delegate.getSelectedContent()?.plainText, 'river');
+      await moveHandle(false, 13, 0);
+      await tester.tap(find.text('Copy'));
+      await tester.pumpAndSettle();
+      expect(writes.last, {'text': 'river flows'});
+      if (Theme.of(tester.element(word)).platform == TargetPlatform.iOS) {
+        await tester.tapAt(tester.getCenter(fixedReader));
+        await tester.pumpAndSettle();
+      }
+      final finger = await tester.startGesture(
+        paragraph.localToGlobal(last.center),
+      );
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 20));
+      await tester.pumpAndSettle();
+      await finger.moveTo(bounds.centerRight - const Offset(8, 0));
+      await tester.pumpAndSettle();
+      final live =
+          tester
+                  .widgetList<SelectionContainer>(
+                    find.byType(SelectionContainer),
+                  )
+                  .firstWhere((view) => view.child is Listener)
+                  .delegate!
+              as StaticSelectionContainerDelegate;
+      expect(live.getSelectedContent()?.plainText, 'river flows');
+      await finger.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 80));
+      expect(live.getSelectedContent()?.plainText, 'river flows');
+      final first = live.value.startSelectionPoint!;
+      final left =
+          MatrixUtils.transformPoint(
+            live.getTransformTo(null),
+            first.localPosition,
+          ) -
+          controls.getHandleAnchor(first.handleType, first.lineHeight) +
+          controls.getHandleSize(first.lineHeight).center(Offset.zero);
+      final immediate = await tester.startGesture(left);
+      await immediate.moveBy(const Offset(-30, 0));
+      await tester.pump();
+      await immediate.moveBy(const Offset(-36, -4));
+      await immediate.up();
+      await tester.pumpAndSettle();
+      expect(live.getSelectedContent()?.plainText, 'A river flows');
+      expect(find.text('Copy'), findsOneWidget);
+      await tester.tapAt(tester.getCenter(fixedReader));
+      await tester.pumpAndSettle();
+      await tester.longPressAt(paragraph.localToGlobal(last.center));
+      await tester.pumpAndSettle();
+      await tester.tapAt(tester.getCenter(fixedReader));
+      await tester.pumpAndSettle();
+      expect(find.text('Copy'), findsNothing);
+      expect(
+        find.descendant(of: fixedReader, matching: find.byType(SelectionArea)),
+        findsNothing,
+      );
+      await tester.drag(fixedReader, const Offset(-100, 0));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(word).dx, lessThan(bounds.center.dx));
+      await tester.longPress(fixedReader);
+      await tester.pumpAndSettle();
+      expect(find.byType(CloseButton), findsOneWidget);
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    }),
+  );
+
+  testWidgets('fixed reader zooms at a word without selecting or turning', (
+    tester,
+  ) async {
+    await _setWindowSize(tester, const Size(160, 390));
+    final progress = _ReadingProgressRepository();
+    await tester.pumpWidget(
+      _readerApp(
+        fixedBook,
+        progressRepository: progress,
+        preferences: const TextReadingPreferences(
+          epubPageLayout: EpubPageLayout.fixed,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 450));
+    final word = find.text('Second', findRichText: true);
+    final point = tester.getCenter(word);
+    final width = tester.getRect(word).width;
+    await doubleTapFixed(tester, point);
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(tester.getRect(word).width, closeTo(width * 2.5, 0.01));
+    expect((progress.saved!.locator as TextOffsetLocator).textRange!.start, 0);
+    await tester.tapAt(const Offset(150, 190));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    await tester.tap(word);
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pump(const Duration(milliseconds: 450));
+    final saved = progress.saved!.locator as TextOffsetLocator;
+    expect(saved.chapterIndex, 0);
+    expect(saved.textRange!.start, 5);
+    expect(saved.textRange!.end, 11);
+    await tester.drag(fixedReader, const Offset(-120, 0));
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(word).dx, lessThan(point.dx));
+    expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 0);
+    await doubleTapFixed(tester, tester.getCenter(fixedReader));
+    expect(tester.getCenter(word), point);
+    await tester.drag(fixedReader, const Offset(-120, 0));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 450));
+    expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 1);
+  });
+
+  testWidgets(
+    'fixed reader fits width, pans down and resets to the selected fit',
+    (tester) async {
+      await _setWindowSize(tester, const Size(840, 400));
+      await tester.pumpWidget(
+        _readerApp(
+          fixedBook,
+          preferences: const TextReadingPreferences(
+            epubPageLayout: EpubPageLayout.fixed,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final top = find.text('Second', findRichText: true);
+      final bottom = find.text('First', findRichText: true);
+      final start = tester.getCenter(top);
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Fit width');
+      await tester.pumpAndSettle();
+      final fitted = tester.getCenter(top);
+      expect(fitted.dx, lessThan(start.dx));
+      expect(tester.getCenter(bottom).dy, greaterThan(400));
+      await tester.drag(fixedReader, const Offset(54, -800));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(bottom).dy, lessThan(400));
+      await tapReaderAction(tester, 'Reset zoom');
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(top), fitted);
+      await tapReaderAction(tester, 'Fit page');
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(top), start);
+    },
+  );
+
+  for (final mode in [TextReadingMode.scroll, TextReadingMode.paged]) {
+    testWidgets('fixed reader pinch and pan preserve location in $mode', (
+      tester,
+    ) async {
+      await _setWindowSize(tester, const Size(390, 700));
+      final progress = _ReadingProgressRepository();
+      await tester.pumpWidget(
+        _readerApp(
+          fixedBook,
+          progressRepository: progress,
+          preferences: TextReadingPreferences(
+            mode: mode,
+            epubPageLayout: EpubPageLayout.fixed,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final center = tester.getCenter(fixedReader);
+      final word = find.text('First', findRichText: true);
+      final width = tester.getRect(word).width;
+      final a = await tester.startGesture(center - const Offset(40, 0));
+      final b = await tester.startGesture(center + const Offset(40, 0));
+      for (var i = 0; i < 4; i++) {
+        await a.moveBy(const Offset(-18, 0));
+        await b.moveBy(const Offset(18, 0));
+        await tester.pump();
+      }
+      await a.up();
+      await b.up();
+      await tester.pumpAndSettle();
+      expect(tester.getRect(word).width, greaterThan(width * 1.5));
+      final after = tester.getCenter(word);
+      await tester.drag(fixedReader, const Offset(0, -420));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 450));
+      expect(tester.getCenter(word).dy, lessThan(after.dy));
+      expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 0);
+      await doubleTapFixed(tester, center);
+      expect(tester.getRect(word).width, closeTo(width, 0.01));
+    });
+  }
+
+  testWidgets(
+    'fixed reader pans across a tall page after zooming a width-fitted strip',
+    (tester) async {
+      await _setWindowSize(tester, const Size(840, 400));
+      final progress = _ReadingProgressRepository();
+      await tester.pumpWidget(
+        _readerApp(
+          fixedBook,
+          progressRepository: progress,
+          preferences: const TextReadingPreferences(
+            mode: TextReadingMode.scroll,
+            epubPageLayout: EpubPageLayout.fixed,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Fit width');
+      await tester.pumpAndSettle();
+      final word = find.text('First', findRichText: true);
+      final point = tester.getCenter(word);
+      expect(point.dy, greaterThan(400));
+      final center = tester.getCenter(fixedReader);
+      await doubleTapFixed(tester, center);
+      await tester.drag(fixedReader, const Offset(500, -1450));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(word).dy, inInclusiveRange(0, 400));
+      expect(tester.getCenter(word).dx, inInclusiveRange(0, 840));
+      await doubleTapFixed(tester, center);
+      expect(tester.getCenter(word), point);
+      await tester.drag(fixedReader, const Offset(0, -760));
+      await tester.pumpAndSettle();
+      final scrolled = tester.getCenter(word);
+      expect(scrolled.dy, inInclusiveRange(0, 400));
+      await tester.longPress(word);
+      await tester.pumpAndSettle();
+      expect(find.text('Copy'), findsOneWidget);
+      expect(tester.getCenter(word), scrolled);
+      await tester.tapAt(center);
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(word), scrolled);
+      expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 0);
     },
   );
 
@@ -5991,6 +6532,41 @@ class _ReloadableChapterSession implements FlowReadingSession {
 
   @override
   Future<void> close() async {}
+}
+
+class _WindowEvidenceSession extends _EvidenceSession
+    implements FlowChapterWindowReader {
+  _WindowEvidenceSession(super.document) : super(scope: 'original-file');
+
+  int wholeReads = 0;
+  late final pieces = partitionFlowChapter(
+    FlowChapter(
+      index: 0,
+      title: 'Map',
+      text: '地图\n港口',
+      sourceKey: 'epub:map.xhtml#',
+      hasMixedImages: true,
+      requiresSpatialLayout: document.chapters.first.requiresSpatialLayout,
+      blocks: const [
+        FlowBlock.text([FlowInline(text: '地图')]),
+        FlowBlock.text([FlowInline(text: '港口')]),
+      ],
+    ),
+    targetCharacters: 2,
+  );
+
+  @override
+  FlowChapterWindowIndex? chapterWindows(int chapter) => pieces.first.index;
+
+  @override
+  Future<FlowChapterWindow> loadWindow(int chapter, int window) async =>
+      pieces[window];
+
+  @override
+  Future<FlowChapter> loadChapter(int index) {
+    wholeReads++;
+    return super.loadChapter(index);
+  }
 }
 
 class _UnavailableKf8Session extends _EvidenceSession implements Kf8PreviewSession {

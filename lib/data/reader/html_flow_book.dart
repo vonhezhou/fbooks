@@ -231,6 +231,7 @@ class HtmlFlowBook {
         blocks: content.blocks,
         anchors: Map.unmodifiable(anchors),
         layoutFeatures: content.layoutFeatures,
+        requiresSpatialLayout: content.requiresSpatialLayout,
       );
     }
     final mixed =
@@ -256,6 +257,7 @@ class HtmlFlowBook {
     text: content.text,
     blocks: textOnly ? const [] : content.blocks,
     hasMixedImages: mixed,
+    requiresSpatialLayout: content.requiresSpatialLayout,
     layoutFeatures: {
       ...content.layoutFeatures,
       ...chapterLayoutFeatures[_files[index].key] ?? <FlowLayoutFeature>{},
@@ -323,6 +325,7 @@ class HtmlFlowBook {
           estimatedCharacterCount: text.length,
           layoutFeatures: Set.unmodifiable(chapter.layoutFeatures),
           hasMixedImages: chapter.hasMixedImages,
+          requiresSpatialLayout: chapter.requiresSpatialLayout,
         ),
       );
       digests.add(sha256.convert(utf8.encode(text)).toString());

@@ -4,15 +4,11 @@
 
 ## P1 阅读排版与双引擎
 
-### 双引擎共用播放器
+EPUB 与 KF8 已接入[按章选择引擎与整书原版阅读](../docs/architecture.md#epub-双引擎规划)。
+自动化覆盖[跨章回翻重试](../test/features/reader/presentation/epub_original_pagination_test.dart)、
+[EPUB 媒体回退](../test/data/reader/epub_web_chapter_test.dart)和 [KF8 原文接续](../test/data/reader/kf8_preview_test.dart)。
 
-- [ ] **LATER-04M：正文音视频人工听测**。在 Mac、iPhone 和 Redmi 上播放[同一份有声样书](../docs/validation/epub-chapter-media-20261219.md#移动真机补验)，核对实际出声及跳转、续播后的音画同步。
-- [ ] **LATER-04M：配音与朗读连续性**。在 iPhone 和 Redmi 上试听[配音换段与离线朗读](../docs/validation/epub-original-interactions-20261220.md#移动端播放跟随复验)。Android 另用独立播放器播放同一文件，核对模拟器录音中的短暂断续能否复现。
-
-### 固定版式补验
-
-- [ ] **LATER-04E：双端人工点选**。在 iPhone 和 Redmi 横竖屏对照[固定页样本](../docs/epub-rendering-profile.md#固定页样本矩阵)的原书字体与后备字体，检查遮挡和重叠。
-  整页和放大后分别记录相邻短词的命中、误选、落空和歧义提示次数，计算人工误选率。检查偏心放大后的平移、复位和关闭体验。见[点选方法](../docs/validation/epub-fixed-word-selection-20261220.md#结论与待验)。
+- [ ] **LATER-04E：固定页双引擎真机复验**。Redmi 已人工确认新建选区后可立即拖动两端。待复验 iPhone 标准阅读单字连续拖选和手柄回拖、原版放大后调整选区与取消后平移，以及双端标准阅读取消后平移、复位和翻页。见[双端真机记录](../docs/validation/epub-fixed-word-selection-20261220.md#双端长按选词真机复验)。
 
 ## P2 线上朗读
 
@@ -65,6 +61,7 @@
 ## 历史记录
 
 - [2026-12-25 Windows 与 Linux 原版阅读页交互补验及 Linux 底栏遮挡修复](../docs/validation/desktop-original-20261224.md#2026-12-25-正式阅读页交互补验)
+- 2026-12-24 [三端音画同步](../docs/validation/epub-chapter-media-20261219.md#三端人工听测)、[配音与离线朗读](../docs/validation/epub-original-interactions-20261220.md#双端人工试听)、[固定页手势、字体与点选](../docs/validation/epub-fixed-word-selection-20261220.md#双端人工点选与字体对照)
 - [2026-12-24 KF8 单章预览双端真机验收](../docs/validation/kf8-original-preview-20261223.md#双端真机验收)
 - [2026-12-23 双引擎、播放、跨格式定位、线上朗读与问答预验](reader-feature-backlog-archive-20261223.md)
 - [2026-12-19 双引擎、竖排、固定版式及省电模式验收](reader-feature-backlog-archive-20261219.md)
