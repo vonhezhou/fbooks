@@ -18,28 +18,29 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_metadata.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-void main() {
+const empty = PublicationMetadataOverrides.empty();
+const source = LibrarySource(
+  id: 'local',
+  kind: LibrarySourceKind.local,
+  name: 'Local',
+);
+Publication original({
+  String title = 'Source title',
+  List<String> authors = const ['Source author'],
+}) => Publication(
+  id: 'book',
+  source: source,
+  title: title,
+  authors: authors,
+  format: PublicationFormat.text,
+  publisher: 'Source publisher',
+  description: 'Source description',
+);
+
+void _repositoryTests() {
   late LocalDatabase db;
   late DriftPublicationRepository books;
   late DriftPublicationMetadataRepository edits;
-  const empty = PublicationMetadataOverrides.empty();
-  const source = LibrarySource(
-    id: 'local',
-    kind: LibrarySourceKind.local,
-    name: 'Local',
-  );
-  Publication original({
-    String title = 'Source title',
-    List<String> authors = const ['Source author'],
-  }) => Publication(
-    id: 'book',
-    source: source,
-    title: title,
-    authors: authors,
-    format: PublicationFormat.text,
-    publisher: 'Source publisher',
-    description: 'Source description',
-  );
   setUp(() async {
     db = LocalDatabase.forTesting(NativeDatabase.memory());
     books = DriftPublicationRepository(db);
@@ -198,6 +199,10 @@ void main() {
     expect(result.title, 'Changed');
     expect(result.withoutMetadataOverrides().title, 'Source title');
   });
+}
+
+void main() {
+  group('repository', _repositoryTests);
   test('v13 file migration and process reopen keep metadata and existing book identity', () async {
     final root = await Directory.systemTemp.createTemp(
       'fbooks-metadata-migration-',

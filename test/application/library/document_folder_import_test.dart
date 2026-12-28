@@ -19,6 +19,7 @@ import 'package:fbooks/domain/reading/comic_archive_file_name_encoding_repositor
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../support/peer_database.dart';
 import '../../support/document_folder_fixture.dart';
 
 class _Store implements ManagedAssetStore {
@@ -180,7 +181,7 @@ void main() {
     );
     final archive = await backup.create(includeBooks: true);
     await root.delete(recursive: true);
-    final restoredDb = LocalDatabase.forTesting(NativeDatabase.memory());
+    final restoredDb = PeerDatabase.memory();
     addTearDown(restoredDb.close);
     final restore = LocalLibraryBackup(
       restoredDb,

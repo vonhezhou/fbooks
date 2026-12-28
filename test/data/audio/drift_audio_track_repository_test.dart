@@ -30,7 +30,7 @@ AudioTrack track(String id, {String? revision, Uri? location}) => AudioTrack(
   duration: const Duration(seconds: 30),
 );
 
-void main() {
+void _repositoryTests() {
   late LocalDatabase database;
   late DriftAudioTrackRepository repository;
   setUp(() async {
@@ -130,7 +130,10 @@ void main() {
     );
     expect(concurrent.single.location, track('repair').location);
   });
+}
 
+void main() {
+  group('repository', _repositoryTests);
   test('schema 12 migration separates asset references without losing paired clocks', () async {
     final directory = await Directory.systemTemp.createTemp(
       'fbooks-audio-schema12-',

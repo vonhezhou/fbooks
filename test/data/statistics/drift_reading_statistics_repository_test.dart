@@ -31,7 +31,7 @@ ReadingSessionRecord record({int duration = 5000, int generation = 0}) =>
       pageIndex: 0,
       pageCount: 10,
     );
-void main() {
+void _repositoryTests() {
   late LocalDatabase db;
   late DriftReadingStatisticsRepository repository;
   setUp(() async {
@@ -111,6 +111,10 @@ void main() {
       expect(await repository.save(record()), false);
     },
   );
+}
+
+void main() {
+  group('repository', _repositoryTests);
   test('schema 10 upgrade retains the library and adds statistics without clearing data', () async {
     final dir = await Directory.systemTemp.createTemp(
       'fbooks-stats-migration-',

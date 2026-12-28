@@ -1617,6 +1617,9 @@ void main() {
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
+            readingProgressRepositoryProvider.overrideWithValue(
+              _EmptyReadingProgressRepository(),
+            ),
             publicationRepositoryProvider.overrideWithValue(
               _FixedPublicationRepository(const [book]),
             ),

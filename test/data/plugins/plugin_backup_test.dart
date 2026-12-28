@@ -10,12 +10,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/source_plugin_fixture.dart';
 import '../../support/mansou_fakes.dart';
+import '../../support/peer_database.dart';
 
 void main() {
   test('插件定义随备份恢复，定义冲突保留现有连接且隔离凭据', () async {
     final root = await Directory.systemTemp.createTemp('fbooks-plugin-backup-');
     final sourceDb = LocalDatabase.forTesting(NativeDatabase.memory()),
-        targetDb = LocalDatabase.forTesting(NativeDatabase.memory());
+        targetDb = PeerDatabase.memory();
     addTearDown(() async {
       await sourceDb.close();
       await targetDb.close();

@@ -20,6 +20,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as image;
 
+import '../../support/peer_database.dart';
+
 class Store implements ManagedAssetStore {
   Store(this.root);
   final Directory root;
@@ -190,7 +192,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
     final db = LocalDatabase.forTesting(NativeDatabase.memory());
-    final restored = LocalDatabase.forTesting(NativeDatabase.memory());
+    final restored = PeerDatabase.memory();
     addTearDown(db.close);
     addTearDown(restored.close);
     final books = DriftPublicationRepository(db);

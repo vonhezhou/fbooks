@@ -292,16 +292,11 @@ class LocalDatabase extends _$LocalDatabase {
     prepareSources,
   );
 
-  factory LocalDatabase.forTesting(
+  LocalDatabase.forTesting(
     QueryExecutor executor, {
     Future<Directory> Function()? relocationRoot,
     Future<void> Function(DatabaseConnectionUser)? prepareSources,
-  }) => LocalDatabase._(
-    executor,
-    SourcePreparationGate(),
-    relocationRoot,
-    prepareSources,
-  );
+  }) : this._(executor, SourcePreparationGate(), relocationRoot, prepareSources);
 
   LocalDatabase._(
     QueryExecutor executor,

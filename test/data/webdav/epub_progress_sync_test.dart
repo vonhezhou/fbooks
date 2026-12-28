@@ -32,6 +32,7 @@ import 'package:fbooks/application/webdav/progress_profile.dart';
 
 import '../../support/mansou_fakes.dart';
 import '../../support/layout_fixture.dart';
+import '../../support/peer_database.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -156,7 +157,7 @@ void main() {
     file = await File('${directory.path}/private.epub')
         .writeAsBytes(epubLayoutFixture());
     a = LocalDatabase.forTesting(NativeDatabase.memory());
-    b = LocalDatabase.forTesting(NativeDatabase.memory());
+    b = PeerDatabase.memory();
     for (final db in [a, b]) {
       addTearDown(db.close);
       final book = Publication(

@@ -182,6 +182,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          epubCfiAvailableProvider.overrideWith((ref, id) async => false),
           if (database != null)
             localDatabaseProvider.overrideWithValue(database),
           speechPlaybackProvider.overrideWith(

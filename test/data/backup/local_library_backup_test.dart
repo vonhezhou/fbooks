@@ -38,6 +38,7 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:image/image.dart' as image;
 
 import '../../support/fb2_fixture.dart';
+import '../../support/peer_database.dart';
 
 class FailingPreferences implements SharedPreferences {
   FailingPreferences(this.delegate);
@@ -93,6 +94,63 @@ Future<void> seed(LocalDatabase db, File book, {String id = 'book'}) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  group('backup', _repositoryTests);
+  test(
+    'schema 9 upgrade retains user data and adds durable restore journal',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('fbooks-v9-');
+      addTearDown(() => directory.delete(recursive: true));
+      final book = await File('${directory.path}/original.txt')
+          .writeAsString('正文\nStable passage');
+      final file = File('${directory.path}/v9.sqlite');
+      final old = LocalDatabase.forTesting(NativeDatabase(file));
+      await seed(old, book);
+      await old.customStatement('DROP TABLE stored_reading_sessions');
+      await old.customStatement('DROP TABLE stored_reading_statistics_states');
+      await old.customStatement('DROP TABLE stored_backup_restores');
+      await old.customStatement('DROP TABLE IF EXISTS stored_audio_tracks');
+      await old.customStatement(
+        'ALTER TABLE stored_publications DROP COLUMN metadata_json',
+      );
+      await old.customStatement(
+        'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
+      );
+      await dropPublicationVersionTables(old);
+      await old.customStatement(
+        'ALTER TABLE stored_library_sources DROP COLUMN plugin_manifest',
+      );
+      await old.customStatement('PRAGMA user_version = 9');
+      await old.customStatement(
+        'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',
+      );
+      await old.close();
+      final migrated = LocalDatabase.forTesting(NativeDatabase(file));
+      try {
+        expect(
+          await migrated.select(migrated.storedPublications).get(),
+          hasLength(1),
+        );
+        expect(
+          await migrated.select(migrated.storedReadingAnnotations).get(),
+          hasLength(1),
+        );
+        expect(
+          await migrated.select(migrated.storedBackupRestores).get(),
+          isEmpty,
+        );
+        expect(
+          (await migrated.customSelect('PRAGMA user_version').getSingle())
+              .data['user_version'],
+          18,
+        );
+      } finally {
+        await migrated.close();
+      }
+    },
+  );
+}
+
+void _repositoryTests() {
   late Directory directory;
   late LocalDatabase source;
   late LocalDatabase target;
@@ -105,7 +163,7 @@ void main() {
   setUp(() async {
     directory = await Directory.systemTemp.createTemp('fbooks-backup-test-');
     source = LocalDatabase.forTesting(NativeDatabase.memory());
-    target = LocalDatabase.forTesting(NativeDatabase.memory());
+    target = PeerDatabase.memory();
     book = await File('${directory.path}/original.txt')
         .writeAsString('正文\nStable passage');
     await seed(source, book);
@@ -979,56 +1037,6 @@ void main() {
       await expectLater(service.discardPlan('anything'), throwsStateError);
       gate.complete(restored);
       await running;
-    },
-  );
-
-  test(
-    'schema 9 upgrade retains user data and adds durable restore journal',
-    () async {
-      final file = File('${directory.path}/v9.sqlite');
-      final old = LocalDatabase.forTesting(NativeDatabase(file));
-      await seed(old, book);
-      await old.customStatement('DROP TABLE stored_reading_sessions');
-      await old.customStatement('DROP TABLE stored_reading_statistics_states');
-      await old.customStatement('DROP TABLE stored_backup_restores');
-      await old.customStatement('DROP TABLE IF EXISTS stored_audio_tracks');
-      await old.customStatement(
-        'ALTER TABLE stored_publications DROP COLUMN metadata_json',
-      );
-      await old.customStatement(
-        'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
-      );
-      await dropPublicationVersionTables(old);
-      await old.customStatement(
-        'ALTER TABLE stored_library_sources DROP COLUMN plugin_manifest',
-      );
-      await old.customStatement('PRAGMA user_version = 9');
-      await old.customStatement(
-        'ALTER TABLE stored_reading_annotations DROP COLUMN anchor_proof',
-      );
-      await old.close();
-      final migrated = LocalDatabase.forTesting(NativeDatabase(file));
-      try {
-        expect(
-          await migrated.select(migrated.storedPublications).get(),
-          hasLength(1),
-        );
-        expect(
-          await migrated.select(migrated.storedReadingAnnotations).get(),
-          hasLength(1),
-        );
-        expect(
-          await migrated.select(migrated.storedBackupRestores).get(),
-          isEmpty,
-        );
-        expect(
-          (await migrated.customSelect('PRAGMA user_version').getSingle())
-              .data['user_version'],
-          18,
-        );
-      } finally {
-        await migrated.close();
-      }
     },
   );
 

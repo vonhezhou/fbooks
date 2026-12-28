@@ -2,13 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:async';
 
-import 'package:drift/native.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/reader/annotation_difference_source.dart';
 import 'package:fbooks/data/backup/local_library_backup.dart';
-import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/persistence/drift_publication_repository.dart';
 import 'package:fbooks/data/persistence/drift_publication_version_repository.dart';
 import 'package:fbooks/data/persistence/drift_reading_annotation_repository.dart';
@@ -22,6 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/annotation_difference_fixture.dart';
+import '../../support/peer_database.dart';
 
 void main() {
   late AnnotationDifferenceFixture fixture;
@@ -406,7 +405,7 @@ void main() {
         temporary: () async => fixture.root,
       ).create(includeBooks: includeBooks);
       final dbFile = File('${fixture.root.path}/restored.sqlite');
-      var restored = LocalDatabase.forTesting(NativeDatabase(dbFile));
+      var restored = PeerDatabase.file(dbFile);
       try {
         final importer = LocalLibraryBackup(
           restored,
@@ -417,7 +416,7 @@ void main() {
         await importer.restore(inspected.id);
         await importer.recover();
         await restored.close();
-        restored = LocalDatabase.forTesting(NativeDatabase(dbFile));
+        restored = PeerDatabase.file(dbFile);
         final repository = DriftPublicationVersionRepository(restored);
         final bindings = await repository.bindings('book');
         expect(bindings, hasLength(2));

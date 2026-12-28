@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/annotation_difference_fixture.dart';
 import '../../support/annotation_cfi_recovery_contract.dart';
+import '../../support/peer_database.dart';
 
 PublicationVersionOperation _operation(AnnotationDifferencePlan plan) =>
     PublicationVersionOperation(
@@ -40,9 +41,7 @@ void main() {
     final blocked = await fixture.plan();
     final competing = await fixture.plan();
     final stamps = await fixture.stamps();
-    final peer = LocalDatabase.forTesting(
-      NativeDatabase(File('${fixture.root.path}/library.sqlite')),
-    );
+    final peer = PeerDatabase.file(File('${fixture.root.path}/library.sqlite'));
     final repository = DriftPublicationVersionRepository(peer);
     final ready = Completer<void>();
     final release = Completer<void>();
@@ -161,7 +160,7 @@ void main() {
       temporary: () async => fixture.root,
     ).create(includeBooks: true);
     final file = File('${fixture.root.path}/restored-cfi.sqlite');
-    var restored = LocalDatabase.forTesting(NativeDatabase(file));
+    var restored = PeerDatabase.file(file);
     try {
       final backup = LocalLibraryBackup(
         restored,
@@ -170,7 +169,7 @@ void main() {
       );
       await backup.restore((await backup.inspect(archive)).id);
       await restored.close();
-      restored = LocalDatabase.forTesting(NativeDatabase(file));
+      restored = PeerDatabase.file(file);
       final after = await recoveredAnnotationCfis(restored);
       expect(jsonEncode(after), jsonEncode(before));
       final originals = await fixture.annotations.list('book');

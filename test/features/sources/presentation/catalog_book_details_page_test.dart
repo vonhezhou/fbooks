@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
+import 'package:fbooks/application/sources/catalog_library.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
 import 'package:fbooks/application/opds/opds_catalog.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -59,6 +60,9 @@ void main() {
         overrides: [
           publicationRepositoryProvider.overrideWithValue(publications),
           sourceCatalogProvider.overrideWithValue(catalog),
+          catalogLibraryProvider.overrideWithValue(
+            CatalogLibrary(publications, catalog: catalog),
+          ),
         ],
         child: MaterialApp(
           theme: sourcePreviewTheme(buildFbooksTheme(brightness)),

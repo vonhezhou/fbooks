@@ -33,6 +33,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fbooks/data/reader/publication_version_structure.dart';
 import 'package:fbooks/data/reader/local_flow_reading_session.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../../support/peer_database.dart';
 
 class _Evidence implements AnnotationEvidenceReader {
   _Evidence(this.digest);
@@ -338,7 +339,7 @@ void main() {
     archive.addFile(ArchiveFile('manifest.json', bytes.length, bytes));
     final bad = await File('${root.path}/bad-version.zip')
         .writeAsBytes(ZipEncoder().encode(archive));
-    final target = LocalDatabase.forTesting(NativeDatabase.memory());
+    final target = PeerDatabase.memory();
     addTearDown(target.close);
     final importer = LocalLibraryBackup(
       target,
@@ -672,9 +673,7 @@ void main() {
           temporary: () async => root,
         );
         final archive = await exporter.create(includeBooks: includeBooks);
-        final restored = LocalDatabase.forTesting(
-          NativeDatabase(File('${root.path}/restored.sqlite')),
-        );
+        final restored = PeerDatabase.file(File('${root.path}/restored.sqlite'));
         addTearDown(restored.close);
         final appRoot = Directory('${root.path}/restored-app');
         final importer = LocalLibraryBackup(

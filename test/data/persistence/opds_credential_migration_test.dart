@@ -15,6 +15,7 @@ import 'package:fbooks/data/persistence/opds_credential_migration.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/opds_fakes.dart';
+import '../../support/peer_database.dart';
 
 class _Scope implements SearchScopeRepository {
   Set<String>? ids;
@@ -413,7 +414,7 @@ void main() {
 
   test('real reader lock leaves physical cleanup pending and resumes after release', () async {
     final file = await useFile();
-    final reader = LocalDatabase.forTesting(NativeDatabase(file));
+    final reader = PeerDatabase.file(file);
     try {
       await reader.customStatement('BEGIN');
       await reader.customSelect('SELECT * FROM stored_library_sources').get();
@@ -605,8 +606,8 @@ void main() {
     final restoredScope = SharedPreferencesSearchScopeRepository(
       preferences: () async => preferences,
     );
-    final restored = LocalDatabase.forTesting(
-      NativeDatabase(File('${fileRoot!.path}/restored.sqlite')),
+    final restored = PeerDatabase.file(
+      File('${fileRoot!.path}/restored.sqlite'),
       prepareSources: (database) => migrateLegacyOpdsCredentials(
         database,
         credentials: restoredCredentials,
