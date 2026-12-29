@@ -1936,6 +1936,10 @@ Apple 在隔离环境执行。Android 仅在可测量的可重排整章加载到
 固定页、窗口章节和定位资源缺失时 Android 继续关闭 JavaScript。
 关闭后停止处理请求，等待读取 isolate 退出并释放快照。
 
+iOS 的可重排 EPUB 和 KF8 在全屏转场期间先准备章节，入场动画结束后再创建 WebView，
+避免视口高度变化导致首次恢复位置时拿不到 WebKit 回执。固定页沿用原有创建时机。
+见[原版视口复核](validation/epub-cross-engine-position-20261220.md#iphone-epub-中段视口复核)。
+
 原版完成视口映射时，屏幕可能仍未显示正文。对比双引擎首帧时，以截图确认目标引擎正文可读的时间为上界，
 分别记录宿主和 WebKit 各进程的 RSS。采样口径和章节资源读取失败后的接续结果见[性能与恢复验收](validation/epub-original-performance-recovery-20261220.md)。
 

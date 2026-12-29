@@ -14,7 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('iOS 的 KF8 原版等全屏转场结束后才创建 WebView', (tester) async {
+  Future<void> checkTransition(WidgetTester tester, EpubOriginal source) async {
     final messenger = tester.binding.defaultBinaryMessenger;
     final navigator = GlobalKey<NavigatorState>();
     final created = <AnimationStatus>[];
@@ -38,7 +38,7 @@ void main() {
       builder: (_) => EpubOriginalPage(
         initialChapter: 0,
         session: _Session(),
-        open: (_, _, _) async => _Preview(),
+        open: (_, _, _) async => source,
       ),
     );
     navigator.currentState!.push(route);
@@ -51,7 +51,15 @@ void main() {
     await tester.pump();
     expect(created, [AnimationStatus.completed]);
     await tester.pumpWidget(const SizedBox());
-  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+  }
+
+  for (final format in ['EPUB', 'KF8']) {
+    testWidgets(
+      'iOS 的 $format 原版等全屏转场结束后才创建 WebView',
+      (tester) => checkTransition(tester, format == 'EPUB' ? _Original() : _Preview()),
+      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+    );
+  }
 
   testWidgets('KF8 同章批注跳转拒绝漂移的首字，视口稳定后可再次跳转', (tester) async {
     const chapter = FlowChapter(
@@ -278,25 +286,28 @@ void main() {
     );
     final session = _Session();
     final entry = FlowTextIndex(session.document.chapters.first);
-    final result = navigator.currentState!.push<TextOffsetLocator>(
-      MaterialPageRoute(
-        builder: (_) => EpubOriginalPage(
-          initialChapter: 0,
-          initialPosition: TextOffsetLocator(
-            chapterIndex: 0,
-            offset: 0,
-            textRange: entry.range(1, 1),
-          ),
-          session: session,
-          open: (_, index, _) async {
-            final fail = index == 0 && opened.lastOrNull == 1;
-            opened.add(index);
-            if (fail) throw StateError('上一章首次重开失败');
-            return _Original();
-          },
+    final route = MaterialPageRoute<TextOffsetLocator>(
+      builder: (_) => EpubOriginalPage(
+        initialChapter: 0,
+        initialPosition: TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 0,
+          textRange: entry.range(1, 1),
         ),
+        session: session,
+        open: (_, index, _) async {
+          final fail = index == 0 && opened.lastOrNull == 1;
+          opened.add(index);
+          if (fail) throw StateError('上一章首次重开失败');
+          return _Original();
+        },
       ),
     );
+    final result = navigator.currentState!.push(route);
+    await tester.pump();
+    await tester.pump(route.transitionDuration ~/ 2);
+    await tester.pump(route.transitionDuration);
+    expect(route.animation!.status, AnimationStatus.completed);
     await ready();
     final strings = AppLocalizations.of(
       tester.element(find.byType(EpubOriginalPage)),

@@ -60,6 +60,8 @@ EPUB 与 KF8 已接入[按章选择引擎与整书原版阅读](../docs/architec
 
 ## 历史记录
 
+- [2026-12-29 iPhone EPUB 原版视口空采样修复与 12 轮真机复核](../docs/validation/epub-cross-engine-position-20261220.md#iphone-epub-中段视口复核)
+- 2026-12-29 双端真机[自动选引擎、整书跳转与异常恢复](../docs/validation/epub-cross-engine-position-20261220.md#android-自动选引擎整书跳转与异常恢复)和[浮动图长章跨窗跟随与高亮](../docs/validation/flow-inline-media-20261224.md#2026-12-29-浮动图长章真机补验)
 - [2026-12-29 EPUB 与 KF8 双端真机跨章、冷启动及高亮补验](../docs/validation/epub-cross-engine-position-20261220.md#2026-12-29-epub-与-kf8-真机重开)
 - [2026-12-28 LATER-04E 固定页双引擎跨行拖选、放大镜、触感与返回复验](../docs/validation/epub-fixed-word-selection-20261220.md#放大镜跨行与触感补验)
 - [2026-12-25 Windows 与 Linux 原版阅读页交互补验及 Linux 底栏遮挡修复](../docs/validation/desktop-original-20261224.md#2026-12-25-正式阅读页交互补验)
