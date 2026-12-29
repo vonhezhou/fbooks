@@ -1,6 +1,6 @@
 # 阅读器剩余任务
 
-更新于 2026-12-28。按[路线图](../docs/roadmap.md)排序，已验收内容见[历史记录](#历史记录)。
+更新于 2026-12-29。按[路线图](../docs/roadmap.md)排序，已验收内容见[历史记录](#历史记录)。
 
 ## P1 阅读排版与双引擎
 
@@ -60,6 +60,7 @@ EPUB 与 KF8 已接入[按章选择引擎与整书原版阅读](../docs/architec
 
 ## 历史记录
 
+- [2026-12-29 EPUB 与 KF8 双端真机跨章、冷启动及高亮补验](../docs/validation/epub-cross-engine-position-20261220.md#2026-12-29-epub-与-kf8-真机重开)
 - [2026-12-28 LATER-04E 固定页双引擎跨行拖选、放大镜、触感与返回复验](../docs/validation/epub-fixed-word-selection-20261220.md#放大镜跨行与触感补验)
 - [2026-12-25 Windows 与 Linux 原版阅读页交互补验及 Linux 底栏遮挡修复](../docs/validation/desktop-original-20261224.md#2026-12-25-正式阅读页交互补验)
 - 2026-12-24 [三端音画同步](../docs/validation/epub-chapter-media-20261219.md#三端人工听测)、[配音与离线朗读](../docs/validation/epub-original-interactions-20261220.md#双端人工试听)、[固定页手势、字体与点选](../docs/validation/epub-fixed-word-selection-20261220.md#双端人工点选与字体对照)

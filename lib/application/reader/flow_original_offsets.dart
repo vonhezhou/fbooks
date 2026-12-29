@@ -14,6 +14,9 @@ class FlowOriginalOffsets {
   final String _measured;
   bool matchesBody(String body) => body == _measured;
 
+  // iOS arm64 Profile 下，内联此处会让无映射表的 EPUB 在高亮投影时崩溃。
+  // 保留调用边界，确保只有需要映射表的章节才读取它。
+  @pragma('vm:never-inline')
   int? toDom(int source) =>
       source < 0 || source >= _dom.length ? null : _dom[source];
 

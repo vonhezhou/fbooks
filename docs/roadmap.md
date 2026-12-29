@@ -1,6 +1,6 @@
 # Fbooks roadmap
 
-更新于 2026-12-28。具体验收步骤和环境要求见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
+更新于 2026-12-29。具体验收步骤和环境要求见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
 
@@ -25,7 +25,7 @@ KF8 已验证单章加载、中文和图片显示。两端仍需用实体鼠标�
 
 ## 范围与暂缓事项
 
-- 未加密、可重排的 KF8／AZW3 已在 iOS、Android、macOS 和 [Windows、Linux](validation/desktop-original-20261224.md) 接入[整书原版阅读](architecture.md#epub-双引擎规划)，默认标准阅读。[早期双端真机验收](validation/kf8-original-preview-20261223.md#双端真机验收)仅覆盖单章。传统 MOBI／KF7 和本地 HTML 仍只用标准阅读。
+- 未加密、可重排的 KF8／AZW3 已在 iOS、Android、macOS 和 [Windows、Linux](validation/desktop-original-20261224.md) 接入[整书原版阅读](architecture.md#epub-双引擎规划)，默认标准阅读。[早期双端真机验收](validation/kf8-original-preview-20261223.md#双端真机验收)仅覆盖单章。后续[移动双端跨章与冷启动](validation/epub-cross-engine-position-20261220.md#2026-12-29-epub-与-kf8-真机重开)已通过。传统 MOBI／KF7 和本地 HTML 仍只用标准阅读。
 - 系统离线朗读保持默认。Edge 须手动启用，重启后恢复离线。端侧问答不可用时不得自动转发到云端。
 - 不接入 SFTP、FTPS、FTP。桌面端暂未开放 SMB 入口。SMB 与 WebDAV 文件来源保持只读，保留完整下载入口。
   EPUB 保持完整下载。若重启按章读取评估，先验证拆分全书正文预处理对导航和定位的影响。
