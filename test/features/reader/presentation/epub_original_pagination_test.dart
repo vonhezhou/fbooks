@@ -58,9 +58,12 @@ void main() {
 
   for (final format in ['EPUB', 'KF8']) {
     testWidgets(
-      'iOS 的 $format 原版等全屏转场结束后才创建 WebView',
+      'Apple 平台的 $format 原版等全屏转场结束后才创建 WebView',
       (tester) => checkTransition(tester, format == 'EPUB' ? _Original() : _Preview()),
-      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+      variant: const TargetPlatformVariant({
+        TargetPlatform.iOS,
+        TargetPlatform.macOS,
+      }),
     );
   }
 

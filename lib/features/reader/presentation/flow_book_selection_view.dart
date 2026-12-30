@@ -78,10 +78,14 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
   bool _pointerDown = false;
   bool _scrolling = false;
   bool _loading = false;
+  bool _explicitLoad = false;
   Object? _error;
   Object? _lastLoadError;
   VoidCallback? _readyBand;
   Future<void>? _initialLoad;
+
+  // 显式跳转期间旧窗口仍可见，但不能用它的测量或拖选覆盖目标。普通滚动换窗继续跟踪。
+  bool get _jumping => _loading && _explicitLoad;
 
   FlowChapterWindowReader? get _windows =>
       widget.session is FlowChapterWindowReader
@@ -139,9 +143,12 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
       _pointerDown = false;
       _scrolling = false;
       _generation++;
-      _sourcePosition = widget.initialPosition;
+      // 有旧正文时将位置与新窗口一起提交；读取失败后仍可在原章翻页。
+      if (_band == null || widget.previewOnly) {
+        _sourcePosition = widget.initialPosition;
+      }
       if (!widget.previewOnly) {
-        _initialLoad = _load(_sourcePosition, explicit: true);
+        _initialLoad = _load(widget.initialPosition, explicit: true);
       }
     }
   }
@@ -225,6 +232,7 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
     final chapter = position.chapterIndex;
     _readyBand = null;
     _loading = true;
+    _explicitLoad = explicit;
     _lastLoadError = null;
     try {
       final directory = _windows?.chapterWindows(chapter);
@@ -371,6 +379,7 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
   Future<bool> _expand(FlowSelectionBoundaryRequest request) async {
     final band = _band;
     if (band == null ||
+        _jumping ||
         widget.previewOnly ||
         !request.isActive ||
         _expansion != null ||
@@ -509,7 +518,7 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
   }
 
   void _positionChanged(FlowBookSelectionBand band, TextOffsetLocator value) {
-    if (!identical(_band, band)) return;
+    if (!identical(_band, band) || _jumping) return;
     final range = value.textRange;
     if (range == null ||
         range.chapterKey != band.key ||
@@ -532,7 +541,7 @@ class _FlowBookSelectionViewState extends State<FlowBookSelectionView> {
   }
 
   void _pagination(FlowBookSelectionBand band, FlowPagination value) {
-    if (!identical(_band, band)) return;
+    if (!identical(_band, band) || _jumping) return;
     final source = _sourcePosition;
     final part = band.parts.firstWhere(
       (p) => p.content.index == source.chapterIndex,

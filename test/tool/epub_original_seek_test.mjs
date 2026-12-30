@@ -62,3 +62,23 @@ test('合成取整导致首字变化，连续两帧稳定后仍可接续', async
   const before = [body, 4100, 0, 6320, 402, 778];
   assert.deepEqual(await replay([before, view, view]), view);
 });
+
+test('macOS 在宽高都有效后才测量章节，后续缩放不重复通知', async () => {
+  const source = swift.split('let readyScript = """')[1].split('"""')[0];
+  const measure = new Function('window', 'ready',
+    'return (async () => {' + source.replace('\\(script)', 'return ready();') + '})()');
+  const viewport = Object.assign(new EventTarget(), { innerWidth: 0, innerHeight: 0 });
+  let calls = 0;
+  const result = measure(viewport, () => ++calls);
+  for (const [width, height] of [[783, 0], [0, 488], [783, 488]]) {
+    assert.equal(calls, 0);
+    viewport.innerWidth = width;
+    viewport.innerHeight = height;
+    viewport.dispatchEvent(new Event('resize'));
+    await Promise.resolve();
+  }
+  assert.equal(await result, 1);
+  viewport.dispatchEvent(new Event('resize'));
+  assert.equal(calls, 1);
+  assert.equal(await measure(viewport, () => ++calls), 2);
+});

@@ -317,12 +317,8 @@ Future<void> main() async {
             sourceSnapshots: ref.watch(epubSourceSnapshotsProvider),
           ),
         ),
-      flowConversionDirectoryProvider.overrideWith(
-        (ref) async => _nativeTouch ? chapterCache : cache,
-      ),
-      flowPublicationConverterProvider.overrideWith(
-        (ref) async => _nativeTouch ? chapterReader : reader,
-      ),
+      flowConversionDirectoryProvider.overrideWith((ref) async => chapterCache),
+      flowPublicationConverterProvider.overrideWith((ref) async => chapterReader),
     ],
   );
   try {
@@ -369,18 +365,14 @@ Future<void> main() async {
     final clock = Stopwatch()..start();
     final artifact = await (cold ? LocalEpubFlowConversion(store) : reader)
         .convert(publication);
-    if (_nativeTouch) {
-      // 原生 UI 探针同时预置正式分章缓存；只预置旧整书缓存会让只读工厂回退。
-      final chapters =
-          await (cold
-                  ? LocalEpubFlowConversion(
-                      LocalFlowConversionArtifacts(chapterCache),
-                    )
-                  : chapterReader)
-              .convertChapters(publication);
-      await chapters.reader.close();
-      report['chapterCachePrepared'] = true;
-    }
+    // 自动滚动和触控都预置正式分章缓存，只读工厂不能在打开时补写章节。
+    final chapters =
+        await (cold
+                ? LocalEpubFlowConversion(LocalFlowConversionArtifacts(chapterCache))
+                : chapterReader)
+            .convertChapters(publication);
+    await chapters.reader.close();
+    report['chapterCachePrepared'] = true;
     report['prepareMs'] = clock.elapsedMilliseconds;
     report['preparedRss'] = ProcessInfo.currentRss;
     report['preparedPeakRss'] = ProcessInfo.maxRss;
@@ -507,16 +499,14 @@ Future<void> main() async {
         );
     await note('formal-open');
 
-    final keyDirectories = await cache
-        .list()
-        .where(
-          (e) =>
-              e is Directory &&
-              RegExp(r'^[a-f0-9]{64}$').hasMatch(path.basename(e.path)),
-        )
-        .cast<Directory>()
-        .toList();
-    final stage = await keyDirectories.single.createTemp('.stage-');
+    // 旧版本的缓存目录可能仍在，租约检查只针对本次转换产物。
+    final keyDirectory = Directory(
+      path.join(
+        cache.path,
+        LocalFlowConversionArtifacts.directoryNameForKey(artifact.key),
+      ),
+    );
+    final stage = await keyDirectory.createTemp('.stage-');
     final release = Completer<void>();
     final entered = Completer<void>();
     final lease = FlowConversionCacheGuard(cache).use(() async {

@@ -1,12 +1,12 @@
 # Fbooks roadmap
 
-更新于 2026-12-29。具体验收步骤和环境要求见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
+更新于 2026-12-30。具体验收步骤和环境要求见[阅读器剩余任务](../tasks/reader-feature-backlog.md)。
 
 ## 阶段顺序
 
 | 优先级 | 方向 | 交付状态与剩余条件 |
 | --- | --- | --- |
-| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | [移动端固定页选词与平移](validation/epub-fixed-word-selection-20261220.md#双引擎选词与平移真机补验)已通过双端复验，桌面硬件补验见下文 |
+| P1 | [阅读排版与双引擎](../tasks/reader-feature-backlog.md#p1-阅读排版与双引擎) | EPUB 与可重排 KF8 已支持按章选择、整书原版阅读与位置接续。[收尾验收](validation/epub-cross-engine-position-20261220.md#2026-12-30-双引擎收尾验收)与硬件补验分开记录 |
 | P2 | [线上朗读](../tasks/reader-feature-backlog.md#p2-线上朗读) | 验证真机网络切换、音频中断和后台续播，分发前核实许可 |
 | P3 | [当前书籍问答](../tasks/reader-feature-backlog.md#p3-当前书籍问答) | 实现当前书籍内的检索、回答与引用跳转，验证切书隔离及端侧模型不可用时的处理 |
 
@@ -20,7 +20,8 @@ Windows、Linux 的浏览器收书与硬件出声，以及第三方文件交接�
 
 EPUB 和可重排 KF8 的标准阅读已支持段内图片、左右浮动环绕和正文音视频。
 Windows 和 Linux 的 [EPUB 原版阅读页](validation/desktop-original-20261224.md#2026-12-25-正式阅读页交互补验)已通过自动拖选、高亮保存与重开、跨章链接、菜单分页和窗口缩放验证。
-KF8 已验证单章加载、中文和图片显示。两端仍需用实体鼠标复验，并检查跨显示器缩放。
+两端还通过了 [KF8 整书跳转、两种格式高亮重开、跨引擎位置接续与失败恢复](validation/desktop-original-20261224.md#2026-12-30-双引擎工作区验收)。
+仍需用实体鼠标复验，并检查跨显示器缩放和标准阅读页的音画同步。
 书内音视频已通过[静音播放验证](validation/flow-inline-media-20261224.md)，硬件出声和音画同步待人工复验。
 
 ## 范围与暂缓事项

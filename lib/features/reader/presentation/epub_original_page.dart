@@ -1248,8 +1248,11 @@ class _OriginalChapterState extends State<_OriginalChapter> {
   Future<void> _open() async {
     try {
       final source = await widget.open(() => !mounted);
-      // iOS 全屏转场会改变视口高度，过早恢复原文位置可能拿不到 WebKit 回执。
-      if (mounted && !source.fixed && defaultTargetPlatform == TargetPlatform.iOS) {
+      // 全屏转场会改变 WebKit 视口高度，首次恢复和下一帧复核需要相同的尺寸。
+      if (mounted &&
+          !source.fixed &&
+          (defaultTargetPlatform == TargetPlatform.iOS ||
+              defaultTargetPlatform == TargetPlatform.macOS)) {
         final animation = ModalRoute.of(context)?.animation;
         while (mounted && animation?.status == AnimationStatus.forward) {
           await WidgetsBinding.instance.endOfFrame;

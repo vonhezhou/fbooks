@@ -239,6 +239,80 @@ Future<void> _highlight(WidgetTester tester, {required bool mouse}) async {
 
 void main() {
   setUpAll(loadSourcePreviewFonts);
+  testWidgets('跳转加载期间旧窗口的测量和拖选不能覆盖新的朗读位置', (tester) async {
+    final source = _Session();
+    final positions = <(int, int)>[];
+    final pages = <FlowPagination>[];
+    Widget app(int chapter, int offset) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
+        body: FlowBookSelectionView(
+          session: source,
+          initialPosition: TextOffsetLocator(
+            chapterIndex: chapter,
+            offset: 0,
+            textRange: FlowTextIndex(
+              source.chapters[chapter],
+            ).range(offset, offset + 1),
+          ),
+          positionRequest: chapter,
+          preferences: TextReadingPreferences.defaults,
+          onPositionChanged: (position) =>
+              positions.add((position.chapterIndex, position.textRange!.start)),
+          onChapterSelected: (_) {},
+          onPaginationChanged: pages.add,
+        ),
+      ),
+    );
+    await tester.pumpWidget(app(0, 43));
+    await tester.pumpAndSettle();
+    expect(positions.last, (0, 43));
+    positions.clear();
+
+    final old = tester.widget<FlowChapterRenderer>(
+      find.byType(FlowChapterRenderer),
+    );
+    final lastPage = pages.last;
+    pages.clear();
+    final pending = source.pending = Completer<FlowChapterWindow>();
+    await tester.pumpWidget(app(1, 0));
+    old.onPositionChanged(old.initialPosition);
+    expect(positions, isEmpty);
+    old.onPaginationChanged!(lastPage);
+    expect(pages, isEmpty);
+
+    final index = old.windowTextIndex!;
+    final drag = FlowSelectionBoundaryRequest(
+      direction: 1,
+      range: index.range(index.start, index.start + 5),
+    );
+    final expansion = old.onSelectionBoundary!(drag);
+    drag.cancel();
+    expect(await expansion, isFalse);
+
+    pending.complete(source.windows[1].first);
+    await tester.pumpAndSettle();
+    expect(positions, isNotEmpty);
+    expect(positions, everyElement((1, 0)));
+    expect(pages, isNotEmpty);
+
+    // 下一次跨章跳转失败，仍可接收当前章节的分页和位置。
+    final current = tester.widget<FlowChapterRenderer>(
+      find.byType(FlowChapterRenderer),
+    );
+    final currentPage = pages.last;
+    source.failNext = true;
+    await tester.pumpWidget(app(2, 10));
+    await tester.pumpAndSettle();
+    positions.clear();
+    pages.clear();
+    current.onPaginationChanged!(currentPage);
+    current.onPositionChanged(current.initialPosition);
+    expect(pages, hasLength(1));
+    expect(positions, [(1, 0)]);
+  });
+
   for (final layout in [
     (mode: TextReadingMode.paged, spread: false),
     (mode: TextReadingMode.scroll, spread: false),

@@ -346,6 +346,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
           })();
           """
       }
+      script += "return "
     #endif
     script += """
       (() => {
@@ -354,7 +355,7 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
         return [root.scrollWidth, root.scrollHeight];
       })()
       """
-    webView.evaluateJavaScript(script, in: nil, in: .defaultClient) { [weak self] result in
+    let finish: (Result<Any, Error>) -> Void = { [weak self] result in
       guard let self, self.page != nil, let web = self.view else { return }
       guard let size = try? result.get() as? [Double], size.count == 2,
         size[0] > 0, size[1] > 0
@@ -367,6 +368,26 @@ private final class OriginalBridge: NSObject, WKURLSchemeHandler, WKNavigationDe
       }
       self.channel.invokeMethod("ready", arguments: nil)
     }
+    #if os(macOS)
+      // AppKit 以零尺寸创建 WebView。文档可能已加载，首个可见字仍要等视口完成布局。
+      let readyScript = """
+        if (!window.innerWidth || !window.innerHeight) {
+          await new Promise(resolve => {
+            function laidOut() {
+              if (!window.innerWidth || !window.innerHeight) return;
+              window.removeEventListener('resize', laidOut);
+              resolve();
+            }
+            window.addEventListener('resize', laidOut);
+          });
+        }
+        \(script)
+        """
+      webView.callAsyncJavaScript(
+        readyScript, arguments: [:], in: nil, in: .defaultClient, completionHandler: finish)
+    #else
+      webView.evaluateJavaScript(script, in: nil, in: .defaultClient, completionHandler: finish)
+    #endif
   }
 
   // 从应用包读取，绝不从出版物或通道接收可执行文本。
