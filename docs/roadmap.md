@@ -16,13 +16,14 @@ EPUB 与可重排 KF8 的标准阅读聚焦常用 CSS、文字分页和图文音
 ## 等待环境
 
 按[环境清单](../tasks/reader-feature-backlog.md#等待环境)优先验证物理耳机和来电中断恢复。
-Windows、Linux 的浏览器收书与硬件出声，以及第三方文件交接可分项补验。
+Linux 已通过[浏览器代理传书](validation/desktop-original-20261224.md#浏览器传书)和[远程音频复验](validation/flow-inline-media-20261224.md#2026-12-30-linux-远程音频复验)。
+Windows、Linux 仍需验证浏览器直连收书。第三方文件交接另行补验。
 
 EPUB 和可重排 KF8 的标准阅读已支持段内图片、左右浮动环绕和正文音视频。
 Windows 和 Linux 已验证[整书跳转、跨引擎位置接续与失败恢复](validation/desktop-original-20261224.md#2026-12-30-双引擎工作区验收)，
 并用两种格式[复验原版拖选、高亮重开、点图和窗口缩放](validation/desktop-original-20261224.md#2026-12-30-桌面输入与缩放复验)。
 标准阅读页已通过[段内图文、音视频播控、离屏停止和数字音频回环](validation/flow-inline-media-20261224.md#2026-12-30-标准阅读页与数字音频回环)验证。
-仍需在实体桌面检查鼠标操作、跨屏 DPI、硬件出声与音画同步。
+实体鼠标和跨屏 DPI 仍待检查。当前测试主机无物理声卡，硬件出声、实际听感与音画同步暂缓。
 
 ## 范围与暂缓事项
 
