@@ -1921,6 +1921,9 @@ Linux 在 GTK 的 `get-child-position` 回调中直接分配正文矩形，避�
 [Windows](../windows/runner/epub_view.cpp)用 WebView2 的 InPrivate 控制器拦截虚拟域请求，
 [Linux](../linux/runner/epub_view.cc)用 WebKitGTK 临时上下文处理自定义协议。两端都按章开关通道，
 只把本章清单允许的资源交给视图，限制导航，禁用作者脚本，并通过响应头设置内容安全策略。
+WebView2 仅为可测量的可重排整章启用脚本引擎和网页消息，供宿主监听短按与窗口变化。
+解析器清除书内脚本和事件属性，所有资源响应再通过 `script-src 'none'` 阻止执行。
+宿主只接收当前章地址发来的视口坐标。固定页和分窗章关闭脚本引擎和网页消息。
 定位脚本跨调用保留同一页的分页状态。验证范围见[桌面原版阅读记录](validation/desktop-original-20261224.md)。
 
 原版默认连续滚动，完成整章映射的普通从左到右横排可在当前会话切换 CSS 多栏分页。
@@ -1994,7 +1997,7 @@ Windows 和 Linux 的音频沿用 `JustAudioEngine`，视频用 `media_kit` 软�
 独立 SVG 先经过 `LocalSvgImage` 清洗。[图片查看器](../lib/features/reader/presentation/epub_original_images.dart)
 支持缩放、复位和前后切换。带链接的图片优先跳转，可从“本章图片”单独查看。
 
-可测量的可重排整章支持点图和“阅读背景”。macOS 在 WebKit 隔离环境监听主文档短按，
+可测量的可重排整章支持点图和“阅读背景”。macOS 在 WebKit 隔离环境、Windows 在 WebView2 主文档监听可信短按，
 仅向应用回传视口比例坐标。图片与高亮共用命中检查，链接、已有选区和拖动不打开预览。
 固定页和窗口章节保留原书配色，仍可从菜单查看图片。
 

@@ -250,7 +250,7 @@
         const root = document.scrollingElement;
         dy = root ? Math.min(r.top, root.scrollHeight - root.clientHeight - window.scrollY) : r.top;
       }
-      window.scrollBy({left:dx,top:dy,behavior:'instant'});
+      window.scrollTo({left:window.scrollX+dx,top:window.scrollY+dy,behavior:'instant'});
     }
     if (!visible(box(n, start, end))) return null;
   }

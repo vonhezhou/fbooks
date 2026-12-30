@@ -20,6 +20,29 @@ using List = flutter::EncodableList;
 using Channel = flutter::MethodChannel<Value>;
 using Reply = flutter::MethodResult<Value>;
 
+// 与 macOS 一样只转发可信短按。坐标与定位脚本都按扣除滚动条后的可见视口换算。
+constexpr wchar_t kTapScript[] = LR"JS(
+  (() => {
+    let down;
+    document.addEventListener('mousedown', e => {
+      down = e.isTrusted && e.button === 0 ? e : null;
+    }, true);
+    document.addEventListener('click', e => {
+      const start = down;
+      down = null;
+      const viewport = window.visualViewport;
+      if (!viewport?.width || !viewport.height || !start ||
+          !e.isTrusted || e.button !== 0 || e.detail !== 1 ||
+          e.timeStamp - start.timeStamp > 350 || e.target.closest('a,button') ||
+          Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 8 ||
+          !window.getSelection()?.isCollapsed) return;
+      chrome.webview.postMessage(
+        Math.round(e.clientX * 100000 / viewport.width) + ',' +
+        Math.round(e.clientY * 100000 / viewport.height));
+    }, true);
+  })()
+)JS";
+
 std::wstring Wide(const std::string& s) {
   int len = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, s.c_str(), -1,
                                 nullptr, 0);
@@ -59,6 +82,7 @@ struct Chapter : std::enable_shared_from_this<Chapter> {
   HWND window;
   RECT rect{};
   bool started = false;
+  bool measure = false;
   std::string origin, page;
   ComPtr<ICoreWebView2Environment> env;
   ComPtr<ICoreWebView2Controller> controller;
@@ -93,9 +117,9 @@ struct Chapter : std::enable_shared_from_this<Chapter> {
       ComPtr<IStream> stream;
       std::wstring headers =
           L"Cache-Control: no-store\r\nX-Content-Type-Options: "
-          L"nosniff\r\nContent-Security-Policy: default-src 'none'; img-src "
-          L"'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
-          L"base-uri 'none'; form-action 'none'\r\n";
+          L"nosniff\r\nContent-Security-Policy: default-src 'none'; "
+          L"script-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; "
+          L"font-src 'self'; base-uri 'none'; form-action 'none'\r\n";
       if (bytes && mime && bytes->size() <= UINT_MAX) {
         stream.Attach(
             SHCreateMemStream(bytes->data(), static_cast<UINT>(bytes->size())));
@@ -131,11 +155,15 @@ struct Chapter : std::enable_shared_from_this<Chapter> {
     controller->get_CoreWebView2(&web);
     Bounds();
     ComPtr<ICoreWebView2Settings> settings;
-    web->get_Settings(&settings);
-    settings->put_IsScriptEnabled(FALSE);
+    // WebView2 关闭脚本也会阻止宿主注册的点击和 resize 回调。
+    // 仅可测量的整章需要这些回调。书内脚本和事件属性由解析器清除，响应 CSP 再次禁止执行。
+    if (FAILED(web->get_Settings(&settings)) ||
+        FAILED(settings->put_IsScriptEnabled(measure)) ||
+        FAILED(settings->put_IsWebMessageEnabled(measure)) ||
+        FAILED(settings->put_AreHostObjectsAllowed(FALSE)))
+      return Failed();
     settings->put_AreDevToolsEnabled(FALSE);
     settings->put_AreDefaultContextMenusEnabled(FALSE);
-    settings->put_AreHostObjectsAllowed(FALSE);
     settings->put_IsStatusBarEnabled(FALSE);
     settings->put_IsZoomControlEnabled(FALSE);
     const auto weak = weak_from_this();
@@ -195,8 +223,13 @@ struct Chapter : std::enable_shared_from_this<Chapter> {
             [weak](ICoreWebView2*,
                    ICoreWebView2WebMessageReceivedEventArgs* args) -> HRESULT {
               auto c = weak.lock();
+              if (!c || !c->measure) return S_OK;
+              LPWSTR source = nullptr;
+              if (FAILED(args->get_Source(&source))) return S_OK;
+              const bool current = Utf8FromUtf16(source) == c->page;
+              CoTaskMemFree(source);
               LPWSTR msg = nullptr;
-              if (c && SUCCEEDED(args->TryGetWebMessageAsString(&msg))) {
+              if (current && SUCCEEDED(args->TryGetWebMessageAsString(&msg))) {
                 unsigned x = 0, y = 0;
                 if (swscanf_s(msg, L"%u,%u", &x, &y) == 2 && x <= 100000 &&
                     y <= 100000)
@@ -219,13 +252,7 @@ struct Chapter : std::enable_shared_from_this<Chapter> {
                 COREWEBVIEW2_WEB_ERROR_STATUS error;
                 args->get_WebErrorStatus(&error);
                 if (success) {
-                  browser->ExecuteScript(
-                      L"document.addEventListener('click',e=>{if(!e.target."
-                      L"closest('a'))chrome.webview.postMessage(Math.round(e."
-                      L"clientX*100000/"
-                      L"innerWidth)+','+Math.round(e.clientY*100000/"
-                      L"innerHeight))})",
-                      nullptr);
+                  if (c->measure) browser->ExecuteScript(kTapScript, nullptr);
                   c->channel.InvokeMethod("ready", nullptr);
                 } else if (error !=
                            COREWEBVIEW2_WEB_ERROR_STATUS_OPERATION_CANCELED)
@@ -293,7 +320,10 @@ struct Chapter : std::enable_shared_from_this<Chapter> {
       reply->Success();
     } else if (method == "open") {
       auto* url = std::get_if<std::string>(Field(call.arguments(), "url"));
-      reply->Success(Value(url && page.empty() && Open(*url)));
+      if (!url || !page.empty()) return reply->Success(Value(false));
+      auto* enabled = std::get_if<bool>(Field(call.arguments(), "measure"));
+      measure = enabled && *enabled;
+      reply->Success(Value(Open(*url)));
     } else if (method == "bounds") {
       const auto& v = std::get<List>(*call.arguments());
       rect = {};
