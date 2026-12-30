@@ -1,6 +1,6 @@
 # 阅读器剩余任务
 
-更新于 2026-12-29。按[路线图](../docs/roadmap.md)排序，已验收内容见[历史记录](#历史记录)。
+更新于 2026-12-30。按[路线图](../docs/roadmap.md)排序，已验收内容见[历史记录](#历史记录)。
 
 ## P1 阅读排版与双引擎
 
@@ -9,6 +9,10 @@ EPUB 与 KF8 已接入[按章选择引擎与整书原版阅读](../docs/architec
 [EPUB 媒体回退](../test/data/reader/epub_web_chapter_test.dart)和 [KF8 原文接续](../test/data/reader/kf8_preview_test.dart)。
 
 移动端[固定页选词与平移](../docs/validation/epub-fixed-word-selection-20261220.md#双引擎选词与平移真机补验)已通过双端复验。桌面硬件补验见[等待环境](#等待环境)。
+
+- [ ] 跟踪 [Linux KF8 首次高亮未写入](../docs/validation/desktop-original-20261224.md#linux-首次高亮未写入)。
+  提前调用可复现空选区，正常按钮点击、X11 拖选及重开均通过。首轮缺少映射状态，原因未定。
+  若按钮可用后仍未写入，保留原始选区、映射结果和保存回执，按中断步骤排查。
 
 ## P2 线上朗读
 
@@ -60,6 +64,7 @@ EPUB 与 KF8 已接入[按章选择引擎与整书原版阅读](../docs/architec
 
 ## 历史记录
 
+- [2026-12-30 Windows 与 Linux 的 KF8 整书跳转、EPUB 与 KF8 高亮重开、双引擎接续和异常恢复](../docs/validation/desktop-original-20261224.md#2026-12-30-双引擎工作区验收)
 - [2026-12-29 iPhone EPUB 原版视口空采样修复与 12 轮真机复核](../docs/validation/epub-cross-engine-position-20261220.md#iphone-epub-中段视口复核)
 - 2026-12-29 双端真机[自动选引擎、整书跳转与异常恢复](../docs/validation/epub-cross-engine-position-20261220.md#android-自动选引擎整书跳转与异常恢复)和[浮动图长章跨窗跟随与高亮](../docs/validation/flow-inline-media-20261224.md#2026-12-29-浮动图长章真机补验)
 - [2026-12-29 EPUB 与 KF8 双端真机跨章、冷启动及高亮补验](../docs/validation/epub-cross-engine-position-20261220.md#2026-12-29-epub-与-kf8-真机重开)

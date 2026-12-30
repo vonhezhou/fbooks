@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:fbooks/application/reader/epub_original.dart';
 import 'package:fbooks/application/reader/flow_original_offsets.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
@@ -60,6 +63,83 @@ void main() {
       variant: TargetPlatformVariant.only(TargetPlatform.iOS),
     );
   }
+
+  testWidgets('桌面 KF8 在原文映射完成后开放高亮，首次点击排除段首缩进', (tester) async {
+    const chapter = FlowChapter(
+      index: 0,
+      title: '章',
+      text: '  There was nothing',
+      sourceKey: 'mobi:a.html',
+      blocks: [FlowBlock.text([FlowInline(text: '  There was nothing')])],
+    );
+    const factory = MethodChannel('fbooks/epub-desktop');
+    const script = 'assets/reader/epub_position.js';
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final viewport = Completer<String>();
+    String? request;
+    // 只模拟桌面脚本资源与宿主，坐标和引文仍由实际阅读页计算。
+    messenger.setMockMessageHandler('flutter/assets', (message) async {
+      if (const StringCodec().decodeMessage(message) != script) return null;
+      return ByteData.sublistView(utf8.encode('locate'));
+    });
+    addTearDown(() {
+      messenger.setMockMessageHandler('flutter/assets', null);
+      rootBundle.evict(script);
+    });
+    final annotations = <(String, int?, int?)>[];
+    late MethodChannel channel;
+    messenger.setMockMethodCallHandler(factory, (call) async {
+      channel = MethodChannel('fbooks/epub-original/${call.arguments}');
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'open') return true;
+        if (call.method != 'evaluate') return null;
+        if (call.arguments == 'locate(-2)') {
+          return jsonEncode([chapter.text, 0, 13]);
+        }
+        request = call.arguments as String;
+        return viewport.future;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      return true;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(factory, null));
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: EpubOriginalPage(
+          initialChapter: 0,
+          session: _Session(chapter),
+          open: (_, _, _) async => _Preview(chapter),
+          onAnnotate: (locator, quote, _) async {
+            final range = (locator as TextOffsetLocator).textRange;
+            annotations.add((quote, range?.start, range?.end));
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    // 网页已加载，首次视口回执仍在途中。
+    final ready = messenger.handlePlatformMessage(
+      channel.name,
+      channel.codec.encodeMethodCall(const MethodCall('ready')),
+      (_) {},
+    );
+    await tester.pump();
+    expect(request, 'locate(-1)');
+    final highlight = find.byIcon(Icons.highlight);
+    expect(highlight, findsNothing);
+    viewport.complete(jsonEncode([chapter.text, 2, 0, 0, 1280, 608]));
+    await tester.pumpAndSettle();
+    await ready;
+    await tester.tap(highlight);
+    await tester.pumpAndSettle();
+    expect(annotations, [('There was n', 0, 9)]);
+    await tester.pumpWidget(const SizedBox());
+  }, variant: const TargetPlatformVariant({
+    TargetPlatform.linux,
+    TargetPlatform.windows,
+  }));
 
   testWidgets('KF8 同章批注跳转拒绝漂移的首字，视口稳定后可再次跳转', (tester) async {
     const chapter = FlowChapter(
