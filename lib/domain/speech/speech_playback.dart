@@ -1,5 +1,7 @@
 import 'package:fbooks/domain/reading/reading_locator.dart';
 
+enum SpeechSource { system, edge, mimo }
+
 enum SpeechGender {
   female,
   male;
@@ -81,6 +83,7 @@ class SpeechCheckpoint {
     this.rate = .5,
     this.recentSystem = const [],
     this.recentEdge = const [],
+    this.recentMimo = const [],
   });
   final List<SpeechQueueItem> queue;
   final int index;
@@ -88,6 +91,7 @@ class SpeechCheckpoint {
   final double rate;
   final List<String> recentSystem;
   final List<String> recentEdge;
+  final List<String> recentMimo;
 
   SpeechCheckpoint copyWith({
     List<SpeechQueueItem>? queue,
@@ -96,6 +100,7 @@ class SpeechCheckpoint {
     double? rate,
     List<String>? recentSystem,
     List<String>? recentEdge,
+    List<String>? recentMimo,
   }) => SpeechCheckpoint(
     queue: queue ?? this.queue,
     index: index ?? this.index,
@@ -103,6 +108,7 @@ class SpeechCheckpoint {
     rate: rate ?? this.rate,
     recentSystem: recentSystem ?? this.recentSystem,
     recentEdge: recentEdge ?? this.recentEdge,
+    recentMimo: recentMimo ?? this.recentMimo,
   );
 }
 

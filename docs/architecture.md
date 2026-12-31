@@ -429,11 +429,11 @@ Drift 按运行时类型检查重复实例。双端同步、备份恢复和并�
   文字分页锚点跳过上一段尾部空白，确保字符恢复仍落在当前页。PDF 导航完成
   后以最新请求目标页打破相同可见面积的平局，过期导航结果不提交位置。
 
-## 后台系统朗读
+## 后台朗读
 
 - 文字阅读工具栏从当前位置建立朗读队列，共用 TXT、EPUB、MOBI、FB2、Markdown
-  与受限 HTML 的 `FlowReadingSession`。漫画和 PDF 暂无该入口。系统语音、Edge 语音和持久化
-  经 `SpeechEngine`、`SpeechPlaybackRepository` 装配，媒体控制经 `SpeechMedia` 装配。
+  与受限 HTML 的 `FlowReadingSession`。漫画和 PDF 暂无该入口。系统、Edge、MiMo
+  通过 `SpeechEngine` 提供朗读，持久化和媒体控制分别经 `SpeechPlaybackRepository` 和 `SpeechMedia` 装配。
 - `speechPassages` 保留原文空白，在句末、换行和约 280 个 UTF-16 单元处分段，
   长度边界避开代理对。每段使用 `FlowTextIndex` 的章节身份、修订和规范范围。
   从光标所在段开始，暂停和进程恢复重播当前段，已完成段落保存结束光标。
@@ -441,12 +441,21 @@ Drift 按运行时类型检查重复实例。双端同步、备份恢复和并�
   写入串行执行，当前段保存成功后才朗读。重启恢复为暂停，书籍缺失、正文修订、
   离线语音消失和持久化失败均保留队列，用户可修复后重试或从阅读页重新开始。
   该键属于设备播放状态，当前 ZIP 备份范围沿用既有白名单。
-- 系统离线朗读为默认值。用户在朗读面板确认后才读取 Edge 语音列表，播放时按队列顺序逐段发送当前正文。
-  授权与线上语音选择仅保留在当前控制器内。切换引擎时暂停，切回离线或关闭会话后，迟到的语音列表不得覆盖当前状态。
-- [Edge 适配器](../lib/data/speech/edge_speech_engine.dart)用 `dart_edge_tts` 收集单段音频，拒绝错误请求编号、
-  缺失结束事件和超过 4 MiB 的结果。用 `tts_flow_dart` 检查 MP3 帧头后，通过独立的 `JustAudioEngine`
-  播放临时文件。只有播放完成回执才能推进原文位置。停止等待订阅和播放器释放，正常结束、取消与异常均清理临时目录。
-  网络或播放失败保留当前段，用户可重试或切回系统语音。线上错误提示不展示服务端异常原文。
+- 默认使用系统离线朗读。每次切入 Edge 或 MiMo 都需确认，试听只发送固定示例，播放只提交当前段。
+  [朗读控制器](../lib/application/speech/speech_controller.dart)仅在本次会话保留线上授权和选中的线上音色。
+  切源会暂停并保留当前段，旧请求的音色列表和完成回执不能覆盖新状态。各来源最近使用的音色 ID
+  分开写入 `speech-playback.v1`，旧记录缺少 `recentMimo` 时按空列表读取。
+- [流式朗读引擎](../lib/data/speech/flow_speech_engine.dart)通过 `tts_flow_dart` 的 `TtsFlow`
+  驱动合成，用 `tts_flow_flutter` 的 `StreamAudioOutput` 边接收边播放，音频无需写入临时文件。
+  合成成功且收到设备播放完成回执后才推进原文位置。停止会取消合成与播放。网络或播放失败保留当前段，
+  用户可重试或切回系统语音。线上错误提示不展示服务端异常原文。
+- [Edge 适配器](../lib/data/speech/edge_speech_engine.dart)在授权后用 `dart_edge_tts` 查询语音列表，
+  按完整 MP3 帧交付音频，保留最后一帧等待正常结束。请求编号不符、帧不完整、缺失结束事件
+  或单段超过 4 MiB 均按失败处理。
+- MiMo 使用 `tts_flow_mimo` 的 `MimoTtsEngine`，按 24 kHz 单声道 PCM16 播放。
+  缺失 `[DONE]` 或没有音频时按失败处理。当前模型不支持调速，面板隐藏语速控件。
+  [MiMo 密钥](../lib/data/speech/secure_mimo_api_key_store.dart)仅存本机安全存储，保存密钥不会授权朗读。
+  停止时释放持有密钥的会话。更换或删除密钥前先退出当前 MiMo 会话，下次启用时重新读取。
 - 播放会话独立于阅读页，按需加载搜索正文或当前章，结束后关闭会话。传输命令
   使用代次取消，迟到的章节和语音结果不推进新队列。系统停止等待原生取消信号，
   三秒内未确认时显示失败并保留当前段，避免旧回调接管下一次朗读。
@@ -1528,6 +1537,10 @@ Inspector布局接口可查约束/尺寸，无需表达式编译，不调用业�
 
 ### Linux 本地安装包
 
+- 先按 [README 的桌面构建说明](../README.md#desktop-builds)安装 WebKitGTK、PulseAudio、FFmpeg、
+  Opus、Ogg 和 GStreamer 开发库。Flutter 构建会同时编译流式播放器和解码插件。
+  直接复制 bundle 时需检查目标机的动态库，其中 `libstream_audio_linux.so` 依赖
+  `libopusfile0` 提供的 `libopusfile.so.0`。线上朗读需要当前用户会话有 PulseAudio 或 `pipewire-pulse` 服务。
 - 目标为 Ubuntu 24.04 amd64。在 Linux Release 构建环境另装 `dpkg-dev`、
   `desktop-file-utils` 和 Python 3，先执行 `tool/flutter build linux --release`，
   再执行 `python3 tool/build_linux_deb.py --revision 1`。脚本读取产物的

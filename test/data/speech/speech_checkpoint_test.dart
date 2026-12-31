@@ -31,6 +31,7 @@ void main() {
         rate: .7,
         recentSystem: ['installed'],
         recentEdge: ['online'],
+        recentMimo: ['reader'],
       );
       final repo = SharedPreferencesSpeechRepository();
       await repo.save(value);
@@ -39,11 +40,38 @@ void main() {
       expect(loaded.rate, .7);
       expect(loaded.recentSystem, ['installed']);
       expect(loaded.recentEdge, ['online']);
+      expect(loaded.recentMimo, ['reader']);
       expect(loaded.queue.single.locator.textRange!.chapterKey, 'body');
       expect(loaded.queue.single.locator.chapterIndex, 3);
       expect(loaded.queue.single.locator.textRange!.end, 11);
     },
   );
+  test('旧版 v1 保留系统音色与 Edge 历史，MiMo 最近音色可缺省且独立限五条', () {
+    final legacy = {
+      'version': 1,
+      'index': 0,
+      'voice': 'local',
+      'rate': .6,
+      'recentSystem': ['local'],
+      'recentEdge': ['edge'],
+      'queue': [],
+    };
+    final old = decodeSpeechCheckpoint(jsonEncode(legacy));
+    expect(old.voiceId, 'local');
+    expect(old.recentEdge, ['edge']);
+    expect(old.recentMimo, isEmpty);
+    final withMimo = decodeSpeechCheckpoint(
+      jsonEncode({
+        ...legacy,
+        'recentMimo': ['a', 1, 'b', 'a', 'c', 'd', 'e', 'f'],
+      }),
+    );
+    expect(withMimo.recentMimo, ['a', 'b', 'c', 'd', 'e']);
+    expect(jsonDecode(encodeSpeechCheckpoint(withMimo)), {
+      ...legacy,
+      'recentMimo': ['a', 'b', 'c', 'd', 'e'],
+    });
+  });
   test('invalid version, rate and queue cursor are rejected', () {
     final valid = jsonDecode(
       encodeSpeechCheckpoint(const SpeechCheckpoint()),

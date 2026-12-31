@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  audio_decoder
   desktop_drop
   disk_usage
   flutter_secure_storage_windows
@@ -18,6 +19,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
   jni
+  stream_audio_windows
 )
 
 set(PLUGIN_BUNDLED_LIBRARIES)

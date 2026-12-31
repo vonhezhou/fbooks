@@ -41,6 +41,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.13.1"
+  audio_decoder:
+    dependency: transitive
+    description:
+      name: audio_decoder
+      sha256: "116d71853a934ede4d2afe31a1dabfb9fe5bb50efe3df4d798dc546cf6604c9f"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.8.1"
   audio_service:
     dependency: "direct main"
     description:
@@ -1442,6 +1450,69 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.0"
+  stream_audio:
+    dependency: transitive
+    description:
+      path: "packages/stream_audio"
+      ref: "v0.2.0"
+      resolved-ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      url: "https://github.com/vonhezhou/stream_audio.git"
+    source: git
+    version: "0.2.0"
+  stream_audio_android:
+    dependency: transitive
+    description:
+      path: "packages/stream_audio_android"
+      ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      resolved-ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      url: "https://github.com/vonhezhou/stream_audio.git"
+    source: git
+    version: "0.2.0"
+  stream_audio_darwin:
+    dependency: transitive
+    description:
+      path: "packages/stream_audio_darwin"
+      ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      resolved-ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      url: "https://github.com/vonhezhou/stream_audio.git"
+    source: git
+    version: "0.2.0"
+  stream_audio_desktop:
+    dependency: transitive
+    description:
+      path: "packages/stream_audio_desktop"
+      ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      resolved-ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      url: "https://github.com/vonhezhou/stream_audio.git"
+    source: git
+    version: "0.2.0"
+  stream_audio_linux:
+    dependency: transitive
+    description:
+      path: "packages/stream_audio_linux"
+      ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      resolved-ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      url: "https://github.com/vonhezhou/stream_audio.git"
+    source: git
+    version: "0.2.0"
+  stream_audio_platform_interface:
+    dependency: transitive
+    description:
+      path: "packages/stream_audio_platform_interface"
+      ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      resolved-ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      url: "https://github.com/vonhezhou/stream_audio.git"
+    source: git
+    version: "0.2.0"
+  stream_audio_windows:
+    dependency: transitive
+    description:
+      path: "packages/stream_audio_windows"
+      ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      resolved-ref: "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
+      url: "https://github.com/vonhezhou/stream_audio.git"
+    source: git
+    version: "0.2.0"
   stream_channel:
     dependency: transitive
     description:
@@ -1502,11 +1573,29 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/tts_flow_dart"
-      ref: "4f9391e9a0d09fa4741af60b59096247b2024f6f"
-      resolved-ref: "4f9391e9a0d09fa4741af60b59096247b2024f6f"
+      ref: "3a887fccc95a76cb2ebd9397e78872e5c4cc7f20"
+      resolved-ref: "3a887fccc95a76cb2ebd9397e78872e5c4cc7f20"
       url: "https://github.com/vonhezhou/tts_flow.git"
     source: git
-    version: "0.2.0"
+    version: "0.4.0"
+  tts_flow_flutter:
+    dependency: "direct main"
+    description:
+      path: "packages/tts_flow_flutter"
+      ref: "3a887fccc95a76cb2ebd9397e78872e5c4cc7f20"
+      resolved-ref: "3a887fccc95a76cb2ebd9397e78872e5c4cc7f20"
+      url: "https://github.com/vonhezhou/tts_flow.git"
+    source: git
+    version: "0.4.0"
+  tts_flow_mimo:
+    dependency: "direct main"
+    description:
+      path: "packages/tts_flow_mimo"
+      ref: "3a887fccc95a76cb2ebd9397e78872e5c4cc7f20"
+      resolved-ref: "3a887fccc95a76cb2ebd9397e78872e5c4cc7f20"
+      url: "https://github.com/vonhezhou/tts_flow.git"
+    source: git
+    version: "0.4.0"
   tuple:
     dependency: transitive
     description:

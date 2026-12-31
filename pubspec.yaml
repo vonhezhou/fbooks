@@ -88,8 +88,18 @@ dependencies:
   tts_flow_dart:
     git:
       url: https://github.com/vonhezhou/tts_flow.git
-      ref: 4f9391e9a0d09fa4741af60b59096247b2024f6f
+      ref: 3a887fccc95a76cb2ebd9397e78872e5c4cc7f20
       path: packages/tts_flow_dart
+  tts_flow_flutter:
+    git:
+      url: https://github.com/vonhezhou/tts_flow.git
+      ref: 3a887fccc95a76cb2ebd9397e78872e5c4cc7f20
+      path: packages/tts_flow_flutter
+  tts_flow_mimo:
+    git:
+      url: https://github.com/vonhezhou/tts_flow.git
+      ref: 3a887fccc95a76cb2ebd9397e78872e5c4cc7f20
+      path: packages/tts_flow_mimo
   audio_service: ^0.18.19
   audio_session: ^0.2.4
   video_player: ^2.11.1

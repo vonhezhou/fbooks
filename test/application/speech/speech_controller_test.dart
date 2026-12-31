@@ -26,15 +26,21 @@ SpeechQueueItem book(String id, {TextOffsetLocator locator = beginning}) =>
     SpeechQueueItem(publicationId: id, title: id, locator: locator);
 
 class SpeechTestEngine implements SpeechEngine {
+  SpeechTestEngine({
+    this.voice = const SpeechVoice(id: 'voice', name: 'Voice', locale: 'en-US'),
+  });
+  final SpeechVoice voice;
   final utterances = <String>[];
   final pending = <Completer<bool>>[];
   bool fail = false;
   Completer<void>? initializeGate;
+  int initializations = 0;
   @override
   Future<List<SpeechVoice>> initialize() async {
+    initializations++;
     await initializeGate?.future;
     if (fail) throw StateError('Speech unavailable');
-    return const [SpeechVoice(id: 'voice', name: 'Voice', locale: 'en-US')];
+    return [voice];
   }
 
   @override
@@ -201,10 +207,14 @@ void main() {
     expect(engine.utterances.last, 'First sentence.');
   });
 
-  test('最近音色按引擎隔离、去重限五条，清空队列保留选择记录', () async {
+  test('三种来源的音色各自去重，线上选择限本次会话，重启仍有最近记录', () async {
+    final engines = {
+      SpeechSource.edge: SpeechTestEngine(),
+      SpeechSource.mimo: SpeechTestEngine(),
+    };
     final c = SpeechController(
       engine: engine,
-      onlineEngine: SpeechTestEngine(),
+      onlineEngines: engines,
       repository: store,
       publications: publications,
       sessions: sessions,
@@ -212,28 +222,51 @@ void main() {
     for (final id in ['a', 'b', 'c', 'd', 'e', 'f', 'b']) {
       await c.configure(voiceId: id);
     }
-    await c.setOnline(true);
+    await c.setSource(SpeechSource.edge);
     expect(c.recentVoices, isEmpty);
     await c.configure(voiceId: 'online');
+    await c.setSource(SpeechSource.mimo);
+    expect(c.selectedVoice, isNull);
+    expect(c.recentVoices, isEmpty);
+    for (final id in ['m', 'n', 'o', 'p', 'q', 'r', 'n']) {
+      await c.configure(voiceId: id);
+    }
     await c.stop();
+    expect(c.recentVoices, ['n', 'r', 'q', 'p', 'o']);
+    await c.setSource(SpeechSource.edge);
+    expect(c.selectedVoice, 'online');
     expect(c.recentVoices, ['online']);
+    await c.setSource(SpeechSource.mimo);
+    expect(c.selectedVoice, 'n');
     await c.close();
-    await controller.initialize();
-    expect(controller.online, isFalse);
-    expect(controller.recentVoices, ['b', 'f', 'e', 'd', 'c']);
+    final restored = SpeechController(
+      engine: engine,
+      onlineEngines: engines,
+      repository: store,
+      publications: publications,
+      sessions: sessions,
+    );
+    addTearDown(restored.close);
+    await restored.initialize();
+    expect(restored.source, SpeechSource.system);
+    expect(restored.selectedVoice, 'b');
+    expect(restored.recentVoices, ['b', 'f', 'e', 'd', 'c']);
+    await restored.setSource(SpeechSource.mimo);
+    expect(restored.selectedVoice, isNull);
+    expect(restored.recentVoices, ['n', 'r', 'q', 'p', 'o']);
   });
 
   test('线上断流保留当前句和系统语音，切换及重启均不自动发送', () async {
     final edge = SpeechTestEngine();
     final c = SpeechController(
       engine: engine,
-      onlineEngine: edge,
+      onlineEngines: {SpeechSource.edge: edge},
       repository: store,
       publications: publications,
       sessions: sessions,
     );
     await c.configure(voiceId: 'voice');
-    await c.setOnline(true);
+    await c.setSource(SpeechSource.edge);
     await speechTick();
     expect(edge.utterances, isEmpty);
     await c.add(
@@ -248,12 +281,12 @@ void main() {
     expect(store.value.queue.single.locator.textRange!.start, 14);
     await c.configure(voiceId: 'edge-only');
     expect(store.value.voiceId, 'voice');
-    await c.setOnline(false);
+    await c.setSource(SpeechSource.system);
     expect(engine.utterances, isEmpty);
     await c.play();
     await speechTick();
     expect(engine.utterances, ['Second sentence!']);
-    await c.setOnline(true);
+    await c.setSource(SpeechSource.edge);
     await c.close();
     await controller.initialize();
     expect(controller.online, isFalse);
@@ -266,18 +299,98 @@ void main() {
     final edge = SpeechTestEngine()..initializeGate = Completer<void>();
     final c = SpeechController(
       engine: engine,
-      onlineEngine: edge,
+      onlineEngines: {SpeechSource.edge: edge},
       repository: store,
       publications: publications,
       sessions: sessions,
     );
-    await c.setOnline(true);
-    await c.setOnline(false);
+    await c.setSource(SpeechSource.edge);
+    await speechTick();
+    expect(edge.initializations, 1);
+    await c.setSource(SpeechSource.system);
     edge.initializeGate!.complete();
     await speechTick();
     expect(c.online, isFalse);
     expect(c.state.voices, isEmpty);
     await c.close();
+  });
+
+  test('切源同时打开音色面板只加载新来源，迟到的旧列表不能回写', () async {
+    final edge = SpeechTestEngine()..initializeGate = Completer<void>();
+    final mimo = SpeechTestEngine(
+      voice: const SpeechVoice(id: 'mimo', name: 'MiMo', locale: 'zh-CN'),
+    );
+    final c = SpeechController(
+      engine: engine,
+      onlineEngines: {SpeechSource.edge: edge, SpeechSource.mimo: mimo},
+      repository: store,
+      publications: publications,
+      sessions: sessions,
+    );
+    addTearDown(c.close);
+    await c.setSource(SpeechSource.edge);
+    await speechTick();
+    expect(edge.initializations, 1);
+    await Future.wait([c.setSource(SpeechSource.mimo), c.loadVoices()]);
+    expect(c.state.voices.single.id, 'mimo');
+    edge.initializeGate!.complete();
+    await speechTick();
+    expect(c.state.voices.single.id, 'mimo');
+    expect(mimo.initializations, 1);
+    expect(edge.initializations, 1);
+    final preview = c.preview(c.state.voices.single);
+    await speechTick();
+    final offline = c.setSource(SpeechSource.system);
+    mimo.finish();
+    await offline;
+    expect(await preview, isFalse);
+    expect(c.state.voices, isEmpty);
+  });
+
+  test('线上切源使旧完成回执立即失效，暂停后手动从原句继续', () async {
+    final edge = SpeechTestEngine();
+    final mimo = SpeechTestEngine();
+    final media = _SpeechMedia();
+    final c = SpeechController(
+      engine: engine,
+      onlineEngines: {SpeechSource.edge: edge, SpeechSource.mimo: mimo},
+      repository: store,
+      publications: publications,
+      sessions: sessions,
+      media: media,
+    );
+    addTearDown(c.close);
+    await c.setSource(SpeechSource.edge);
+    await c.add(book('one'), play: true);
+    await speechTick();
+    final switchSource = c.setSource(SpeechSource.mimo);
+    edge.finish();
+    await switchSource;
+    await speechTick();
+    expect(c.state.status, SpeechPlaybackStatus.paused);
+    expect(c.state.passage, 'First sentence.');
+    expect(store.value.queue.single.locator.textRange!.start, 0);
+    expect(media.active, isFalse);
+    expect(mimo.utterances, isEmpty);
+    await c.play();
+    await speechTick();
+    expect(mimo.utterances, ['First sentence.']);
+    await Future.wait([c.setSource(SpeechSource.system), c.play()]);
+    await speechTick();
+    expect(c.source, SpeechSource.system);
+    expect(mimo.pending.single.isCompleted, isTrue);
+    expect(engine.utterances, ['First sentence.']);
+    expect(edge.utterances, ['First sentence.']);
+  });
+
+  test('未配置的来源不能触发正文发送或丢失当前队列', () async {
+    await controller.add(book('one'));
+    expect(controller.hasSource(SpeechSource.mimo), isFalse);
+    await controller.setSource(SpeechSource.mimo);
+    expect(controller.state.status, SpeechPlaybackStatus.failed);
+    expect(controller.state.current!.publicationId, 'one');
+    expect(controller.source, SpeechSource.system);
+    expect(engine.utterances, isEmpty);
   });
 
   test(

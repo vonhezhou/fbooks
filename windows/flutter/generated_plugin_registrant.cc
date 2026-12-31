@@ -6,6 +6,7 @@
 
 #include "generated_plugin_registrant.h"
 
+#include <audio_decoder/audio_decoder_plugin_c_api.h>
 #include <desktop_drop/desktop_drop_plugin.h>
 #include <disk_usage/disk_usage_plugin_c_api.h>
 #include <flutter_secure_storage_windows/flutter_secure_storage_windows_plugin.h>
@@ -19,6 +20,8 @@
 #include <window_manager/window_manager_plugin.h>
 
 void RegisterPlugins(flutter::PluginRegistry* registry) {
+  AudioDecoderPluginCApiRegisterWithRegistrar(
+      registry->GetRegistrarForPlugin("AudioDecoderPluginCApi"));
   DesktopDropPluginRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("DesktopDropPlugin"));
   DiskUsagePluginCApiRegisterWithRegistrar(

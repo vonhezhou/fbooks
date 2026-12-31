@@ -37,6 +37,40 @@ class _Engine extends support.SpeechTestEngine {
 }
 
 void main() {
+  testWidgets('切换线上来源后，旧选择器不能试听或保存同名音色', (tester) async {
+    final mimo = support.SpeechTestEngine();
+    final controller = SpeechController(
+      engine: support.SpeechTestEngine(),
+      onlineEngines: {
+        SpeechSource.edge: support.SpeechTestEngine(),
+        SpeechSource.mimo: mimo,
+      },
+      repository: support.SpeechTestStore(),
+      publications: support.SpeechTestPublications(),
+      sessions: support.SpeechTestSessions(),
+    );
+    await controller.setSource(SpeechSource.edge);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: VoicePickerTile(controller: controller)),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('speech-voice')));
+    await tester.pumpAndSettle();
+    await controller.setSource(SpeechSource.mimo);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.play_circle_outline));
+    await tester.pumpAndSettle();
+    expect(mimo.utterances, isEmpty);
+    await tester.tap(find.text('Voice'));
+    await tester.pumpAndSettle();
+    expect(controller.selectedVoice, isNull);
+    expect(controller.recentVoices, isEmpty);
+    await controller.close();
+  });
+
   testWidgets('离线音色加载失败可以重试，无性别信息时隐藏筛选', (tester) async {
     final engine = support.SpeechTestEngine()..fail = true;
     final controller = SpeechController(

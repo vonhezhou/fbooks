@@ -24,23 +24,31 @@ abstract interface class SpeechMedia {
 class SpeechController {
   SpeechController({
     required this.engine,
-    this.onlineEngine,
+    Map<SpeechSource, SpeechEngine> onlineEngines = const {},
     required this.repository,
     required this.publications,
     required this.sessions,
     this.media,
     this.closeMediaOnDispose = true,
-  });
+  }) : _engines = {...onlineEngines, SpeechSource.system: engine};
   final SpeechEngine engine;
-  final SpeechEngine? onlineEngine;
-  bool _online = false;
-  bool get online => _online;
-  String? _onlineVoice;
+  final Map<SpeechSource, SpeechEngine> _engines;
+  SpeechSource _source = SpeechSource.system;
+  SpeechSource? _pendingSource;
+  SpeechSource get source => _source;
+  bool get online => source != SpeechSource.system;
+  bool hasSource(SpeechSource value) => _engines.containsKey(value);
+  SpeechEngine get _activeEngine => _engines[source]!;
+
+  // 线上授权与选中的音色仅在本次会话有效，最近使用记录按来源分别保存。
+  final _onlineVoices = <SpeechSource, String>{};
   String? get selectedVoice =>
-      online ? _onlineVoice : _state.checkpoint.voiceId;
-  List<String> get recentVoices =>
-      online ? _state.checkpoint.recentEdge : _state.checkpoint.recentSystem;
-  SpeechEngine get _activeEngine => online ? onlineEngine! : engine;
+      online ? _onlineVoices[source] : _state.checkpoint.voiceId;
+  List<String> get recentVoices => switch (source) {
+    SpeechSource.system => _state.checkpoint.recentSystem,
+    SpeechSource.edge => _state.checkpoint.recentEdge,
+    SpeechSource.mimo => _state.checkpoint.recentMimo,
+  };
   final SpeechPlaybackRepository repository;
   final PublicationRepository publications;
   final FlowReadingSessionFactory sessions;
@@ -112,6 +120,7 @@ class SpeechController {
       try {
         await initialize();
         await _activeEngine.stop();
+        if (!_closed && _pendingSource != null) await _switchSource();
         if (!_valid(token)) return;
         await action(token);
       } catch (error) {
@@ -180,29 +189,43 @@ class SpeechController {
     if (_valid(token)) _launch(token);
   });
 
-  // 线上授权只在本次运行中有效，检查点始终保存系统语音。
-  Future<void> setOnline(bool enabled) => _command((token) async {
-    if (enabled && onlineEngine == null) {
-      throw StateError('Online speech unavailable');
+  Future<void> setSource(SpeechSource value) {
+    if (!hasSource(value)) {
+      return _command(
+        (_) async => throw StateError('Speech source unavailable'),
+      );
     }
+    _pendingSource = value;
+    return _command((token) async {
+      await _save();
+      if (online && _valid(token)) unawaited(loadVoices());
+    });
+  }
+
+  // 紧接着的播放命令可以取代前一条命令，但不能撤销用户刚刚切回离线的选择。
+  Future<void> _switchSource() async {
     await media?.setActive(false);
-    if (!_valid(token)) return;
-    _online = enabled;
-    _state = SpeechPlayback(checkpoint: _state.checkpoint);
+    if (_closed) return;
+    _source = _pendingSource!;
+    _pendingSource = null;
+    _state = SpeechPlayback(
+      checkpoint: _state.checkpoint,
+      passage: _state.passage,
+    );
     _emit(
       _state.current == null
           ? SpeechPlaybackStatus.idle
           : SpeechPlaybackStatus.paused,
     );
-    await _save();
-    if (enabled && _valid(token)) unawaited(loadVoices());
-  });
+  }
 
   Future<void>? _loadingVoices;
   int? _loadingEpoch;
 
   Future<void> loadVoices() async {
     final token = _epoch;
+    // 与切源同时打开音色面板时，等旧播放器停止后再读取新列表。
+    await _commands;
     await initialize();
     if (!_valid(token) || _state.voices.isNotEmpty) return;
     if (_loadingEpoch == token) return _loadingVoices;
@@ -245,7 +268,7 @@ class SpeechController {
         if (rate != null && (!rate.isFinite || rate < .1 || rate > 1)) {
           throw ArgumentError('Invalid speech rate');
         }
-        if (online && voiceId != null) _onlineVoice = voiceId;
+        if (online && voiceId != null) _onlineVoices[source] = voiceId;
         final old = _state.checkpoint;
         final recent = voiceId == null
             ? null
@@ -254,8 +277,9 @@ class SpeechController {
           old.copyWith(
             voiceId: online ? null : voiceId,
             rate: rate,
-            recentSystem: online ? null : recent,
-            recentEdge: online ? recent : null,
+            recentSystem: source == SpeechSource.system ? recent : null,
+            recentEdge: source == SpeechSource.edge ? recent : null,
+            recentMimo: source == SpeechSource.mimo ? recent : null,
           ),
         );
         _emit(SpeechPlaybackStatus.paused);
@@ -350,6 +374,7 @@ class SpeechController {
 
   void _launch(int token) {
     _emit(SpeechPlaybackStatus.loading);
+    if (!_valid(token)) return;
     unawaited(
       _run(token).catchError((Object error) async {
         if (_valid(token)) {
@@ -391,11 +416,12 @@ class SpeechController {
 
   Future<bool> _playSample(int token, SpeechVoice voice) async {
     try {
-      return await _activeEngine.speak(
+      final played = await _activeEngine.speak(
         voice.sample,
         voice,
         _state.checkpoint.rate,
       );
+      return _valid(token) && played;
     } catch (_) {
       return false;
     } finally {
@@ -457,6 +483,7 @@ class SpeechController {
             await _save();
             if (!_valid(token)) return;
             _emit(SpeechPlaybackStatus.playing, passage: passage.text);
+            if (!_valid(token)) return;
             final selected = selectedVoice;
             final voice = selected == null
                 ? voices.first

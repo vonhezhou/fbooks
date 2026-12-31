@@ -117,9 +117,12 @@ import 'package:fbooks/data/reader/platform_reader_hardware_keys.dart';
 import 'package:fbooks/application/speech/speech_controller.dart';
 import 'package:fbooks/application/library/wifi_transfer.dart';
 import 'package:fbooks/data/import/local_wifi_transfer.dart';
+import 'package:fbooks/domain/speech/mimo_api_key_store.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/data/speech/shared_preferences_speech_repository.dart';
 import 'package:fbooks/data/speech/edge_speech_engine.dart';
+import 'package:fbooks/data/speech/flow_speech_engine.dart';
+import 'package:fbooks/data/speech/secure_mimo_api_key_store.dart';
 import 'package:fbooks/data/speech/system_speech_engine.dart';
 import 'package:fbooks/data/speech/system_speech_media.dart';
 
@@ -1779,7 +1782,19 @@ final effectivePdfReadingPreferencesProvider =
       return values[1] ?? values[0]!;
     });
 final edgeSpeechEngineProvider = Provider<SpeechEngine>((ref) {
-  final engine = EdgeSpeechEngine(JustAudioEngine.new);
+  final engine = FlowSpeechEngine(createEngine: () async => EdgeTtsEngine());
+  ref.onDispose(() => unawaited(engine.close()));
+  return engine;
+});
+final _mimoKeysProvider = Provider((ref) => SecureMimoApiKeyStore());
+final mimoApiKeyStoreProvider = Provider<MimoApiKeyStore>(
+  (ref) => ref.watch(_mimoKeysProvider),
+);
+final mimoSpeechEngineProvider = Provider<SpeechEngine>((ref) {
+  final engine = FlowSpeechEngine(
+    createEngine: ref.watch(_mimoKeysProvider).createEngine,
+    releaseOnStop: true,
+  );
   ref.onDispose(() => unawaited(engine.close()));
   return engine;
 });
@@ -1934,7 +1949,10 @@ final mediaOverlayPlaybackProvider = StreamProvider<MediaOverlayPlayback>((
 final speechControllerProvider = Provider<SpeechController>((ref) {
   final controller = SpeechController(
     engine: ref.watch(speechEngineProvider),
-    onlineEngine: ref.watch(edgeSpeechEngineProvider),
+    onlineEngines: {
+      SpeechSource.edge: ref.watch(edgeSpeechEngineProvider),
+      SpeechSource.mimo: ref.watch(mimoSpeechEngineProvider),
+    },
     repository: ref.watch(speechPlaybackRepositoryProvider),
     media: ref.watch(speechMediaProvider),
     closeMediaOnDispose: false,

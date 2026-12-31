@@ -2393,24 +2393,62 @@ class AppLocalizationsEn extends AppLocalizations {
       'This file cannot seek or resume after reopening. Playback starts from the beginning; your saved progress will not move backwards.';
 
   @override
+  String get speechSystem => 'System';
+
+  @override
+  String get speechEnable => 'Enable for this session';
+
+  @override
+  String get speechOffline => 'Switch to offline speech';
+
+  @override
+  String get speechEdgeName => 'Edge';
+
+  @override
   String get speechEdge => 'Edge online speech (experimental)';
 
   @override
-  String get speechEdgeConfirm => 'Enable Edge online speech?';
+  String get speechEdgeConfirm => 'Enable experimental Edge speech?';
 
   @override
   String get speechEdgePrivacy =>
-      'For non-commercial use only. This fetches voices online. Previews send only a fixed sample to Microsoft. Playback sends the text being read from your queue to Microsoft one sentence at a time. Turn it off or restart the app to return to offline speech.';
-
-  @override
-  String get speechEdgeEnable => 'Enable for this session';
-
-  @override
-  String get speechEdgeOff => 'Switch to offline speech';
+      'For non-commercial use only. This fetches voices online. During playback, the app sends each current passage to Microsoft. Previews send only a fixed sample. Select System or restart the app to return to offline speech.';
 
   @override
   String get speechEdgeError =>
       'Online speech failed. Check the network and book files, or switch to offline speech and resume.';
+
+  @override
+  String get speechMimo => 'MiMo';
+
+  @override
+  String get speechMimoConfirm => 'Enable Xiaomi MiMo speech?';
+
+  @override
+  String get speechMimoPrivacy =>
+      'During playback, the app sends each current passage to Xiaomi MiMo. Previews send only a fixed sample. Both may incur charges. Your key is stored securely on this device. Restarting the app restores offline speech.';
+
+  @override
+  String get speechMimoKey => 'MiMo API key';
+
+  @override
+  String get speechMimoKeyInvalid =>
+      'Check the MiMo API key for spaces or invalid characters.';
+
+  @override
+  String get speechMimoKeySaved => 'MiMo API key saved';
+
+  @override
+  String get speechMimoKeyDelete =>
+      'Delete the MiMo API key saved on this device?';
+
+  @override
+  String get speechMimoKeyChange =>
+      'Changing or deleting your key pauses MiMo playback and switches to system speech.';
+
+  @override
+  String get speechMimoError =>
+      'MiMo speech failed. Check your API key, balance, and network, then retry or switch to offline speech.';
 
   @override
   String get speechTitle => 'Read aloud';

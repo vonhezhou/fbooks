@@ -14,6 +14,7 @@ String encodeSpeechCheckpoint(SpeechCheckpoint value) => jsonEncode({
   'rate': value.rate,
   'recentSystem': value.recentSystem,
   'recentEdge': value.recentEdge,
+  'recentMimo': value.recentMimo,
   'queue': [
     for (final item in value.queue)
       {
@@ -64,6 +65,7 @@ SpeechCheckpoint decodeSpeechCheckpoint(String encoded) {
   return SpeechCheckpoint(
     recentSystem: recent(data['recentSystem']),
     recentEdge: recent(data['recentEdge']),
+    recentMimo: recent(data['recentMimo']),
     queue: List.unmodifiable(queue),
     index: index,
     voiceId: data['voice'] as String?,

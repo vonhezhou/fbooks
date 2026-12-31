@@ -26,7 +26,10 @@ void main() {
       final engine = support.SpeechTestEngine();
       final controller = SpeechController(
         engine: engine,
-        onlineEngine: support.SpeechTestEngine(),
+        onlineEngines: {
+          SpeechSource.edge: support.SpeechTestEngine(),
+          SpeechSource.mimo: support.SpeechTestEngine(),
+        },
         repository: support.SpeechTestStore(),
         publications: support.SpeechTestPublications(),
         sessions: support.SpeechTestSessions(),
@@ -48,6 +51,7 @@ void main() {
       final edge = find.byKey(const Key('speech-edge'));
       await tester.tap(edge);
       await tester.pumpAndSettle();
+      expect(find.textContaining('Microsoft'), findsOneWidget);
       await tester.tap(find.text('取消'));
       await tester.pumpAndSettle();
       expect(controller.online, isFalse);
@@ -55,9 +59,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('本次启用'));
       await tester.pumpAndSettle();
-      expect(controller.online, isTrue);
-      expect(find.text('切回系统离线朗读'), findsOneWidget);
-      await tester.tap(edge);
+      expect(controller.source, SpeechSource.edge);
+      expect(find.byType(Slider), findsOneWidget);
+      await tester.tap(find.byKey(const Key('speech-system')));
       await tester.pumpAndSettle();
       expect(controller.online, isFalse);
       await tester.tap(find.text('从当前位置朗读'));

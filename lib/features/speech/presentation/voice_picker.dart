@@ -11,8 +11,8 @@ class VoicePickerTile extends StatelessWidget {
   final SpeechController controller;
 
   Future<void> _open(BuildContext context) async {
-    final online = controller.online;
-    final picker = _VoicePicker(controller: controller);
+    final source = controller.source;
+    final picker = _VoicePicker(controller: controller, source: source);
     final String? id;
     if (MediaQuery.sizeOf(context).width < 600) {
       id = await showModalBottomSheet<String>(
@@ -41,7 +41,7 @@ class VoicePickerTile extends StatelessWidget {
       );
     }
     await controller.stopPreview();
-    if (id != null && online == controller.online && context.mounted) {
+    if (id != null && source == controller.source && context.mounted) {
       await controller.configure(voiceId: id);
     }
   }
@@ -60,7 +60,11 @@ class VoicePickerTile extends StatelessWidget {
       title: Text(l.voicePicker),
       subtitle: Text(
         voice == null
-            ? (controller.online ? l.speechEdge : l.speechSystemVoice)
+            ? switch (controller.source) {
+                SpeechSource.system => l.speechSystemVoice,
+                SpeechSource.edge => l.speechEdge,
+                SpeechSource.mimo => l.speechMimo,
+              }
             : '${voice.name} · ${localeLabel(voice, l.localeName == 'zh')}',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -72,8 +76,9 @@ class VoicePickerTile extends StatelessWidget {
 }
 
 class _VoicePicker extends StatefulWidget {
-  const _VoicePicker({required this.controller});
+  const _VoicePicker({required this.controller, required this.source});
   final SpeechController controller;
+  final SpeechSource source;
 
   @override
   State<_VoicePicker> createState() => _VoicePickerState();
@@ -83,7 +88,6 @@ class _VoicePickerState extends State<_VoicePicker> {
   final _search = TextEditingController();
   final _scroll = ScrollController();
   late final _controller = widget.controller;
-  late final _online = _controller.online;
   List<SpeechVoice>? _voices;
   SpeechVoice? _selected;
   SpeechVoice? _preview;
@@ -104,7 +108,7 @@ class _VoicePickerState extends State<_VoicePicker> {
   Future<void> _load() async {
     await _controller.loadVoices();
     if (!mounted) return;
-    final voices = _controller.online == _online
+    final voices = _controller.source == widget.source
         ? _controller.state.voices
         : <SpeechVoice>[];
     final id = _controller.selectedVoice;
@@ -125,6 +129,7 @@ class _VoicePickerState extends State<_VoicePicker> {
   }
 
   Future<void> _listen(SpeechVoice voice) async {
+    if (_controller.source != widget.source) return;
     final request = ++_request;
     final stop = _preview == voice;
     setState(() {

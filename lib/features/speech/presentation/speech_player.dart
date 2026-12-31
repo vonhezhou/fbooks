@@ -5,6 +5,7 @@ import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
+import 'package:fbooks/features/speech/presentation/speech_source_picker.dart';
 import 'package:fbooks/features/speech/presentation/voice_picker.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -288,44 +289,9 @@ class SpeechPlayer extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
-                  if (controller.onlineEngine != null)
-                    SwitchListTile(
-                      key: const Key('speech-edge'),
-                      contentPadding: EdgeInsets.zero,
-                      value: controller.online,
-                      title: Text(l10n.speechEdge),
-                      subtitle: Text(
-                        controller.online
-                            ? l10n.speechEdgeOff
-                            : l10n.speechVoice,
-                      ),
-                      onChanged: (enabled) async {
-                        if (!enabled) {
-                          await controller.setOnline(false);
-                          return;
-                        }
-                        final accepted = await showDialog<bool>(
-                          context: context,
-                          builder: (context) => AlertDialog(
-                            title: Text(l10n.speechEdgeConfirm),
-                            content: Text(l10n.speechEdgePrivacy),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Navigator.pop(context),
-                                child: Text(l10n.cancel),
-                              ),
-                              FilledButton(
-                                onPressed: () => Navigator.pop(context, true),
-                                child: Text(l10n.speechEdgeEnable),
-                              ),
-                            ],
-                          ),
-                        );
-                        if (accepted == true && context.mounted) {
-                          await controller.setOnline(true);
-                        }
-                      },
-                    ),
+                  if (controller.hasSource(SpeechSource.edge) ||
+                      controller.hasSource(SpeechSource.mimo))
+                    SpeechSourcePicker(controller: controller),
                   if (start case final item?) ...[
                     FilledButton.icon(
                       onPressed: () => controller.add(item, play: true),
@@ -342,12 +308,12 @@ class SpeechPlayer extends ConsumerWidget {
                   if (state.error != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
-                      child: Text(
-                        controller.online
-                            ? l10n.speechEdgeError
-                            : '${l10n.speechErrorHint}\n${state.error}',
-                        key: const Key('speech-error'),
-                      ),
+                      child: Text(switch (controller.source) {
+                        SpeechSource.system =>
+                          '${l10n.speechErrorHint}\n${state.error}',
+                        SpeechSource.edge => l10n.speechEdgeError,
+                        SpeechSource.mimo => l10n.speechMimoError,
+                      }, key: const Key('speech-error')),
                     ),
                   if (state.current != null) ...[
                     const SizedBox(height: 8),
@@ -404,15 +370,17 @@ class SpeechPlayer extends ConsumerWidget {
                     value: controller.follow,
                     onChanged: controller.setFollow,
                   ),
-                  Text(l10n.speechRate),
-                  Slider(
-                    value: state.checkpoint.rate,
-                    min: .1,
-                    max: 1,
-                    divisions: 9,
-                    label: state.checkpoint.rate.toStringAsFixed(1),
-                    onChanged: (rate) => controller.configure(rate: rate),
-                  ),
+                  if (controller.source != SpeechSource.mimo) ...[
+                    Text(l10n.speechRate),
+                    Slider(
+                      value: state.checkpoint.rate,
+                      min: .1,
+                      max: 1,
+                      divisions: 9,
+                      label: state.checkpoint.rate.toStringAsFixed(1),
+                      onChanged: (rate) => controller.configure(rate: rate),
+                    ),
+                  ],
                   VoicePickerTile(controller: controller),
                   const SizedBox(height: 16),
                   Text(

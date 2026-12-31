@@ -4,13 +4,22 @@ Fbooks is a local-first reader for comics and ebooks. It is designed around
 local libraries and OPDS catalogs, offline and opt-in online read-aloud playback, and
 contextual AI questions reserved as a later extension.
 
-Read aloud uses system voices by default. To try Edge TTS, open the read-aloud
-panel, enable **Edge online speech (experimental)** and confirm for this session.
-The app fetches the voice list, then sends the current passage to Microsoft as
-you play through the queue. Switching engines pauses playback. Resume to replay
-the current passage. Restarting the app restores offline mode.
-The [Edge package](https://github.com/vonhezhou/dart_edge_tts/blob/cd02058c512e1beca5ec69eb83889304e97ea182/README.md)
-specifies non-commercial use only.
+Read aloud defaults to offline system voices. To use online speech, open the
+read-aloud panel, select a source and choose **Enable for this session**.
+
+- **Edge** fetches the voice list from Microsoft. This experimental integration
+  uses an [Edge package](https://github.com/vonhezhou/dart_edge_tts/blob/cd02058c512e1beca5ec69eb83889304e97ea182/README.md)
+  marked for non-commercial use only.
+- **MiMo** requires a Xiaomi MiMo API key. Save it in the device's secure
+  storage, then enable MiMo separately. Both previews and reading may incur
+  charges. Use the key button to replace or delete the key. Either action
+  switches active MiMo playback back to the system source.
+
+Previews send a fixed sample. During playback, Fbooks sends only the current
+passage to the selected service and streams the audio through
+[`tts_flow`](https://github.com/vonhezhou/tts_flow/tree/v0.4.0). Switching
+sources pauses playback. Resume to replay the current passage. Restarting
+the app restores offline mode.
 
 ## Status
 
@@ -54,8 +63,8 @@ This repository is a clean implementation with a working first reading slice:
   current play/pause state and the same durable audio clock.
 - pair local MP3/M4A/M4B tracks with an existing book, with managed files,
   independent playback progress, speed, media controls and backup support.
-- read flow publications aloud using installed offline system voices, with a
-  durable queue, passage highlighting and background media controls.
+- read flow publications aloud using system voices, Edge TTS or MiMo.
+  The player supports a durable queue, passage highlighting and background media controls.
 - download supported book files from HTTP(S) links into managed storage, with
   cancellation, duplicate detection, and missing-file recovery.
 - clip a static web article and its supported raster/SVG images from the same URL entry into
@@ -173,11 +182,28 @@ these fixes, remove the patches only after the affected native reading and
 cold-recovery checks pass.
 The SDK guard resolves file URIs using host path rules and rejects remote Flutter
 package roots, including remote URIs with a matching local path.
+Keep `PUB_HOSTED_URL` consistent with `pubspec.lock` when resolving dependencies.
 On Windows, use `python tool/flutter_sdk.py` in place of `tool/flutter`.
+
+### Desktop builds
+
 Desktop original-layout reading uses the [native WebView hosts](docs/validation/desktop-original-20261224.md).
 Windows builds fetch the pinned WebView2 SDK from NuGet and require the WebView2 Runtime to open chapters.
+
 Linux builds require `webkit2gtk-4.1` version 2.40 or newer (`libwebkit2gtk-4.1-dev` on Ubuntu).
-Keep `PUB_HOSTED_URL` consistent with `pubspec.lock` when resolving dependencies.
+On Ubuntu 24.04, install the [streaming audio and decoder dependencies](https://github.com/vonhezhou/tts_flow/blob/v0.4.0/packages/tts_flow_flutter/README.md#linux-构建)
+as well, even if you plan to keep online speech disabled.
+
+```sh
+sudo apt install libpulse-dev libavcodec-dev libavutil-dev libswresample-dev \
+  libopus-dev libopusfile-dev libogg-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+```
+
+When copying a Linux bundle to another Ubuntu machine, check the player's
+runtime dependencies with `ldd lib/libstream_audio_linux.so` from the bundle
+directory. Ubuntu's `libopusfile0` provides `libopusfile.so.0`.
+Streaming playback needs a PulseAudio server or PipeWire's PulseAudio
+compatibility service (`pipewire-pulse`) in the user's session.
 
 See [the architecture notes](docs/architecture.md) for dependency rules and
 product invariants. See [the roadmap](docs/roadmap.md) for the current plan,

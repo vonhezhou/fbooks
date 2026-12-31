@@ -4316,6 +4316,30 @@ abstract class AppLocalizations {
   /// **'This file cannot seek or resume after reopening. Playback starts from the beginning; your saved progress will not move backwards.'**
   String get audioStartOnlyHint;
 
+  /// No description provided for @speechSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get speechSystem;
+
+  /// No description provided for @speechEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable for this session'**
+  String get speechEnable;
+
+  /// No description provided for @speechOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to offline speech'**
+  String get speechOffline;
+
+  /// No description provided for @speechEdgeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge'**
+  String get speechEdgeName;
+
   /// No description provided for @speechEdge.
   ///
   /// In en, this message translates to:
@@ -4325,32 +4349,74 @@ abstract class AppLocalizations {
   /// No description provided for @speechEdgeConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Enable Edge online speech?'**
+  /// **'Enable experimental Edge speech?'**
   String get speechEdgeConfirm;
 
   /// No description provided for @speechEdgePrivacy.
   ///
   /// In en, this message translates to:
-  /// **'For non-commercial use only. This fetches voices online. Previews send only a fixed sample to Microsoft. Playback sends the text being read from your queue to Microsoft one sentence at a time. Turn it off or restart the app to return to offline speech.'**
+  /// **'For non-commercial use only. This fetches voices online. During playback, the app sends each current passage to Microsoft. Previews send only a fixed sample. Select System or restart the app to return to offline speech.'**
   String get speechEdgePrivacy;
-
-  /// No description provided for @speechEdgeEnable.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable for this session'**
-  String get speechEdgeEnable;
-
-  /// No description provided for @speechEdgeOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to offline speech'**
-  String get speechEdgeOff;
 
   /// No description provided for @speechEdgeError.
   ///
   /// In en, this message translates to:
   /// **'Online speech failed. Check the network and book files, or switch to offline speech and resume.'**
   String get speechEdgeError;
+
+  /// No description provided for @speechMimo.
+  ///
+  /// In en, this message translates to:
+  /// **'MiMo'**
+  String get speechMimo;
+
+  /// No description provided for @speechMimoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Xiaomi MiMo speech?'**
+  String get speechMimoConfirm;
+
+  /// No description provided for @speechMimoPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'During playback, the app sends each current passage to Xiaomi MiMo. Previews send only a fixed sample. Both may incur charges. Your key is stored securely on this device. Restarting the app restores offline speech.'**
+  String get speechMimoPrivacy;
+
+  /// No description provided for @speechMimoKey.
+  ///
+  /// In en, this message translates to:
+  /// **'MiMo API key'**
+  String get speechMimoKey;
+
+  /// No description provided for @speechMimoKeyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the MiMo API key for spaces or invalid characters.'**
+  String get speechMimoKeyInvalid;
+
+  /// No description provided for @speechMimoKeySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'MiMo API key saved'**
+  String get speechMimoKeySaved;
+
+  /// No description provided for @speechMimoKeyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the MiMo API key saved on this device?'**
+  String get speechMimoKeyDelete;
+
+  /// No description provided for @speechMimoKeyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing or deleting your key pauses MiMo playback and switches to system speech.'**
+  String get speechMimoKeyChange;
+
+  /// No description provided for @speechMimoError.
+  ///
+  /// In en, this message translates to:
+  /// **'MiMo speech failed. Check your API key, balance, and network, then retry or switch to offline speech.'**
+  String get speechMimoError;
 
   /// No description provided for @speechTitle.
   ///

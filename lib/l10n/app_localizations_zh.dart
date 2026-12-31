@@ -2269,23 +2269,57 @@ class AppLocalizationsZh extends AppLocalizations {
   String get audioStartOnlyHint => '此文件无法跳转或在重新打开后续播，将从头播放；已有进度不会倒退。';
 
   @override
+  String get speechSystem => '系统';
+
+  @override
+  String get speechEnable => '本次启用';
+
+  @override
+  String get speechOffline => '切回系统离线朗读';
+
+  @override
+  String get speechEdgeName => 'Edge';
+
+  @override
   String get speechEdge => 'Edge 线上朗读（实验性）';
 
   @override
-  String get speechEdgeConfirm => '启用 Edge 线上朗读？';
+  String get speechEdgeConfirm => '启用 Edge 线上朗读（实验性）？';
 
   @override
   String get speechEdgePrivacy =>
-      '仅限非商业使用。启用后将联网获取语音。试听只发送固定示例，播放时会把队列中正在朗读的正文逐句发送至 Microsoft。关闭或重启应用后恢复系统离线朗读。';
-
-  @override
-  String get speechEdgeEnable => '本次启用';
-
-  @override
-  String get speechEdgeOff => '切回系统离线朗读';
+      '仅限非商业使用。启用后将联网获取语音。播放时会把队列中当前朗读的正文逐段发送给 Microsoft，试听只发送固定示例。切回系统或重启应用后恢复离线朗读。';
 
   @override
   String get speechEdgeError => '线上朗读失败。请检查网络和书籍文件，或切回离线朗读后继续。';
+
+  @override
+  String get speechMimo => 'MiMo';
+
+  @override
+  String get speechMimoConfirm => '启用小米 MiMo 朗读？';
+
+  @override
+  String get speechMimoPrivacy =>
+      '播放时会把队列中当前朗读的正文逐段发送给小米 MiMo，试听只发送固定示例。试听和朗读都可能产生费用。密钥保存在本机安全存储中。重启应用后恢复系统离线朗读。';
+
+  @override
+  String get speechMimoKey => 'MiMo API 密钥';
+
+  @override
+  String get speechMimoKeyInvalid => '请检查 MiMo API 密钥是否含空格或无效字符。';
+
+  @override
+  String get speechMimoKeySaved => '已保存 MiMo API 密钥';
+
+  @override
+  String get speechMimoKeyDelete => '删除本机保存的 MiMo API 密钥？';
+
+  @override
+  String get speechMimoKeyChange => '更改或删除密钥会暂停 MiMo 朗读并切回系统。';
+
+  @override
+  String get speechMimoError => 'MiMo 朗读失败。请检查密钥、余额和网络后重试，或切回系统离线朗读。';
 
   @override
   String get speechTitle => '朗读';
